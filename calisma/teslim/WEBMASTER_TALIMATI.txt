@@ -337,3 +337,14 @@ YENİ BÖLÜM SIRASI (menünün altından itibaren, yukarıdan aşağıya):
    l. REFERANSLAR VE AÇILIŞ (Türkçe dışı): referanslarda yalnızca uluslararası markalar ile Avrupa Parlamentosu,
       İstanbul Büyükşehir Belediyesi ve İstanbul Valiliği (o dildeki adıyla) görünür. Açılışın "resmi kurumlar"
       sekmesinde de bu üç kurum ve BOTAŞ, oteller sekmesinde Rixos yerine Hilton paketi var. Görseller hazır.
+
+18) DİL ÖNERİSİ ŞERİDİ (bütün dillerde açılış bölümünün en üstünde)
+   Ziyaretçinin tarayıcı dili sayfanın dilinden farklıysa ve o dilde sayfamız varsa, en üstte küçük bir öneri
+   çıkar (ör. Türkçe sayfada Almanca tarayıcıya "Diese Seite gibt es auch auf Deutsch"). Otomatik yönlendirme
+   YOKTUR (Google'ın önerisi); ziyaretçi kapatırsa ya da dil değiştirirse seçimi hatırlanır.
+   a. Ek bir ayar gerekmez; şerit açılış bölümü dosyasının (hijyenlab-acilis-bolumu.html) içindedir.
+   b. Dil adresleri şeridin data-diller özelliğindedir: /, /en/, /de/, /fr/, /es/, /ru/, /ro/, /ar/, /el/, /bg/.
+      Bir dilin sayfası henüz yayında değilse (ör. Yunanca ya da Bulgarca WPML'e eklenmeden önce) o dili bütün
+      açılış dosyalarındaki data-diller listesinden silin; aksi hâlde öneri boş sayfaya gider.
+   c. WPML'in "tarayıcı diline göre otomatik yönlendirme" seçeneği KAPALI kalmalı.
+

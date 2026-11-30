@@ -255,3 +255,6 @@ D (koruyun) maddeleri: kullanıcıyla konuşulacak.
 - 30.11.2026 · Yunanca sayfada ihracat haritasından KKTC çıkarıldı (kullanıcı kararı); diğer dillerde aynen.
 - 30.11.2026 · YENİ KURAL (kullanıcı): "Bundan sonra bana sormadan gönderebilirsin." Değişiklikler artık onay beklemeden GitHub'a gönderilir (Pages güncellemesi ayrı talimatla).
 - 30.11.2026 · YENİ KURAL (kullanıcı): "Pages'i de sormadan güncelleyebilirsin." Her değişiklikten sonra GitHub'a gönderim ve Pages güncellemesi onay beklemeden yapılır.
+
+## 30.11.2026 · Dil önerisi şeridi
+- Kullanıcı canlı örnek incelemesinden sonra "öneri şeridini yap" dedi. IP'ye göre yönlendirme YOK (Google önerisi, WPML uyarısı). Tarayıcı diline göre, engellemeyen şerit; seçim localStorage'da (hl-dil-secim). Açılış bölümünün başında (Türkçe kaynakta), bütün dillere çeviri hattıyla geçiyor; metinler JS sözlüğünde, çevrilmez. Talimat adım 18.
