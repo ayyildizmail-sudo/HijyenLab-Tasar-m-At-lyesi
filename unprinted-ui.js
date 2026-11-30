@@ -7,11 +7,21 @@ globalThis.selectedPrintMode='printed';
 const modePicker=document.createElement('fieldset');modePicker.className='printModePicker';modePicker.innerHTML='<legend>Nasıl istersiniz?</legend><label><input type="radio" name="printMode" value="printed" checked> Logolu / Baskılı</label><label><input type="radio" name="printMode" value="unprinted"> Baskısız</label><p id="unprintedInfo" class="hint" hidden>Beyaz, baskısız ambalaj · Flambau kokulu · Klişe bedeli yok. En az 1 koli.</p>';
 document.querySelector('.productPicker').append(modePicker);
 const cartonLabel=document.createElement('label');cartonLabel.id='cartonQtyField';cartonLabel.hidden=true;cartonLabel.append('Koli sayısı');const cartonInput=document.createElement('input');cartonInput.id='cartonQty';cartonInput.type='number';cartonInput.min='1';cartonInput.step='1';cartonInput.value='1';cartonLabel.append(cartonInput);$('qty').closest('label').before(cartonLabel);
-cartonInput.oninput=()=>{const n=cartonInput.value===''?NaN:Number(cartonInput.value);state.requestedQuantity=n*productRules().unitsPerBox;invalidateQuote();calculate();};
+const cartonNote=document.createElement('p');cartonNote.id='cartonQtyNote';cartonNote.className='hint';cartonNote.setAttribute('aria-live','polite');cartonLabel.after(cartonNote);
+const maxCartons=()=>Math.floor(productRules().maxQuantity/productRules().unitsPerBox);
+/* Kutudaki sayı ile fiyatlanan adet hep aynı olmalı: geçersiz değer fiyata yansımaz, kutudan çıkınca geçerli koliye düzeltilir. */
+cartonInput.oninput=()=>{const raw=cartonInput.value,n=raw===''?NaN:Number(raw),max=maxCartons();
+ if(Number.isInteger(n)&&n>=1&&n<=max){cartonNote.textContent='';state.requestedQuantity=n*productRules().unitsPerBox;invalidateQuote();calculate();return;}
+ cartonNote.textContent=Number.isFinite(n)&&n>max?'En fazla '+max.toLocaleString('tr-TR')+' koli seçilebilir.':'Koli sayısı 1 veya daha büyük bir tam sayı olmalıdır.';};
+function fixCartons(){const raw=cartonInput.value,n=raw===''?NaN:Number(raw),max=maxCartons();if(Number.isInteger(n)&&n>=1&&n<=max)return;
+ const fixed=!Number.isFinite(n)||n<1?1:n>max?max:Math.ceil(n);cartonInput.value=String(fixed);
+ cartonNote.textContent=(raw===''?'Koli sayısı boş bırakılamaz':raw.replace('.',',')+' koli geçerli değil')+'; '+fixed.toLocaleString('tr-TR')+' koli olarak düzeltildi.';
+ state.requestedQuantity=fixed*productRules().unitsPerBox;invalidateQuote();calculate();}
+cartonInput.addEventListener('change',fixCartons);cartonInput.addEventListener('blur',fixCartons);
 function syncUnprintedUI(){
  const blank=isUnprinted(),rules=productRules(),oshibori=globalThis.selectedProductId==='OSHIBORI',fixedLabel=oshibori?(fragranceSnapshot()?.label||'Yeşil çay'):globalThis.selectedProductId==='BM21'?'Yeşil çay':'Flambau';$('unprintedInfo').textContent='Beyaz, baskısız ambalaj · '+fixedLabel+' kokulu'+(oshibori?' · Dört kokudan birini seçebilirsiniz':'')+' · Klişe bedeli yok. En az 1 koli.';document.querySelector('#design h1').textContent=blank?'Baskısız ürününüz':printedDesignHeading;document.querySelector('.simpleQuoteNote').textContent=blank?'Baskısız üründe klişe bedeli yoktur.':printedQuoteNote;document.body.dataset.printMode=blank?'unprinted':'printed';document.body.classList.toggle('unprintedMode',blank);
  document.querySelector('#productReview p').textContent=blank?'Ürün görseli yüklenemedi. Yeniden yükleyin.':printedProductReview;
- modePicker.querySelectorAll('input').forEach(input=>{input.checked=input.value===(blank?'unprinted':'printed');});$('unprintedInfo').hidden=!blank;cartonLabel.hidden=!blank;$('qty').closest('label').hidden=blank;
+ modePicker.querySelectorAll('input').forEach(input=>{input.checked=input.value===(blank?'unprinted':'printed');});$('unprintedInfo').hidden=!blank;cartonLabel.hidden=!blank;cartonNote.hidden=!blank;$('qty').closest('label').hidden=blank;
  $('next').textContent=blank?'Fiyatı gör →':typeof isReferencePreview==='function'&&isReferencePreview()?'Koku seçimine geç →':'Onayla ve arka yüze geç →';
  if(!blank){if(typeof isDeclaredQuote==='function'&&isDeclaredQuote()){$('next').textContent='Koku seçimine geç →';$('previewCaption').textContent='Boş ambalaj referansı · Logo ve zemin tonu uygulanmamıştır';document.querySelector('.simpleQuoteNote').textContent='Müşteri renk beyanına göre ön teklif; görsel kontrolü yapılmamıştır.';}return;}
  cartonInput.max=String(Math.floor(rules.maxQuantity/rules.unitsPerBox));const q=state.requestedQuantity===null?rules.unitsPerBox:state.requestedQuantity;if(document.activeElement!==cartonInput)cartonInput.value=Number.isFinite(q)?String(q/rules.unitsPerBox):'';
