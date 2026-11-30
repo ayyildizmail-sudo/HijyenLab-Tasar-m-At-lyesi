@@ -1,0 +1,95 @@
+<!-- HijyenLab · Hot or cold section (RU) (görseller: teslim paketindeki gorseller/ klasörü /wp-content/uploads/hijyenlab-ana-sayfa/ adresine yüklenir; küçük olanlar dosyanın içindedir) -->
+<section class="hl-ss2" id="sicak-soguk" aria-labelledby="hl-ss2-baslik" data-mod="sicak">
+<style>
+.hl-ss2{--lac:#29537b;--sic:#e8692c;--ser:#2f86c9;--ana:var(--sic);--zemin1:#fff6ee;--zemin2:#ffe4cf;font-family:Blinker,Helvetica,Arial,sans-serif;color:#2c3640;background:radial-gradient(120% 90% at 70% 40%,var(--zemin2),var(--zemin1) 60%);padding:76px 20px 70px;overflow:hidden;transition:background .6s}
+.hl-ss2[data-mod="serin"]{--ana:var(--ser);--zemin1:#f2f8fd;--zemin2:#d7ebfa}
+.hl-ss2 *{box-sizing:border-box}
+.hl-ss2 .hl-ic{max-width:1180px;margin:0 auto}
+.hl-ss2 .hl-ust{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:30px;align-items:center}
+.hl-ss2 .hl-etiket{display:inline-block;font-weight:700;font-size:17px;color:var(--ana);transition:color .6s;margin-bottom:10px}
+.hl-ss2 h2{font-family:Blinker,Helvetica,Arial,sans-serif;font-size:56px;line-height:1.02;font-weight:700;color:var(--lac);margin:0 0 16px}
+.hl-ss2 h2 small{display:block;font-size:17px;line-height:1.3;font-weight:700;letter-spacing:0;color:var(--ana);transition:color .6s;margin-bottom:12px}.hl-ss2 h2 span{color:var(--ana);transition:color .6s}
+.hl-ss2 .hl-giris{font-size:21px;line-height:1.5;margin:0 0 26px;max-width:470px}
+.hl-ss2 .hl-sec{display:inline-grid;grid-template-columns:1fr 1fr;background:#fff;border-radius:999px;padding:6px;box-shadow:0 10px 30px rgba(60,40,20,.10);position:relative}
+.hl-ss2 .hl-sec::before{content:"";position:absolute;top:6px;bottom:6px;left:6px;width:calc(50% - 6px);border-radius:999px;background:var(--ana);transition:transform .45s cubic-bezier(.6,.1,.2,1),background .6s}
+.hl-ss2[data-mod="serin"] .hl-sec::before{transform:translateX(100%)}
+.hl-ss2 .hl-sec button{position:relative;border:0;background:none;cursor:pointer;font:700 19px Blinker,Helvetica,Arial,sans-serif;color:#5b6570;padding:13px 26px;display:flex;align-items:center;justify-content:center;gap:9px;border-radius:999px;transition:color .4s}
+.hl-ss2 .hl-sec button[aria-pressed="true"]{color:#fff}
+.hl-ss2 .hl-sec svg{width:22px;height:22px}
+.hl-ss2 .hl-derece{display:flex;align-items:baseline;gap:10px;margin-top:26px}
+.hl-ss2 .hl-derece b{font-size:64px;line-height:1;color:var(--ana);transition:color .6s;font-weight:700}
+.hl-ss2 .hl-derece span{font-size:18px;color:#5b6570;max-width:240px;line-height:1.35}
+.hl-ss2 .hl-sahne{position:relative;aspect-ratio:1.25}
+.hl-ss2 .hl-hale{position:absolute;left:0;right:0;top:8%;bottom:4%;background:radial-gradient(ellipse 50% 46% at 50% 58%,color-mix(in srgb,var(--ana) 34%,transparent),transparent 100%);transition:background .6s}
+.hl-ss2 .hl-rulo{position:absolute;left:4%;right:4%;bottom:10%;width:92%;height:auto}
+.hl-ss2 .hl-buhar{position:absolute;left:27%;bottom:44%;width:34%;opacity:.0;transition:opacity .6s;pointer-events:none}
+.hl-ss2[data-mod="sicak"] .hl-buhar{opacity:.5}
+.hl-ss2 .hl-kar{position:absolute;inset:0;opacity:0;transition:opacity .6s;pointer-events:none}
+.hl-ss2[data-mod="serin"] .hl-kar{opacity:1}
+.hl-ss2 .hl-kar i{position:absolute;color:#8fc3ea;font-style:normal;text-shadow:0 0 10px #fff}
+.hl-ss2 .hl-adimlar{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;counter-reset:a}
+.hl-ss2 .hl-adimlar li{background:rgba(255,255,255,.82);border-radius:22px;padding:22px 22px 24px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;box-shadow:0 8px 24px rgba(60,40,20,.06)}
+.hl-ss2 .hl-adimlar .hl-g{width:76px;height:76px;border-radius:18px;background:#fff;display:grid;place-items:center;overflow:hidden;position:relative}
+.hl-ss2 .hl-adimlar .hl-g img{max-width:88%;max-height:88%}
+.hl-ss2 .hl-adimlar .hl-g svg{width:40px;height:40px;color:var(--ana);transition:color .6s}
+.hl-ss2 .hl-adimlar .hl-g::after{counter-increment:a;content:counter(a);position:absolute;top:4px;left:4px;width:22px;height:22px;border-radius:50%;background:var(--ana);color:#fff;font-size:13px;font-weight:700;display:grid;place-items:center;transition:background .6s}
+.hl-ss2 .hl-adimlar h3{font-family:Blinker,Helvetica,Arial,sans-serif;font-size:21px;font-weight:700;color:var(--lac);margin:0 0 4px}
+.hl-ss2 .hl-adimlar p{margin:0;font-size:16.5px;line-height:1.45;color:#4a5560}
+.hl-ss2 .hl-adimlar a{color:var(--ana);font-weight:700;text-decoration:none;transition:color .6s}
+.hl-ss2 .hl-adimlar a:hover{text-decoration:underline}
+.hl-ss2 .hl-alt{margin:26px 0 0;text-align:center;font-size:16px;color:#6a737c}
+.hl-ss2 .hl-alt b{color:var(--lac);font-weight:700}
+.hl-ss2 [hidden]{display:none!important}
+@media(max-width:960px){.hl-ss2 .hl-ust{grid-template-columns:minmax(0,1fr)}.hl-ss2 .hl-sahne{order:-1;max-width:620px;margin:0 auto;width:100%}.hl-ss2 h2{font-size:42px}.hl-ss2 .hl-adimlar{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.hl-ss2{padding:48px 16px 52px}.hl-ss2 h2{font-size:34px}.hl-ss2 .hl-giris{font-size:18px}.hl-ss2 .hl-derece b{font-size:48px}.hl-ss2 .hl-sec button{padding:12px 18px;font-size:17px}.hl-ss2 .hl-sahne{aspect-ratio:1.7}.hl-ss2 .hl-derece{margin-top:18px}.hl-ss2 .hl-adimlar{gap:10px;margin-top:20px}.hl-ss2 .hl-adimlar li{padding:14px 16px;gap:14px;border-radius:18px}.hl-ss2 .hl-adimlar .hl-g{width:58px;height:58px}.hl-ss2 .hl-adimlar .hl-g svg{width:32px;height:32px}.hl-ss2 .hl-adimlar h3{font-size:19px}.hl-ss2 .hl-adimlar p{font-size:15.5px}.hl-ss2 .hl-alt{font-size:15px;margin-top:18px}}
+@media(prefers-reduced-motion:reduce){.hl-ss2,.hl-ss2 *{transition:none!important}}
+.hl-ss2 .hl-adimlar a{display:inline-block;padding:13px 0;margin:-13px 0}
+</style>
+<div class="hl-ic">
+  <div class="hl-ust">
+    <div>
+      <h2 id="hl-ss2-baslik"><small>Горячее или холодное полотенце</small>Одно полотенце,<br><span>два вида заботы.</span></h2>
+      <p class="hl-giris">Зимой — горячее полотенце, которое согревает руки, летом — освежающее холодное: подавайте гостям один и тот же продукт в зависимости от сезона.</p>
+      <div class="hl-sec" role="group" aria-label="Способ подачи">
+        <button type="button" data-v="sicak" aria-pressed="true"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><circle cx="18" cy="18" r="6.5" fill="currentColor"/><path d="M18 3v4M18 29v4M3 18h4M29 18h4M7.4 7.4l2.8 2.8M25.8 25.8l2.8 2.8M7.4 28.6l2.8-2.8M25.8 10.2l2.8-2.8"/></svg>Горячее</button>
+        <button type="button" data-v="serin" aria-pressed="false"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M18 3v30M5 10.5l26 15M5 25.5l26-15M14 5.5l4 3.5 4-3.5M14 30.5l4-3.5 4 3.5"/></svg>Холодное</button>
+      </div>
+      <div class="hl-derece" data-p="sicak"><b>80°C</b><span>Остаётся горячим в нашем подогревателе прямо в упаковке</span></div>
+      <div class="hl-derece" data-p="serin" hidden><b>+4°C</b><span>Остаётся прохладным в холодильнике прямо в упаковке</span></div>
+    </div>
+    <div class="hl-sahne" aria-hidden="true">
+      <div class="hl-hale"></div>
+      <img class="hl-buhar" src="/wp-content/uploads/hijyenlab-ana-sayfa/sicak-soguk-buhar.webp" alt="" width="360" height="434" loading="lazy" decoding="async">
+      <div class="hl-kar"><i style="left:14%;top:16%;font-size:28px">❄</i><i style="left:78%;top:12%;font-size:22px">❄</i><i style="left:86%;top:46%;font-size:30px">❄</i><i style="left:8%;top:52%;font-size:20px">❄</i><i style="left:46%;top:6%;font-size:18px">❄</i><i style="left:64%;top:30%;font-size:16px">❄</i></div>
+      <img class="hl-rulo" src="/wp-content/uploads/hijyenlab-ana-sayfa/sicak-soguk-rulolar.webp" alt="Упаковки рулонных влажных полотенец с логотипом для горячей или холодной подачи" width="2000" height="824" loading="lazy" decoding="async">
+    </div>
+  </div>
+
+  <ol class="hl-adimlar" data-p="sicak">
+    <li><span class="hl-g"><img src="data:image/webp;base64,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" alt="Подогреватель горячих полотенец BM41" width="420" height="330"></span><div><h3>Положите в подогреватель</h3><p>Разложите упаковки в подогревателе, не вскрывая их. <a href="#hl-isitici">Подробнее о подогревателе</a></p></div></li>
+    <li><span class="hl-g"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6v18"/><circle cx="20" cy="29" r="6" fill="currentColor"/><path d="M15 9.5a5 5 0 0110 0V23"/></svg></span><div><h3>Готово к подаче при 80°C</h3><p>Нет подогревателя? Достаточно около 10 секунд в микроволновой печи при температуре около 100°C.</p></div></li>
+    <li><span class="hl-g"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 24c4 0 6-2 9-2h6a2.5 2.5 0 010 5h-5"/><path d="M8 32h16l9-7a2.5 2.5 0 00-3.4-3.6L24 25"/><path d="M17 8c-1.5 2 1.5 3 0 5M22 6c-1.5 2 1.5 3 0 5M27 8c-1.5 2 1.5 3 0 5"/></svg></span><div><h3>Подайте гостю</h3><p>До или после еды гость открывает упаковку — и его встречает тёплое полотенце.</p></div></li>
+  </ol>
+  <ol class="hl-adimlar" data-p="serin" hidden>
+    <li><span class="hl-g"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Холодильник"><rect x="10" y="4" width="20" height="32" rx="3.5"/><path d="M10 15h20"/><path d="M14.5 8.5v3M14.5 19v5"/></svg></span><div><h3>Положите в холодильник</h3><p>Храните упаковки в холодильнике, не вскрывая их.</p></div></li>
+    <li><span class="hl-g"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6v18"/><circle cx="20" cy="29" r="6"/><path d="M15 9.5a5 5 0 0110 0V23"/></svg></span><div><h3>Хранится в прохладе при +4°C</h3><p>Храните сколько угодно — они всегда готовы к подаче.</p></div></li>
+    <li><span class="hl-g"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 24c4 0 6-2 9-2h6a2.5 2.5 0 010 5h-5"/><path d="M8 32h16l9-7a2.5 2.5 0 00-3.4-3.6L24 25"/><path d="M20 6v8M16 8l8 4M24 8l-8 4"/></svg></span><div><h3>Подайте гостю</h3><p>Особенно в жаркие дни прохладное полотенце мгновенно освежает Ваших гостей.</p></div></li>
+  </ol>
+
+  <p class="hl-alt">Рулонные и сложенные полотенца, а также Oshibori можно подавать горячими или холодными · Влажные салфетки не рекомендуется подавать горячими · <b>2 года остаются влажными, как в первый день</b></p>
+</div>
+<script>
+(function(){var k=document.currentScript.closest('.hl-ss2');if(!k)return;
+var bt=k.querySelectorAll('.hl-sec button'),ps=k.querySelectorAll('[data-p]'),t=null,gorunur=false,elle=false,n=0;
+function sec(v){k.setAttribute('data-mod',v);for(var i=0;i<bt.length;i++)bt[i].setAttribute('aria-pressed',bt[i].getAttribute('data-v')===v?'true':'false');for(var j=0;j<ps.length;j++)ps[j].hidden=ps[j].getAttribute('data-p')!==v;}
+function dur(){if(t){clearInterval(t);t=null;}}
+function bas(){dur();if(elle||!gorunur||document.hidden)return;t=setInterval(function(){sec(k.getAttribute('data-mod')==='sicak'?'serin':'sicak');if(++n>=4){elle=true;dur();}},5000);}
+for(var i=0;i<bt.length;i++)bt[i].addEventListener('click',function(){elle=true;dur();sec(this.getAttribute('data-v'));});
+// Mevsime göre ilk görünüm: 15 Nisan–14 Eylül arası önce Serin, 15 Eylül–14 Nisan arası önce Sıcak (ziyaretçinin tarihine göre)
+var g=new Date(),ag=(g.getMonth()+1)*100+g.getDate();sec(ag>=415&&ag<915?'serin':'sicak');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+if('IntersectionObserver' in window){new IntersectionObserver(function(e){gorunur=e[0].isIntersecting;bas();},{threshold:.35}).observe(k);}
+document.addEventListener('visibilitychange',bas);
+})();
+</script>
+</section>

@@ -233,3 +233,22 @@ D (koruyun) maddeleri: kullanıcıyla konuşulacak.
 
 - 30.11.2026 (EN düzeltme): Baskısız bölümünde yurtdışı kuralı: giriş metni "by the pallet, ready in just 5 days"; avantaj listesine "Ready in 5 days" eklendi (baskısızda termin 5 gün). Türkçe baskısız bölümüne dokunulmadı.
 - 30.11.2026 (EN): Özel koku kuralı Türkçe dışı sayfalarda 'en az 2 palet, tüm ürünler için' (Türkçede 20.000 adet aynen kalır).
+
+## 30.11.2026 · Sekiz dil daha (DE, FR, ES, RU, RO, AR + yeni EL, BG)
+- Kullanıcı önerimle Yunanca ve Bulgarcayı ekledi. Çeviriler İngilizce onaylı metinden (iş kararları aynen: 1 palet/36 koli, karışık palet, numune ücretsiz kargo müşteriye, uluslararası kargo hariç, baskısız 5 günde, özel koku en az 2 palet, Sheraton/Swissôtel/Rixos/Mövenpick, "İngilizce ve Türkçe konuşuyoruz"). Mevcut sitenin yeminli çeviri terimleri (diller/metinler.json) korundu.
+- Ortak hat (scratchpad/diller/cevir): uygula.py <dil> → mockup.sh (paket yazıları ART) → derle.py → idler.py → link.py; hepsi.sh <dil> [mockup] hepsini yapar. İngilizce de artık bu hatla üretiliyor (çıktı eskisiyle aynı).
+- Menü kimlikleri: DE/FR/ES/AR/EL/BG İngilizce kimlik; RU/RO Türkçe kimlik (canlı sitedeki gibi).
+- Arapça: [dir=rtl] CSS düzeltmeleri (rtl_css.py), paket yazıları Noto Sans Arabic.
+- SVG ekran okuyucu etiketleri (Buzdolabı, CE işareti, Flekso baskı klişesi) tüm dillerde çevrildi (İngilizce dahil).
+- Sertifika etiketlerinde uzun kelimeler için kelime bölme (Almanca taşıyordu).
+- Talimat adım 17; Yoast başlık/açıklama her dil için talimatta.
+- Açık soru: Yunanca sayfada ihracat haritasındaki KKTC.
+
+## 30.11.2026 · Türkçe dışı dillerde referans, kurum ve telefon düzenlemesi
+- Referanslar (Türkçe dışı): yalnızca uluslararası markalar + Avrupa Parlamentosu + İBB + İstanbul Valiliği (o dildeki adıyla). 2 sıra (9+8). Giriş cümlesi "uluslararası markalar". Türkçe referanslar aynen.
+- Avrupa Parlamentosu: HijyenLab ürün veriyor ve logo kullanım izni alındı (kullanıcı, 30.11.2026). Amblem Wikimedia'dan (European Parliament logo.svg), ad Parlamento'nun resmi dil sürümleriyle.
+- İBB ve Valilik: amblem aynen + o dildeki ad (kullanıcı kararı: "Amblem + çevrilmiş ad"). Üretim: diller/cevir/kurum.py.
+- Açılış: oteller sekmesinde Rixos yerine Hilton; resmi kurumlarda AP, İBB, Valilik, BOTAŞ. Numune kanıt cümlesinde de Rixos → Hilton.
+- Yunanca: "Bodrum mandalinası" → "Μανταρίνι". Valilik → "Νομαρχία Ιστανμπούλ".
+- Telefon (Türkçe dışı) yalnızca alt bilgide: açılışta WhatsApp solda, e-posta sağda; şeritte e-posta; iletişim kartlarında telefon yok; ürün notundaki telefon cümlesi ve gizlilik metnindeki telefon satırı çıkarıldı. Formdaki müşteri telefonu alanı kaldı.
+- 30.11.2026 · Kullanıcı: "Yönlendirdiğim bütün siteler için izin veriyorum, tekrar sorma." Kurum logoları kontrolü: İstanbul Valiliği kurumsal kimlik sayfasında yalnızca Türkçe kırmızı logo var (İngilizce yok). İBB sitesinde indirilebilir kurumsal kimlik/İngilizce logo bulunamadı. Avrupa Parlamentosu sitesi üst bilgide amblemi (ep-logo.svg) kullanıyor, adı ayrıca metin olarak yazıyor; dil sürümlü logotip dosyaları sitede açık değil (izinli kurumlara ayrıca veriliyor). Sonuç: "amblem + o dildeki ad" çözümü kalır.

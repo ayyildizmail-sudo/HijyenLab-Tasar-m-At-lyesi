@@ -1,0 +1,75 @@
+<!-- HijyenLab · İhracat ve belgeler bölümü
+     Mevcut "Her ülkeye ihracat" bölümünün YERİNE, Elementor "HTML" bileşeni olarak eklenmek üzere hazırlandı. -->
+<section class="hl-sr" id="sertifikalar" aria-labelledby="hl-sr-baslik">
+<style>
+.hl-sr{--lac:#29537b;--yesil:#c7f8b7;--acik:#9cc3e6;font-family:Blinker,Helvetica,Arial,sans-serif;color:#fff;background:radial-gradient(120% 130% at 85% 15%,#5f95c6 0%,#4579aa 50%,#3a6c9c 100%);padding:76px 20px 80px;overflow:hidden;position:relative;z-index:2}
+.hl-sr *{box-sizing:border-box}
+.hl-sr .hl-ic{max-width:1180px;margin:0 auto}
+.hl-sr .hl-ust{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 48px;align-items:end}
+.hl-sr .hl-harita{grid-column:1/-1;position:relative;margin-top:18px}
+.hl-sr .hl-harita img{width:100%;height:auto;display:block}
+.hl-sr .hl-harita svg{position:absolute;left:0;top:0;width:100%;aspect-ratio:1440/536;height:auto}
+.hl-sr .hl-etiket{display:inline-block;background:var(--yesil);color:#1f3f1f;font-weight:700;font-size:15px;border-radius:999px;padding:5px 14px;margin-bottom:14px}
+.hl-sr h2{font-family:Blinker,Helvetica,Arial,sans-serif;font-size:52px;line-height:1.04;font-weight:700;color:#fff;margin:0 0 16px}
+.hl-sr .hl-giris{font-size:20px;line-height:1.55;color:#f1f6fb;margin:0;max-width:520px}
+.hl-sr .hl-maddeler{list-style:none;margin:0;padding:0;display:grid;gap:12px;font-size:18px;color:#eaf2fa}
+.hl-sr .hl-maddeler li{display:flex;align-items:center;gap:12px}
+.hl-sr .hl-maddeler li::before{content:"";flex:none;width:24px;height:24px;border-radius:50%;background:var(--yesil) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%231f3f1f' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+.hl-sr .hl-belgeler{list-style:none;margin:30px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.hl-sr .hl-belgeler li{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.24);border-radius:20px;padding:16px 18px;display:flex;align-items:center;gap:16px;text-align:left}
+.hl-sr .hl-muhur{flex:none;width:86px;height:86px;border-radius:50%;background:var(--r,#29537b);color:#fff;display:grid;place-items:center;text-align:center;position:relative;box-shadow:0 0 0 3px rgba(255,255,255,.85)}
+.hl-sr .hl-muhur::before{content:"";position:absolute;inset:5px;border-radius:50%;border:1.5px dashed rgba(255,255,255,.6)}
+.hl-sr .hl-muhur .hl-ik{position:relative;display:block;width:24px;height:24px;margin:0 auto 3px}.hl-sr .hl-muhur>b,.hl-sr .hl-muhur>.hl-ik{position:relative}.hl-sr .hl-muhur{flex-direction:column;align-content:center}.hl-sr .hl-muhur-logo{background:#fff;box-shadow:0 0 0 3px var(--r),0 0 0 6px rgba(255,255,255,.85)}.hl-sr .hl-muhur-logo::before{display:none}.hl-sr .hl-muhur-logo img{width:80%;height:auto;border-radius:50%}.hl-sr .hl-muhur .hl-ce{width:48%;height:auto;position:relative}
+.hl-sr .hl-muhur b{font-size:18px;line-height:1;font-weight:700;color:#fff!important}
+.hl-sr .hl-muhur b small{display:block;font-size:13px;font-weight:700;margin-top:3px;color:rgba(255,255,255,.88)!important}
+.hl-sr .hl-belgeler li>span:last-child{font-size:17px;line-height:1.3;color:#eaf2fa}
+.hl-sr .hl-cevre{margin-top:30px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:stretch}
+.hl-sr .hl-cevre-bas h3{font-family:Blinker,Helvetica,Arial,sans-serif;font-size:28px;line-height:1.15;font-weight:700;color:#fff;margin:4px 0 8px}
+.hl-sr .hl-cevre-bas p{font-size:17px;line-height:1.5;color:#eaf2fa;margin:0 0 14px}
+.hl-sr .hl-gd{display:inline-flex;align-items:center;gap:8px;background:var(--yesil);color:#1f3f1f;font-weight:700;font-size:15px;border-radius:999px;padding:6px 14px}
+.hl-sr .hl-gd svg{width:20px;height:20px}
+.hl-sr .hl-cevre-oge{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.24);border-radius:20px;padding:16px 18px 18px;display:flex;flex-direction:column;gap:4px}
+.hl-sr .hl-cevre-oge img{width:100%;height:110px;object-fit:contain;margin-bottom:8px;filter:drop-shadow(0 10px 14px rgba(0,0,0,.18))}
+.hl-sr .hl-cevre-oge small{font-size:14px;font-weight:700;color:var(--yesil)}
+.hl-sr .hl-cevre-oge b{font-size:17px;line-height:1.3;color:#fff}
+@media(max-width:1000px){.hl-sr .hl-ust{grid-template-columns:minmax(0,1fr)}.hl-sr .hl-harita{order:3}.hl-sr .hl-belgeler{grid-template-columns:repeat(2,minmax(0,1fr))}.hl-sr .hl-cevre{grid-template-columns:repeat(2,minmax(0,1fr))}.hl-sr .hl-cevre-bas{grid-column:1/-1}}
+@media(max-width:600px){.hl-sr{padding:48px 16px 52px}.hl-sr .hl-cevre{gap:10px;margin-top:24px}.hl-sr .hl-cevre-bas h3{font-size:24px}.hl-sr .hl-cevre-bas p{font-size:16px}.hl-sr .hl-cevre-oge{padding:12px 12px 14px;border-radius:16px}.hl-sr .hl-cevre-oge img{height:70px}.hl-sr .hl-cevre-oge b{font-size:15px}.hl-sr h2{font-size:34px}.hl-sr .hl-giris{font-size:17px}.hl-sr .hl-maddeler{font-size:16px}.hl-sr .hl-belgeler{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:20px}.hl-sr .hl-belgeler li{flex-direction:column;text-align:center;gap:5px;padding:8px 2px;border-radius:12px}.hl-sr .hl-muhur{width:44px;height:44px;box-shadow:0 0 0 3px rgba(255,255,255,.12)}.hl-sr .hl-muhur::before{inset:3px}.hl-sr .hl-muhur .hl-ik{display:none}.hl-sr .hl-muhur-logo{box-shadow:0 0 0 2px var(--r)}.hl-sr .hl-muhur b{font-size:11px}.hl-sr .hl-muhur b small{font-size:7.5px;margin-top:1px}.hl-sr .hl-belgeler li>span:last-child{font-size:10.5px;line-height:1.2}}
+.hl-sr .hl-no{display:none}@media(max-width:600px){.hl-sr .hl-muhur b small{display:none}.hl-sr .hl-muhur{width:48px!important;height:48px!important}.hl-sr .hl-muhur b{font-size:12px!important}.hl-sr .hl-no{display:block;font-style:normal;font-weight:700;font-size:11.5px;color:#fff;margin-bottom:1px}.hl-sr .hl-belgeler li>span:last-child{font-size:11.5px!important}}
+.hl-sr .hl-belgeler li>span:last-child{overflow-wrap:anywhere;-webkit-hyphens:auto;hyphens:auto}</style>
+<div class="hl-ic">
+  <div class="hl-ust">
+    <div>
+      <span class="hl-etiket">Producción certificada</span>
+      <h2 id="hl-sr-baslik">Exportamos a todos los países</h2>
+      <p class="hl-giris">Gracias a nuestras certificaciones internacionales de calidad, seguridad alimentaria y medio ambiente, podemos enviar nuestros productos a cualquier país.</p>
+      </div>
+      <ul class="hl-maddeler">
+        <li>Producción con certificación ISO en gestión de la calidad, seguridad alimentaria y gestión ambiental</li>
+        <li>Fragancias con certificación IFRA y fichas de datos de seguridad (MSDS) disponibles</li>
+      </ul>
+    <div class="hl-harita" aria-hidden="true">
+      <img src="gorseller/dunya.webp" alt="" width="1440" height="536" loading="lazy" decoding="async">
+      <svg viewBox="0 0 1440 536" preserveAspectRatio="xMidYMid meet"><g fill="none" stroke="#e8fbe1" stroke-opacity=".55" stroke-width="1.1" stroke-linecap="round"><path d="M851 152 Q634 20 417 130"><title>Canadá</title></path><path d="M851 152 Q632 31 412 156"><title>Estados Unidos</title></path><path d="M851 152 Q790 99 729 117"><title>Francia</title></path><path d="M851 152 Q794 96 737 109"><title>Bélgica</title></path><path d="M851 152 Q818 115 786 119"><title>Austria</title></path><path d="M851 152 Q785 90 720 106"><title>Reino Unido</title></path><path d="M851 152 Q826 128 802 133"><title>Serbia</title></path><path d="M851 152 Q832 136 813 141"><title>Bulgaria</title></path><path d="M851 152 Q833 146 815 160"><title>Grecia</title></path><path d="M851 152 Q889 155 926 211"><title>Catar</title></path><path d="M851 152 Q881 152 912 194"><title>Kuwait</title></path><path d="M851 152 Q874 150 897 179"><title>Irak</title></path><path d="M851 152 Q807 79 763 72"><title>Noruega</title></path><path d="M851 152 Q852 156 853 171"><title>Chipre del Norte</title></path><path d="M851 152 Q875 135 899 145"><title>Georgia</title></path><path d="M851 152 Q888 139 926 169"><title>Irán</title></path><path d="M851 152 Q861 102 870 89"><title>Rusia</title></path><path d="M851 152 Q924 108 997 147"><title>Uzbekistán</title></path><path d="M851 152 Q902 127 954 160"><title>Turkmenistán</title></path><path d="M851 152 Q885 132 920 150"><title>Azerbaiyán</title></path><path d="M851 152 Q835 90 819 74"><title>Estonia</title></path><path d="M851 152 Q834 97 816 84"><title>Letonia</title></path><path d="M851 152 Q848 161 845 192"><title>Egipto</title></path><path d="M851 152 Q824 120 796 122"><title>Hungría</title></path><path d="M851 152 Q828 109 804 103"><title>Polonia</title></path></g><g fill="#e8fbe1"><circle cx="417" cy="130" r="2.6"/><circle cx="412" cy="156" r="2.6"/><circle cx="729" cy="117" r="2.6"/><circle cx="737" cy="109" r="2.6"/><circle cx="786" cy="119" r="2.6"/><circle cx="720" cy="106" r="2.6"/><circle cx="802" cy="133" r="2.6"/><circle cx="813" cy="141" r="2.6"/><circle cx="815" cy="160" r="2.6"/><circle cx="926" cy="211" r="2.6"/><circle cx="912" cy="194" r="2.6"/><circle cx="897" cy="179" r="2.6"/><circle cx="763" cy="72" r="2.6"/><circle cx="853" cy="171" r="2.6"/><circle cx="899" cy="145" r="2.6"/><circle cx="926" cy="169" r="2.6"/><circle cx="870" cy="89" r="2.6"/><circle cx="997" cy="147" r="2.6"/><circle cx="954" cy="160" r="2.6"/><circle cx="920" cy="150" r="2.6"/><circle cx="819" cy="74" r="2.6"/><circle cx="816" cy="84" r="2.6"/><circle cx="845" cy="192" r="2.6"/><circle cx="796" cy="122" r="2.6"/><circle cx="804" cy="103" r="2.6"/></g><circle cx="851" cy="152" r="26" fill="#c7f8b7" fill-opacity=".22"/><circle cx="851" cy="152" r="7" fill="#c7f8b7"/></svg>
+    </div>
+  </div>
+  <ul class="hl-belgeler">
+    <li><span class="hl-muhur" style="--r:#3f74ab"><svg class="hl-ik" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="1.6"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19M4.2 7h15.6M4.2 17h15.6"/></g></svg><b>ISO<small>9001:2015</small></b></span><span><em class="hl-no">ISO 9001:2015</em>Gestión de la calidad</span></li>
+    <li><span class="hl-muhur" style="--r:#2f7a4c"><svg class="hl-ik" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="1.6"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19M4.2 7h15.6M4.2 17h15.6"/></g></svg><b>ISO<small>14001:2026</small></b></span><span><em class="hl-no">ISO 14001:2026</em>Gestión ambiental</span></li>
+    <li><span class="hl-muhur" style="--r:#9a6634"><svg class="hl-ik" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="1.6"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19M4.2 7h15.6M4.2 17h15.6"/></g></svg><b>ISO<small>22000:2018</small></b></span><span><em class="hl-no">ISO 22000:2018</em>Seguridad alimentaria</span></li>
+    <li><span class="hl-muhur" style="--r:#a8504a"><svg class="hl-ik" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="1.6"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19M4.2 7h15.6M4.2 17h15.6"/></g></svg><b>ISO<small>45001:2018</small></b></span><span><em class="hl-no">ISO 45001:2018</em>Seguridad y salud en el trabajo</span></li>
+    <li><span class="hl-muhur" style="--r:#6a58a0"><svg class="hl-ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 3v6c0 5.2-3.4 9.3-8 11-4.6-1.7-8-5.8-8-11V5z" fill="none" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"/><path d="M8 12l3 3 5-6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><b>GMP</b></span><span>Buenas prácticas de fabricación</span></li>
+    <li><span class="hl-muhur" style="--r:#4f6f8f"><svg class="hl-ce" viewBox="0 0 280 200" role="img" aria-label="Marcado CE"><path fill="#fff" d="M110 200v-41a59 59 0 0 1 0-118V0a100 100 0 0 0 0 200z"/><path fill="#fff" d="M270 200v-41a59 59 0 0 1-57.4-48H270V91h-57.4A59 59 0 0 1 270 41V0a100 100 0 0 0 0 200z"/></svg></span><span>Marcado de conformidad europea</span></li>
+    <li><span class="hl-muhur hl-muhur-logo" style="--r:#c27a9e"><img src="gorseller/ifra-logo.png" alt="Logotipo de IFRA" width="240" height="240" loading="lazy" decoding="async"></span><span>Conformidad con las normas de fragancias</span></li>
+    <li><span class="hl-muhur" style="--r:#2e7878"><svg class="hl-ik" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"><path d="M6 2.5h8l4.5 4.5v14.5H6z"/><path d="M14 2.5V7h4.5"/></g><path d="M12 10.5c-1.7 2.2-2.6 3.6-2.6 4.8a2.6 2.6 0 0 0 5.2 0c0-1.2-.9-2.6-2.6-4.8z" fill="#fff"/></svg><b>MSDS</b></span><span>Ficha de datos de seguridad</span></li>
+  </ul>
+  <div class="hl-cevre">
+    <div class="hl-cevre-bas">
+      <h3>Valioso incluso después de usarlo</h3>
+      <p>Tanto el envase como la toalla que contiene son reciclables. Nuestra producción está certificada según el sistema de gestión ambiental ISO 14001.</p>
+      <span class="hl-gd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 19H4.5a1.5 1.5 0 01-1.3-2.25l3.1-5.4"/><path d="M11 19h8.5a1.5 1.5 0 001.3-2.25l-1.6-2.75"/><path d="M14 16l-3 3 3 3"/><path d="M8.6 7.6l1.3-2.3a1.5 1.5 0 012.6 0l3.4 5.9"/><path d="M4 11.2l2.3-.2.9 2.2"/><path d="M15.6 12.6l.3-2.4 2.3.6"/></svg>Reciclable</span>
+    </div>
+    <div class="hl-cevre-oge"><img src="gorseller/paket.webp" alt="Toalla húmeda HijyenLab en envase de OPP monomaterial" width="641" height="324" loading="lazy"><small>Envase</small><b>OPP monomaterial, envasado individual</b></div>
+    <div class="hl-cevre-oge"><img src="gorseller/havlu.webp" alt="Toalla húmeda de tejido no tejido enrollada" width="641" height="324" loading="lazy"><small>Toalla</small><b>No tejido de 60 g/m² con napa cruzada</b></div>
+  </div>
+</div>
+</section>

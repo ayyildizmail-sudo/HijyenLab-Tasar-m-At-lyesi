@@ -287,5 +287,53 @@ YENİ BÖLÜM SIRASI (menünün altından itibaren, yukarıdan aşağıya):
    h. İngilizce sayfada alttaki tema alt bilgisini de 11d'deki gibi gizleyin; hijyenlab-iletisim-bolumu.html
       kendi alt bilgisini içerir.
 
-Diğer diller (RO, RU, DE, FR, ES, AR)
-   İngilizce hazır (16. adım). Diğer dillerin çevirileri ayrıca gönderilecek; o zamana kadar o dil sayfalarında eski bölüm kalır.
+17) DİĞER DİLLER: DE, FR, ES, RU, RO, AR (mevcut) ve EL, BG (yeni)
+
+   Her dilin dosyaları paketteki kendi klasöründe: de, fr, es, ru, ro, ar, el, bg. Görseller Türkçe sayfayla
+   ortak; her dile özel 10 paket görseli (adı "de-", "fr-" … ile başlayan) gorseller/ klasöründe, 0. adımdaki
+   yükleme ile birlikte gider.
+   a. Her dil için 16. adımı aynen uygulayın; "en" yerine o dilin klasörünü ve adresini kullanın
+      (ör. hijyenlab.com/de/ için de/hijyenlab-urunler-bolumu.html).
+   b. Menü kimlikleri canlı sitedeki o dilin menüsüyle aynı bırakıldı:
+        DE, FR, ES, AR, EL, BG: id="product", "references", "certificates", "contact"
+        RU, RO: Türkçe kimlikler (urunler, referanslar, sertifikalar, iletisim)
+   c. Gizlilik metni: her dilde KVKK sayfasının çevirisini açın, kalıcı bağlantı privacy-notice
+      (ör. https://www.hijyenlab.com/de/privacy-notice/). İçine o klasördeki hijyenlab-privacy-notice.html
+      içeriğini yapıştırın. Formdaki onay kutusu bu adrese bağlanıyor. Hukukçu kontrolü önerilir.
+   d. Form: WPForms formunun her dile çevirisini WPML ile yapın; alan adları o dilin
+      hijyenlab-iletisim-bolumu.html dosyasındaki önizleme formuyla aynı olsun.
+   e. YENİ DİLLER (Yunanca, Bulgarca): WPML > Diller bölümünden Yunanca (el) ve Bulgarca (bg) dillerini
+      ekleyin; dil seçicide görünsünler. Bu dillerde ana sayfa dışında sayfa yoksa menüde yalnızca ana sayfa
+      bölümleri (Ürünler, Referanslar, Sertifikalar, İletişim) kalsın.
+   f. ARAPÇA: sayfa WPML ile sağdan sola (RTL) açılır. Bölüm dosyalarında [dir=rtl] için gerekli düzeltmeler
+      hazır; ek bir şey yapmayın. Sayfayı telefonda ve bilgisayarda bir kez kontrol edin.
+   g. YAZI TİPİ: Blinker yazı tipinde Kiril (RU, BG), Yunan (EL) ve Arap (AR) harfleri yok; bu dillerde
+      tarayıcı sistem yazı tipini (Arial/Helvetica) kullanır, bu normaldir. İsterseniz bu dillerde tema
+      ayarından "Noto Sans" (Arapça için "Noto Sans Arabic") eklenebilir.
+   h. Yoast (her dilin ana sayfası; sosyal başlık ve açıklama da aynı):
+        DE  Başlık:   Feuchttücher mit Logo, heiße & kalte Tücher | HijyenLab
+            Açıklama: Feuchte Rolltücher, Erfrischungstücher und Oshibori mit Logo für Hotels & Restaurants. Heiß oder kalt. Gratis-Muster, Entwurf in 2 Std. Weltweiter Export.
+        FR  Başlık:   Serviettes humides logotées, chaudes et froides | HijyenLab
+            Açıklama: Serviettes humides, lingettes et Oshibori logotés pour hôtels et restaurants. Chaud ou froid. Échantillons gratuits, maquette en 2 h, export mondial.
+        ES  Başlık:   Toallas húmedas con logotipo y toallas calientes | HijyenLab
+            Açıklama: Toallas húmedas en rollo, toallitas y Oshibori con logo para hoteles y restaurantes, frías o calientes. Muestras gratis, diseño en 2 horas, envío mundial.
+        RU  Başlık:   Влажные полотенца с логотипом: горячие, холодные | HijyenLab
+            Açıklama: Рулонные влажные полотенца, салфетки и Oshibori с логотипом для отелей и ресторанов. Горячая и холодная подача. Бесплатные образцы, макет за 2 часа.
+        RO  Başlık:   Șervețele umede personalizate, calde și reci | HijyenLab
+            Açıklama: Șervețele umede rulou și Oshibori cu logo pentru hoteluri și restaurante. Servire caldă sau rece. Mostre gratuite, design în 2 ore. Export mondial.
+        AR  Başlık:   مناشف مبللة بشعاركم، مناشف ساخنة وباردة | HijyenLab
+            Açıklama: مناشف مبللة ملفوفة ومناديل مبللة و Oshibori بشعاركم للفنادق والمطاعم. تقديم ساخن أو بارد. عينات مجانية وتصميم خلال ساعتين. تصدير لجميع دول العالم.
+        EL  Başlık:   Υγρές πετσέτες με λογότυπο, ζεστές & κρύες | HijyenLab
+            Açıklama: Υγρές πετσέτες ρολό, υγρά μαντηλάκια και Oshibori με λογότυπο για ξενοδοχεία κι εστιατόρια. Ζεστές ή κρύες. Δωρεάν δείγματα, σχέδιο σε 2 ώρες, εξαγωγές.
+        BG  Başlık:   Мокри кърпи с лого, топли и студени кърпи | HijyenLab
+            Açıklama: Навити мокри кърпи, мокри кърпички и Oshibori с лого за хотели и ресторанти. Топли или студени. Безплатни мостри, дизайн до 2 часа. Износ по света.
+   i. Her dilde alttaki tema alt bilgisini 11d'deki gibi gizleyin; iletişim bölümü kendi alt bilgisini içerir.
+   j. Tasarım Atölyesi şimdilik yalnızca Türkçe; diğer dillerde atölye yerine "logonuzu WhatsApp'tan ya da
+      e-postayla gönderin" bölümü var (16d ile aynı).
+   k. TELEFON YALNIZCA ALT BİLGİDE: Türkçe dışındaki bütün dillerde telefon numarası yalnızca en alttaki alt
+      bilgide yer alır. Açılışta WhatsApp (solda) ve e-posta (sağda), telefondaki sabit alt şeritte e-posta
+      düğmesi var; bütün e-posta bağlantıları info@hijyenlab.com'a gider. Bu dillerde temanın üst menüsündeki
+      "Hemen Ara" / telefon düğmesini ve 15c'deki menü telefon bağlantısını gizleyin (WPML ile dil bazında).
+   l. REFERANSLAR VE AÇILIŞ (Türkçe dışı): referanslarda yalnızca uluslararası markalar ile Avrupa Parlamentosu,
+      İstanbul Büyükşehir Belediyesi ve İstanbul Valiliği (o dildeki adıyla) görünür. Açılışın "resmi kurumlar"
+      sekmesinde de bu üç kurum ve BOTAŞ, oteller sekmesinde Rixos yerine Hilton paketi var. Görseller hazır.

@@ -1,0 +1,54 @@
+<!-- HijyenLab · Tasarım Atölyesi bölümü
+     Çevre bölümü ile İletişim bölümünün ARASINA, Elementor "HTML" bileşeni olarak eklenecek.
+     Üstte kısa başlık, altında atölyenin kendisi (uygulama kodu) yer alır. -->
+<section class="hl-at" id="tasarim-atolyesi" aria-labelledby="hl-at-b">
+<style>
+.hl-at{--lac:#29537b;--yesil:#c7f8b7;font-family:Blinker,Helvetica,Arial,sans-serif;color:#2c3640;background:linear-gradient(180deg,#eef4fa,#f7fafc 60%);padding:64px 20px 72px;position:relative;z-index:2}
+.hl-at *{box-sizing:border-box}
+.hl-at .hl-ic{max-width:1180px;margin:0 auto}
+.hl-at .hl-bas{text-align:center;max-width:900px;margin:0 auto 26px}
+.hl-at .hl-etiket{display:inline-block;background:var(--yesil);color:#1f3f1f;font-weight:700;font-size:15px;border-radius:999px;padding:5px 14px;margin-bottom:12px}
+.hl-at h2{font-family:Blinker,Helvetica,Arial,sans-serif;font-size:46px;line-height:1.05;font-weight:700;color:var(--lac);margin:0 0 12px}
+.hl-at .hl-giris{font-size:20px;line-height:1.5;margin:0}
+.hl-at .hl-adim{list-style:none;margin:20px 0 0;padding:0;display:flex;justify-content:center;flex-wrap:wrap;gap:8px 26px;counter-reset:a;font-size:17px}
+.hl-at .hl-adim li{display:flex;align-items:center;gap:10px}
+.hl-at .hl-adim li::before{counter-increment:a;content:counter(a);width:28px;height:28px;border-radius:50%;background:var(--lac);color:#fff;font-weight:700;font-size:14px;display:grid;place-items:center;flex:none}
+.hl-at .hl-uygulama{scroll-margin-top:90px;background:#fff;border-radius:22px;box-shadow:0 20px 50px rgba(41,83,123,.10);overflow:hidden}
+.hl-at .hl-baslat{all:unset;box-sizing:border-box;cursor:pointer;width:100%;min-height:360px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:30px 20px;background:linear-gradient(160deg,#f4f8fc,#e6eef7);font-family:Blinker,Helvetica,Arial,sans-serif}
+.hl-at .hl-baslat-i{width:68px;height:68px;border-radius:50%;background:#c7f8b7;color:#1f3f5e;display:grid;place-items:center;font-size:24px;border:1px solid #a6e894;padding-left:4px;box-sizing:border-box}
+.hl-at .hl-baslat b{font-size:24px;color:#29537b}
+.hl-at .hl-baslat small{font-size:16px;color:#5f6b76}
+.hl-at .hl-baslat:hover .hl-baslat-i,.hl-at .hl-baslat:focus-visible .hl-baslat-i{background:#b3f09e}
+.hl-at .hl-baslat:focus-visible{outline:3px solid #29537b;outline-offset:-3px}
+.hl-at .hl-cerceve{display:block;width:100%;height:100vh;min-height:640px;border:0}
+.hl-at .hl-ayri{margin:12px 0 0;text-align:center;font-size:15px}
+.hl-at .hl-ayri a{color:#29537b;font-weight:700;text-decoration:none}
+.hl-at .hl-ayri a:hover{text-decoration:underline}
+.hl-at .hl-guv{margin:18px auto 0;max-width:640px;font-size:16.5px;line-height:1.45;font-weight:700;color:#1f3f5e;text-align:center}
+.hl-at .hl-logo-yok{margin:0 0 14px;text-align:center;font-size:15px;color:#5f6b76}
+.hl-at .hl-logo-yok a{color:#1a9e4b;font-weight:700;text-decoration:none}
+.hl-at .hl-logo-yok a:hover{text-decoration:underline}
+.hl-at .hl-onay2{margin:0 0 6px;text-align:center;font-size:15px;color:#1f3f5e}
+.hl-at .hl-risk{margin:0 0 6px;text-align:center;font-size:15px;font-weight:700;color:#2f7a3a}
+.hl-at .hl-sure{margin:14px auto 0;font-size:16px;color:#5f6b76;text-align:center}
+@media(max-width:560px){.hl-at .hl-cerceve{height:85vh;min-height:520px}.hl-at .hl-baslat{min-height:260px}.hl-at .hl-baslat b{font-size:20px}.hl-at .hl-sure{font-size:15px}.hl-at .hl-guv{font-size:14.5px}.hl-at{padding:44px 12px 52px}.hl-at h2{font-size:32px}.hl-at .hl-giris{font-size:17px}.hl-at .hl-adim{font-size:13.5px;flex-wrap:nowrap;gap:6px 12px;margin-top:14px}.hl-at .hl-bas{margin-bottom:16px}.hl-at .hl-giris{display:none}.hl-at .hl-guv{font-size:14px;margin-top:12px}.hl-at .hl-sure{font-size:13.5px;margin-top:8px}.hl-at .hl-risk,.hl-at .hl-logo-yok,.hl-at .hl-onay2{font-size:13.5px}.hl-at .hl-uygulama{border-radius:16px}}
+.hl-at .hl-cerceve[hidden]{display:none!important}.hl-at .hl-tik{list-style:none;margin:18px auto 6px;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;font-size:16px;font-weight:700;color:#1f3f5e}.hl-at .hl-tik li::before{content:"✓";color:#2c9a52;margin-right:6px}.hl-at .hl-yardim{margin:14px 0 0;text-align:center;font-size:16px;color:#383838}.hl-at .hl-yardim a{color:#0f7a3e;font-weight:700;text-decoration:none;display:inline-block;padding:12px 0;margin:-12px 0}.hl-at .hl-yardim a:hover{text-decoration:underline}.hl-at .hl-ayri a{display:inline-block;padding:12px 0;margin:-12px 0}@media(max-width:560px){.hl-at .hl-tik{font-size:15px;gap:4px 14px}.hl-at .hl-yardim{font-size:15px}}
+[dir=rtl] .hl-at .hl-tik li::before{margin-right:0;margin-left:6px}</style>
+<div class="hl-ic">
+  <div class="hl-bas">
+    <span class="hl-etiket">التصميم وعرض السعر</span>
+    <h2 id="hl-at-b">أرسلوا شعاركم،<br>واحصلوا على التصميم وعرض السعر</h2>
+    <p class="hl-giris">أخبرونا بالمنتج والكمية وأرسلوا شعاركم، وسنرسل إليكم تصميم عبوتكم وعرض السعر.</p>
+    <ol class="hl-adim"><li>اختاروا منتجكم</li><li>أرسلوا شعاركم</li><li>احصلوا على التصميم وعرض السعر</li></ol>
+    <p class="hl-guv">نُعِدّ تصميم عبوتكم بشعاركم خلال ساعتين كحدّ أقصى ومجانًا. والعينات مجانية أيضًا، ولا نبدأ الطباعة أبدًا قبل موافقتكم.</p>
+    <p class="hl-sure">مدة الإنتاج: نحو 25 يومًا بعد اعتماد التصميم · نحو 20 يومًا عند إعادة الطلب · لا تشمل مدة الشحن الدولي</p>
+  </div>
+  <!-- WEBMASTER (AR): Tasarım Atölyesi bu dilde hazır olana kadar bu bölüm WhatsApp ve e-posta ile logo gönderme yolunu gösterir. -->
+  <ul class="hl-tik"><li>دون تسجيل</li><li>مجانًا</li><li>دون أي التزام</li><li>تعديلات مجانية حتى موافقتكم</li></ul>
+  <p class="hl-onay2">يراجع مصممنا كل شعار قبل الطباعة.</p>
+  <div class="hl-uygulama" id="hl-atolye-uygulama">
+    <a class="hl-baslat" href="https://wa.me/905425699869?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%D8%8C%20%D8%A3%D8%B1%D8%B3%D9%84%20%D8%A5%D9%84%D9%8A%D9%83%D9%85%20%D8%B4%D8%B9%D8%A7%D8%B1%D9%8A%20%D9%88%D8%A3%D9%88%D8%AF%D9%91%20%D8%A7%D9%84%D8%AD%D8%B5%D9%88%D9%84%20%D8%B9%D9%84%D9%89%20%D8%AA%D8%B5%D9%85%D9%8A%D9%85%20%D9%84%D9%84%D8%B9%D8%A8%D9%88%D8%A9%20%D9%88%D8%B9%D8%B1%D8%B6%20%D8%B3%D8%B9%D8%B1.%20%D8%A7%D9%84%D9%85%D9%86%D8%AA%D8%AC%3A%20%20%7C%20%D8%A7%D9%84%D9%83%D9%85%D9%8A%D8%A9%3A%20" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><span class="hl-baslat-i" aria-hidden="true">▶</span><b>أرسلوا شعاركم عبر WhatsApp</b><small>التصميم وعرض السعر خلال ساعتين</small></a>
+  </div>
+  <p class="hl-yardim">تفضّلون البريد الإلكتروني؟ <a href="mailto:info@hijyenlab.com?subject=%D8%B4%D8%B9%D8%A7%D8%B1%20%D9%84%D8%A5%D8%B9%D8%AF%D8%A7%D8%AF%20%D8%A7%D9%84%D8%AA%D8%B5%D9%85%D9%8A%D9%85%20%D9%88%D8%B9%D8%B1%D8%B6%20%D8%A7%D9%84%D8%B3%D8%B9%D8%B1">أرسلوا شعاركم إلى info@hijyenlab.com ←</a></p>
+</div>
+</section>

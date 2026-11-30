@@ -1,0 +1,96 @@
+<!-- HijyenLab · Sıcak ya da serin servis bölümü
+     Mevcut sıcak/soğuk kullanım slaytının (Slider Revolution) YERİNE, Elementor "HTML" bileşeni olarak eklenmek üzere hazırlandı. -->
+<section class="hl-ss2" id="sicak-soguk" aria-labelledby="hl-ss2-baslik" data-mod="sicak">
+<style>
+.hl-ss2{--lac:#29537b;--sic:#e8692c;--ser:#2f86c9;--ana:var(--sic);--zemin1:#fff6ee;--zemin2:#ffe4cf;font-family:Blinker,Helvetica,Arial,sans-serif;color:#2c3640;background:radial-gradient(120% 90% at 70% 40%,var(--zemin2),var(--zemin1) 60%);padding:76px 20px 70px;overflow:hidden;transition:background .6s}
+.hl-ss2[data-mod="serin"]{--ana:var(--ser);--zemin1:#f2f8fd;--zemin2:#d7ebfa}
+.hl-ss2 *{box-sizing:border-box}
+.hl-ss2 .hl-ic{max-width:1180px;margin:0 auto}
+.hl-ss2 .hl-ust{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:30px;align-items:center}
+.hl-ss2 .hl-etiket{display:inline-block;font-weight:700;font-size:17px;color:var(--ana);transition:color .6s;margin-bottom:10px}
+.hl-ss2 h2{font-family:Blinker,Helvetica,Arial,sans-serif;font-size:56px;line-height:1.02;font-weight:700;color:var(--lac);margin:0 0 16px}
+.hl-ss2 h2 small{display:block;font-size:17px;line-height:1.3;font-weight:700;letter-spacing:0;color:var(--ana);transition:color .6s;margin-bottom:12px}.hl-ss2 h2 span{color:var(--ana);transition:color .6s}
+.hl-ss2 .hl-giris{font-size:21px;line-height:1.5;margin:0 0 26px;max-width:470px}
+.hl-ss2 .hl-sec{display:inline-grid;grid-template-columns:1fr 1fr;background:#fff;border-radius:999px;padding:6px;box-shadow:0 10px 30px rgba(60,40,20,.10);position:relative}
+.hl-ss2 .hl-sec::before{content:"";position:absolute;top:6px;bottom:6px;left:6px;width:calc(50% - 6px);border-radius:999px;background:var(--ana);transition:transform .45s cubic-bezier(.6,.1,.2,1),background .6s}
+.hl-ss2[data-mod="serin"] .hl-sec::before{transform:translateX(100%)}
+.hl-ss2 .hl-sec button{position:relative;border:0;background:none;cursor:pointer;font:700 19px Blinker,Helvetica,Arial,sans-serif;color:#5b6570;padding:13px 26px;display:flex;align-items:center;justify-content:center;gap:9px;border-radius:999px;transition:color .4s}
+.hl-ss2 .hl-sec button[aria-pressed="true"]{color:#fff}
+.hl-ss2 .hl-sec svg{width:22px;height:22px}
+.hl-ss2 .hl-derece{display:flex;align-items:baseline;gap:10px;margin-top:26px}
+.hl-ss2 .hl-derece b{font-size:64px;line-height:1;color:var(--ana);transition:color .6s;font-weight:700}
+.hl-ss2 .hl-derece span{font-size:18px;color:#5b6570;max-width:240px;line-height:1.35}
+.hl-ss2 .hl-sahne{position:relative;aspect-ratio:1.25}
+.hl-ss2 .hl-hale{position:absolute;left:0;right:0;top:8%;bottom:4%;background:radial-gradient(ellipse 50% 46% at 50% 58%,color-mix(in srgb,var(--ana) 34%,transparent),transparent 100%);transition:background .6s}
+.hl-ss2 .hl-rulo{position:absolute;left:4%;right:4%;bottom:10%;width:92%;height:auto}
+.hl-ss2 .hl-buhar{position:absolute;left:27%;bottom:44%;width:34%;opacity:.0;transition:opacity .6s;pointer-events:none}
+.hl-ss2[data-mod="sicak"] .hl-buhar{opacity:.5}
+.hl-ss2 .hl-kar{position:absolute;inset:0;opacity:0;transition:opacity .6s;pointer-events:none}
+.hl-ss2[data-mod="serin"] .hl-kar{opacity:1}
+.hl-ss2 .hl-kar i{position:absolute;color:#8fc3ea;font-style:normal;text-shadow:0 0 10px #fff}
+.hl-ss2 .hl-adimlar{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;counter-reset:a}
+.hl-ss2 .hl-adimlar li{background:rgba(255,255,255,.82);border-radius:22px;padding:22px 22px 24px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;box-shadow:0 8px 24px rgba(60,40,20,.06)}
+.hl-ss2 .hl-adimlar .hl-g{width:76px;height:76px;border-radius:18px;background:#fff;display:grid;place-items:center;overflow:hidden;position:relative}
+.hl-ss2 .hl-adimlar .hl-g img{max-width:88%;max-height:88%}
+.hl-ss2 .hl-adimlar .hl-g svg{width:40px;height:40px;color:var(--ana);transition:color .6s}
+.hl-ss2 .hl-adimlar .hl-g::after{counter-increment:a;content:counter(a);position:absolute;top:4px;left:4px;width:22px;height:22px;border-radius:50%;background:var(--ana);color:#fff;font-size:13px;font-weight:700;display:grid;place-items:center;transition:background .6s}
+.hl-ss2 .hl-adimlar h3{font-family:Blinker,Helvetica,Arial,sans-serif;font-size:21px;font-weight:700;color:var(--lac);margin:0 0 4px}
+.hl-ss2 .hl-adimlar p{margin:0;font-size:16.5px;line-height:1.45;color:#4a5560}
+.hl-ss2 .hl-adimlar a{color:var(--ana);font-weight:700;text-decoration:none;transition:color .6s}
+.hl-ss2 .hl-adimlar a:hover{text-decoration:underline}
+.hl-ss2 .hl-alt{margin:26px 0 0;text-align:center;font-size:16px;color:#6a737c}
+.hl-ss2 .hl-alt b{color:var(--lac);font-weight:700}
+.hl-ss2 [hidden]{display:none!important}
+@media(max-width:960px){.hl-ss2 .hl-ust{grid-template-columns:minmax(0,1fr)}.hl-ss2 .hl-sahne{order:-1;max-width:620px;margin:0 auto;width:100%}.hl-ss2 h2{font-size:42px}.hl-ss2 .hl-adimlar{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.hl-ss2{padding:48px 16px 52px}.hl-ss2 h2{font-size:34px}.hl-ss2 .hl-giris{font-size:18px}.hl-ss2 .hl-derece b{font-size:48px}.hl-ss2 .hl-sec button{padding:12px 18px;font-size:17px}.hl-ss2 .hl-sahne{aspect-ratio:1.7}.hl-ss2 .hl-derece{margin-top:18px}.hl-ss2 .hl-adimlar{gap:10px;margin-top:20px}.hl-ss2 .hl-adimlar li{padding:14px 16px;gap:14px;border-radius:18px}.hl-ss2 .hl-adimlar .hl-g{width:58px;height:58px}.hl-ss2 .hl-adimlar .hl-g svg{width:32px;height:32px}.hl-ss2 .hl-adimlar h3{font-size:19px}.hl-ss2 .hl-adimlar p{font-size:15.5px}.hl-ss2 .hl-alt{font-size:15px;margin-top:18px}}
+@media(prefers-reduced-motion:reduce){.hl-ss2,.hl-ss2 *{transition:none!important}}
+.hl-ss2 .hl-adimlar a{display:inline-block;padding:13px 0;margin:-13px 0}
+</style>
+<div class="hl-ic">
+  <div class="hl-ust">
+    <div>
+      <h2 id="hl-ss2-baslik"><small>Serviette chaude ou serviette froide</small>Une serviette,<br><span>deux façons d’accueillir.</span></h2>
+      <p class="hl-giris">En hiver, une serviette chaude qui réchauffe les mains ; en été, une serviette fraîche qui revigore : proposez le même produit selon la saison.</p>
+      <div class="hl-sec" role="group" aria-label="Mode de service">
+        <button type="button" data-v="sicak" aria-pressed="true"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><circle cx="18" cy="18" r="6.5" fill="currentColor"/><path d="M18 3v4M18 29v4M3 18h4M29 18h4M7.4 7.4l2.8 2.8M25.8 25.8l2.8 2.8M7.4 28.6l2.8-2.8M25.8 10.2l2.8-2.8"/></svg>Chaud</button>
+        <button type="button" data-v="serin" aria-pressed="false"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M18 3v30M5 10.5l26 15M5 25.5l26-15M14 5.5l4 3.5 4-3.5M14 30.5l4-3.5 4 3.5"/></svg>Froid</button>
+      </div>
+      <div class="hl-derece" data-p="sicak"><b>80°C</b><span>Reste chaude dans notre chauffe-serviettes, dans son sachet</span></div>
+      <div class="hl-derece" data-p="serin" hidden><b>+4°C</b><span>Reste fraîche au réfrigérateur, dans son sachet</span></div>
+    </div>
+    <div class="hl-sahne" aria-hidden="true">
+      <div class="hl-hale"></div>
+      <img class="hl-buhar" src="gorseller/buhar.png" alt="" width="360" height="434" loading="lazy" decoding="async">
+      <div class="hl-kar"><i style="left:14%;top:16%;font-size:28px">❄</i><i style="left:78%;top:12%;font-size:22px">❄</i><i style="left:86%;top:46%;font-size:30px">❄</i><i style="left:8%;top:52%;font-size:20px">❄</i><i style="left:46%;top:6%;font-size:18px">❄</i><i style="left:64%;top:30%;font-size:16px">❄</i></div>
+      <img class="hl-rulo" src="gorseller/rulolar.png" alt="Sachets de serviettes humides en rouleau personnalisés, servis chauds ou froids" width="2000" height="824" loading="lazy" decoding="async">
+    </div>
+  </div>
+
+  <ol class="hl-adimlar" data-p="sicak">
+    <li><span class="hl-g"><img src="gorseller/isitici.jpg" alt="Chauffe-serviettes BM41" width="420" height="330"></span><div><h3>Placez-les dans le chauffe-serviettes</h3><p>Disposez les sachets fermés dans le chauffe-serviettes. <a href="#hl-isitici">Découvrir le chauffe-serviettes</a></p></div></li>
+    <li><span class="hl-g"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6v18"/><circle cx="20" cy="29" r="6" fill="currentColor"/><path d="M15 9.5a5 5 0 0110 0V23"/></svg></span><div><h3>Prêtes à 80 °C</h3><p>Pas de chauffe-serviettes ? Une dizaine de secondes au micro-ondes, à environ 100 °C, suffit.</p></div></li>
+    <li><span class="hl-g"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 24c4 0 6-2 9-2h6a2.5 2.5 0 010 5h-5"/><path d="M8 32h16l9-7a2.5 2.5 0 00-3.4-3.6L24 25"/><path d="M17 8c-1.5 2 1.5 3 0 5M22 6c-1.5 2 1.5 3 0 5M27 8c-1.5 2 1.5 3 0 5"/></svg></span><div><h3>Servez vos clients</h3><p>Avant ou après le repas, votre client ouvre le sachet et découvre une serviette bien chaude.</p></div></li>
+  </ol>
+  <ol class="hl-adimlar" data-p="serin" hidden>
+    <li><span class="hl-g"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Réfrigérateur"><rect x="10" y="4" width="20" height="32" rx="3.5"/><path d="M10 15h20"/><path d="M14.5 8.5v3M14.5 19v5"/></svg></span><div><h3>Placez-les au réfrigérateur</h3><p>Conservez les sachets fermés au réfrigérateur.</p></div></li>
+    <li><span class="hl-g"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6v18"/><circle cx="20" cy="29" r="6"/><path d="M15 9.5a5 5 0 0110 0V23"/></svg></span><div><h3>Restent fraîches à +4 °C</h3><p>Gardez-les aussi longtemps que vous le souhaitez : elles sont toujours prêtes à servir.</p></div></li>
+    <li><span class="hl-g"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 24c4 0 6-2 9-2h6a2.5 2.5 0 010 5h-5"/><path d="M8 32h16l9-7a2.5 2.5 0 00-3.4-3.6L24 25"/><path d="M20 6v8M16 8l8 4M24 8l-8 4"/></svg></span><div><h3>Servez vos clients</h3><p>Par forte chaleur surtout, une serviette fraîche apporte à vos clients une sensation de fraîcheur immédiate.</p></div></li>
+  </ol>
+
+  <p class="hl-alt">Les serviettes en rouleau, les serviettes pliées et les Oshibori se servent chaudes ou froides · Le service chaud est déconseillé pour les lingettes · <b>Humide comme au premier jour pendant 2 ans</b></p>
+</div>
+<script>
+(function(){var k=document.currentScript.closest('.hl-ss2');if(!k)return;
+var bt=k.querySelectorAll('.hl-sec button'),ps=k.querySelectorAll('[data-p]'),t=null,gorunur=false,elle=false,n=0;
+function sec(v){k.setAttribute('data-mod',v);for(var i=0;i<bt.length;i++)bt[i].setAttribute('aria-pressed',bt[i].getAttribute('data-v')===v?'true':'false');for(var j=0;j<ps.length;j++)ps[j].hidden=ps[j].getAttribute('data-p')!==v;}
+function dur(){if(t){clearInterval(t);t=null;}}
+function bas(){dur();if(elle||!gorunur||document.hidden)return;t=setInterval(function(){sec(k.getAttribute('data-mod')==='sicak'?'serin':'sicak');if(++n>=4){elle=true;dur();}},5000);}
+for(var i=0;i<bt.length;i++)bt[i].addEventListener('click',function(){elle=true;dur();sec(this.getAttribute('data-v'));});
+// Mevsime göre ilk görünüm: 15 Nisan–14 Eylül arası önce Serin, 15 Eylül–14 Nisan arası önce Sıcak (ziyaretçinin tarihine göre)
+var g=new Date(),ag=(g.getMonth()+1)*100+g.getDate();sec(ag>=415&&ag<915?'serin':'sicak');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+if('IntersectionObserver' in window){new IntersectionObserver(function(e){gorunur=e[0].isIntersecting;bas();},{threshold:.35}).observe(k);}
+document.addEventListener('visibilitychange',bas);
+})();
+</script>
+</section>

@@ -1,0 +1,207 @@
+<!-- HijyenLab · Products section (ES) (görseller: teslim paketindeki gorseller/ klasörü /wp-content/uploads/hijyenlab-ana-sayfa/ adresine yüklenir; küçük olanlar dosyanın içindedir) -->
+<section class="hl-urunler" id="product" aria-labelledby="hl-urunler-baslik">
+<style>
+.hl-urunler{--hl-lacivert:#29537b;--hl-koyu:#1f3f5e;--hl-zemin:#f4f7fa;--hl-cizgi:#dde5ec;--hl-yazi:#383838;--hl-gri:#5f6b76;font-family:Blinker,Helvetica,Arial,sans-serif;color:var(--hl-yazi);padding:72px 20px 80px;background:#fff}
+.hl-urunler *{box-sizing:border-box}
+.hl-urunler .hl-ic{max-width:1140px;margin:0 auto}
+.hl-urunler h2{font-family:Blinker,Helvetica,Arial,sans-serif;font-size:42px;line-height:1.1;font-weight:700;color:var(--hl-lacivert);margin:0 0 12px;text-align:center}
+.hl-urunler .hl-giris{font-size:20px;line-height:1.5;color:var(--hl-gri);text-align:center;max-width:720px;margin:0 auto 44px}
+.hl-urunler .hl-izgara{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.hl-urunler .hl-kart{background:var(--hl-zemin);border:1px solid var(--hl-cizgi);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.hl-urunler .hl-kart.hl-genis{grid-column:1/-1;flex-direction:row}
+.hl-urunler .hl-gorsel{background:#fff;display:flex;align-items:center;justify-content:center;padding:18px;height:220px}
+.hl-urunler .hl-genis .hl-gorsel{height:auto;flex:1 1 52%}
+.hl-urunler .hl-gorsel img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+.hl-urunler .hl-izgara .hl-gorsel{height:auto;padding:12px}
+.hl-urunler .hl-izgara .hl-gorsel img{width:100%;max-width:440px;height:auto;max-height:none}
+.hl-urunler .hl-govde{padding:22px 24px 26px;display:flex;flex-direction:column;gap:12px;flex:1}
+.hl-urunler .hl-genis .hl-govde{flex:1 1 48%}
+.hl-urunler h3{font-family:Blinker,Helvetica,Arial,sans-serif;font-size:26px;line-height:1.15;font-weight:700;color:var(--hl-lacivert);margin:0}
+.hl-urunler p{font-size:17px;line-height:1.5;margin:0}
+.hl-urunler .hl-olculer{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.hl-urunler .hl-olculer li{background:#fff;border:1.5px solid var(--hl-lacivert);color:var(--hl-lacivert);border-radius:999px;padding:5px 14px;font-size:17px;font-weight:700;white-space:nowrap}
+.hl-urunler .hl-olculer li.hl-gorselli{background:var(--hl-lacivert);color:#fff}
+.hl-urunler .hl-ozellik{margin:0;padding:0;list-style:none;display:grid;gap:6px;font-size:16px;color:var(--hl-gri)}
+.hl-urunler .hl-ozellik li{padding-left:22px;position:relative;line-height:1.4}
+.hl-urunler .hl-ozellik li::before{content:"";position:absolute;left:2px;top:7px;width:9px;height:9px;border-radius:50%;background:var(--hl-lacivert)}
+.hl-urunler .hl-not{font-size:14px;color:var(--hl-gri)}
+.hl-urunler .hl-gorsel{position:relative}
+.hl-urunler .hl-olcu{font-size:17px;color:var(--hl-koyu)}
+.hl-urunler .hl-olcu b{font-weight:700}
+.hl-urunler .hl-olcu small{font-size:14px;color:var(--hl-gri)}
+.hl-urunler .hl-az{font-size:14.5px;font-weight:700;color:var(--hl-lacivert);text-decoration:none;margin-top:-4px}
+.hl-urunler .hl-az:hover{text-decoration:underline}
+.hl-urunler .hl-kart-buton.hl-ikincil{background:#fff;border:2px solid var(--hl-lacivert);color:var(--hl-lacivert)}
+.hl-urunler .hl-kart-buton.hl-ikincil:hover{background:var(--hl-lacivert);color:#fff}
+.hl-urunler #urunler,.hl-urunler{scroll-margin-top:90px}
+.hl-urunler .hl-adet{display:flex;align-items:center;gap:7px;font-size:15.5px;font-weight:700;color:var(--hl-koyu)}
+.hl-urunler .hl-adet svg{width:18px;height:18px;flex:none;color:var(--hl-lacivert)}
+.hl-urunler .hl-teknik{font-size:14px;color:var(--hl-gri)}
+.hl-urunler .hl-teknik summary{cursor:pointer;font-weight:700;color:var(--hl-lacivert);width:max-content}
+.hl-urunler .hl-teknik p{font-size:14px;margin-top:6px}
+.hl-urunler .hl-mrozet{display:inline-block;vertical-align:2px;margin-left:6px;background:#bf4d18;color:#fff;font-size:12px;font-weight:700;line-height:1;padding:5px 12px;clip-path:polygon(100% 0%,94% 10%,100% 20%,94% 30%,100% 40%,94% 50%,100% 60%,94% 70%,100% 80%,94% 90%,100% 100%,0% 100%,6% 90%,0% 80%,6% 70%,0% 60%,6% 50%,0% 40%,6% 30%,0% 20%,6% 10%,0% 0%)}
+.hl-urunler .hl-rozet{position:absolute;top:14px;right:14px;z-index:2;width:104px;height:104px;background:#bf4d18;color:#fff;clip-path:polygon(50.0% 0.0%,54.9% 6.3%,61.1% 1.3%,64.5% 8.5%,71.7% 5.0%,73.4% 12.7%,81.2% 10.9%,81.1% 18.9%,89.1% 18.8%,87.3% 26.6%,95.0% 28.3%,91.5% 35.5%,98.7% 38.9%,93.7% 45.1%,100.0% 50.0%,93.7% 54.9%,98.7% 61.1%,91.5% 64.5%,95.0% 71.7%,87.3% 73.4%,89.1% 81.2%,81.1% 81.1%,81.2% 89.1%,73.4% 87.3%,71.7% 95.0%,64.5% 91.5%,61.1% 98.7%,54.9% 93.7%,50.0% 100.0%,45.1% 93.7%,38.9% 98.7%,35.5% 91.5%,28.3% 95.0%,26.6% 87.3%,18.8% 89.1%,18.9% 81.1%,10.9% 81.2%,12.7% 73.4%,5.0% 71.7%,8.5% 64.5%,1.3% 61.1%,6.3% 54.9%,0.0% 50.0%,6.3% 45.1%,1.3% 38.9%,8.5% 35.5%,5.0% 28.3%,12.7% 26.6%,10.9% 18.8%,18.9% 18.9%,18.8% 10.9%,26.6% 12.7%,28.3% 5.0%,35.5% 8.5%,38.9% 1.3%,45.1% 6.3%);display:grid;place-items:center;text-align:center;transform:rotate(-10deg);filter:drop-shadow(0 4px 8px rgba(0,0,0,.18))}
+.hl-urunler .hl-rozet>span{font-size:12.5px;font-weight:700;line-height:1.1;letter-spacing:.01em}
+.hl-urunler .hl-rozet b{display:block;font-size:19px;margin-top:2px}
+.hl-urunler .hl-etiket{align-self:flex-start;background:#c7f8b7;color:#1f3f1f;border-radius:6px;padding:3px 10px;font-size:14px;font-weight:700}
+.hl-urunler .hl-ozel{margin-top:56px;background:var(--hl-lacivert);border-radius:24px;padding:44px 40px}
+.hl-urunler .hl-ozel-bas{max-width:760px;margin:0 auto 32px;text-align:center}
+.hl-urunler .hl-ozel-baslik{color:#fff;font-size:36px;margin-bottom:12px}
+.hl-urunler .hl-ozel-bas p{color:#dbe6f0;font-size:19px}
+.hl-urunler .hl-ozel-izgara{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.hl-urunler .hl-ozel .hl-kart{background:#fff;border:0}
+.hl-urunler .hl-buyuk .hl-gorsel{height:320px;padding:24px}
+.hl-urunler .hl-kart-buton{margin-top:auto;align-self:flex-start;display:inline-block;font-size:16px;padding:10px 20px;background:#c7f8b7;color:#1f3f5e;border:1px solid #a6e894;font-weight:700;text-decoration:none;border-radius:999px}
+.hl-urunler .hl-kart-buton:hover{background:#b3f09e}
+.hl-urunler .hl-guv{text-align:center;font-size:16.5px;font-weight:700;color:var(--hl-koyu);max-width:640px;line-height:1.45;margin:-30px auto 36px}
+.hl-urunler .hl-not+.hl-kart-buton,.hl-urunler .hl-ozellik+.hl-kart-buton,.hl-urunler p+.hl-kart-buton{margin-top:auto}
+.hl-urunler .hl-buton{display:inline-block;background:var(--hl-lacivert);color:#fff;font-weight:700;font-size:18px;text-decoration:none;border-radius:999px;padding:13px 28px;white-space:nowrap}
+.hl-urunler .hl-buton:hover{background:#c7f8b7;color:var(--hl-koyu)}
+@media(max-width:1000px){.hl-urunler .hl-ozel{padding:32px 24px}.hl-urunler .hl-buyuk .hl-gorsel{height:260px}}
+@media(max-width:680px){.hl-urunler .hl-rozet{width:80px;height:80px;top:6px;right:8px}.hl-urunler .hl-rozet>span{font-size:11px}.hl-urunler .hl-rozet b{font-size:15px}.hl-urunler .hl-genis .hl-gorsel{padding-top:62px;height:auto}.hl-urunler{padding:52px 16px 60px}.hl-urunler h2{font-size:34px}.hl-urunler .hl-giris{font-size:18px;margin-bottom:30px}.hl-urunler .hl-guv{font-size:14px;margin:-18px auto 26px}.hl-urunler .hl-izgara,.hl-urunler .hl-ozel-izgara{grid-template-columns:minmax(0,1fr);gap:18px}.hl-urunler .hl-ozel{padding:28px 16px;margin-top:40px}.hl-urunler .hl-ozel-baslik{font-size:30px}.hl-urunler .hl-buyuk .hl-gorsel{height:230px}.hl-urunler .hl-kart.hl-genis{flex-direction:column}.hl-urunler .hl-genis .hl-gorsel{height:190px}.hl-urunler .hl-buyuk .hl-gorsel{height:190px;padding:16px}.hl-urunler .hl-izgara .hl-gorsel img{max-width:100%}.hl-urunler .hl-govde{padding:18px 18px 22px;gap:10px}}
+.hl-koku2{--lac:#29537b;--koyu:#1f3f5e;--gri:#5f6b76;margin-top:40px}
+.hl-koku2 *{box-sizing:border-box}
+.hl-koku2 .bas{text-align:center;margin-bottom:24px}
+.hl-koku2 .cip{display:inline-block;background:#c7f8b7;color:#1f3f1f;font-weight:700;font-size:14px;border-radius:999px;padding:4px 12px}
+.hl-urunler .hl-koku2 h3{font-size:32px;line-height:1.1;color:var(--lac);margin:10px 0 6px;font-weight:700}
+.hl-urunler .hl-koku2 .bas p{margin:0;font-size:17px;color:var(--gri)}
+.hl-koku2 .bas p b{color:var(--koyu)}
+.hl-koku2 .g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.hl-koku2 .k{--c:#d6457a;--t:#fdeaf1;position:relative;overflow:hidden;border-radius:20px;background:#fff;border:1px solid #e6ebf0;padding:20px 20px 22px;min-height:196px;box-shadow:0 12px 28px rgba(41,83,123,.07)}
+.hl-koku2 .k::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 100% 100%,var(--t) 0%,rgba(255,255,255,0) 62%);pointer-events:none}
+.hl-koku2 .k::after{content:"";position:absolute;left:20px;right:20px;bottom:0;height:4px;border-radius:4px 4px 0 0;background:var(--c);opacity:.85}
+.hl-koku2 .f{--c:#d6457a;--t:#fde3ec}.hl-koku2 .l{--c:#d4a300;--t:#fff3c2}.hl-koku2 .m{--c:#ec7a1c;--t:#ffe6d1}.hl-koku2 .c{--c:#4f8a3c;--t:#e2f1d9}
+.hl-koku2 .aile{position:relative;display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--c);background:#fff;border:1.5px solid color-mix(in srgb,var(--c) 45%,#fff);border-radius:999px;padding:3px 10px}
+.hl-koku2 .aile i{width:7px;height:7px;border-radius:50%;background:var(--c)}
+.hl-koku2 .l .aile{color:#8a6a00}
+.hl-koku2 .k b{position:relative;display:block;font-size:23px;line-height:1.1;color:var(--koyu);margin:14px 0 6px;max-width:70%}
+.hl-urunler .hl-koku2 .k p{position:relative;margin:0;font-size:15px;line-height:1.4;color:#4a5560;max-width:62%}
+.hl-koku2 .k svg{position:absolute;right:-6px;bottom:-4px;width:118px;height:118px}
+.hl-koku2 .oz{margin-top:16px;display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;border:2px dashed #b9cbdc;border-radius:18px;padding:14px 18px;background:#f9fbfd;font-size:16px;color:var(--gri);text-align:center}
+.hl-koku2 .oz span.p{width:30px;height:30px;border-radius:50%;background:var(--lac);color:#fff;display:grid;place-items:center;font-size:20px;font-weight:700;flex:none}
+.hl-koku2 .oz b{color:var(--koyu)}
+@media(max-width:860px){.hl-koku2 .g{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.hl-koku2{margin-top:28px}.hl-urunler .hl-koku2 h3{font-size:26px}.hl-urunler .hl-koku2 .bas p{font-size:15.5px}.hl-koku2 .g{gap:10px}.hl-koku2 .k{min-height:168px;padding:14px 14px 18px}.hl-koku2 .k b{font-size:18px;max-width:100%;margin-top:10px}.hl-urunler .hl-koku2 .k p{font-size:13.5px;max-width:72%}.hl-koku2 .k svg{width:84px;height:84px;right:-8px;bottom:-6px}.hl-koku2 .aile{font-size:12px;padding:2px 8px}.hl-koku2 .k::after{left:14px;right:14px}.hl-koku2 .oz{font-size:14.5px;padding:12px 14px}}
+.hl-koku2 .altsira{margin-top:16px;display:grid;grid-template-columns:1.25fr 1fr;gap:14px}
+.hl-koku2 .altsira .oz{margin-top:0}
+.hl-koku2 .ifra{display:flex;align-items:center;gap:14px;background:#f4f7fa;border-radius:18px;padding:14px 18px}
+.hl-koku2 .muhur{flex:none;width:58px;height:58px;border-radius:50%;background:#fff;display:grid;place-items:center;position:relative;box-shadow:0 0 0 2px #e4d0db}
+
+.hl-koku2 .muhur img{width:86%;height:auto;border-radius:50%}
+.hl-urunler .hl-koku2 .ifra p{margin:0;font-size:15px;line-height:1.45;color:#4a5560}
+.hl-koku2 .ifra p b{color:var(--koyu)}
+@media(max-width:860px){.hl-koku2 .altsira{grid-template-columns:1fr}}
+@media(max-width:560px){.hl-koku2 .ifra{padding:12px 14px;gap:12px}.hl-koku2 .muhur{width:50px;height:50px}.hl-urunler .hl-koku2 .ifra p{font-size:14px}}
+.hl-urunler .hl-yon{margin:22px auto 14px;max-width:760px;background:#f4f7fa;border-radius:18px;padding:16px 20px;text-align:left}.hl-urunler .hl-yon-b{display:block;font-size:17px;color:var(--hl-koyu);margin-bottom:8px}.hl-urunler .hl-yon ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}.hl-urunler .hl-yon li{font-size:15.5px;line-height:1.35;color:#383838;display:flex;gap:12px}.hl-urunler .hl-yon li span{flex:none;width:140px;font-weight:700;color:var(--hl-lacivert)}.hl-urunler .hl-adt{width:100%;max-width:760px;margin:0 auto 6px;border-collapse:collapse;font-size:15.5px;text-align:left}.hl-urunler .hl-adt caption{text-align:left;font-weight:700;font-size:17px;color:var(--hl-koyu);padding:6px 0 8px}.hl-urunler .hl-adt th,.hl-urunler .hl-adt td{text-align:left;padding:8px 6px;border-bottom:1px solid #dde5ec}.hl-urunler .hl-adt thead th{font-size:13.5px;color:#5f6b76;font-weight:700}.hl-urunler .hl-adt tbody th{color:var(--hl-lacivert)}.hl-urunler .hl-adt small{color:#5f6b76;font-size:13.5px}.hl-urunler .hl-adt-n{max-width:760px;margin:6px auto 28px;font-size:14.5px;color:#5f6b76;line-height:1.5;text-align:left}.hl-urunler .hl-adt-n a{color:var(--hl-lacivert);font-weight:700;text-decoration:none;white-space:nowrap;display:inline-block;padding:12px 0;margin:-12px 0}.hl-urunler .hl-adt-n a:hover{text-decoration:underline}.hl-urunler .hl-sart{font-size:14.5px!important;color:#5f6b76!important;margin:-4px 0 4px!important}.hl-urunler .hl-az{display:inline-flex;align-items:center;min-height:44px;margin-top:-12px!important;margin-bottom:-8px}.hl-koku2 .m .aile{color:#b3560f}.hl-koku2 .f .aile{color:#b8325f}.hl-koku2 .c .aile{color:#3f7a2e}@media(max-width:560px){.hl-urunler .hl-yon{padding:14px 16px}.hl-urunler .hl-yon li{font-size:15px;gap:10px}.hl-urunler .hl-yon li span{width:134px}.hl-urunler .hl-adt{font-size:15px}}
+</style>
+<div class="hl-ic">
+  <h2 id="hl-urunler-baslik">Nuestros productos</h2>
+  <p class="hl-giris">Todos nuestros productos se envasan individualmente, en envase blanco o de color, con su logotipo o sin impresión.</p>
+  <div class="hl-yon"><b class="hl-yon-b">¿Cuál le conviene?</b><ul><li><span>Hoteles</span>Toalla en rollo 25×30 · Oshibori y calentador para el servicio caliente</li><li><span>Restaurantes, cafeterías</span>Toalla en rollo 25×30</li><li><span>Oficinas, instituciones, escuelas</span>Toalla plegada o toallita húmeda</li><li><span>Eventos, bodas</span>Toallita húmeda</li></ul></div>
+  <table class="hl-adt"><caption>Pedido mínimo: 1 palé (36 cajas)</caption><thead><tr><th scope="col">Producto</th><th scope="col">Por caja</th><th scope="col">Por palé</th></tr></thead><tbody><tr><th scope="row">Toalla en rollo</th><td>400 <small>(25×25: 500)</small></td><td>14.400 <small>(25×25: 18.000)</small></td></tr><tr><th scope="row">Toalla plegada</th><td>625</td><td>22.500</td></tr><tr><th scope="row">Toallita húmeda</th><td>1.000</td><td>36.000</td></tr><tr><th scope="row">Oshibori</th><td>250</td><td>9.000</td></tr></tbody></table>
+  <p class="hl-adt-n">Puede combinar distintos productos en un mismo palé. Envíenos su logotipo y le enviaremos el diseño y el presupuesto en 2 horas. <a href="https://wa.me/905425699869?text=Hola%2C%20quisiera%20un%20presupuesto%20por%20escrito.%20Empresa%3A%20%20%7C%20Pa%C3%ADs%3A%20" target="_blank" rel="noopener">Solicitar presupuesto por escrito →</a></p>
+
+
+  <div class="hl-izgara">
+    <article class="hl-kart hl-genis">
+      <div class="hl-gorsel"><span class="hl-rozet" aria-label="El más solicitado: 25×30 cm"><span>El más<br>solicitado<b>25×30</b></span></span><img src="/wp-content/uploads/hijyenlab-ana-sayfa/es-urunler-rulo-islak-havlu-25x30-cift.webp" alt="Paquete de toalla húmeda en rollo con logotipo, 25×30 cm: envase blanco y envase de color, uno junto a otro" loading="lazy" width="924" height="380"></div>
+      <div class="hl-govde">
+        <span class="hl-etiket">60 g/m² · tejido no tejido (nonwoven)</span>
+        <h3>Toalla húmeda en rollo</h3>
+        <p>Un tejido resistente que no se rompe ni suelta pelusa, refresca las manos de sus clientes y deja su logotipo sobre la mesa.</p>
+        <p class="hl-olcu">Medidas: 25×25 · <b>25×30</b><span class="hl-mrozet">El más solicitado</span> · 30×30 · 30×35 cm <small>(en la imagen, 25×30)</small></p>
+        <ul class="hl-ozellik">
+          <li>Una toalla grande en un paquete pequeño: 25×30 cm en un paquete de 17 cm</li>
+          <li>También conocida como toalla refrescante en rollo; se sirve caliente o fría</li>
+          <li>Para hoteles, restaurantes, cafeterías e instituciones</li>
+        </ul>
+        <p class="hl-adet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5l9-4 9 4v9l-9 4-9-4z"/><path d="M3 7.5l9 4 9-4M12 11.5v9"/></svg>400 por caja · 14.400 por palé</p>
+        <a class="hl-az" href="#baskisiz">¿Prefiere paquetes sin impresión? Vea los productos sin impresión →</a>
+        <details class="hl-teknik"><summary>Datos técnicos</summary><p>Las medidas corresponden a la toalla desplegada. El producto de la imagen mide 25×30 cm; las imágenes de los productos respetan su proporción real entre sí.</p></details>
+      <a class="hl-kart-buton" href="#hl-atolye-uygulama" data-urun="BM12">Pedir presupuesto de este producto</a>
+      </div>
+    </article>
+
+    <article class="hl-kart">
+      <div class="hl-gorsel"><img src="/wp-content/uploads/hijyenlab-ana-sayfa/es-urunler-katli-islak-havlu-20x25-cift.webp" alt="Paquete de toalla húmeda plegada con logotipo, 20×25 cm: envase blanco y envase de color, uno junto a otro" loading="lazy" width="924" height="380"></div>
+      <div class="hl-govde">
+        <span class="hl-etiket">60 g/m² · tejido no tejido (nonwoven)</span>
+        <h3>Toalla húmeda plegada</h3>
+        <p class="hl-olcu">Medida: <b>20×25 cm</b></p>
+        <p>Una toalla plegada de 20×25 cm, del mismo tejido que la toalla en rollo, en un práctico paquete de 14 cm.</p>
+        <p class="hl-adet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5l9-4 9 4v9l-9 4-9-4z"/><path d="M3 7.5l9 4 9-4M12 11.5v9"/></svg>625 por caja · 22.500 por palé</p>
+        <a class="hl-az" href="#baskisiz">¿Prefiere paquetes sin impresión? Vea los productos sin impresión →</a>
+      <a class="hl-kart-buton" href="#hl-atolye-uygulama" data-urun="BM545">Pedir presupuesto de este producto</a>
+      </div>
+    </article>
+
+    <article class="hl-kart">
+      <div class="hl-gorsel"><img src="/wp-content/uploads/hijyenlab-ana-sayfa/es-urunler-islak-mendil-7x12-cift.webp" alt="Paquete de toallita húmeda con logotipo, 7×12 cm: paquete blanco y paquete de color, uno junto a otro" loading="lazy" width="924" height="380"></div>
+      <div class="hl-govde">
+        <span class="hl-etiket">45 g/m² · textura de nido de abeja</span>
+        <h3>Toallita húmeda</h3>
+        <p class="hl-olcu">Paquete: <b>7×12 cm</b> · 16×18 cm desplegada</p>
+        <p>Un paquete de bolsillo que lleva su marca a la mesa y a cada pedido para llevar.</p>
+        <p class="hl-adet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5l9-4 9 4v9l-9 4-9-4z"/><path d="M3 7.5l9 4 9-4M12 11.5v9"/></svg>1.000 por caja · 36.000 por palé</p>
+        <a class="hl-az" href="#baskisiz">¿Prefiere paquetes sin impresión? Vea los productos sin impresión →</a>
+      <a class="hl-kart-buton" href="#hl-atolye-uygulama" data-urun="BM21">Pedir presupuesto de este producto</a>
+      </div>
+    </article>
+
+  </div>
+
+  <div class="hl-koku2" aria-labelledby="hl-koku2-b">
+<div class="bas"><span class="cip">Fragancias disponibles</span><h3 id="hl-koku2-b">Elija la fragancia</h3><p>Elija entre <b>cuatro fragancias</b> en todos los productos personalizados.</p></div>
+<div class="g">
+<div class="k f"><span class="aile"><i></i>Floral</span><b>Flor de Flambau</b><p>Un frescor floral suave y elegante</p>
+<svg viewBox="0 0 120 120" aria-hidden="true"><g transform="translate(62 62)"><g fill="#f7b9cf" stroke="#d6457a" stroke-width="2"><path d="M0-6C-10-22-6-40 0-46 6-40 10-22 0-6z"/><path d="M0-6C-10-22-6-40 0-46 6-40 10-22 0-6z" transform="rotate(72)"/><path d="M0-6C-10-22-6-40 0-46 6-40 10-22 0-6z" transform="rotate(144)"/><path d="M0-6C-10-22-6-40 0-46 6-40 10-22 0-6z" transform="rotate(216)"/><path d="M0-6C-10-22-6-40 0-46 6-40 10-22 0-6z" transform="rotate(288)"/></g><circle r="8" fill="#ffd36b" stroke="#e0a91b" stroke-width="2"/></g></svg></div>
+<div class="k l"><span class="aile"><i></i>Cítrica</span><b>Limón</b><p>El frescor clásico y vivo del limón</p>
+<svg viewBox="0 0 120 120" aria-hidden="true"><g transform="translate(62 64)"><circle r="44" fill="#ffe680" stroke="#d4a300" stroke-width="2.5"/><circle r="36" fill="#fff6c4"/><g fill="#ffe680" stroke="#e9c43b" stroke-width="1.5"><path d="M0-3L-9-32A33 33 0 0 1 9-32z"/><path d="M0-3L-9-32A33 33 0 0 1 9-32z" transform="rotate(45)"/><path d="M0-3L-9-32A33 33 0 0 1 9-32z" transform="rotate(90)"/><path d="M0-3L-9-32A33 33 0 0 1 9-32z" transform="rotate(135)"/><path d="M0-3L-9-32A33 33 0 0 1 9-32z" transform="rotate(180)"/><path d="M0-3L-9-32A33 33 0 0 1 9-32z" transform="rotate(225)"/><path d="M0-3L-9-32A33 33 0 0 1 9-32z" transform="rotate(270)"/><path d="M0-3L-9-32A33 33 0 0 1 9-32z" transform="rotate(315)"/></g></g></svg></div>
+<div class="k m"><span class="aile"><i></i>Cítrica</span><b>Mandarina de Bodrum</b><p>Dulce y soleada mandarina del Egeo</p>
+<svg viewBox="0 0 120 120" aria-hidden="true"><defs><radialGradient id="hl-mg" cx="38%" cy="35%"><stop offset="0" stop-color="#ffc07a"/><stop offset="1" stop-color="#f08a2c"/></radialGradient></defs><circle cx="60" cy="68" r="40" fill="url(#hl-mg)" stroke="#d96b12" stroke-width="2"/><g fill="#d96b12" opacity=".35"><circle cx="46" cy="58" r="1.6"/><circle cx="70" cy="80" r="1.6"/><circle cx="76" cy="58" r="1.6"/><circle cx="54" cy="86" r="1.6"/></g><path d="M60 30c0-6 2-10 6-12" fill="none" stroke="#6b4a2b" stroke-width="3" stroke-linecap="round"/><path d="M64 22c8-10 24-10 30-6-6 9-20 12-30 6z" fill="#7cbf5a" stroke="#4f8a3c" stroke-width="2"/></svg></div>
+<div class="k c"><span class="aile"><i></i>Fresca</span><b>Té verde</b><p>Limpia, serena y ligera</p>
+<svg viewBox="0 0 120 120" aria-hidden="true"><path d="M30 98C26 60 52 32 92 28c4 40-22 66-62 70z" fill="#a8d88a" stroke="#4f8a3c" stroke-width="2.5"/><path d="M30 98C46 76 62 58 84 38" fill="none" stroke="#4f8a3c" stroke-width="2" stroke-linecap="round"/><path d="M50 74l-8-12M60 64l-6-14M70 54l-2-12M50 74l12 2M60 64l14 0M70 54l12-4" stroke="#4f8a3c" stroke-width="1.5" stroke-linecap="round"/><path d="M78 102c2-18 14-30 32-32 0 18-12 30-32 32z" fill="#cbe8b6" stroke="#4f8a3c" stroke-width="2"/></svg></div>
+</div>
+<div class="altsira"><div class="ifra"><span class="muhur"><img src="/wp-content/uploads/hijyenlab-ana-sayfa/urunler-ifra-logo.webp" alt="Logotipo de IFRA" width="240" height="240" loading="lazy" decoding="async"></span><p><b>Nuestras fragancias cumplen las normas IFRA.</b> IFRA (Asociación Internacional de Fragancias) establece normas de seguridad de alcance mundial para los ingredientes de las fragancias.</p></div><div class="oz"><span class="p">+</span><span><b>¿Tiene su propia fragancia?</b> Creamos una fragancia exclusiva para su marca, en todos los productos, a partir de 2 palés.</span></div></div>
+</div>
+
+  <div class="hl-ozel">
+    <div class="hl-ozel-bas">
+      <h2 class="hl-ozel-baslik">Oshibori y calentador de toallas</h2>
+      <p>Reciba a sus clientes con una toalla caliente 100% algodón. Suministramos el Oshibori junto con nuestro calentador: toallas y calentador, todo de un mismo proveedor.</p>
+    </div>
+    <div class="hl-ozel-izgara">
+      <article class="hl-kart hl-buyuk">
+        <div class="hl-gorsel"><img src="/wp-content/uploads/hijyenlab-ana-sayfa/es-urunler-oshibori-hijyenlab-cift.webp" alt="Toalla caliente Oshibori con logotipo: paquete blanco y paquete de color, con la toalla de algodón enrollada debajo" loading="lazy" width="900" height="460"></div>
+        <div class="hl-govde">
+          <span class="hl-etiket">100% algodón · 15 g por unidad</span>
+          <h3>Oshibori</h3>
+          <p class="hl-olcu">Medida: <b>22,5×24,5 cm</b></p>
+          <p>100% algodón con auténtica textura de rizo, para una bienvenida realmente especial.</p>
+          <ul class="hl-ozellik">
+            <li>De un solo uso y envasado individualmente; su logotipo se imprime en el envase</li>
+          </ul>
+          <p class="hl-adet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5l9-4 9 4v9l-9 4-9-4z"/><path d="M3 7.5l9 4 9-4M12 11.5v9"/></svg>250 por caja · 9.000 por palé</p>
+        <a class="hl-az" href="#baskisiz">¿Prefiere paquetes sin impresión? Vea los productos sin impresión →</a>
+        <a class="hl-kart-buton" href="#hl-atolye-uygulama" data-urun="OSHIBORI">Pedir presupuesto de este producto</a>
+        </div>
+      </article>
+      <article class="hl-kart hl-buyuk" id="hl-isitici">
+        <div class="hl-gorsel"><img src="/wp-content/uploads/hijyenlab-ana-sayfa/es-urunler-isitici-bm41.webp" alt="Calentador de toallas húmedas BM41, con un paquete de Oshibori HijyenLab a escala real delante" loading="lazy" width="924" height="665"></div>
+        <div class="hl-govde">
+          <span class="hl-etiket">Se vende por separado</span>
+          <h3>Calentador de toallas BM41</h3>
+          <p>Mantiene 60–70 toallas húmedas envasadas a 80 °C constantes. Para Oshibori, toallas en rollo y toallas plegadas.</p>
+          <p class="hl-sart">El calentador es opcional: sin él, los paquetes se calientan en el microondas en unos 10 segundos.</p>
+          <ul class="hl-ozellik">
+            <li>Puerta de cristal, dos cestas extraíbles de acero inoxidable</li>
+            <li>23 litros · 200 W · 220–230 V</li>
+            <li>Medidas exteriores: 45,2×28,5×35 cm</li>
+          </ul>
+          <a class="hl-kart-buton hl-ikincil" href="https://wa.me/905425699869?text=Hola%2C%20quisiera%20informaci%C3%B3n%20sobre%20el%20calentador%20de%20toallas%20BM41." target="_blank" rel="noopener">Consultar por el calentador</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</div>
+</section>
