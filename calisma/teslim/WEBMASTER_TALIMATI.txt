@@ -221,6 +221,71 @@ YENİ BÖLÜM SIRASI (menünün altından itibaren, yukarıdan aşağıya):
    e. Kontrol: birkaç gün sonra Google'da "site:hijyenlab.com" aratıp başlık ve açıklamanın değiştiğini görün.
       (Google'ın yenilemesi birkaç gün ile birkaç hafta sürebilir.)
 
-Diğer diller (EN, RO, RU, DE, FR, ES, AR)
-   Bu bölümler şimdilik yalnızca Türkçe. Diğer dil sayfalarında eski bölüm kalır.
-   Diğer diller için çeviriler ayrıca gönderilecek.
+15) HIZ, ERİŞİLEBİLİRLİK VE ARAMA MOTORU AYARLARI (bütün site)
+
+   a. Telefonda yakınlaştırmayı açın: tema şu an parmakla yakınlaştırmayı kapatıyor
+      (<meta name="viewport" ... maximum-scale=1, user-scalable=0>). The7 → Theme Options → General
+      (ya da "Responsiveness") altında "zoom / pinch" kapatma seçeneğini kapatın. Sonuç şu olmalı:
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+   b. Tema dosyalarını hafifletin (WP Fastest Cache): "Render Blocking JS/CSS" ve kritik CSS
+      seçeneklerini açın; temanın 4 CSS dosyası sayfanın görünmesini yaklaşık 2 saniye geciktiriyor.
+      ÖNEMLİ: açtıktan sonra ana sayfadaki bütün bölümleri telefonda ve bilgisayarda kontrol edin
+      (sıcak/serin düğmesi, referans kayması, atölye başlat, form). Bozulan olursa o seçeneği kapatın.
+   c. Yazı tipleri iki kez yükleniyor (Elementor'un yerel Blinker dosyaları + Google Fonts'tan Blinker
+      ve Roboto). Elementor → Ayarlar → Gelişmiş → "Google Fonts" yüklemesini "Kapalı" yapın ya da
+      tema/eklentideki ikinci Google Fonts çağrısını kaldırın; Blinker'ın tek kaynaktan gelmesi yeterli.
+   d. Üst menüdeki telefon simgesi "callto:00905425699869" bağlantısı kullanıyor ve adı yok.
+      Bağlantıyı "tel:+905425699869" yapın ve simgeye "Telefonla arayın" başlığı (aria-label) verin.
+   e. robots.txt'de iki ayrı "User-agent: *" grubu var. Tek grupta birleştirin:
+        User-agent: *
+        Disallow: /wp-content/uploads/wpo/wpo-plugins-tables-list.json
+        Sitemap: https://www.hijyenlab.com/sitemap_index.xml
+   f. Yerel işletme bilgisi (Google için): aşağıdaki kodu yalnızca ana sayfanın <head> bölümüne ekleyin
+      (ör. "WPCode" eklentisiyle ya da Yoast Local SEO ile aynı bilgileri girerek). Çalışma saatlerini
+      biliyorsanız "openingHours" satırı eklenebilir. Ekledikten sonra Google'ın "Zengin Sonuç Testi"
+      aracında ana sayfayı test edin.
+        <script type="application/ld+json">
+        {"@context":"https://schema.org","@type":"LocalBusiness","name":"HijyenLab",
+         "legalName":"İKA Kurumsal Tedarik Hizmetleri Ltd. Şti.","url":"https://www.hijyenlab.com/",
+         "logo":"https://www.hijyenlab.com/wp-content/uploads/hijyenlab-ana-sayfa/logo.png",
+         "telephone":"+905425699869","email":"info@hijyenlab.com",
+         "address":{"@type":"PostalAddress","streetAddress":"Talatpaşa Cad. No:5","addressLocality":"Levent",
+          "addressRegion":"İstanbul","postalCode":"34394","addressCountry":"TR"},
+         "sameAs":["https://www.instagram.com/hijyenlab/","https://x.com/hijyenlab"]}
+        </script>
+      (Logo adresini sitedeki gerçek logo dosyasının adresiyle değiştirin.)
+   g. Yapay zekâ özet dosyası: paketteki llms.txt dosyasını sitenin kök dizinine yükleyin;
+      adres https://www.hijyenlab.com/llms.txt olmalı. Bilgiler değişirse (adet, süre, iletişim) bu dosyayı
+      da güncelleyin.
+   h. Kontrol: Google PageSpeed Insights'ta (pagespeed.web.dev) ana sayfayı telefon için ölçün.
+      Hedef: performans 70+, LCP 2,5 sn altı. Yayından 28 gün sonra Search Console → "Core Web Vitals"
+      raporundan gerçek kullanıcı verisine bakın.
+
+16) İNGİLİZCE ANA SAYFA (WPML · /en/)
+
+   Dosyalar paketteki "en" klasöründe. Görseller Türkçe sayfayla ortak; İngilizce sayfaya özel 10 görsel
+   (adı "en-" ile başlayan) zaten gorseller/ klasöründe, 0. adımdaki yükleme ile birlikte gider.
+   a. WPML'de ana sayfanın İngilizce çevirisini (hijyenlab.com/en/) Elementor ile açın.
+   b. Türkçe sayfadaki 1-12. adımları aynı sırayla uygulayın; her bölüm için "en" klasöründeki aynı adlı
+      dosyayı kullanın (ör. en/hijyenlab-urunler-bolumu.html).
+   c. Menü bağlantıları: İngilizce bölümlerde kimlikler id="product", id="references", id="certificates",
+      id="contact" olarak ayarlandı (İngilizce menünün mevcut bağlantılarıyla aynı). Eski İngilizce bölümleri
+      silmeyi unutmayın; aynı kimlikten iki tane olmasın.
+   d. Tasarım Atölyesi henüz yalnızca Türkçe olduğu için İngilizce sayfada atölye yerine "logonuzu WhatsApp'tan
+      ya da e-postayla gönderin" bölümü var. Atölyenin İngilizce sürümü hazır olunca bu bölüm değişecek.
+   e. Form: WPForms formunun İngilizce çevirisini WPML ile yapın (alan adları en/hijyenlab-iletisim-bolumu.html
+      içindeki önizleme formuyla aynı: Full name, Phone, Business type, Product of interest, Business name,
+      E-mail, Your message, onay kutusu "I have read the privacy notice"). Kısa kod 11c'deki gibi
+      .hl-form-yeri içine konur.
+   f. Gizlilik metni: KVKK sayfasının İngilizce çevirisini açın, kalıcı bağlantı: privacy-notice
+      (adres https://www.hijyenlab.com/en/privacy-notice/). İçine en/hijyenlab-privacy-notice.html içeriğini
+      HTML bileşeni olarak yapıştırın. Hukukçu kontrolü önerilir.
+   g. Yoast (İngilizce sayfa):
+        SEO başlığı:  Custom-Printed Wet Towels, Hot & Cold Towels | HijyenLab
+        Meta açıklama: Custom-printed roll wet towels, wet wipes and Oshibori for hotels and restaurants. Hot or cold service. Free samples, design within 2 hours. Worldwide export.
+        Sosyal (Facebook) başlık ve açıklama: aynı metinler.
+   h. İngilizce sayfada alttaki tema alt bilgisini de 11d'deki gibi gizleyin; hijyenlab-iletisim-bolumu.html
+      kendi alt bilgisini içerir.
+
+Diğer diller (RO, RU, DE, FR, ES, AR)
+   İngilizce hazır (16. adım). Diğer dillerin çevirileri ayrıca gönderilecek; o zamana kadar o dil sayfalarında eski bölüm kalır.

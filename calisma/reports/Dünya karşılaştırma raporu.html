@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dünya Karşılaştırma Raporu</title>
+<style>
+:root{--lac:#29537b;--koyu:#1f3f5e;--gri:#5f6b76;--cizgi:#dde5ec;--zemin:#f4f7fa;--iyi:#1f8c48;--orta:#a86a00;--kotu:#c0392b;--sari:#fff6d6;--bg:#fff;--yazi:#2b2f33}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--lac:#8fb8e0;--koyu:#cfe0f1;--gri:#a7b3be;--cizgi:#34404b;--zemin:#1b232b;--iyi:#5fd08a;--orta:#e7b04a;--kotu:#ff7b6b;--sari:#3a3418;--bg:#11171d;--yazi:#e3e8ed}}
+:root[data-theme="dark"]{--lac:#8fb8e0;--koyu:#cfe0f1;--gri:#a7b3be;--cizgi:#34404b;--zemin:#1b232b;--iyi:#5fd08a;--orta:#e7b04a;--kotu:#ff7b6b;--sari:#3a3418;--bg:#11171d;--yazi:#e3e8ed}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--yazi);font:16.5px/1.6 -apple-system,Segoe UI,Helvetica,Arial,sans-serif}
+main{max-width:980px;margin:0 auto;padding:40px 16px 90px}
+h1{font-size:34px;line-height:1.15;color:var(--lac);margin:0 0 8px}h2{font-size:25px;color:var(--koyu);margin:52px 0 12px;padding-top:14px;border-top:1px solid var(--cizgi)}h3{font-size:19px;color:var(--lac);margin:28px 0 8px}
+.alt{color:var(--gri);margin:0 0 22px}.kutu{background:var(--zemin);border-radius:14px;padding:16px 20px;margin:16px 0}.uyari{background:var(--sari);border-radius:14px;padding:14px 18px;margin:16px 0}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;margin:12px 0 18px;font-size:15px}th,td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--cizgi)}th{color:var(--koyu);background:var(--zemin)}
+.i{color:var(--iyi);font-weight:700}.o{color:var(--orta);font-weight:700}.k{color:var(--kotu);font-weight:700}
+.oz{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:16px 0}.oz div{background:var(--zemin);border-radius:12px;padding:14px}.oz b{display:block;font-size:28px;line-height:1.1;color:var(--lac)}.oz span{font-size:14px;color:var(--gri)}
+ul,ol{padding-left:22px}li{margin:5px 0}code{background:var(--zemin);padding:1px 5px;border-radius:5px;font-size:14px}small{color:var(--gri)}
+.etk{display:inline-block;font-size:12.5px;font-weight:700;border-radius:999px;padding:2px 10px;margin-right:6px}.e1{background:#fde3e0;color:#9b2c20}.e2{background:#e3eefa;color:#1f4f7d}.e3{background:#fff0c7;color:#7a5600}
+</style></head><body><main>
+
+<h1>HijyenLab yeni ana sayfa: dünyanın en iyileriyle karşılaştırma</h1>
+<p class="alt">1 Aralık 2026 · Kapsam: büyüklük, hız, tasarım, dönüşüm, SEO, erişilebilirlik · Karşılaştırılan: yeni ana sayfa (teslim paketi), şu an yayındaki hijyenlab.com, dünya ölçütleri ve 32 firma</p>
+
+<div class="oz">
+<div><b>32</b><span>firma incelendi (16 sektör lideri + 16 dünya devi)</span></div>
+<div><b>13</b><span>hız vakası (Google web.dev, kaynaklı)</span></div>
+<div><b>37</b><span>ölçütlük dünya puan tablosu (HTTP Archive 2025)</span></div>
+<div><b>12</b><span>Lighthouse ölçümü (canlı site, yeni sayfa, denemeler)</span></div>
+</div>
+
+<div class="kutu"><b>Kısa sonuç</b>
+<ol>
+<li><b>Sektörde HijyenLab önde.</b> İncelenen ıslak havlu, mendil ve oshibori üreticilerinin hiçbirinde logo yükleyip anında fiyat gösteren bir araç yok; hepsi "teklif isteyin" diyor. Tasarım Atölyesi, Vistaprint ve Packhelp gibi dünya devlerinin deneyimini bu nişe taşıyan tek örnek. Ücretsiz fiziksel numune de bir fark: Packhelp ve Sticker Mule numuneyi ücretli veriyor.</li>
+<li><b>Tasarım, içerik ve erişilebilirlik dünya ortalamasının üstünde.</b> Yeni sayfa düzen kayması, başlık yapısı, alt metin, kontrast ve dokunma alanlarında dünya sitelerinin çoğundan iyi. Kontrastı sitelerin yalnızca %30'u geçebiliyor.</li>
+<li><b>Hız: bilgisayarda iyi, telefonda dünya ölçütünün altında.</b> Telefonda Lighthouse puanı 38 (WordPress siteleri medyanı 41). Ana görselin görünmesi 13 saniye; Google'ın eşiği 2,5 saniye. <b>Nedeni bulundu ve ölçüldü:</b> açılıştaki fotoğraf mevcut sitenin 346 KB'lık JPG'si. WebP'ye çevrilince bu süre <b>13 saniyeden 5 saniyeye</b> indi. Kalan yavaşlığın çoğu yeni bölümlerden değil, WordPress temasından (The7 + Elementor + eklentiler) geliyor.</li>
+<li><b>SEO temeli sağlam ama üç eksik var:</b> sayfa açıklaması yok, Google'a firma bilgisi (Organization) verilmiyor, tema telefonda yakınlaştırmayı kapatıyor. Üçü de WordPress ayarıyla düzelir.</li>
+<li><b>En önemli fark sayılarda ve fiyat ipucunda.</b> Self-servis devlerin hepsi ilk ekranda "…'dan başlayan" fiyat ve büyük güven sayısı gösteriyor ("125.300 şirket", "147 milyon ürün"). Ana sayfada fiyat göstermeme ve yorum kullanmama kararlarınız bu raporda da korunuyor; bunun yerine kararınıza uygun alternatifler öneriyorum.</li>
+</ol></div>
+
+<h2>1. Yöntem ve dürüstlük notu</h2>
+<ul>
+<li><b>Ağ kısıtı:</b> Bu çalışma ortamı Apple, Stripe, IKEA, Essity gibi sitelerin çoğunu doğrudan açamıyor. Firmalar hakkındaki bilgiler arama motoru özetlerinden, firmaların kendi yayımladığı metinlerden ve GitHub'daki açık kaynak verilerden geldi. Her bilgi kaynaklı; gözlemlenemeyen yerler "bilinmiyor" diye işaretli. Ayrıntılı notlar: <code>calisma/research_notes/dunya-karsilastirma/</code> (3 dosya, 112 KB, yüzlerce kaynak bağlantısı).</li>
+<li><b>Dünya ölçütleri:</b> HTTP Archive Web Almanac 2025. Milyonlarca siteyi tarayan açık kaynak çalışmanın ham metinleri GitHub'dan doğrudan okundu. Hız vakaları Google'ın web.dev kaynak dosyalarından alındı.</li>
+<li><b>Kendi ölçümüm:</b> Google Lighthouse 12, yavaş 4G ve yavaş telefon işlemcisi koşullarında. Canlı hijyenlab.com doğrudan ölçüldü. Yeni sayfa, canlı sitenin tema dosyalarıyla birlikte bu bilgisayardan sunularak ölçüldü. Bu yüzden yeni sayfanın HTML boyutu sıkıştırmasız görünüyor; gerçek sunucuda yaklaşık 470 KB daha hafif olur.</li>
+<li><b>Laboratuvar ve gerçek kullanıcı farkı:</b> Lighthouse en kötüye yakın koşulları simüle eder. Gerçek kullanıcıların çoğu daha hızlı bağlantıdadır; gerçek veri (Google'ın CrUX verisi) site yayına girince Search Console'da görülür.</li>
+</ul>
+
+<h2>2. Ölçüm sonuçları</h2>
+<div class="tw"><table>
+<tr><th>Ölçüt (telefon)</th><th>Şu anki site</th><th>Yeni sayfa</th><th>Yeni + WebP fotoğraf (deneme)</th><th>Dünya medyanı</th><th>Google eşiği</th></tr>
+<tr><td>Lighthouse performans</td><td class="k">0*</td><td class="k">38</td><td class="k">44</td><td>41 (WordPress)</td><td>90+ iyi</td></tr>
+<tr><td>Ana görselin görünmesi (LCP)</td><td class="k">4,0 sn</td><td class="k">13,0 sn</td><td class="o">5,0 sn</td><td>%62 site iyi</td><td>≤2,5 sn</td></tr>
+<tr><td>İlk içeriğin görünmesi (FCP)</td><td class="o">3,9 sn</td><td class="o">3,7 sn</td><td class="o">3,9 sn</td><td>—</td><td>≤1,8 sn</td></tr>
+<tr><td>Düzen kayması (CLS)</td><td class="k">0,67</td><td class="i">0,08</td><td class="i">0,08</td><td>%81 site iyi</td><td>≤0,1</td></tr>
+<tr><td>Takılma süresi (TBT)</td><td class="k">ölçülemedi*</td><td class="o">1.460 ms</td><td class="o">1.480 ms</td><td>1.916 ms</td><td>≤200 ms</td></tr>
+<tr><td>Toplam veri</td><td class="k">9,3 MB</td><td class="i">~1,95 MB**</td><td class="i">~1,35 MB**</td><td>2,56 MB</td><td>—</td></tr>
+<tr><td>Görsel verisi</td><td class="k">7,9 MB</td><td class="o">1,1 MB</td><td class="i">0,5 MB</td><td>911 KB</td><td>—</td></tr>
+<tr><td>İstek sayısı</td><td class="k">182</td><td class="o">116</td><td class="o">115</td><td>75</td><td>—</td></tr>
+<tr><td>Lighthouse SEO</td><td class="o">85</td><td class="i">92</td><td></td><td>92 (WordPress)</td><td>—</td></tr>
+<tr><td>Lighthouse erişilebilirlik</td><td class="o">89</td><td class="i">90</td><td></td><td>85</td><td>—</td></tr>
+</table></div>
+<div class="tw"><table>
+<tr><th>Ölçüt (bilgisayar)</th><th>Şu anki site</th><th>Yeni sayfa</th><th>Yeni + WebP</th></tr>
+<tr><td>Lighthouse performans</td><td class="k">53</td><td class="o">79</td><td class="o">82</td></tr>
+<tr><td>LCP</td><td class="o">2,5 sn</td><td class="i">1,9 sn</td><td class="i">1,6 sn</td></tr>
+<tr><td>CLS</td><td class="k">0,41</td><td class="i">0,003</td><td class="i">0,003</td></tr>
+<tr><td>Toplam veri</td><td class="k">8,4 MB</td><td class="i">2,4 MB</td><td class="i">1,9 MB</td></tr>
+</table></div>
+<p><small>* Canlı sitede telefon ana iş parçacığı 52 saniye meşgul kaldı; Lighthouse takılma süresini hesaplayamadı ve puanı 0 verdi. ** Gerçek sunucuda HTML sıkıştırılmış gelir; bu bilgisayardan sunulan sıkıştırmasız 555 KB'lık HTML'den yaklaşık 470 KB düşülerek hesaplandı.</small></p>
+
+<h3>Telefondaki yavaşlığın nedenleri (ölçülerek bulundu)</h3>
+<div class="tw"><table>
+<tr><th>#</th><th>Neden</th><th>Ölçülen etki</th><th>Kimin işi</th></tr>
+<tr><td>1</td><td><b>Açılıştaki sektör fotoğrafları</b> mevcut sitenin 1440 piksellik JPG'leri (Otellerde 346 KB). Telefonda gereken 800 piksel, WebP'de 75 KB.</td><td>LCP <b>13,0 sn → 5,0 sn</b>, toplam veri −600 KB (deneme ile ölçüldü)</td><td>Bizim bölüm dosyamız + webmasterın 4 görseli yüklemesi</td></tr>
+<tr><td>2</td><td><b>Sürekli çalışan animasyonlar.</b> Açılış slaytındaki ilerleme çubukları ve renk geçişleri tarayıcıyı sürekli yeniden çizdiriyor (Lighthouse: "bileşik olmayan 5 animasyon").</td><td>Animasyonlar kapatılınca LCP 5,0 → 3,9 sn, takılma 1.480 → 1.140 ms</td><td>Bizim bölüm dosyamız (aynı görünümle, daha verimli teknikle)</td></tr>
+<tr><td>3</td><td><b>Temanın sayfayı geciktiren CSS dosyaları</b> (4 dosya, 190 KB; Lighthouse'a göre %90'ı bu sayfada kullanılmıyor)</td><td>İlk içerik ~2,4 sn gecikiyor</td><td>Webmaster (WP Fastest Cache "kritik CSS" / tema ayarı)</td></tr>
+<tr><td>4</td><td><b>Tema JavaScript'i</b> (The7 ve Elementor, 494 KB; 324 KB kullanılmıyor). Ayrıca temanın HTML içine gömdüğü 277 KB komut dosyası.</td><td>Uzun görevler; takılmanın kalan kısmı</td><td>Webmaster (Slider Revolution ve Joinchat'i kapatmak, The7 yükleyicisini kapatmak)</td></tr>
+<tr><td>5</td><td><b>Yazı tipleri iki kez yükleniyor:</b> Elementor'un yerel Blinker dosyaları + Google Fonts'tan Blinker ve Roboto</td><td>~14 istek, gecikmeli yazı</td><td>Webmaster (Elementor "Google Fonts yükleme" ayarı)</td></tr>
+<tr><td>6</td><td>Sıcak/serin bölümündeki iki görsel ekrana gelmeden yükleniyor ve gerekenden büyük</td><td>~260 KB gereksiz ilk yükleme</td><td>Bizim bölüm dosyamız</td></tr>
+</table></div>
+<p><b>Sonuç:</b> Yeni bölümlerin kendisi hafif; 10 bölümün toplamı 155 KB. Telefondaki yavaşlığın birinci nedeni eski site fotoğrafları, ikincisi animasyonlar; ikisi de bizim tarafımızda düzelir. Geri kalan büyük pay WordPress temasının. 1-2 ve 6 numaralı maddelerle telefonda ana görselin yaklaşık 4 saniyeye inmesi bekleniyor. Google'ın 2,5 saniye eşiğine inmek için tema tarafındaki 3-5 numaralı maddeler de gerekli.</p>
+
+<h2>3. Dünya puan tablosu (seçilmiş 24 ölçüt)</h2>
+<p><small>Dünya verisi: HTTP Archive Web Almanac 2025 (mobil). <span class="i">Yeşil</span> Google eşiğini ya da dünyanın üst grubunu karşılıyor, <span class="o">turuncu</span> ortalama civarı, <span class="k">kırmızı</span> geride.</small></p>
+<div class="tw"><table>
+<tr><th>Alan</th><th>Ölçüt</th><th>Dünya</th><th>Şu anki site</th><th>Yeni sayfa</th></tr>
+<tr><td rowspan="6">Hız</td><td>LCP ≤2,5 sn</td><td>%62 site geçiyor</td><td class="k">4,0 sn</td><td class="k">13 sn (WebP ile 5 sn)</td></tr>
+<tr><td>CLS ≤0,1</td><td>%81 geçiyor</td><td class="k">0,67</td><td class="i">0,08</td></tr>
+<tr><td>Takılma (TBT)</td><td>medyan 1.916 ms, en iyi %10: 127 ms</td><td class="k">ölçülemedi</td><td class="o">1.460 ms</td></tr>
+<tr><td>Sayfa ağırlığı</td><td>medyan 2,56 MB</td><td class="k">9,3 MB</td><td class="i">~1,95 MB</td></tr>
+<tr><td>Görsel ağırlığı</td><td>medyan 911 KB, en iyi %10: 56 KB</td><td class="k">7,9 MB</td><td class="o">1,1 MB (WebP ile 0,5)</td></tr>
+<tr><td>İstek sayısı</td><td>medyan 75</td><td class="k">182</td><td class="o">116</td></tr>
+<tr><td rowspan="9">SEO</td><td>Başlık (title)</td><td>%98,5 var</td><td class="i">var</td><td class="i">var (Yoast ile anahtar kelimeli)</td></tr>
+<tr><td>Meta açıklama</td><td>%67 var</td><td class="k">yok</td><td class="o">talimatta (Yoast), henüz yok</td></tr>
+<tr><td>Tek ve dolu H1</td><td>%66</td><td class="k">yok</td><td class="i">var, anahtar kelimeli</td></tr>
+<tr><td>Kanonik adres</td><td>%67</td><td class="i">var</td><td class="i">var</td></tr>
+<tr><td>Çok dil (hreflang)</td><td>%20</td><td class="i">var (8 dil)</td><td class="i">var (yeni bölümler yalnız Türkçe)</td></tr>
+<tr><td>Yapılandırılmış veri</td><td>%50</td><td class="o">WebPage, WebSite</td><td class="o">aynı</td></tr>
+<tr><td>Organization (firma bilgisi)</td><td>%26</td><td class="k">yok</td><td class="o">talimatta (Yoast), henüz yok</td></tr>
+<tr><td>Open Graph (paylaşım)</td><td>~%50</td><td class="o">var, metin eski</td><td class="o">talimatta düzeltiliyor</td></tr>
+<tr><td>Anlamlı alt metin</td><td>görsellerin %69'u</td><td class="k">53 görselde yok</td><td class="i">yeni bölümlerde %100</td></tr>
+<tr><td rowspan="5">Erişilebilirlik</td><td>Kontrast 4,5:1</td><td>yalnızca %30 site geçiyor</td><td class="k">geçmiyor</td><td class="o">neredeyse; yalnız belge mühürleri ve numune düğmesi</td></tr>
+<tr><td>Dokunma alanı ≥24/44 px</td><td>en sık 5 hatadan biri</td><td class="k">çok sayıda</td><td class="i">44 px (3 küçük istisna)</td></tr>
+<tr><td>Yakınlaştırma açık</td><td>%81</td><td class="k">kapalı (tema)</td><td class="k">kapalı (tema)</td></tr>
+<tr><td>Hareketi azalt desteği</td><td>az</td><td class="k">yok</td><td class="i">var</td></tr>
+<tr><td>Durdurma düğmesi (hareketli alan)</td><td>az</td><td class="k">yok</td><td class="i">var (açılış, referanslar)</td></tr>
+<tr><td rowspan="4">Dönüşüm</td><td>İlk ekranda ana eylem</td><td>en iyilerin hepsi</td><td class="k">yok</td><td class="i">var (fiyat al, ara, WhatsApp)</td></tr>
+<tr><td>Self-servis fiyat aracı</td><td>B2B alıcıların %70'i tercih ediyor [ikincil]</td><td class="o">ayrı sayfada</td><td class="i">sayfanın içinde</td></tr>
+<tr><td>Fiyat / en az adet ipucu</td><td>self-servis devlerin hepsi</td><td class="k">yok</td><td class="o">en az adet var, fiyat yok (kararınız)</td></tr>
+<tr><td>Somut güven sayısı</td><td>devlerin hepsi</td><td class="o">referans logoları</td><td class="o">39 referans, 8 belge, otel paketleri</td></tr>
+</table></div>
+<p><b>Puan özeti:</b> 24 ölçütte yeni sayfa 12 yeşil, 10 turuncu, 2 kırmızı; şu anki site 3 yeşil, 4 turuncu, 17 kırmızı. Kırmızı kalan ikisinin biri telefonda LCP (yukarıda çözümü var), diğeri temanın yakınlaştırmayı kapatması.</p>
+
+<h2>4. Büyüklük ve sayfa uzunluğu</h2>
+<ul>
+<li><b>Ağırlık:</b> Yeni sayfa ~1,95 MB ile dünya medyanının (2,56 MB) altında; WebP fotoğraflarla ~1,35 MB'ye iner. Şu anki site 9,3 MB ile dünyanın en ağır %10'luk dilimine yakın.</li>
+<li><b>Uzunluk:</b> Telefonda ~24 ekran. Bunun için sabit bir dünya kuralı yok. Araştırmalara göre dikkatin %57'si ilk ekranda, %74'ü ilk iki ekranda toplanıyor (NN/g). Mobil kullanıcıların %70'i ise sayfanın geri kalanını hızla tarıyor (Baymard). Yani uzunluk tek başına hata değil, ama satışı ilk iki ekran taşımalı. <b>Yeni sayfa bunu sağlıyor:</b> ilk iki ekranda değer önerisi, otel logolu paketler, fiyat alma, arama, WhatsApp, tekrar sipariş ve kısayollar var.</li>
+<li><b>Karşılaştırma:</b> Apple ve Linear gibi siteler bölüm başına tek fikirle kısa sayfalar kullanıyor. B2B devler (Packhelp, Uline, Vistaprint) ise yeni sayfanızdakine benzer uzun, katmanlı ana sayfalar kullanıyor. Bir araştırma ekibinin tahmini hedefi 10-14 ekran; bu kaynakla doğrulanmış bir ölçüt değil, tahmin.</li>
+</ul>
+
+<h2>5. Tasarım ve dönüşüm: dünyanın en iyilerinin 12 ilkesi</h2>
+<div class="tw"><table>
+<tr><th>İlke (kaynaklı)</th><th>Örnek</th><th>Yeni sayfa</th></tr>
+<tr><td>İlk iki ekran satışı taşır</td><td>NN/g: dikkatin %74'ü</td><td class="i">Karşılıyor</td></tr>
+<tr><td>Tek ana eylem, tek eylem rengi</td><td>Tesla (yalnız sipariş düğmesi mavi), Stripe</td><td class="o">Kısmen: yeşil "Fiyat alın" ana düğme; WhatsApp, telefon ve numune de güçlü renkli</td></tr>
+<tr><td>Ürün ana sayfada başlar</td><td>Airbnb (arama), Notion</td><td class="i">Atölye sayfanın içinde</td></tr>
+<tr><td>Bir bölüm = bir fikir</td><td>Linear, Apple</td><td class="i">Büyük ölçüde (her bölümün tek konusu var)</td></tr>
+<tr><td>Görsel gösteri tek yerde, gerisi hafif</td><td>Stripe</td><td class="i">Karşılıyor</td></tr>
+<tr><td>Ana görsel hızlı ve öncelikli</td><td>Vodafone, Tokopedia</td><td class="k">Karşılamıyor (eski JPG). Çözüm hazır.</td></tr>
+<tr><td>Düzen kayması olmasın</td><td>Yahoo Japan, Economic Times</td><td class="i">Karşılıyor (0,08)</td></tr>
+<tr><td>Dokununca anında yanıt</td><td>redBus (+%7 satış)</td><td class="o">Tema JS'i nedeniyle orta</td></tr>
+<tr><td>Otomatik dönen slayttan kaçın</td><td>Baymard: yaklaşık yarısı başarısız</td><td class="o">Açılışta dönen sektör görseli var; durdurma düğmesi ve elle seçim var</td></tr>
+<tr><td>Kanıt eylemin yanında olsun</td><td>Dyson, Packhelp</td><td class="i">Numunede otel kanıtı, atölyede güvence satırı</td></tr>
+<tr><td>Makine okunur firma kimliği</td><td>Siemens, Google önerisi</td><td class="o">Talimatta, henüz yok</td></tr>
+<tr><td>Erişilebilirlik ve çok dil baştan</td><td>Stripe, Siemens</td><td class="o">Erişilebilirlik iyi; yeni bölümler yalnız Türkçe</td></tr>
+</table></div>
+
+<h2>6. Sektör karşılaştırması: 16 B2B hijyen, ambalaj ve logolu ürün firması</h2>
+<div class="tw"><table>
+<tr><th>Firma</th><th>Fiyat</th><th>Tasarım aracı</th><th>Numune</th><th>En az adet</th><th>Güven unsuru</th></tr>
+<tr><td><b>HijyenLab (yeni)</b></td><td>Atölyede</td><td class="i">Var (logo yükle, fiyat gör)</td><td class="i">Ücretsiz, ertesi gün kargoda</td><td class="i">Tabloda açık</td><td>39 referans, 8 belge, otel paketleri</td></tr>
+<tr><td>Essity / Tork</td><td>Yok</td><td>Yok (distribütör bulucu)</td><td>Bazı ürünlerde</td><td>Yok</td><td>"110 ülke"</td></tr>
+<tr><td>Kimberly-Clark Pro</td><td>Yok</td><td>Ürün bulucu</td><td>Danışmanlık formu</td><td>Yok</td><td>Kurumsal marka</td></tr>
+<tr><td>Uline</td><td>Katalog fiyatı</td><td>Özel baskı seçici</td><td>Katalog</td><td>"En az sipariş yok"</td><td>"%99,5 aynı gün kargo"</td></tr>
+<tr><td>Vistaprint</td><td>"$10'dan başlayan"</td><td>Tam tasarım stüdyosu</td><td>Var</td><td>Ürün sayfasında</td><td>Kampanyalar</td></tr>
+<tr><td>Packhelp</td><td>Anında teklif</td><td>3B kutu editörü</td><td class="k">Ücretli</td><td>30 adet</td><td>"125.300 şirket"</td></tr>
+<tr><td>Limepack (ıslak mendil)</td><td>Teklif</td><td>Yok</td><td>?</td><td>5.000</td><td>"%105 fiyat garantisi"</td></tr>
+<tr><td>noissue</td><td>"…'dan başlayan"</td><td>Online tasarım</td><td>?</td><td>Her zaman yazılı</td><td>TÜV sertifikası</td></tr>
+<tr><td>Sticker Mule</td><td>Var</td><td>Yükle, ücretsiz prova</td><td class="k">Ücretli ($9)</td><td>10 adet</td><td>188 bin yorum</td></tr>
+<tr><td>Duni (logolu peçete)</td><td>Yok</td><td>Yok, dijital taslak</td><td>Dijital</td><td>6.480</td><td>İlk siparişte indirim</td></tr>
+<tr><td>FSX (Japon oshibori)</td><td>?</td><td>Yok</td><td>?</td><td>?</td><td>"6.000+ işletme"</td></tr>
+<tr><td>Sense2 (logolu ıslak havlu)</td><td>Kademeli fiyat</td><td>?</td><td>?</td><td>5.000-10.000</td><td>Üretim süresi yazılı</td></tr>
+</table></div>
+<p><small>Tam tablo ve 16 firmanın ayrıntıları: <code>research_notes/dunya-karsilastirma/01_b2b_hijyen_ambalaj.md</code>. "?" bilinmiyor demek.</small></p>
+<p><b>Değerlendirme:</b> Doğrudan rakip kategorisinde (ıslak havlu, mendil, oshibori) HijyenLab hem araç, hem numune, hem şeffaflık açısından en ileri durumda. Geride kaldığı yer, self-servis devlerin kullandığı <b>büyük ve somut güven sayıları</b> ile <b>fiyat ipucu</b>.</p>
+
+<h2>7. SEO tam denetimi</h2>
+<div class="tw"><table>
+<tr><th>Madde</th><th>Durum</th><th>Ne yapılmalı</th></tr>
+<tr><td>Başlık (title)</td><td class="i">Yoast talimatı hazır</td><td>Webmaster madde 14a</td></tr>
+<tr><td>Meta açıklama</td><td class="k">Canlıda yok</td><td>Webmaster madde 14b (metin hazır)</td></tr>
+<tr><td>H1 ve başlık hiyerarşisi</td><td class="i">1 H1, 10 H2, düzgün sıra</td><td>—</td></tr>
+<tr><td>Anahtar kelimeler (rulo ıslak havlu, sıcak/soğuk havlu, rulo ıslak mendil)</td><td class="i">Doğal sıklıkta yerleştirildi</td><td>—</td></tr>
+<tr><td>Organization yapılandırılmış verisi</td><td class="k">Yok</td><td>Webmaster madde 14d (Yoast'ta "Kuruluş", logo, Instagram/X)</td></tr>
+<tr><td>LocalBusiness (adres, telefon)</td><td class="o">Yok</td><td>Öneri: Yoast Local ya da elle JSON-LD; Google İşletme profiliyle aynı adres</td></tr>
+<tr><td>Product (ürün) verisi</td><td class="o">Yok</td><td>Fiyat olmadığı için satış listesi değil; ürün sayfaları açılırsa "product snippet" mümkün</td></tr>
+<tr><td>Kanonik adres</td><td class="i">Var</td><td>—</td></tr>
+<tr><td>Çok dil (hreflang, WPML)</td><td class="o">Var, ama diğer dillerde eski bölümler</td><td>Yeni bölümlerin çevirileri (İngilizce ve Arapça öncelikli)</td></tr>
+<tr><td>Paylaşım (Open Graph)</td><td class="o">Metin eski ("kargo ücretsiz… ekonomik")</td><td>Webmaster madde 14c</td></tr>
+<tr><td>Görsel SEO (alt metin, dosya adı, WebP)</td><td class="i">Yeni bölümlerde tam</td><td>Açılış fotoğrafları WebP (yukarıda)</td></tr>
+<tr><td>Hız ve sayfa deneyimi</td><td class="o">Telefonda zayıf</td><td>Bölüm 2'deki 6 madde</td></tr>
+<tr><td>robots.txt ve site haritası</td><td class="i">Var (Yoast); iki ayrı "User-agent" grubu var</td><td>Küçük temizlik (tek grup)</td></tr>
+<tr><td>Ayrı ürün sayfaları (sıcak havlu, rulo ıslak havlu)</td><td class="o">Ana sayfa her aramayı tek başına taşıyor</td><td>Uzun vadede: her ürün ve sektör için ayrı sayfa (Packhelp ve Kimberly-Clark modeli)</td></tr>
+<tr><td>Yapay zekâ arama motorları</td><td class="o">Hazırlık yok</td><td>Öneri: <code>llms.txt</code> (Siemens kullanıyor) ve Organization verisi</td></tr>
+</table></div>
+
+<h2>8. Öncelikli eylem planı</h2>
+<h3><span class="etk e1">A</span> Bizim bölüm dosyalarında yapılabilecekler (onayınızla)</h3>
+<ol>
+<li><b>Açılış fotoğraflarını WebP'ye çevirmek</b> (telefon için 800, bilgisayar için 1200 piksel) ve teslim paketine eklemek. Ölçülen etki: LCP 13 sn'den 5 sn'ye, −600 KB.</li>
+<li><b>Animasyonları verimli tekniğe geçirmek:</b> açılıştaki ilerleme çubukları ve geçişler, aynı görünümle ama tarayıcıyı yormayan yöntemle. Ölçülen etki: LCP −1 sn, takılma −340 ms.</li>
+<li><b>Sıcak/serin görsellerini ekrana gelince yüklemek</b> ve küçültmek (−260 KB ilk yükleme).</li>
+<li><b>Numune bölümündeki WhatsApp düğmesini bir ton daha koyulaştırmak</b> (kontrast 4,31'den 5,4'e).</li>
+<li><b>Belge mühürlerindeki pastel renkleri bir ton koyulaştırmak</b> (kontrast 2,4-3,8'den 4,5'e). Bu, seçtiğiniz renkleri biraz değiştirir.</li>
+</ol>
+<h3><span class="etk e2">B</span> Webmasterın WordPress'te yapacakları (talimata eklenebilir)</h3>
+<ol>
+<li>Yoast: başlık, meta açıklama, paylaşım metni ve firma bilgisi (madde 14, hazır).</li>
+<li>Tema ayarı: telefonda <b>yakınlaştırmayı açmak</b> (viewport'taki <code>maximum-scale=1</code> kaldırılmalı).</li>
+<li>WP Fastest Cache: <b>kritik CSS</b> ve CSS/JS erteleme ayarları (bölümlerdeki küçük kodlar için daha önce verilen uyarıyla birlikte test edilmeli).</li>
+<li>Slider Revolution ve Joinchat eklentilerini, The7 yükleyicisini kapatmak (talimatta var).</li>
+<li>Elementor'da Google Fonts'un ikinci kez yüklenmesini kapatmak.</li>
+<li>Üst menüdeki telefon simgesine (<code>callto:</code>) erişilebilir ad vermek ve bağlantıyı <code>tel:</code> yapmak.</li>
+<li>robots.txt'deki iki ayrı grubu tek grupta birleştirmek.</li>
+</ol>
+<h3><span class="etk e3">C</span> İş kararları (bu raporun önerdiği, kararı size ait)</h3>
+<ol>
+<li><b>Somut güven sayısı:</b> devlerin hepsi büyük ve doğrulanabilir bir sayı kullanıyor. Elinizde gerçek bir veri varsa ("yılda X milyon havlu", "X yıldır", "X ilde Y işletme") açılış ya da referanslar bölümüne eklenebilir. Uydurma ya da yuvarlanmış sayı kullanılmamalı.</li>
+<li><b>Teslim süresi ve kargo:</b> rakipler açıkça yazıyor. Üretim süresi sayfada var (~25 gün); siparişte kargo koşulu da yazılabilir.</li>
+<li><b>Numuneyi "paket" olarak sunmak:</b> rakipler numuneyi ücretli veriyor; ücretsiz olması bir avantaj. Numune kutusunun içeriğini yazmama kararınız korunur; "ücretsiz, kargo bizden, ertesi gün kargoda" vurgusu güçlendirilebilir.</li>
+<li><b>Sektör sayfaları:</b> Otel, restoran, kurum için ayrı sayfalar hem SEO hem dönüşüm açısından dünya standardı.</li>
+<li><b>Fiyat ipucu:</b> Self-servis devlerin hepsi "…'dan başlayan" fiyat gösteriyor. Kararınız "ana sayfada fiyat yok"; rapor bu kararı değiştirmeyi önermiyor, yalnızca dünya karşılaştırmasındaki en büyük farkın bu olduğunu kayda geçiriyor.</li>
+</ol>
+<div class="uyari"><b>Sizin daha önce kapattığınız konular</b> (bu raporda önerilmiyor): Google puanı, müşteri yorumları, belge numarası paylaşımı, numune kutusu içeriği, renk sayısı.</div>
+
+<h2>9. Beklenen etki (kaynaklı vaka verisi)</h2>
+<p>Hız iyileştirmesinin iş sonucuna etkisi, Google'ın yayımladığı vakalarda ölçülmüş. HijyenLab'e en yakın model "form ve teklif" siteleri:</p>
+<ul>
+<li><b>Renault:</b> Ana görselin görünmesinde 1 saniyelik iyileşme, potansiyel müşteri formu dönüşümünü %13 artırdı, hemen çıkmayı 14 puan düşürdü (10 milyon ziyaret).</li>
+<li><b>Deloitte ve Google (37 marka):</b> Form siteleri için 0,1 saniyelik hızlanma, form sayfasına ilerlemeyi %21,6 artırdı.</li>
+<li><b>Vodafone (A/B testi):</b> LCP %31 iyileşince satış %8, potansiyel müşteri %15 arttı.</li>
+<li><b>Agrofy (B2B pazaryeri):</b> Yükleme sırasında sayfayı terk etme %3,8'den %0,9'a indi.</li>
+</ul>
+<p><small>Bu rakamlar başka firmaların sonuçları; HijyenLab için kesin tahmin değil, yön gösterir. "Amazon'da 100 ms = %1 satış" gibi ham verisi yayımlanmamış alıntılar kullanılmadı.</small></p>
+
+<h2>10. Sınırlar</h2>
+<ul>
+<li>Büyük firmaların siteleri doğrudan açılamadığı için onların hız rakamları ölçülemedi. Dünya karşılaştırması milyonlarca siteyi kapsayan HTTP Archive verisine dayanıyor.</li>
+<li>Yeni sayfa henüz yayında olmadığı için gerçek kullanıcı verisi yok. Yayından 28 gün sonra Google Search Console'daki Core Web Vitals raporu gerçek durumu gösterir.</li>
+<li>Bazı Google kuralları (ürün verisinin zorunlu alanları, LocalBusiness alanları, hreflang ayrıntıları) arama özetlerinden alındı; uygulamadan önce Google belgelerinden doğrulanmalı.</li>
+</ul>
+<p><small>Ayrıntılı kaynaklar: <code>calisma/research_notes/dunya-karsilastirma/01_b2b_hijyen_ambalaj.md</code>, <code>02_dunyanin_en_iyileri.md</code>, <code>03_olcutler_almanac_seo.md</code>. Lighthouse ham ölçümleri bu bilgisayarda saklanıyor.</small></p>
+</main></body></html>
