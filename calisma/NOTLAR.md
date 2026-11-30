@@ -272,3 +272,11 @@ D (koruyun) maddeleri: kullanıcıyla konuşulacak.
 - 30.11.2026 · TR açılış telefon simgesi: beyaz daire, kobalt simge (tr_palet.py içinde /*tr-tel*/).
 - 30.11.2026 · KULLANICI: "Bu renk harika, her şeyi bu şekilde yenileyelim ve her yeri kaydedelim." Kobalt & Buz artık KAYNAK dosyalarda (bölümler, KVKK, gizlilik metinleri); bütün diller kobalt. tr_palet.py artık etkisiz (idempotent) ama derlemede çalıştırılabilir. Talimat 20 güncellendi.
 - 30.11.2026 · Kullanıcı onayı: Ürünlerimiz bölümünün üst bloğu kaldırıldı (Size hangisi uygun? kutusu, en az sipariş tablosu, not). Başlık ve tek satır açıklama kaldı. TR kartlara 'renkli zeminde 10.000' (hl-renkli; diğer dillerde silinir), diğer dillerde kartlara 'en az 1 palet (36 koli)' eklendi (uygula.py).
+
+## 30.11.2026 — Geri bildirim listesi uygulandı
+- En üste çık düğmesi (sağ alt, kobalt, telefonda şeridin üstünde) — bütün diller.
+- Dış bağlantılar yeni sekmede; KVKK/gizlilik bağlantılarına eklendi (e-posta aynı sekmede bırakıldı).
+- Atölye: telefonda "Sayfaya devam et ↓"; tam ekranda "← HijyenLab'a dön" şeridi (site-return.js, Pages kökü).
+- Baskısız hataları (kullanıcı onayıyla düzeltildi): koli kutusu/fiyat uyuşmazlığı, üst sınır mesajı,
+  "Baskısız ürününüz" başlığı, özet/JPG başlığı "Ürün ve teklif önizlemesi"/"ÖN TEKLİF", "Fiyatı gör" düğmesi ortalandı.
+  Not: atölyenin kaynağı deneme/asama1 dalı; değişiklikler şimdilik yalnız Pages (onizleme) üzerinde.

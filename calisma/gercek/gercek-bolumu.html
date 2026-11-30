@@ -1,0 +1,89 @@
+<!-- HijyenLab · "Gerçek hayatta" bölümü (fotoğraf + video)
+     DURUM: FOTOĞRAF BEKLİYOR — gerçek fotoğraflar gelene kadar YAYINA ALINMAZ (section "hidden").
+     Fotoğraflar gelince: her <figure> içindeki .hl-bos kutusunu <img> ile değiştirin, alt metni ve yeri yazın,
+     sonra <section> etiketindeki "hidden" özelliğini silin. Yeri: "Sertifikalar" bölümünden önce. -->
+<section class="hl-gh" id="gercek-hayatta" aria-labelledby="hl-gh-b" hidden data-durum="foto-bekliyor">
+<style>
+.hl-gh{--k:#1638c4;--kk:#0b2286;--buz:#c9f0ff;--buzk:#9fe2ff;--acik:#f4f8ff;font-family:Blinker,Helvetica,Arial,sans-serif;color:#1d2a44;background:var(--acik);padding:76px 20px 80px}
+.hl-gh *{box-sizing:border-box}
+.hl-gh .hl-ic{max-width:1180px;margin:0 auto}
+.hl-gh .hl-etiket{display:inline-block;background:var(--buz);color:var(--kk);font-weight:700;font-size:15px;border-radius:999px;padding:5px 14px;margin-bottom:14px}
+.hl-gh h2{font-size:48px;line-height:1.05;font-weight:700;color:var(--kk);margin:0 0 14px;max-width:760px}
+.hl-gh .hl-giris{font-size:20px;line-height:1.55;margin:0 0 34px;max-width:640px;color:#3a4a66}
+.hl-gh .hl-izgara{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:220px;grid-auto-flow:dense;gap:14px}
+.hl-gh figure{margin:0;position:relative;border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 10px 30px rgba(11,34,134,.08)}
+.hl-gh .hl-v{grid-row:span 3}
+.hl-gh .hl-g,.hl-gh .hl-g1{grid-column:span 2}
+.hl-gh figure img,.hl-gh figure video{display:block;width:100%;height:100%;object-fit:cover}
+.hl-gh figure button.hl-ac{all:unset;display:block;width:100%;height:100%;cursor:zoom-in}
+.hl-gh figure button.hl-ac:focus-visible{outline:3px solid var(--k);outline-offset:-3px}
+.hl-gh figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 12px;background:linear-gradient(transparent,rgba(5,15,60,.72));color:#fff;font-size:15px;line-height:1.3;font-weight:600;pointer-events:none}
+.hl-gh figcaption small{display:block;font-weight:400;font-size:13px;opacity:.85}
+.hl-gh .hl-bos{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:18px;text-align:center;border:2px dashed var(--buzk);border-radius:18px;color:#4a5b7a;font-size:15px;line-height:1.35;background:repeating-linear-gradient(45deg,#fff,#fff 12px,#f7faff 12px,#f7faff 24px)}
+.hl-gh .hl-bos svg{width:34px;height:34px;stroke:var(--k);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.hl-gh .hl-bos b{color:var(--kk);font-size:16px}
+.hl-gh .hl-bos+figcaption{display:none}
+.hl-gh .hl-not{margin:22px 0 0;font-size:15px;color:#5f6b76}
+.hl-gh .hl-not a{color:var(--k);font-weight:700;text-decoration:none;display:inline-block;padding:12px 0;margin:-12px 0}
+.hl-gh .hl-not a:hover{text-decoration:underline}
+.hl-gh dialog{border:0;padding:0;background:transparent;max-width:min(1100px,94vw);max-height:92vh}
+.hl-gh dialog::backdrop{background:rgba(5,15,60,.85)}
+.hl-gh dialog img{display:block;max-width:100%;max-height:86vh;border-radius:12px}
+.hl-gh dialog p{color:#fff;margin:10px 0 0;font-size:16px}
+.hl-gh dialog button{position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;border-radius:50%;background:#fff;color:var(--kk);font-size:24px;line-height:1;cursor:pointer}
+@media(max-width:900px){.hl-gh .hl-izgara{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:200px}.hl-gh .hl-v{grid-row:span 2}.hl-gh .hl-g1{grid-column:auto}}
+@media(max-width:560px){.hl-gh{padding:48px 16px 56px}.hl-gh h2{font-size:34px}.hl-gh .hl-giris{font-size:18px;margin-bottom:24px}.hl-gh .hl-izgara{grid-auto-rows:170px;gap:10px}.hl-gh .hl-v{grid-row:span 2}}
+</style>
+<div class="hl-ic">
+  <span class="hl-etiket">Gerçek hayatta</span>
+  <h2 id="hl-gh-b">Masada, otelde, serviste: ürünlerimiz böyle görünüyor</h2>
+  <p class="hl-giris">Stüdyo çekimi yok, yapay görsel yok. Müşterilerimizin ve ekibimizin telefonla çektiği, düzenlenmemiş fotoğraflar ve videolar.</p>
+
+  <div class="hl-izgara">
+    <!-- 1) DİKEY VİDEO (9:16, 15–30 sn, sessiz). Gelince .hl-bos yerine:
+         <video src="gorseller/gercek-video.mp4" poster="gorseller/gercek-video-kapak.webp" controls playsinline muted preload="none"></video> -->
+    <figure class="hl-v">
+      <div class="hl-bos"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="M16 10l5-3v10l-5-3z"/></svg><b>Video</b>Rulo havlunun elde açılışı, 15–30 sn, dikey</div>
+      <figcaption>Paketi açıp kullanmak<small>Müşteri izniyle</small></figcaption>
+    </figure>
+    <!-- 2–7) FOTOĞRAFLAR. Gelince .hl-bos yerine:
+         <button type="button" class="hl-ac"><img src="gorseller/gercek-1.webp" alt="..." width="1600" height="1200" loading="lazy" decoding="async"></button> -->
+    <figure class="hl-g1">
+      <div class="hl-bos"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/></svg><b>Restoran masası</b>Logolu rulo havlu, servis tabağının yanında, gün ışığında</div>
+      <figcaption>Restoran masasında logolu rulo havlu<small>Şehir · Müşteri izniyle</small></figcaption>
+    </figure>
+    <figure>
+      <div class="hl-bos"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/></svg><b>Otel</b>Resepsiyonda ya da odada ürün</div>
+      <figcaption>Otel resepsiyonunda<small>Şehir · Müşteri izniyle</small></figcaption>
+    </figure>
+    <figure>
+      <div class="hl-bos"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/></svg><b>Elde paket</b>Logoya yakın plan, gerçek el</div>
+      <figcaption>Logo yakın plan<small>HijyenLab</small></figcaption>
+    </figure>
+    <figure>
+      <div class="hl-bos"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/></svg><b>Koli açılışı</b>Koli içindeki dizilim, yukarıdan</div>
+      <figcaption>Koliden çıktığı gibi<small>HijyenLab</small></figcaption>
+    </figure>
+    <figure>
+      <div class="hl-bos"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/></svg><b>Üretim</b>Paketleme hattından bir kare</div>
+      <figcaption>Üretim hattımızdan<small>HijyenLab</small></figcaption>
+    </figure>
+    <figure class="hl-g">
+      <div class="hl-bos"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/></svg><b>Oshibori servisi</b>Sıcak havlu tepside, misafire sunulurken</div>
+      <figcaption>Sıcak Oshibori servisi<small>Şehir · Müşteri izniyle</small></figcaption>
+    </figure>
+    <figure>
+      <div class="hl-bos"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/></svg><b>Kafe / klinik</b>Tezgâhta ya da bekleme alanında ıslak mendil</div>
+      <figcaption>Kafe tezgâhında ıslak mendil<small>Şehir · Müşteri izniyle</small></figcaption>
+    </figure>
+  </div>
+  <p class="hl-not">Ürünü kendi elinizde görmek ister misiniz? <a href="#ucretsiz-numune">Ücretsiz numune isteyin →</a></p>
+  <dialog class="hl-buyuk" aria-label="Fotoğraf"><button type="button" aria-label="Kapat">×</button><img alt=""><p></p></dialog>
+</div>
+<script>
+/* Fotoğrafa basınca büyük görünüm; Esc veya × ile kapanır */
+(function(){var k=document.getElementById('gercek-hayatta');if(!k)return;var d=k.querySelector('.hl-buyuk');if(!d||!d.showModal)return;var im=d.querySelector('img'),p=d.querySelector('p');
+k.addEventListener('click',function(e){var b=e.target.closest('button.hl-ac');if(!b)return;var i=b.querySelector('img'),c=b.closest('figure').querySelector('figcaption');im.src=i.currentSrc||i.src;im.alt=i.alt;p.textContent=c?c.firstChild.textContent:'';d.showModal();});
+d.querySelector('button').addEventListener('click',function(){d.close();});d.addEventListener('click',function(e){if(e.target===d)d.close();});})();
+</script>
+</section>

@@ -30,7 +30,12 @@
 .hl-at .hl-risk{margin:0 0 6px;text-align:center;font-size:15px;font-weight:700;color:#2f7a3a}
 .hl-at .hl-sure{margin:14px auto 0;font-size:16px;color:#5f6b76;text-align:center}
 @media(max-width:560px){.hl-at .hl-cerceve{height:85vh;min-height:520px}.hl-at .hl-baslat{min-height:260px}.hl-at .hl-baslat b{font-size:20px}.hl-at .hl-sure{font-size:15px}.hl-at .hl-guv{font-size:14.5px}.hl-at{padding:44px 12px 52px}.hl-at h2{font-size:32px}.hl-at .hl-giris{font-size:17px}.hl-at .hl-adim{font-size:13.5px;flex-wrap:nowrap;gap:6px 12px;margin-top:14px}.hl-at .hl-bas{margin-bottom:16px}.hl-at .hl-giris{display:none}.hl-at .hl-guv{font-size:14px;margin-top:12px}.hl-at .hl-sure{font-size:13.5px;margin-top:8px}.hl-at .hl-risk,.hl-at .hl-logo-yok,.hl-at .hl-onay2{font-size:13.5px}.hl-at .hl-uygulama{border-radius:16px}}
-.hl-at .hl-cerceve[hidden]{display:none!important}.hl-at .hl-tik{list-style:none;margin:18px auto 6px;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;font-size:16px;font-weight:700;color:#0b2286}.hl-at .hl-tik li::before{content:"✓";color:#2c9a52;margin-right:6px}.hl-at .hl-yardim{margin:14px 0 0;text-align:center;font-size:16px;color:#383838}.hl-at .hl-yardim a{color:#0f7a3e;font-weight:700;text-decoration:none;display:inline-block;padding:12px 0;margin:-12px 0}.hl-at .hl-yardim a:hover{text-decoration:underline}.hl-at .hl-ayri a{display:inline-block;padding:12px 0;margin:-12px 0}@media(max-width:560px){.hl-at .hl-tik{font-size:15px;gap:4px 14px}.hl-at .hl-yardim{font-size:15px}}
+.hl-at .hl-cerceve[hidden]{display:none!important}
+.hl-devam{display:none}
+@media(max-width:760px){.hl-devam{display:flex;align-items:center;gap:6px;position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));z-index:9992;min-height:48px;padding:0 20px;border:1px solid #9fe2ff;border-radius:999px;background:#c9f0ff;color:#0b2286;font:700 16px Blinker,Helvetica,Arial,sans-serif;box-shadow:0 8px 22px rgba(11,34,134,.25);cursor:pointer;opacity:0;visibility:hidden;transform:translate(-50%,12px);transition:opacity .25s,transform .25s,visibility .25s}
+.hl-devam.on{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.hl-devam:focus-visible{outline:3px solid #1638c4;outline-offset:2px}}
+@media(prefers-reduced-motion:reduce){.hl-devam{transition:none}}.hl-at .hl-tik{list-style:none;margin:18px auto 6px;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;font-size:16px;font-weight:700;color:#0b2286}.hl-at .hl-tik li::before{content:"✓";color:#2c9a52;margin-right:6px}.hl-at .hl-yardim{margin:14px 0 0;text-align:center;font-size:16px;color:#383838}.hl-at .hl-yardim a{color:#0f7a3e;font-weight:700;text-decoration:none;display:inline-block;padding:12px 0;margin:-12px 0}.hl-at .hl-yardim a:hover{text-decoration:underline}.hl-at .hl-ayri a{display:inline-block;padding:12px 0;margin:-12px 0}@media(max-width:560px){.hl-at .hl-tik{font-size:15px;gap:4px 14px}.hl-at .hl-yardim{font-size:15px}}
 </style>
 <div class="hl-ic">
   <div class="hl-bas">
@@ -48,6 +53,7 @@
     <button type="button" class="hl-baslat"><span class="hl-baslat-i" aria-hidden="true">▶</span><b>Tasarım Atölyesi'ni başlatın</b><small>Üç adımda fiyatınızı görün</small></button>
     <iframe class="hl-cerceve" data-src="https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/" title="HijyenLab Tasarım Atölyesi" allow="clipboard-write" referrerpolicy="strict-origin-when-cross-origin" hidden></iframe>
   </div>
+  <button type="button" class="hl-devam" hidden><span>Sayfaya devam et</span> <span aria-hidden="true">↓</span></button>
   <p class="hl-yardim">Logonuzu yükleyemiyor musunuz? <a href="https://wa.me/905425699869?text=Merhaba%2C%20logomu%20g%C3%B6nderiyorum%2C%20ambalaj%20g%C3%B6rseli%20ve%20fiyat%20rica%20ediyorum.%20%C3%9Cr%C3%BCn%3A%20%20%7C%20Adet%3A%20" target="_blank" rel="noopener">WhatsApp'tan gönderin, biz yükleyelim →</a></p>
   <p class="hl-ayri"><a href="https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/" target="_blank" rel="noopener">Tasarım Atölyesi'ni tam ekranda açın ↗</a></p>
 </div>
@@ -57,6 +63,11 @@
 function ac(){if(!f||f.getAttribute('src'))return;f.setAttribute('src',f.getAttribute('data-src'));f.hidden=false;if(b)b.remove();}
 if(b)b.addEventListener('click',ac);
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href="#hl-atolye-uygulama"]');if(a)ac();});
-if(location.hash==='#hl-atolye-uygulama')ac();})();
+if(location.hash==='#hl-atolye-uygulama')ac();
+/* Telefonda atölye ekranı kaplayınca parmak atölyenin içinde kalır; altta "Sayfaya devam et" düğmesi çıkar ve sayfanın devamına geçirir */
+var d=document.querySelector('.hl-devam'),y=document.querySelector('.hl-at .hl-yardim');
+if(d&&f&&'IntersectionObserver' in window){document.body.appendChild(d);d.hidden=false;
+new IntersectionObserver(function(e){d.classList.toggle('on',!f.hidden&&e[0].intersectionRatio>.55);},{threshold:[0,.55,1]}).observe(f);
+d.addEventListener('click',function(){var h=(y||k).getBoundingClientRect().top+window.pageYOffset-80;window.scrollTo({top:h,behavior:'smooth'});d.classList.remove('on');});}})();
 </script>
 </section>

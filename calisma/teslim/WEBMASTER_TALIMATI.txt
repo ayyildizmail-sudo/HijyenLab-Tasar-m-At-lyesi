@@ -372,3 +372,20 @@ YENİ BÖLÜM SIRASI (menünün altından itibaren, yukarıdan aşağıya):
    Sitedeki bütün paket görselleri (ürünler, numune, baskı, ihracat bölümleri; bütün diller) kobalt logolu ve
    kobalt "renkli zemin" paketlerle yeniden üretildi; gorseller/ klasöründeki dosyaları yeniden yükleyin.
 
+
+22) EN ÜSTE ÇIK DÜĞMESİ (bütün diller)
+   Açılış bölümü dosyasında hazırdır: sayfa aşağı kaydırılınca sağ altta yuvarlak kobalt ok belirir; telefonda
+   alt iletişim şeridinin üstünde durur. Çift düğme olmaması için temanın kendi "yukarı çık" düğmesini kapatın
+   (The7 > Theme Options > General / "Back to top" ayarı).
+
+23) BAĞLANTILAR YENİ SEKMEDE
+   WhatsApp, Instagram, X, KVKK/gizlilik metni ve "Tasarım Atölyesi'ni tam ekranda açın" bağlantıları yeni
+   sekmede açılır (target="_blank" rel="noopener"); ziyaretçi ana sayfayı kaybetmez. Sayfa içi bağlantılar ve
+   e-posta bağlantıları aynı sekmede kalır. Elementor'da bu bağlantıları düzenlerken bu özelliği silmeyin.
+
+24) TASARIM ATÖLYESİ'NDEN DÖNÜŞ
+   a) Ana sayfada, telefonda atölye ekranı kaplayınca altta "Sayfaya devam et ↓" düğmesi çıkar (atölye bölümü
+      dosyasında hazır).
+   b) Atölye tam ekranda açıldığında en üstte "← HijyenLab'a dön" şeridi görünür; ana sayfanın atölye bölümüne
+      döner. Atölye sitenin içine gömülüyken bu şerit görünmez. Atölye kendi sunucusuna taşınınca bu dosya
+      (site-return.js) ve baskısız düzeltmeleri de birlikte taşınmalıdır.
