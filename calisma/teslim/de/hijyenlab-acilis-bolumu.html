@@ -24,7 +24,7 @@ function kaydet(v){try{localStorage.setItem(k,v);}catch(e){}}
 b.querySelector('.hl-dil-m').textContent=M[o][0];
 var a=b.querySelector('.hl-dil-a');a.textContent=M[o][1];a.href=U[o];a.setAttribute('hreflang',o);a.setAttribute('lang',o);
 var x=b.querySelector('.hl-dil-x');x.setAttribute('aria-label',M[o][2]);x.title=M[o][2];
-b.setAttribute('lang',o);if(o==='ar')b.setAttribute('dir','rtl');
+b.setAttribute('lang',o);b.setAttribute('dir',o==='ar'?'rtl':'ltr');
 a.addEventListener('click',function(){kaydet(o);});
 x.addEventListener('click',function(){kaydet(su);b.hidden=true;});
 b.hidden=false;})();

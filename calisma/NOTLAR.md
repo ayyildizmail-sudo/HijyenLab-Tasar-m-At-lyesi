@@ -258,3 +258,4 @@ D (koruyun) maddeleri: kullanıcıyla konuşulacak.
 
 ## 30.11.2026 · Dil önerisi şeridi
 - Kullanıcı canlı örnek incelemesinden sonra "öneri şeridini yap" dedi. IP'ye göre yönlendirme YOK (Google önerisi, WPML uyarısı). Tarayıcı diline göre, engellemeyen şerit; seçim localStorage'da (hl-dil-secim). Açılış bölümünün başında (Türkçe kaynakta), bütün dillere çeviri hattıyla geçiyor; metinler JS sözlüğünde, çevrilmez. Talimat adım 18.
+- 30.11.2026 · Pages önizlemelerine sitenin üst bilgisinin benzeri (logo, menü, dil seçici, TR'de Hemen Ara) eklendi: diller/cevir/pages_diller.py. Talimat 18d: menü adı düzeltmeleri.

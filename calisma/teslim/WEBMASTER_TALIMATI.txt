@@ -347,4 +347,10 @@ YENİ BÖLÜM SIRASI (menünün altından itibaren, yukarıdan aşağıya):
       Bir dilin sayfası henüz yayında değilse (ör. Yunanca ya da Bulgarca WPML'e eklenmeden önce) o dili bütün
       açılış dosyalarındaki data-diller listesinden silin; aksi hâlde öneri boş sayfaya gider.
    c. WPML'in "tarayıcı diline göre otomatik yönlendirme" seçeneği KAPALI kalmalı.
+   d. Menü adları (tema üst bilgisi, WPML ile her dil): mevcut çevirilerin bazıları hatalı. Önerilen:
+        DE Produkte · Referenzen · Zertifikate · Kontakt     FR Produits · Références · Certificats · Contact
+        ES Productos · Referencias · Certificados · Contacto RU Продукция · Наши клиенты · Сертификаты · Контакты
+        RO Produse · Referințe · Certificări · Contact      AR المنتجات · المراجع · الشهادات · اتصل بنا
+        EL Προϊόντα · Αναφορές · Πιστοποιητικά · Επικοινωνία  BG Продукти · Референции · Сертификати · Контакти
+      (Şu an RU'da "Referanslar" yerine "Приятно работать", FR/ES'de "İletişim" yerine "Communication/Comunicación" yazıyor.)
 
