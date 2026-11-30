@@ -232,3 +232,4 @@ D (koruyun) maddeleri: kullanıcıyla konuşulacak.
 - İNGİLİZCE PİLOT hazır: çeviri sözlüğü scratchpad/en/en_map.py (+ uygula_en.py, en_derle.py, en_onizleme.py, en_hepsi.sh). Kaynak: calisma/en/<bölüm>/; teslim: calisma/teslim/en/ (10 bölüm + hijyenlab-privacy-notice.html). EN'e özel görseller (İngilizce yazılı paketler) gorseller/en-*.webp (10 adet); diğer 71 görsel TR ile ortak. EN kimlikleri: product, references, certificates, contact. Atölye EN'de WhatsApp/e-posta ile logo gönderme (atölye EN sürümü ayrı iş). Talimat 16. adım. Yoast EN başlık/açıklama talimatta.
 
 - 30.11.2026 (EN düzeltme): Baskısız bölümünde yurtdışı kuralı: giriş metni "by the pallet, ready in just 5 days"; avantaj listesine "Ready in 5 days" eklendi (baskısızda termin 5 gün). Türkçe baskısız bölümüne dokunulmadı.
+- 30.11.2026 (EN): Özel koku kuralı Türkçe dışı sayfalarda 'en az 2 palet, tüm ürünler için' (Türkçede 20.000 adet aynen kalır).
