@@ -1,0 +1,226 @@
+HijyenLab.com · Ana sayfa yenileme · Yükleme talimatı
+=====================================================
+
+Paket içeriği
+- hijyenlab-acilis-bolumu.html        : Yeni açılış bölümü (slaytın yerine)
+- hijyenlab-urunler-bolumu.html       : Yeni Ürünler bölümü
+- hijyenlab-referanslar-bolumu.html   : Yeni Referanslar bölümü
+- hijyenlab-sicak-soguk-bolumu.html   : Yeni "Sıcak ya da serin servis" bölümü
+- hijyenlab-baskisiz-bolumu.html      : Yeni "Baskısız ürünler" bölümü
+- hijyenlab-numune-bolumu.html        : Yeni "Ücretsiz numune" bölümü
+- hijyenlab-sertifika-bolumu.html     : Yeni "Her ülkeye ihracat" bölümü (belgeler ve çevre birlikte)
+- hijyenlab-baski-bolumu.html         : Yeni "Kendi bünyemizde baskı" bölümü
+- hijyenlab-atolye-bolumu.html        : Yeni Tasarım Atölyesi bölümü
+- hijyenlab-iletisim-bolumu.html      : Yeni iletişim bölümü ve alt bilgi
+- gorseller/ klasörü (75 WebP görsel)      : Bölümlerin görselleri (aşağıdaki 0. adımla sunucuya yüklenir).
+  Çok küçük birkaç görsel dosyaların içindedir; geri kalanı gorseller/ klasöründedir (sayfa hızı için).
+- onizleme-masaustu.jpg / onizleme-telefon.jpg : Ana sayfanın değişiklikler sonrası tam görünümü.
+
+Süre: yaklaşık 30–40 dakika. Yalnızca Türkçe ana sayfa.
+Her HTML bölümü için Elementor bölüm ayarı: Tam genişlik, iç boşluk (padding) 0.
+Aşağıda geçmeyen bölümlere dokunmayın.
+
+YENİ BÖLÜM SIRASI (menünün altından itibaren, yukarıdan aşağıya):
+   1. Açılış            (hijyenlab-acilis-bolumu.html)
+   2. Ürünler           (hijyenlab-urunler-bolumu.html)
+   3. Sıcak ya da serin (hijyenlab-sicak-soguk-bolumu.html)
+   4. Referanslar       (hijyenlab-referanslar-bolumu.html)
+   5. Ücretsiz numune   (hijyenlab-numune-bolumu.html)
+   6. Tasarım Atölyesi  (hijyenlab-atolye-bolumu.html)
+   7. Baskısız ürünler  (hijyenlab-baskisiz-bolumu.html)
+   8. Kendi baskımız    (hijyenlab-baski-bolumu.html)
+   9. Her ülkeye ihracat, belgeler ve çevre (hijyenlab-sertifika-bolumu.html)
+  10. İletişim ve alt bilgi (hijyenlab-iletisim-bolumu.html)
+   Yeni bölümleri eski bölümlerin yerine koyarken bu sırayı esas alın. Elementor'da bölümü
+   tutup sürükleyerek ya da bölümün sağ tık menüsündeki taşıma ile sıralayabilirsiniz.
+
+
+0) ÖNCE GÖRSELLERİ YÜKLEYİN (bir kez)
+
+   a. Sunucuda (FTP ya da hosting dosya yöneticisi) wp-content/uploads/ klasörünün içinde
+      "hijyenlab-ana-sayfa" adında yeni bir klasör açın.
+   b. Paketteki gorseller/ klasörünün İÇİNDEKİ bütün dosyaları bu klasöre yükleyin.
+      Sonuçta adresler şöyle olmalı: https://www.hijyenlab.com/wp-content/uploads/hijyenlab-ana-sayfa/urunler-rulo-islak-havlu-25x30.webp
+   c. Kontrol: yukarıdaki adresi tarayıcıda açın; paket görseli görünmeli.
+      (WordPress Ortam Kütüphanesi'ne yüklemeyin: kütüphane dosyaları yıl/ay klasörlerine koyar ve adresler değişir.)
+
+
+1) ESKİ "ÜRÜNLER" BÖLÜMÜNÜ YENİSİYLE DEĞİŞTİRİN (Elementor)
+
+   a. Ana sayfayı Elementor ile açın.
+   b. Açılış görselinin ("En İyilerin Tercihi!") hemen altındaki bölümü bulun:
+      solda paket fotoğrafı ve ikonlar, sağda "HijyenLab rulo ıslak havluları otel, restoran..."
+      metni olan bölüm. Bu bölümün Gelişmiş > CSS ID değeri "urunler"dir.
+   c. Bu bölümün yerine boş bir bölüm (tek sütun) ekleyin, içine bir "HTML" bileşeni koyun.
+   d. hijyenlab-urunler-bolumu.html dosyasını bir metin düzenleyiciyle açın (Not Defteri vb.),
+      tamamını kopyalayıp HTML bileşenine yapıştırın.
+   e. Eski bölümü silin.
+   f. Yeni bölümün Düzen ayarlarında "İçerik genişliği"ni "Tam genişlik" yapın ve
+      iç boşlukları (padding) 0 yapın. Bölüm kendi boşluklarını ve 1140 px genişliğini içerir.
+   g. Güncelle'ye basın.
+
+   Not: Menüdeki "Ürünler" bağlantısı yeni bölüme gider. Bölümün kodunda id="urunler" vardır.
+   Eski bölüm silinmezse aynı kimlikten iki tane olur ve menü bağlantısı yanlış yere gidebilir.
+
+
+2) TASARIM ATÖLYESİ BÖLÜMÜ VE BAĞLANTILARI
+
+   a. Ücretsiz numune bölümünün hemen ALTINA (Baskısız ürünlerin üstüne) yeni bir HTML bileşeni koyup
+      hijyenlab-atolye-bolumu.html içeriğini yapıştırın (Tam genişlik, iç boşluk 0).
+      Bölümde kısa bir başlık ve altında Tasarım Atölyesi uygulaması vardır.
+   b. Tasarım Atölyesi uygulaması bölümün içinde hazırdır (iframe, adresi data-src içinde):
+      https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/
+      Ayrıca bir kod yerleştirmenize gerek yoktur. Altında "tam ekranda açın" bağlantısı vardır.
+      Atölye şirket alan adına taşınınca (ör. tasarim.hijyenlab.com) yalnızca bu iki adresi değiştirin.
+   c. HIZ: Atölye sayfa açılışında hiç yüklenmez. Ziyaretçi "Tasarım Atölyesi'ni başlatın"a ya da sayfadaki
+      herhangi bir "fiyat alın" bağlantısına basınca açılır.
+   d. Açılış, Ürünler, Baskısız ürünler ve alt bilgideki "fiyat alın" bağlantıları doğrudan atölye kutusuna
+      (href="#hl-atolye-uygulama") iner. Bunlara dokunmanıza gerek yok.
+
+
+3) REFERANSLAR BÖLÜMÜ (Elementor)
+
+   Mevcut "Referanslar" bölümünü (CSS ID "referanslar", kayan logo şeritleri) silin,
+   yerine bir HTML bileşeni koyup hijyenlab-referanslar-bolumu.html içeriğini yapıştırın.
+   Bölüm ayarları: Tam genişlik, iç boşluk 0.
+
+
+4) SICAK/SOĞUK KULLANIM SLAYTI YERİNE YENİ BÖLÜM (Slider Revolution → Elementor HTML)
+
+   Rulolar ve "Birini seçin" yazısının olduğu sıcak/soğuk slaytını içeren bölümü silin.
+   Bu slaytın masaüstü ve mobil için iki ayrı bölümü var; ikisini de silin.
+   Yerine tek bir HTML bileşeni koyup hijyenlab-sicak-soguk-bolumu.html içeriğini yapıştırın.
+   Bu bölüm Ürünler bölümünün HEMEN ALTINDA durmalı ("Isıtıcıyı inceleyin" bağlantısı üstteki ısıtıcıya gider).
+   Bölüm ayarları: Tam genişlik, iç boşluk 0. (Yeni bölüm telefona kendisi uyum sağlar.)
+   Bölüm mevsime göre açılır: 15 Nisan–14 Eylül arası önce "Serin", 15 Eylül–14 Nisan arası önce "Sıcak"
+   görünür (ziyaretçinin tarihine göre, otomatik; her yıl elle değiştirmek gerekmez, önbellekten etkilenmez).
+
+
+5) "SİZ İSTEYİN, BİZ TASARLAYALIM!" BÖLÜMÜNÜ SİLİN
+
+   Pembe zeminli, fırçalı paket görselli bölümü tamamen silin. (Yerine bir şey konmayacak.)
+
+
+6) "HAZIR SERİLERİMİZDEN SEÇİN" BÖLÜMÜ YERİNE BASKISIZ ÜRÜNLER
+
+   "Daha az sayıda üretim talebiniz varsa hazır serilerimizden seçin!" bölümünü silin.
+   Yerine bir HTML bileşeni koyup hijyenlab-baskisiz-bolumu.html içeriğini yapıştırın.
+   Bölüm ayarları: Tam genişlik, iç boşluk 0.
+
+
+7) "ÜCRETSİZ NUMUNE HİJYENLAB'DA!" BÖLÜMÜ YERİNE YENİ BÖLÜM
+
+   Kurye fotoğraflı "Ücretsiz numune" bölümünü silin. Bu bölümün masaüstü ve mobil için
+   iki ayrı kopyası var; ikisini de silin. Yerine bir HTML bileşeni koyup
+   hijyenlab-numune-bolumu.html içeriğini yapıştırın. Bölüm ayarları: Tam genişlik, iç boşluk 0.
+
+
+8) "HER ÜLKEYE İHRACAT" BÖLÜMÜ YERİNE YENİ BÖLÜM
+
+   Dünya küreli, gri belge logolu "Her ülkeye ihracat" bölümünü silin. Yerine bir HTML bileşeni
+   koyup hijyenlab-sertifika-bolumu.html içeriğini yapıştırın. Bölüm ayarları: Tam genişlik, iç boşluk 0.
+
+
+9) "3 YIL" VE "6 RENK" BÖLÜMÜ YERİNE YENİ BÖLÜM
+
+   Büyük "3" ve gökkuşağı renkli "6" rakamlarının olduğu bölümü silin. Yerine bir HTML bileşeni
+   koyup hijyenlab-baski-bolumu.html içeriğini yapıştırın. Bölüm ayarları: Tam genişlik, iç boşluk 0.
+
+
+10) "ÇEVRE DOSTU ÜRETİM" BÖLÜMÜNÜ SİLİN
+
+   Yeşil zeminli, palmiye yapraklı "Çevre dostu üretim" bölümünü silin. Bu bölümün masaüstü ve mobil için
+   iki ayrı kopyası var; ikisini de silin. Yerine bir şey konmayacak: çevre bilgisi artık
+   "Her ülkeye ihracat" bölümünün (hijyenlab-sertifika-bolumu.html) içinde.
+
+
+11) İLETİŞİM VE ALT BİLGİ
+
+   a. "Bize ulaşın" bölümünü (form ve gri logolar; masaüstü ve mobil iki kopya) silin.
+   b. Yerine bir HTML bileşeni koyup hijyenlab-iletisim-bolumu.html içeriğini yapıştırın.
+      Bölüm ayarları: Tam genişlik, iç boşluk 0.
+   c. FORM (HTML bileşenini BÖLMEYİN):
+      Dosyadaki form yalnızca görünüm içindir. Bileşenin kodunda şu satırı bulun:
+          <div class="hl-form-yeri">
+      Hemen altındaki <form class="hl-form" ...> satırından </form> satırına kadar olan kısmı silin ve
+      yerine yalnızca şu kısa kodu yazın:
+          [wpforms id="1388"]
+      Elementor'un HTML bileşeni kısa kodları çalıştırır; ayrı bir bileşene ya da sütuna gerek yoktur.
+      Bileşeni ikiye bölmek açık kalan etiketler bıraktığı için sayfa düzenini bozar, yapmayın.
+      Bölümün CSS'i WPForms formunu da aynı görünümde biçimlendirir.
+      WPForms formu KISA olmalı. Zorunlu alanlar yalnızca: Ad soyad, Telefon, KVKK onay kutusu.
+      İsteğe bağlı alanlar: İşletme tipi (WPForms "Çoktan seçmeli" alanı, seçenekler: Otel, Restoran / kafe, Şirket,
+      Resmi kurum, Diğer), İlgilendiğiniz ürün (açılır liste: Rulo ıslak havlu, Katlı ıslak havlu, Islak mendil,
+      Oshibori, Isıtıcı, Baskısız ürünler, Ücretsiz numune), İşletme adı, E-posta, Mesajınız.
+      Gönder düğmesinin yazısı: "Sizi arayalım".
+      Kaydettikten sonra sayfayı açıp formun görünümünü kontrol edin ve bir deneme gönderimiyle e-postanın
+      gerçekten ulaştığını doğrulayın.
+   d. ALT BİLGİ (YALNIZCA ANA SAYFADA gizlenir):
+      Bölüm kendi alt bilgisini içerir. Temanın alt bilgisini gizleyen kod (#footer) bölümün içindedir ve
+      yalnızca bu bölümün bulunduğu ana sayfada çalışır. Tema Ayarları'nda alt bilgiyi KAPATMAYIN; oradaki
+      kapatma bütün sayfalardaki alt bilgiyi kaldırır.
+      Kontrol: ana sayfada tek alt bilgi görünmeli; başka bir sayfayı (ör. iletişim, ürün sayfası) açıp temanın
+      alt bilgisinin yerinde durduğunu doğrulayın.
+   e. KVKK AYDINLATMA METNİ SAYFASI:
+      - WordPress'te yeni bir sayfa açın. Başlık: "KVKK Aydınlatma Metni", kalıcı bağlantı (slug):
+        kvkk-aydinlatma-metni  → adres https://hijyenlab.com/kvkk-aydinlatma-metni/ olmalı.
+      - Sayfaya bir Elementor HTML bileşeni koyup hijyenlab-kvkk-aydinlatma-metni.html içeriğini yapıştırın.
+        (Sayfa başlığını tema ayrıca gösteriyorsa sayfa ayarlarından gizleyin; metnin kendi başlığı var.)
+      - İletişim bölümündeki form onay kutusu ve alt bilgideki bağlantı bu adrese gidecek şekilde hazır.
+      - Sayfayı arama motorlarına kapatmanıza gerek yok; menüye eklemenize de gerek yok.
+      - WPForms formundaki KVKK onay kutusunun "zorunlu" olduğundan emin olun.
+      - Siteye istatistik/reklam çerezi (Google Analytics, Meta Pixel vb.) eklenirse önce çerez onayı
+        (çerez bandı) kurulmalı; metnin 9. maddesi buna göre yazıldı.
+
+
+12) AÇILIŞ BÖLÜMÜ (Slider Revolution slaytının YERİNE)
+
+   a. Menünün hemen altındaki "En İyilerin Tercihi!" slaytını (Slider Revolution) içeren bölümü silin.
+   b. Yerine bir HTML bileşeni koyup hijyenlab-acilis-bolumu.html içeriğini yapıştırın
+      (Tam genişlik, iç boşluk 0).
+   c. Sektör fotoğrafları sitedeki mevcut görsellerden (wp-content/uploads/2022/02/HijyenLab-*.jpg) gelir;
+      paket görselleri dosyanın içindedir. HIZ İÇİN İSTEĞE BAĞLI: bu dört fotoğrafın 1200 piksel genişlikte
+      WebP sürümünü yükleyip dosyadaki adresleri onlarla değiştirebilirsiniz.
+   d. Slider Revolution sayfada başka yerde kullanılmıyorsa eklentiyi devre dışı bırakın; sayfa hızlanır.
+   e. Sağ alttaki sabit WhatsApp düğmesini kaldırın: "Joinchat" (creame-whatsapp-me) eklentisini devre dışı
+      bırakın. Telefon ve WhatsApp düğmeleri artık açılış bölümünde ve iletişim bölümünde yer alıyor.
+
+   f. Temanın yükleme animasyonunu kapatın: sayfa açılırken içerikten önce çıkan "yükleniyor" ekranı
+      siteyi yavaş gösteriyor. WordPress panelinde The7 → Theme Options → General → "Beautiful loading"
+      ayarını kapatıp kaydedin (ayarın adı tema sürümüne göre biraz farklı olabilir). Bu ayar bütün siteyi
+      etkiler; diğer sayfalar da daha hızlı açılır.
+
+
+13) KONTROL
+
+   - Sayfayı masaüstünde ve telefonda açın; görünüm önizleme görselleriyle aynı olmalı.
+   - Bölümler yukarıdaki "Yeni bölüm sırası"ndaki gibi dizilmeli.
+   - Menüden "Ürünler"e tıklayın; sayfa yeni bölüme kaymalı.
+   - Sıcak ya da serin servis bölümü ekranda iken 5 saniyede bir sıcak/serin arasında geçmeli.
+   - Referans logoları dört sıra halinde sağa ve sola kaymalı.
+   - Telefonda sayfayı aşağı kaydırın: altta "Logonuzla fiyat alın" ve "WhatsApp" düğmeli şerit çıkmalı;
+     atölye ve iletişim bölümünde gizlenmeli.
+   - Sayfa açılırken dönen bir yükleme ekranı çıkmamalı; içerik hemen görünmeli.
+   - Görsellerin hepsi görünmeli (görünmeyen varsa 0. adımdaki klasörü kontrol edin).
+   - Önbellek eklentisi (WP Fastest Cache) kullanılıyor; değişiklik görünmezse önbelleği temizleyin.
+     Önbellek/küçültme eklentisinde "JavaScript birleştir/ertele" açıksa bölümlerin içindeki küçük kodlar
+     bozulabilir; bu sayfada kapatın.
+
+
+14) ARAMA MOTORU AYARLARI (Yoast SEO · yalnızca Türkçe ana sayfa)
+
+   Ana sayfayı Elementor'da değil WordPress düzenleyicisinde açın, alttaki Yoast SEO kutusuna girin.
+   a. SEO başlığı (Google'daki mavi satır):
+        Rulo Islak Havlu, Sıcak ve Soğuk Havlu · Logolu | HijyenLab
+   b. Meta açıklama (Google'daki gri metin; şu an boş):
+        Logolu rulo ıslak havlu ve ıslak mendil üreticisi. Sıcak havlu ya da soğuk havlu olarak sunun. Ücretsiz numune, 2 saatte ücretsiz tasarım.
+   c. Yoast → "Sosyal" sekmesi: Facebook/sosyal başlık ve açıklamaya yukarıdaki a ve b metinlerini yazın.
+      (Şu anki paylaşım açıklaması "KISA BİR SÜRE İÇİN KARGO ÜCRETSİZ… ekonomik fiyatıyla" diyor; bu kaldırılmalı.)
+   d. Yoast → Ayarlar → Site temsili: "Kuruluş" seçin. Ad: HijyenLab, logo: HijyenLab logosu.
+      Diğer profiller: https://www.instagram.com/hijyenlab/  ve  https://x.com/hijyenlab
+   e. Kontrol: birkaç gün sonra Google'da "site:hijyenlab.com" aratıp başlık ve açıklamanın değiştiğini görün.
+      (Google'ın yenilemesi birkaç gün ile birkaç hafta sürebilir.)
+
+Diğer diller (EN, RO, RU, DE, FR, ES, AR)
+   Bu bölümler şimdilik yalnızca Türkçe. Diğer dil sayfalarında eski bölüm kalır.
+   Diğer diller için çeviriler ayrıca gönderilecek.

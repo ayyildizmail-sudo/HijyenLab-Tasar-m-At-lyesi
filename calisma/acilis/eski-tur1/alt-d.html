@@ -1,0 +1,42 @@
+<!-- HijyenLab · Açılış bölümü (Slider Revolution açılış slaytının YERİNE) -->
+<section class="hl-ac hl-acd" aria-label="HijyenLab">
+<style>.hl-ac{--lac:#29537b;--koyu:#1f3f5e;--yesil:#c7f8b7;font-family:Blinker,Helvetica,Arial,sans-serif;color:#fff;position:relative;z-index:2;overflow:hidden}
+.hl-ac *{box-sizing:border-box}
+.hl-ac h1{font-family:Blinker,Helvetica,Arial,sans-serif;font-weight:700;line-height:1.02;margin:0;color:#fff!important}
+.hl-ac .hl-btns{display:flex;flex-wrap:wrap;gap:12px}
+.hl-ac .hl-b{display:inline-flex;align-items:center;gap:10px;font:700 18px Blinker,Helvetica,Arial,sans-serif;text-decoration:none;border-radius:999px;padding:15px 28px;white-space:nowrap}
+.hl-ac .hl-b1{background:#fff;color:var(--lac)}.hl-ac .hl-b1:hover{background:var(--yesil)}
+.hl-ac .hl-b2{border:2px solid rgba(255,255,255,.7);color:#fff}.hl-ac .hl-b2:hover{background:rgba(255,255,255,.12)}
+.hl-ac .hl-etiket{display:inline-block;background:var(--yesil);color:#1f3f1f;font-weight:700;font-size:15px;border-radius:999px;padding:5px 14px}
+.hl-ac img{display:block;max-width:100%;height:auto}
+@media(max-width:560px){.hl-ac .hl-b{width:100%;justify-content:center}}
+@media(prefers-reduced-motion:reduce){.hl-ac *{animation:none!important;transition:none!important}}
+
+.hl-acd{background:linear-gradient(135deg,#29537b,#1f3f5e)}
+.hl-acd .hl-ic{max-width:1180px;margin:0 auto;padding:64px 20px 64px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center;min-height:min(84vh,740px)}
+.hl-acd h1{font-size:60px;margin:16px 0 18px}
+.hl-acd .hl-giris{font-size:21px;line-height:1.5;color:#e3edf6;margin:0 0 22px;max-width:520px}
+.hl-acd label{display:block;font-size:15px;color:#cfdeec;margin-bottom:8px}
+.hl-acd .hl-giris-kutu{display:flex;gap:10px;margin-bottom:22px;max-width:520px}
+.hl-acd input{flex:1;font:18px Blinker,Helvetica,Arial,sans-serif;border:0;border-radius:999px;padding:15px 22px;color:#2c3640}
+.hl-acd .hl-renk{display:flex;gap:10px;margin-bottom:26px}
+.hl-acd .hl-renk button{width:34px;height:34px;border-radius:50%;border:3px solid rgba(255,255,255,.5);cursor:pointer}
+.hl-acd .hl-renk button[aria-pressed="true"]{border-color:#fff;box-shadow:0 0 0 3px var(--yesil)}
+.hl-acd .hl-sahne{position:relative}
+.hl-acd .hl-paket{position:relative;filter:drop-shadow(0 30px 40px rgba(0,0,0,.4))}
+.hl-acd .hl-paket img{width:100%}
+.hl-acd .hl-baski{position:absolute;inset:18% 14%;display:grid;place-items:center;text-align:center;font-weight:700;font-size:clamp(22px,3.4vw,46px);line-height:1.05;color:#29537b;mix-blend-mode:multiply;word-break:break-word}
+.hl-acd .hl-baski small{display:block;font-size:.34em;font-weight:400;margin-top:6px;letter-spacing:.06em}
+.hl-acd .hl-ip{margin-top:14px;text-align:center;font-size:15px;color:#cfdeec}
+@media(max-width:900px){.hl-acd .hl-ic{grid-template-columns:minmax(0,1fr);padding:44px 20px 44px}.hl-acd h1{font-size:42px}.hl-acd .hl-sahne{order:-1}.hl-acd .hl-baski{font-size:28px}}
+</style>
+<div class="hl-ic"><div><span class="hl-etiket">Hemen deneyin</span><h1>Paketiniz böyle görünecek</h1>
+<p class="hl-giris">İşletmenizin adını yazın, ambalajınızı şimdi görün. Gerçek logonuzla görseli en geç 2 saat içinde ücretsiz hazırlıyoruz.</p>
+<label for="hl-acd-ad">İşletmenizin adı</label><div class="hl-giris-kutu"><input id="hl-acd-ad" type="text" maxlength="22" value="Otel Mavi Liman" autocomplete="organization"></div>
+<div class="hl-renk" role="group" aria-label="Logo rengi"><button type="button" style="background:#29537b" data-r="#29537b" aria-pressed="true" aria-label="Lacivert"></button><button type="button" style="background:#7a1f2b" data-r="#7a1f2b" aria-pressed="false" aria-label="Bordo"></button><button type="button" style="background:#1b1d20" data-r="#1b1d20" aria-pressed="false" aria-label="Siyah"></button><button type="button" style="background:#2f7d3a" data-r="#2f7d3a" aria-pressed="false" aria-label="Yeşil"></button><button type="button" style="background:#b8924a" data-r="#b8924a" aria-pressed="false" aria-label="Altın"></button></div>
+<div class="hl-btns"><a class="hl-b hl-b1" href="#tasarim-atolyesi">Ambalajınızı tasarlayın</a><a class="hl-b hl-b2" href="#ucretsiz-numune">Ücretsiz numune</a></div></div>
+<div class="hl-sahne"><div class="hl-paket"><img src="gorseller/pk-bos.webp" alt="" width="585" height="215" fetchpriority="high"><div class="hl-baski" aria-live="polite"><span><span class="hl-ad">Otel Mavi Liman</span><small>ISLAK HAVLU</small></span></div></div><p class="hl-ip">Önizleme temsilidir; asıl görseli logonuzla biz hazırlarız.</p></div></div>
+<script>(function(){var k=document.currentScript.closest('.hl-acd'),i=k.querySelector('input'),a=k.querySelector('.hl-ad'),bs=k.querySelector('.hl-baski');
+i.addEventListener('input',function(){a.textContent=i.value.trim()||'Logonuz';});
+k.querySelectorAll('.hl-renk button').forEach(function(b){b.addEventListener('click',function(){bs.style.color=b.getAttribute('data-r');k.querySelectorAll('.hl-renk button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')})})});})();</script>
+</section>

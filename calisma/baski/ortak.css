@@ -1,0 +1,7 @@
+.hl-bk{--lac:#29537b;--yesil:#c7f8b7;font-family:Blinker,Helvetica,Arial,sans-serif;color:#2c3640;padding:76px 20px 80px;overflow:hidden;position:relative;z-index:2}
+.hl-bk *{box-sizing:border-box}
+.hl-bk .hl-ic{max-width:1180px;margin:0 auto}
+.hl-bk .hl-etiket{display:inline-block;background:var(--yesil);color:#1f3f1f;font-weight:700;font-size:15px;border-radius:999px;padding:5px 14px;margin-bottom:14px}
+.hl-bk h2{font-family:Blinker,Helvetica,Arial,sans-serif;font-size:48px;line-height:1.05;font-weight:700;color:var(--lac);margin:0 0 14px}
+.hl-bk .hl-giris{font-size:20px;line-height:1.55;margin:0;max-width:560px}
+.hl-bk img{display:block;height:auto;max-width:100%}

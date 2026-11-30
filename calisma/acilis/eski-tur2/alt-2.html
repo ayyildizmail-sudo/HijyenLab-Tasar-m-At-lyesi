@@ -1,0 +1,53 @@
+<!-- HijyenLab · Açılış bölümü (Slider Revolution açılış slaytının YERİNE) -->
+<section class="hl-ac hl-v2" aria-label="HijyenLab: en iyilerin tercihi"><style>.hl-ac{--lac:#29537b;--koyu:#1c3a57;--yesil:#c7f8b7;font-family:Blinker,Helvetica,Arial,sans-serif;color:#fff;position:relative;z-index:2;overflow:hidden;background:#1c3a57}
+.hl-ac *{box-sizing:border-box}
+.hl-ac h1{font-family:Blinker,Helvetica,Arial,sans-serif;font-weight:700;line-height:1;margin:0;color:#fff!important;letter-spacing:-.01em}
+.hl-ac img{display:block;max-width:100%;height:auto}
+.hl-ac .hl-f{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:none;opacity:0;transition:opacity 1.1s ease;transform:scale(1.06)}
+.hl-ac .hl-f.on{opacity:1;animation:hlkb 9s ease-out forwards}
+@keyframes hlkb{from{transform:scale(1.06)}to{transform:scale(1)}}
+.hl-ac .hl-grup{opacity:0;transition:opacity .6s}.hl-ac .hl-grup.on{opacity:1}
+.hl-ac .hl-grup img{opacity:0;transform:translateY(16px);transition:opacity .6s,transform .6s}
+.hl-ac .hl-grup.on img{opacity:1;transform:none}
+.hl-ac .hl-grup.on img:nth-child(2){transition-delay:.1s}.hl-ac .hl-grup.on img:nth-child(3){transition-delay:.2s}.hl-ac .hl-grup.on img:nth-child(4){transition-delay:.3s}
+.hl-ac .hl-asagi{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);width:30px;height:46px;border:2px solid rgba(255,255,255,.6);border-radius:16px;z-index:5}
+.hl-ac .hl-asagi::after{content:"";position:absolute;left:50%;top:9px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:#fff;animation:hlas 1.8s infinite}
+@keyframes hlas{0%{opacity:0;transform:translateY(0)}40%{opacity:1}100%{opacity:0;transform:translateY(14px)}}
+@media(prefers-reduced-motion:reduce){.hl-ac *,.hl-ac *::after{animation:none!important;transition:none!important}}
+
+.hl-v2{height:min(88vh,780px);min-height:560px}
+.hl-v2 .hl-foto{position:absolute;inset:0}
+.hl-v2 .hl-foto::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,40,60,.9),rgba(20,40,60,.55) 50%,rgba(20,40,60,.2)),linear-gradient(0deg,rgba(20,40,60,.6),transparent 40%)}
+.hl-v2 .hl-ic{position:relative;z-index:3;max-width:1240px;height:100%;margin:0 auto;padding:0 28px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center;gap:30px}
+.hl-v2 h1{font-size:clamp(50px,6vw,88px)}
+.hl-v2 .hl-cumle{font-size:clamp(22px,2.2vw,32px);line-height:1.3;color:#e7eff7;margin-top:22px}
+.hl-v2 .hl-kelime{display:inline-grid;vertical-align:bottom;height:1.3em;overflow:hidden;color:var(--yesil);font-weight:700}
+.hl-v2 .hl-kelime span{grid-area:1/1;transform:translateY(110%);transition:transform .6s cubic-bezier(.6,.1,.2,1)}
+.hl-v2 .hl-kelime span.on{transform:none}
+.hl-v2 .hl-kelime span.cik{transform:translateY(-110%)}
+.hl-v2 .hl-alt{margin-top:12px;font-size:19px;color:#cfdeec}
+.hl-v2 .hl-pk{position:relative;height:520px}
+.hl-v2 .hl-grup{position:absolute;inset:0}
+.hl-v2 .hl-grup img{position:absolute;width:62%;filter:drop-shadow(0 22px 26px rgba(0,0,0,.45))}
+.hl-v2 .hl-grup img:nth-child(1){left:2%;top:4%}.hl-v2 .hl-grup img:nth-child(2){right:0;top:22%}.hl-v2 .hl-grup img:nth-child(3){left:8%;top:46%}.hl-v2 .hl-grup img:nth-child(4){right:4%;top:66%}
+.hl-v2 .hl-nok{position:absolute;left:28px;bottom:28px;z-index:4;display:flex;gap:10px}
+.hl-v2 .hl-nok button{all:unset;cursor:pointer;width:34px;height:4px;border-radius:2px;background:rgba(255,255,255,.35)}
+.hl-v2 .hl-nok button.on{background:var(--yesil)}
+@media(min-width:1300px){.hl-v2 .hl-nok{left:calc(50% - 592px)}}
+@media(max-width:900px){.hl-v2{height:auto;min-height:0}.hl-v2 .hl-ic{grid-template-columns:minmax(0,1fr);padding:64px 20px 70px}.hl-v2 .hl-pk{height:300px}.hl-v2 .hl-grup img{width:58%}.hl-v2 .hl-asagi{display:none}.hl-v2 .hl-nok{left:20px}}
+</style>
+<div class="hl-foto"><img class="hl-f" data-s="0" src="gorseller/foto-otel.webp" alt="" width="1440" height="810" fetchpriority="high"><img class="hl-f" data-s="1" data-src="gorseller/foto-restoran.webp" alt="" width="1440" height="810"><img class="hl-f" data-s="2" data-src="gorseller/foto-kurum.webp" alt="" width="1440" height="810"><img class="hl-f" data-s="3" data-src="gorseller/foto-sirket.webp" alt="" width="1440" height="810"></div>
+<div class="hl-ic"><div><h1>En iyilerin tercihi</h1>
+<p class="hl-cumle">Türkiye'nin en iyi <span class="hl-kelime"><span data-s="0">otelleri</span><span data-s="1">restoranları</span><span data-s="2">kurumları</span><span data-s="3">şirketleri</span></span><br>misafirlerini HijyenLab ile karşılıyor.</p>
+<p class="hl-alt">Sağlıklı, hijyenik çözümler</p></div>
+<div class="hl-pk" aria-hidden="true"><div class="hl-grup " data-s="0"><img src="gorseller/pk-sheraton.webp" alt="" width="420" height="154" loading="eager"><img src="gorseller/pk-swiss.webp" alt="" width="420" height="154" loading="eager"><img src="gorseller/pk-rixos.webp" alt="" width="420" height="154" loading="eager"><img src="gorseller/pk-moven.webp" alt="" width="420" height="154" loading="eager"></div><div class="hl-grup " data-s="1"><img src="gorseller/pk-lacivert.webp" alt="" width="420" height="154" loading="lazy"><img src="gorseller/pk-divan.webp" alt="" width="420" height="154" loading="lazy"><img src="gorseller/pk-sahan.webp" alt="" width="420" height="154" loading="lazy"><img src="gorseller/pk-garson.webp" alt="" width="420" height="154" loading="lazy"></div><div class="hl-grup " data-s="2"><img src="gorseller/pk-ibb.webp" alt="" width="420" height="154" loading="lazy"><img src="gorseller/pk-valilik.webp" alt="" width="420" height="154" loading="lazy"><img src="gorseller/pk-ankara.webp" alt="" width="420" height="154" loading="lazy"><img src="gorseller/pk-botas.webp" alt="" width="420" height="154" loading="lazy"></div><div class="hl-grup " data-s="3"><img src="gorseller/pk-vestel.webp" alt="" width="420" height="154" loading="lazy"><img src="gorseller/pk-tubitak.webp" alt="" width="420" height="154" loading="lazy"><img src="gorseller/pk-total.webp" alt="" width="420" height="154" loading="lazy"><img src="gorseller/pk-akbank.webp" alt="" width="420" height="154" loading="lazy"></div></div></div>
+<div class="hl-nok" role="tablist" aria-label="Sektörler"><button type="button" role="tab" data-s="0" aria-label="Otellerde"></button><button type="button" role="tab" data-s="1" aria-label="Cafe ve restoranlarda"></button><button type="button" role="tab" data-s="2" aria-label="Resmi kurumlarda"></button><button type="button" role="tab" data-s="3" aria-label="Şirketlerde"></button></div>
+<a class="hl-asagi" href="#urunler" aria-label="Aşağı kaydır"></a><script>(function(){var k=document.currentScript.closest('.hl-ac');var n=4,i=0,t=null,gor=false,dur=false;
+function sec(x){i=x;k.setAttribute('data-i',x);k.querySelectorAll('.hl-kelime span').forEach(function(e){var s=+e.getAttribute('data-s');e.classList.toggle('cik',s===(x+3)%4);});k.querySelectorAll('[data-s]').forEach(function(e){e.classList.toggle('on',+e.getAttribute('data-s')===x);if(e.tagName==='BUTTON')e.setAttribute('aria-selected',+e.getAttribute('data-s')===x?'true':'false');});
+ k.querySelectorAll('img[data-s][data-src]').forEach(function(m){if(+m.getAttribute('data-s')===x||+m.getAttribute('data-s')===(x+1)%n){m.src=m.getAttribute('data-src');m.removeAttribute('data-src');}});}
+function bas(){clearInterval(t);t=null;if(!gor||dur||document.hidden)return;t=setInterval(function(){sec((i+1)%n)},6500);}
+k.querySelectorAll('button[data-s]').forEach(function(b){b.addEventListener('click',function(){sec(+b.getAttribute('data-s'));bas();})});
+k.addEventListener('mouseenter',function(){dur=true;bas()});k.addEventListener('mouseleave',function(){dur=false;bas()});
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)dur=true;
+if('IntersectionObserver' in window)new IntersectionObserver(function(e){gor=e[0].isIntersecting;bas();}).observe(k);document.addEventListener('visibilitychange',bas);
+sec(0);})();</script></section>

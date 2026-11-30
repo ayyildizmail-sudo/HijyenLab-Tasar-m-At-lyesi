@@ -1,0 +1,43 @@
+<!-- HijyenLab · Açılış bölümü (Slider Revolution açılış slaytının YERİNE) -->
+<section class="hl-ac hl-v4" aria-label="HijyenLab: en iyilerin tercihi"><style>.hl-ac{--lac:#29537b;--koyu:#1c3a57;--yesil:#c7f8b7;font-family:Blinker,Helvetica,Arial,sans-serif;color:#fff;position:relative;z-index:2;overflow:hidden;background:#1c3a57}
+.hl-ac *{box-sizing:border-box}
+.hl-ac h1{font-family:Blinker,Helvetica,Arial,sans-serif;font-weight:700;line-height:1;margin:0;color:#fff!important;letter-spacing:-.01em}
+.hl-ac img{display:block;max-width:100%;height:auto}
+.hl-ac .hl-f{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:none;opacity:0;transition:opacity 1.1s ease;transform:scale(1.06)}
+.hl-ac .hl-f.on{opacity:1;animation:hlkb 9s ease-out forwards}
+@keyframes hlkb{from{transform:scale(1.06)}to{transform:scale(1)}}
+.hl-ac .hl-grup{opacity:0;transition:opacity .6s}.hl-ac .hl-grup.on{opacity:1}
+.hl-ac .hl-grup img{opacity:0;transform:translateY(16px);transition:opacity .6s,transform .6s}
+.hl-ac .hl-grup.on img{opacity:1;transform:none}
+.hl-ac .hl-grup.on img:nth-child(2){transition-delay:.1s}.hl-ac .hl-grup.on img:nth-child(3){transition-delay:.2s}.hl-ac .hl-grup.on img:nth-child(4){transition-delay:.3s}
+.hl-ac .hl-asagi{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);width:30px;height:46px;border:2px solid rgba(255,255,255,.6);border-radius:16px;z-index:5}
+.hl-ac .hl-asagi::after{content:"";position:absolute;left:50%;top:9px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:#fff;animation:hlas 1.8s infinite}
+@keyframes hlas{0%{opacity:0;transform:translateY(0)}40%{opacity:1}100%{opacity:0;transform:translateY(14px)}}
+@media(prefers-reduced-motion:reduce){.hl-ac *,.hl-ac *::after{animation:none!important;transition:none!important}}
+
+.hl-v4{height:min(88vh,780px);min-height:580px;text-align:center}
+.hl-v4 .hl-foto{position:absolute;inset:0}
+.hl-v4 .hl-foto::after{content:"";position:absolute;inset:0;background:radial-gradient(70% 60% at 50% 45%,rgba(20,40,60,.55),rgba(20,40,60,.88))}
+.hl-v4 .hl-ic{position:relative;z-index:3;height:100%;max-width:1180px;margin:0 auto;padding:0 20px;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.hl-v4 .hl-sek{display:inline-flex;gap:6px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:5px;margin-bottom:26px}
+.hl-v4 .hl-sek button{all:unset;cursor:pointer;font-size:15px;font-weight:700;color:#e7eff7;padding:8px 16px;border-radius:999px}
+.hl-v4 .hl-sek button.on{background:#fff;color:var(--lac)}
+.hl-v4 h1{font-size:clamp(48px,6.4vw,92px)}
+.hl-v4 .hl-alt{font-size:clamp(19px,1.8vw,24px);color:#e7eff7;margin:14px 0 40px}
+.hl-v4 .hl-raf{position:relative;width:100%;height:150px}
+.hl-v4 .hl-raf::after{content:"";position:absolute;left:10%;right:10%;bottom:-10px;height:30px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.4),transparent)}
+.hl-v4 .hl-grup{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;align-items:end}
+.hl-v4 .hl-grup img{filter:drop-shadow(0 16px 20px rgba(0,0,0,.4))}
+@media(max-width:900px){.hl-v4{height:auto;min-height:0}.hl-v4 .hl-ic{padding:70px 16px 80px}.hl-v4 .hl-sek{flex-wrap:wrap;justify-content:center;border-radius:20px}.hl-v4 .hl-sek button{font-size:13px;padding:7px 11px}.hl-v4 .hl-raf{height:220px}.hl-v4 .hl-grup{grid-template-columns:1fr 1fr;gap:10px;align-content:center}}
+</style>
+<div class="hl-foto"><img class="hl-f" data-s="0" src="gorseller/foto-otel.webp" alt="" width="1440" height="810" fetchpriority="high"><img class="hl-f" data-s="1" data-src="gorseller/foto-restoran.webp" alt="" width="1440" height="810"><img class="hl-f" data-s="2" data-src="gorseller/foto-kurum.webp" alt="" width="1440" height="810"><img class="hl-f" data-s="3" data-src="gorseller/foto-sirket.webp" alt="" width="1440" height="810"></div>
+<div class="hl-ic"><div class="hl-sek" role="tablist" aria-label="Sektörler"><button type="button" role="tab" data-s="0">Otellerde</button><button type="button" role="tab" data-s="1">Cafe ve restoranlarda</button><button type="button" role="tab" data-s="2">Resmi kurumlarda</button><button type="button" role="tab" data-s="3">Şirketlerde</button></div><h1>En iyilerin tercihi</h1><p class="hl-alt">Sağlıklı, hijyenik çözümler</p><div class="hl-raf" aria-hidden="true"><div class="hl-grup " data-s="0"><img src="gorseller/pk-sheraton.webp" alt="" width="420" height="154" loading="eager"><img src="gorseller/pk-swiss.webp" alt="" width="420" height="154" loading="eager"><img src="gorseller/pk-rixos.webp" alt="" width="420" height="154" loading="eager"><img src="gorseller/pk-moven.webp" alt="" width="420" height="154" loading="eager"></div><div class="hl-grup " data-s="1"><img src="gorseller/pk-lacivert.webp" alt="" width="420" height="154" loading="lazy"><img src="gorseller/pk-divan.webp" alt="" width="420" height="154" loading="lazy"><img src="gorseller/pk-sahan.webp" alt="" width="420" height="154" loading="lazy"><img src="gorseller/pk-garson.webp" alt="" width="420" height="154" loading="lazy"></div><div class="hl-grup " data-s="2"><img src="gorseller/pk-ibb.webp" alt="" width="420" height="154" loading="lazy"><img src="gorseller/pk-valilik.webp" alt="" width="420" height="154" loading="lazy"><img src="gorseller/pk-ankara.webp" alt="" width="420" height="154" loading="lazy"><img src="gorseller/pk-botas.webp" alt="" width="420" height="154" loading="lazy"></div><div class="hl-grup " data-s="3"><img src="gorseller/pk-vestel.webp" alt="" width="420" height="154" loading="lazy"><img src="gorseller/pk-tubitak.webp" alt="" width="420" height="154" loading="lazy"><img src="gorseller/pk-total.webp" alt="" width="420" height="154" loading="lazy"><img src="gorseller/pk-akbank.webp" alt="" width="420" height="154" loading="lazy"></div></div></div>
+<a class="hl-asagi" href="#urunler" aria-label="Aşağı kaydır"></a><script>(function(){var k=document.currentScript.closest('.hl-ac');var n=4,i=0,t=null,gor=false,dur=false;
+function sec(x){i=x;k.setAttribute('data-i',x);k.querySelectorAll('[data-s]').forEach(function(e){e.classList.toggle('on',+e.getAttribute('data-s')===x);if(e.tagName==='BUTTON')e.setAttribute('aria-selected',+e.getAttribute('data-s')===x?'true':'false');});
+ k.querySelectorAll('img[data-s][data-src]').forEach(function(m){if(+m.getAttribute('data-s')===x||+m.getAttribute('data-s')===(x+1)%n){m.src=m.getAttribute('data-src');m.removeAttribute('data-src');}});}
+function bas(){clearInterval(t);t=null;if(!gor||dur||document.hidden)return;t=setInterval(function(){sec((i+1)%n)},6500);}
+k.querySelectorAll('button[data-s]').forEach(function(b){b.addEventListener('click',function(){sec(+b.getAttribute('data-s'));bas();})});
+k.addEventListener('mouseenter',function(){dur=true;bas()});k.addEventListener('mouseleave',function(){dur=false;bas()});
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)dur=true;
+if('IntersectionObserver' in window)new IntersectionObserver(function(e){gor=e[0].isIntersecting;bas();}).observe(k);document.addEventListener('visibilitychange',bas);
+sec(0);})();</script></section>

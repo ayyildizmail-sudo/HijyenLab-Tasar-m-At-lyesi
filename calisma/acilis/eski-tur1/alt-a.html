@@ -1,0 +1,46 @@
+<!-- HijyenLab · Açılış bölümü (Slider Revolution açılış slaytının YERİNE) -->
+<section class="hl-ac hl-aca" aria-label="HijyenLab">
+<style>.hl-ac{--lac:#29537b;--koyu:#1f3f5e;--yesil:#c7f8b7;font-family:Blinker,Helvetica,Arial,sans-serif;color:#fff;position:relative;z-index:2;overflow:hidden}
+.hl-ac *{box-sizing:border-box}
+.hl-ac h1{font-family:Blinker,Helvetica,Arial,sans-serif;font-weight:700;line-height:1.02;margin:0;color:#fff!important}
+.hl-ac .hl-btns{display:flex;flex-wrap:wrap;gap:12px}
+.hl-ac .hl-b{display:inline-flex;align-items:center;gap:10px;font:700 18px Blinker,Helvetica,Arial,sans-serif;text-decoration:none;border-radius:999px;padding:15px 28px;white-space:nowrap}
+.hl-ac .hl-b1{background:#fff;color:var(--lac)}.hl-ac .hl-b1:hover{background:var(--yesil)}
+.hl-ac .hl-b2{border:2px solid rgba(255,255,255,.7);color:#fff}.hl-ac .hl-b2:hover{background:rgba(255,255,255,.12)}
+.hl-ac .hl-etiket{display:inline-block;background:var(--yesil);color:#1f3f1f;font-weight:700;font-size:15px;border-radius:999px;padding:5px 14px}
+.hl-ac img{display:block;max-width:100%;height:auto}
+@media(max-width:560px){.hl-ac .hl-b{width:100%;justify-content:center}}
+@media(prefers-reduced-motion:reduce){.hl-ac *{animation:none!important;transition:none!important}}
+
+.hl-aca{background:#1f3f5e;min-height:min(86vh,760px);display:grid}
+.hl-aca .hl-pan{position:absolute;inset:0}
+.hl-aca .hl-foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:none}
+.hl-aca .hl-pan::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,40,60,.88) 0%,rgba(20,40,60,.6) 45%,rgba(20,40,60,.15) 100%)}
+.hl-aca .hl-pk{position:absolute;right:6%;top:50%;transform:translateY(-50%);display:grid;grid-template-columns:1fr 1fr;gap:14px;width:min(520px,40%);z-index:2}
+.hl-aca .hl-pk img{filter:drop-shadow(0 12px 18px rgba(0,0,0,.35));animation:hlpk .6s both}
+.hl-aca .hl-pk img:nth-child(2){animation-delay:.08s}.hl-aca .hl-pk img:nth-child(3){animation-delay:.16s}.hl-aca .hl-pk img:nth-child(4){animation-delay:.24s}
+@keyframes hlpk{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.hl-aca .hl-alt{position:absolute;left:max(5vw,20px);bottom:118px;z-index:2;margin:0;font-size:19px;color:#e3edf6;max-width:440px}
+.hl-aca .hl-ic{position:relative;z-index:3;max-width:1180px;width:100%;margin:0 auto;padding:64px 20px 40px;display:flex;flex-direction:column;justify-content:space-between}
+.hl-aca h1{font-size:64px;max-width:560px;margin:14px 0 18px}
+.hl-aca .hl-giris{font-size:21px;line-height:1.5;color:#e3edf6;max-width:520px;margin:0 0 26px}
+.hl-aca .hl-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:150px}
+.hl-aca .hl-tabs button{all:unset;cursor:pointer;color:#cfdeec;font-size:17px;font-weight:700;padding:12px 0 0;position:relative}
+.hl-aca .hl-tabs i{display:block;height:3px;background:rgba(255,255,255,.25);margin-top:10px;border-radius:2px;overflow:hidden}
+.hl-aca .hl-tabs i::after{content:"";display:block;height:100%;width:0;background:var(--yesil)}
+.hl-aca .hl-tabs button[aria-selected="true"]{color:#fff}
+.hl-aca .hl-tabs button[aria-selected="true"] i::after{width:100%;transition:width 7s linear}
+.hl-aca.durdu .hl-tabs button[aria-selected="true"] i::after{transition:none}
+@media(max-width:900px){.hl-aca .hl-pk{position:relative;right:auto;top:auto;transform:none;width:100%;max-width:420px;margin:0 auto}.hl-aca .hl-pan{position:absolute}.hl-aca h1{font-size:44px}.hl-aca .hl-alt{display:none}.hl-aca .hl-pan::after{background:linear-gradient(180deg,rgba(20,40,60,.85),rgba(20,40,60,.55))}.hl-aca .hl-tabs{margin-top:24px;grid-template-columns:1fr 1fr}}
+@media(max-width:900px){.hl-aca .hl-pk{position:absolute;left:5%;right:5%;bottom:120px;top:auto;width:auto}}
+</style>
+<div class="hl-pan" data-k="otel"><img class="hl-foto" src="gorseller/foto-otel.webp" alt="" width="1440" height="810" fetchpriority="high"><div class="hl-pk"><img src="gorseller/pk-sheraton.webp" alt="" width="420" height="154" loading="eager"><img src="gorseller/pk-swiss.webp" alt="" width="420" height="154" loading="eager"><img src="gorseller/pk-rixos.webp" alt="" width="420" height="154" loading="eager"><img src="gorseller/pk-moven.webp" alt="" width="420" height="154" loading="eager"></div><p class="hl-alt">Misafirlerinizi odada, restoranda ve havuz başında markanızla karşılayın.</p></div><div class="hl-pan" data-k="restoran" hidden><img class="hl-foto" src="gorseller/foto-restoran.webp" alt="" width="1440" height="810" loading="lazy"><div class="hl-pk"><img src="gorseller/pk-lacivert.webp" alt="" width="420" height="154" loading="lazy"><img src="gorseller/pk-divan.webp" alt="" width="420" height="154" loading="lazy"><img src="gorseller/pk-sahan.webp" alt="" width="420" height="154" loading="lazy"><img src="gorseller/pk-garson.webp" alt="" width="420" height="154" loading="lazy"></div><p class="hl-alt">Yemekten sonra masada kalan son şey: logonuz.</p></div><div class="hl-pan" data-k="kurum" hidden><img class="hl-foto" src="gorseller/foto-kurum.webp" alt="" width="1440" height="810" loading="lazy"><div class="hl-pk"><img src="gorseller/pk-ibb.webp" alt="" width="420" height="154" loading="lazy"><img src="gorseller/pk-valilik.webp" alt="" width="420" height="154" loading="lazy"><img src="gorseller/pk-ankara.webp" alt="" width="420" height="154" loading="lazy"><img src="gorseller/pk-botas.webp" alt="" width="420" height="154" loading="lazy"></div><p class="hl-alt">Toplantıda, törende ve misafir ağırlamada kurumsal kimliğiniz.</p></div><div class="hl-pan" data-k="sirket" hidden><img class="hl-foto" src="gorseller/foto-sirket.webp" alt="" width="1440" height="810" loading="lazy"><div class="hl-pk"><img src="gorseller/pk-vestel.webp" alt="" width="420" height="154" loading="lazy"><img src="gorseller/pk-tubitak.webp" alt="" width="420" height="154" loading="lazy"><img src="gorseller/pk-total.webp" alt="" width="420" height="154" loading="lazy"><img src="gorseller/pk-akbank.webp" alt="" width="420" height="154" loading="lazy"></div><p class="hl-alt">Ofiste, toplantı odasında ve etkinliklerde markanız her temasta.</p></div>
+<div class="hl-ic"><div><span class="hl-etiket">Logolu ıslak havlu ve mendil</span><h1>En iyilerin tercihi</h1><p class="hl-giris">Türkiye'nin önde gelen otelleri, restoranları, kurumları ve şirketleri misafirlerini HijyenLab ile karşılıyor.</p><div class="hl-btns"><a class="hl-b hl-b1" href="#tasarim-atolyesi">Ambalajınızı tasarlayın</a><a class="hl-b hl-b2" href="#ucretsiz-numune">Ücretsiz numune</a></div></div>
+<div class="hl-tabs" role="tablist"><button type="button" role="tab" data-k="otel" aria-selected="true"><span>Otellerde</span><i></i></button><button type="button" role="tab" data-k="restoran" aria-selected="false"><span>Cafe ve restoranlarda</span><i></i></button><button type="button" role="tab" data-k="kurum" aria-selected="false"><span>Resmi kurumlarda</span><i></i></button><button type="button" role="tab" data-k="sirket" aria-selected="false"><span>Şirketlerde</span><i></i></button></div></div>
+<script>(function(){var k=document.currentScript.closest('.hl-aca');var b=k.querySelectorAll('.hl-tabs button'),p=k.querySelectorAll('.hl-pan'),i=0,t=null,gor=false;
+function sec(n){i=n;b.forEach(function(x,j){x.setAttribute('aria-selected',j===n?'true':'false')});p.forEach(function(x,j){x.hidden=j!==n});}
+function bas(){clearInterval(t);t=null;if(!gor||document.hidden||k.classList.contains('durdu'))return;t=setInterval(function(){sec((i+1)%b.length)},7000);}
+b.forEach(function(x,j){x.addEventListener('click',function(){k.classList.add('durdu');sec(j);bas();})});
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)k.classList.add('durdu');
+if('IntersectionObserver' in window)new IntersectionObserver(function(e){gor=e[0].isIntersecting;bas();}).observe(k);document.addEventListener('visibilitychange',bas);})();</script>
+</section>

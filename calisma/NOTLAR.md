@@ -1,0 +1,214 @@
+# hijyenlab.com yenileme · çalışma notları
+
+## Çalışma kuralları (Hakan Bey)
+- Hiçbir yerde yayınlanmaz, GitHub'a gönderilmez; "gönder" denene kadar dosyalar oturumda kalır.
+- Sıfırdan tasarım yok: mevcut site korunur, yalnız söylenen yerler değişir.
+- Ekranlar bölüm bölüm, tek tek gönderilir; yorum gelince sıradakine geçilir.
+- Webmaster çok uğraşmadan yükleyebilmeli (tek dosya, görseller gömülü, kısa talimat).
+- Diğer diller (EN, RO, RU, DE, FR, ES, AR) sonra ele alınacak.
+- HIZ HER AŞAMADA ÖNCELİK: site hızlı açılmalı ve çalışmalı. Görseller göründükleri boyutun en fazla 2 katı,
+  WebP; ağır CSS efektlerinden (blur/backdrop-filter, filter, mix-blend-mode, büyük gölge filtreleri) kaçınılır;
+  animasyonlar yalnız transform/opacity ile, yalnız bölüm ekrandayken ve sekme açıkken çalışır;
+  "hareketi azalt" ayarında kapanır; dış kütüphane eklenmez.
+
+## Kararlar
+- Eski "Ürünler" bölümü kaldırıldı; yerine yeni "Ürünlerimiz" (id="urunler").
+- Kategoriler: rulo (25×25, 25×30, 30×30, 30×35; görsel yalnız 25×30), katlı 20×25, mendil 7×12; Oshibori ve ısıtıcı dolap ayrı lacivert bölümde yan yana.
+- Fiyat sitede yok; fiyat/teklif Tasarım Atölyesi'nde.
+- Gramaj: rulo ve katlı 60 gr/m² çapraz doku nonwoven; mendil 45 gr/m² petekli doku; Oshibori %100 pamuk, adet başına 15 g.
+- Rulo metni: "Dokumasız nonwoven kumaşı sayesinde hem yumuşak hem dayanıklıdır; kullanırken yırtılmaz, tüy bırakmaz."
+- Ürün görselleri HijyenLab baskılı, birbirine göre gerçek ölçü oranında; 20×25 gölgesi 25×30 ile aynı (düzleştirme yok).
+- Oshibori mockup: ince-uzun tok paket, altında paketle aynı doğrultuda Hakan Bey'in gönderdiği havlu fotoğrafı (birebir).
+- Her yerde "ısıtıcı dolap" değil "ısıtıcı" denir. Isıtıcının kodu BM41; marka/model (RTD-23A) sitede yazılmaz.
+- "Hazır seriler" kaldırıldı; yerine "Baskısız ürünler" bölümü (koli içi: rulo 25×30/30×30/30×35 400, 25×25 500,
+  katlı 625, mendil 1.000, Oshibori 250; klişe yok, en az 1 koli; fiyat yok, "Baskısız fiyatı gör" → atölye).
+- Ücretsiz numune: yeni tasarım; "Türkiye'nin en iyi" ifadesi kalır. Numune kutusu görseli, 3 adım,
+  WhatsApp (hazır mesajlı) ve "Formla iste" (#iletisim) düğmeleri.
+- İhracat ve belgeler: açık mavi bölüm, noktalı dünya haritası (Türkiye yeşil, Türkiye'den rotalar; Natural Earth/world-atlas verisinden üretildi, 11 KB WebP). Telefonda belgeler 4×2 küçük. Belgeler (güncel sürüm):
+  ISO 9001:2015, ISO 14001:2026, ISO 22000:2018, ISO 45001:2018, GMP, CE, IFRA, MSDS. Eski OHSAS 18001,
+  ISO 22000:2005 ve belge kuruluşu logoları (Aliment, TÜRKAK, Ascert, Egemikal) kullanılmadı.
+  "Belgeleri isteyin" yok: belge kopyası kimseye verilmez. Mühürler renkli; resmi logolar için güncel belgeler bekleniyor.
+  İhracat ülkeleri (25): Kanada, ABD, Fransa, Belçika, Avusturya, İngiltere, Sırbistan, Bulgaristan, Yunanistan,
+  Katar, Kuveyt, Irak, Norveç, KKTC, Gürcistan, İran, Rusya, Özbekistan, Türkmenistan, Azerbaycan, Estonya,
+  Letonya, Mısır, Macaristan, Polonya. Haritadaki bütün noktalar aynı renk (Türkiye yeşil). Ankara'dan her ülkenin başkentine ince, silik düz çizgi (başkentte küçük nokta). Ülke listesi ve "25 ülkeye ihracat" maddesi yok. Başlık "Her ülkeye ihracat" kalır.
+  Mühür renkleri yumuşatıldı.
+- "3 yıl ve 6 renk" kaldırıldı; yerine "Kendi bünyemizde baskı" (A: 4 istasyonlu hat: Tasarım, Klişe, Flekso baskı, Selefon).
+  Görsel süresi: "en geç 2 saat" (12 saat değil). Renk sayısı (3 renk) sitede YAZILMAZ; yalnız klişe bilgisi.
+  Selefon yalnız renkli zeminde. Renkli (lacivert zemin) mockup: mat baskılı ve parlak selefonlu.
+- Çevre: "Çevre dostu üretim" kaldırıldı (AB 27.09.2026 kuralı: kanıtsız "çevre dostu" yasak). Yerine yeşil zeminli
+  "Kullanıldıktan sonra da değerli": ambalaj (tek malzeme OPP) ve altında karşıdan görünen havlu (60 gr/m² nonwoven),
+  ikisinde de "Geri dönüştürülebilir". Havlunun geri dönüştürülebilirliği için belge soruldu.
+- ISO 14001 sürümü: 14001:2026 (HijyenLab'da mevcut). Diğerleri: 9001:2015, 22000:2018, 45001:2018.
+- İletişim: gri logolar kaldırıldı (referanslarda var). Form WPForms 1388; yeni alanlar: işletme adı, ürün seçimi, KVKK onayı.
+  KVKK Aydınlatma Metni sayfası yok, hukukçu hazırlamalı. Tema alt bilgisi kapatılacak.
+- "Siz isteyin, biz tasarlayalım!" bölümü tamamen kaldırıldı (Tasarım Atölyesi'nde daha ayrıntılısı var).
+- Ürün kartlarında "Bu ürünle tasarla" butonu (ısıtıcıda yok); şimdilik atölye ana sayfasına.
+- Sıcak/soğuk slaytı kaldırıldı; yerine "Sıcak ya da serin servis" bölümü, Alternatif A (iki mevsim):
+  turuncu/mavi yarı yarıya zemin, ortada büyütülmüş rulo görseli ve buhar, "Kışın sıcacık, yazın serinletici".
+  (Sonra değişti: yeni tasarım "Bir havlu, iki karşılama"; açık zemin, sıcak/serin düğmesi, 5 sn'de bir otomatik geçiş,
+   ziyaretçi düğmeye basınca otomatik geçiş durur; çember yok.)
+  Türk Gıda Kodeksi ibaresi yok; 3 yıl → 2 yıl. Mikrodalga: "ortalama 100°C'de 10 saniye". "Isıtıcıyı incele" bağlantısı.
+  Serin servis metni genel (mekân sayılmaz).
+- Referanslar: 39 müşteri (arsaVev, Yakamengen, Zeren Group, Uluova eklendi); hareketli 4 sıra (10-10-10-9), dönüşümlü sola/sağa kayar, üzerine gelince durur.
+  Referans paketlerinde logolar %15 küçük (YALNIZ referans görselleri; ürün mockup'larına yayılmaz).
+  Grup ve isim yok, başlık "Referanslarımız" (id="referanslar").
+  Çıkarılanlar: VOM Hotel, Salonika Suites, Serüven, Cotto, Kültür Sofrası, Sosyal Hizmetler, Kars Emniyet,
+  Bodrum Özel Eğitim M., Stone Group, Cevheri, YAF Diesel, Michelin, Zehra Bora, Türk Telekom, Beykoz Bld., Gürkan Şef, Çankaya Bld.
+
+## Bekleyenler
+- Tasarım Atölyesi sayfanın ALT tarafında AYRI BİR BÖLÜM olacak. Butonlar #tasarim-atolyesi kimliğine gider;
+  atölye bölümüne bu kimlik verilmeli. Yeri ve Ürünler altındaki çağrı kutusunun kalıp kalmayacağı netleşecek.
+- Atölye adresi / ürünü seçili açma desteği.
+- Oshibori paketinin gerçek ölçüsü (şimdilik 17 cm kabul edildi).
+- Satış asistanı firma profilindeki "gramaj yazılmaz" kuralı siteyle uyumlu hale getirilecek mi?
+
+## Bölüm incelemesi (ana sayfa, yukarıdan aşağı)
+1. Menü ve açılış slaytı: değişmedi
+2. Ürünlerimiz (+ Oshibori ve ısıtıcı, Tasarım Atölyesi çağrısı): onaylandı
+3. Referanslarımız (39 müşteri, hareketli): onaylandı
+4. Sıcak ya da serin servis (otomatik geçişli): onaylandı (asıl havlu fotoğrafı gelirse değişecek)
+5. Baskısız ürünler (eski Hazır seriler yerine): onaylandı
+6. Ücretsiz numune: onaylandı
+7. Her ülkeye ihracat ve belgeler: onaylandı (resmi belge logoları gelirse eklenecek)
+8. Kendi bünyemizde baskı (eski 3 yıl / 6 renk yerine): onaylandı
+Kaldırılanlar: "Siz isteyin, biz tasarlayalım!", "Hazır seriler", "3 yıl ve 6 renk", eski Ürünler bölümü, sıcak/soğuk slaytı.
+9. Çevre (yeşil, ambalaj + havlu): onaylandı
+10. İletişim ve alt bilgi: B seçildi (kanal kartları üstte, WhatsApp "en hızlı yol"; form altta; yeni alt bilgi, KVKK, © yıl otomatik)
+11. Tasarım Atölyesi: onaylandı (çevre ile iletişim arasında, id="tasarim-atolyesi"): atölyenin KENDİSİ sayfada, WordPress'e kod olarak girer.
+    Üstte ince başlık ("Ambalajınızı tasarlayın, fiyat teklifinizi hemen alın", 3 kısa adım; atölye fiyat teklifi de verir), altında uygulama kutusu.
+    Atölye dosyaları bölüme yaklaşınca yüklenir (hız). Tanıtım + "Atölyeyi aç" tasarımı kaldırıldı (eski/ klasöründe).
+İletişim başlığı düzeltildi: "Bize en kolay yoldan ulaşın".
+Açılış slaytı: Resmi kurumlarda Beykoz → BOTAŞ, Şirketlerde Türk Telekom → TÜBİTAK BİLGEM (aynı 585×215 paket).
+  Kareler: Otellerde (Sheraton, Swissôtel, Rixos, Mövenpick), Cafe/restoran (Lacivert, Divan, Sahan, Garson Şükrü),
+  Resmi kurumlar (BOTAŞ, İBB, İstanbul Valiliği, İletişim Başkanlığı), Şirketler (Vestel, TÜBİTAK BİLGEM, Total, Akbank).
+Açılış bölümü yeniden tasarlandı (alternatif 3, "Editoryal çerçeve"): Slider Revolution yerine hafif kod.
+  Solda "En iyilerin tercihi", altında dikey sektör listesi (ilerleme çizgili, tıklanabilir); sağda çerçeveli fotoğraf,
+  önüne taşan 4 referans paketi (düz, hizalı dikey sıra; zikzak yok), köşede sektör etiketi.
+  Paket geçişi: eskiler birlikte söner, yeniler yukarıdan aşağı sırayla "pat pat" belirir (0,55 sn arayla, 0,65 sn'de hafif büyüyerek).
+  Arka fotoğraf 2 sn'de yumuşakça geçer (giden fotoğraf zıplamaz). 6,5 sn'de bir geçiş; fare üstündeyken durur, tıklanınca otomatik
+  geçiş durur; sayfa tamamen yüklenince başlar; yalnız ilk fotoğraf hemen, sıradaki önden yüklenir.
+Sağ alttaki sabit WhatsApp düğmesi (Joinchat eklentisi) kaldırılacak.
+Açılışta sol altta büyük telefon ("Hemen arayın · 0542 569 98 69") ve WhatsApp ("Yazın") düğmeleri.
+Açılış bölümü: ONAYLANDI.
+Telefon görünümü incelemesi: 1 menü ve açılış onaylandı.
+Telefon görünümü (27.11): tüm bölümler topluca incelendi. Ürünler altındaki "Fiyat ve teklif Tasarım Atölyesi'nde" kutusu kaldırıldı (atölye zaten sayfada, her üründe "Bu ürünle tasarla" var). Baskısız: telefonda son ürün (Oshibori) tam genişlikte, ortalı. Referanslar: iPhone'da logolar üst üste biniyor ve yavaş kayıyordu; kenar solması mask-image yerine beyaz geçişli katmanla yapıldı (Safari hatası), kayma hızlandı (masaüstü 30–34 sn, telefon 25–28 sn). Sorun sürünce şerit yeniden kuruldu: tek geniş kayan şerit yerine her logo kendi başına kayıyor (iPhone geniş katmanı bozuyordu), kopya grup kaldırıldı. Kullanıcı isteğiyle sağ/sol beyaz solma kaldırıldı, kayma %10 yavaşlatıldı (masaüstü 33–37,4 sn, telefon 27,5–30,8 sn). Renkli zeminli 6 paket (Çırağan, Novikov, Merit, Yakamengen, Zeren, Uluova) dağıtıldı: sıra başına en fazla 2, aynı sırada aralarında 4 logo var, alt alta sıralarda kaydırılmış; Novikov↔Rixos ve Zeren↔Jandarma sıra değiştirdi.
+Sıcak/serin bölümü mevsime göre açılır: 15 Nisan–14 Eylül önce Serin, 15 Eylül–14 Nisan önce Sıcak (tarayıcı tarihine göre; 5 sn'lik otomatik geçiş sürüyor).
+Sırada: menü ve açılış (Sertifikalar menüsü, kargo şeridi); diğer diller.
+
+## Teslim paketi (calisma/teslim/)
+HijyenLab_Ana_Sayfa_Yenileme.zip: WEBMASTER_TALIMATI.txt, 7 bölüm dosyası (görseller gömülü), tam sayfa önizlemeleri.
+Önizleme aracı (oturum içi): eski bölümler önizlemede silinmez, gizlenir; aksi halde açılış slaytı bozuluyor.
+
+## Siteyle uyumlanması gereken başka yerler (dokunulmadı, karar bekliyor)
+- Satış asistanı firma profili: görsel süresi "12 saat" → sitede "en geç 2 saat".
+- Satış asistanı firma profili: "gramaj yazılmaz" kuralı → sitede gramaj var.
+- Satış asistanı katalog/mockup aracı: 20×25 gölge düzleştirme ayarı.
+
+## Rakip analizi ve P2 (27.11.2026)
+Rapor: calisma/reports/Rakip site analizi.md (notlar: research_notes/Rakip site analizi/). Rakip siteler ağ kısıtı nedeniyle açılamadı; bilgiler arama dizininden.
+P2 uygulandı:
+- Yeni sıra: Açılış, Ürünler, Sıcak/serin, Referanslar, Numune, Tasarım Atölyesi, Baskısız, Baskı, İhracat+belgeler+çevre, İletişim.
+- Sıcak/serin Ürünler'in (Oshibori ve ısıtıcı) hemen altında; kartlardaki "sıcak veya serin servis edilebilir" tekrarları kaldırıldı; "Isıtıcıyı inceleyin" → #hl-isitici; alt satır kısaldı; telefonda adımlar sıkılaştı.
+- Çevre bölümü ayrı bölüm değil: İhracat bölümünün altına "Kullanıldıktan sonra da değerli" şeridi (ambalaj + havlu, tek "Geri dönüştürülebilir" rozeti); maddelerdeki geri dönüştürülebilir tekrarı kaldırıldı. hijyenlab-cevre-bolumu.html teslimden çıktı.
+- Ürün kartları: en az sipariş adetleri eklendi (rulo 5.200 · 25×25'te 5.000 · renkli zeminde 10.000; katlı 5.000 · renkli 10.000; mendil 10.000; Oshibori 3.000; kaynak: satış asistanı profili / product-catalog). Teknik dipnot "Teknik bilgi" açılır alanına alındı; telefonda görseller küçüldü.
+- Atölye başlığına üretim süresi: tasarım onayından sonra yaklaşık 25 gün, tekrar siparişte yaklaşık 20 gün (kaynak: profil "hedef üretim süresi"; kesin tarih sözü yok).
+- Telefon sayfası (önizleme) 15.692 → 14.433 px; atölye ~11.700 px → ~7.000 px.
+- Havlu görseli (çevre şeridi): sağ uçtaki kesit fazla görünüyordu (gövde karşıdan, uç yandan). Kesit yaklaşık üçte bire indirildi, hafif sağdan bakış (seçenek B, kullanıcı "en alttaki"ni seçti). Eskisi: scratchpad/havlu2/havlu-eski.webp.
+- KURAL (kullanıcı, 27.11): Sitenin tamamında ürünler birbirine göre gerçek oranda gösterilir; yalnız ısıtıcı (BM41) hariç. Gerçek ambalaj genişlikleri: rulo 25×30/30×30/30×35/25×25 ve Oshibori 170 mm, katlı 140 mm, mendil 120 mm (yükseklik: BM12 77, BM15 55, BM545 84, BM21 70, Oshibori ~65 mm).
+- Oran denetimi: Ürünler kartları, Baskısız rafı, Numune tepsisi orantılı (ölçüldü). Açılış ve referanslar tek tip paket. Oshibori kartında paket+havlu daha önce oranlanmıştı. Çevre şeridindeki rulo havlu ambalajdan uzundu → ambalajla aynı ölçeğe alındı: rulo boyu ~140 mm (17 cm pakete sığan), çap ~43 mm; iki görsel aynı tuval (641×324) ve aynı tabanda.
+
+## Sektör dışı örnekler raporu ve uygulanan tavsiyeler (27.11.2026)
+Rapor: reports/Sektör dışı en iyi örnekler.md (19 site; 20. için yeterli veri yok).
+Uygulandı (kullanıcı onayı: 1–5, 7, 8 + numune bilgisi):
+- Açılış: "Logonuzla fiyat alın ↓" (→ #tasarim-atolyesi) ve altında güvence satırı.
+- Güvence satırı (aynı kelimelerle açılış, ürünler, atölye): "Ücretsiz görsel en geç 2 saatte · Ücretsiz numune · Baskıdan önce son onay sizde".
+- Atölye: "Üyelik yok · ücretsiz · bağlayıcı değil" ve "Logo dosyanız yok mu? WhatsApp'tan fotoğrafını gönderin, biz hazırlayalım." (ayrı hazır mesajlı wa.me).
+- Tek ana eylem: atölyeye giden tüm butonlar aynı yeşil (#c7f8b7, lacivert yazı) ve "fiyat alın" dili: "Logonuzla fiyat alın", "Bu ürünle fiyat alın", "Baskısız fiyat alın".
+- Referans şeridine "Kaymayı durdur / başlat" düğmesi (telefonda da çalışır); sıcak/serin otomatik geçiş 4 değişimden (2 tur) sonra durur.
+- Numune: "en geç ertesi gün kargoda, kargo masrafı bizden" (kutu içeriği yazılmaz, kullanıcı kararı).
+- Form: İşletme tipi (Otel, Restoran/kafe, Şirket, Resmi kurum, Diğer) ve üründe "Ücretsiz numune" seçeneği; talimata işlendi.
+- Google puanı: kullanıcı kararıyla sitede kullanılmayacak (27.11).
+- Güvence cümlesi değişti (kullanıcı: eskisi anlaşılır değildi, A1 seçildi): "Logonuzla ambalajınızın görselini en geç 2 saatte ücretsiz hazırlıyoruz. Numune de ücretsiz, siz onay vermeden baskıya başlamıyoruz." Açılış, Ürünler ve atölyede aynı.
+- Atölye adımları (1-2-3) telefonda tek blok halinde, numaralar hizalı.
+- Açılış (telefon): 4 paket ilk ekrana sığmıyordu. Telefonda sıra: üst yazı → başlık → görsel (paketler) → açıklama → sektörler → telefon/WhatsApp → fiyat al → güvence. Görsel 330 px, paket alanı 300 px. Masaüstü değişmedi.
+- Tasarım Atölyesi gömüldü (28.11): atölye bölümünde iframe → https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/ (loading="lazy", height 100vh, allow clipboard-write) + altında "tam ekranda açın" bağlantısı. Claude önizleme sayfası dış siteyi çerçevede gösteremediği için önizlemede iframe yerine "Tasarım Atölyesi'ni açın" kartı var; WordPress'te iframe çalışır. Talimat 2. adım güncellendi.
+- YAYIN (28.11, kullanıcı: "gönder, GitHub Pages'e koy"): ana sayfa önizlemesi onizleme dalına ana-sayfa/index.html olarak gönderildi (commit c96db64). Adres: https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/ana-sayfa/ — herkese açık, noindex. Atölye iframe ile içinde. Güncelleme: scratchpad/pages.py → onizleme dalına aynı yola. Dikkat: onizleme dalı atölye önizlemesi olarak otomatik yenileniyor; yenileme dalı silip yeniden kurarsa ana-sayfa/ kaybolabilir.
+
+## En iyi 100 site raporu ve uygulananlar (29.11.2026)
+Rapor: reports/En iyi 100 site analizi.md (≈96 ayrı kuruluş, müşteri gözü yürüyüşü, bağımsız webmaster denetimi: mobil Lighthouse 61 / masaüstü 85).
+Uygulandı (kullanıcı: 1,2,3,4,5,6,8,9,10; 7 = firma kimliği satırı uygulanmadı):
+1. Klişe görseli: üç renk şeridi yerine tek "HL" plakası; metin "Klişe bir kez hazırlanır; tekrar siparişte yeniden ücret alınmaz."
+2. Telefon açılışı: başlık → görsel → telefon/WhatsApp → "Logonuzla fiyat alın" → güvence → açıklama → sektörler (tek satır, yatay kaydırmalı). Butonlar ilk ekranda.
+3. Tüm "fiyat alın" bağlantıları #hl-atolye-uygulama'ya iner (scroll-margin 90 px); telefonda atölye başlığı kısaldı (açıklama gizli, 3 adım tek satır).
+4. Ürün kartlarına "Daha az mı lazım? Baskısız: en az 1 koli →" (#baskisiz).
+5. Isıtıcı kartına "Isıtıcıyı sorun" WhatsApp butonu (ikincil, çerçeveli).
+6. Ölçü hapları düz yazı: "Ölçüler: 25×25 · 25×30 · 30×30 · 30×35 cm (görseldeki 25×30)".
+8. İletişim: "Daha önce sipariş verdiniz mi? Tekrar sipariş için WhatsApp'tan yazın →".
+9. Atölye: "Başka firmadan baskılı havlu mu alıyorsunuz? Mevcut tasarımınızı gönderin, aynısını hazırlayalım."
+10. Telefonda iletişim kartları tek satır üç ikon; form yanındaki adres telefonda gizli; alt bilgide ilk bağlantı "Fiyat alın · Tasarım Atölyesi".
+Açık (webmaster kritikleri): atölyeyi şirket alan adına taşımak (talepler kaydedilmiyor), The7 yükleyicisini kapatmak, KVKK sayfası, alt bilgiyi yalnız ana sayfada gizlemek, formu kısa kodla .hl-form-yeri içine koymak.
+- Referans görselleri: her paketin altında görsel kutusunun bittiği yerde gri gölge şeridi vardı. 39 görselin alt %20'si ve alt yarıdaki yan kenarları yumuşakça beyaza karıştırıldı; paketin hemen altındaki doğal gölge kaldı. Orijinaller: scratchpad/ref-gorsel-yedek/.
+- Serin 1. adım: küçük boyutta seçilmeyen buzdolabı fotoğrafı yerine mavi çizgili buzdolabı simgesi (öbür adımlarla aynı tarz). Sıcak tarafında ısıtıcı (BM41) fotoğrafı kaldı.
+- GitHub Pages güncellendi (29.11, kullanıcı: "Pages'i güncelle"): onizleme dalı commit 3f5422f, ana-sayfa/index.html son hal.
+- Talimat düzeltildi (webmaster denetimi K4, K5): form artık bileşen bölünmeden .hl-form-yeri içine [wpforms id="1388"] kısa koduyla konur (WPForms için CSS eklendi); temanın alt bilgisi tema genelinde kapatılmaz, bölümün içindeki #footer CSS'i yalnız ana sayfada gizler.
+- Klişe kartı: "HL" plakası yerine gerçek flekso plakasını andıran yarı saydam mavi plaka (kabartma çizgiler, yazı/logo yok, tek renk) — kullanıcı A seçeneğini seçti.
+
+## 500 site son karar raporu ve uygulananlar (29.11.2026)
+Rapor: reports/500 site son karar.md (bu turda 400 satır, ~240 kaynaklı, ~160 doğrulanmamış; + önceki ~120 site + büyük araştırmalar).
+A6: "Türkiye'nin en iyi", "Her ülkeye ihracat", "ISO 14001:2026", "geri dönüştürülebilir" ifadeleri sahibin onayıyla KALIYOR (kullanıcı: "A6 benim onayımla tamam").
+B1–B7 uygulandı:
+- B1 Telefonda sabit alt şerit (Logonuzla fiyat alın + WhatsApp): açılış düğmeleri ekrandan çıkınca görünür, atölye ve iletişim ekrandayken gizlenir (açılış dosyasında).
+- B2 WhatsApp yanıt saati: kullanıcı kararıyla eklenmeyecek (29.11).
+- B3 Form: zorunlu yalnız ad soyad, telefon, KVKK; işletme tipi çip; ürün listesi; "Daha fazla bilgi" açılır alanında işletme adı, e-posta, mesaj; düğme "Sizi arayalım". Talimat güncellendi.
+- B4 Numune düğmesi "Ücretsiz numune isteyin" (forma iner, üründe "Ücretsiz numune" seçili gelir).
+- B5 ?sektor=otel|restoran|kurum|sirket ile açılışta o sektör seçili ve durağan gelir.
+- B6 Ürün kartlarında tek fayda cümlesi (rulo, katlı, mendil, Oshibori); mendil ölçüsü "Paket 7×12 cm · açılınca 16×18 cm".
+- B7 Görseller ayrı WebP dosyaları (teslim/gorseller/, 75 dosya, ~656 KB) → /wp-content/uploads/hijyenlab-ana-sayfa/; 3 KB altı gömülü. HTML toplamı ~830 KB → ~132 KB. Atölye iframe'i tıklayınca/"fiyat alın"a basınca yüklenir (data-src), telefonda 85vh. Önizlemeler gömülü sürümden (scratchpad/gomulu/).
+C ve D: kullanıcı tekrar konuşmak istiyor.
+C maddeleri (kullanıcıyla tek tek, 29.11):
+- C1: 1 ve 2 EVET → atölyede "Onaylayana kadar değişiklik ücretsiz; her logo baskıdan önce tasarımcımızın elinden geçer."; baskı/Tasarım adımına "onaylayana kadar değişiklik ücretsiz". 3 (kargodan önce fotoğraf) HAYIR.
+- C2: tasarım numarası HAYIR. Kullanıcı isteği: önceki sipariş müşterinin karşısına otomatik çıksın → ana sayfada yapılamaz; atölye ekibine not (aynı cihazda son tasarım / telefon no ile önceki sipariş; atölye şirket alanına taşındıktan sonra).
+- C3 tesis bilgisi HAYIR. C4 ısıtıcı garanti satırı HAYIR.
+- C5 EVET: rulo kartında "En çok sipariş edilen: 25×30 cm" etiketi.
+- C6 EVET (e-fatura kesiliyor): iletişimde "Kurumsal fatura (e-fatura) kesilir. Kurumsal teklif için WhatsApp'tan yazın →" (hazır mesaj: firma, vergi no).
+- C7 referans etiketleri HAYIR. C8 kullanım fotoğrafı: Canva kotası doldu; kullanıcı "şimdilik fotoğrafsız" dedi. C9 ürün seçici HAYIR. C10 sezon satırı HAYIR.
+D (koruyun) maddeleri: kullanıcıyla konuşulacak.
+- İletişim kartları: WhatsApp yeşil, Telefon mavi (#2f86c9, zemin #eaf3fb), E-posta kırmızı (#d9443b, zemin #fdeeee) — kullanıcı isteği.
+- D maddeleri: D1 (fiyat yalnız atölyede) KALSIN · D2 (gömülü atölye) KALSIN · D3 (görsel en geç 2 saat) KALSIN · D4 güvence cümlesi açılış ve atölyede kalır, Ürünler'deki tekrar KALDIRILDI.
+- D5 (üretim süresi onaydan) KALSIN · D6 (en az adet + baskısız bağlantısı) KALSIN · D7 (ücretsiz numune) KALSIN · D8 (tek yeşil düğme, "fiyat alın") KALSIN.
+- Numune kargo sözü: cuma, cumartesi, pazar (Türkiye saati) "pazartesi günü kargoda"; diğer günler "en geç ertesi gün kargoda" (kullanıcı isteği).
+- D9 (telefon/WhatsApp açılışta) KALSIN · D10 (sınırlı hareket) KALSIN + açılış slaytına görünür durdur/başlat düğmesi eklendi (fotoğraf çerçevesinin sağ altında, sektör etiketinin üstünde; klavye odağında da durur).
+- D11: atölyedeki "Logo dosyanız yok mu? WhatsApp'tan…" ve "Başka firmadan baskılı havlu mu alıyorsunuz?…" satırları KALDIRILDI (kullanıcı: müşteri bunları atölyede yapabiliyor). "Tekrar sipariş" satırı iletişimde duruyor.
+- D12: renk sayısı hiçbir yerde yazılmaz ve görsellerde ima edilmez — KORUNUYOR (kullanıcı: "o detayı müşteriye vermemize gerek yok"). D maddeleri tamamlandı.
+- GitHub Pages güncellendi (29.11, kullanıcı: "Pages'i güncelle"): C/D kararları dahil son hal.
+- Zemin ve koku (kullanıcı onayı, 29.11; teyitler: dört koku tüm baskılı ürünlerde; Oshibori renkli zeminde de en az 3.000; baskısız koku rulo/katlı Flambau, mendil/Oshibori Yeşil Çay):
+  · Ürünler başlığı altında "Zemininizi seçin": Beyaz zemin (rulo ve katlıda en az 5.000–5.200) / Renkli zemin (rulo ve katlıda en az 10.000; mat ya da parlak selefon, küçük görsellerle). Görseller urunler/gorseller/zemin-*.png.
+  · Ürün kartlarının altında "Koku seçenekleri": Flambau, Limon, Bodrum Mandalinası, Yeşil Çay; "Özel kokunuz mu var? En az 20.000 adette hazırlıyoruz. · Kokularımız IFRA uyumlu." Mendil kartındaki koku notu kaldırıldı.
+  · Baskısız bölümünde: "Baskısız ürünlerde koku: rulo ve katlı havluda Flambau, ıslak mendil ve Oshibori'de Yeşil Çay."
+  · Zemin şeridinin altına not: "Islak mendilde (en az 10.000) ve Oshibori'de (en az 3.000) en az adet zeminden bağımsızdır; beyaz da renkli de aynı." Mendil ve Oshibori kartlarında "· beyaz ve renkli zeminde aynı".
+  · Ürün kartlarında (rulo, katlı, mendil, Oshibori) görselin sol altında "Beyaz zemin / Renkli zemin" seçimi; renkli görseller aynı ölçekte mockup.py ile (lacivert zemin, beyaz logo): urunler/gorseller/*-renkli.jpg (kaynak: scratchpad/osh/renkli.py). Renkli görsel ancak seçilince yüklenir.
+  · Düğmeli seçim yerine (kullanıcı tercihi, seçenek 2) her kartta beyaz ve renkli zeminli paket YAN YANA, altlarında "Beyaz zemin / Renkli zemin" yazısı görselin içinde. Ürünler arası oran korunuyor (ortak ölçek). Görseller: urunler/gorseller/*-cift.jpg (kaynak scratchpad/osh/cift.py). Düğme ve geçiş kodu kaldırıldı.
+- GitHub Pages güncellendi (29.11, kullanıcı: "Gönder" → "Pages'i güncelle" seçti): zemin/koku/yan yana kartlar dahil son hal. Çalışma dosyaları gönderilmedi.
+  · "Zemininizi seçin" şeridi ve altındaki mendil/Oshibori notu KALDIRILDI (kullanıcı: gereksiz; kartlar iki zemini yan yana gösteriyor, en az adetler kartlarda). Selefon bilgisi baskı bölümünde duruyor.
+- Rulo kartı: "En çok sipariş edilen" yazılı küçük etiket yerine görselin sağ üstünde turuncu, kenarları zikzaklı yıldız rozet: "En çok tercih edilen 25×30" (telefonda paketlerin üstünde, üst üste binmez).
+- Ölçüler satırında 25×30'un yanına da küçük zikzak kenarlı turuncu etiket: "En çok tercih edilen" (kullanıcı: "2 de olsun").
+- Koku bölümü yeniden tasarlandı (kullanıcı B'yi seçti, geliştirildi; dayanak: reports/Koku sunumu 100 site.md): "Koku seçenekleri · IFRA uyumlu" etiketi, "Kokusunu siz seçin"; dört beyaz kart, köşede kokunun renginde yumuşak hale, renkli çizim (çiçek, limon dilimi, mandalina, çay yaprağı), aile etiketi (Çiçeksi/Narenciye/Ferah), alt kenarda renkli çizgi; altında kesikli "Özel kokunuz mu var? En az 20.000 adet". Renkler: Flambau #d6457a, Limon #d4a300, Bodrum Mandalinası #ec7a1c, Yeşil Çay #4f8a3c. Gerçek koku notaları bulunamadı (internette ve depoda yok); tarifler öneri, tedarikçiden gelince değiştirilecek. Depoda Flambau'nun adı "Flambau çiçeği".
+- Koku bölümüne IFRA açıklaması: belgeler bölümündeki mühür tarzında "IFRA" yazılı yuvarlak işaret (resmi IFRA logosu değil) + "Kokularımız IFRA uyumludur. IFRA (Uluslararası Koku Derneği), kokularda kullanılan maddeler için dünya genelinde geçerli güvenlik standartları belirler." Resmi logo kullanılmadı: IFRA logosunun ürün tanıtımında kullanımı izne bağlı (NOTLAR'daki önceki karar).
+- Logolar: kullanıcı IFRA ve diğer belge logoları için izin alındığını, sorumluluğun kendisinde olduğunu söyledi. Belgeler bölümündeki CE mührüne gerçek CE işareti (mevzuattaki geometriyle, SVG) konuldu. ISO logosu indirilemedi (Wikimedia istek sınırı); IFRA logosu açık arşivde yok → kullanıcıdan dosya bekleniyor (IFRA, ISO, belge kuruluşları).
+
+- Logolar tamamlandı: IFRA = kullanıcının gönderdiği gerçek logo (ifra-logo.png, belgeler mührü + koku kutusu, beyaz daire). CE = resmî işaret (SVG). ISO (4 mühür), GMP ve MSDS = resmî logo indirilemediği/olmadığı için tarafımızdan çizilen beyaz simgeler (küre, kalkan+tik, belge+damla), mühür renkleri korundu. Telefonda küçük mühürlerde simgeler gizli. ISO'nun resmî logosu gelirse değiştirilebilir.
+- The7 yükleme animasyonu (Beautiful loading) kapatma adımı talimata eklendi (12f + kontrol maddesi).
+- Koku notaları: internette yalnızca başka markaların (Eyüp Sabri Tuncer, Rebul) notaları bulundu; kullanıcı 'Bunları kullanma' dedi. Kartlardaki kısa açıklamalar aynen kalıyor; gerçek notalar ancak tedarikçiden gelirse eklenecek.
+- Sosyal medya: Instagram ve X (@hijyenlab) iletişim kartlarının altına 'Bizi takip edin' satırı + alt bilgi İletişim sütununa simgeler eklendi (seçenek 1). Açılış/ürün/şeritte yok.
+- KVKK Aydınlatma Metni hazırlandı: calisma/kvkk/kvkk-aydinlatma-metni.html (teslimde hijyenlab-kvkk-aydinlatma-metni.html). Adres /kvkk-aydinlatma-metni/; iletişim bölümündeki #kvkk bağlantıları bu adrese çevrildi. Talimat 11e güncellendi. Kullanıcı onayı gereken: siparişe dönüşmeyen talepler için 2 yıl saklama süresi; hukukçu kontrolü önerildi; analitik çerez yoksa 9. madde uygun.
+- Rapor: reports/Mevcut site ile yeni site karşılaştırması.md (29.11.2026 ölçümleri: canlı tel ~7,5 MB/156 istek/CLS 0,82; yeni ~1,9 MB/108/CLS 0,09).
+- KVKK Aydınlatma Metni onaylandı (kullanıcı, 29.11.2026); 2 yıllık saklama süresi dahil metin olduğu gibi kullanılacak.
+- SEO: H1'e 'Logolu rulo ıslak havlu' alt satırı (üst etiket 'Islak havlu ve ıslak mendil üreticisi' oldu); sıcak/serin H2'ye 'Sıcak havlu ya da soğuk havlu' üst satırı, giriş metninde 'sıcak havlu servisi' ve 'soğuk havlu'; düğmede 'serin' kaldı (kullanıcı). Rulo kartına 'Rulo ıslak mendil olarak da bilinir…' maddesi; görsel alt metinleri anahtar kelimeli. Talimata 14) Yoast: başlık, meta açıklama, sosyal açıklama, kuruluş + Instagram/X.
+- Paylaşım (og) açıklaması: önerilen yeni yazı kullanılacak, 'ücretsiz kargo' EKLENMEYECEK (kullanıcı).
+- Ücretsiz kargo yalnız numune gönderiminde (kullanıcı). Yeni sayfada kargo yalnız numune bölümünde geçiyor; sipariş için ücretsiz kargo iddiası yok.
+- 1000 kişilik SİMÜLE kullanıcı değerlendirmesi: reports/1000 kişilik kullanıcı simülasyonu.md + CSV. İlk deneme (betikle şablon) iptal edildi, ikinci deneme 20×50 elle. Sonuç: %60 uzun buldu, %28 kafası karıştı, %83 eyleme geçti; zorlananlar 60+, düşük dijital, kararsız, mevcut müşteri. Hata: telefonda açılış telefon düğmesinde numara 2 satıra bölünüyor. Öneriler 1-9 (onay bekliyor).
+- Çözüm raporu (değişiklik yok, onay bekliyor): reports/Simülasyon sorunları çözüm raporu.html. Gerçek hatalar: atölye iframe [hidden] display:block ile ezilmiş → telefonda 564px boş kutu; telefon numarası 320/360px'te bölünüyor; kontrast (numune WA düğmesi 1.98); 44px altı dokunma alanları; belge mühür numaraları 7.5px. Simülasyondaki 'boş görsel' şikâyetleri ekran görüntüsü hatası. Açılışa başlanan değişiklikler geri alındı.
+- Simülasyon çözümleri uygulandı (kullanıcı tek tek onayladı): A1 atölye iframe[hidden] düzeltmesi (telefonda boş kutu kalktı), A2 telefon numarası tek satır (tel düğmesi flex 1.35), A3 kontrast (#128c48 WA, rozet #bf4d18, koku etiket renkleri, yeşil bağlantılar #17803f), A4 44px dokunma alanları, A5 telefonda belge numaraları etikette 11.5px. B1 telefonda açılış altına kısayol çipleri, B2 açılışta "Tekrar sipariş →" (WhatsApp), B3 sabit şeride arama düğmesi, B4 atölye tik listesi + "Her logo tasarımcımızın elinden geçer" kaldı, B5 telefonda alt bilgi sıkıştırıldı (789→636px), B6 Ürünler girişi tek cümle. C1 "Size hangisi uygun?" (Otel: rulo 25×30 + Oshibori/ısıtıcı; Restoran-kafe: rulo 25×30; Ofis-kurum-okul: katlı ya da mendil; Etkinlik-düğün: mendil), C2 en az sipariş tablosu + kartlarda kısa satır, C3 "Logonuzu yükleyemiyor musunuz? WhatsApp'tan gönderin" (D11 kararı kullanıcı onayıyla değişti), C4 fiyat cümlesi + "Kurumlar için yazılı teklif →", C5 sade terimler, C6 yalnız kanıt cümlesi (yorum YOK, belge numarası satırı YOK), C7 "Isıtıcı şart değil" satırı. C8: atölye ekibine not (tekrar siparişte önceki sipariş otomatik). Telefonda toplam uzunluk ~aynı kaldı (23,7→23,8 ekran); tahmin edilen −0,5 tutmadı.
+- Telefon ikonları: hepsi alttaki şerit gibi (açık mavi #eaf3fb yuvarlak, mavi #2f86c9 ikon, ince kenar, aynı ikon çizimi): açılış ve iletişim kartı.
+- Telefon ikonları güncellendi: orta mavi #3b8fd6 zemin, beyaz ikon (açılış, iletişim kartı, şerit) — kullanıcı seçimi B.
+- İletişim kartlarındaki WhatsApp ve e-posta ikonları da yuvarlak (telefonla aynı biçim). Kullanıcı 'hepsini güncelle ve hepsini gönder' dedi: Pages güncellendi, calisma/ dalına gönderildi.

@@ -1,0 +1,51 @@
+<!-- HijyenLab · Tasarım Atölyesi bölümü
+     Çevre bölümü ile İletişim bölümünün ARASINA, Elementor "HTML" bileşeni olarak eklenecek.
+     WEBMASTER: href="ATOLYE_ADRESI" yazan yeri Tasarım Atölyesi'nin adresiyle değiştirin. -->
+<section class="hl-at" id="tasarim-atolyesi" aria-labelledby="hl-at-b">
+<style>
+.hl-at{--lac:#29537b;--koyu:#1f3f5e;--yesil:#c7f8b7;font-family:Blinker,Helvetica,Arial,sans-serif;color:#2c3640;background:linear-gradient(180deg,#eef4fa,#e2ecf6);padding:80px 20px 84px;position:relative;z-index:2;overflow:hidden}
+.hl-at *{box-sizing:border-box}
+.hl-at .hl-ic{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:52px;align-items:center}
+.hl-at .hl-etiket{display:inline-block;background:var(--yesil);color:#1f3f1f;font-weight:700;font-size:15px;border-radius:999px;padding:5px 14px;margin-bottom:14px}
+.hl-at h2{font-family:Blinker,Helvetica,Arial,sans-serif;font-size:48px;line-height:1.05;font-weight:700;color:var(--lac);margin:0 0 14px}
+.hl-at .hl-giris{font-size:20px;line-height:1.55;margin:0 0 24px}
+.hl-at .hl-adim{list-style:none;margin:0 0 30px;padding:0;display:grid;gap:12px;counter-reset:a}
+.hl-at .hl-adim li{display:flex;align-items:center;gap:14px;font-size:18px}
+.hl-at .hl-adim li::before{counter-increment:a;content:counter(a);width:36px;height:36px;border-radius:50%;background:#fff;color:var(--lac);font-weight:700;display:grid;place-items:center;flex:none;box-shadow:0 4px 12px rgba(41,83,123,.12)}
+.hl-at .hl-buton{display:inline-flex;align-items:center;gap:10px;background:var(--lac);color:#fff;font-weight:700;font-size:19px;text-decoration:none;border-radius:999px;padding:16px 32px;box-shadow:0 10px 24px rgba(41,83,123,.25)}
+.hl-at .hl-buton:hover{background:var(--koyu)}
+.hl-at .hl-buton svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.hl-at .hl-not{display:block;margin-top:12px;font-size:15px;color:#5a6773}
+.hl-at .hl-pencere{background:#fff;border-radius:18px;box-shadow:0 30px 60px rgba(41,83,123,.18);overflow:hidden}
+.hl-at .hl-cubuk{display:flex;align-items:center;gap:7px;padding:12px 16px;background:#f3f6f9;border-bottom:1px solid #e3e9ef}
+.hl-at .hl-cubuk i{width:11px;height:11px;border-radius:50%;background:#d7dee6}
+.hl-at .hl-cubuk span{margin-left:10px;font-size:13px;color:#7b8794;background:#fff;border-radius:6px;padding:3px 12px;flex:1;max-width:260px}
+.hl-at .hl-ekran{display:grid;grid-template-columns:150px minmax(0,1fr);min-height:330px}
+.hl-at .hl-yan{border-right:1px solid #edf1f5;padding:16px 12px;display:grid;gap:8px;align-content:start}
+.hl-at .hl-yan b{font-size:12px;color:#7b8794;font-weight:700;margin:4px 0 2px}
+.hl-at .hl-yan span{font-size:14px;border-radius:8px;padding:7px 10px;background:#f5f8fb}
+.hl-at .hl-yan span.s{background:var(--lac);color:#fff}
+.hl-at .hl-renk{display:flex;gap:6px}.hl-at .hl-renk i{width:20px;height:20px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #d7dee6}
+.hl-at .hl-orta{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px;background:radial-gradient(closest-side,#eef4fa,#fff)}
+.hl-at .hl-orta img{width:92%;height:auto}
+.hl-at .hl-teklif{margin-top:6px;display:flex;align-items:center;gap:10px;background:#f3faef;border:1px solid #d6efcc;border-radius:12px;padding:8px 14px;font-size:14px;color:#2f6b2a;font-weight:700}
+@media(max-width:960px){.hl-at .hl-ic{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.hl-at{padding:52px 16px 56px}.hl-at h2{font-size:34px}.hl-at .hl-giris{font-size:18px}.hl-at .hl-ekran{grid-template-columns:110px minmax(0,1fr);min-height:240px}.hl-at .hl-yan span{font-size:12px;padding:5px 7px}.hl-at .hl-buton{width:100%;justify-content:center}}
+</style>
+<div class="hl-ic">
+  <div>
+    <span class="hl-etiket">Tasarım Atölyesi</span>
+    <h2 id="hl-at-b">Ambalajınızı şimdi kendiniz tasarlayın</h2>
+    <p class="hl-giris">Logonuzu yükleyin, ürününüzü ve rengini seçin; ambalajınızı hemen görün, teklifinizi alın.</p>
+    <ol class="hl-adim"><li>Ürününüzü ve ölçüsünü seçin</li><li>Logonuzu yükleyin, zemin ve selefonu seçin</li><li>Ambalajınızı görün, teklifinizi alın</li></ol>
+    <a class="hl-buton" href="ATOLYE_ADRESI">Tasarım Atölyesi'ni aç<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div>
+  <div class="hl-pencere" aria-hidden="true">
+    <div class="hl-cubuk"><i></i><i></i><i></i><span>Tasarım Atölyesi · HijyenLab</span></div>
+    <div class="hl-ekran">
+      <div class="hl-yan"><b>Ürün</b><span class="s">Rulo 25×30</span><span>Katlı 20×25</span><span>Islak mendil</span><span>Oshibori</span><b>Zemin</b><div class="hl-renk"><i style="background:#fff"></i><i style="background:#29537b"></i><i style="background:#7a1f2b"></i><i style="background:#1b1d20"></i></div><b>Selefon</b><span class="s">Parlak</span></div>
+      <div class="hl-orta"><img src="gorseller/paket-renkli.webp" alt="" width="700" height="350" loading="lazy"><span class="hl-teklif">✓ Teklifiniz hazır</span></div>
+    </div>
+  </div>
+</div>
+</section>

@@ -1,0 +1,10 @@
+.hl-cv{--lac:#29537b;--yesil:#3f7d3a;--yesil2:#5e9e4f;--acik:#eef6ea;--yesilacik:#c7f8b7;font-family:Blinker,Helvetica,Arial,sans-serif;color:#2b3a2b;padding:76px 20px 80px;overflow:hidden;position:relative;z-index:2}
+.hl-cv *{box-sizing:border-box}
+.hl-cv .hl-ic{max-width:1180px;margin:0 auto}
+.hl-cv .hl-etiket{display:inline-block;background:var(--yesilacik);color:#1f3f1f;font-weight:700;font-size:15px;border-radius:999px;padding:5px 14px;margin-bottom:14px}
+.hl-cv h2{font-family:Blinker,Helvetica,Arial,sans-serif;font-size:48px;line-height:1.05;font-weight:700;color:var(--yesil);margin:0 0 14px}
+.hl-cv .hl-giris{font-size:20px;line-height:1.55;margin:0;max-width:560px}
+.hl-cv img{display:block;height:auto;max-width:100%}
+.hl-cv .hl-ikon{width:52px;height:52px;border-radius:14px;background:var(--acik);display:grid;place-items:center;flex:none}
+.hl-cv .hl-ikon svg{width:28px;height:28px;stroke:var(--yesil);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:560px){.hl-cv{padding:48px 16px 56px}.hl-cv h2{font-size:34px}.hl-cv .hl-giris{font-size:18px}}

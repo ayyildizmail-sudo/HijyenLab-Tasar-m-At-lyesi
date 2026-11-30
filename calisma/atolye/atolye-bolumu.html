@@ -1,0 +1,64 @@
+<!-- HijyenLab · Tasarım Atölyesi bölümü
+     Çevre bölümü ile İletişim bölümünün ARASINA, Elementor "HTML" bileşeni olarak eklenecek.
+     Üstte kısa başlık, altında atölyenin kendisi (uygulama kodu) yer alır. -->
+<section class="hl-at" id="tasarim-atolyesi" aria-labelledby="hl-at-b">
+<style>
+.hl-at{--lac:#29537b;--yesil:#c7f8b7;font-family:Blinker,Helvetica,Arial,sans-serif;color:#2c3640;background:linear-gradient(180deg,#eef4fa,#f7fafc 60%);padding:64px 20px 72px;position:relative;z-index:2}
+.hl-at *{box-sizing:border-box}
+.hl-at .hl-ic{max-width:1180px;margin:0 auto}
+.hl-at .hl-bas{text-align:center;max-width:900px;margin:0 auto 26px}
+.hl-at .hl-etiket{display:inline-block;background:var(--yesil);color:#1f3f1f;font-weight:700;font-size:15px;border-radius:999px;padding:5px 14px;margin-bottom:12px}
+.hl-at h2{font-family:Blinker,Helvetica,Arial,sans-serif;font-size:46px;line-height:1.05;font-weight:700;color:var(--lac);margin:0 0 12px}
+.hl-at .hl-giris{font-size:20px;line-height:1.5;margin:0}
+.hl-at .hl-adim{list-style:none;margin:20px 0 0;padding:0;display:flex;justify-content:center;flex-wrap:wrap;gap:8px 26px;counter-reset:a;font-size:17px}
+.hl-at .hl-adim li{display:flex;align-items:center;gap:10px}
+.hl-at .hl-adim li::before{counter-increment:a;content:counter(a);width:28px;height:28px;border-radius:50%;background:var(--lac);color:#fff;font-weight:700;font-size:14px;display:grid;place-items:center;flex:none}
+.hl-at .hl-uygulama{scroll-margin-top:90px;background:#fff;border-radius:22px;box-shadow:0 20px 50px rgba(41,83,123,.10);overflow:hidden}
+.hl-at .hl-baslat{all:unset;box-sizing:border-box;cursor:pointer;width:100%;min-height:360px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:30px 20px;background:linear-gradient(160deg,#f4f8fc,#e6eef7);font-family:Blinker,Helvetica,Arial,sans-serif}
+.hl-at .hl-baslat-i{width:68px;height:68px;border-radius:50%;background:#c7f8b7;color:#1f3f5e;display:grid;place-items:center;font-size:24px;border:1px solid #a6e894;padding-left:4px;box-sizing:border-box}
+.hl-at .hl-baslat b{font-size:24px;color:#29537b}
+.hl-at .hl-baslat small{font-size:16px;color:#5f6b76}
+.hl-at .hl-baslat:hover .hl-baslat-i,.hl-at .hl-baslat:focus-visible .hl-baslat-i{background:#b3f09e}
+.hl-at .hl-baslat:focus-visible{outline:3px solid #29537b;outline-offset:-3px}
+.hl-at .hl-cerceve{display:block;width:100%;height:100vh;min-height:640px;border:0}
+.hl-at .hl-ayri{margin:12px 0 0;text-align:center;font-size:15px}
+.hl-at .hl-ayri a{color:#29537b;font-weight:700;text-decoration:none}
+.hl-at .hl-ayri a:hover{text-decoration:underline}
+.hl-at .hl-guv{margin:18px auto 0;max-width:640px;font-size:16.5px;line-height:1.45;font-weight:700;color:#1f3f5e;text-align:center}
+.hl-at .hl-logo-yok{margin:0 0 14px;text-align:center;font-size:15px;color:#5f6b76}
+.hl-at .hl-logo-yok a{color:#1a9e4b;font-weight:700;text-decoration:none}
+.hl-at .hl-logo-yok a:hover{text-decoration:underline}
+.hl-at .hl-onay2{margin:0 0 6px;text-align:center;font-size:15px;color:#1f3f5e}
+.hl-at .hl-risk{margin:0 0 6px;text-align:center;font-size:15px;font-weight:700;color:#2f7a3a}
+.hl-at .hl-sure{margin:14px auto 0;font-size:16px;color:#5f6b76;text-align:center}
+@media(max-width:560px){.hl-at .hl-cerceve{height:85vh;min-height:520px}.hl-at .hl-baslat{min-height:260px}.hl-at .hl-baslat b{font-size:20px}.hl-at .hl-sure{font-size:15px}.hl-at .hl-guv{font-size:14.5px}.hl-at{padding:44px 12px 52px}.hl-at h2{font-size:32px}.hl-at .hl-giris{font-size:17px}.hl-at .hl-adim{font-size:13.5px;flex-wrap:nowrap;gap:6px 12px;margin-top:14px}.hl-at .hl-bas{margin-bottom:16px}.hl-at .hl-giris{display:none}.hl-at .hl-guv{font-size:14px;margin-top:12px}.hl-at .hl-sure{font-size:13.5px;margin-top:8px}.hl-at .hl-risk,.hl-at .hl-logo-yok,.hl-at .hl-onay2{font-size:13.5px}.hl-at .hl-uygulama{border-radius:16px}}
+.hl-at .hl-cerceve[hidden]{display:none!important}.hl-at .hl-tik{list-style:none;margin:18px auto 6px;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;font-size:16px;font-weight:700;color:#1f3f5e}.hl-at .hl-tik li::before{content:"✓";color:#2c9a52;margin-right:6px}.hl-at .hl-yardim{margin:14px 0 0;text-align:center;font-size:16px;color:#383838}.hl-at .hl-yardim a{color:#0f7a3e;font-weight:700;text-decoration:none;display:inline-block;padding:12px 0;margin:-12px 0}.hl-at .hl-yardim a:hover{text-decoration:underline}.hl-at .hl-ayri a{display:inline-block;padding:12px 0;margin:-12px 0}@media(max-width:560px){.hl-at .hl-tik{font-size:15px;gap:4px 14px}.hl-at .hl-yardim{font-size:15px}}
+</style>
+<div class="hl-ic">
+  <div class="hl-bas">
+    <span class="hl-etiket">Tasarım Atölyesi · Fiyat teklifi</span>
+    <h2 id="hl-at-b">Ambalajınızı tasarlayın,<br>fiyat teklifinizi hemen alın</h2>
+    <p class="hl-giris">Ürününüzü ve adedini seçin, logonuzu yükleyin; ambalajınızı görün, fiyat teklifiniz anında hazır.</p>
+    <ol class="hl-adim"><li>Ürününüzü seçin</li><li>Logonuzu yükleyin</li><li>Fiyat teklifinizi alın</li></ol>
+    <p class="hl-guv">Logonuzla ambalajınızın görselini en geç 2 saatte ücretsiz hazırlıyoruz. Numune de ücretsiz, siz onay vermeden baskıya başlamıyoruz.</p>
+    <p class="hl-sure">Üretim süresi: tasarım onayından sonra yaklaşık 25 gün · tekrar siparişte yaklaşık 20 gün</p>
+  </div>
+  <!-- WEBMASTER: Atölye aşağıdaki iframe ile gelir (data-src). Atölye adresi değişirse yalnızca data-src ve "tam ekranda açın" bağlantısındaki adresi değiştirin. -->
+  <ul class="hl-tik"><li>Üyelik yok</li><li>Ücretsiz</li><li>Bağlayıcı değil</li><li>Onaylayana kadar değişiklik ücretsiz</li></ul>
+  <p class="hl-onay2">Her logo baskıdan önce tasarımcımızın elinden geçer.</p>
+  <div class="hl-uygulama" id="hl-atolye-uygulama">
+    <button type="button" class="hl-baslat"><span class="hl-baslat-i" aria-hidden="true">▶</span><b>Tasarım Atölyesi'ni başlatın</b><small>Üç adımda fiyatınızı görün</small></button>
+    <iframe class="hl-cerceve" data-src="https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/" title="HijyenLab Tasarım Atölyesi" allow="clipboard-write" referrerpolicy="strict-origin-when-cross-origin" hidden></iframe>
+  </div>
+  <p class="hl-yardim">Logonuzu yükleyemiyor musunuz? <a href="https://wa.me/905425699869?text=Merhaba%2C%20logomu%20g%C3%B6nderiyorum%2C%20ambalaj%20g%C3%B6rseli%20ve%20fiyat%20rica%20ediyorum.%20%C3%9Cr%C3%BCn%3A%20%20%7C%20Adet%3A%20" target="_blank" rel="noopener">WhatsApp'tan gönderin, biz yükleyelim →</a></p>
+  <p class="hl-ayri"><a href="https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/" target="_blank" rel="noopener">Tasarım Atölyesi'ni tam ekranda açın ↗</a></p>
+</div>
+<script>
+/* HIZ: Atölye sayfa açılışında yüklenmez. Ziyaretçi "başlatın"a ya da sayfadaki herhangi bir "fiyat alın" bağlantısına basınca açılır. */
+(function(){var k=document.getElementById('hl-atolye-uygulama');if(!k)return;var f=k.querySelector('iframe'),b=k.querySelector('.hl-baslat');
+function ac(){if(!f||f.getAttribute('src'))return;f.setAttribute('src',f.getAttribute('data-src'));f.hidden=false;if(b)b.remove();}
+if(b)b.addEventListener('click',ac);
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href="#hl-atolye-uygulama"]');if(a)ac();});
+if(location.hash==='#hl-atolye-uygulama')ac();})();
+</script>
+</section>

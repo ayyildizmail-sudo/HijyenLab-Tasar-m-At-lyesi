@@ -1,0 +1,50 @@
+<!-- HijyenLab · Sıcak ya da serin servis · Alternatif B: Mevsimine göre -->
+<section class="hl-ib" id="sicak-soguk" aria-labelledby="hl-ib-baslik" data-mod="sicak">
+<style>
+.hl-ib{--hl-lacivert:#29537b;--isik:#ffb27a;--vurgu:#e0662a;font-family:Blinker,Helvetica,Arial,sans-serif;color:#3a3a3a;background:#fbf5ee;padding:72px 20px;transition:background .5s}
+.hl-ib[data-mod="serin"]{--isik:#8cc6f2;--vurgu:#2f7fc1;background:#f1f6fb}
+.hl-ib *{box-sizing:border-box}
+.hl-ib .hl-ic{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:1.35fr 1fr;gap:40px;align-items:center}
+.hl-ib .hl-gorsel{position:relative}
+.hl-ib .hl-gorsel::before{content:"";position:absolute;left:8%;right:8%;top:-6%;bottom:2%;border-radius:50%;background:radial-gradient(closest-side,var(--isik),transparent);opacity:.95;transition:background .5s}
+.hl-ib .hl-gorsel img{position:relative;width:100%;height:auto;display:block}
+.hl-ib .hl-ust{font-size:18px;color:var(--vurgu);font-weight:700;margin:0 0 6px;transition:color .5s}
+.hl-ib h2{font-family:Blinker,Helvetica,Arial,sans-serif;font-size:44px;line-height:1.08;font-weight:700;color:var(--hl-lacivert);margin:0 0 14px}
+.hl-ib .hl-sec{display:inline-flex;background:#fff;border-radius:999px;padding:5px;box-shadow:0 4px 16px rgba(60,40,20,.08);margin:6px 0 20px}
+.hl-ib .hl-sec button{border:0;background:transparent;font:700 18px Blinker,Helvetica,Arial,sans-serif;color:#6b6b6b;padding:10px 22px;border-radius:999px;cursor:pointer;display:flex;align-items:center;gap:8px}
+.hl-ib .hl-sec button svg{width:22px;height:22px}
+.hl-ib .hl-sec button[aria-pressed="true"]{background:var(--vurgu);color:#fff}
+.hl-ib .hl-metin{font-size:20px;line-height:1.55;margin:0 0 18px;min-height:93px}
+.hl-ib .hl-ek{display:flex;align-items:center;gap:14px;background:#fff;border-radius:16px;padding:10px 16px;max-width:430px;box-shadow:0 4px 16px rgba(60,40,20,.06)}
+.hl-ib .hl-ek img{width:70px;height:auto}
+.hl-ib .hl-ek a{color:var(--vurgu);font-weight:700;font-size:18px;text-decoration:none}
+.hl-ib .hl-ek span{font-size:17px}
+.hl-ib .hl-kucuk{list-style:none;padding:0;margin:24px 0 0;display:flex;flex-wrap:wrap;gap:8px 18px;font-size:17px;color:#5a5a5a}
+.hl-ib .hl-kucuk li::before{content:"✓";color:var(--vurgu);font-weight:700;margin-right:6px}
+.hl-ib [hidden]{display:none!important}
+@media(max-width:900px){.hl-ib .hl-ic{grid-template-columns:1fr;gap:20px}.hl-ib h2{font-size:34px}.hl-ib .hl-metin{min-height:0}}
+</style>
+<div class="hl-ic">
+  <div class="hl-gorsel"><img src="gorseller/rulolar.png" alt="Ahşap tabak üzerinde sarılı ıslak havlular" width="2000" height="824"></div>
+  <div>
+    <p class="hl-ust">Sıcak ya da serin servis</p>
+    <h2 id="hl-ib-baslik">Misafirinizi mevsimine göre karşılayın</h2>
+    <div class="hl-sec" role="group" aria-label="Servis şekli">
+      <button type="button" data-v="sicak" aria-pressed="true"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><circle cx="18" cy="18" r="6.5" fill="currentColor"/><path d="M18 3v4M18 29v4M3 18h4M29 18h4M7.4 7.4l2.8 2.8M25.8 25.8l2.8 2.8M7.4 28.6l2.8-2.8M25.8 10.2l2.8-2.8"/></svg>Sıcak</button>
+      <button type="button" data-v="serin" aria-pressed="false"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M18 3v30M5 10.5l26 15M5 25.5l26-15"/></svg>Serin</button>
+    </div>
+    <div data-p="sicak">
+      <p class="hl-metin">Isıtıcımızda ambalajıyla birlikte sürekli 80°C'de hazır bekler. Isıtıcı yoksa mikrodalga fırında ortalama 100°C'de 10 saniye ısıtmanız yeterli.</p>
+      <div class="hl-ek"><img src="gorseller/isitici.jpg" alt="BM41 ıslak havlu ısıtıcısı" width="420" height="330"><a href="#urunler">Isıtıcıyı incele</a></div>
+    </div>
+    <div data-p="serin" hidden>
+      <p class="hl-metin">+4°C buzdolabında bekletip serin servis edin; özellikle sıcak günlerde misafirlerinize ferahlık sunar.</p>
+      <div class="hl-ek"><img src="gorseller/buzdolabi.jpg" alt="" width="331" height="420" style="width:46px"><span>Ambalajıyla birlikte buzdolabında saklanır, her an servise hazır.</span></div>
+    </div>
+    <ul class="hl-kucuk"><li>60 gr/m² çapraz doku nonwoven</li><li>2 yıl boyunca ilk günkü gibi nemli ve ferah</li><li>Rulo, katlı havlu ve Oshibori</li></ul>
+  </div>
+</div>
+<script>
+(function(){var k=document.currentScript.closest('.hl-ib');if(!k)return;k.querySelectorAll('.hl-sec button').forEach(function(b){b.addEventListener('click',function(){var v=b.getAttribute('data-v');k.setAttribute('data-mod',v);k.querySelectorAll('.hl-sec button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});k.querySelectorAll('[data-p]').forEach(function(p){p.hidden=p.getAttribute('data-p')!==v})})})})();
+</script>
+</section>
