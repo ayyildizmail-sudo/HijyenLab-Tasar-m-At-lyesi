@@ -20,4 +20,10 @@ for f in sys.argv[1:]:
         for a,b in M.items(): p=re.sub(re.escape(a),b,p,flags=re.I)
         for a,b in R.items(): p=re.sub(r'rgba\(\s*'+a.replace(',',r',\s*')+r'\s*,',f'rgba({b},',p)
         parcalar[i]=p
-    t=''.join(parcalar); open(f,'w',encoding='utf-8').write(t); print(f.split('/')[-1],'değişti' if t!=n0 else 'aynı')
+    t=''.join(parcalar)
+    # Açılıştaki telefon simgesi: beyaz daire, kobalt simge (kullanıcı isteği)
+    EK='/*tr-tel*/.hl-ac .hl-ilt .tel .hl-i{background:#fff!important;color:#1638c4!important}'
+    if '.hl-ilt' in t and '/*tr-tel*/' not in t:
+        i=t.find('.hl-ac .hl-ilt .tel .hl-i'); j=t.find('</style>',i)
+        if i>0 and j>0: t=t[:j]+EK+t[j:]
+    open(f,'w',encoding='utf-8').write(t); print(f.split('/')[-1],'değişti' if t!=n0 else 'aynı')
