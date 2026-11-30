@@ -262,3 +262,4 @@ D (koruyun) maddeleri: kullanıcıyla konuşulacak.
 - 30.11.2026 · Logo yanı slogan (kullanıcı seçimi, SEO için): "Logolu rulo ıslak havlu, sıcak havlu ve ıslak mendil üreticisi"; 9 dile çevrildi. Önizleme üst bilgisinde; canlı site için talimat adım 19.
 - 30.11.2026 · Açılış üst satırı (SEO, kullanıcı isteği): "Otel ve restoranlar için tek kullanımlık sıcak ve soğuk havlu" (eski: "Islak havlu ve ıslak mendil üreticisi", logo yanı sloganla tekrar ediyordu). 9 dile çevrildi.
 - 30.11.2026 · Kullanıcı onayı (C + 2): üst bilgide slogan YOK (yalnızca logo ve menü); açılış üst satırı "Sıcak ve soğuk havlu, ıslak mendil, Oshibori" (alt başlık "Logolu rulo ıslak havlu" ile tekrar etmesin diye). Talimat 19 güncellendi.
+- 30.11.2026 · Renk analizi: kullanıcı ortam ağını sınırsız açmayı ve renk ölçüm betiğine kalıcı izni (Bash(node olc.js)) onayladı; 408 site ölçülüyor (scratchpad/renk).
