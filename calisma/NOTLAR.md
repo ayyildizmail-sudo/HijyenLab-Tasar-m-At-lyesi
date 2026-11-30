@@ -270,3 +270,4 @@ D (koruyun) maddeleri: kullanıcıyla konuşulacak.
 - Diğer diller için karar bekliyor (dil vurgu seti önerisi Set 1).
 - 30.11.2026 · HijyenLab logo ve paket rengi KOBALT #1638c4 (kullanıcı: "site logosu + paket görselleri", bütün diller). Eski lacivert dosyalar scratchpad/yedek_lacivert. Araç: scratchpad/kobalt.py (duz: alfa logolar, hsv: gölgeli paket görselleri; yeşil dalga → buz mavisi). gen_hepsi.py ve art.py NAVY=(22,56,196). Teslimde hijyenlab-logo-kobalt.svg/.png. Talimat 21. Sayfa paletleri: TR Kobalt & Buz; diğer diller mevcut renkler (karar bekliyor).
 - 30.11.2026 · TR açılış telefon simgesi: beyaz daire, kobalt simge (tr_palet.py içinde /*tr-tel*/).
+- 30.11.2026 · KULLANICI: "Bu renk harika, her şeyi bu şekilde yenileyelim ve her yeri kaydedelim." Kobalt & Buz artık KAYNAK dosyalarda (bölümler, KVKK, gizlilik metinleri); bütün diller kobalt. tr_palet.py artık etkisiz (idempotent) ama derlemede çalıştırılabilir. Talimat 20 güncellendi.
