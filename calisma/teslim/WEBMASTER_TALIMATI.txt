@@ -354,3 +354,21 @@ YENİ BÖLÜM SIRASI (menünün altından itibaren, yukarıdan aşağıya):
         EL Προϊόντα · Αναφορές · Πιστοποιητικά · Επικοινωνία  BG Продукти · Референции · Сертификати · Контакти
       (Şu an RU'da "Referanslar" yerine "Приятно работать", FR/ES'de "İletişim" yerine "Communication/Comunicación" yazıyor.)
 
+19) LOGO YANINDA SLOGAN (tema üst bilgisi, bütün diller)
+   Logonun sağında ince bir ayraç çizgisi ve iki satır küçük yazı; telefonda logonun altında. Yazı GÖRSEL DEĞİL,
+   gerçek metin olmalı (arama motorları okur). Başlık etiketi (H1/H2) kullanmayın; normal metin (span/p) olsun.
+   a. The7 > Theme Options > Header: logonun yanına "Text" öğesi ekleyin (ya da Elementor üst bilgi şablonunda
+      logo bileşeninin yanına bir Metin bileşeni). Yazı rengi #4b6075, 14 px, en fazla ~250 px genişlik.
+   b. Metni WPML > String Translation ile her dile girin:
+        TR  Logolu rulo ıslak havlu, sıcak havlu ve ıslak mendil üreticisi
+        EN  Manufacturer of custom-printed roll wet towels, hot towels and wet wipes
+        DE  Hersteller von Feuchttüchern, heißen Tüchern und Erfrischungstüchern mit Logo
+        FR  Fabricant de serviettes humides en rouleau, serviettes chaudes et lingettes personnalisées
+        ES  Fabricante de toallas húmedas en rollo, toallas calientes y toallitas con logotipo
+        RU  Производитель рулонных влажных полотенец, горячих полотенец и влажных салфеток с логотипом
+        RO  Producător de șervețele umede rulou, șervețele calde și șervețele în plic cu logo
+        AR  مصنّع المناشف المبللة الملفوفة والمناشف الساخنة والمناديل المبللة بشعاركم
+        EL  Κατασκευαστής υγρών πετσετών ρολό, ζεστών πετσετών και υγρών μαντηλιών με λογότυπο
+        BG  Производител на навити мокри кърпи, топли кърпи и мокри кърпички с лого
+   c. Ayarlar > Genel > Slogan (Tagline) alanına da Türkçe metni yazın; WPML ile çevirin (Yoast %%sitedesc%% kullanır).
+
