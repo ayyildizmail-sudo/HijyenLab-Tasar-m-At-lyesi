@@ -188,7 +188,8 @@ document.addEventListener('visibilitychange',bas);if(!hazir)window.addEventListe
 (function(){function kur(){var b=document.querySelector('.hl-serit');if(!b||!('IntersectionObserver' in window))return;document.body.appendChild(b);
 var ilt=document.querySelector('.hl-ac .hl-fiyat')||document.querySelector('.hl-ac .hl-ilt'),gec=false,kapa={},
 guncelle=function(){var k=false;for(var x in kapa)if(kapa[x])k=true;b.classList.toggle('on',gec&&!k);document.body.classList.toggle('hl-serit-acik',gec&&!k);};
-if(ilt)new IntersectionObserver(function(e){gec=!e[0].isIntersecting&&e[0].boundingClientRect.top<0;guncelle();}).observe(ilt);
+/* kaydırma ile kontrol: bağlantıyla aşağı atlanınca da şerit görünür */
+if(ilt){var bk=false,bak=function(){bk=false;var g=ilt.getBoundingClientRect().bottom<0;if(g!==gec){gec=g;guncelle();}};window.addEventListener('scroll',function(){if(!bk){bk=true;requestAnimationFrame(bak);}},{passive:true});bak();}
 ['tasarim-atolyesi','iletisim'].forEach(function(id){var el=document.getElementById(id);if(el)new IntersectionObserver(function(e){kapa[id]=e[0].isIntersecting;guncelle();}).observe(el);});}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',kur);else kur();})();
 </script>
