@@ -6,6 +6,36 @@
 html,body{margin:0;padding:0;background:var(--zemin);overflow-x:hidden}body{font-family:Blinker,Helvetica,Arial,sans-serif;color:#333}*,*::before,*::after{box-sizing:border-box}img{max-width:100%}</style>
 </head><body>
 <!-- HijyenLab · Açılış bölümü -->
+<!-- Dil önerisi şeridi: ziyaretçinin tarayıcı dili bu sayfanın dilinden farklıysa ve o dilde sayfamız varsa, üstte engellemeyen bir öneri gösterir (otomatik yönlendirme YOK). Seçim tarayıcıda hatırlanır. Adresler data-diller içinde. -->
+<div class="hl-dil" hidden data-diller='{"tr":"./","en":"en/","de":"de/","fr":"fr/","es":"es/","ru":"ru/","ro":"ro/","ar":"ar/","el":"el/","bg":"bg/"}'><span class="hl-dil-m"></span><a class="hl-dil-a" href="/"></a><button type="button" class="hl-dil-x">&#10005;</button></div>
+<style>
+.hl-dil{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 14px;background:#eaf3fb;color:#1f3f5e;font:500 15.5px/1.35 Blinker,Helvetica,Arial,sans-serif;padding:9px 48px 9px 16px;position:relative;text-align:center}
+.hl-dil[hidden]{display:none!important}
+.hl-dil-a{background:#29537b;color:#fff!important;text-decoration:none;font-weight:700;border-radius:999px;padding:7px 16px;min-height:36px;display:inline-flex;align-items:center}
+.hl-dil-a:hover{background:#1f3f5e}
+.hl-dil-x{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:40px;height:40px;border:0;background:none;color:#1f3f5e;font-size:17px;cursor:pointer;border-radius:50%}
+.hl-dil-x:hover{background:rgba(41,83,123,.1)}
+.hl-dil[dir=rtl]{padding:9px 16px 9px 48px}.hl-dil[dir=rtl] .hl-dil-x{right:auto;left:6px}
+</style>
+<script>
+(function(){var b=document.querySelector('.hl-dil');if(!b)return;
+var M={tr:['Bu sayfanın Türkçesi de var.','Türkçe görüntüle','Kapat'],en:['This page is also available in English.','View in English','Close'],de:['Diese Seite gibt es auch auf Deutsch.','Auf Deutsch ansehen','Schließen'],fr:['Cette page existe aussi en français.','Voir en français','Fermer'],es:['Esta página también está disponible en español.','Ver en español','Cerrar'],ru:['Эта страница доступна и на русском языке.','Открыть на русском','Закрыть'],ro:['Această pagină este disponibilă și în limba română.','Vezi în română','Închide'],ar:['هذه الصفحة متوفرة أيضًا باللغة العربية.','عرض بالعربية','إغلاق'],el:['Αυτή η σελίδα είναι διαθέσιμη και στα ελληνικά.','Προβολή στα ελληνικά','Κλείσιμο'],bg:['Тази страница е достъпна и на български език.','Вижте на български','Затваряне']};
+var U;try{U=JSON.parse(b.getAttribute('data-diller'));}catch(e){return;}
+var k='hl-dil-secim',s=null;try{s=localStorage.getItem(k);}catch(e){}
+if(s)return;
+var su=(document.documentElement.lang||'tr').slice(0,2).toLowerCase();
+var L=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language||''];
+var o=null;for(var i=0;i<L.length;i++){var c=String(L[i]).slice(0,2).toLowerCase();if(U[c]&&M[c]){o=c;break;}}
+if(!o||o===su)return;
+function kaydet(v){try{localStorage.setItem(k,v);}catch(e){}}
+b.querySelector('.hl-dil-m').textContent=M[o][0];
+var a=b.querySelector('.hl-dil-a');a.textContent=M[o][1];a.href=U[o];a.setAttribute('hreflang',o);a.setAttribute('lang',o);
+var x=b.querySelector('.hl-dil-x');x.setAttribute('aria-label',M[o][2]);x.title=M[o][2];
+b.setAttribute('lang',o);if(o==='ar')b.setAttribute('dir','rtl');
+a.addEventListener('click',function(){kaydet(o);});
+x.addEventListener('click',function(){kaydet(su);b.hidden=true;});
+b.hidden=false;})();
+</script>
 <section class="hl-ac" aria-label="HijyenLab: en iyilerin tercihi">
 <style>
 .hl-ac{--lac:#29537b;--koyu:#1c3a57;--yesil:#c7f8b7;--sure:6.5s;font-family:Blinker,Helvetica,Arial,sans-serif;color:#fff;position:relative;z-index:2;overflow:hidden;
