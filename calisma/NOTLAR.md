@@ -212,3 +212,4 @@ D (koruyun) maddeleri: kullanıcıyla konuşulacak.
 - Telefon ikonları: hepsi alttaki şerit gibi (açık mavi #eaf3fb yuvarlak, mavi #2f86c9 ikon, ince kenar, aynı ikon çizimi): açılış ve iletişim kartı.
 - Telefon ikonları güncellendi: orta mavi #3b8fd6 zemin, beyaz ikon (açılış, iletişim kartı, şerit) — kullanıcı seçimi B.
 - İletişim kartlarındaki WhatsApp ve e-posta ikonları da yuvarlak (telefonla aynı biçim). Kullanıcı 'hepsini güncelle ve hepsini gönder' dedi: Pages güncellendi, calisma/ dalına gönderildi.
+- Alt bilgiye WhatsApp eklendi (İletişim sütununda 'WhatsApp'tan yazın' + simge satırında WhatsApp). Bütün tel/mailto/WhatsApp/Instagram/X bağlantıları test edildi: hepsi tıklanabilir.
