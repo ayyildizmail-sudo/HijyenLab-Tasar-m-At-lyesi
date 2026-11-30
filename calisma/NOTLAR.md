@@ -263,3 +263,8 @@ D (koruyun) maddeleri: kullanıcıyla konuşulacak.
 - 30.11.2026 · Açılış üst satırı (SEO, kullanıcı isteği): "Otel ve restoranlar için tek kullanımlık sıcak ve soğuk havlu" (eski: "Islak havlu ve ıslak mendil üreticisi", logo yanı sloganla tekrar ediyordu). 9 dile çevrildi.
 - 30.11.2026 · Kullanıcı onayı (C + 2): üst bilgide slogan YOK (yalnızca logo ve menü); açılış üst satırı "Sıcak ve soğuk havlu, ıslak mendil, Oshibori" (alt başlık "Logolu rulo ıslak havlu" ile tekrar etmesin diye). Talimat 19 güncellendi.
 - 30.11.2026 · Renk analizi: kullanıcı ortam ağını sınırsız açmayı ve renk ölçüm betiğine kalıcı izni (Bash(node olc.js)) onayladı; 408 site ölçülüyor (scratchpad/renk).
+
+## 30.11.2026 · Türkçe sayfa rengi: A · Kobalt & Buz (kullanıcı seçimi)
+- 948 site denendi, 560 geçerli ölçüm; 16 palet + dil vurgu setleri deneme olarak sunuldu (PDF ve özel önizleme). Kullanıcı Türkçe için "Kobalt & Buz"u seçti.
+- Uygulama yalnızca TR çıktılarına: derle.py'den SONRA `python3 -I calisma/araclar/tr_palet.py calisma/teslim/hijyenlab-*-bolumu.html <pages-index.html>` çalıştırılır (kaynak dosyalar lacivert kalır, çeviri hattı diğer dilleri mevcut renkte üretir). Talimat adım 20.
+- Diğer diller için karar bekliyor (dil vurgu seti önerisi Set 1).

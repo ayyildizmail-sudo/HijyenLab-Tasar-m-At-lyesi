@@ -359,3 +359,10 @@ YENİ BÖLÜM SIRASI (menünün altından itibaren, yukarıdan aşağıya):
    "Sıcak ve soğuk havlu, ıslak mendil, Oshibori" (her dilde çevirisi açılış dosyasının içinde).
    Ayarlar > Genel > Slogan (Tagline) alanına "Logolu rulo ıslak havlu, sıcak havlu ve ıslak mendil üreticisi" yazılabilir
    (sayfada görünmez; Yoast %%sitedesc%% için); WPML ile çevirin.
+
+20) TÜRKÇE SAYFA RENKLERİ: KOBALT & BUZ (kullanıcı seçimi)
+   Türkçe bölüm dosyaları (paketteki hijyenlab-*-bolumu.html) yeni renklerle hazırdır: kobalt #1638c4,
+   koyu kobalt #0b2286, buz mavisi düğmeler #c9f0ff, açık zemin #f4f8ff. Ek bir şey yapmanız gerekmez.
+   Diğer dillerin dosyaları (en, de, fr … klasörleri) şimdilik mevcut lacivert-nane renklerindedir.
+   İsterseniz Türkçe sayfada temanın üst menü bağlantı/vurgu rengini de #1638c4 yapın (The7 > Header).
+
