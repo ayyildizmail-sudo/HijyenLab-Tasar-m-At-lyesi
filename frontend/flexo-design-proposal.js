@@ -110,7 +110,9 @@ function proposePixels(data,width,height){
  // A coreless group lying on the blend line between a cored ink and the white substrate is
  // anti-aliasing at that ink's edge, not an independent ink; its pixels follow the ink.
  const toWhite=(c,a)=>{const v=a.map(n=>255-n),den=v.reduce((n,x)=>n+x*x,0);if(!den)return distance(c,a);const t=Math.max(0,Math.min(1,v.reduce((n,x,k)=>n+x*(c[k]-a[k]),0)/den));return distance(c,a.map((n,k)=>n+t*v[k]));};
- const edgeBlend=g=>g.cores===0&&groups.some(h=>h.cores>=Math.max(8,total*.0005)&&toWhite(g.color,h.color)<=16);
+ // A real pale ink has a large run of identical pixels; an edge halo is a few scattered shades.
+ const biggestBin=g=>Math.max(0,...g.bins.map(b=>b.count));
+ const edgeBlend=g=>g.cores===0&&biggestBin(g)<Math.max(48,total*.01)&&groups.some(h=>h.cores>=Math.max(8,total*.0005)&&toWhite(g.color,h.color)<=16);
  const stable=groups.map((g,k)=>({g,k})).filter(({g})=>!edgeBlend(g)&&(g.cores>=Math.max(8,total*.0005)||g.bins.some(b=>(b.count>=6&&b.max.every((v,k)=>v-b.min[k]<=2))||coherentTinyBin(b))));
  if(!stable.length||stable.length>36)return decline('source-core-complexity-needs-review');
  const nearest=(c,list)=>list.reduce((best,j)=>distance(c,groups[j].color)<distance(c,groups[best].color)?j:best,list[0]);
