@@ -26,6 +26,7 @@ function current(){
  return live.status==='ready'&&!live.error&&live.result?.method==='source-reference'&&record?.method==='source-reference'&&live.source?.sha256===referenceIdentity&&record.source?.sha256===referenceIdentity&&live.result.source?.sha256===referenceIdentity&&record.operation?.operationId===live.operationId&&live.result.operation?.operationId===live.operationId&&record.extractionRevision===live.result.extractionRevision;
 }
 function syncSummaryTitle(){
+ if(typeof isUnprinted==='function'&&isUnprinted()){const d=document.querySelector('#design>h1'),t=document.querySelector('#summary>h1');if(d)d.textContent='Baskısız ürününüz';if(t)t.textContent='Ürün ve teklif önizlemesi';return;}
  const designTitle=document.querySelector('#design>h1');if(designTitle)designTitle.textContent=isReferencePreview()||eligible(state)?'Yüklediğiniz görsel':'Size özel ambalaj';
  const title=document.querySelector('#summary>h1');if(title)title.textContent=isReferencePreview()?'Referansa dayalı ön fiyat · Tasarım oluşturulmadı':'Tasarım ve teklif önizlemesi';
 }
