@@ -51,7 +51,7 @@ Bu komutla derleme 26 Kasım'da başarıyla tamamlandı.
 
 CI makinesine geliştirme ortamıyla aynı yazı tipleri (sans-serif = Inter) ve Python PIL kurulur. 1 Aralık'ta ilk tam yeşil sonuç alındı.
 
-**Bilinen risk:** `flexo-single-family-gradient`, `flexo-three-ink-rendered` ve `source-package-ground` testleri CI'da iki çalıştırmada kırıldı, sonra kodları değişmeden geçti. Bunlar piksel düzeyinde sentetik görsel testleri. Tekrar kırılırlarsa kararsızlığın kaynağı incelenmeli. Sessizce atlanmamalı.
+**Makineye duyarlı testler (çözüldü, 1 Aralık 2026):** Üç sentetik görsel testi (`flexo-single-family-gradient`, `flexo-three-ink-rendered`, `source-package-ground`) girdi görselini o anda çiziyordu. Yazı ve renk geçişi işlemciye göre birkaç piksel farklı çıktığı için bu testler Xeon 6975P'de geçiyor, EPYC 9V74 ve Xeon 8573C'de kırılıyordu. Artık girdiler `tests/fixtures/frozen/` içindeki PNG'lerden okunuyor (`tests/helpers/frozen-canvas.cjs`). Girdiyi bilerek yeniden üretmek için: `HIJYENLAB_FREEZE_FIXTURES=1 node tests/<ad>.test.cjs`. Sonrasında üç CI çalıştırmasının üçü de yeşil geçti, biri EPYC'deydi.
 
 **Bağımlılıklar (1 Aralık 2026):**
 - next 16.4.6; react, react-dom ve react-server-dom-webpack 19.3.1.
