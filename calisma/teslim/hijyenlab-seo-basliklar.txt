@@ -4,43 +4,43 @@ Nereye: Yoast SEO / Rank Math → ana sayfa düzenleme → "SEO başlığı" ve 
 WPML ile her dilin ana sayfasına kendi satırları girilir. Başlık ~60, açıklama ~155 karakteri geçmez.
 
 TR  /
-  Başlık:    Logolu Rulo Islak Havlu, Islak Mendil ve Oshibori Üreticisi | HijyenLab
+  Başlık:    Logolu Islak Mendil ve Rulo Islak Havlu Üreticisi | HijyenLab
   Açıklama:  Otel, restoran ve kurumlara logolu rulo ıslak havlu, sıcak/soğuk havlu, ıslak mendil ve Oshibori. Ücretsiz numune, 2 saatte ücretsiz tasarım.
 
 EN  /en/
-  Title:       Custom Wet Towels, Wet Wipes & Oshibori Manufacturer | HijyenLab
+  Title:       Custom Printed Wet Wipes & Refreshing Towels | HijyenLab
   Description: Logo-printed roll wet towels, hot and cold towels, wet wipes and Oshibori for hotels, restaurants and companies. Free samples, free design in 2 hours.
 
 DE  /de/
-  Titel:        Feuchttücher, Erfrischungstücher & Oshibori mit Logo | HijyenLab
+  Titel:        Erfrischungstücher mit Logo – Hersteller | HijyenLab
   Beschreibung: Hersteller von Feuchttüchern auf der Rolle, heißen und kalten Tüchern, Erfrischungstüchern und Oshibori mit Ihrem Logo. Kostenlose Muster.
 
 FR  /fr/
-  Titre:        Serviettes humides, lingettes et Oshibori personnalisés | HijyenLab
+  Titre:        Lingettes rafraîchissantes personnalisées avec logo | HijyenLab
   Description:  Fabricant de serviettes humides en rouleau, serviettes chaudes et froides, lingettes et Oshibori avec votre logo pour hôtels et restaurants. Échantillons gratuits.
 
 ES  /es/
-  Título:       Toallas húmedas, toallitas y Oshibori con logotipo | HijyenLab
+  Título:       Toallitas húmedas personalizadas con logo | HijyenLab
   Descripción:  Fabricante de toallas húmedas en rollo, toallas calientes y frías, toallitas y Oshibori con su logotipo para hoteles y restaurantes. Muestras gratis.
 
 RU  /ru/
-  Заголовок:    Влажные полотенца, салфетки и осибори с логотипом | HijyenLab
+  Заголовок:    Влажные салфетки с логотипом от производителя | HijyenLab
   Описание:     Производитель рулонных влажных полотенец, горячих и холодных полотенец, влажных салфеток и осибори с вашим логотипом для отелей и ресторанов.
 
 RO  /ro/
-  Titlu:        Șervețele umede, prosoape calde și Oshibori cu logo | HijyenLab
+  Titlu:        Șervețele umede personalizate cu logo | HijyenLab
   Descriere:    Producător de șervețele umede rulou, prosoape calde și reci, șervețele în plic și Oshibori cu logo pentru hoteluri și restaurante. Mostre gratuite.
 
 AR  /ar/
-  العنوان:      مناشف مبللة ومناديل وأوشيبوري بشعاركم | HijyenLab
+  العنوان:      مناديل مبللة مطبوعة بالشعار من المصنع | HijyenLab
   الوصف:        مصنّع المناشف المبللة الملفوفة والمناشف الساخنة والباردة والمناديل المبللة والأوشيبوري بشعاركم للفنادق والمطاعم. عينات مجانية.
 
 EL  /el/
-  Τίτλος:       Υγρές πετσέτες, μαντηλάκια και Oshibori με λογότυπο | HijyenLab
+  Τίτλος:       Υγρά μαντηλάκια με λογότυπο – κατασκευαστής | HijyenLab
   Περιγραφή:    Κατασκευαστής υγρών πετσετών ρολό, ζεστών και κρύων πετσετών, υγρών μαντηλιών και Oshibori με το λογότυπό σας για ξενοδοχεία και εστιατόρια.
 
 BG  /bg/
-  Заглавие:     Мокри кърпи, кърпички и осибори с лого | HijyenLab
+  Заглавие:     Мокри кърпички с лого – производител | HijyenLab
   Описание:     Производител на навити мокри кърпи, топли и студени кърпи, мокри кърпички и осибори с вашето лого за хотели и ресторанти. Безплатни мостри.
 
 
