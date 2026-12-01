@@ -1,0 +1,59 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Sıcak efekti · 10 örnek</title>
+<style>
+:root{--lac:#1638c4}*{box-sizing:border-box}body{margin:0;font-family:Blinker,Helvetica,Arial,sans-serif;color:#2c3640;background:#fff}
+header{max-width:1180px;margin:0 auto;padding:28px 16px 4px}h1{color:var(--lac);font-size:30px;margin:0 0 6px}header p{margin:0;color:#5b6570;font-size:17px;line-height:1.45}
+.izgara{max-width:1180px;margin:0 auto;padding:16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.kart h2{font-size:20px;color:var(--lac);margin:10px 4px 2px}.kart p{margin:0 4px;font-size:15px;color:#4a5560;line-height:1.4}.kart .ref{color:#8a939c;font-size:13.5px;margin-top:3px}
+.sahne{position:relative;aspect-ratio:1.35;border-radius:22px;overflow:hidden;background:radial-gradient(120% 90% at 70% 40%,#ffe4cf,#fff6ee 60%);isolation:isolate}
+.ur{position:absolute;left:6%;width:88%;bottom:7%;height:auto;z-index:2}
+.dur *{animation-play-state:paused!important}
+/* 1 serap */
+.seraph{position:absolute;inset:0;z-index:3;-webkit-mask:linear-gradient(to bottom,transparent 25%,#000 45%,#000 58%,transparent 72%);mask:linear-gradient(to bottom,transparent 25%,#000 45%,#000 58%,transparent 72%)}
+.bozuk{filter:url(#serap)}
+/* 2 bulut */
+.bulut{position:absolute;bottom:40%;width:34%;aspect-ratio:1;margin-left:-17%;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,1),rgba(255,255,255,.7) 38%,rgba(255,255,255,0) 68%);z-index:3;opacity:0;animation:bulut var(--t) ease-out var(--g) infinite}
+@keyframes bulut{0%{transform:translateY(25%) scale(calc(.35*var(--s)));opacity:0}25%{opacity:.9}100%{transform:translateY(-95%) translateX(8%) scale(calc(1.25*var(--s)));opacity:0}}
+/* 3 sis */
+.sis{position:absolute;left:-40%;width:180%;height:30%;border-radius:50%;background:radial-gradient(ellipse at center,rgba(255,255,255,.85),rgba(255,255,255,0) 70%);animation:sis 14s ease-in-out infinite alternate}
+.sis.s1{top:22%;z-index:1;animation-duration:18s}.sis.s2{top:44%;z-index:3;opacity:.55;animation-delay:-6s}.sis.s3{top:8%;z-index:3;opacity:.45;height:24%;animation-duration:22s;animation-direction:alternate-reverse}
+@keyframes sis{from{transform:translateX(-12%) translateY(4%)}to{transform:translateX(12%) translateY(-6%)}}
+/* 4 aura */
+.aura{position:absolute;inset:0;filter:blur(38px);z-index:1}.aura i{position:absolute;border-radius:50%;animation:aura 9s ease-in-out infinite alternate}
+.aura i:nth-child(1){left:22%;top:26%;width:46%;height:52%;background:#ffb27d}.aura i:nth-child(2){left:42%;top:30%;width:40%;height:46%;background:#ff8a4c;animation-delay:-3s;animation-duration:11s}.aura i:nth-child(3){left:32%;top:42%;width:38%;height:36%;background:#ffd2a6;animation-delay:-6s}
+@keyframes aura{from{transform:translate(-8%,4%) scale(.9) rotate(0)}to{transform:translate(8%,-6%) scale(1.12) rotate(40deg)}}
+/* 5 parıltı */
+.parilti{z-index:1;filter:brightness(0) saturate(100%) invert(58%) sepia(80%) saturate(1300%) hue-rotate(340deg) blur(18px);animation:parla 3.6s ease-in-out infinite;transform:scale(1.04)}
+@keyframes parla{0%,100%{opacity:.25}50%{opacity:.85}}
+/* 6 renk sıcaklığı */
+.isinan{animation:isin 7s ease-in-out infinite}.n6 .ilik{position:absolute;inset:0;z-index:3;background:radial-gradient(70% 60% at 50% 55%,rgba(255,150,80,.35),rgba(255,120,60,0));mix-blend-mode:soft-light;animation:ilik 7s ease-in-out infinite}
+@keyframes isin{0%,12%{filter:none}40%,85%{filter:sepia(.35) saturate(1.35) hue-rotate(-8deg) brightness(1.03)}100%{filter:none}}
+@keyframes ilik{0%,12%{opacity:0}40%,85%{opacity:1}100%{opacity:0}}
+.n6{animation:zem 7s ease-in-out infinite}@keyframes zem{0%,12%,100%{background:radial-gradient(120% 90% at 70% 40%,#eef1f4,#fafafa 60%)}40%,85%{background:radial-gradient(120% 90% at 70% 40%,#ffd4b3,#fff1e4 60%)}}
+/* 7 termal */
+.termal{z-index:3;filter:url(#termal);animation:termal 6s ease-in-out infinite}
+@keyframes termal{0%,15%{opacity:0}30%,55%{opacity:1}75%,100%{opacity:0}}
+/* 8 süzme */
+.sizma{position:absolute;width:90%;aspect-ratio:1;left:-45%;top:-45%;border-radius:50%;background:radial-gradient(circle,rgba(255,150,70,.9),rgba(255,130,50,.4) 40%,rgba(255,140,60,0) 70%);mix-blend-mode:multiply;opacity:.55;z-index:3;animation:siz 9s ease-in-out infinite alternate}
+@keyframes siz{from{transform:translate(0,0)}to{transform:translate(95%,55%)}}
+/* 9 huzme */
+.huzme{position:absolute;left:50%;top:58%;width:150%;aspect-ratio:1;transform:translate(-50%,-50%);background:repeating-conic-gradient(from 0deg,rgba(255,160,90,.22) 0 6deg,rgba(255,160,90,0) 6deg 18deg);-webkit-mask:radial-gradient(circle,#000 8%,transparent 48%);mask:radial-gradient(circle,#000 8%,transparent 48%);z-index:1;animation:don 40s linear infinite}
+@keyframes don{to{transform:translate(-50%,-50%) rotate(360deg)}}
+/* 10 canlı zemin */
+.canli{position:absolute;inset:-20%;filter:blur(30px);z-index:0}.canli i{position:absolute;width:60%;height:60%;border-radius:50%;animation:akis 12s ease-in-out infinite alternate}
+.canli i:nth-child(1){background:#ff9b5c;left:5%;top:10%}.canli i:nth-child(2){background:#ffd6a0;right:0;top:30%;animation-delay:-4s;animation-duration:14s}.canli i:nth-child(3){background:#f0743c;left:30%;bottom:0;animation-delay:-8s;animation-duration:10s}
+@keyframes akis{from{transform:translate(0,0) scale(1)}to{transform:translate(18%,-14%) scale(1.25)}}
+.n10{background:#ffe9d8}
+@media(max-width:860px){.izgara{grid-template-columns:minmax(0,1fr)}.sahne{aspect-ratio:1.55}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+.n2{background:radial-gradient(120% 90% at 70% 40%,#ffcfae,#ffeadb 62%)}.n2 .bulut{filter:drop-shadow(0 0 1px rgba(200,120,80,.25))}
+.n10 .canli i:nth-child(1){background:#ffc49b}.n10 .canli i:nth-child(2){background:#fff0dc}.n10 .canli i:nth-child(3){background:#ffab7a}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<filter id="serap" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.012 0.06" numOctaves="2" seed="3"><animate attributeName="baseFrequency" dur="6s" values="0.012 0.06;0.016 0.09;0.012 0.06" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" scale="9"/></filter>
+<filter id="termal"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="table" tableValues="0 0 0.2 1 1 1"/><feFuncG type="table" tableValues="0 0.3 0.8 0.9 0.5 0.95"/><feFuncB type="table" tableValues="0.5 1 0.6 0.1 0 0.6"/></feComponentTransfer></filter>
+</defs></svg>
+<header><h1>Sıcak efekti için 10 hareketli örnek</h1><p>Isıyı hareketle gösteren sitelerde en sık kullanılan 10 yöntemi bizim havlu sahnemize uyguladım. Hepsinde ek görsel ya da video yok, sadece sayfa kodu. Ekranda görünmediğinde dururlar.</p></header>
+<div class="izgara"><div class="kart"><div class="sahne n1"><img class="ur " src="../../hl-gorsel/sicak-soguk-rulolar.webp" alt=""><div class="seraph"><img class="ur bozuk" src="../../hl-gorsel/sicak-soguk-rulolar.webp" alt=""></div></div><h2>1 · Isı serabı</h2><p>Havluların üstündeki hava, sıcak asfalttaki gibi hafifçe dalgalanır. Görsele bir şey eklenmez, sadece "nefes alır".</p><p class="ref">Benzeri: Codrops "Heat distortion" demoları, CodePen mirage efektleri</p></div><div class="kart"><div class="sahne n2"><img class="ur " src="../../hl-gorsel/sicak-soguk-rulolar.webp" alt=""><span class="bulut" style="left:38%;--g:0s;--t:5s;--s:1"></span><span class="bulut" style="left:50%;--g:-1.7s;--t:5.6s;--s:1.25"></span><span class="bulut" style="left:60%;--g:-3.4s;--t:5.2s;--s:0.9"></span><span class="bulut" style="left:45%;--g:-4.4s;--t:6s;--s:1.1"></span></div><h2>2 · Yükselen yumuşak buhar bulutu</h2><p>Çizgi yok: havludan yumuşak, yarı saydam bir buhar bulutu yükselip incelerek kaybolur.</p><p class="ref">Benzeri: "So Coffee" kahve buharı projesi, Framer Cavara şablonu</p></div><div class="kart"><div class="sahne n3"><span class="sis s1"></span><img class="ur " src="../../hl-gorsel/sicak-soguk-rulolar.webp" alt=""><span class="sis s2"></span><span class="sis s3"></span></div><h2>3 · Süzülen sis katmanları</h2><p>Hamam havası: havluların arkasında ve önünde geniş, soluk sis bantları yavaşça süzülür.</p><p class="ref">Benzeri: Sauna/hamam siteleri, CodePen fog katmanları</p></div><div class="kart"><div class="sahne n4"><div class="aura"><i></i><i></i><i></i></div><img class="ur " src="../../hl-gorsel/sicak-soguk-rulolar.webp" alt=""></div><h2>4 · Sıcak renk halesi</h2><p>Tabağın arkasında kenarsız, yumuşak turuncu-şeftali bir ışıltı yavaşça şekil değiştirir.</p><p class="ref">Benzeri: CodePen "blob gradient" çalışmaları, ürün tanıtım siteleri</p></div><div class="kart"><div class="sahne n5"><img class="ur parilti" src="../../hl-gorsel/sicak-soguk-rulolar.webp" alt=""><img class="ur " src="../../hl-gorsel/sicak-soguk-rulolar.webp" alt=""></div><h2>5 · Nefes alan ısı parıltısı</h2><p>Havluların çevresindeki sıcak ışıltı 3–4 saniyede bir yavaşça artıp azalır, havlu ısı yayıyormuş gibi.</p><p class="ref">Benzeri: Isıtıcı ve ısıtmalı ürün tanıtımları</p></div><div class="kart"><div class="sahne n6"><img class="ur isinan" src="../../hl-gorsel/sicak-soguk-rulolar.webp" alt=""><span class="ilik"></span></div><h2>6 · Renk sıcaklığı geçişi</h2><p>Sıcağa geçince tüm sahne ısınır: beyazlar kremleşir, ahşap koyulaşır, zemin sıcak tona döner. Sonra hafifçe nefes alır.</p><p class="ref">Benzeri: Sıcak/soğuk geçişli ürün sayfaları</p></div><div class="kart"><div class="sahne n7"><img class="ur " src="../../hl-gorsel/sicak-soguk-rulolar.webp" alt=""><img class="ur termal" src="../../hl-gorsel/sicak-soguk-rulolar.webp" alt=""></div><h2>7 · Termal kamera</h2><p>Havlular bir an termal kamerayla görülmüş gibi mavi-sarı-kırmızı renklere bürünür, sonra gerçek görüntüye döner.</p><p class="ref">Benzeri: Paper Design "heatmap" shader, Framer thermal efektleri</p></div><div class="kart"><div class="sahne n8"><img class="ur " src="../../hl-gorsel/sicak-soguk-rulolar.webp" alt=""><span class="sizma"></span></div><h2>8 · Sıcak ışık süzmesi</h2><p>Köşeden yumuşak, kehribar renkli bir ışık süzülerek sahnenin üzerinden geçer; akşam güneşi sıcaklığı.</p><p class="ref">Benzeri: "Light leak" efektleri, sinematik marka siteleri</p></div><div class="kart"><div class="sahne n9"><span class="huzme"></span><img class="ur " src="../../hl-gorsel/sicak-soguk-rulolar.webp" alt=""></div><h2>9 · Sıcak ışık huzmeleri</h2><p>Tabağın arkasından soluk kehribar huzmeler yelpaze gibi açılır ve çok yavaş döner.</p><p class="ref">Benzeri: CSS-Tricks conic-gradient ışın örnekleri</p></div><div class="kart"><div class="sahne n10"><span class="canli"><i></i><i></i><i></i></span><img class="ur " src="../../hl-gorsel/sicak-soguk-rulolar.webp" alt=""></div><h2>10 · Canlı sıcak zemin</h2><p>Bölümün zemini kor, kehribar ve krem renklerinde yavaşça akan, canlı bir renk alanına döner; havlu sabit kalır.</p><p class="ref">Benzeri: Stripe tarzı "mesh gradient" zeminler</p></div></div>
+<script>if('IntersectionObserver' in window)document.querySelectorAll('.sahne').forEach(function(s){new IntersectionObserver(function(e){s.classList.toggle('dur',!e[0].isIntersecting)}).observe(s)});</script>
+</body></html>
