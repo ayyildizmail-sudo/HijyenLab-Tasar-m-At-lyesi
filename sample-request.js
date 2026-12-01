@@ -7,7 +7,7 @@
     ['BM15', '25 × 25 cm Rulo Islak Havlu'], ['BM545', '20 × 25 cm Katlı Islak Havlu'], ['BM21', '7 × 12 cm Islak Mendil'],
     ['OSHIBORI', 'Oshibori Pamuk Havlu']
   ].map(Object.freeze));
-  const SCENTS = Object.freeze([['flambau', 'Flambau çiçeği'], ['green_tea', 'Yeşil çay'], ['bodrum_mandarin', 'Bodrum mandalinası'], ['lemon', 'Limon']].map(Object.freeze));
+  const SCENTS = Object.freeze([['flambau', 'Flambeau çiçeği'], ['green_tea', 'Yeşil çay'], ['bodrum_mandarin', 'Bodrum mandalinası'], ['lemon', 'Limon']].map(Object.freeze));
   const PHONE = '905425699869';
   const clean = (value, max) => typeof value === 'string' ? value.replace(/[\u0000-\u001f\u007f]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, max) : '';
 

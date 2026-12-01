@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-require-imports -- Browser/CommonJS module: Node tests load it with require. */
 /* Independent source-region evidence. Regions are proposals, never semantic or print certification. */
 (function(root){'use strict';
 const node=typeof module!=='undefined',E=node?require('./ink-extraction.js'):root.LocalInkExtraction;

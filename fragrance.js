@@ -1,7 +1,7 @@
 /* Fragrance preferences: seed is declared business input, never a fabricated visitor count. */
 (function(root){'use strict';
 const OPTIONS=Object.freeze([
- {id:'flambau',label:'Flambau çiçeği',seed:315},
+ {id:'flambau',label:'Flambeau çiçeği',seed:315},
  {id:'green_tea',label:'Yeşil çay',seed:95},
  {id:'bodrum_mandarin',label:'Bodrum mandalinası',seed:55},
  {id:'lemon',label:'Limon',seed:35}

@@ -3,7 +3,7 @@
   'use strict';
   const STATUS = Object.freeze({ new: 'Yeni', contacted: 'İletişime geçildi', quote_sent: 'Teklif gönderildi', closed: 'Kapatıldı' });
   const PRODUCTS = Object.freeze({ BM12: '25 × 30 cm Rulo Islak Havlu', BM11: '30 × 30 cm Rulo Islak Havlu', BM13: '30 × 35 cm Rulo Islak Havlu', BM15: '25 × 25 cm Rulo Islak Havlu', BM545: '20 × 25 cm Katlı Islak Havlu', BM21: '7 × 12 cm Islak Mendil', OSHIBORI: '22,5 × 24,5 cm Oshibori' });
-  const FRAGRANCES = Object.freeze({ flambau: 'Flambau', green_tea: 'Yeşil çay', bodrum_mandarin: 'Bodrum mandalinası', lemon: 'Limon' });
+  const FRAGRANCES = Object.freeze({ flambau: 'Flambeau', green_tea: 'Yeşil çay', bodrum_mandarin: 'Bodrum mandalinası', lemon: 'Limon' });
   const STAGES = Object.freeze({ visit: 'Ölçümlü ziyaret', design_started: 'Tasarım başlatıldı', design_ready: 'Tasarım hazır aşamasına ulaşıldı', fragrance_selected: 'Koku seçildi', quote_viewed: 'Teklif görüntülendi' });
   function text(value) { return value === null || value === undefined || value === '' ? 'Belirtilmedi' : String(value); }
   function count(value) { return Number.isSafeInteger(value) && value >= 0 ? value.toLocaleString('tr-TR') : '—'; }
@@ -64,6 +64,7 @@
         for (const [label, value] of values) details.append(node('dt', label), node('dd', text(value)));
         article.append(details, node('p', 'Talep no: ' + text(lead.id) + ' · Saklama sonu: ' + date(lead.expiresAt), 'adminHint'));
         if (lead.printMode === 'unprinted') article.append(node('p', 'Baskısız; klişe uygulanmaz', 'adminNotice'));
+        article.append(node('p', 'İçerik denetimi: yalnız yerel küfür/hakaret listesi. Otomatik bağlam denetimi yapılmadı; yazıları gözle kontrol edin.', 'adminHint'));
         if (lead.printMode !== 'unprinted' && lead.design) {
           const designDetails = node('details'), designTitle = node('summary', 'Gönderilen tasarım bilgileri'), designList = node('dl');
           for (const [label, value] of [['Zemin', lead.design.background], ['Ön yüz yazısı', lead.design.frontText], ['Ön yüz yazı tipi', {simple:'Sade',classic:'Klasik',bold:'Güçlü'}[lead.design.frontTextStyle] || lead.design.frontFont], ['Ön baskı renkleri', Array.isArray(lead.design.frontInkColors) ? lead.design.frontInkColors.join(', ') : null], ['Arka yüz yazısı', lead.design.rearText], ['Arka baskı rengi', lead.design.rearInkColor], ['QR bağlantısı', lead.design.qrEnabled === true ? lead.design.qrUrl : null]]) designList.append(node('dt', label), node('dd', text(value)));

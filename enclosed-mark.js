@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-require-imports -- Browser/CommonJS module: Node tests load it with require. */
 /* Source-supported closed outlines. No name templates or reconstructed strokes. */
 (function(root){'use strict';
 const node=typeof module!=='undefined';
