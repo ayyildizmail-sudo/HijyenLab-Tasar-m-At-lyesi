@@ -1,0 +1,426 @@
+HijyenLab.com · Ana sayfa yenileme · Yükleme talimatı
+=====================================================
+
+Paket içeriği
+- hijyenlab-acilis-bolumu.html        : Yeni açılış bölümü (slaytın yerine)
+- hijyenlab-urunler-bolumu.html       : Yeni Ürünler bölümü
+- hijyenlab-referanslar-bolumu.html   : Yeni Referanslar bölümü
+- hijyenlab-sicak-soguk-bolumu.html   : Yeni "Sıcak ya da serin servis" bölümü
+- hijyenlab-baskisiz-bolumu.html      : Yeni "Baskısız ürünler" bölümü
+- hijyenlab-numune-bolumu.html        : Yeni "Ücretsiz numune" bölümü
+- hijyenlab-sertifika-bolumu.html     : Yeni "Her ülkeye ihracat" bölümü (belgeler ve çevre birlikte)
+- hijyenlab-baski-bolumu.html         : Yeni "Kendi bünyemizde baskı" bölümü
+- hijyenlab-atolye-bolumu.html        : Yeni Tasarım Atölyesi bölümü
+- hijyenlab-iletisim-bolumu.html      : Yeni iletişim bölümü ve alt bilgi
+- gorseller/ klasörü (75 WebP görsel)      : Bölümlerin görselleri (aşağıdaki 0. adımla sunucuya yüklenir).
+  Çok küçük birkaç görsel dosyaların içindedir; geri kalanı gorseller/ klasöründedir (sayfa hızı için).
+- onizleme-masaustu.jpg / onizleme-telefon.jpg : Ana sayfanın değişiklikler sonrası tam görünümü.
+
+Süre: yaklaşık 30–40 dakika. Yalnızca Türkçe ana sayfa.
+Her HTML bölümü için Elementor bölüm ayarı: Tam genişlik, iç boşluk (padding) 0.
+Aşağıda geçmeyen bölümlere dokunmayın.
+
+YENİ BÖLÜM SIRASI (menünün altından itibaren, yukarıdan aşağıya):
+   1. Açılış            (hijyenlab-acilis-bolumu.html)
+   2. Ürünler           (hijyenlab-urunler-bolumu.html)
+   3. Sıcak ya da serin (hijyenlab-sicak-soguk-bolumu.html)
+   4. Referanslar       (hijyenlab-referanslar-bolumu.html)
+   5. Ücretsiz numune   (hijyenlab-numune-bolumu.html)
+   6. Tasarım Atölyesi  (hijyenlab-atolye-bolumu.html)
+   7. Baskısız ürünler  (hijyenlab-baskisiz-bolumu.html)
+   8. Kendi baskımız    (hijyenlab-baski-bolumu.html)
+   9. Her ülkeye ihracat, belgeler ve çevre (hijyenlab-sertifika-bolumu.html)
+  10. İletişim ve alt bilgi (hijyenlab-iletisim-bolumu.html)
+   Yeni bölümleri eski bölümlerin yerine koyarken bu sırayı esas alın. Elementor'da bölümü
+   tutup sürükleyerek ya da bölümün sağ tık menüsündeki taşıma ile sıralayabilirsiniz.
+
+
+0) ÖNCE GÖRSELLERİ YÜKLEYİN (bir kez)
+
+   a. Sunucuda (FTP ya da hosting dosya yöneticisi) wp-content/uploads/ klasörünün içinde
+      "hijyenlab-ana-sayfa" adında yeni bir klasör açın.
+   b. Paketteki gorseller/ klasörünün İÇİNDEKİ bütün dosyaları bu klasöre yükleyin.
+      Sonuçta adresler şöyle olmalı: https://www.hijyenlab.com/wp-content/uploads/hijyenlab-ana-sayfa/urunler-rulo-islak-havlu-25x30.webp
+   c. Kontrol: yukarıdaki adresi tarayıcıda açın; paket görseli görünmeli.
+      (WordPress Ortam Kütüphanesi'ne yüklemeyin: kütüphane dosyaları yıl/ay klasörlerine koyar ve adresler değişir.)
+
+
+1) ESKİ "ÜRÜNLER" BÖLÜMÜNÜ YENİSİYLE DEĞİŞTİRİN (Elementor)
+
+   a. Ana sayfayı Elementor ile açın.
+   b. Açılış görselinin ("En İyilerin Tercihi!") hemen altındaki bölümü bulun:
+      solda paket fotoğrafı ve ikonlar, sağda "HijyenLab rulo ıslak havluları otel, restoran..."
+      metni olan bölüm. Bu bölümün Gelişmiş > CSS ID değeri "urunler"dir.
+   c. Bu bölümün yerine boş bir bölüm (tek sütun) ekleyin, içine bir "HTML" bileşeni koyun.
+   d. hijyenlab-urunler-bolumu.html dosyasını bir metin düzenleyiciyle açın (Not Defteri vb.),
+      tamamını kopyalayıp HTML bileşenine yapıştırın.
+   e. Eski bölümü silin.
+   f. Yeni bölümün Düzen ayarlarında "İçerik genişliği"ni "Tam genişlik" yapın ve
+      iç boşlukları (padding) 0 yapın. Bölüm kendi boşluklarını ve 1140 px genişliğini içerir.
+   g. Güncelle'ye basın.
+
+   Not: Menüdeki "Ürünler" bağlantısı yeni bölüme gider. Bölümün kodunda id="urunler" vardır.
+   Eski bölüm silinmezse aynı kimlikten iki tane olur ve menü bağlantısı yanlış yere gidebilir.
+
+
+2) TASARIM ATÖLYESİ BÖLÜMÜ VE BAĞLANTILARI
+
+   a. Ücretsiz numune bölümünün hemen ALTINA (Baskısız ürünlerin üstüne) yeni bir HTML bileşeni koyup
+      hijyenlab-atolye-bolumu.html içeriğini yapıştırın (Tam genişlik, iç boşluk 0).
+      Bölümde kısa bir başlık ve altında Tasarım Atölyesi uygulaması vardır.
+   b. Tasarım Atölyesi uygulaması bölümün içinde hazırdır (iframe, adresi data-src içinde):
+      https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/
+      Ayrıca bir kod yerleştirmenize gerek yoktur. Altında "tam ekranda açın" bağlantısı vardır.
+      Atölye şirket alan adına taşınınca (ör. tasarim.hijyenlab.com) yalnızca bu iki adresi değiştirin.
+   c. HIZ: Atölye sayfa açılışında hiç yüklenmez. Ziyaretçi "Tasarım Atölyesi'ni başlatın"a ya da sayfadaki
+      herhangi bir "fiyat alın" bağlantısına basınca açılır.
+   d. Açılış, Ürünler, Baskısız ürünler ve alt bilgideki "fiyat alın" bağlantıları doğrudan atölye kutusuna
+      (href="#hl-atolye-uygulama") iner. Bunlara dokunmanıza gerek yok.
+
+
+3) REFERANSLAR BÖLÜMÜ (Elementor)
+
+   Mevcut "Referanslar" bölümünü (CSS ID "referanslar", kayan logo şeritleri) silin,
+   yerine bir HTML bileşeni koyup hijyenlab-referanslar-bolumu.html içeriğini yapıştırın.
+   Bölüm ayarları: Tam genişlik, iç boşluk 0.
+
+
+4) SICAK/SOĞUK KULLANIM SLAYTI YERİNE YENİ BÖLÜM (Slider Revolution → Elementor HTML)
+
+   Rulolar ve "Birini seçin" yazısının olduğu sıcak/soğuk slaytını içeren bölümü silin.
+   Bu slaytın masaüstü ve mobil için iki ayrı bölümü var; ikisini de silin.
+   Yerine tek bir HTML bileşeni koyup hijyenlab-sicak-soguk-bolumu.html içeriğini yapıştırın.
+   Bu bölüm Ürünler bölümünün HEMEN ALTINDA durmalı ("Isıtıcıyı inceleyin" bağlantısı üstteki ısıtıcıya gider).
+   Bölüm ayarları: Tam genişlik, iç boşluk 0. (Yeni bölüm telefona kendisi uyum sağlar.)
+   Bölüm mevsime göre açılır: 15 Nisan–14 Eylül arası önce "Serin", 15 Eylül–14 Nisan arası önce "Sıcak"
+   görünür (ziyaretçinin tarihine göre, otomatik; her yıl elle değiştirmek gerekmez, önbellekten etkilenmez).
+
+
+5) "SİZ İSTEYİN, BİZ TASARLAYALIM!" BÖLÜMÜNÜ SİLİN
+
+   Pembe zeminli, fırçalı paket görselli bölümü tamamen silin. (Yerine bir şey konmayacak.)
+
+
+6) "HAZIR SERİLERİMİZDEN SEÇİN" BÖLÜMÜ YERİNE BASKISIZ ÜRÜNLER
+
+   "Daha az sayıda üretim talebiniz varsa hazır serilerimizden seçin!" bölümünü silin.
+   Yerine bir HTML bileşeni koyup hijyenlab-baskisiz-bolumu.html içeriğini yapıştırın.
+   Bölüm ayarları: Tam genişlik, iç boşluk 0.
+
+
+7) "ÜCRETSİZ NUMUNE HİJYENLAB'DA!" BÖLÜMÜ YERİNE YENİ BÖLÜM
+
+   Kurye fotoğraflı "Ücretsiz numune" bölümünü silin. Bu bölümün masaüstü ve mobil için
+   iki ayrı kopyası var; ikisini de silin. Yerine bir HTML bileşeni koyup
+   hijyenlab-numune-bolumu.html içeriğini yapıştırın. Bölüm ayarları: Tam genişlik, iç boşluk 0.
+
+
+8) "HER ÜLKEYE İHRACAT" BÖLÜMÜ YERİNE YENİ BÖLÜM
+
+   Dünya küreli, gri belge logolu "Her ülkeye ihracat" bölümünü silin. Yerine bir HTML bileşeni
+   koyup hijyenlab-sertifika-bolumu.html içeriğini yapıştırın. Bölüm ayarları: Tam genişlik, iç boşluk 0.
+
+
+9) "3 YIL" VE "6 RENK" BÖLÜMÜ YERİNE YENİ BÖLÜM
+
+   Büyük "3" ve gökkuşağı renkli "6" rakamlarının olduğu bölümü silin. Yerine bir HTML bileşeni
+   koyup hijyenlab-baski-bolumu.html içeriğini yapıştırın. Bölüm ayarları: Tam genişlik, iç boşluk 0.
+
+
+10) "ÇEVRE DOSTU ÜRETİM" BÖLÜMÜNÜ SİLİN
+
+   Yeşil zeminli, palmiye yapraklı "Çevre dostu üretim" bölümünü silin. Bu bölümün masaüstü ve mobil için
+   iki ayrı kopyası var; ikisini de silin. Yerine bir şey konmayacak: çevre bilgisi artık
+   "Her ülkeye ihracat" bölümünün (hijyenlab-sertifika-bolumu.html) içinde.
+
+
+11) İLETİŞİM VE ALT BİLGİ
+
+   a. "Bize ulaşın" bölümünü (form ve gri logolar; masaüstü ve mobil iki kopya) silin.
+   b. Yerine bir HTML bileşeni koyup hijyenlab-iletisim-bolumu.html içeriğini yapıştırın.
+      Bölüm ayarları: Tam genişlik, iç boşluk 0.
+   c. FORM (HTML bileşenini BÖLMEYİN):
+      Dosyadaki form yalnızca görünüm içindir. Bileşenin kodunda şu satırı bulun:
+          <div class="hl-form-yeri">
+      Hemen altındaki <form class="hl-form" ...> satırından </form> satırına kadar olan kısmı silin ve
+      yerine yalnızca şu kısa kodu yazın:
+          [wpforms id="1388"]
+      Elementor'un HTML bileşeni kısa kodları çalıştırır; ayrı bir bileşene ya da sütuna gerek yoktur.
+      Bileşeni ikiye bölmek açık kalan etiketler bıraktığı için sayfa düzenini bozar, yapmayın.
+      Bölümün CSS'i WPForms formunu da aynı görünümde biçimlendirir.
+      WPForms formu KISA olmalı. Zorunlu alanlar yalnızca: Ad soyad, Telefon, KVKK onay kutusu.
+      İsteğe bağlı alanlar: İşletme tipi (WPForms "Çoktan seçmeli" alanı, seçenekler: Otel, Restoran / kafe, Şirket,
+      Resmi kurum, Diğer), İlgilendiğiniz ürün (açılır liste: Rulo ıslak havlu, Katlı ıslak havlu, Islak mendil,
+      Oshibori, Isıtıcı, Baskısız ürünler, Ücretsiz numune), İşletme adı, E-posta, Mesajınız.
+      Gönder düğmesinin yazısı: "Sizi arayalım".
+      Kaydettikten sonra sayfayı açıp formun görünümünü kontrol edin ve bir deneme gönderimiyle e-postanın
+      gerçekten ulaştığını doğrulayın.
+   d. ALT BİLGİ (YALNIZCA ANA SAYFADA gizlenir):
+      Bölüm kendi alt bilgisini içerir. Temanın alt bilgisini gizleyen kod (#footer) bölümün içindedir ve
+      yalnızca bu bölümün bulunduğu ana sayfada çalışır. Tema Ayarları'nda alt bilgiyi KAPATMAYIN; oradaki
+      kapatma bütün sayfalardaki alt bilgiyi kaldırır.
+      Kontrol: ana sayfada tek alt bilgi görünmeli; başka bir sayfayı (ör. iletişim, ürün sayfası) açıp temanın
+      alt bilgisinin yerinde durduğunu doğrulayın.
+   e. KVKK AYDINLATMA METNİ SAYFASI:
+      - WordPress'te yeni bir sayfa açın. Başlık: "KVKK Aydınlatma Metni", kalıcı bağlantı (slug):
+        kvkk-aydinlatma-metni  → adres https://hijyenlab.com/kvkk-aydinlatma-metni/ olmalı.
+      - Sayfaya bir Elementor HTML bileşeni koyup hijyenlab-kvkk-aydinlatma-metni.html içeriğini yapıştırın.
+        (Sayfa başlığını tema ayrıca gösteriyorsa sayfa ayarlarından gizleyin; metnin kendi başlığı var.)
+      - İletişim bölümündeki form onay kutusu ve alt bilgideki bağlantı bu adrese gidecek şekilde hazır.
+      - Sayfayı arama motorlarına kapatmanıza gerek yok; menüye eklemenize de gerek yok.
+      - WPForms formundaki KVKK onay kutusunun "zorunlu" olduğundan emin olun.
+      - Siteye istatistik/reklam çerezi (Google Analytics, Meta Pixel vb.) eklenirse önce çerez onayı
+        (çerez bandı) kurulmalı; metnin 9. maddesi buna göre yazıldı.
+
+
+12) AÇILIŞ BÖLÜMÜ (Slider Revolution slaytının YERİNE)
+
+   a. Menünün hemen altındaki "En İyilerin Tercihi!" slaytını (Slider Revolution) içeren bölümü silin.
+   b. Yerine bir HTML bileşeni koyup hijyenlab-acilis-bolumu.html içeriğini yapıştırın
+      (Tam genişlik, iç boşluk 0).
+   c. Sektör fotoğrafları sitedeki mevcut görsellerden (wp-content/uploads/2022/02/HijyenLab-*.jpg) gelir;
+      paket görselleri dosyanın içindedir. HIZ İÇİN İSTEĞE BAĞLI: bu dört fotoğrafın 1200 piksel genişlikte
+      WebP sürümünü yükleyip dosyadaki adresleri onlarla değiştirebilirsiniz.
+   d. Slider Revolution sayfada başka yerde kullanılmıyorsa eklentiyi devre dışı bırakın; sayfa hızlanır.
+   e. Sağ alttaki sabit WhatsApp düğmesini kaldırın: "Joinchat" (creame-whatsapp-me) eklentisini devre dışı
+      bırakın. Telefon ve WhatsApp düğmeleri artık açılış bölümünde ve iletişim bölümünde yer alıyor.
+
+   f. Temanın yükleme animasyonunu kapatın: sayfa açılırken içerikten önce çıkan "yükleniyor" ekranı
+      siteyi yavaş gösteriyor. WordPress panelinde The7 → Theme Options → General → "Beautiful loading"
+      ayarını kapatıp kaydedin (ayarın adı tema sürümüne göre biraz farklı olabilir). Bu ayar bütün siteyi
+      etkiler; diğer sayfalar da daha hızlı açılır.
+
+
+13) KONTROL
+
+   - Sayfayı masaüstünde ve telefonda açın; görünüm önizleme görselleriyle aynı olmalı.
+   - Bölümler yukarıdaki "Yeni bölüm sırası"ndaki gibi dizilmeli.
+   - Menüden "Ürünler"e tıklayın; sayfa yeni bölüme kaymalı.
+   - Sıcak ya da serin servis bölümü ekranda iken 5 saniyede bir sıcak/serin arasında geçmeli.
+   - Referans logoları dört sıra halinde sağa ve sola kaymalı.
+   - Telefonda sayfayı aşağı kaydırın: altta "Logonuzla fiyat alın" ve "WhatsApp" düğmeli şerit çıkmalı;
+     atölye ve iletişim bölümünde gizlenmeli.
+   - Sayfa açılırken dönen bir yükleme ekranı çıkmamalı; içerik hemen görünmeli.
+   - Görsellerin hepsi görünmeli (görünmeyen varsa 0. adımdaki klasörü kontrol edin).
+   - Önbellek eklentisi (WP Fastest Cache) kullanılıyor; değişiklik görünmezse önbelleği temizleyin.
+     Önbellek/küçültme eklentisinde "JavaScript birleştir/ertele" açıksa bölümlerin içindeki küçük kodlar
+     bozulabilir; bu sayfada kapatın.
+
+
+14) ARAMA MOTORU AYARLARI (Yoast SEO · yalnızca Türkçe ana sayfa)
+
+   Ana sayfayı Elementor'da değil WordPress düzenleyicisinde açın, alttaki Yoast SEO kutusuna girin.
+   a. SEO başlığı (Google'daki mavi satır):
+        Rulo Islak Havlu, Sıcak ve Soğuk Havlu · Logolu | HijyenLab
+   b. Meta açıklama (Google'daki gri metin; şu an boş):
+        Logolu rulo ıslak havlu ve ıslak mendil üreticisi. Sıcak havlu ya da soğuk havlu olarak sunun. Ücretsiz numune, 2 saatte ücretsiz tasarım.
+   c. Yoast → "Sosyal" sekmesi: Facebook/sosyal başlık ve açıklamaya yukarıdaki a ve b metinlerini yazın.
+      (Şu anki paylaşım açıklaması "KISA BİR SÜRE İÇİN KARGO ÜCRETSİZ… ekonomik fiyatıyla" diyor; bu kaldırılmalı.)
+   d. Yoast → Ayarlar → Site temsili: "Kuruluş" seçin. Ad: HijyenLab, logo: HijyenLab logosu.
+      Diğer profiller: https://www.instagram.com/hijyenlab/  ve  https://x.com/hijyenlab
+   e. Kontrol: birkaç gün sonra Google'da "site:hijyenlab.com" aratıp başlık ve açıklamanın değiştiğini görün.
+      (Google'ın yenilemesi birkaç gün ile birkaç hafta sürebilir.)
+
+15) HIZ, ERİŞİLEBİLİRLİK VE ARAMA MOTORU AYARLARI (bütün site)
+
+   a. Telefonda yakınlaştırmayı açın: tema şu an parmakla yakınlaştırmayı kapatıyor
+      (<meta name="viewport" ... maximum-scale=1, user-scalable=0>). The7 → Theme Options → General
+      (ya da "Responsiveness") altında "zoom / pinch" kapatma seçeneğini kapatın. Sonuç şu olmalı:
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+   b. Tema dosyalarını hafifletin (WP Fastest Cache): "Render Blocking JS/CSS" ve kritik CSS
+      seçeneklerini açın; temanın 4 CSS dosyası sayfanın görünmesini yaklaşık 2 saniye geciktiriyor.
+      ÖNEMLİ: açtıktan sonra ana sayfadaki bütün bölümleri telefonda ve bilgisayarda kontrol edin
+      (sıcak/serin düğmesi, referans kayması, atölye başlat, form). Bozulan olursa o seçeneği kapatın.
+   c. Yazı tipleri iki kez yükleniyor (Elementor'un yerel Blinker dosyaları + Google Fonts'tan Blinker
+      ve Roboto). Elementor → Ayarlar → Gelişmiş → "Google Fonts" yüklemesini "Kapalı" yapın ya da
+      tema/eklentideki ikinci Google Fonts çağrısını kaldırın; Blinker'ın tek kaynaktan gelmesi yeterli.
+   d. Üst menüdeki telefon simgesi "callto:00905425699869" bağlantısı kullanıyor ve adı yok.
+      Bağlantıyı "tel:+905425699869" yapın ve simgeye "Telefonla arayın" başlığı (aria-label) verin.
+   e. robots.txt'de iki ayrı "User-agent: *" grubu var. Tek grupta birleştirin:
+        User-agent: *
+        Disallow: /wp-content/uploads/wpo/wpo-plugins-tables-list.json
+        Sitemap: https://www.hijyenlab.com/sitemap_index.xml
+   f. Yerel işletme bilgisi (Google için): aşağıdaki kodu yalnızca ana sayfanın <head> bölümüne ekleyin
+      (ör. "WPCode" eklentisiyle ya da Yoast Local SEO ile aynı bilgileri girerek). Çalışma saatlerini
+      biliyorsanız "openingHours" satırı eklenebilir. Ekledikten sonra Google'ın "Zengin Sonuç Testi"
+      aracında ana sayfayı test edin.
+        <script type="application/ld+json">
+        {"@context":"https://schema.org","@type":"LocalBusiness","name":"HijyenLab",
+         "legalName":"İKA Kurumsal Tedarik Hizmetleri Ltd. Şti.","url":"https://www.hijyenlab.com/",
+         "logo":"https://www.hijyenlab.com/wp-content/uploads/hijyenlab-ana-sayfa/logo.png",
+         "telephone":"+905425699869","email":"info@hijyenlab.com",
+         "address":{"@type":"PostalAddress","streetAddress":"Talatpaşa Cad. No:5","addressLocality":"Levent",
+          "addressRegion":"İstanbul","postalCode":"34394","addressCountry":"TR"},
+         "sameAs":["https://www.instagram.com/hijyenlab/","https://x.com/hijyenlab"]}
+        </script>
+      (Logo adresini sitedeki gerçek logo dosyasının adresiyle değiştirin.)
+   g. Yapay zekâ özet dosyası: paketteki llms.txt dosyasını sitenin kök dizinine yükleyin;
+      adres https://www.hijyenlab.com/llms.txt olmalı. Bilgiler değişirse (adet, süre, iletişim) bu dosyayı
+      da güncelleyin.
+   h. Kontrol: Google PageSpeed Insights'ta (pagespeed.web.dev) ana sayfayı telefon için ölçün.
+      Hedef: performans 70+, LCP 2,5 sn altı. Yayından 28 gün sonra Search Console → "Core Web Vitals"
+      raporundan gerçek kullanıcı verisine bakın.
+
+16) İNGİLİZCE ANA SAYFA (WPML · /en/)
+
+   Dosyalar paketteki "en" klasöründe. Görseller Türkçe sayfayla ortak; İngilizce sayfaya özel 10 görsel
+   (adı "en-" ile başlayan) zaten gorseller/ klasöründe, 0. adımdaki yükleme ile birlikte gider.
+   a. WPML'de ana sayfanın İngilizce çevirisini (hijyenlab.com/en/) Elementor ile açın.
+   b. Türkçe sayfadaki 1-12. adımları aynı sırayla uygulayın; her bölüm için "en" klasöründeki aynı adlı
+      dosyayı kullanın (ör. en/hijyenlab-urunler-bolumu.html).
+   c. Menü bağlantıları: İngilizce bölümlerde kimlikler id="product", id="references", id="certificates",
+      id="contact" olarak ayarlandı (İngilizce menünün mevcut bağlantılarıyla aynı). Eski İngilizce bölümleri
+      silmeyi unutmayın; aynı kimlikten iki tane olmasın.
+   d. Tasarım Atölyesi henüz yalnızca Türkçe olduğu için İngilizce sayfada atölye yerine "logonuzu WhatsApp'tan
+      ya da e-postayla gönderin" bölümü var. Atölyenin İngilizce sürümü hazır olunca bu bölüm değişecek.
+   e. Form: WPForms formunun İngilizce çevirisini WPML ile yapın (alan adları en/hijyenlab-iletisim-bolumu.html
+      içindeki önizleme formuyla aynı: Full name, Phone, Business type, Product of interest, Business name,
+      E-mail, Your message, onay kutusu "I have read the privacy notice"). Kısa kod 11c'deki gibi
+      .hl-form-yeri içine konur.
+   f. Gizlilik metni: KVKK sayfasının İngilizce çevirisini açın, kalıcı bağlantı: privacy-notice
+      (adres https://www.hijyenlab.com/en/privacy-notice/). İçine en/hijyenlab-privacy-notice.html içeriğini
+      HTML bileşeni olarak yapıştırın. Hukukçu kontrolü önerilir.
+   g. Yoast (İngilizce sayfa):
+        SEO başlığı:  Custom-Printed Wet Towels, Hot & Cold Towels | HijyenLab
+        Meta açıklama: Custom-printed roll wet towels, wet wipes and Oshibori for hotels and restaurants. Hot or cold service. Free samples, design within 2 hours. Worldwide export.
+        Sosyal (Facebook) başlık ve açıklama: aynı metinler.
+   h. İngilizce sayfada alttaki tema alt bilgisini de 11d'deki gibi gizleyin; hijyenlab-iletisim-bolumu.html
+      kendi alt bilgisini içerir.
+
+17) DİĞER DİLLER: DE, FR, ES, RU, RO, AR (mevcut) ve EL, BG (yeni)
+
+   Her dilin dosyaları paketteki kendi klasöründe: de, fr, es, ru, ro, ar, el, bg. Görseller Türkçe sayfayla
+   ortak; her dile özel 10 paket görseli (adı "de-", "fr-" … ile başlayan) gorseller/ klasöründe, 0. adımdaki
+   yükleme ile birlikte gider.
+   a. Her dil için 16. adımı aynen uygulayın; "en" yerine o dilin klasörünü ve adresini kullanın
+      (ör. hijyenlab.com/de/ için de/hijyenlab-urunler-bolumu.html).
+   b. Menü kimlikleri canlı sitedeki o dilin menüsüyle aynı bırakıldı:
+        DE, FR, ES, AR, EL, BG: id="product", "references", "certificates", "contact"
+        RU, RO: Türkçe kimlikler (urunler, referanslar, sertifikalar, iletisim)
+   c. Gizlilik metni: her dilde KVKK sayfasının çevirisini açın, kalıcı bağlantı privacy-notice
+      (ör. https://www.hijyenlab.com/de/privacy-notice/). İçine o klasördeki hijyenlab-privacy-notice.html
+      içeriğini yapıştırın. Formdaki onay kutusu bu adrese bağlanıyor. Hukukçu kontrolü önerilir.
+   d. Form: WPForms formunun her dile çevirisini WPML ile yapın; alan adları o dilin
+      hijyenlab-iletisim-bolumu.html dosyasındaki önizleme formuyla aynı olsun.
+   e. YENİ DİLLER (Yunanca, Bulgarca): WPML > Diller bölümünden Yunanca (el) ve Bulgarca (bg) dillerini
+      ekleyin; dil seçicide görünsünler. Bu dillerde ana sayfa dışında sayfa yoksa menüde yalnızca ana sayfa
+      bölümleri (Ürünler, Referanslar, Sertifikalar, İletişim) kalsın.
+   f. ARAPÇA: sayfa WPML ile sağdan sola (RTL) açılır. Bölüm dosyalarında [dir=rtl] için gerekli düzeltmeler
+      hazır; ek bir şey yapmayın. Sayfayı telefonda ve bilgisayarda bir kez kontrol edin.
+   g. YAZI TİPİ: Blinker yazı tipinde Kiril (RU, BG), Yunan (EL) ve Arap (AR) harfleri yok; bu dillerde
+      tarayıcı sistem yazı tipini (Arial/Helvetica) kullanır, bu normaldir. İsterseniz bu dillerde tema
+      ayarından "Noto Sans" (Arapça için "Noto Sans Arabic") eklenebilir.
+   h. Yoast (her dilin ana sayfası; sosyal başlık ve açıklama da aynı):
+        DE  Başlık:   Feuchttücher mit Logo, heiße & kalte Tücher | HijyenLab
+            Açıklama: Feuchte Rolltücher, Erfrischungstücher und Oshibori mit Logo für Hotels & Restaurants. Heiß oder kalt. Gratis-Muster, Entwurf in 2 Std. Weltweiter Export.
+        FR  Başlık:   Serviettes humides logotées, chaudes et froides | HijyenLab
+            Açıklama: Serviettes humides, lingettes et Oshibori logotés pour hôtels et restaurants. Chaud ou froid. Échantillons gratuits, maquette en 2 h, export mondial.
+        ES  Başlık:   Toallas húmedas con logotipo y toallas calientes | HijyenLab
+            Açıklama: Toallas húmedas en rollo, toallitas y Oshibori con logo para hoteles y restaurantes, frías o calientes. Muestras gratis, diseño en 2 horas, envío mundial.
+        RU  Başlık:   Влажные полотенца с логотипом: горячие, холодные | HijyenLab
+            Açıklama: Рулонные влажные полотенца, салфетки и Oshibori с логотипом для отелей и ресторанов. Горячая и холодная подача. Бесплатные образцы, макет за 2 часа.
+        RO  Başlık:   Șervețele umede personalizate, calde și reci | HijyenLab
+            Açıklama: Șervețele umede rulou și Oshibori cu logo pentru hoteluri și restaurante. Servire caldă sau rece. Mostre gratuite, design în 2 ore. Export mondial.
+        AR  Başlık:   مناشف مبللة بشعاركم، مناشف ساخنة وباردة | HijyenLab
+            Açıklama: مناشف مبللة ملفوفة ومناديل مبللة و Oshibori بشعاركم للفنادق والمطاعم. تقديم ساخن أو بارد. عينات مجانية وتصميم خلال ساعتين. تصدير لجميع دول العالم.
+        EL  Başlık:   Υγρές πετσέτες με λογότυπο, ζεστές & κρύες | HijyenLab
+            Açıklama: Υγρές πετσέτες ρολό, υγρά μαντηλάκια και Oshibori με λογότυπο για ξενοδοχεία κι εστιατόρια. Ζεστές ή κρύες. Δωρεάν δείγματα, σχέδιο σε 2 ώρες, εξαγωγές.
+        BG  Başlık:   Мокри кърпи с лого, топли и студени кърпи | HijyenLab
+            Açıklama: Навити мокри кърпи, мокри кърпички и Oshibori с лого за хотели и ресторанти. Топли или студени. Безплатни мостри, дизайн до 2 часа. Износ по света.
+   i. Her dilde alttaki tema alt bilgisini 11d'deki gibi gizleyin; iletişim bölümü kendi alt bilgisini içerir.
+   j. Tasarım Atölyesi şimdilik yalnızca Türkçe; diğer dillerde atölye yerine "logonuzu WhatsApp'tan ya da
+      e-postayla gönderin" bölümü var (16d ile aynı).
+   k. TELEFON YALNIZCA ALT BİLGİDE: Türkçe dışındaki bütün dillerde telefon numarası yalnızca en alttaki alt
+      bilgide yer alır. Açılışta WhatsApp (solda) ve e-posta (sağda), telefondaki sabit alt şeritte e-posta
+      düğmesi var; bütün e-posta bağlantıları info@hijyenlab.com'a gider. Bu dillerde temanın üst menüsündeki
+      "Hemen Ara" / telefon düğmesini ve 15c'deki menü telefon bağlantısını gizleyin (WPML ile dil bazında).
+   l. REFERANSLAR VE AÇILIŞ (Türkçe dışı): referanslarda yalnızca uluslararası markalar ile Avrupa Parlamentosu,
+      İstanbul Büyükşehir Belediyesi ve İstanbul Valiliği (o dildeki adıyla) görünür. Açılışın "resmi kurumlar"
+      sekmesinde de bu üç kurum ve BOTAŞ, oteller sekmesinde Rixos yerine Hilton paketi var. Görseller hazır.
+
+18) DİL ÖNERİSİ ŞERİDİ (bütün dillerde açılış bölümünün en üstünde)
+   Ziyaretçinin tarayıcı dili sayfanın dilinden farklıysa ve o dilde sayfamız varsa, en üstte küçük bir öneri
+   çıkar (ör. Türkçe sayfada Almanca tarayıcıya "Diese Seite gibt es auch auf Deutsch"). Otomatik yönlendirme
+   YOKTUR (Google'ın önerisi); ziyaretçi kapatırsa ya da dil değiştirirse seçimi hatırlanır.
+   a. Ek bir ayar gerekmez; şerit açılış bölümü dosyasının (hijyenlab-acilis-bolumu.html) içindedir.
+   b. Dil adresleri şeridin data-diller özelliğindedir: /, /en/, /de/, /fr/, /es/, /ru/, /ro/, /ar/, /el/, /bg/.
+      Bir dilin sayfası henüz yayında değilse (ör. Yunanca ya da Bulgarca WPML'e eklenmeden önce) o dili bütün
+      açılış dosyalarındaki data-diller listesinden silin; aksi hâlde öneri boş sayfaya gider.
+   c. WPML'in "tarayıcı diline göre otomatik yönlendirme" seçeneği KAPALI kalmalı.
+   d. Menü adları (tema üst bilgisi, WPML ile her dil): mevcut çevirilerin bazıları hatalı. Önerilen:
+        DE Produkte · Referenzen · Zertifikate · Kontakt     FR Produits · Références · Certificats · Contact
+        ES Productos · Referencias · Certificados · Contacto RU Продукция · Наши клиенты · Сертификаты · Контакты
+        RO Produse · Referințe · Certificări · Contact      AR المنتجات · المراجع · الشهادات · اتصل بنا
+        EL Προϊόντα · Αναφορές · Πιστοποιητικά · Επικοινωνία  BG Продукти · Референции · Сертификати · Контакти
+      (Şu an RU'da "Referanslar" yerine "Приятно работать", FR/ES'de "İletişim" yerine "Communication/Comunicación" yazıyor.)
+
+19) ÜST BİLGİ: YALNIZCA LOGO VE MENÜ
+   Logonun yanına slogan EKLENMEZ (kullanıcı kararı). Arama kelimeleri açılış bölümünün üst satırında yer alır:
+   "Sıcak ve soğuk havlu, ıslak mendil, Oshibori" (her dilde çevirisi açılış dosyasının içinde).
+   Ayarlar > Genel > Slogan (Tagline) alanına "Logolu rulo ıslak havlu, sıcak havlu ve ıslak mendil üreticisi" yazılabilir
+   (sayfada görünmez; Yoast %%sitedesc%% için); WPML ile çevirin.
+
+20) SAYFA RENKLERİ: KOBALT & BUZ (bütün diller, kullanıcı seçimi)
+   Bütün bölüm dosyaları (Türkçe ve en, de, fr, es, ru, ro, ar, el, bg klasörleri) ile KVKK/gizlilik sayfaları
+   yeni renklerle hazırdır: kobalt #1638c4, koyu kobalt #0b2286, buz mavisi düğmeler #c9f0ff, açık zemin #f4f8ff.
+   Ek bir şey yapmanız gerekmez. İsterseniz temanın üst menü bağlantı/vurgu rengini de #1638c4 yapın (The7 > Header).
+
+21) HIJYENLAB LOGO RENGİ: KOBALT (bütün diller)
+   Logonun yeni rengi kobalt #1638c4. Pakette iki dosya var: hijyenlab-logo-kobalt.svg (vektör, öncelikli) ve
+   hijyenlab-logo-kobalt.png. Temanın üst bilgisindeki logoyu (The7 > Header > Logo; Retina logo dahil) ve
+   site simgesini (favicon) bu dosyalarla değiştirin. Alt bilgideki beyaz logo aynı kalır.
+   Sitedeki bütün paket görselleri (ürünler, numune, baskı, ihracat bölümleri; bütün diller) kobalt logolu ve
+   kobalt "renkli zemin" paketlerle yeniden üretildi; gorseller/ klasöründeki dosyaları yeniden yükleyin.
+
+
+22) EN ÜSTE ÇIK DÜĞMESİ (bütün diller)
+   Açılış bölümü dosyasında hazırdır: sayfa aşağı kaydırılınca sağ altta yuvarlak kobalt ok belirir; telefonda
+   alt iletişim şeridinin üstünde durur. Çift düğme olmaması için temanın kendi "yukarı çık" düğmesini kapatın
+   (The7 > Theme Options > General / "Back to top" ayarı).
+
+23) BAĞLANTILAR YENİ SEKMEDE
+   WhatsApp, Instagram, X, KVKK/gizlilik metni ve "Tasarım Atölyesi'ni tam ekranda açın" bağlantıları yeni
+   sekmede açılır (target="_blank" rel="noopener"); ziyaretçi ana sayfayı kaybetmez. Sayfa içi bağlantılar ve
+   e-posta bağlantıları aynı sekmede kalır. Elementor'da bu bağlantıları düzenlerken bu özelliği silmeyin.
+
+24) TASARIM ATÖLYESİ'NDEN DÖNÜŞ
+   a) Ana sayfada, telefonda atölye ekranı kaplayınca altta "Sayfaya devam et ↓" düğmesi çıkar (atölye bölümü
+      dosyasında hazır).
+   b) Atölye tam ekranda açıldığında en üstte "← HijyenLab'a dön" şeridi görünür; ana sayfanın atölye bölümüne
+      döner. Atölye sitenin içine gömülüyken bu şerit görünmez. Atölye kendi sunucusuna taşınınca bu dosya
+      (site-return.js) ve baskısız düzeltmeleri de birlikte taşınmalıdır.
+
+25) GOOGLE İÇİN ŞİRKET BİLGİSİ (schema.org)
+   hijyenlab-google-sema.html dosyasındaki blokları sayfaların <head> bölümüne ekleyin (WPCode / Header Footer
+   Code eklentisi ya da Yoast / Rank Math'in şema alanı). Türkçe ana sayfaya A bloğu, her dilin ana sayfasına
+   kendi B bloğu. Dosyadaki "LOGO-ADRESI" kısmını logonun sitedeki gerçek adresiyle değiştirin. Ekledikten
+   sonra Google'ın "Zengin Sonuçlar Testi" (search.google.com/test/rich-results) ile kontrol edin.
+
+26) GOOGLE BAŞLIK / AÇIKLAMA VE DİL BAĞLANTILARI
+   hijyenlab-seo-basliklar.txt: her dilin ana sayfası için Google'da görünecek başlık ve açıklama (Yoast/Rank Math)
+   ile WPML hreflang ve canonical kontrolü.
+
+27) YAZI TİPLERİ (hız + Rusça/Bulgarca/Yunanca)
+   a) Blinker yalnızca 400, 600 ve 700 kalınlıklarıyla yüklensin (300 ve 800 kullanılmıyor).
+   b) Rusça, Bulgarca ve Yunanca sayfalarda "Commissioner" yazı tipi de yüklensin (400, 600, 700; Kiril ve Yunan
+      alt kümeleri). Bölüm dosyaları bu dillerde önce Commissioner'ı kullanır; Blinker'da bu harfler yok.
+   c) Avrupa (KVKK/GDPR) açısından yazı tiplerini Google sunucusundan değil sitenin kendisinden yükleyin
+      (The7 > Typography'de yerel yükleme ya da "OMGF" eklentisi).
+
+28) ÇEREZ İZNİ (Google Consent Mode v2, bütün diller)
+   a) Çerez şeridi açılış bölümü dosyasında hazırdır (10 dilde). İlk ziyarette altta çıkar: Reddet / Ayarlar /
+      Kabul et. Seçim tarayıcıda saklanır; alt bilgideki "Çerez ayarları" bağlantısı şeridi yeniden açar.
+   b) hijyenlab-cerez-head.html dosyasındaki bloğu bütün sayfaların <head> bölümüne, GTM ve gtag kodlarından
+      ÖNCE ekleyin (WPCode eklentisi, "Header – en üst" konumu). Bu olmadan şerit yasal olarak eksik kalır.
+   c) Sitede başka bir çerez eklentisi (CookieYes, Complianz vb.) varsa kapatın; çift şerit olmasın.
+   d) GTM'de (GTM-N2ZGRNSZ) "Yönetici > Container Settings > Enable consent overview" açın; GA4 etiketinin
+      "Consent Settings" bölümünde "analytics_storage" gerekli olsun.
+   e) Aydınlatma metinlerine (TR KVKK ve dillerdeki gizlilik metinleri) kullanılan çerezleri ekleyin:
+      _ga, _ga_* (Google Analytics, 2 yıl), _gcl_* (Google Ads, 90 gün) ve tarayıcıda saklanan "hl-cerez" seçimi.
+
+29) ZİYARETÇİ ÖLÇÜMÜ (Google Analytics G-YTYTTW115Q)
+   a) Bölümler tıklamaları sitedeki Google Analytics koduna doğrudan gönderir; Tag Manager'da ek ayar GEREKMEZ.
+      Olaylar: hl_whatsapp, hl_eposta, hl_telefon, hl_atolye, hl_baskisiz, hl_numune, hl_tekrar_siparis,
+      hl_dil_secimi, hl_cerez_secimi (parametreler: bolum, dil, metin).
+   b) Tek gereken: Google Analytics kodu (G-YTYTTW115Q) Türkçe sayfadaki gibi BÜTÜN dillerdeki sayfalarda da
+      yüklü olsun. Canlı sitede /en/ sayfasında şu an yok.

@@ -1,0 +1,1240 @@
+<!-- HijyenLab · Ana sayfa (EN) · TEK PARÇA
+     WordPress: EN dilindeki ana sayfa → Elementor ile düzenle → sayfadaki eski içeriği silin →
+     tek bir "HTML" bileşeni ekleyin → bu dosyanın TAMAMINI yapıştırın → Güncelle. Başka bir şey gerekmez.
+     Görseller ayrıca yüklenmez (GitHub Pages'ten gelir). KVKK/gizlilik metni bu sayfanın içinde açılır. -->
+<!-- HijyenLab · Hero section (EN) (görseller: teslim paketindeki gorseller/ klasörü https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/hl-gorsel/ adresine yüklenir; küçük olanlar dosyanın içindedir) -->
+<!-- Dil önerisi şeridi: ziyaretçinin tarayıcı dili bu sayfanın dilinden farklıysa ve o dilde sayfamız varsa, üstte engellemeyen bir öneri gösterir (otomatik yönlendirme YOK). Seçim tarayıcıda hatırlanır. Adresler data-diller içinde. -->
+<div class="hl-dil" hidden data-diller='{"tr":"/","en":"/en/","de":"/de/","fr":"/fr/","es":"/es/","ru":"/ru/","ro":"/ro/","ar":"/ar/","el":"/el/","bg":"/bg/"}'><span class="hl-dil-m"></span><a class="hl-dil-a" href="/"></a><button type="button" class="hl-dil-x">&#10005;</button></div>
+<style>
+.hl-dil{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 14px;background:#f4f8ff;color:#0b2286;font:500 15.5px/1.35 Blinker,Helvetica,Arial,sans-serif;padding:9px 48px 9px 16px;position:relative;text-align:center}
+.hl-dil[hidden]{display:none!important}
+.hl-dil-a{background:#1638c4;color:#fff!important;text-decoration:none;font-weight:700;border-radius:999px;padding:7px 16px;min-height:36px;display:inline-flex;align-items:center}
+.hl-dil-a:hover{background:#0b2286}
+.hl-dil-x{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:40px;height:40px;border:0;background:none;color:#0b2286;font-size:17px;cursor:pointer;border-radius:50%}
+.hl-dil-x:hover{background:rgba(22,56,196,.1)}
+.hl-dil[dir=rtl]{padding:9px 16px 9px 48px}.hl-dil[dir=rtl] .hl-dil-x{right:auto;left:6px}
+</style>
+<script>
+(function(){var b=document.querySelector('.hl-dil');if(!b)return;
+var M={tr:['Bu sayfanın Türkçesi de var.','Türkçe görüntüle','Kapat'],en:['This page is also available in English.','View in English','Close'],de:['Diese Seite gibt es auch auf Deutsch.','Auf Deutsch ansehen','Schließen'],fr:['Cette page existe aussi en français.','Voir en français','Fermer'],es:['Esta página también está disponible en español.','Ver en español','Cerrar'],ru:['Эта страница доступна и на русском языке.','Открыть на русском','Закрыть'],ro:['Această pagină este disponibilă și în limba română.','Vezi în română','Închide'],ar:['هذه الصفحة متوفرة أيضًا باللغة العربية.','عرض بالعربية','إغلاق'],el:['Αυτή η σελίδα είναι διαθέσιμη και στα ελληνικά.','Προβολή στα ελληνικά','Κλείσιμο'],bg:['Тази страница е достъпна и на български език.','Вижте на български','Затваряне']};
+var U;try{U=JSON.parse(b.getAttribute('data-diller'));}catch(e){return;}
+var k='hl-dil-secim',s=null;try{s=localStorage.getItem(k);}catch(e){}
+if(s)return;
+var su=(document.documentElement.lang||'tr').slice(0,2).toLowerCase();
+var L=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language||''];
+var o=null;for(var i=0;i<L.length;i++){var c=String(L[i]).slice(0,2).toLowerCase();if(U[c]&&M[c]){o=c;break;}}
+if(!o||o===su)return;
+function kaydet(v){try{localStorage.setItem(k,v);}catch(e){}}
+b.querySelector('.hl-dil-m').textContent=M[o][0];
+var a=b.querySelector('.hl-dil-a');a.textContent=M[o][1];a.href=U[o];a.setAttribute('hreflang',o);a.setAttribute('lang',o);
+var x=b.querySelector('.hl-dil-x');x.setAttribute('aria-label',M[o][2]);x.title=M[o][2];
+b.setAttribute('lang',o);b.setAttribute('dir',o==='ar'?'rtl':'ltr');
+a.addEventListener('click',function(){kaydet(o);});
+x.addEventListener('click',function(){kaydet(su);b.hidden=true;});
+b.hidden=false;})();
+</script>
+<section class="hl-ac" aria-label="HijyenLab: the choice of the best">
+<style>
+.hl-ac{--lac:#1638c4;--koyu:#0a1f7b;--yesil:#c9f0ff;--sure:6.5s;font-family:Blinker,Helvetica,Arial,sans-serif;color:#fff;position:relative;z-index:2;overflow:hidden;
+  background:radial-gradient(60% 80% at 8% 10%,rgba(104,126,217,.35),transparent 60%),linear-gradient(160deg,#2948c9 0%,#0a1f7b 70%);padding:60px 28px 64px}
+.hl-ac::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.022) 0 2px,transparent 2px 46px);pointer-events:none}
+.hl-ac *{box-sizing:border-box}
+.hl-ac img{display:block;max-width:100%;height:auto}
+.hl-ac .hl-ic{position:relative;max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);align-items:center;min-height:min(76vh,660px)}
+.hl-ac .hl-sol{padding-right:64px;position:relative;z-index:3}
+.hl-ac .hl-ust{display:flex;align-items:center;gap:12px;font-size:15px;font-weight:700;letter-spacing:.04em;color:var(--yesil);margin-bottom:18px}
+.hl-ac .hl-ust::before{content:"";width:34px;height:2px;background:var(--yesil)}
+.hl-ac h1 .hl-h1-alt{display:block;font-size:.36em;line-height:1.2;font-weight:600;letter-spacing:0;margin-top:.4em;color:rgba(255,255,255,.92)!important}.hl-ac h1{font-family:Blinker,Helvetica,Arial,sans-serif;font-weight:700;font-size:clamp(50px,5.6vw,84px);line-height:.98;letter-spacing:-.015em;margin:0;color:#fff!important}
+.hl-ac .hl-alt{font-size:clamp(19px,1.6vw,22px);line-height:1.5;color:#dbe8f4;margin:22px 0 40px;max-width:430px}
+.hl-ac .hl-liste{display:grid;gap:2px;border-left:1px solid rgba(255,255,255,.16)}
+.hl-ac .hl-liste button{all:unset;cursor:pointer;position:relative;display:block;padding:11px 0 11px 22px;font-size:21px;font-weight:700;color:rgba(255,255,255,.42);transition:color .35s}
+.hl-ac .hl-liste button:hover{color:rgba(255,255,255,.75)}
+.hl-ac .hl-liste button:focus-visible{outline:2px solid var(--yesil);outline-offset:2px;border-radius:4px}
+.hl-ac .hl-liste i{position:absolute;left:-1px;top:0;bottom:0;width:3px;background:rgba(201,240,255,.0);overflow:hidden}
+.hl-ac .hl-liste i::after{content:"";position:absolute;left:0;right:0;top:0;height:0;background:var(--yesil)}
+.hl-ac .hl-liste button.on{color:#fff}
+.hl-ac .hl-liste button.on i{background:rgba(201,240,255,.25)}
+.hl-ac .hl-liste button.on i::after{height:100%;transition:height var(--sure) linear}
+.hl-ac.durdu .hl-liste button.on i::after{transition:none;height:100%}
+.hl-ac .hl-ilt{display:flex;gap:14px;margin-top:36px}
+.hl-ac .hl-ilt a{display:inline-flex;align-items:center;gap:12px;text-decoration:none;color:#fff;font-weight:700;font-size:17px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:7px 20px 7px 7px;transition:background .25s}
+.hl-ac .hl-ilt a:hover{background:rgba(255,255,255,.18)}
+.hl-ac .hl-ilt .hl-i{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;flex:none}
+.hl-ac .hl-ilt .hl-i svg{width:28px;height:28px}
+.hl-ac .hl-ilt .tel .hl-i{background:#fff;color:#1638c4}
+.hl-ac .hl-ilt .wa .hl-i{background:#25d366;color:#fff}
+.hl-ac .hl-fiyat{display:inline-flex;align-items:center;gap:8px;margin-top:16px;font-size:17px;padding:11px 22px;background:#c9f0ff;color:#0b2286;border:1px solid #9fe2ff;font-weight:700;text-decoration:none;border-radius:999px;transition:background .25s}
+.hl-ac .hl-fiyat:hover{background:#fff}
+.hl-ac .hl-guv{margin:12px 0 0;max-width:440px;font-size:15px;line-height:1.45;color:#e2e9fa}
+.hl-ac .hl-ilt small{display:block;font-size:13px;font-weight:400;color:#d9e1f8;line-height:1.1}
+.hl-ac .hl-sag{position:relative;height:100%;min-height:580px}
+.hl-ac .hl-cerceve{position:absolute;inset:0 0 0 14%;border-radius:30px;overflow:hidden;box-shadow:0 40px 80px rgba(8,22,38,.45);background:#0a1f7b}
+.hl-ac .hl-cerceve::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,31,123,.55),rgba(10,31,123,.05) 45%),linear-gradient(0deg,rgba(10,31,123,.35),transparent 35%)}
+.hl-ac .hl-f{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:none;opacity:0;transform:scale(1.06)}
+.hl-ac .hl-f.on{opacity:1;z-index:1;transition:opacity 2s ease-in-out;animation:hlkb 10s ease-out forwards}
+.hl-ac .hl-f.cik{opacity:0;transform:scale(1);transition:opacity 2s ease-in-out}
+@keyframes hlkb{from{transform:scale(1.06)}to{transform:scale(1)}}
+.hl-ac .hl-dur{position:absolute;right:22px;bottom:72px;z-index:6;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:rgba(6,20,80,.45);color:#fff;cursor:pointer;display:grid;place-items:center;padding:0;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.hl-ac .hl-dur:hover{background:rgba(6,20,80,.65)}
+.hl-ac .hl-dur:focus-visible{outline:2px solid var(--yesil);outline-offset:2px}
+.hl-ac .hl-dur-i{width:12px;height:14px;border-left:4px solid currentColor;border-right:4px solid currentColor;box-sizing:border-box}
+.hl-ac .hl-dur[aria-pressed="true"] .hl-dur-i{border:0;border-left:12px solid currentColor;border-top:7px solid transparent;border-bottom:7px solid transparent;width:0;height:0;margin-left:3px}
+.hl-ac .hl-etk{position:absolute;right:22px;bottom:22px;z-index:2;height:38px;min-width:190px}
+.hl-ac .hl-etk span{position:absolute;right:0;bottom:0;white-space:nowrap;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(6px);border-radius:999px;padding:8px 16px;font-size:15px;font-weight:700;opacity:0;transform:translateY(8px);transition:opacity .5s,transform .5s}
+.hl-ac .hl-etk span.on{opacity:1;transform:none}
+.hl-ac .hl-pk{position:absolute;left:0;top:50%;transform:translateY(-50%);width:44%;height:500px;z-index:3;pointer-events:none}
+.hl-ac .hl-grup{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:16px;opacity:0;transition:opacity .35s ease}
+.hl-ac .hl-grup.on{opacity:1;transition:none}
+@media(min-width:470px) and (max-width:980px){.hl-ac .hl-grup img{width:auto;max-width:88%;max-height:calc(25% - 8px);object-fit:contain}}
+.hl-ac .hl-grup img{width:88%;filter:drop-shadow(0 18px 22px rgba(6,18,32,.5))}
+.hl-ac .hl-grup.on img{animation:hlpop .65s cubic-bezier(.34,1.45,.64,1) both}
+.hl-ac .hl-grup.on img:nth-child(1){animation-delay:.5s}.hl-ac .hl-grup.on img:nth-child(2){animation-delay:1.05s}.hl-ac .hl-grup.on img:nth-child(3){animation-delay:1.6s}.hl-ac .hl-grup.on img:nth-child(4){animation-delay:2.15s}
+@keyframes hlpop{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:scale(1)}}
+.hl-ac .hl-asagi{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);width:28px;height:44px;border:2px solid rgba(255,255,255,.5);border-radius:16px;z-index:5}
+.hl-ac .hl-asagi::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:#fff;animation:hlas 1.8s infinite}
+@keyframes hlas{0%{opacity:0;transform:translateY(0)}40%{opacity:1}100%{opacity:0;transform:translateY(14px)}}
+@media(max-width:960px){
+ .hl-ac .hl-fiyat{display:flex;justify-content:center;font-size:16px}.hl-ac .hl-guv{font-size:13px;text-align:center}
+ .hl-ac .hl-ilt{margin-top:18px;gap:10px}.hl-ac .hl-ilt a{flex:1;padding:6px 12px 6px 6px;font-size:15px}.hl-ac .hl-ilt .hl-i{width:46px;height:46px}.hl-ac .hl-ilt .hl-i svg{width:24px;height:24px}
+ .hl-ac{padding:40px 16px 48px}.hl-ac .hl-ic{grid-template-columns:minmax(0,1fr);min-height:0}.hl-ac .hl-sol{padding:0 0 26px}
+ .hl-ac .hl-alt{margin:16px 0 22px}
+ .hl-ac .hl-liste{grid-template-columns:1fr 1fr;border-left:0;gap:6px}
+ .hl-ac .hl-liste button{font-size:16px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.07)}
+ .hl-ac .hl-liste i{left:0;right:0;top:auto;bottom:0;width:auto;height:3px}
+ .hl-ac .hl-liste i::after{top:0;bottom:0;height:auto;width:0}
+ .hl-ac .hl-liste button.on i::after{width:100%;height:auto;transition:width var(--sure) linear}
+ .hl-ac.durdu .hl-liste button.on i::after{width:100%}
+ .hl-ac .hl-sag{min-height:400px}.hl-ac .hl-cerceve{inset:0;border-radius:22px}
+ .hl-ac .hl-pk{left:5%;width:58%;height:360px}.hl-ac .hl-grup{gap:10px}
+ /* Telefon: paketler ilk ekranda görünsün — görsel başlığın hemen altına */
+ .hl-ac{padding-top:28px}.hl-ac .hl-sol{display:contents}.hl-ac .hl-ust{order:1;margin-bottom:10px}.hl-ac h1{order:2;font-size:44px}.hl-ac .hl-sag{order:3;margin-top:18px;min-height:330px}.hl-ac .hl-ilt{order:4;margin-top:16px}.hl-ac .hl-fiyat{order:5;margin-top:12px}.hl-ac .hl-guv{order:6}.hl-ac .hl-alt{order:7;margin:22px 0 14px}.hl-ac .hl-liste{order:8;display:flex;overflow-x:auto;gap:6px;scrollbar-width:none;margin:0 -16px;padding:0 16px}.hl-ac .hl-liste::-webkit-scrollbar{display:none}.hl-ac .hl-liste button{flex:none;white-space:nowrap;font-size:14.5px;padding:8px 12px}.hl-ac .hl-pk{height:300px}
+ .hl-ac .hl-etk{right:14px;bottom:14px}.hl-ac .hl-dur{right:14px;bottom:58px}.hl-ac .hl-etk span{font-size:13px;padding:6px 12px}.hl-ac .hl-asagi{display:none}}
+@media(prefers-reduced-motion:reduce){.hl-ac *,.hl-ac *::after{animation:none!important;transition:none!important}}
+.hl-ac .hl-tkr{margin:10px 0 0;font-size:15px;color:#e2e9fa}.hl-ac .hl-tkr a{color:#c9f0ff;font-weight:700;text-decoration:none;white-space:nowrap;display:inline-block;padding:12px 0;margin:-12px 0}.hl-ac .hl-tkr a:hover{text-decoration:underline}.hl-ac .hl-kisa{display:none}.hl-ac .hl-dur{width:44px;height:44px}@media(max-width:760px){.hl-ac .hl-tkr{order:6;text-align:center;font-size:14.5px}.hl-ac .hl-ilt .tel{flex:1.35 1 0;min-width:0}.hl-ac .hl-ilt .wa{flex:1 1 0;min-width:0}.hl-ac .hl-ilt a>span:last-child{white-space:nowrap}.hl-ac .hl-liste button{min-height:44px;box-sizing:border-box}.hl-ac .hl-kisa{position:relative;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:22px -16px 0;padding:0 16px}.hl-ac .hl-kisa::-webkit-scrollbar{display:none}.hl-ac .hl-kisa a{flex:none;display:flex;align-items:center;min-height:44px;font-size:15px;font-weight:700;color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.32);border-radius:999px;padding:0 16px;background:rgba(255,255,255,.08)}}
+.hl-ac .hl-ilt .tel .hl-i{background:#1638c4;color:#fff}.hl-ac .hl-ilt .tel .hl-i svg{width:24px;height:24px}
+.hl-ac .hl-liste i::after{top:0;bottom:0;left:0;right:0;height:auto;width:auto;transform:scaleY(0);transform-origin:top}.hl-ac .hl-liste button.on i::after{height:auto;transform:scaleY(1);transition:transform var(--sure) linear}.hl-ac.durdu .hl-liste button.on i::after{transition:none;transform:none}@media(max-width:960px){.hl-ac .hl-liste i::after{width:auto;transform:scaleX(0);transform-origin:left}.hl-ac .hl-liste button.on i::after{width:auto;transform:scaleX(1);transition:transform var(--sure) linear}.hl-ac.durdu .hl-liste button.on i::after{transform:none}}.hl-ac .hl-etk span{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(6,20,80,.55)}.hl-ac .hl-dur{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:rgba(6,20,80,.6)}
+/*tr-tel*/.hl-ac .hl-ilt .tel .hl-i{background:#fff!important;color:#1638c4!important}</style>
+<div class="hl-ic">
+  <div class="hl-sol">
+    <div class="hl-ust">Hot and cold towels, wet wipes, Oshibori</div>
+    <h1>The choice<br>of the best<span class="hl-h1-alt">Custom-printed roll wet towels</span></h1>
+    <p class="hl-alt">Healthy, hygienic solutions. The wet towel chosen by Türkiye's leading hotels and institutions.</p>
+    <div class="hl-liste" role="tablist" aria-label="Sectors"><button type="button" role="tab" data-s="0"><i></i><span>For hotels</span></button><button type="button" role="tab" data-s="1"><i></i><span>For cafés and restaurants</span></button><button type="button" role="tab" data-s="2"><i></i><span>For public institutions</span></button><button type="button" role="tab" data-s="3"><i></i><span>For companies</span></button></div>
+    <div class="hl-ilt">
+      <a class="wa" href="https://wa.me/905425699869?text=Hello%2C%20I%20would%20like%20some%20information." target="_blank" rel="noopener"><span class="hl-i"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2a8.2 8.2 0 01-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.2-.4.2-.4.7-1.3a.4.4 0 000-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2 5.2 5.2 0 001.1 2.8 11.9 11.9 0 004.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 001.8-1.3 2.3 2.3 0 00.2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg></span><span><small>Message</small>WhatsApp</span></a>
+      <a class="tel" href="mailto:info@hijyenlab.com"><span class="hl-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><span><small>E-mail</small>info@hijyenlab.com</span></a>
+    </div>
+    <a class="hl-fiyat" href="#hl-atolye-uygulama">Get a quote with your logo <span aria-hidden="true">↓</span></a>
+    <p class="hl-guv">We prepare your package design with your logo within 2 hours, free of charge. Samples are free too, and we never print before you approve.</p>
+    <p class="hl-tkr">Ordered from us before? <a href="https://wa.me/905425699869?text=Hello%2C%20we%20have%20ordered%20before%20and%20would%20like%20to%20reorder%20with%20the%20same%20design.%20Company%3A%20" target="_blank" rel="noopener">Reorder →</a></p>
+  </div>
+  <div class="hl-sag">
+    <button type="button" class="hl-dur" aria-pressed="false" aria-label="Pause slideshow"><span class="hl-dur-i" aria-hidden="true"></span></button>
+    <div class="hl-cerceve"><img class="hl-f" data-s="0" src="https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/hl-gorsel/acilis-sektor-otellerde-800.webp" srcset="https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/hl-gorsel/acilis-sektor-otellerde-800.webp 800w, https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/hl-gorsel/acilis-sektor-otellerde-1200.webp 1200w" sizes="(max-width:960px) 100vw, 60vw" alt="" width="1440" height="810" fetchpriority="high"><img class="hl-f" data-s="1" data-src="https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/hl-gorsel/acilis-sektor-cafe-restoran-1200.webp" data-srcset="https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/hl-gorsel/acilis-sektor-cafe-restoran-800.webp 800w, https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/hl-gorsel/acilis-sektor-cafe-restoran-1200.webp 1200w" sizes="(max-width:960px) 100vw, 60vw" alt="" width="1440" height="810"><img class="hl-f" data-s="2" data-src="https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/hl-gorsel/acilis-sektor-resmikurum-1200.webp" data-srcset="https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/hl-gorsel/acilis-sektor-resmikurum-800.webp 800w, https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/hl-gorsel/acilis-sektor-resmikurum-1200.webp 1200w" sizes="(max-width:960px) 100vw, 60vw" alt="" width="1440" height="810"><img class="hl-f" data-s="3" data-src="https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/hl-gorsel/acilis-sektor-ofis-1200.webp" data-srcset="https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/hl-gorsel/acilis-sektor-ofis-800.webp 800w, https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/hl-gorsel/acilis-sektor-ofis-1200.webp 1200w" sizes="(max-width:960px) 100vw, 60vw" alt="" width="1440" height="810"><div class="hl-etk" aria-hidden="true"><span data-s="0">For hotels</span><span data-s="1">For cafés and restaurants</span><span data-s="2">For public institutions</span><span data-s="3">For companies</span></div></div>
+    <div class="hl-pk" aria-hidden="true"><div class="hl-grup" data-s="0"><img src="https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/hl-gorsel/acilis-pk-sheraton.webp" alt="" width="420" height="154" loading="eager" decoding="async"><img src="https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/hl-gorsel/acilis-pk-swiss.webp" alt="" width="420" height="154" loading="eager" decoding="async"><img src="https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/hl-gorsel/en-acilis-pk-hilton.webp" alt="" width="420" height="154" loading="eager" decoding="async"><img src="https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/hl-gorsel/acilis-pk-moven.webp" alt="" width="420" height="154" loading="eager" decoding="async"></div><div class="hl-grup" data-s="1"><img src="https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/hl-gorsel/acilis-pk-lacivert.webp" alt="" width="420" height="154" loading="lazy" decoding="async"><img src="https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/hl-gorsel/acilis-pk-divan.webp" alt="" width="420" height="154" loading="lazy" decoding="async"><img src="https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/hl-gorsel/acilis-pk-sahan.webp" alt="" width="420" height="154" loading="lazy" decoding="async"><img src="https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/hl-gorsel/acilis-pk-garson.webp" alt="" width="420" height="154" loading="lazy" decoding="async"></div><div class="hl-grup" data-s="2"><img src="https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/hl-gorsel/en-acilis-pk-ep.webp" alt="" width="420" height="154" loading="lazy" decoding="async"><img src="https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/hl-gorsel/en-acilis-pk-ibb.webp" alt="" width="420" height="154" loading="lazy" decoding="async"><img src="https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/hl-gorsel/en-acilis-pk-valilik.webp" alt="" width="420" height="154" loading="lazy" decoding="async"><img src="https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/hl-gorsel/acilis-pk-botas.webp" alt="" width="420" height="154" loading="lazy" decoding="async"></div><div class="hl-grup" data-s="3"><img src="https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/hl-gorsel/acilis-pk-vestel.webp" alt="" width="420" height="154" loading="lazy" decoding="async"><img src="https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/hl-gorsel/acilis-pk-tubitak.webp" alt="" width="420" height="154" loading="lazy" decoding="async"><img src="https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/hl-gorsel/acilis-pk-total.webp" alt="" width="420" height="154" loading="lazy" decoding="async"><img src="https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/hl-gorsel/acilis-pk-akbank.webp" alt="" width="420" height="154" loading="lazy" decoding="async"></div></div>
+  </div>
+</div>
+<nav class="hl-kisa" aria-label="Jump to section"><a href="#product">Products</a><a href="#hl-atolye-uygulama">Get a quote</a><a href="#ucretsiz-numune">Samples</a><a href="#baskisiz">Plain</a><a href="#contact">Contact</a></nav>
+<a class="hl-asagi" href="#product" aria-label="Scroll down"></a>
+<script>(function(){var k=document.currentScript.closest('.hl-ac');if(!k)return;var db=k.querySelector('.hl-dur');var n=4,i=0,t=null,gor=false,ust=false,tik=false,hazir=document.readyState==='complete',ilk=0;
+/* ?sektor=otel|restoran|kurum|sirket ile gelen ziyaretçi kendi sektörünü görür (reklam, e-posta imzası, QR) */
+try{var q=(new URLSearchParams(location.search).get('sektor')||'').toLowerCase(),m={otel:0,restoran:1,kafe:1,cafe:1,kurum:2,kamu:2,resmi:2,sirket:3,kurumsal:3};if(q in m){ilk=m[q];tik=true;}}catch(e){}
+function sec(x){var once=k.querySelector('.hl-f.on');if(once&&+once.getAttribute('data-s')!==x){once.classList.add('cik');setTimeout(function(){once.classList.remove('cik')},2100);}i=x;k.querySelectorAll('[data-s]').forEach(function(e){var on=+e.getAttribute('data-s')===x;e.classList.remove('on');if(e.tagName==='BUTTON')e.setAttribute('aria-selected',on?'true':'false');});
+ void k.offsetWidth;k.querySelectorAll('[data-s="'+x+'"]').forEach(function(e){e.classList.add('on')});
+ k.querySelectorAll('img[data-src]').forEach(function(m){var s=+m.getAttribute('data-s');if(s===x||s===(x+1)%n){if(m.getAttribute('data-srcset'))m.srcset=m.getAttribute('data-srcset');m.src=m.getAttribute('data-src');m.removeAttribute('data-src');}});}
+function bas(){clearInterval(t);t=null;if(db){db.setAttribute('aria-pressed',tik?'true':'false');db.setAttribute('aria-label',tik?'Play slideshow':'Pause slideshow');}var d=ust||tik||!gor||!hazir||document.hidden;k.classList.toggle('durdu',ust||tik);if(d)return;
+ t=setInterval(function(){sec((i+1)%n)},6500);}
+k.querySelectorAll('.hl-liste button').forEach(function(b){b.addEventListener('click',function(){tik=true;sec(+b.getAttribute('data-s'));bas();})});
+if(db)db.addEventListener('click',function(){tik=!tik;bas();});
+k.addEventListener('focusin',function(e){if(e.target!==db){ust=true;bas();}});k.addEventListener('focusout',function(){ust=false;bas()});
+k.addEventListener('mouseenter',function(){ust=true;bas()});k.addEventListener('mouseleave',function(){ust=false;bas()});
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)tik=true;
+if('IntersectionObserver' in window)new IntersectionObserver(function(e){gor=e[0].isIntersecting;bas();}).observe(k);else gor=true;
+document.addEventListener('visibilitychange',bas);if(!hazir)window.addEventListener('load',function(){hazir=true;sec(ilk);bas();});sec(ilk);bas();})();</script>
+</section>
+<div class="hl-serit" aria-label="Quick contact"><a class="hl-serit-w" href="https://wa.me/905425699869?text=Hello%2C%20I%20would%20like%20some%20information." target="_blank" rel="noopener" aria-label="Message us on WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2a8.2 8.2 0 01-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2 5.2 5.2 0 001.1 2.8 11.9 11.9 0 004.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 001.8-1.3 2.3 2.3 0 00.2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>WhatsApp</a><a class="hl-serit-f" href="#hl-atolye-uygulama">Get a quote with your logo</a><a class="hl-serit-t" href="mailto:info@hijyenlab.com" aria-label="E-mail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></a></div>
+<button type="button" class="hl-yukari" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<style>
+.hl-yukari{position:fixed;right:20px;bottom:24px;z-index:9991;width:48px;height:48px;padding:0;border:0;border-radius:50%;background:#1638c4;color:#fff;box-shadow:0 6px 18px rgba(11,34,134,.28);display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .25s,transform .25s,visibility .25s,bottom .3s,background .2s}
+.hl-yukari.on{opacity:1;visibility:visible;transform:none}
+.hl-yukari:hover{background:#0b2286}.hl-yukari:focus-visible{outline:3px solid #9fe2ff;outline-offset:3px}
+.hl-yukari svg{width:22px;height:22px}
+@media(max-width:760px){.hl-yukari{right:14px;bottom:calc(16px + env(safe-area-inset-bottom))}body.hl-serit-acik .hl-yukari{bottom:calc(84px + env(safe-area-inset-bottom))}.hl-yukari.son{bottom:calc(72px + env(safe-area-inset-bottom))}}
+@media(prefers-reduced-motion:reduce){.hl-yukari{transition:none}}
+.hl-serit{display:none}
+@media(max-width:760px){
+.hl-serit{display:flex;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:9990;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);box-shadow:0 -6px 20px rgba(11,34,134,.14);transform:translateY(120%);transition:transform .3s ease;font-family:Blinker,Helvetica,Arial,sans-serif}
+.hl-serit.on{transform:none}
+.hl-serit a{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none}
+.hl-serit-f{background:#c9f0ff;color:#0b2286;border:1px solid #9fe2ff}
+.hl-serit-t{flex:0 0 48px!important;background:#1638c4;color:#fff}.hl-serit-t svg{width:22px;height:22px}.hl-serit-w{background:#128c48;color:#fff;flex:0 0 34%!important}
+.hl-serit-w svg{width:22px;height:22px}}
+@media(prefers-reduced-motion:reduce){.hl-serit{transition:none}}
+</style>
+<script>
+/* Telefonda sabit alt şerit: açılıştaki düğmeler ekrandan çıkınca görünür; atölye ve iletişim bölümü ekrandayken gizlenir */
+(function(){function kur(){var b=document.querySelector('.hl-serit');if(!b||!('IntersectionObserver' in window))return;document.body.appendChild(b);
+var ilt=document.querySelector('.hl-ac .hl-fiyat')||document.querySelector('.hl-ac .hl-ilt'),gec=false,kapa={},
+guncelle=function(){var k=false;for(var x in kapa)if(kapa[x])k=true;b.classList.toggle('on',gec&&!k);document.body.classList.toggle('hl-serit-acik',gec&&!k);};
+/* kaydırma ile kontrol: bağlantıyla aşağı atlanınca da şerit görünür */
+if(ilt){var bk=false,bak=function(){bk=false;var g=ilt.getBoundingClientRect().bottom<0;if(g!==gec){gec=g;guncelle();}};window.addEventListener('scroll',function(){if(!bk){bk=true;requestAnimationFrame(bak);}},{passive:true});bak();}
+['tasarim-atolyesi','contact'].forEach(function(id){var el=document.getElementById(id);if(el)new IntersectionObserver(function(e){kapa[id]=e[0].isIntersecting;guncelle();}).observe(el);});}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',kur);else kur();})();
+</script>
+<script>
+/* En üste çık: sayfa aşağı kaydırılınca sağ altta belirir; telefonda alt şeridin üstünde durur */
+(function(){function kur(){var y=document.querySelector('.hl-yukari');if(!y)return;document.body.appendChild(y);
+var az=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches,t=false;
+function bak(){t=false;var st=window.pageYOffset||document.documentElement.scrollTop,de=document.documentElement;y.classList.toggle('on',st>600);y.classList.toggle('son',st+window.innerHeight>de.scrollHeight-90);}
+window.addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(bak);}},{passive:true});bak();
+y.addEventListener('click',function(){window.scrollTo({top:0,behavior:az?'auto':'smooth'});});}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',kur);else kur();})();
+</script>
+<div class="hl-cerez" role="dialog" aria-modal="false" aria-labelledby="hl-cerez-b" hidden>
+<div class="hl-cerez-ic">
+<p class="hl-cerez-b" id="hl-cerez-b">Cookies</p>
+<p class="hl-cerez-m">We use cookies to improve our website and measure visits. Essential cookies are always on; analytics and advertising cookies are only switched on with your consent. <a href="#gizlilik" data-hl-gizlilik>Privacy notice</a></p>
+<div class="hl-cerez-ayar" hidden>
+<label><input type="checkbox" checked disabled> <span><b>Essential</b> Needed for the website to work; always on.</span></label>
+<label><input type="checkbox" data-c="analiz"> <span><b>Analytics</b> Number of visits and clicks (Google Analytics).</span></label>
+<label><input type="checkbox" data-c="reklam"> <span><b>Advertising</b> Measuring our ads (Google Ads).</span></label>
+</div>
+<div class="hl-cerez-d">
+<button type="button" class="hl-c-red">Reject</button>
+<button type="button" class="hl-c-ayar">Settings</button>
+<button type="button" class="hl-c-kaydet" hidden>Save choices</button>
+<button type="button" class="hl-c-kabul">Accept</button>
+</div>
+</div>
+</div>
+<style>
+.hl-cerez{position:fixed;left:16px;right:16px;bottom:16px;z-index:9995;font-family:Blinker,Helvetica,Arial,sans-serif;display:flex;justify-content:center;pointer-events:none}
+.hl-cerez[hidden],.hl-cerez [hidden]{display:none!important}
+.hl-cerez-ic{pointer-events:auto;width:100%;max-width:760px;background:#fff;color:#1d2a44;border:1px solid #dfe7f5;border-radius:18px;box-shadow:0 18px 50px rgba(11,34,134,.22);padding:18px 20px}
+.hl-cerez-b{margin:0 0 4px;font-size:19px;font-weight:700;color:#0b2286}
+.hl-cerez-m{margin:0;font-size:15px;line-height:1.5;color:#3a4a66}
+.hl-cerez-m a{color:#1638c4;font-weight:700}
+.hl-cerez-ayar{display:grid;gap:10px;margin:14px 0 0}
+.hl-cerez-ayar label{display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.4;cursor:pointer}
+.hl-cerez-ayar input{width:20px;height:20px;margin:1px 0 0;accent-color:#1638c4;flex:none}
+.hl-cerez-ayar b{color:#0b2286;margin-right:4px}
+.hl-cerez-d{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin-top:14px}
+.hl-cerez-d button{min-height:44px;padding:0 18px;border-radius:999px;font:700 15px Blinker,Helvetica,Arial,sans-serif;cursor:pointer;border:1px solid #1638c4;background:#fff;color:#1638c4}
+.hl-cerez-d .hl-c-kabul,.hl-cerez-d .hl-c-kaydet{background:#1638c4;color:#fff}
+.hl-cerez-d button:focus-visible{outline:3px solid #9fe2ff;outline-offset:2px}
+body.hl-cerez-acik .hl-serit,body.hl-cerez-acik .hl-yukari{visibility:hidden}
+@media(max-width:560px){.hl-cerez{left:8px;right:8px;bottom:8px}.hl-cerez-ic{padding:16px}.hl-cerez-d button{flex:1 1 40%}}
+</style>
+<script>
+/* ÇEREZ İZNİ: Google izin modu (Consent Mode v2). Varsayılan "reddedildi" satırı <head>'de, GTM'den ÖNCE olmalı (webmaster talimatı 28).
+   Seçim tarayıcıda "hl-cerez" adıyla saklanır; alt bilgideki "Cookie settings" bağlantısı şeridi yeniden açar. */
+(function(){function kur(){var c=document.querySelector('.hl-cerez');if(!c)return;document.body.appendChild(c);
+window.dataLayer=window.dataLayer||[];function gtag(){window.dataLayer.push(arguments);}
+var ay=c.querySelector('.hl-cerez-ayar'),kd=c.querySelector('.hl-c-kaydet'),ab=c.querySelector('.hl-c-ayar'),ka=c.querySelector('[data-c="analiz"]'),kr=c.querySelector('[data-c="reklam"]');
+function oku(){try{return JSON.parse(localStorage.getItem('hl-cerez')||'null');}catch(e){return null;}}
+function uygula(v){gtag('consent','update',{analytics_storage:v.a?'granted':'denied',ad_storage:v.r?'granted':'denied',ad_user_data:v.r?'granted':'denied',ad_personalization:v.r?'granted':'denied'});gtag('event','hl_cerez_secimi',{analiz:v.a?1:0,reklam:v.r?1:0});}
+function kapat(){c.hidden=true;document.body.classList.remove('hl-cerez-acik');}
+function ac(){var v=oku()||{a:0,r:0};ka.checked=!!v.a;kr.checked=!!v.r;c.hidden=false;document.body.classList.add('hl-cerez-acik');}
+function sec(a,r){var v={a:a?1:0,r:r?1:0,t:new Date().toISOString().slice(0,10)};try{localStorage.setItem('hl-cerez',JSON.stringify(v));}catch(e){}uygula(v);kapat();}
+c.querySelector('.hl-c-kabul').addEventListener('click',function(){sec(1,1);});
+c.querySelector('.hl-c-red').addEventListener('click',function(){sec(0,0);});
+ab.addEventListener('click',function(){ay.hidden=false;kd.hidden=false;ab.hidden=true;});
+kd.addEventListener('click',function(){sec(ka.checked,kr.checked);});
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.hl-cerez-ac');if(a){e.preventDefault();ay.hidden=false;kd.hidden=false;ab.hidden=true;ac();}});
+var v=oku();if(v)uygula(v);else ac();}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',kur);else kur();})();
+</script>
+<script>
+/* ÖLÇÜM: tıklamaları sitedeki Google Analytics'e (gtag, G-YTYTTW115Q) doğrudan gönderir ve Tag Manager için dataLayer'a da yazar; GTM'de ek ayar gerekmez. Çerez yazmaz; ölçümün açılıp açılmayacağına çerez izni + GTM karar verir.
+   Olay adları: hl_whatsapp, hl_eposta, hl_telefon, hl_atolye, hl_numune, hl_baskisiz, hl_tekrar_siparis, hl_dil_secimi */
+(function(){if(window.hl_olcum)return;window.hl_olcum=1;window.dataLayer=window.dataLayer||[];
+function g(){window.dataLayer.push(arguments);}
+function gonder(ad,el){var b=el&&el.closest?el.closest('section'):null;var bo=b?(b.id||(b.className||'').split(' ')[0]):'',dl=document.documentElement.lang||'',mt=((el&&el.textContent)||'').trim().slice(0,60);g('event',ad,{bolum:bo,dil:dl,metin:mt});window.dataLayer.push({event:ad,hl_bolum:b?(b.id||(b.className||'').split(' ')[0]):'',hl_dil:document.documentElement.lang||'',hl_metin:((el&&el.textContent)||'').trim().slice(0,60)});}
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a,button');if(!a)return;var h=a.getAttribute('href')||'',t=decodeURIComponent(h).toLowerCase();
+if(a.closest('.hl-dil')){gonder('hl_dil_secimi',a);return;}
+if(h.indexOf('wa.me/')>-1){gonder(t.indexOf('numune')>-1||t.indexOf('sample')>-1||a.closest('#ucretsiz-numune')?'hl_numune':(a.closest('.hl-tkr,.hl-tekrar')||t.indexOf('tekrar')>-1)?'hl_tekrar_siparis':'hl_whatsapp',a);return;}
+if(h.indexOf('mailto:')===0){gonder('hl_eposta',a);return;}
+if(h.indexOf('tel:')===0){gonder('hl_telefon',a);return;}
+if(a.classList.contains('hl-baslat')||h.indexOf('#hl-atolye-uygulama')>-1||h.indexOf('HijyenLab-Tasar-m-At-lyesi')>-1){gonder(a.closest('#baskisiz')?'hl_baskisiz':'hl_atolye',a);return;}},true);})();
+</script>
+
+<!-- HijyenLab · Products section (EN) (görseller: teslim paketindeki gorseller/ klasörü https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/hl-gorsel/ adresine yüklenir; küçük olanlar dosyanın içindedir) -->
+<section class="hl-urunler" id="product" aria-labelledby="hl-urunler-baslik">
+<style>
+.hl-urunler{--hl-lacivert:#1638c4;--hl-koyu:#0b2286;--hl-zemin:#f4f8ff;--hl-cizgi:#dee5f9;--hl-yazi:#383838;--hl-gri:#5f6b76;font-family:Blinker,Helvetica,Arial,sans-serif;color:var(--hl-yazi);padding:72px 20px 80px;background:#fff}
+.hl-urunler *{box-sizing:border-box}
+.hl-urunler .hl-ic{max-width:1140px;margin:0 auto}
+.hl-urunler h2{font-family:Blinker,Helvetica,Arial,sans-serif;font-size:42px;line-height:1.1;font-weight:700;color:var(--hl-lacivert);margin:0 0 12px;text-align:center}
+.hl-urunler .hl-giris{font-size:20px;line-height:1.5;color:var(--hl-gri);text-align:center;max-width:720px;margin:0 auto 44px}
+.hl-urunler .hl-izgara{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.hl-urunler .hl-kart{background:var(--hl-zemin);border:1px solid var(--hl-cizgi);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.hl-urunler .hl-kart.hl-genis{grid-column:1/-1;flex-direction:row}
+.hl-urunler .hl-gorsel{background:#fff;display:flex;align-items:center;justify-content:center;padding:18px;height:220px}
+.hl-urunler .hl-genis .hl-gorsel{height:auto;flex:1 1 52%}
+.hl-urunler .hl-gorsel img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+.hl-urunler .hl-izgara .hl-gorsel{height:auto;padding:12px}
+.hl-urunler .hl-izgara .hl-gorsel img{width:100%;max-width:440px;height:auto;max-height:none}
+.hl-urunler .hl-govde{padding:22px 24px 26px;display:flex;flex-direction:column;gap:12px;flex:1}
+.hl-urunler .hl-genis .hl-govde{flex:1 1 48%}
+.hl-urunler h3{font-family:Blinker,Helvetica,Arial,sans-serif;font-size:26px;line-height:1.15;font-weight:700;color:var(--hl-lacivert);margin:0}
+.hl-urunler p{font-size:17px;line-height:1.5;margin:0}
+.hl-urunler .hl-olculer{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.hl-urunler .hl-olculer li{background:#fff;border:1.5px solid var(--hl-lacivert);color:var(--hl-lacivert);border-radius:999px;padding:5px 14px;font-size:17px;font-weight:700;white-space:nowrap}
+.hl-urunler .hl-olculer li.hl-gorselli{background:var(--hl-lacivert);color:#fff}
+.hl-urunler .hl-ozellik{margin:0;padding:0;list-style:none;display:grid;gap:6px;font-size:16px;color:var(--hl-gri)}
+.hl-urunler .hl-ozellik li{padding-left:22px;position:relative;line-height:1.4}
+.hl-urunler .hl-ozellik li::before{content:"";position:absolute;left:2px;top:7px;width:9px;height:9px;border-radius:50%;background:var(--hl-lacivert)}
+.hl-urunler .hl-not{font-size:14px;color:var(--hl-gri)}
+.hl-urunler .hl-gorsel{position:relative}
+.hl-urunler .hl-olcu{font-size:17px;color:var(--hl-koyu)}
+.hl-urunler .hl-olcu b{font-weight:700}
+.hl-urunler .hl-olcu small{font-size:14px;color:var(--hl-gri)}
+.hl-urunler .hl-az{font-size:14.5px;font-weight:700;color:var(--hl-lacivert);text-decoration:none;margin-top:-4px}
+.hl-urunler .hl-az:hover{text-decoration:underline}
+.hl-urunler .hl-kart-buton.hl-ikincil{background:#fff;border:2px solid var(--hl-lacivert);color:var(--hl-lacivert)}
+.hl-urunler .hl-kart-buton.hl-ikincil:hover{background:var(--hl-lacivert);color:#fff}
+.hl-urunler #urunler,.hl-urunler{scroll-margin-top:90px}
+.hl-urunler .hl-adet{display:flex;align-items:center;gap:7px;font-size:15.5px;font-weight:700;color:var(--hl-koyu)}
+.hl-urunler .hl-adet svg{width:18px;height:18px;flex:none;color:var(--hl-lacivert)}
+.hl-urunler .hl-teknik{font-size:14px;color:var(--hl-gri)}
+.hl-urunler .hl-teknik summary{cursor:pointer;font-weight:700;color:var(--hl-lacivert);width:max-content;padding:12px 0;margin:-6px 0}
+.hl-urunler .hl-teknik p{font-size:14px;margin-top:6px}
+.hl-urunler .hl-mrozet{display:inline-block;vertical-align:2px;margin-left:6px;background:#bf4d18;color:#fff;font-size:12px;font-weight:700;line-height:1;padding:5px 12px;clip-path:polygon(100% 0%,94% 10%,100% 20%,94% 30%,100% 40%,94% 50%,100% 60%,94% 70%,100% 80%,94% 90%,100% 100%,0% 100%,6% 90%,0% 80%,6% 70%,0% 60%,6% 50%,0% 40%,6% 30%,0% 20%,6% 10%,0% 0%)}
+.hl-urunler .hl-rozet{position:absolute;top:14px;right:14px;z-index:2;width:104px;height:104px;background:#bf4d18;color:#fff;clip-path:polygon(50.0% 0.0%,54.9% 6.3%,61.1% 1.3%,64.5% 8.5%,71.7% 5.0%,73.4% 12.7%,81.2% 10.9%,81.1% 18.9%,89.1% 18.8%,87.3% 26.6%,95.0% 28.3%,91.5% 35.5%,98.7% 38.9%,93.7% 45.1%,100.0% 50.0%,93.7% 54.9%,98.7% 61.1%,91.5% 64.5%,95.0% 71.7%,87.3% 73.4%,89.1% 81.2%,81.1% 81.1%,81.2% 89.1%,73.4% 87.3%,71.7% 95.0%,64.5% 91.5%,61.1% 98.7%,54.9% 93.7%,50.0% 100.0%,45.1% 93.7%,38.9% 98.7%,35.5% 91.5%,28.3% 95.0%,26.6% 87.3%,18.8% 89.1%,18.9% 81.1%,10.9% 81.2%,12.7% 73.4%,5.0% 71.7%,8.5% 64.5%,1.3% 61.1%,6.3% 54.9%,0.0% 50.0%,6.3% 45.1%,1.3% 38.9%,8.5% 35.5%,5.0% 28.3%,12.7% 26.6%,10.9% 18.8%,18.9% 18.9%,18.8% 10.9%,26.6% 12.7%,28.3% 5.0%,35.5% 8.5%,38.9% 1.3%,45.1% 6.3%);display:grid;place-items:center;text-align:center;transform:rotate(-10deg);filter:drop-shadow(0 4px 8px rgba(0,0,0,.18))}
+.hl-urunler .hl-rozet>span{font-size:12.5px;font-weight:700;line-height:1.1;letter-spacing:.01em}
+.hl-urunler .hl-rozet b{display:block;font-size:19px;margin-top:2px}
+.hl-urunler .hl-etiket{align-self:flex-start;background:#c9f0ff;color:#0b2286;border-radius:6px;padding:3px 10px;font-size:14px;font-weight:700}
+.hl-urunler .hl-ozel{margin-top:56px;background:var(--hl-lacivert);border-radius:24px;padding:44px 40px}
+.hl-urunler .hl-ozel-bas{max-width:760px;margin:0 auto 32px;text-align:center}
+.hl-urunler .hl-ozel-baslik{color:#fff;font-size:36px;margin-bottom:12px}
+.hl-urunler .hl-ozel-bas p{color:#dbe6f0;font-size:19px}
+.hl-urunler .hl-ozel-izgara{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.hl-urunler .hl-ozel .hl-kart{background:#fff;border:0}
+.hl-urunler .hl-buyuk .hl-gorsel{height:320px;padding:24px}
+.hl-urunler .hl-kart-buton{margin-top:auto;align-self:flex-start;display:inline-block;font-size:16px;padding:12px 20px;min-height:44px;background:#c9f0ff;color:#0b2286;border:1px solid #9fe2ff;font-weight:700;text-decoration:none;border-radius:999px}
+.hl-urunler .hl-kart-buton:hover{background:#9fe2ff}
+.hl-urunler .hl-guv{text-align:center;font-size:16.5px;font-weight:700;color:var(--hl-koyu);max-width:640px;line-height:1.45;margin:-30px auto 36px}
+.hl-urunler .hl-not+.hl-kart-buton,.hl-urunler .hl-ozellik+.hl-kart-buton,.hl-urunler p+.hl-kart-buton{margin-top:auto}
+.hl-urunler .hl-buton{display:inline-block;background:var(--hl-lacivert);color:#fff;font-weight:700;font-size:18px;text-decoration:none;border-radius:999px;padding:13px 28px;white-space:nowrap}
+.hl-urunler .hl-buton:hover{background:#c9f0ff;color:var(--hl-koyu)}
+@media(max-width:1000px){.hl-urunler .hl-ozel{padding:32px 24px}.hl-urunler .hl-buyuk .hl-gorsel{height:260px}}
+@media(max-width:680px){.hl-urunler .hl-rozet{width:80px;height:80px;top:6px;right:8px}.hl-urunler .hl-rozet>span{font-size:11px}.hl-urunler .hl-rozet b{font-size:15px}.hl-urunler .hl-genis .hl-gorsel{padding-top:62px;height:auto}.hl-urunler{padding:52px 16px 60px}.hl-urunler h2{font-size:34px}.hl-urunler .hl-giris{font-size:18px;margin-bottom:30px}.hl-urunler .hl-guv{font-size:14px;margin:-18px auto 26px}.hl-urunler .hl-izgara,.hl-urunler .hl-ozel-izgara{grid-template-columns:minmax(0,1fr);gap:18px}.hl-urunler .hl-ozel{padding:28px 16px;margin-top:40px}.hl-urunler .hl-ozel-baslik{font-size:30px}.hl-urunler .hl-buyuk .hl-gorsel{height:230px}.hl-urunler .hl-kart.hl-genis{flex-direction:column}.hl-urunler .hl-genis .hl-gorsel{height:190px}.hl-urunler .hl-buyuk .hl-gorsel{height:190px;padding:16px}.hl-urunler .hl-izgara .hl-gorsel img{max-width:100%}.hl-urunler .hl-govde{padding:18px 18px 22px;gap:10px}}
+.hl-koku2{--lac:#1638c4;--koyu:#0b2286;--gri:#5f6b76;margin-top:40px}
+.hl-koku2 *{box-sizing:border-box}
+.hl-koku2 .bas{text-align:center;margin-bottom:24px}
+.hl-koku2 .cip{display:inline-block;background:#c9f0ff;color:#0b2286;font-weight:700;font-size:14px;border-radius:999px;padding:4px 12px}
+.hl-urunler .hl-koku2 h3{font-size:32px;line-height:1.1;color:var(--lac);margin:10px 0 6px;font-weight:700}
+.hl-urunler .hl-koku2 .bas p{margin:0;font-size:17px;color:var(--gri)}
+.hl-koku2 .bas p b{color:var(--koyu)}
+.hl-koku2 .g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.hl-koku2 .k{--c:#d6457a;--t:#fdeaf1;position:relative;overflow:hidden;border-radius:20px;background:#fff;border:1px solid #e6ebf0;padding:20px 20px 22px;min-height:196px;box-shadow:0 12px 28px rgba(22,56,196,.07)}
+.hl-koku2 .k::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 100% 100%,var(--t) 0%,rgba(255,255,255,0) 62%);pointer-events:none}
+.hl-koku2 .k::after{content:"";position:absolute;left:20px;right:20px;bottom:0;height:4px;border-radius:4px 4px 0 0;background:var(--c);opacity:.85}
+.hl-koku2 .f{--c:#d6457a;--t:#fde3ec}.hl-koku2 .l{--c:#d4a300;--t:#fff3c2}.hl-koku2 .m{--c:#ec7a1c;--t:#ffe6d1}.hl-koku2 .c{--c:#4f8a3c;--t:#e2f1d9}
+.hl-koku2 .aile{position:relative;display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--c);background:#fff;border:1.5px solid color-mix(in srgb,var(--c) 45%,#fff);border-radius:999px;padding:3px 10px}
+.hl-koku2 .aile i{width:7px;height:7px;border-radius:50%;background:var(--c)}
+.hl-koku2 .l .aile{color:#8a6a00}
+.hl-koku2 .k b{position:relative;display:block;font-size:23px;line-height:1.1;color:var(--koyu);margin:14px 0 6px;max-width:70%}
+.hl-urunler .hl-koku2 .k p{position:relative;margin:0;font-size:15px;line-height:1.4;color:#4a5560;max-width:62%}
+.hl-koku2 .k svg{position:absolute;right:-6px;bottom:-4px;width:118px;height:118px}
+.hl-koku2 .oz{margin-top:16px;display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;border:2px dashed #b9cbdc;border-radius:18px;padding:14px 18px;background:#f9fbfd;font-size:16px;color:var(--gri);text-align:center}
+.hl-koku2 .oz span.p{width:30px;height:30px;border-radius:50%;background:var(--lac);color:#fff;display:grid;place-items:center;font-size:20px;font-weight:700;flex:none}
+.hl-koku2 .oz b{color:var(--koyu)}
+@media(max-width:860px){.hl-koku2 .g{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.hl-koku2{margin-top:28px}.hl-urunler .hl-koku2 h3{font-size:26px}.hl-urunler .hl-koku2 .bas p{font-size:15.5px}.hl-koku2 .g{gap:10px}.hl-koku2 .k{min-height:168px;padding:14px 14px 18px}.hl-koku2 .k b{font-size:18px;max-width:100%;margin-top:10px;overflow-wrap:break-word;hyphens:auto}.hl-urunler .hl-koku2 .k p{font-size:13.5px;max-width:72%}.hl-koku2 .k svg{width:84px;height:84px;right:-8px;bottom:-6px}.hl-koku2 .aile{font-size:12px;padding:2px 8px}.hl-koku2 .k::after{left:14px;right:14px}.hl-koku2 .oz{font-size:14.5px;padding:12px 14px}}
+.hl-koku2 .altsira{margin-top:16px;display:grid;grid-template-columns:1.25fr 1fr;gap:14px}
+.hl-koku2 .altsira .oz{margin-top:0}
+.hl-koku2 .ifra{display:flex;align-items:center;gap:14px;background:#f4f8ff;border-radius:18px;padding:14px 18px}
+.hl-koku2 .muhur{flex:none;width:58px;height:58px;border-radius:50%;background:#fff;display:grid;place-items:center;position:relative;box-shadow:0 0 0 2px #e4d0db}
+
+.hl-koku2 .muhur img{width:86%;height:auto;border-radius:50%}
+.hl-urunler .hl-koku2 .ifra p{margin:0;font-size:15px;line-height:1.45;color:#4a5560}
+.hl-koku2 .ifra p b{color:var(--koyu)}
+@media(max-width:860px){.hl-koku2 .altsira{grid-template-columns:1fr}}
+@media(max-width:560px){.hl-koku2 .ifra{padding:12px 14px;gap:12px}.hl-koku2 .muhur{width:50px;height:50px}.hl-urunler .hl-koku2 .ifra p{font-size:14px}}
+.hl-urunler .hl-yon{margin:22px auto 14px;max-width:760px;background:#f4f8ff;border-radius:18px;padding:16px 20px;text-align:left}.hl-urunler .hl-yon-b{display:block;font-size:17px;color:var(--hl-koyu);margin-bottom:8px}.hl-urunler .hl-yon ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}.hl-urunler .hl-yon li{font-size:15.5px;line-height:1.35;color:#383838;display:flex;gap:12px}.hl-urunler .hl-yon li span{flex:none;width:140px;font-weight:700;color:var(--hl-lacivert)}.hl-urunler .hl-adt{width:100%;max-width:760px;margin:0 auto 6px;border-collapse:collapse;font-size:15.5px;text-align:left}.hl-urunler .hl-adt caption{text-align:left;font-weight:700;font-size:17px;color:var(--hl-koyu);padding:6px 0 8px}.hl-urunler .hl-adt th,.hl-urunler .hl-adt td{text-align:left;padding:8px 6px;border-bottom:1px solid #dee5f9}.hl-urunler .hl-adt thead th{font-size:13.5px;color:#5f6b76;font-weight:700}.hl-urunler .hl-adt tbody th{color:var(--hl-lacivert)}.hl-urunler .hl-adt small{color:#5f6b76;font-size:13.5px}.hl-urunler .hl-adt-n{max-width:760px;margin:6px auto 28px;font-size:14.5px;color:#5f6b76;line-height:1.5;text-align:left}.hl-urunler .hl-adt-n a{color:var(--hl-lacivert);font-weight:700;text-decoration:none;white-space:nowrap;display:inline-block;padding:12px 0;margin:-12px 0}.hl-urunler .hl-adt-n a:hover{text-decoration:underline}.hl-urunler .hl-sart{font-size:14.5px!important;color:#5f6b76!important;margin:-4px 0 4px!important}.hl-urunler .hl-az{display:inline-flex;align-items:center;min-height:44px;margin-top:-12px!important;margin-bottom:-8px}.hl-koku2 .m .aile{color:#b3560f}.hl-koku2 .f .aile{color:#b8325f}.hl-koku2 .c .aile{color:#3f7a2e}@media(max-width:560px){.hl-urunler .hl-yon{padding:14px 16px}.hl-urunler .hl-yon li{font-size:15px;gap:10px}.hl-urunler .hl-yon li span{width:134px}.hl-urunler .hl-adt{font-size:15px}}
+.hl-urunler .hl-renkli{font-weight:600;opacity:.75;font-size:.9em}.hl-koku2 .k .hl-kmrozet{position:relative;margin-left:8px;vertical-align:1px}@media(max-width:680px){.hl-koku2 .k .hl-kmrozet{margin:6px 0 0;display:table}}</style>
+<div class="hl-ic">
+  <h2 id="hl-urunler-baslik">Our products</h2>
+  <p class="hl-giris">All our products are individually wrapped, in white or coloured packs, custom-printed or plain.</p>
+
+
+  <div class="hl-izgara">
+    <article class="hl-kart hl-genis">
+      <div class="hl-gorsel"><span class="hl-rozet" aria-label="Most popular: 25×30 cm"><span>Most<br>popular<b>25×30</b></span></span><img src="https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/hl-gorsel/en-urunler-rulo-islak-havlu-25x30-cift.webp" alt="Custom-printed roll wet towel pack, 25×30 cm: white and coloured packs side by side" loading="lazy" width="924" height="380"></div>
+      <div class="hl-govde">
+        <span class="hl-etiket">60 g/m² · nonwoven fabric</span>
+        <h3>Roll wet towel</h3>
+        <p>A tear-resistant, lint-free fabric that refreshes your guests' hands, and your logo stays on the table.</p>
+        <p class="hl-olcu">Sizes: 25×25 · <b>25×30</b><span class="hl-mrozet">Most popular</span> · 30×30 · 30×35 cm <small>(25×30 shown)</small></p>
+        <ul class="hl-ozellik">
+          <li>A big towel from a small pack: a 25×30 cm towel from a 17 cm pack</li>
+          <li>Also known as a rolled refreshing towel; served hot or cold</li>
+          <li>For hotels, restaurants, cafés and institutions</li>
+        </ul>
+        <p class="hl-adet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5l9-4 9 4v9l-9 4-9-4z"/><path d="M3 7.5l9 4 9-4M12 11.5v9"/></svg>Min. 1 pallet (36 cartons) · 400 per carton · 14,400 per pallet</p>
+        <a class="hl-az" href="#baskisiz">Prefer plain packs? See plain products →</a>
+        <details class="hl-teknik"><summary>Technical details</summary><p>Sizes refer to the unfolded towel. The product shown is 25×30 cm; product images are shown in true relative scale.</p></details>
+      <a class="hl-kart-buton" href="#hl-atolye-uygulama" data-urun="BM12">Get a quote for this product</a>
+      </div>
+    </article>
+
+    <article class="hl-kart">
+      <div class="hl-gorsel"><img src="https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/hl-gorsel/en-urunler-katli-islak-havlu-20x25-cift.webp" alt="Custom-printed folded wet towel pack, 20×25 cm: white and coloured packs side by side" loading="lazy" width="924" height="380"></div>
+      <div class="hl-govde">
+        <span class="hl-etiket">60 g/m² · nonwoven fabric</span>
+        <h3>Folded wet towel</h3>
+        <p class="hl-olcu">Size: <b>20×25 cm</b></p>
+        <p>A 20×25 cm folded towel, made from the same fabric as the roll towel, in a compact 14 cm pack.</p>
+        <p class="hl-adet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5l9-4 9 4v9l-9 4-9-4z"/><path d="M3 7.5l9 4 9-4M12 11.5v9"/></svg>Min. 1 pallet (36 cartons) · 625 per carton · 22,500 per pallet</p>
+        <a class="hl-az" href="#baskisiz">Prefer plain packs? See plain products →</a>
+      <a class="hl-kart-buton" href="#hl-atolye-uygulama" data-urun="BM545">Get a quote for this product</a>
+      </div>
+    </article>
+
+    <article class="hl-kart">
+      <div class="hl-gorsel"><img src="https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/hl-gorsel/en-urunler-islak-mendil-7x12-cift.webp" alt="Custom-printed wet wipe pack, 7×12 cm: white and coloured packs side by side" loading="lazy" width="924" height="380"></div>
+      <div class="hl-govde">
+        <span class="hl-etiket">45 g/m² · honeycomb texture</span>
+        <h3>Wet wipe</h3>
+        <p class="hl-olcu">Pack: <b>7×12 cm</b> · 16×18 cm unfolded</p>
+        <p>A pocket-sized pack that carries your brand to the table and into every takeaway bag.</p>
+        <p class="hl-adet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5l9-4 9 4v9l-9 4-9-4z"/><path d="M3 7.5l9 4 9-4M12 11.5v9"/></svg>Min. 1 pallet (36 cartons) · 1,000 per carton · 36,000 per pallet</p>
+        <a class="hl-az" href="#baskisiz">Prefer plain packs? See plain products →</a>
+      <a class="hl-kart-buton" href="#hl-atolye-uygulama" data-urun="BM21">Get a quote for this product</a>
+      </div>
+    </article>
+
+  </div>
+
+  <div class="hl-koku2" aria-labelledby="hl-koku2-b">
+<div class="bas"><span class="cip">Fragrance options</span><h3 id="hl-koku2-b">Choose the fragrance</h3><p>Choose from <b>four fragrances</b> on all custom-printed products.</p></div>
+<div class="g">
+<div class="k f"><span class="aile"><i></i>Floral</span><span class="hl-mrozet hl-kmrozet">Most popular</span><b>Flambau flower</b><p>Soft, elegant floral freshness</p>
+<svg viewBox="0 0 120 120" aria-hidden="true"><g transform="translate(62 62)"><g fill="#f7b9cf" stroke="#d6457a" stroke-width="2"><path d="M0-6C-10-22-6-40 0-46 6-40 10-22 0-6z"/><path d="M0-6C-10-22-6-40 0-46 6-40 10-22 0-6z" transform="rotate(72)"/><path d="M0-6C-10-22-6-40 0-46 6-40 10-22 0-6z" transform="rotate(144)"/><path d="M0-6C-10-22-6-40 0-46 6-40 10-22 0-6z" transform="rotate(216)"/><path d="M0-6C-10-22-6-40 0-46 6-40 10-22 0-6z" transform="rotate(288)"/></g><circle r="8" fill="#ffd36b" stroke="#e0a91b" stroke-width="2"/></g></svg></div>
+<div class="k l"><span class="aile"><i></i>Citrus</span><b>Lemon</b><p>Classic, lively lemon freshness</p>
+<svg viewBox="0 0 120 120" aria-hidden="true"><g transform="translate(62 64)"><circle r="44" fill="#ffe680" stroke="#d4a300" stroke-width="2.5"/><circle r="36" fill="#fff6c4"/><g fill="#ffe680" stroke="#e9c43b" stroke-width="1.5"><path d="M0-3L-9-32A33 33 0 0 1 9-32z"/><path d="M0-3L-9-32A33 33 0 0 1 9-32z" transform="rotate(45)"/><path d="M0-3L-9-32A33 33 0 0 1 9-32z" transform="rotate(90)"/><path d="M0-3L-9-32A33 33 0 0 1 9-32z" transform="rotate(135)"/><path d="M0-3L-9-32A33 33 0 0 1 9-32z" transform="rotate(180)"/><path d="M0-3L-9-32A33 33 0 0 1 9-32z" transform="rotate(225)"/><path d="M0-3L-9-32A33 33 0 0 1 9-32z" transform="rotate(270)"/><path d="M0-3L-9-32A33 33 0 0 1 9-32z" transform="rotate(315)"/></g></g></svg></div>
+<div class="k m"><span class="aile"><i></i>Citrus</span><b>Bodrum Mandarin</b><p>Sweet, sunny Aegean mandarin</p>
+<svg viewBox="0 0 120 120" aria-hidden="true"><defs><radialGradient id="hl-mg" cx="38%" cy="35%"><stop offset="0" stop-color="#ffc07a"/><stop offset="1" stop-color="#f08a2c"/></radialGradient></defs><circle cx="60" cy="68" r="40" fill="url(#hl-mg)" stroke="#d96b12" stroke-width="2"/><g fill="#d96b12" opacity=".35"><circle cx="46" cy="58" r="1.6"/><circle cx="70" cy="80" r="1.6"/><circle cx="76" cy="58" r="1.6"/><circle cx="54" cy="86" r="1.6"/></g><path d="M60 30c0-6 2-10 6-12" fill="none" stroke="#6b4a2b" stroke-width="3" stroke-linecap="round"/><path d="M64 22c8-10 24-10 30-6-6 9-20 12-30 6z" fill="#7cbf5a" stroke="#4f8a3c" stroke-width="2"/></svg></div>
+<div class="k c"><span class="aile"><i></i>Fresh</span><b>Green Tea</b><p>Clean, calm and light</p>
+<svg viewBox="0 0 120 120" aria-hidden="true"><path d="M30 98C26 60 52 32 92 28c4 40-22 66-62 70z" fill="#a8d88a" stroke="#4f8a3c" stroke-width="2.5"/><path d="M30 98C46 76 62 58 84 38" fill="none" stroke="#4f8a3c" stroke-width="2" stroke-linecap="round"/><path d="M50 74l-8-12M60 64l-6-14M70 54l-2-12M50 74l12 2M60 64l14 0M70 54l12-4" stroke="#4f8a3c" stroke-width="1.5" stroke-linecap="round"/><path d="M78 102c2-18 14-30 32-32 0 18-12 30-32 32z" fill="#cbe8b6" stroke="#4f8a3c" stroke-width="2"/></svg></div>
+</div>
+<div class="altsira"><div class="ifra"><span class="muhur"><img src="https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/hl-gorsel/urunler-ifra-logo.webp" alt="IFRA logo" width="240" height="240" loading="lazy" decoding="async"></span><p><b>Our fragrances are IFRA compliant.</b> IFRA (the International Fragrance Association) sets worldwide safety standards for the ingredients used in fragrances.</p></div><div class="oz"><span class="p">+</span><span><b>Have your own fragrance?</b> We create a custom fragrance for your brand, for all products, from a minimum of 2 pallets.</span></div></div>
+</div>
+
+  <div class="hl-ozel">
+    <div class="hl-ozel-bas">
+      <h2 class="hl-ozel-baslik">Oshibori and towel warmer</h2>
+      <p>Welcome your guests with a warm, 100% cotton towel. We supply Oshibori together with our towel warmer: the towels and the warmer, all from one supplier.</p>
+    </div>
+    <div class="hl-ozel-izgara">
+      <article class="hl-kart hl-buyuk">
+        <div class="hl-gorsel"><img src="https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/hl-gorsel/en-urunler-oshibori-hijyenlab-cift.webp" alt="Custom-printed Oshibori hot towel: white and coloured packs, with the rolled cotton towel below" loading="lazy" width="900" height="460"></div>
+        <div class="hl-govde">
+          <span class="hl-etiket">100% cotton · 15 g each</span>
+          <h3>Oshibori</h3>
+          <p class="hl-olcu">Size: <b>22.5×24.5 cm</b></p>
+          <p>100% cotton with a real terry texture, for a truly special welcome.</p>
+          <ul class="hl-ozellik">
+            <li>Single-use and individually wrapped; your logo is printed on the pack</li>
+          </ul>
+          <p class="hl-adet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5l9-4 9 4v9l-9 4-9-4z"/><path d="M3 7.5l9 4 9-4M12 11.5v9"/></svg>Min. 1 pallet (36 cartons) · 250 per carton · 9,000 per pallet</p>
+        <a class="hl-az" href="#baskisiz">Prefer plain packs? See plain products →</a>
+        <a class="hl-kart-buton" href="#hl-atolye-uygulama" data-urun="OSHIBORI">Get a quote for this product</a>
+        </div>
+      </article>
+      <article class="hl-kart hl-buyuk" id="hl-isitici">
+        <div class="hl-gorsel"><img src="https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/hl-gorsel/en-urunler-isitici-bm41.webp" alt="BM41 wet towel warmer, with a true-to-scale HijyenLab Oshibori pack in front" loading="lazy" width="924" height="665"></div>
+        <div class="hl-govde">
+          <span class="hl-etiket">Sold separately</span>
+          <h3>BM41 towel warmer</h3>
+          <p>Keeps 60–70 packed wet towels at a constant 80°C. For Oshibori, roll and folded towels.</p>
+          <p class="hl-sart">A warmer is optional: without one, the packs heat up in a microwave in about 10 seconds.</p>
+          <ul class="hl-ozellik">
+            <li>Glass door, two removable stainless steel baskets</li>
+            <li>23 litres · 200 W · 220–230 V</li>
+            <li>External size 45.2×28.5×35 cm</li>
+          </ul>
+          <a class="hl-kart-buton hl-ikincil" href="https://wa.me/905425699869?text=Hello%2C%20I%20would%20like%20information%20about%20the%20BM41%20towel%20warmer." target="_blank" rel="noopener">Ask about the warmer</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- HijyenLab · Hot or cold section (EN) (görseller: teslim paketindeki gorseller/ klasörü https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/hl-gorsel/ adresine yüklenir; küçük olanlar dosyanın içindedir) -->
+<section class="hl-ss2" id="sicak-soguk" aria-labelledby="hl-ss2-baslik" data-mod="sicak">
+<style>
+.hl-ss2{--lac:#1638c4;--sic:#e8692c;--ser:#1638c4;--ana:var(--sic);--zemin1:#fff6ee;--zemin2:#ffe4cf;font-family:Blinker,Helvetica,Arial,sans-serif;color:#2c3640;background:radial-gradient(120% 90% at 70% 40%,var(--zemin2),var(--zemin1) 60%);padding:76px 20px 70px;overflow:hidden;transition:background .6s}
+.hl-ss2[data-mod="serin"]{--ana:var(--ser);--zemin1:#f2f8fd;--zemin2:#d7ebfa}
+.hl-ss2 *{box-sizing:border-box}
+.hl-ss2 .hl-ic{max-width:1180px;margin:0 auto}
+.hl-ss2 .hl-ust{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:30px;align-items:center}
+.hl-ss2 .hl-etiket{display:inline-block;font-weight:700;font-size:17px;color:var(--ana);transition:color .6s;margin-bottom:10px}
+.hl-ss2 h2{font-family:Blinker,Helvetica,Arial,sans-serif;font-size:56px;line-height:1.02;font-weight:700;color:var(--lac);margin:0 0 16px}
+.hl-ss2 h2 small{display:block;font-size:17px;line-height:1.3;font-weight:700;letter-spacing:0;color:var(--ana);transition:color .6s;margin-bottom:12px}.hl-ss2 h2 span{color:var(--ana);transition:color .6s}
+.hl-ss2 .hl-giris{font-size:21px;line-height:1.5;margin:0 0 26px;max-width:470px}
+.hl-ss2 .hl-sec{display:inline-grid;grid-template-columns:1fr 1fr;background:#fff;border-radius:999px;padding:6px;box-shadow:0 10px 30px rgba(60,40,20,.10);position:relative}
+.hl-ss2 .hl-sec::before{content:"";position:absolute;top:6px;bottom:6px;left:6px;width:calc(50% - 6px);border-radius:999px;background:var(--ana);transition:transform .45s cubic-bezier(.6,.1,.2,1),background .6s}
+.hl-ss2[data-mod="serin"] .hl-sec::before{transform:translateX(100%)}
+.hl-ss2 .hl-sec button{position:relative;border:0;background:none;cursor:pointer;font:700 19px Blinker,Helvetica,Arial,sans-serif;color:#5b6570;padding:13px 26px;display:flex;align-items:center;justify-content:center;gap:9px;border-radius:999px;transition:color .4s}
+.hl-ss2 .hl-sec button[aria-pressed="true"]{color:#fff}
+.hl-ss2 .hl-sec svg{width:22px;height:22px}
+.hl-ss2 .hl-derece{display:flex;align-items:baseline;gap:10px;margin-top:26px}
+.hl-ss2 .hl-derece b{font-size:64px;line-height:1;color:var(--ana);transition:color .6s;font-weight:700}
+.hl-ss2 .hl-derece span{font-size:18px;color:#5b6570;max-width:240px;line-height:1.35}
+.hl-ss2 .hl-sahne{position:relative;aspect-ratio:1.25}
+.hl-ss2 .hl-hale{position:absolute;left:0;right:0;top:8%;bottom:4%;background:radial-gradient(ellipse 50% 46% at 50% 58%,color-mix(in srgb,var(--ana) 34%,transparent),transparent 100%);transition:background .6s}
+.hl-ss2 .hl-rulo{position:absolute;left:4%;right:4%;bottom:10%;width:92%;height:auto}
+.hl-ss2 .hl-buhar{position:absolute;left:27%;bottom:44%;width:34%;opacity:.0;transition:opacity .6s;pointer-events:none}
+.hl-ss2[data-mod="sicak"] .hl-buhar{opacity:.5}
+.hl-ss2 .hl-kar{position:absolute;inset:0;opacity:0;transition:opacity .6s;pointer-events:none}
+.hl-ss2[data-mod="serin"] .hl-kar{opacity:1}
+.hl-ss2 .hl-kar i{position:absolute;color:#8fc3ea;font-style:normal;text-shadow:0 0 10px #fff}
+.hl-ss2 .hl-adimlar{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;counter-reset:a}
+.hl-ss2 .hl-adimlar li{background:rgba(255,255,255,.82);border-radius:22px;padding:22px 22px 24px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;box-shadow:0 8px 24px rgba(60,40,20,.06)}
+.hl-ss2 .hl-adimlar .hl-g{width:76px;height:76px;border-radius:18px;background:#fff;display:grid;place-items:center;overflow:hidden;position:relative}
+.hl-ss2 .hl-adimlar .hl-g img{max-width:88%;max-height:88%;width:auto;height:auto;object-fit:contain}
+.hl-ss2 .hl-adimlar .hl-g svg{width:40px;height:40px;color:var(--ana);transition:color .6s}
+.hl-ss2 .hl-adimlar .hl-g::after{counter-increment:a;content:counter(a);position:absolute;top:4px;left:4px;width:22px;height:22px;border-radius:50%;background:var(--ana);color:#fff;font-size:13px;font-weight:700;display:grid;place-items:center;transition:background .6s}
+.hl-ss2 .hl-adimlar h3{font-family:Blinker,Helvetica,Arial,sans-serif;font-size:21px;font-weight:700;color:var(--lac);margin:0 0 4px}
+.hl-ss2 .hl-adimlar p{margin:0;font-size:16.5px;line-height:1.45;color:#4a5560}
+.hl-ss2 .hl-adimlar a{color:var(--ana);font-weight:700;text-decoration:none;transition:color .6s}
+.hl-ss2 .hl-adimlar a:hover{text-decoration:underline}
+.hl-ss2 .hl-alt{margin:26px 0 0;text-align:center;font-size:16px;color:#6a737c}
+.hl-ss2 .hl-alt b{color:var(--lac);font-weight:700}
+.hl-ss2 [hidden]{display:none!important}
+@media(max-width:960px){.hl-ss2 .hl-ust{grid-template-columns:minmax(0,1fr)}.hl-ss2 .hl-sahne{order:-1;max-width:620px;margin:0 auto;width:100%}.hl-ss2 h2{font-size:42px}.hl-ss2 .hl-adimlar{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.hl-ss2{padding:48px 16px 52px}.hl-ss2 h2{font-size:34px}.hl-ss2 .hl-giris{font-size:18px}.hl-ss2 .hl-derece b{font-size:48px}.hl-ss2 .hl-sec button{padding:12px 18px;font-size:17px}.hl-ss2 .hl-sahne{aspect-ratio:1.7}.hl-ss2 .hl-derece{margin-top:18px}.hl-ss2 .hl-adimlar{gap:10px;margin-top:20px}.hl-ss2 .hl-adimlar li{padding:14px 16px;gap:14px;border-radius:18px}.hl-ss2 .hl-adimlar .hl-g{width:58px;height:58px}.hl-ss2 .hl-adimlar .hl-g svg{width:32px;height:32px}.hl-ss2 .hl-adimlar h3{font-size:19px}.hl-ss2 .hl-adimlar p{font-size:15.5px}.hl-ss2 .hl-alt{font-size:15px;margin-top:18px}}
+@media(prefers-reduced-motion:reduce){.hl-ss2,.hl-ss2 *{transition:none!important}}
+.hl-ss2 .hl-adimlar a{display:inline-block;padding:13px 0;margin:-13px 0}
+</style>
+<div class="hl-ic">
+  <div class="hl-ust">
+    <div>
+      <h2 id="hl-ss2-baslik"><small>Hot towel or cold towel</small>One towel,<br><span>two welcomes.</span></h2>
+      <p class="hl-giris">A hot towel service that warms hands in winter, a refreshing cold towel in summer: serve the same product to suit the season.</p>
+      <div class="hl-sec" role="group" aria-label="Serving style">
+        <button type="button" data-v="sicak" aria-pressed="true"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><circle cx="18" cy="18" r="6.5" fill="currentColor"/><path d="M18 3v4M18 29v4M3 18h4M29 18h4M7.4 7.4l2.8 2.8M25.8 25.8l2.8 2.8M7.4 28.6l2.8-2.8M25.8 10.2l2.8-2.8"/></svg>Hot</button>
+        <button type="button" data-v="serin" aria-pressed="false"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M18 3v30M5 10.5l26 15M5 25.5l26-15M14 5.5l4 3.5 4-3.5M14 30.5l4-3.5 4 3.5"/></svg>Cold</button>
+      </div>
+      <div class="hl-derece" data-p="sicak"><b>80°C</b><span>Stays warm in our towel warmer, still in its pack</span></div>
+      <div class="hl-derece" data-p="serin" hidden><b>+4°C</b><span>Stays cool in the fridge, still in its pack</span></div>
+    </div>
+    <div class="hl-sahne" aria-hidden="true">
+      <div class="hl-hale"></div>
+      <img class="hl-buhar" src="https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/hl-gorsel/sicak-soguk-buhar.webp" alt="" width="360" height="434" loading="lazy" decoding="async">
+      <div class="hl-kar"><i style="left:14%;top:16%;font-size:28px">❄</i><i style="left:78%;top:12%;font-size:22px">❄</i><i style="left:86%;top:46%;font-size:30px">❄</i><i style="left:8%;top:52%;font-size:20px">❄</i><i style="left:46%;top:6%;font-size:18px">❄</i><i style="left:64%;top:30%;font-size:16px">❄</i></div>
+      <img class="hl-rulo" src="https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/hl-gorsel/sicak-soguk-rulolar.webp" alt="Custom-printed roll wet towel packs, served hot or cold" width="2000" height="824" loading="lazy" decoding="async">
+    </div>
+  </div>
+
+  <ol class="hl-adimlar" data-p="sicak">
+    <li><span class="hl-g"><img src="data:image/webp;base64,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" alt="BM41 hot towel warmer" width="420" height="330"></span><div><h3>Place in the warmer</h3><p>Arrange the packs in the warmer, unopened. <a href="#hl-isitici">See the warmer</a></p></div></li>
+    <li><span class="hl-g"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6v18"/><circle cx="20" cy="29" r="6" fill="currentColor"/><path d="M15 9.5a5 5 0 0110 0V23"/></svg></span><div><h3>Ready at 80°C</h3><p>No warmer? About 10 seconds in a microwave at around 100°C is enough.</p></div></li>
+    <li><span class="hl-g"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 24c4 0 6-2 9-2h6a2.5 2.5 0 010 5h-5"/><path d="M8 32h16l9-7a2.5 2.5 0 00-3.4-3.6L24 25"/><path d="M17 8c-1.5 2 1.5 3 0 5M22 6c-1.5 2 1.5 3 0 5M27 8c-1.5 2 1.5 3 0 5"/></svg></span><div><h3>Serve your guest</h3><p>Before or after a meal, your guest opens the pack to a warm towel.</p></div></li>
+  </ol>
+  <ol class="hl-adimlar" data-p="serin" hidden>
+    <li><span class="hl-g"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Refrigerator"><rect x="10" y="4" width="20" height="32" rx="3.5"/><path d="M10 15h20"/><path d="M14.5 8.5v3M14.5 19v5"/></svg></span><div><h3>Put in the fridge</h3><p>Keep the packs in the fridge, unopened.</p></div></li>
+    <li><span class="hl-g"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6v18"/><circle cx="20" cy="29" r="6"/><path d="M15 9.5a5 5 0 0110 0V23"/></svg></span><div><h3>Stays cool at +4°C</h3><p>Keep them as long as you like; they are always ready to serve.</p></div></li>
+    <li><span class="hl-g"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 24c4 0 6-2 9-2h6a2.5 2.5 0 010 5h-5"/><path d="M8 32h16l9-7a2.5 2.5 0 00-3.4-3.6L24 25"/><path d="M20 6v8M16 8l8 4M24 8l-8 4"/></svg></span><div><h3>Serve your guest</h3><p>On hot days especially, a cool towel brings your guests instant refreshment.</p></div></li>
+  </ol>
+
+  <p class="hl-alt">Roll towels, folded towels and Oshibori can be served hot or cold · Hot service is not recommended for wet wipes · <b>As moist as day one for 2 years</b></p>
+</div>
+<script>
+(function(){var k=document.currentScript.closest('.hl-ss2');if(!k)return;
+var bt=k.querySelectorAll('.hl-sec button'),ps=k.querySelectorAll('[data-p]'),t=null,gorunur=false,elle=false,n=0;
+function sec(v){k.setAttribute('data-mod',v);for(var i=0;i<bt.length;i++)bt[i].setAttribute('aria-pressed',bt[i].getAttribute('data-v')===v?'true':'false');for(var j=0;j<ps.length;j++)ps[j].hidden=ps[j].getAttribute('data-p')!==v;}
+function dur(){if(t){clearInterval(t);t=null;}}
+function bas(){dur();if(elle||!gorunur||document.hidden)return;t=setInterval(function(){sec(k.getAttribute('data-mod')==='sicak'?'serin':'sicak');if(++n>=4){elle=true;dur();}},5000);}
+for(var i=0;i<bt.length;i++)bt[i].addEventListener('click',function(){elle=true;dur();sec(this.getAttribute('data-v'));});
+// Mevsime göre ilk görünüm: 15 Nisan–14 Eylül arası önce Serin, 15 Eylül–14 Nisan arası önce Sıcak (ziyaretçinin tarihine göre)
+var g=new Date(),ag=(g.getMonth()+1)*100+g.getDate();sec(ag>=415&&ag<915?'serin':'sicak');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+if('IntersectionObserver' in window){new IntersectionObserver(function(e){gorunur=e[0].isIntersecting;bas();},{threshold:.35}).observe(k);}
+document.addEventListener('visibilitychange',bas);
+})();
+</script>
+</section>
+
+<!-- HijyenLab · References section (EN) (görseller: teslim paketindeki gorseller/ klasörü https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/hl-gorsel/ adresine yüklenir; küçük olanlar dosyanın içindedir) -->
+<section class="hl-ref" id="references" aria-labelledby="hl-ref-baslik">
+<style>
+.hl-ref{--hl-lacivert:#1638c4;--hl-gri:#5f6b76;--hl-w:220px;--hl-h:113px;--hl-ara:22px;font-family:Blinker,Helvetica,Arial,sans-serif;color:#383838;background:#fff;padding:64px 0 72px;overflow:hidden}
+.hl-ref *{box-sizing:border-box}
+.hl-ref .hl-ic{max-width:1140px;margin:0 auto;padding:0 20px}
+.hl-ref h2{font-family:Blinker,Helvetica,Arial,sans-serif;font-size:42px;line-height:1.1;font-weight:700;color:var(--hl-lacivert);text-align:center;margin:0 0 12px}
+.hl-ref .hl-giris{font-size:20px;line-height:1.5;color:var(--hl-gri);text-align:center;max-width:720px;margin:0 auto 40px}
+.hl-ref .hl-ref-siralar{display:grid;gap:14px;max-width:1400px;margin:0 auto;position:relative}
+.hl-ref .hl-ref-sira{position:relative;height:var(--hl-h);overflow:hidden;--d:33s}
+.hl-ref .hl-ref-sira:nth-child(2){--d:35.2s}.hl-ref .hl-ref-sira:nth-child(3){--d:37.4s}.hl-ref .hl-ref-sira:nth-child(4){--d:34.1s}
+/* Her logo kendi başına kayar (iPhone'da geniş şerit katmanı bozulmasın diye) */
+.hl-ref .hl-l{position:absolute;left:0;top:0;width:var(--hl-w);height:var(--hl-h);background:center/contain no-repeat;--adim:calc(var(--hl-w) + var(--hl-ara));animation:hl-kay var(--d) linear infinite;animation-delay:calc(var(--d) * var(--i) / var(--n) * -1);will-change:transform;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.hl-ref .hl-ref-iz.saga .hl-l{animation-direction:reverse}
+.hl-ref .hl-ref-sira:hover .hl-l{animation-play-state:paused}
+@keyframes hl-kay{from{transform:translate3d(calc((var(--n) - 1) * var(--adim)),0,0)}to{transform:translate3d(calc(var(--adim) * -1),0,0)}}
+.hl-ref .hl-l-ep{background-image:url('https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/hl-gorsel/en-referanslar-ep.webp')}
+.hl-ref .hl-l-ciragan{background-image:url('https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/hl-gorsel/referanslar-ciragan.webp')}
+.hl-ref .hl-l-fourseasons{background-image:url('https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/hl-gorsel/referanslar-fourseasons.webp')}
+.hl-ref .hl-l-hilton{background-image:url('https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/hl-gorsel/referanslar-hilton.webp')}
+.hl-ref .hl-l-marriott{background-image:url('https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/hl-gorsel/referanslar-marriott.webp')}
+.hl-ref .hl-l-sheraton{background-image:url('https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/hl-gorsel/referanslar-sheraton.webp')}
+.hl-ref .hl-l-swissotel{background-image:url('https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/hl-gorsel/referanslar-swissotel.webp')}
+.hl-ref .hl-l-mandarin{background-image:url('https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/hl-gorsel/referanslar-mandarin.webp')}
+.hl-ref .hl-l-movenpick{background-image:url('https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/hl-gorsel/referanslar-movenpick.webp')}
+.hl-ref .hl-l-doubletree{background-image:url('https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/hl-gorsel/referanslar-doubletree.webp')}
+.hl-ref .hl-l-rixos{background-image:url('https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/hl-gorsel/referanslar-rixos.webp')}
+.hl-ref .hl-l-titanic{background-image:url('https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/hl-gorsel/referanslar-titanic.webp')}
+.hl-ref .hl-l-merit{background-image:url('https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/hl-gorsel/referanslar-merit.webp')}
+.hl-ref .hl-l-divan{background-image:url('https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/hl-gorsel/referanslar-divan.webp')}
+.hl-ref .hl-l-barut{background-image:url('https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/hl-gorsel/referanslar-barut.webp')}
+.hl-ref .hl-l-tui{background-image:url('https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/hl-gorsel/referanslar-tui.webp')}
+.hl-ref .hl-l-novikov{background-image:url('https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/hl-gorsel/referanslar-novikov.webp')}
+.hl-ref .hl-l-sahan{background-image:url('https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/hl-gorsel/referanslar-sahan.webp')}
+.hl-ref .hl-l-lacivert{background-image:url('https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/hl-gorsel/referanslar-lacivert.webp')}
+.hl-ref .hl-l-garson_sukru{background-image:url('https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/hl-gorsel/referanslar-garson_sukru.webp')}
+.hl-ref .hl-l-yedi_mehmet{background-image:url('data:image/webp;base64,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')}
+.hl-ref .hl-l-kazancilar{background-image:url('https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/hl-gorsel/referanslar-kazancilar.webp')}
+.hl-ref .hl-l-yakamengen{background-image:url('https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/hl-gorsel/referanslar-yakamengen.webp')}
+.hl-ref .hl-l-ibb{background-image:url('https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/hl-gorsel/en-referanslar-ibb.webp')}
+.hl-ref .hl-l-istanbul_valiligi{background-image:url('https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/hl-gorsel/en-referanslar-istanbul_valiligi.webp')}
+.hl-ref .hl-l-ankara_bb{background-image:url('https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/hl-gorsel/referanslar-ankara_bb.webp')}
+.hl-ref .hl-l-ankara_valiligi{background-image:url('https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/hl-gorsel/referanslar-ankara_valiligi.webp')}
+.hl-ref .hl-l-iletisim_baskanligi{background-image:url('https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/hl-gorsel/referanslar-iletisim_baskanligi.webp')}
+.hl-ref .hl-l-tubitak_bilgem{background-image:url('https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/hl-gorsel/referanslar-tubitak_bilgem.webp')}
+.hl-ref .hl-l-botas{background-image:url('https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/hl-gorsel/referanslar-botas.webp')}
+.hl-ref .hl-l-jandarma{background-image:url('https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/hl-gorsel/referanslar-jandarma.webp')}
+.hl-ref .hl-l-kars_polisevi{background-image:url('https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/hl-gorsel/referanslar-kars_polisevi.webp')}
+.hl-ref .hl-l-akbank{background-image:url('https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/hl-gorsel/referanslar-akbank.webp')}
+.hl-ref .hl-l-denizbank{background-image:url('https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/hl-gorsel/referanslar-denizbank.webp')}
+.hl-ref .hl-l-vestel{background-image:url('https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/hl-gorsel/referanslar-vestel.webp')}
+.hl-ref .hl-l-petrol_ofisi{background-image:url('https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/hl-gorsel/referanslar-petrol_ofisi.webp')}
+.hl-ref .hl-l-total{background-image:url('https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/hl-gorsel/referanslar-total.webp')}
+.hl-ref .hl-l-arsavev{background-image:url('https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/hl-gorsel/referanslar-arsavev.webp')}
+.hl-ref .hl-l-zeren{background-image:url('https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/hl-gorsel/referanslar-zeren.webp')}
+.hl-ref .hl-l-uluova{background-image:url('https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/hl-gorsel/referanslar-uluova.webp')}
+.hl-ref .hl-dur{display:flex;align-items:center;gap:8px;margin:-26px auto 22px;background:#fff;border:1px solid #d5dee7;color:#1638c4;font:700 14px Blinker,Helvetica,Arial,sans-serif;border-radius:999px;padding:7px 14px;cursor:pointer}
+.hl-ref .hl-dur:hover{background:#f2f6fa}
+.hl-ref .hl-dur-i{width:10px;height:12px;border-left:3.5px solid currentColor;border-right:3.5px solid currentColor;box-sizing:border-box}
+.hl-ref.durdu .hl-dur-i{border:0;border-left:10px solid currentColor;border-top:6px solid transparent;border-bottom:6px solid transparent;width:0;height:0}
+.hl-ref.durdu .hl-l{animation-play-state:paused}
+@media(max-width:680px){.hl-ref{padding:48px 0 56px;--hl-w:150px;--hl-h:77px;--hl-ara:12px}.hl-ref .hl-ref-sira:nth-child(1){--d:27.5s}.hl-ref .hl-ref-sira:nth-child(2){--d:29.7s}.hl-ref .hl-ref-sira:nth-child(3){--d:30.8s}.hl-ref .hl-ref-sira:nth-child(4){--d:28.6s}.hl-ref h2{font-size:34px}.hl-ref .hl-giris{font-size:18px}.hl-ref .hl-ic{padding:0 16px}}
+@media(prefers-reduced-motion:reduce){.hl-ref .hl-dur{display:none}.hl-ref .hl-ref-sira{height:auto}.hl-ref .hl-l{position:static;animation:none;will-change:auto}.hl-ref .hl-ref-grup{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--hl-ara)}}
+.hl-ref .hl-dur{min-height:44px;padding-top:0!important;padding-bottom:0!important}
+.hl-ref:not(.gor) .hl-l{background-image:none!important}.hl-ref .hl-ref-sira:nth-child(1){--d:29.7s}.hl-ref .hl-ref-sira:nth-child(2){--d:28.2s}@media(max-width:680px){.hl-ref .hl-ref-sira:nth-child(1){--d:24.8s}.hl-ref .hl-ref-sira:nth-child(2){--d:23.8s}}</style>
+<div class="hl-ic">
+  <h2 id="hl-ref-baslik">Our references</h2>
+  <p class="hl-giris">Some of the international hotel, restaurant and corporate brands we produce custom-printed wet towels for.</p>
+  <button type="button" class="hl-dur" aria-pressed="false"><span class="hl-dur-i" aria-hidden="true"></span><span class="hl-dur-y">Pause scrolling</span></button>
+</div>
+  <div class="hl-ref-siralar">
+    <div class="hl-ref-sira" style="--n:9"><div class="hl-ref-iz sola"><div class="hl-ref-grup"><span style="--i:0" class="hl-l hl-l-ciragan" role="img" aria-label="Çırağan Palace Kempinski"></span><span style="--i:1" class="hl-l hl-l-fourseasons" role="img" aria-label="Four Seasons"></span><span style="--i:2" class="hl-l hl-l-mandarin" role="img" aria-label="Mandarin Oriental"></span><span style="--i:3" class="hl-l hl-l-hilton" role="img" aria-label="Hilton"></span><span style="--i:4" class="hl-l hl-l-marriott" role="img" aria-label="Marriott"></span><span style="--i:5" class="hl-l hl-l-sheraton" role="img" aria-label="Sheraton"></span><span style="--i:6" class="hl-l hl-l-swissotel" role="img" aria-label="Swissôtel"></span><span style="--i:7" class="hl-l hl-l-movenpick" role="img" aria-label="Mövenpick"></span><span style="--i:8" class="hl-l hl-l-rixos" role="img" aria-label="Rixos"></span></div></div></div>
+    <div class="hl-ref-sira" style="--n:8"><div class="hl-ref-iz saga"><div class="hl-ref-grup"><span style="--i:0" class="hl-l hl-l-ep" role="img" aria-label="European Parliament"></span><span style="--i:1" class="hl-l hl-l-doubletree" role="img" aria-label="DoubleTree by Hilton"></span><span style="--i:2" class="hl-l hl-l-novikov" role="img" aria-label="Novikov"></span><span style="--i:3" class="hl-l hl-l-ibb" role="img" aria-label="Istanbul Metropolitan Municipality"></span><span style="--i:4" class="hl-l hl-l-tui" role="img" aria-label="TUI Magic Life"></span><span style="--i:5" class="hl-l hl-l-titanic" role="img" aria-label="Titanic Hotels"></span><span style="--i:6" class="hl-l hl-l-istanbul_valiligi" role="img" aria-label="Governorship of Istanbul"></span><span style="--i:7" class="hl-l hl-l-total" role="img" aria-label="TotalEnergies"></span></div></div></div>
+  </div>
+<script>
+(function(){var k=document.currentScript.closest('.hl-ref');if(!k)return;var b=k.querySelector('.hl-dur'),y=k.querySelector('.hl-dur-y');
+b.addEventListener('click',function(){var d=k.classList.toggle('durdu');b.setAttribute('aria-pressed',d?'true':'false');y.textContent=d?'Resume scrolling':'Pause scrolling';});})();
+</script>
+<script>/* HIZ: logolar bölüm ekrana yaklaşınca yüklenir */(function(){var r=document.getElementById('references');if(!r)return;if(!('IntersectionObserver' in window)){r.classList.add('gor');return;}var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){r.classList.add('gor');o.disconnect();}},{rootMargin:'800px 0px'});o.observe(r);})();</script>
+</section>
+
+<!-- HijyenLab · Free samples section (EN) (görseller: teslim paketindeki gorseller/ klasörü https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/hl-gorsel/ adresine yüklenir; küçük olanlar dosyanın içindedir) -->
+<section class="hl-nm" id="ucretsiz-numune" aria-labelledby="hl-nm-baslik">
+<style>
+.hl-nm{--lac:#1638c4;--yesil:#c9f0ff;--kraft:#e7cfa6;--kraft2:#d8b884;font-family:Blinker,Helvetica,Arial,sans-serif;color:#2c3640;background:linear-gradient(180deg,#f4f8ff,#e9eefc);padding:76px 20px 80px;overflow:hidden}
+.hl-nm *{box-sizing:border-box}
+.hl-nm .hl-ic{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
+.hl-nm .hl-etiket{display:inline-block;background:var(--yesil);color:#0b2286;font-weight:700;font-size:15px;border-radius:999px;padding:5px 14px;margin-bottom:14px}
+.hl-nm h2{font-family:Blinker,Helvetica,Arial,sans-serif;font-size:50px;line-height:1.04;font-weight:700;color:var(--lac);margin:0 0 16px}
+.hl-nm h2 em{font-style:normal;background:linear-gradient(transparent 62%,var(--yesil) 62%)}
+.hl-nm .hl-giris{font-size:20px;line-height:1.5;margin:0 0 28px;max-width:500px}
+.hl-nm .hl-adim{list-style:none;margin:0 0 30px;padding:0;display:grid;gap:14px;counter-reset:n}
+.hl-nm .hl-adim li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:center;font-size:18px;line-height:1.35}
+.hl-nm .hl-adim li::before{counter-increment:n;content:counter(n);width:44px;height:44px;border-radius:50%;background:#fff;color:var(--lac);font-weight:700;font-size:19px;display:grid;place-items:center;box-shadow:0 4px 14px rgba(22,56,196,.12)}
+.hl-nm .hl-adim b{color:var(--lac)}
+.hl-nm .hl-butonlar{display:flex;flex-wrap:wrap;gap:12px}
+.hl-nm .hl-b{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:18px;text-decoration:none;border-radius:999px;padding:14px 26px;white-space:nowrap}
+.hl-nm .hl-b svg{width:22px;height:22px}
+.hl-nm .hl-wa{background:#0f7a3e;color:#fff}.hl-nm .hl-wa:hover{background:#1fb857}
+.hl-nm .hl-form{background:#fff;color:var(--lac);border:2px solid var(--lac)}.hl-nm .hl-form:hover{background:var(--lac);color:#fff}
+.hl-nm .hl-sahne{position:relative}
+.hl-nm .hl-tepsi{position:relative;background:linear-gradient(150deg,#ecd6ae,#dcbc88);border-radius:26px;padding:22px;box-shadow:0 30px 50px rgba(22,56,196,.16)}
+.hl-nm .hl-tepsi-ic{background:linear-gradient(150deg,#e2c595,#d4b07a);border-radius:16px;box-shadow:inset 0 6px 16px rgba(110,70,20,.28);padding:26px 18px;display:grid;grid-template-columns:1fr 1fr;gap:14px 10px;align-items:center;justify-items:center}
+.hl-nm .hl-tepsi-ic img{width:100%;height:auto;display:block}
+.hl-nm .hl-tepsi-ic .k{width:84%}.hl-nm .hl-tepsi-ic .m{width:76%}
+.hl-nm .hl-rozet{position:absolute;width:128px;height:128px;border-radius:50%;background:var(--lac);color:#fff;display:grid;place-items:center;text-align:center;transform:rotate(-10deg);box-shadow:0 14px 30px rgba(22,56,196,.3);border:4px solid #fff;z-index:3}
+.hl-nm .hl-rozet b{display:block;font-size:20px;line-height:1;letter-spacing:.02em;max-width:112px;overflow-wrap:anywhere}
+.hl-nm .hl-rozet small{display:block;font-size:14px;margin-top:5px;color:var(--yesil);font-weight:700}
+.hl-nm .hl-rozet{right:-18px;top:-26px}@media(max-width:560px){.hl-nm .hl-rozet{right:4px}}
+@media(max-width:960px){.hl-nm .hl-ic{grid-template-columns:minmax(0,1fr);gap:28px}.hl-nm .hl-sahne{order:-1;max-width:520px;width:100%;margin:0 auto}.hl-nm h2{font-size:40px}}
+@media(max-width:560px){.hl-nm{padding:48px 16px 56px}.hl-nm h2{font-size:32px}.hl-nm .hl-giris{font-size:18px}.hl-nm .hl-rozet{width:104px;height:104px}.hl-nm .hl-rozet b{font-size:16px}.hl-nm .hl-rozet small{font-size:13px}.hl-nm .hl-b{width:100%;justify-content:center}}
+.hl-nm .hl-kanit{margin:-6px 0 14px;font-size:17px;font-weight:700;color:#1638c4}@media(max-width:560px){.hl-nm .hl-kanit{font-size:15.5px}}
+</style>
+<div class="hl-ic">
+  <div>
+    <span class="hl-etiket">Free samples</span>
+    <h2 id="hl-nm-baslik">Try the wet towel trusted by top hotels <em>for free</em> </h2>
+      <p class="hl-kanit">The choice of Sheraton, Swissôtel, Hilton and Mövenpick.</p>
+    <p class="hl-giris">Feel the fabric, try it hot and cold. The samples are free; shipping is paid by the customer.</p>
+    <ol class="hl-adim">
+      <li><span><b>Message us:</b> tell us about your business and the products you are interested in.</span></li>
+      <li><span><b>We prepare your sample box:</b> roll towels, folded towels, wet wipes or Oshibori.</span></li>
+      <li><span><b>Delivered to your door:</b> shipped <span class="hl-kargo-gun">by the next business day</span>; shipping is paid by the customer.</span></li>
+    </ol>
+    <div class="hl-butonlar">
+      <a class="hl-b hl-wa" href="https://wa.me/905425699869?text=Hello%2C%20I%20would%20like%20free%20samples.%20Company%3A%20%20%7C%20Country%3A" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2a8.2 8.2 0 01-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.2-.4.2-.4.7-1.3a.4.4 0 000-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2 5.2 5.2 0 001.1 2.8 11.9 11.9 0 004.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 001.8-1.3 2.3 2.3 0 00.2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>Request on WhatsApp</a>
+      <a class="hl-b hl-form" href="#contact" data-numune="1">Request free samples</a>
+    </div>
+  </div>
+  <div class="hl-sahne" aria-hidden="true">
+    <div class="hl-tepsi"><div class="hl-tepsi-ic">
+      <img src="https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/hl-gorsel/en-numune-rulo.webp" alt="" width="641" height="324" loading="lazy" decoding="async">
+      <img src="https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/hl-gorsel/en-numune-oshibori.webp" alt="" width="641" height="324" loading="lazy" decoding="async">
+      <img class="k" src="https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/hl-gorsel/en-numune-katli.webp" alt="" width="539" height="350" loading="lazy" decoding="async">
+      <img class="m" src="https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/hl-gorsel/en-numune-mendil.webp" alt="" width="458" height="286" loading="lazy" decoding="async">
+    </div></div>
+    <div class="hl-rozet"><div><b>FREE</b><small>samples</small></div></div>
+  </div>
+</div>
+<script>
+(function(){var b=document.querySelector('.hl-form[data-numune]')||document.querySelector('[data-numune]');if(!b)return;
+b.addEventListener('click',function(){var s=document.querySelectorAll('#contact select');for(var i=0;i<s.length;i++){for(var j=0;j<s[i].options.length;j++){if(/sample/i.test(s[i].options[j].text)){s[i].selectedIndex=j;break;}}}});})();
+</script>
+<script>
+/* Cuma, cumartesi ve pazar günleri (Türkiye saatiyle) "pazartesi günü kargoda"; diğer günler "en geç ertesi gün kargoda" */
+(function(){var e=document.querySelectorAll('.hl-kargo-gun');if(!e.length)return;var g;
+try{g=new Date().toLocaleString('en-US',{timeZone:'Europe/Istanbul',weekday:'short'});}catch(x){g=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][new Date().getDay()];}
+if(g==='Fri'||g==='Sat'||g==='Sun')for(var i=0;i<e.length;i++)e[i].textContent='on Monday';})();
+</script>
+</section>
+
+<!-- HijyenLab · Design and quote section (EN) (görseller: teslim paketindeki gorseller/ klasörü https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/hl-gorsel/ adresine yüklenir; küçük olanlar dosyanın içindedir) -->
+<section class="hl-at" id="tasarim-atolyesi" aria-labelledby="hl-at-b">
+<style>
+.hl-at{--lac:#1638c4;--yesil:#c9f0ff;font-family:Blinker,Helvetica,Arial,sans-serif;color:#2c3640;background:linear-gradient(180deg,#eef4fa,#f7fafc 60%);padding:64px 20px 72px;position:relative;z-index:2}
+.hl-at *{box-sizing:border-box}
+.hl-at .hl-ic{max-width:1180px;margin:0 auto}
+.hl-at .hl-bas{text-align:center;max-width:900px;margin:0 auto 26px}
+.hl-at .hl-etiket{display:inline-block;background:var(--yesil);color:#0b2286;font-weight:700;font-size:15px;border-radius:999px;padding:5px 14px;margin-bottom:12px}
+.hl-at h2{font-family:Blinker,Helvetica,Arial,sans-serif;font-size:46px;line-height:1.05;font-weight:700;color:var(--lac);margin:0 0 12px}
+.hl-at .hl-giris{font-size:20px;line-height:1.5;margin:0}
+.hl-at .hl-adim{list-style:none;margin:20px 0 0;padding:0;display:flex;justify-content:center;flex-wrap:wrap;gap:8px 26px;counter-reset:a;font-size:17px}
+.hl-at .hl-adim li{display:flex;align-items:center;gap:10px}
+.hl-at .hl-adim li::before{counter-increment:a;content:counter(a);width:28px;height:28px;border-radius:50%;background:var(--lac);color:#fff;font-weight:700;font-size:14px;display:grid;place-items:center;flex:none}
+.hl-at .hl-uygulama{scroll-margin-top:90px;background:#fff;border-radius:22px;box-shadow:0 20px 50px rgba(22,56,196,.10);overflow:hidden}
+.hl-at .hl-baslat{all:unset;box-sizing:border-box;cursor:pointer;width:100%;min-height:360px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:30px 20px;background:linear-gradient(160deg,#f4f8fc,#e6eef7);font-family:Blinker,Helvetica,Arial,sans-serif}
+.hl-at .hl-baslat-i{width:68px;height:68px;border-radius:50%;background:#c9f0ff;color:#0b2286;display:grid;place-items:center;font-size:24px;border:1px solid #9fe2ff;padding-left:4px;box-sizing:border-box}
+.hl-at .hl-baslat b{font-size:24px;color:#1638c4}
+.hl-at .hl-baslat small{font-size:16px;color:#5f6b76}
+.hl-at .hl-baslat:hover .hl-baslat-i,.hl-at .hl-baslat:focus-visible .hl-baslat-i{background:#9fe2ff}
+.hl-at .hl-baslat:focus-visible{outline:3px solid #1638c4;outline-offset:-3px}
+.hl-at .hl-cerceve{display:block;width:100%;height:100vh;min-height:640px;border:0}
+.hl-at .hl-ayri{margin:12px 0 0;text-align:center;font-size:15px}
+.hl-at .hl-ayri a{color:#1638c4;font-weight:700;text-decoration:none}
+.hl-at .hl-ayri a:hover{text-decoration:underline}
+.hl-at .hl-guv{margin:18px auto 0;max-width:640px;font-size:16.5px;line-height:1.45;font-weight:700;color:#0b2286;text-align:center}
+.hl-at .hl-logo-yok{margin:0 0 14px;text-align:center;font-size:15px;color:#5f6b76}
+.hl-at .hl-logo-yok a{color:#1a9e4b;font-weight:700;text-decoration:none}
+.hl-at .hl-logo-yok a:hover{text-decoration:underline}
+.hl-at .hl-onay2{margin:0 0 6px;text-align:center;font-size:15px;color:#0b2286}
+.hl-at .hl-risk{margin:0 0 6px;text-align:center;font-size:15px;font-weight:700;color:#2f7a3a}
+.hl-at .hl-sure{margin:14px auto 0;font-size:16px;color:#5f6b76;text-align:center}
+@media(max-width:560px){.hl-at .hl-cerceve{height:85vh;min-height:520px}.hl-at .hl-baslat{min-height:260px}.hl-at .hl-baslat b{font-size:20px}.hl-at .hl-sure{font-size:15px}.hl-at .hl-guv{font-size:14.5px}.hl-at{padding:44px 12px 52px}.hl-at h2{font-size:32px}.hl-at .hl-giris{font-size:17px}.hl-at .hl-adim{font-size:13.5px;flex-wrap:nowrap;gap:6px 12px;margin-top:14px}.hl-at .hl-bas{margin-bottom:16px}.hl-at .hl-giris{display:none}.hl-at .hl-guv{font-size:14px;margin-top:12px}.hl-at .hl-sure{font-size:13.5px;margin-top:8px}.hl-at .hl-risk,.hl-at .hl-logo-yok,.hl-at .hl-onay2{font-size:13.5px}.hl-at .hl-uygulama{border-radius:16px}}
+.hl-at .hl-cerceve[hidden]{display:none!important}
+.hl-devam{display:none}
+@media(max-width:760px){.hl-devam{display:flex;align-items:center;gap:6px;position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));z-index:9992;min-height:48px;padding:0 20px;border:1px solid #9fe2ff;border-radius:999px;background:#c9f0ff;color:#0b2286;font:700 16px Blinker,Helvetica,Arial,sans-serif;box-shadow:0 8px 22px rgba(11,34,134,.25);cursor:pointer;opacity:0;visibility:hidden;transform:translate(-50%,12px);transition:opacity .25s,transform .25s,visibility .25s}
+.hl-devam.on{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.hl-devam:focus-visible{outline:3px solid #1638c4;outline-offset:2px}}
+@media(prefers-reduced-motion:reduce){.hl-devam{transition:none}}.hl-at .hl-tik{list-style:none;margin:18px auto 6px;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;font-size:16px;font-weight:700;color:#0b2286}.hl-at .hl-tik li::before{content:"✓";color:#2c9a52;margin-right:6px}.hl-at .hl-yardim{margin:14px 0 0;text-align:center;font-size:16px;color:#383838}.hl-at .hl-yardim a{color:#0f7a3e;font-weight:700;text-decoration:none;display:inline-block;padding:12px 0;margin:-12px 0}.hl-at .hl-yardim a:hover{text-decoration:underline}.hl-at .hl-ayri a{display:inline-block;padding:12px 0;margin:-12px 0}@media(max-width:560px){.hl-at .hl-tik{font-size:15px;gap:4px 14px}.hl-at .hl-yardim{font-size:15px}}
+</style>
+<div class="hl-ic">
+  <div class="hl-bas">
+    <span class="hl-etiket">Design and quote</span>
+    <h2 id="hl-at-b">Send your logo,<br>get your design and quote</h2>
+    <p class="hl-giris">Tell us the product and quantity and send your logo; we will send you your package design and a quote.</p>
+    <ol class="hl-adim"><li>Choose your product</li><li>Send your logo</li><li>Get your design and quote</li></ol>
+    <p class="hl-guv">We prepare your package design with your logo within 2 hours, free of charge. Samples are free too, and we never print before you approve.</p>
+    <p class="hl-sure">Production time: about 25 days after design approval · about 20 days for repeat orders · international shipping not included</p>
+  </div>
+  <!-- WEBMASTER (EN): Tasarım Atölyesi bu dilde hazır olana kadar bu bölüm WhatsApp ve e-posta ile logo gönderme yolunu gösterir. -->
+  <ul class="hl-tik"><li>No sign-up</li><li>Free</li><li>No obligation</li><li>Free revisions until you approve</li></ul>
+  <p class="hl-onay2">Every logo is checked by our designer before printing.</p>
+  <div class="hl-uygulama" id="hl-atolye-uygulama">
+    <a class="hl-baslat" href="https://wa.me/905425699869?text=Hello%2C%20I%20am%20sending%20my%20logo%20and%20would%20like%20a%20package%20design%20and%20a%20quote.%20Product%3A%20%20%7C%20Quantity%3A%20" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><span class="hl-baslat-i" aria-hidden="true">▶</span><b>Send your logo on WhatsApp</b><small>Design and quote within 2 hours</small></a>
+  </div>
+  <button type="button" class="hl-devam" hidden><span>Continue to page</span> <span aria-hidden="true">↓</span></button>
+  <p class="hl-yardim">Prefer e-mail? <a href="mailto:info@hijyenlab.com?subject=Logo%20for%20design%20and%20quote">Send your logo to info@hijyenlab.com →</a></p>
+</div>
+</section>
+
+<!-- HijyenLab · Plain products section (EN) (görseller: teslim paketindeki gorseller/ klasörü https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/hl-gorsel/ adresine yüklenir; küçük olanlar dosyanın içindedir) -->
+<section class="hl-bz" id="baskisiz" aria-labelledby="hl-bz-baslik">
+<style>
+.hl-bz{--lac:#1638c4;--yesil:#c9f0ff;font-family:Blinker,Helvetica,Arial,sans-serif;color:#2c3640;background:#fff;padding:72px 20px 76px}
+.hl-bz *{box-sizing:border-box}
+.hl-bz .hl-ic{max-width:1180px;margin:0 auto}
+.hl-bz .hl-bas{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:end;margin-bottom:34px}
+.hl-bz .hl-etiket{display:inline-block;background:var(--yesil);color:#0b2286;font-weight:700;font-size:15px;border-radius:999px;padding:5px 14px;margin-bottom:12px}
+.hl-bz h2{font-family:Blinker,Helvetica,Arial,sans-serif;font-size:46px;line-height:1.05;font-weight:700;color:var(--lac);margin:0}
+.hl-bz .hl-giris{font-size:20px;line-height:1.5;margin:0}
+.hl-bz .hl-raf{list-style:none;margin:0;padding:14px 26px 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;align-items:end;background:#fff;border:1px solid #e3e9ef;border-radius:26px;position:relative;box-shadow:0 10px 30px rgba(22,56,196,.06)}
+.hl-bz .hl-raf::after{content:"";position:absolute;left:26px;right:26px;bottom:118px;height:6px;border-radius:3px;background:#e7edf2}
+.hl-bz .hl-raf li{display:flex;flex-direction:column;align-items:center;text-align:center}
+.hl-bz .hl-raf .hl-p{height:160px;display:flex;align-items:flex-end;justify-content:center;width:100%;position:relative;z-index:1;margin-bottom:6px}
+.hl-bz .hl-raf img{display:block;height:auto;max-width:100%}
+.hl-bz .hl-raf .hl-yazi{padding:18px 4px 22px;width:100%}
+.hl-bz .hl-raf b{display:block;font-size:19px;color:var(--lac);line-height:1.2}
+.hl-bz .hl-raf small{display:block;font-size:15px;color:#6a737c;margin-top:2px;min-height:18px}
+.hl-bz .hl-koli{display:inline-flex;align-items:center;gap:6px;margin-top:10px;background:#fff;border:1.5px solid var(--lac);color:var(--lac);border-radius:999px;padding:4px 12px;font-weight:700;font-size:16px;white-space:nowrap}
+.hl-bz .hl-koli svg{width:18px;height:18px}
+.hl-bz .hl-alt{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px;margin-top:26px}
+.hl-bz .hl-artilar{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px 26px;font-size:18px}
+.hl-bz .hl-bz-koku{flex-basis:100%;margin:10px 0 0;font-size:15px;color:#5f6b76}
+.hl-bz .hl-artilar li{display:flex;align-items:center;gap:8px}
+.hl-bz .hl-artilar li::before{content:"";width:22px;height:22px;border-radius:50%;background:var(--yesil) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%231f3f1f' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat;flex:none}
+.hl-bz .hl-buton{display:inline-block;font-size:18px;padding:14px 28px;white-space:nowrap;max-width:100%;background:#c9f0ff;color:#0b2286;border:1px solid #9fe2ff;font-weight:700;text-decoration:none;border-radius:999px}
+.hl-bz .hl-buton:hover{background:#9fe2ff}
+@media(max-width:1000px){.hl-bz .hl-bas{grid-template-columns:minmax(0,1fr);gap:14px}.hl-bz .hl-raf{grid-template-columns:repeat(3,minmax(0,1fr))}.hl-bz .hl-raf::after{display:none}}
+@media(max-width:600px){.hl-bz{padding:48px 16px 56px}.hl-bz h2{font-size:34px}.hl-bz .hl-giris{font-size:18px}.hl-bz .hl-raf{grid-template-columns:repeat(2,minmax(0,1fr));padding:22px 14px 0;gap:10px}.hl-bz .hl-raf .hl-p{height:110px}.hl-bz .hl-raf b{font-size:17px}.hl-bz .hl-koli{font-size:14px;padding:3px 10px}.hl-bz .hl-buton{width:100%;text-align:center}.hl-bz .hl-raf li:last-child{grid-column:1/-1}.hl-bz .hl-raf li:last-child .hl-p img{max-width:190px}}
+@media(max-width:560px){.hl-bz a.hl-buton,.hl-bz .hl-buton{white-space:normal;text-align:center;line-height:1.25}}</style>
+<div class="hl-ic">
+  <div class="hl-bas">
+    <div>
+      <span class="hl-etiket">Plain products</span>
+      <h2 id="hl-bz-baslik">No logo needed:<br>plain packs by the pallet</h2>
+    </div>
+    <p class="hl-giris">If you do not need a printed logo, we ship all our products in plain white packs, by the pallet, ready in just 5 days.</p>
+  </div>
+  <ul class="hl-raf">
+    <li><div class="hl-p"><img src="https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/hl-gorsel/baskisiz-rulo.webp" alt="Plain roll wet towel pack" width="580" height="306" loading="lazy" style="width:92%"></div><div class="hl-yazi"><b>Roll wet towel</b><small>25×30 · 30×30 · 30×35 cm</small><span class="hl-koli"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 7.5l9-4 9 4v9l-9 4-9-4z"/><path d="M3 7.5l9 4 9-4M12 11.5v9"/></svg>Carton: 400 pcs</span></div></li>
+    <li><div class="hl-p"><img src="data:image/webp;base64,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" alt="Plain 25×25 roll wet towel pack" width="580" height="240" loading="lazy" style="width:92%"></div><div class="hl-yazi"><b>Roll wet towel</b><small>25×25 cm</small><span class="hl-koli"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 7.5l9-4 9 4v9l-9 4-9-4z"/><path d="M3 7.5l9 4 9-4M12 11.5v9"/></svg>Carton: 500 pcs</span></div></li>
+    <li><div class="hl-p"><img src="data:image/webp;base64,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" alt="Plain folded wet towel pack" width="484" height="329" loading="lazy" style="width:77%"></div><div class="hl-yazi"><b>Folded wet towel</b><small>20×25 cm</small><span class="hl-koli"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 7.5l9-4 9 4v9l-9 4-9-4z"/><path d="M3 7.5l9 4 9-4M12 11.5v9"/></svg>Carton: 625 pcs</span></div></li>
+    <li><div class="hl-p"><img src="https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/hl-gorsel/baskisiz-mendil.webp" alt="Plain wet wipe pack" width="416" height="280" loading="lazy" style="width:66%"></div><div class="hl-yazi"><b>Wet wipe</b><small>7×12 cm</small><span class="hl-koli"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 7.5l9-4 9 4v9l-9 4-9-4z"/><path d="M3 7.5l9 4 9-4M12 11.5v9"/></svg>Carton: 1,000 pcs</span></div></li>
+    <li><div class="hl-p"><img src="https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/hl-gorsel/baskisiz-oshibori.webp" alt="Plain Oshibori pack" width="580" height="306" loading="lazy" style="width:92%"></div><div class="hl-yazi"><b>Oshibori</b><small>22.5×24.5 cm</small><span class="hl-koli"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 7.5l9-4 9 4v9l-9 4-9-4z"/><path d="M3 7.5l9 4 9-4M12 11.5v9"/></svg>Carton: 250 pcs</span></div></li>
+  </ul>
+  <div class="hl-alt">
+    <ul class="hl-artilar"><li>No plate charge</li><li>Ready in 5 days</li><li>Min. 1 pallet (36 cartons)</li><li>Products can be mixed on a pallet</li></ul>
+    <p class="hl-bz-koku">Fragrance in plain products: Flambau in roll and folded towels, Green Tea in wet wipes and Oshibori.</p>
+    <a class="hl-buton" href="#hl-atolye-uygulama">Get a quote for plain products</a>
+  </div>
+</div>
+</section>
+
+<!-- HijyenLab · In-house printing section (EN) (görseller: teslim paketindeki gorseller/ klasörü https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/hl-gorsel/ adresine yüklenir; küçük olanlar dosyanın içindedir) -->
+<section class="hl-bk hl-bka" id="baski" aria-labelledby="hl-bka-b">
+<style>
+.hl-bk{--lac:#1638c4;--yesil:#c9f0ff;font-family:Blinker,Helvetica,Arial,sans-serif;color:#2c3640;padding:76px 20px 80px;overflow:hidden;position:relative;z-index:2}
+.hl-bk *{box-sizing:border-box}
+.hl-bk .hl-ic{max-width:1180px;margin:0 auto}
+.hl-bk .hl-etiket{display:inline-block;background:var(--yesil);color:#0b2286;font-weight:700;font-size:15px;border-radius:999px;padding:5px 14px;margin-bottom:14px}
+.hl-bk h2{font-family:Blinker,Helvetica,Arial,sans-serif;font-size:48px;line-height:1.05;font-weight:700;color:var(--lac);margin:0 0 14px}
+.hl-bk .hl-giris{font-size:20px;line-height:1.55;margin:0;max-width:560px}
+.hl-bk img{display:block;height:auto;max-width:100%}
+
+.hl-bka{background:linear-gradient(180deg,#fff,#f2f7fb)}
+.hl-bka .hl-bas{text-align:center;max-width:720px;margin:0 auto 44px}.hl-bka .hl-giris{margin:0 auto}
+.hl-bka .hl-hat{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.hl-bka .hl-hat::before{content:"";position:absolute;left:4%;right:4%;top:92px;height:14px;border-radius:7px;background:repeating-linear-gradient(90deg,#dbe6f0 0 18px,#e9f0f6 18px 36px)}
+.hl-bka .hl-ist{position:relative;text-align:center}
+.hl-bka .hl-ist .hl-g{height:190px;display:flex;align-items:center;justify-content:center}
+.hl-bka .hl-ist .hl-g img{width:96%}
+.hl-bka .hl-no{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--lac);color:#fff;font-weight:700;margin:8px 0 8px}
+.hl-bka h3{font-family:Blinker,Helvetica,Arial,sans-serif;font-size:22px;color:var(--lac);margin:0 0 6px;overflow-wrap:anywhere;hyphens:auto}
+.hl-bka .hl-ist p{margin:0;font-size:16.5px;line-height:1.45;color:#4a5560}
+.hl-bka .hl-ekran{width:86%;background:#fff;border:1px solid #dbe4ec;border-radius:14px;padding:12px 12px 16px;box-shadow:0 10px 24px rgba(22,56,196,.10)}
+.hl-bka .hl-ekran i{display:block;height:8px;width:38px;border-radius:4px;background:#e3eaf1;margin-bottom:10px}
+.hl-bka .hl-ekran img{border-radius:6px}
+.hl-bka .hl-klise{display:flex;justify-content:center;filter:drop-shadow(0 8px 12px rgba(22,56,196,.18))}
+.hl-bka .hl-klise span{width:56px;height:96px;border-radius:8px;transform:skewY(-8deg);box-shadow:0 8px 16px rgba(22,56,196,.18);display:grid;place-items:center;font-weight:700;color:#fff;font-size:13px}
+@media(max-width:900px){.hl-bka .hl-hat{grid-template-columns:repeat(2,minmax(0,1fr))}.hl-bka .hl-hat::before{display:none}}
+@media(max-width:560px){.hl-bk{padding:48px 16px 56px}.hl-bk h2{font-size:34px}.hl-bk .hl-giris{font-size:18px}.hl-bka .hl-ist .hl-g{height:130px}}
+</style>
+<div class="hl-ic">
+  <div class="hl-bas"><span class="hl-etiket">In-house printing</span><h2 id="hl-bka-b">From design to package, all in-house</h2>
+  <p class="hl-giris">From graphic design to printing plates, from printing to lamination, every step happens in-house, so colour and lead time stay under our control.</p></div>
+  <ol class="hl-hat" style="list-style:none;margin:0;padding:0">
+    <li class="hl-ist"><div class="hl-g"><div class="hl-ekran"><i></i><img src="https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/hl-gorsel/baski-tasarim-ekran.webp" alt="" width="700" height="280" loading="lazy"></div></div><span class="hl-no">1</span><h3>Design</h3><p>We prepare the design with your logo within 2 hours, free of charge, with free revisions until you approve.</p></li>
+    <li class="hl-ist"><div class="hl-g"><div class="hl-klise"><svg width="150" height="120" viewBox="0 0 150 120" role="img" aria-label="Flexographic printing plate" style="max-width:100%;height:auto"><defs><linearGradient id="hl-kl-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7fb7d9"/><stop offset="1" stop-color="#3f7fae"/></linearGradient></defs><g transform="skewY(-6) translate(0,12)"><rect x="18" y="14" width="114" height="84" rx="8" fill="url(#hl-kl-g)" opacity=".92"/><g fill="none" stroke="#d9eef9" stroke-width="3.5"><rect x="34" y="34" width="50" height="22" rx="2"/><path d="M34 70q14-6 28 0t28 0t28 0"/></g><path d="M92 36v18M100 36v18M108 36v18" stroke="#d9eef9" stroke-width="3" opacity=".8"/><rect x="18" y="14" width="114" height="84" rx="8" fill="none" stroke="#fff" stroke-opacity=".5"/></g></svg></div></div><span class="hl-no">2</span><h3>Printing plate</h3><p>The printing plate is made once; there is no plate charge on repeat orders.</p></li>
+    <li class="hl-ist"><div class="hl-g"><img src="https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/hl-gorsel/baski-renkli-baskili.webp" alt="" width="700" height="350" loading="lazy"></div><span class="hl-no">3</span><h3>Flexo printing</h3><p>Your packaging is printed on our own flexographic printing line.</p></li>
+    <li class="hl-ist"><div class="hl-g"><img src="https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/hl-gorsel/baski-renkli-selefonlu.webp" alt="Coloured, laminated HijyenLab pack" width="700" height="350" loading="lazy"></div><span class="hl-no">4</span><h3>Lamination</h3><p>Coloured packs receive a matte or gloss protective laminate.</p></li>
+  </ol>
+</div>
+</section>
+
+<!-- HijyenLab · Export and certificates section (EN) (görseller: teslim paketindeki gorseller/ klasörü https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/hl-gorsel/ adresine yüklenir; küçük olanlar dosyanın içindedir) -->
+<section class="hl-sr" id="certificates" aria-labelledby="hl-sr-baslik">
+<style>
+.hl-sr{--lac:#1638c4;--yesil:#c9f0ff;--acik:#a2afe7;font-family:Blinker,Helvetica,Arial,sans-serif;color:#fff;background:radial-gradient(120% 130% at 85% 15%,#687ed9 0%,#405ccf 50%,#2d4cca 100%);padding:76px 20px 80px;overflow:hidden;position:relative;z-index:2}
+.hl-sr *{box-sizing:border-box}
+.hl-sr .hl-ic{max-width:1180px;margin:0 auto}
+.hl-sr .hl-ust{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 48px;align-items:end}
+.hl-sr .hl-harita{grid-column:1/-1;position:relative;margin-top:18px}
+.hl-sr .hl-harita img{width:100%;height:auto;display:block}
+.hl-sr .hl-harita svg{position:absolute;left:0;top:0;width:100%;aspect-ratio:1440/536;height:auto}
+.hl-sr .hl-etiket{display:inline-block;background:var(--yesil);color:#0b2286;font-weight:700;font-size:15px;border-radius:999px;padding:5px 14px;margin-bottom:14px}
+.hl-sr h2{font-family:Blinker,Helvetica,Arial,sans-serif;font-size:52px;line-height:1.04;font-weight:700;color:#fff;margin:0 0 16px}
+.hl-sr .hl-giris{font-size:20px;line-height:1.55;color:#f4f8ff;margin:0;max-width:520px}
+.hl-sr .hl-maddeler{list-style:none;margin:0;padding:0;display:grid;gap:12px;font-size:18px;color:#f4f8ff}
+.hl-sr .hl-maddeler li{display:flex;align-items:center;gap:12px}
+.hl-sr .hl-maddeler li::before{content:"";flex:none;width:24px;height:24px;border-radius:50%;background:var(--yesil) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%231f3f1f' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+.hl-sr .hl-belgeler{list-style:none;margin:30px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.hl-sr .hl-belgeler li{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.24);border-radius:20px;padding:16px 18px;display:flex;align-items:center;gap:16px;text-align:left}
+.hl-sr .hl-muhur{flex:none;width:86px;height:86px;border-radius:50%;background:var(--r,#1638c4);color:#fff;display:grid;place-items:center;text-align:center;position:relative;box-shadow:0 0 0 3px rgba(255,255,255,.85)}
+.hl-sr .hl-muhur::before{content:"";position:absolute;inset:5px;border-radius:50%;border:1.5px dashed rgba(255,255,255,.6)}
+.hl-sr .hl-muhur .hl-ik{position:relative;display:block;width:24px;height:24px;margin:0 auto 3px}.hl-sr .hl-muhur>b,.hl-sr .hl-muhur>.hl-ik{position:relative}.hl-sr .hl-muhur{flex-direction:column;align-content:center}.hl-sr .hl-muhur-logo{background:#fff;box-shadow:0 0 0 3px var(--r),0 0 0 6px rgba(255,255,255,.85)}.hl-sr .hl-muhur-logo::before{display:none}.hl-sr .hl-muhur-logo img{width:80%;height:auto;border-radius:50%}.hl-sr .hl-muhur .hl-ce{width:48%;height:auto;position:relative}
+.hl-sr .hl-muhur b{font-size:18px;line-height:1;font-weight:700;color:#fff!important}
+.hl-sr .hl-muhur b small{display:block;font-size:13px;font-weight:700;margin-top:3px;color:#fff!important}
+.hl-sr .hl-belgeler li>span:last-child{font-size:17px;line-height:1.3;color:#f4f8ff}
+.hl-sr .hl-cevre{margin-top:30px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:stretch}
+.hl-sr .hl-cevre-bas h3{font-family:Blinker,Helvetica,Arial,sans-serif;font-size:28px;line-height:1.15;font-weight:700;color:#fff;margin:4px 0 8px}
+.hl-sr .hl-cevre-bas p{font-size:17px;line-height:1.5;color:#f4f8ff;margin:0 0 14px}
+.hl-sr .hl-gd{display:inline-flex;align-items:center;gap:8px;background:var(--yesil);color:#0b2286;font-weight:700;font-size:15px;border-radius:999px;padding:6px 14px}
+.hl-sr .hl-gd svg{width:20px;height:20px}
+.hl-sr .hl-cevre-oge{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.24);border-radius:20px;padding:16px 18px 18px;display:flex;flex-direction:column;gap:4px}
+.hl-sr .hl-cevre-oge img{width:100%;height:110px;object-fit:contain;margin-bottom:8px;filter:drop-shadow(0 10px 14px rgba(0,0,0,.18))}
+.hl-sr .hl-cevre-oge small{font-size:14px;font-weight:700;color:var(--yesil)}
+.hl-sr .hl-cevre-oge b{font-size:17px;line-height:1.3;color:#fff}
+@media(max-width:1000px){.hl-sr .hl-ust{grid-template-columns:minmax(0,1fr)}.hl-sr .hl-harita{order:3}.hl-sr .hl-belgeler{grid-template-columns:repeat(2,minmax(0,1fr))}.hl-sr .hl-cevre{grid-template-columns:repeat(2,minmax(0,1fr))}.hl-sr .hl-cevre-bas{grid-column:1/-1}}
+@media(max-width:600px){.hl-sr{padding:48px 16px 52px}.hl-sr .hl-cevre{gap:10px;margin-top:24px}.hl-sr .hl-cevre-bas h3{font-size:24px}.hl-sr .hl-cevre-bas p{font-size:16px}.hl-sr .hl-cevre-oge{padding:12px 12px 14px;border-radius:16px}.hl-sr .hl-cevre-oge img{height:70px}.hl-sr .hl-cevre-oge b{font-size:15px}.hl-sr h2{font-size:34px}.hl-sr .hl-giris{font-size:17px}.hl-sr .hl-maddeler{font-size:16px}.hl-sr .hl-belgeler{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:20px}.hl-sr .hl-belgeler li{flex-direction:column;text-align:center;gap:5px;padding:8px 2px;border-radius:12px}.hl-sr .hl-muhur{width:44px;height:44px;box-shadow:0 0 0 3px rgba(255,255,255,.12)}.hl-sr .hl-muhur::before{inset:3px}.hl-sr .hl-muhur .hl-ik{display:none}.hl-sr .hl-muhur-logo{box-shadow:0 0 0 2px var(--r)}.hl-sr .hl-muhur b{font-size:11px}.hl-sr .hl-muhur b small{font-size:7.5px;margin-top:1px}.hl-sr .hl-belgeler li>span:last-child{font-size:10.5px;line-height:1.2}}
+.hl-sr .hl-no{display:none}@media(max-width:600px){.hl-sr .hl-muhur b small{display:none}.hl-sr .hl-muhur{width:48px!important;height:48px!important}.hl-sr .hl-muhur b{font-size:12px!important}.hl-sr .hl-no{display:block;font-style:normal;font-weight:700;font-size:11.5px;color:#fff;margin-bottom:1px}.hl-sr .hl-belgeler li>span:last-child{font-size:11.5px!important}}
+.hl-sr .hl-belgeler li>span:last-child{overflow-wrap:anywhere;-webkit-hyphens:auto;hyphens:auto}</style>
+<div class="hl-ic">
+  <div class="hl-ust">
+    <div>
+      <span class="hl-etiket">Certified production</span>
+      <h2 id="hl-sr-baslik">Exporting to every country</h2>
+      <p class="hl-giris">Thanks to our international quality, food safety and environmental certifications, we can ship our products to any country.</p>
+      </div>
+      <ul class="hl-maddeler">
+        <li>ISO-certified production for quality, food safety and environmental management</li>
+        <li>IFRA-certified fragrances, with safety data sheets (MSDS) available</li>
+      </ul>
+    <div class="hl-harita" aria-hidden="true">
+      <img src="https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/hl-gorsel/sertifika-dunya.webp" alt="" width="1440" height="536" loading="lazy" decoding="async">
+      <svg viewBox="0 0 1440 536" preserveAspectRatio="xMidYMid meet"><g fill="none" stroke="#e8fbe1" stroke-opacity=".55" stroke-width="1.1" stroke-linecap="round"><path d="M851 152 Q634 20 417 130"><title>Canada</title></path><path d="M851 152 Q632 31 412 156"><title>United States</title></path><path d="M851 152 Q790 99 729 117"><title>France</title></path><path d="M851 152 Q794 96 737 109"><title>Belgium</title></path><path d="M851 152 Q818 115 786 119"><title>Austria</title></path><path d="M851 152 Q785 90 720 106"><title>United Kingdom</title></path><path d="M851 152 Q826 128 802 133"><title>Serbia</title></path><path d="M851 152 Q832 136 813 141"><title>Bulgaria</title></path><path d="M851 152 Q833 146 815 160"><title>Greece</title></path><path d="M851 152 Q889 155 926 211"><title>Qatar</title></path><path d="M851 152 Q881 152 912 194"><title>Kuwait</title></path><path d="M851 152 Q874 150 897 179"><title>Iraq</title></path><path d="M851 152 Q807 79 763 72"><title>Norway</title></path><path d="M851 152 Q852 156 853 171"><title>Northern Cyprus</title></path><path d="M851 152 Q875 135 899 145"><title>Georgia</title></path><path d="M851 152 Q888 139 926 169"><title>Iran</title></path><path d="M851 152 Q861 102 870 89"><title>Russia</title></path><path d="M851 152 Q924 108 997 147"><title>Uzbekistan</title></path><path d="M851 152 Q902 127 954 160"><title>Turkmenistan</title></path><path d="M851 152 Q885 132 920 150"><title>Azerbaijan</title></path><path d="M851 152 Q835 90 819 74"><title>Estonia</title></path><path d="M851 152 Q834 97 816 84"><title>Latvia</title></path><path d="M851 152 Q848 161 845 192"><title>Egypt</title></path><path d="M851 152 Q824 120 796 122"><title>Hungary</title></path><path d="M851 152 Q828 109 804 103"><title>Poland</title></path></g><g fill="#e8fbe1"><circle cx="417" cy="130" r="2.6"/><circle cx="412" cy="156" r="2.6"/><circle cx="729" cy="117" r="2.6"/><circle cx="737" cy="109" r="2.6"/><circle cx="786" cy="119" r="2.6"/><circle cx="720" cy="106" r="2.6"/><circle cx="802" cy="133" r="2.6"/><circle cx="813" cy="141" r="2.6"/><circle cx="815" cy="160" r="2.6"/><circle cx="926" cy="211" r="2.6"/><circle cx="912" cy="194" r="2.6"/><circle cx="897" cy="179" r="2.6"/><circle cx="763" cy="72" r="2.6"/><circle cx="853" cy="171" r="2.6"/><circle cx="899" cy="145" r="2.6"/><circle cx="926" cy="169" r="2.6"/><circle cx="870" cy="89" r="2.6"/><circle cx="997" cy="147" r="2.6"/><circle cx="954" cy="160" r="2.6"/><circle cx="920" cy="150" r="2.6"/><circle cx="819" cy="74" r="2.6"/><circle cx="816" cy="84" r="2.6"/><circle cx="845" cy="192" r="2.6"/><circle cx="796" cy="122" r="2.6"/><circle cx="804" cy="103" r="2.6"/></g><circle cx="851" cy="152" r="26" fill="#c9f0ff" fill-opacity=".22"/><circle cx="851" cy="152" r="7" fill="#c9f0ff"/></svg>
+    </div>
+  </div>
+  <ul class="hl-belgeler">
+    <li><span class="hl-muhur" style="--r:#3f74ab"><svg class="hl-ik" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="1.6"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19M4.2 7h15.6M4.2 17h15.6"/></g></svg><b>ISO<small>9001:2015</small></b></span><span><em class="hl-no">ISO 9001:2015</em>Quality management</span></li>
+    <li><span class="hl-muhur" style="--r:#2f7a4c"><svg class="hl-ik" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="1.6"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19M4.2 7h15.6M4.2 17h15.6"/></g></svg><b>ISO<small>14001:2026</small></b></span><span><em class="hl-no">ISO 14001:2026</em>Environmental management</span></li>
+    <li><span class="hl-muhur" style="--r:#9a6634"><svg class="hl-ik" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="1.6"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19M4.2 7h15.6M4.2 17h15.6"/></g></svg><b>ISO<small>22000:2018</small></b></span><span><em class="hl-no">ISO 22000:2018</em>Food safety</span></li>
+    <li><span class="hl-muhur" style="--r:#a8504a"><svg class="hl-ik" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="1.6"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19M4.2 7h15.6M4.2 17h15.6"/></g></svg><b>ISO<small>45001:2018</small></b></span><span><em class="hl-no">ISO 45001:2018</em>Occupational health and safety</span></li>
+    <li><span class="hl-muhur" style="--r:#6a58a0"><svg class="hl-ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 3v6c0 5.2-3.4 9.3-8 11-4.6-1.7-8-5.8-8-11V5z" fill="none" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"/><path d="M8 12l3 3 5-6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><b>GMP</b></span><span>Good manufacturing practice</span></li>
+    <li><span class="hl-muhur" style="--r:#4f6f8f"><svg class="hl-ce" viewBox="0 0 280 200" role="img" aria-label="CE marking"><path fill="#fff" d="M110 200v-41a59 59 0 0 1 0-118V0a100 100 0 0 0 0 200z"/><path fill="#fff" d="M270 200v-41a59 59 0 0 1-57.4-48H270V91h-57.4A59 59 0 0 1 270 41V0a100 100 0 0 0 0 200z"/></svg></span><span>European conformity marking</span></li>
+    <li><span class="hl-muhur hl-muhur-logo" style="--r:#c27a9e"><img src="https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/hl-gorsel/sertifika-ifra-logo.webp" alt="IFRA logo" width="240" height="240" loading="lazy" decoding="async"></span><span>Fragrance standards compliance</span></li>
+    <li><span class="hl-muhur" style="--r:#2e7878"><svg class="hl-ik" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"><path d="M6 2.5h8l4.5 4.5v14.5H6z"/><path d="M14 2.5V7h4.5"/></g><path d="M12 10.5c-1.7 2.2-2.6 3.6-2.6 4.8a2.6 2.6 0 0 0 5.2 0c0-1.2-.9-2.6-2.6-4.8z" fill="#fff"/></svg><b>MSDS</b></span><span>Safety data sheet</span></li>
+  </ul>
+  <div class="hl-cevre">
+    <div class="hl-cevre-bas">
+      <h3>Valuable even after use</h3>
+      <p>Both the pack and the towel inside are recyclable. Our production is certified to the ISO 14001 environmental management system.</p>
+      <span class="hl-gd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 19H4.5a1.5 1.5 0 01-1.3-2.25l3.1-5.4"/><path d="M11 19h8.5a1.5 1.5 0 001.3-2.25l-1.6-2.75"/><path d="M14 16l-3 3 3 3"/><path d="M8.6 7.6l1.3-2.3a1.5 1.5 0 012.6 0l3.4 5.9"/><path d="M4 11.2l2.3-.2.9 2.2"/><path d="M15.6 12.6l.3-2.4 2.3.6"/></svg>Recyclable</span>
+    </div>
+    <div class="hl-cevre-oge"><img src="https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/hl-gorsel/en-sertifika-paket.webp" alt="HijyenLab wet towel in a mono-material OPP pack" width="641" height="324" loading="lazy"><small>Packaging</small><b>Mono-material OPP, individually wrapped</b></div>
+    <div class="hl-cevre-oge"><img src="https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/hl-gorsel/sertifika-havlu.webp" alt="Rolled nonwoven wet towel" width="641" height="324" loading="lazy"><small>Towel</small><b>60 g/m² cross-lapped nonwoven</b></div>
+  </div>
+</div>
+</section>
+
+<!-- HijyenLab · FAQ section (EN) (görseller: teslim paketindeki gorseller/ klasörü https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/hl-gorsel/ adresine yüklenir; küçük olanlar dosyanın içindedir) -->
+<section class="hl-sss" id="sss" aria-labelledby="hl-sss-b">
+<style>
+.hl-sss{--k:#1638c4;--kk:#0b2286;--buz:#c9f0ff;--buzk:#9fe2ff;font-family:Blinker,Helvetica,Arial,sans-serif;color:#1d2a44;background:#fff;padding:76px 20px 80px}
+.hl-sss *{box-sizing:border-box}
+.hl-sss .hl-ic{max-width:860px;margin:0 auto}
+.hl-sss .hl-etiket{display:inline-block;background:var(--buz);color:var(--kk);font-weight:700;font-size:15px;border-radius:999px;padding:5px 14px;margin-bottom:14px}
+.hl-sss h2{font-family:Blinker,Helvetica,Arial,sans-serif;font-size:48px;line-height:1.05;font-weight:700;color:var(--kk);margin:0 0 28px}
+.hl-sss .hl-s{border-bottom:1px solid #dfe7f5}
+.hl-sss .hl-s:first-of-type{border-top:1px solid #dfe7f5}
+.hl-sss summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px;padding:14px 4px;cursor:pointer;font-size:19px;font-weight:700;color:var(--kk);overflow-wrap:anywhere}
+.hl-sss summary::-webkit-details-marker{display:none}
+.hl-sss summary:focus-visible{outline:3px solid var(--k);outline-offset:2px;border-radius:6px}
+.hl-sss summary i{flex:none;width:32px;height:32px;border-radius:50%;background:var(--buz);position:relative}
+.hl-sss summary i::before,.hl-sss summary i::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:2px;background:var(--kk);transform:translate(-50%,-50%)}
+.hl-sss summary i::after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .2s}
+.hl-sss details[open] summary i::after{transform:translate(-50%,-50%) rotate(0)}
+.hl-sss details p{margin:0;padding:0 4px 20px;font-size:17px;line-height:1.6;color:#3a4a66;max-width:760px}
+.hl-sss .hl-not{margin:26px 0 0;font-size:16px;color:#5f6b76}
+.hl-sss .hl-not a{color:var(--k);font-weight:700;text-decoration:none;display:inline-block;padding:12px 0;margin:-12px 0}
+.hl-sss .hl-not a:hover{text-decoration:underline}
+@media(max-width:560px){.hl-sss{padding:48px 16px 56px}.hl-sss h2{font-size:34px;margin-bottom:20px}.hl-sss summary{font-size:17px}.hl-sss details p{font-size:16px}}
+@media(prefers-reduced-motion:reduce){.hl-sss summary i::after{transition:none}}
+</style>
+<div class="hl-ic">
+  <span class="hl-etiket">FAQ</span>
+  <h2 id="hl-sss-b">Frequently asked questions</h2>
+    <details class="hl-s"><summary><span>What is the difference between a roll wet towel and a wet wipe?</span><i aria-hidden="true"></i></summary><p>A roll wet towel (also called a rolled refreshing towel) is a large 60 g/m² nonwoven towel that unfolds to 25×25 cm up to 30×35 cm; a big towel from a small pack. A wet wipe is a smaller 16×18 cm wipe from a 7×12 cm pack.</p></details>
+    <details class="hl-s"><summary><span>What is an Oshibori?</span><i aria-hidden="true"></i></summary><p>An Oshibori is a 22.5×24.5 cm towel made of 100% cotton with a real terry texture. It is single-use and individually wrapped, and is served to guests as a hot towel or a cold towel.</p></details>
+    <details class="hl-s"><summary><span>What does a towel warmer do?</span><i aria-hidden="true"></i></summary><p>The BM41 towel warmer keeps 60–70 packed wet towels and Oshibori at a constant 80°C, still in their packs. Without a warmer, the packs heat up in a microwave in about 10 seconds at around 100°C.</p></details>
+    <details class="hl-s"><summary><span>Can the towels be served hot or cold?</span><i aria-hidden="true"></i></summary><p>Yes. Roll wet towels, folded wet towels and Oshibori stay ready as hot towels at 80°C in the warmer, or as cold towels at +4°C in the fridge. Hot service is not recommended for wet wipes.</p></details>
+    <details class="hl-s"><summary><span>What is the minimum order for custom-printed wet towels, wet wipes and Oshibori?</span><i aria-hidden="true"></i></summary><p>The minimum order is 1 pallet (36 cartons) per product: 14,400 roll wet towels (25×30 cm), 22,500 folded wet towels, 36,000 wet wipes or 9,000 Oshibori. Products can be mixed on a pallet.</p></details>
+    <details class="hl-s"><summary><span>How do I get a price?</span><i aria-hidden="true"></i></summary><p>Send us your logo on WhatsApp or by e-mail and tell us the product and quantity; we will send you your package design and a quote. No sign-up, no obligation.</p></details>
+    <details class="hl-s"><summary><span>How quickly will I see my package design?</span><i aria-hidden="true"></i></summary><p>We prepare your package design with your logo within 2 hours, free of charge. Revisions are free until you approve, and we never print before you approve.</p></details>
+    <details class="hl-s"><summary><span>How long do production and delivery take?</span><i aria-hidden="true"></i></summary><p>About 25 days after design approval, and about 20 days for repeat orders. International shipping time is not included. Plain products are ready in 5 days.</p></details>
+    <details class="hl-s"><summary><span>Can I get free samples?</span><i aria-hidden="true"></i></summary><p>Yes. Tell us about your business and the products you are interested in. The samples are free and shipped by the next business day; shipping is paid by the customer.</p></details>
+    <details class="hl-s"><summary><span>Do you supply plain products without a logo?</span><i aria-hidden="true"></i></summary><p>Yes. All our products are available in plain white packs, by the pallet (min. 1 pallet, 36 cartons), ready in 5 days, with no plate charge.</p></details>
+    <details class="hl-s"><summary><span>Which fragrances are available?</span><i aria-hidden="true"></i></summary><p>Flambau flower, Lemon, Bodrum Mandarin and Green Tea; our fragrances are IFRA compliant. We create a custom fragrance for your brand from a minimum of 2 pallets. Plain products have a fixed fragrance: Flambau in roll and folded towels, Green Tea in wet wipes and Oshibori.</p></details>
+    <details class="hl-s"><summary><span>What if I don't have a logo file?</span><i aria-hidden="true"></i></summary><p>Any image of your logo will do: a file, a photo or a screenshot. Send it on WhatsApp or to info@hijyenlab.com.</p></details>
+    <details class="hl-s"><summary><span>Which certificates do you have?</span><i aria-hidden="true"></i></summary><p>Our production is certified to ISO 9001, ISO 14001, ISO 22000 and ISO 45001, with GMP and CE compliance. Our fragrances are IFRA certified and our safety data sheets (MSDS) are available. We export to many countries.</p></details>
+  <p class="hl-not">Can&#x27;t find your answer? <a href="https://wa.me/905425699869?text=Hello%2C%20I%20would%20like%20some%20information." target="_blank" rel="noopener">Ask us on WhatsApp →</a></p>
+</div>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "en", "mainEntity": [{"@type": "Question", "name": "What is the difference between a roll wet towel and a wet wipe?", "acceptedAnswer": {"@type": "Answer", "text": "A roll wet towel (also called a rolled refreshing towel) is a large 60 g/m² nonwoven towel that unfolds to 25×25 cm up to 30×35 cm; a big towel from a small pack. A wet wipe is a smaller 16×18 cm wipe from a 7×12 cm pack."}}, {"@type": "Question", "name": "What is an Oshibori?", "acceptedAnswer": {"@type": "Answer", "text": "An Oshibori is a 22.5×24.5 cm towel made of 100% cotton with a real terry texture. It is single-use and individually wrapped, and is served to guests as a hot towel or a cold towel."}}, {"@type": "Question", "name": "What does a towel warmer do?", "acceptedAnswer": {"@type": "Answer", "text": "The BM41 towel warmer keeps 60–70 packed wet towels and Oshibori at a constant 80°C, still in their packs. Without a warmer, the packs heat up in a microwave in about 10 seconds at around 100°C."}}, {"@type": "Question", "name": "Can the towels be served hot or cold?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Roll wet towels, folded wet towels and Oshibori stay ready as hot towels at 80°C in the warmer, or as cold towels at +4°C in the fridge. Hot service is not recommended for wet wipes."}}, {"@type": "Question", "name": "What is the minimum order for custom-printed wet towels, wet wipes and Oshibori?", "acceptedAnswer": {"@type": "Answer", "text": "The minimum order is 1 pallet (36 cartons) per product: 14,400 roll wet towels (25×30 cm), 22,500 folded wet towels, 36,000 wet wipes or 9,000 Oshibori. Products can be mixed on a pallet."}}, {"@type": "Question", "name": "How do I get a price?", "acceptedAnswer": {"@type": "Answer", "text": "Send us your logo on WhatsApp or by e-mail and tell us the product and quantity; we will send you your package design and a quote. No sign-up, no obligation."}}, {"@type": "Question", "name": "How quickly will I see my package design?", "acceptedAnswer": {"@type": "Answer", "text": "We prepare your package design with your logo within 2 hours, free of charge. Revisions are free until you approve, and we never print before you approve."}}, {"@type": "Question", "name": "How long do production and delivery take?", "acceptedAnswer": {"@type": "Answer", "text": "About 25 days after design approval, and about 20 days for repeat orders. International shipping time is not included. Plain products are ready in 5 days."}}, {"@type": "Question", "name": "Can I get free samples?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Tell us about your business and the products you are interested in. The samples are free and shipped by the next business day; shipping is paid by the customer."}}, {"@type": "Question", "name": "Do you supply plain products without a logo?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. All our products are available in plain white packs, by the pallet (min. 1 pallet, 36 cartons), ready in 5 days, with no plate charge."}}, {"@type": "Question", "name": "Which fragrances are available?", "acceptedAnswer": {"@type": "Answer", "text": "Flambau flower, Lemon, Bodrum Mandarin and Green Tea; our fragrances are IFRA compliant. We create a custom fragrance for your brand from a minimum of 2 pallets. Plain products have a fixed fragrance: Flambau in roll and folded towels, Green Tea in wet wipes and Oshibori."}}, {"@type": "Question", "name": "What if I don't have a logo file?", "acceptedAnswer": {"@type": "Answer", "text": "Any image of your logo will do: a file, a photo or a screenshot. Send it on WhatsApp or to info@hijyenlab.com."}}, {"@type": "Question", "name": "Which certificates do you have?", "acceptedAnswer": {"@type": "Answer", "text": "Our production is certified to ISO 9001, ISO 14001, ISO 22000 and ISO 45001, with GMP and CE compliance. Our fragrances are IFRA certified and our safety data sheets (MSDS) are available. We export to many countries."}}]}</script>
+</section>
+
+<!-- HijyenLab · Contact and footer (EN) (görseller: teslim paketindeki gorseller/ klasörü https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/hl-gorsel/ adresine yüklenir; küçük olanlar dosyanın içindedir) -->
+<section class="hl-il hl-ilb" id="contact" aria-labelledby="hl-ilb-b"><style>.hl-il{--lac:#1638c4;--koyu:#0b2286;--yesil:#c9f0ff;font-family:Blinker,Helvetica,Arial,sans-serif;color:#2c3640;position:relative;z-index:2}
+.hl-il *{box-sizing:border-box}
+.hl-il .hl-ic{max-width:1180px;margin:0 auto}
+.hl-il .hl-etiket{display:inline-block;background:var(--yesil);color:#0b2286;font-weight:700;font-size:15px;border-radius:999px;padding:5px 14px;margin-bottom:14px}
+.hl-il h2{font-family:Blinker,Helvetica,Arial,sans-serif;font-size:46px;line-height:1.05;font-weight:700;color:var(--lac);margin:0 0 12px}
+.hl-il .hl-giris{font-size:20px;line-height:1.5;margin:0}
+.hl-il svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.hl-il svg.dolu{fill:currentColor;stroke:none}
+.hl-il .hl-form{display:grid;gap:14px}
+.hl-il .hl-iki{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.hl-il .hl-form label{display:grid;gap:6px;font-size:15px;font-weight:600;color:#3d4a57}
+.hl-il .hl-form input,.hl-il .hl-form select,.hl-il .hl-form textarea{font:16px Blinker,Helvetica,Arial,sans-serif;border:1.5px solid #d9e1f8;border-radius:12px;padding:12px 14px;background:#fff;color:#2c3640;width:100%}
+.hl-il .hl-form input:focus,.hl-il .hl-form select:focus,.hl-il .hl-form textarea:focus{outline:none;border-color:var(--lac);box-shadow:0 0 0 3px rgba(22,56,196,.12)}
+.hl-il .hl-form .hl-onay{display:flex;align-items:center;gap:10px;font-weight:400}
+.hl-il .hl-form .hl-onay input{width:18px;height:18px;padding:0}
+.hl-il .hl-form .hl-onay a{color:var(--lac)}
+.hl-il .hl-form button{justify-self:start;background:var(--lac);color:#fff;border:0;border-radius:999px;padding:14px 34px;font:700 18px Blinker,Helvetica,Arial,sans-serif;cursor:pointer}
+.hl-il .hl-form button:hover{background:var(--koyu)}
+.hl-il .hl-cip{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.hl-il .hl-cip legend{font-size:15px;font-weight:600;color:#3d4a57;margin-bottom:6px;padding:0}
+.hl-il .hl-cip label{position:relative;cursor:pointer}
+.hl-il .hl-cip input{position:absolute;opacity:0;width:1px;height:1px}
+.hl-il .hl-cip span{display:inline-block;border:1.5px solid #d9e1f8;background:#fff;border-radius:999px;padding:8px 14px;font-size:15px;font-weight:600;color:#3d4a57}
+.hl-il .hl-cip input:checked+span{background:var(--lac);border-color:var(--lac);color:#fff}
+.hl-il .hl-cip input:focus-visible+span{outline:2px solid var(--lac);outline-offset:2px}
+.hl-il .hl-daha summary{cursor:pointer;font-size:15px;font-weight:700;color:var(--lac);margin-bottom:10px}
+.hl-il .hl-daha[open] summary{margin-bottom:12px}
+.hl-il .hl-daha>.hl-iki,.hl-il .hl-daha>label{margin-bottom:14px}
+/* Temanın (The7) alt bilgisi yalnızca bu bölümün bulunduğu sayfada (ana sayfa) gizlenir; diğer sayfalarda kalır */
+#footer{display:none!important}
+.hl-il .hl-form-yeri .wpforms-container{margin:0!important}
+.hl-il .hl-form-yeri .wpforms-field{padding:0 0 14px!important}
+.hl-il .hl-form-yeri .wpforms-field-label{font:600 15px Blinker,Helvetica,Arial,sans-serif!important;color:#3d4a57!important;margin-bottom:6px!important}
+.hl-il .hl-form-yeri input[type=text],.hl-il .hl-form-yeri input[type=email],.hl-il .hl-form-yeri input[type=tel],.hl-il .hl-form-yeri select,.hl-il .hl-form-yeri textarea{font:16px Blinker,Helvetica,Arial,sans-serif!important;border:1.5px solid #d9e1f8!important;border-radius:12px!important;padding:12px 14px!important;background:#fff!important;color:#2c3640!important;width:100%!important;max-width:none!important;height:auto!important;box-shadow:none!important}
+.hl-il .hl-form-yeri input:focus,.hl-il .hl-form-yeri select:focus,.hl-il .hl-form-yeri textarea:focus{outline:none!important;border-color:var(--lac)!important;box-shadow:0 0 0 3px rgba(22,56,196,.12)!important}
+.hl-il .hl-form-yeri .wpforms-field-checkbox label,.hl-il .hl-form-yeri .wpforms-field-gdpr-checkbox label{font-weight:400!important}
+.hl-il .hl-form-yeri .wpforms-submit{background:var(--lac)!important;color:#fff!important;border:0!important;border-radius:999px!important;padding:14px 34px!important;font:700 18px Blinker,Helvetica,Arial,sans-serif!important;height:auto!important}
+.hl-il .hl-form-yeri .wpforms-submit:hover{background:var(--koyu)!important}
+.hl-il .hl-kanal{display:flex;align-items:center;gap:14px;text-decoration:none;color:inherit}
+.hl-il .hl-kanal .hl-i{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;flex:none}
+.hl-il .hl-kanal small{display:block;font-size:14px;opacity:.75}
+.hl-il .hl-kanal b{display:block;font-size:19px}
+.hl-il .hl-alt{background:#0b2286;color:#d9e1f8;padding:48px 20px 0}
+.hl-il .hl-alt-ic{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:30px;padding-bottom:30px}
+.hl-il .hl-alt-k{display:flex;flex-direction:column;gap:8px;font-size:16px}
+.hl-il .hl-alt-k b{color:#fff;font-size:17px;margin-bottom:4px}
+.hl-il .hl-alt-k a{color:#d9e1f8;text-decoration:none}.hl-il .hl-alt-k a:hover{color:#fff}
+.hl-il .hl-alt-k p{margin:0;line-height:1.5}
+.hl-il .hl-alt-k img{width:140px;height:auto;margin-bottom:6px}
+.hl-il .hl-unvan{font-size:14px;opacity:.8}
+.hl-il .hl-alt-sat{max-width:1180px;margin:0 auto;border-top:1px solid rgba(255,255,255,.14);padding:16px 0 20px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px}
+.hl-il .hl-alt-sat a{color:#d9e1f8}
+@media(max-width:860px){.hl-il .hl-alt-ic{grid-template-columns:1fr 1fr}.hl-il .hl-alt-ic>.hl-alt-k:first-child{grid-column:1/-1}}
+@media(max-width:560px){.hl-il h2{font-size:34px}.hl-il .hl-giris{font-size:18px}.hl-il .hl-iki{grid-template-columns:1fr}.hl-il .hl-alt-ic{grid-template-columns:1fr}}
+
+.hl-ilb .hl-ust{background:#fff;padding:76px 20px 80px}
+.hl-ilb .hl-bas{text-align:center;max-width:700px;margin:0 auto 34px}
+.hl-ilb .hl-kartlar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-bottom:40px}
+.hl-ilb .hl-kartlar .hl-kanal{background:#f4f8ff;border-radius:22px;padding:24px;flex-direction:column;align-items:flex-start;gap:12px;transition:transform .2s}
+.hl-ilb .hl-kartlar .hl-kanal:hover{transform:translateY(-3px)}
+.hl-ilb .hl-kartlar .hl-i{background:#fff;color:var(--lac);box-shadow:0 6px 16px rgba(22,56,196,.10)}
+.hl-ilb .hl-kartlar .wa-kart{background:#e9fbef}.hl-ilb .hl-kartlar .wa-kart .hl-i{background:#25d366;color:#fff}
+.hl-ilb .hl-kartlar .tel-kart{background:#f4f8ff}.hl-ilb .hl-kartlar .tel-kart .hl-i{background:#1638c4;color:#fff}
+.hl-ilb .hl-kartlar .ep-kart{background:#fdeeee}.hl-ilb .hl-kartlar .ep-kart .hl-i{background:#d9443b;color:#fff}
+.hl-ilb .hl-kartlar em{font-style:normal;font-size:14px;color:#17803f;font-weight:700}
+.hl-ilb .hl-kurumsal{margin-top:-14px!important}
+.hl-ilb .hl-tekrar{margin:-22px 0 36px;font-size:16px;text-align:center}
+.hl-ilb .hl-tekrar a{color:#17803f;font-weight:700;text-decoration:none}
+.hl-ilb .hl-tekrar a:hover{text-decoration:underline}
+.hl-ilb .hl-alt2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:40px;align-items:start;background:#f4f8ff;border-radius:26px;padding:36px}
+.hl-ilb .hl-alt2 h3{font-family:Blinker,Helvetica,Arial,sans-serif;font-size:28px;color:var(--lac);margin:0 0 10px}
+.hl-ilb .hl-alt2 p{margin:0 0 18px;font-size:17px;line-height:1.5}
+.hl-ilb .hl-alt2 .hl-kanal .hl-i{background:#fff;color:var(--lac)}
+@media(max-width:900px){.hl-ilb .hl-kartlar{grid-template-columns:minmax(0,1fr)}.hl-ilb .hl-alt2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.hl-ilb .hl-ust{padding:48px 16px 56px}.hl-ilb .hl-alt2{padding:22px}.hl-ilb .hl-kartlar{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:28px}.hl-ilb .hl-kartlar .hl-kanal{padding:14px 6px;align-items:center;text-align:center;gap:8px;border-radius:16px}.hl-ilb .hl-kartlar .hl-kanal b,.hl-ilb .hl-kartlar em{display:none}.hl-ilb .hl-kartlar .hl-kanal small{font-size:14px;opacity:1;font-weight:700}.hl-ilb .hl-alt2>div>.hl-kanal{display:none}.hl-ilb .hl-tekrar{margin:-12px 0 26px;font-size:15px}}
+.hl-ilb .hl-sosyal{display:flex;align-items:center;justify-content:center;gap:10px 14px;flex-wrap:wrap;margin:-16px 0 36px;font-size:16px;color:#5f6b76}.hl-ilb .hl-sosyal a{display:inline-flex;align-items:center;gap:7px;padding:7px 14px 7px 10px;border:1px solid #dee5f9;border-radius:999px;color:#0b2286;text-decoration:none;transition:border-color .2s,color .2s}.hl-ilb .hl-sosyal svg{width:20px;height:20px}.hl-ilb .hl-sosyal b{font-size:15px}.hl-ilb .hl-sosyal a.ig:hover{color:#d62976;border-color:#d62976}.hl-ilb .hl-sosyal a.x:hover{color:#000;border-color:#000}@media(max-width:560px){.hl-ilb .hl-sosyal{margin:-10px 0 26px;font-size:14.5px}.hl-ilb .hl-sosyal>span{flex-basis:100%;text-align:center}}.hl-il .hl-alt-sos{display:flex;gap:10px;margin-top:6px}.hl-il .hl-alt-sos a{width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.25);display:grid;place-items:center;color:#d9e1f8}.hl-il .hl-alt-sos a:hover{color:#fff;border-color:#fff}.hl-il .hl-alt-sos svg{width:18px;height:18px}
+.hl-ilb .hl-tekrar a{display:inline-block;padding:12px 0;margin:-12px 0}.hl-il .hl-alt-sat a{display:inline-block;padding:12px 0;margin:-12px 0}.hl-il .hl-alt-sos a{width:44px;height:44px}@media(max-width:560px){.hl-il .hl-alt{padding:32px 16px 0}.hl-il .hl-alt-ic{gap:18px;padding-bottom:20px}.hl-il .hl-alt-k{font-size:15px;gap:6px}.hl-il .hl-alt-k img{width:110px;margin-bottom:2px}.hl-il .hl-alt-k b{font-size:16px;margin-bottom:0}.hl-il nav.hl-alt-k{display:grid;grid-template-columns:1fr 1fr;column-gap:14px;row-gap:2px}.hl-il nav.hl-alt-k b{grid-column:1/-1;margin-bottom:4px}.hl-il nav.hl-alt-k a{display:flex;align-items:center;min-height:40px}.hl-il .hl-alt-sat{padding:12px 0 16px;font-size:13.5px}}
+.hl-ilb .hl-kartlar .tel-kart .hl-i{background:#1638c4;color:#fff;border-radius:50%;box-shadow:0 6px 16px rgba(22,56,196,.14)}.hl-ilb .hl-kartlar .tel-kart .hl-i svg{fill:none!important;stroke:currentColor}
+.hl-ilb .hl-kartlar .hl-i{border-radius:50%}
+.hl-alt-sat .hl-alt-l{display:inline-flex;flex-wrap:wrap;gap:4px 18px}.hl-il .hl-form-not{margin:10px 0 0;font-size:15px;font-weight:600;color:#0b2286}</style>
+<div class="hl-ust"><div class="hl-ic">
+  <div class="hl-bas"><span class="hl-etiket">Contact</span><h2 id="hl-ilb-b">Reach us the easy way</h2><p class="hl-giris">Send us your logo and we will prepare a design for your business within 2 hours, free of charge. We speak English and Turkish.</p></div>
+  <div class="hl-kartlar">
+    <a class="hl-kanal wa-kart" href="https://wa.me/905425699869?text=Hello%2C%20I%20would%20like%20some%20information." target="_blank" rel="noopener"><span class="hl-i"><svg viewBox="0 0 24 24" class="dolu"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2a8.2 8.2 0 01-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.2-.4.2-.4.7-1.3a.4.4 0 000-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2 5.2 5.2 0 001.1 2.8 11.9 11.9 0 004.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 001.8-1.3 2.3 2.3 0 00.2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg></span><span><small>WhatsApp</small><b>Message us now</b></span><em>The fastest way</em></a>
+    <a class="hl-kanal ep-kart" href="mailto:info@hijyenlab.com"><span class="hl-i"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><span><small>E-mail</small><b>info@hijyenlab.com</b></span></a>
+  </div>
+  <p class="hl-tekrar">Ordered from us before? <a href="https://wa.me/905425699869?text=Hello%2C%20we%20have%20ordered%20before%20and%20would%20like%20to%20reorder%20with%20the%20same%20design.%20Company%3A%20" target="_blank" rel="noopener">Message us on WhatsApp to reorder →</a></p>
+  <p class="hl-tekrar hl-kurumsal">Need a formal offer? <a href="https://wa.me/905425699869?text=Hello%2C%20I%20would%20like%20a%20written%20quote.%20Company%3A%20%20%7C%20Country%3A%20" target="_blank" rel="noopener">Request a written quote on WhatsApp →</a></p>
+  <p class="hl-sosyal"><span>Follow us</span><a class="ig" href="https://www.instagram.com/hijyenlab/" target="_blank" rel="noopener" aria-label="HijyenLab on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3" fill="currentColor"/></svg><b>@hijyenlab</b></a><a class="x" href="https://x.com/hijyenlab" target="_blank" rel="noopener" aria-label="HijyenLab on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.8 3h3.1l-6.8 7.8L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg><b>@hijyenlab</b></a></p>
+  <div class="hl-alt2"><div><h3>Or fill in the form</h3><p>Tell us about your business and the product you need, and we will get back to you.</p><div class="hl-kanal"><span class="hl-i"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span><small>Address</small><b>Talatpaşa Cad. No:5, Levent, Istanbul, Türkiye</b></span></div></div><div class="hl-form-yeri">
+      <div class="hl-form-yeri">
+      <!-- Form: gönderilince ziyaretçinin WhatsApp'ı dolu mesajla açılır (sunucu/eklenti gerekmez). -->
+      <form class="hl-form" novalidate>
+        <div class="hl-iki"><label>Full name *<input type="text" autocomplete="name" required></label><label>Phone *<input type="tel" autocomplete="tel" required></label></div>
+        <fieldset class="hl-cip"><legend>Business type</legend><label><input type="radio" name="hl-tip"><span>Hotel</span></label><label><input type="radio" name="hl-tip"><span>Restaurant / café</span></label><label><input type="radio" name="hl-tip"><span>Company</span></label><label><input type="radio" name="hl-tip"><span>Public institution</span></label><label><input type="radio" name="hl-tip"><span>Other</span></label></fieldset>
+        <label>Product of interest<select class="hl-urun-sec"><option>Choose</option><option>Roll wet towel</option><option>Folded wet towel</option><option>Wet wipe</option><option>Oshibori</option><option>Towel warmer</option><option>Plain products</option><option>Free samples</option></select></label>
+        <details class="hl-daha"><summary>Add more details (optional)</summary><div class="hl-iki"><label>Business name<input type="text" autocomplete="organization"></label><label>E-mail<input type="email" autocomplete="email"></label></div><label>Your message<textarea rows="3"></textarea></label></details>
+        <label class="hl-onay"><input type="checkbox" required> <span>I have read the <a href="#gizlilik" data-hl-gizlilik>privacy notice</a>. *</span></label>
+        <button type="submit">Contact me</button>
+        <span class="hl-wa-bas" hidden>Hello, could you call me?</span>
+        <p class="hl-form-not" role="status" hidden>WhatsApp is opening; just send the message.</p>
+      </form>
+      <script>
+      /* İletişim formu → WhatsApp: alan adları görünen etiketlerden alınır (her dilde çalışır) */
+      (function(){var f=document.currentScript&&document.currentScript.previousElementSibling;if(!f||!f.classList.contains('hl-form'))f=document.querySelector('.hl-il .hl-form');if(!f)return;
+      function ad(el){var l=el.closest('label');if(!l)return '';for(var i=0;i<l.childNodes.length;i++){var n=l.childNodes[i];if(n.nodeType===3&&n.textContent.trim())return n.textContent.replace('*','').trim();}return '';}
+      f.addEventListener('submit',function(e){e.preventDefault();if(!f.reportValidity())return;var sat=[f.querySelector('.hl-wa-bas').textContent.trim()];
+      f.querySelectorAll('input[type=text],input[type=tel],input[type=email],select,textarea').forEach(function(el){var v=el.value.trim();if(el.tagName==='SELECT'&&el.selectedIndex===0)v='';if(v)sat.push((el.tagName==='TEXTAREA'?ad(el)||'':ad(el))+': '+v);});
+      var r=f.querySelector('input[name=hl-tip]:checked');if(r){var lg=f.querySelector('.hl-cip legend');sat.push((lg?lg.textContent.trim():'')+': '+r.parentNode.textContent.trim());}
+      var u='https://wa.me/905425699869'+'?te'+'xt='+encodeURIComponent(sat.join('\n'));window.dataLayer=window.dataLayer||[];(function(){window.dataLayer.push(arguments);})('event','hl_form',{dil:document.documentElement.lang||''});window.dataLayer.push({event:'hl_form'});
+      var n=f.querySelector('.hl-form-not');if(n)n.hidden=false;window.open(u,'_blank','noopener');});})();
+      </script>
+      </div></div></div>
+</div></div>
+<footer class="hl-alt"><div class="hl-alt-ic">
+  <div class="hl-alt-k"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB3aWR0aD0iODA0IiBoZWlnaHQ9IjMwOSIgdmlld0JveD0iMTM4IDM4NiA4MDQgMzA5Ij4KPHBhdGggZmlsbC1ydWxlPSJub256ZXJvIiBmaWxsPSIjZmZmZmZmIiBmaWxsLW9wYWNpdHk9IjEiIHN0cm9rZS13aWR0aD0iMSIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLW9wYWNpdHk9IjEiIHN0cm9rZS1taXRlcmxpbWl0PSIxMCIgZD0iTSAwLjAwMDk2MjUgMC4wMDEwMTg3NSBMIDAuMDAwOTYyNSAtNy42MjAwNzUgTCAtMzYuNTc3MTYyIC03LjYyMDA3NSBMIC0zNi41NzcxNjIgNTIuMTAyNTgxIEwgLTI4LjQ3OTUwNiA1Mi4xMDI1ODEgTCAtMjguNDc5NTA2IDAuMDAxMDE4NzUgWiBNIDAuMDAwOTYyNSAwLjAwMTAxODc1ICIgdHJhbnNmb3JtPSJtYXRyaXgoMSwgMCwgMCwgLTEsIDUwNS42NjMxLCA2ODQuNDg5MykiLz4KPHBhdGggZmlsbC1ydWxlPSJub256ZXJvIiBmaWxsPSIjZmZmZmZmIiBmaWxsLW9wYWNpdHk9IjEiIGQ9Ik0gNTM1LjU3MDMxMiA2MzkuODE2NDA2IEMgNTM0LjkzNzUgNjQyLjAzOTA2MiA1MzQuMTkxNDA2IDY0NC4zODY3MTkgNTMzLjMzMjAzMSA2NDYuODYzMjgxIEMgNTMyLjQ3NjU2MiA2NDkuMzM5ODQ0IDUzMS42MDE1NjIgNjUxLjgyMDMxMiA1MzAuNzE0ODQ0IDY1NC4yOTI5NjkgTCA1MjQuNjE3MTg4IDY3MC41ODIwMzEgTCA1NDYuNjIxMDk0IDY3MC41ODIwMzEgTCA1NDAuNTIzNDM4IDY1NC4yOTI5NjkgQyA1MzkuMjUzOTA2IDY1MC44MDA3ODEgNTM4LjI1MzkwNiA2NDcuOTc2NTYyIDUzNy41MjM0MzggNjQ1LjgxNjQwNiBDIDUzNi43OTI5NjkgNjQzLjY2MDE1NiA1MzYuMTQ0NTMxIDY0MS42NjAxNTYgNTM1LjU3MDMxMiA2MzkuODE2NDA2IE0gNTE2LjUyMzQzOCA2OTIuMTA5Mzc1IEwgNTA3Ljk0OTIxOSA2OTIuMTA5Mzc1IEwgNTMxLjU3MDMxMiA2MzIuMzg2NzE5IEwgNTM5Ljk1MzEyNSA2MzIuMzg2NzE5IEwgNTYzLjI4OTA2MiA2OTIuMTA5Mzc1IEwgNTU0LjcxODc1IDY5Mi4xMDkzNzUgTCA1NDkuMjg1MTU2IDY3Ny43MjY1NjIgTCA1MjEuOTQ5MjE5IDY3Ny43MjY1NjIgWiBNIDUxNi41MjM0MzggNjkyLjEwOTM3NSAiLz4KPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxIiBzdHJva2UtbGluZWNhcD0iYnV0dCIgc3Ryb2tlLWxpbmVqb2luPSJtaXRlciIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utb3BhY2l0eT0iMSIgc3Ryb2tlLW1pdGVybGltaXQ9IjEwIiBkPSJNIC0wLjAwMDQ4NzUgLTAuMDAwMDA2MjUgQyAtMC42MzMzIC0yLjIyMjY2MyAtMS4zNzkzOTQgLTQuNTcwMzE5IC0yLjIzODc2OSAtNy4wNDY4ODEgQyAtMy4wOTQyMzggLTkuNTIzNDQ0IC0zLjk2OTIzOCAtMTIuMDAzOTEzIC00Ljg1NTk1NiAtMTQuNDc2NTY5IEwgLTEwLjk1MzYxMyAtMzAuNzY1NjMxIEwgMTEuMDUwMjk0IC0zMC43NjU2MzEgTCA0Ljk1MjYzNyAtMTQuNDc2NTY5IEMgMy42ODMxMDYgLTEwLjk4NDM4MSAyLjY4MzEwNiAtOC4xNjAxNjMgMS45NTI2MzcgLTYuMDAwMDA2IEMgMS4yMjIxNjkgLTMuODQzNzU2IDAuNTczNzMxIC0xLjg0Mzc1NiAtMC4wMDA0ODc1IC0wLjAwMDAwNjI1IFogTSAtMTkuMDQ3MzYzIC01Mi4yOTI5NzUgTCAtMjcuNjIxNTgxIC01Mi4yOTI5NzUgTCAtNC4wMDA0ODggNy40Mjk2ODEgTCA0LjM4MjMyNSA3LjQyOTY4MSBMIDI3LjcxODI2MiAtNTIuMjkyOTc1IEwgMTkuMTQ3OTUgLTUyLjI5Mjk3NSBMIDEzLjcxNDM1NiAtMzcuOTEwMTYzIEwgLTEzLjYyMTU4MSAtMzcuOTEwMTYzIFogTSAtMTkuMDQ3MzYzIC01Mi4yOTI5NzUgIiB0cmFuc2Zvcm09Im1hdHJpeCgxLCAwLCAwLCAtMSwgNTM1LjU3MDgsIDYzOS44MTY0KSIvPgo8cGF0aCBmaWxsLXJ1bGU9Im5vbnplcm8iIGZpbGw9IiNmZmZmZmYiIGZpbGwtb3BhY2l0eT0iMSIgZD0iTSA2MDYuMDU0Njg4IDY3NC40ODgyODEgQyA2MDYuMDU0Njg4IDY3MC45MzM1OTQgNjA1LjA3NDIxOSA2NjguNDU3MDMxIDYwMy4xMDU0NjkgNjY3LjA1ODU5NCBDIDYwMS4xMzI4MTIgNjY1LjY2NDA2MiA1OTcuNzY5NTMxIDY2NC45NjQ4NDQgNTkzLjAwNzgxMiA2NjQuOTY0ODQ0IEwgNTc5LjEwMTU2MiA2NjQuOTY0ODQ0IEwgNTc5LjEwMTU2MiA2ODQuODcxMDk0IEwgNTkzLjAwNzgxMiA2ODQuODcxMDk0IEMgNTk3Ljc2OTUzMSA2ODQuODcxMDk0IDYwMS4xMzI4MTIgNjg0LjEwOTM3NSA2MDMuMTA1NDY5IDY4Mi41ODU5MzggQyA2MDUuMDc0MjE5IDY4MS4wNTg1OTQgNjA2LjA1NDY4OCA2NzguMzYzMjgxIDYwNi4wNTQ2ODggNjc0LjQ4ODI4MSBNIDYwMy42NzU3ODEgNjQ4LjI5Mjk2OSBDIDYwMy42NzU3ODEgNjQ0Ljk5MjE4OCA2MDIuODc4OTA2IDY0Mi42ODc1IDYwMS4yOTI5NjkgNjQxLjM4NjcxOSBDIDU5OS43MDcwMzEgNjQwLjA4NTkzOCA1OTYuOTQ1MzEyIDYzOS40MzM1OTQgNTkzLjAwNzgxMiA2MzkuNDMzNTk0IEwgNTc5LjEwMTU2MiA2MzkuNDMzNTk0IEwgNTc5LjEwMTU2MiA2NTguMTA1NDY5IEwgNTkzLjAwNzgxMiA2NTguMTA1NDY5IEMgNTk2LjgxNjQwNiA2NTguMTA1NDY5IDU5OS41NDY4NzUgNjU3LjM0Mzc1IDYwMS4xOTkyMTkgNjU1LjgxNjQwNiBDIDYwMi44NDc2NTYgNjU0LjI5Mjk2OSA2MDMuNjc1NzgxIDY1MS43ODkwNjIgNjAzLjY3NTc4MSA2NDguMjkyOTY5IE0gNjEzLjg2NzE4OCA2NzQuOTY0ODQ0IEMgNjEzLjg2NzE4OCA2ODEuMDU4NTk0IDYxMi4yMTQ4NDQgNjg1LjQ0MTQwNiA2MDguOTE0MDYyIDY4OC4xMDkzNzUgQyA2MDUuNjEzMjgxIDY5MC43NzM0MzggNjAwLjMwODU5NCA2OTIuMTA5Mzc1IDU5My4wMDc4MTIgNjkyLjEwOTM3NSBMIDU3MS4wMDM5MDYgNjkyLjEwOTM3NSBMIDU3MS4wMDM5MDYgNjMyLjM4NjcxOSBMIDU5Mi45MTAxNTYgNjMyLjM4NjcxOSBDIDU5OS41MTU2MjUgNjMyLjM4NjcxOSA2MDQuMjE0ODQ0IDYzMy41IDYwNy4wMDc4MTIgNjM1LjcxODc1IEMgNjA5LjgwMDc4MSA2MzcuOTQxNDA2IDYxMS4xOTkyMTkgNjQxLjc1MzkwNiA2MTEuMTk5MjE5IDY0Ny4xNDg0MzggQyA2MTEuMTk5MjE5IDY1MS4wMjM0MzggNjEwLjUxOTUzMSA2NTQuMDA3ODEyIDYwOS4xNTIzNDQgNjU2LjEwNTQ2OSBDIDYwNy43ODUxNTYgNjU4LjE5OTIxOSA2MDUuNDg0Mzc1IDY1OS42Mjg5MDYgNjAyLjI0NjA5NCA2NjAuMzkwNjI1IEMgNjA2LjExNzE4OCA2NjAuODk4NDM4IDYwOS4wMjM0MzggNjYyLjM1OTM3NSA2MTAuOTYwOTM4IDY2NC43NzM0MzggQyA2MTIuODk4NDM4IDY2Ny4xODc1IDYxMy44NjcxODggNjcwLjU4MjAzMSA2MTMuODY3MTg4IDY3NC45NjQ4NDQgIi8+CjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iMSIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLW9wYWNpdHk9IjEiIHN0cm9rZS1taXRlcmxpbWl0PSIxMCIgZD0iTSAtMC4wMDE5MTI1IDAuMDAwMDE4NzUgQyAtMC4wMDE5MTI1IDMuNTU0NzA2IC0wLjk4MjM4MSA2LjAzMTI2OSAtMi45NTExMzEgNy40Mjk3MDYgQyAtNC45MjM3ODcgOC44MjQyMzcgLTguMjg3MDY5IDkuNTIzNDU2IC0xMy4wNDg3ODcgOS41MjM0NTYgTCAtMjYuOTU1MDM3IDkuNTIzNDU2IEwgLTI2Ljk1NTAzNyAtMTAuMzgyNzk0IEwgLTEzLjA0ODc4NyAtMTAuMzgyNzk0IEMgLTguMjg3MDY5IC0xMC4zODI3OTQgLTQuOTIzNzg3IC05LjYyMTA3NSAtMi45NTExMzEgLTguMDk3NjM4IEMgLTAuOTgyMzgxIC02LjU3MDI5NCAtMC4wMDE5MTI1IC0zLjg3NDk4MSAtMC4wMDE5MTI1IDAuMDAwMDE4NzUgWiBNIC0yLjM4MDgxOSAyNi4xOTUzMzEgQyAtMi4zODA4MTkgMjkuNDk2MTEyIC0zLjE3NzY5NCAzMS44MDA4IC00Ljc2MzYzMSAzMy4xMDE1ODEgQyAtNi4zNDk1NjkgMzQuNDAyMzYyIC05LjExMTI4NyAzNS4wNTQ3MDYgLTEzLjA0ODc4NyAzNS4wNTQ3MDYgTCAtMjYuOTU1MDM3IDM1LjA1NDcwNiBMIC0yNi45NTUwMzcgMTYuMzgyODMxIEwgLTEzLjA0ODc4NyAxNi4zODI4MzEgQyAtOS4yNDAxOTQgMTYuMzgyODMxIC02LjUwOTcyNSAxNy4xNDQ1NSAtNC44NTczODEgMTguNjcxODk0IEMgLTMuMjA4OTQ0IDIwLjE5NTMzMSAtMi4zODA4MTkgMjIuNjk5MjM3IC0yLjM4MDgxOSAyNi4xOTUzMzEgWiBNIDcuODEwNTg4IC0wLjQ3NjU0NCBDIDcuODEwNTg4IC02LjU3MDI5NCA2LjE1ODI0NCAtMTAuOTUzMTA2IDIuODU3NDYzIC0xMy42MjEwNzUgQyAtMC40NDMzMTkgLTE2LjI4NTEzOCAtNS43NDgwMDYgLTE3LjYyMTA3NSAtMTMuMDQ4Nzg3IC0xNy42MjEwNzUgTCAtMzUuMDUyNjk0IC0xNy42MjEwNzUgTCAtMzUuMDUyNjk0IDQyLjEwMTU4MSBMIC0xMy4xNDY0NDQgNDIuMTAxNTgxIEMgLTYuNTQwOTc1IDQyLjEwMTU4MSAtMS44NDE3NTYgNDAuOTg4MyAwLjk1MTIxMyAzOC43Njk1NSBDIDMuNzQ0MTgxIDM2LjU0Njg5NCA1LjE0MjYxOSAzMi43MzQzOTQgNS4xNDI2MTkgMjcuMzM5ODYyIEMgNS4xNDI2MTkgMjMuNDY0ODYyIDQuNDYyOTMxIDIwLjQ4MDQ4NyAzLjA5NTc0NCAxOC4zODI4MzEgQyAxLjcyODU1NiAxNi4yODkwODEgLTAuNTcyMjI1IDE0Ljg1OTM5NCAtMy44MTA1MDYgMTQuMDk3Njc1IEMgMC4wNjA1ODc1IDEzLjU4OTg2MiAyLjk2NjgzOCAxMi4xMjg5MjUgNC45MDQzMzggOS43MTQ4NjIgQyA2Ljg0MTgzOCA3LjMwMDggNy44MTA1ODggMy45MDYyNjkgNy44MTA1ODggLTAuNDc2NTQ0IFogTSA3LjgxMDU4OCAtMC40NzY1NDQgIiB0cmFuc2Zvcm09Im1hdHJpeCgxLCAwLCAwLCAtMSwgNjA2LjA1NjYsIDY3NC40ODgzKSIvPgo8cGF0aCBmaWxsLXJ1bGU9Im5vbnplcm8iIGZpbGw9IiNmZmZmZmYiIGZpbGwtb3BhY2l0eT0iMSIgZD0iTSAyODguOTcyNjU2IDUwNS4wMDM5MDYgTCAyNTAuNTc0MjE5IDUwNS4wMDM5MDYgTCAyNTAuNTc0MjE5IDQ1NC43NzczNDQgTCAyMDkuMjc3MzQ0IDQ1NC43NzczNDQgTCAyMDkuMjc3MzQ0IDU5NC43NDYwOTQgTCAyNTAuNTc0MjE5IDU5NC43NDYwOTQgTCAyNTAuNTc0MjE5IDU0Mi41MDc4MTIgTCAyODguOTcyNjU2IDU0Mi41MDc4MTIgTCAyODguOTcyNjU2IDU5NC43NDYwOTQgTCAzMzAuNDk2MDk0IDU5NC43NDYwOTQgTCAzMzAuNDk2MDk0IDQ1NC43NzczNDQgTCAyODguOTcyNjU2IDQ1NC43NzczNDQgWiBNIDI4OC45NzI2NTYgNTA1LjAwMzkwNiAiLz4KPHBhdGggZmlsbC1ydWxlPSJub256ZXJvIiBmaWxsPSIjZmZmZmZmIiBmaWxsLW9wYWNpdHk9IjEiIGQ9Ik0gMjg5LjY2NDA2MiA1OTQuMDU0Njg4IEwgMzI5LjgwNDY4OCA1OTQuMDU0Njg4IEwgMzI5LjgwNDY4OCA0NTUuNDY4NzUgTCAyODkuNjY0MDYyIDQ1NS40Njg3NSBMIDI4OS42NjQwNjIgNTA1LjY5NTMxMiBMIDI0OS44ODI4MTIgNTA1LjY5NTMxMiBMIDI0OS44ODI4MTIgNDU1LjQ2ODc1IEwgMjA5Ljk2ODc1IDQ1NS40Njg3NSBMIDIwOS45Njg3NSA1OTQuMDU0Njg4IEwgMjQ5Ljg4MjgxMiA1OTQuMDU0Njg4IEwgMjQ5Ljg4MjgxMiA1NDEuODIwMzEyIEwgMjg5LjY2NDA2MiA1NDEuODIwMzEyIFogTSAzMzEuMTg3NSA1OTUuNDM3NSBMIDI4OC4yODEyNSA1OTUuNDM3NSBMIDI4OC4yODEyNSA1NDMuMTk5MjE5IEwgMjUxLjI2NTYyNSA1NDMuMTk5MjE5IEwgMjUxLjI2NTYyNSA1OTUuNDM3NSBMIDIwOC41ODU5MzggNTk1LjQzNzUgTCAyMDguNTg1OTM4IDQ1NC4wODU5MzggTCAyNTEuMjY1NjI1IDQ1NC4wODU5MzggTCAyNTEuMjY1NjI1IDUwNC4zMTI1IEwgMjg4LjI4MTI1IDUwNC4zMTI1IEwgMjg4LjI4MTI1IDQ1NC4wODU5MzggTCAzMzEuMTg3NSA0NTQuMDg1OTM4IFogTSAzMzEuMTg3NSA1OTUuNDM3NSAiLz4KPHBhdGggZmlsbC1ydWxlPSJub256ZXJvIiBmaWxsPSIjZmZmZmZmIiBmaWxsLW9wYWNpdHk9IjEiIGQ9Ik0gMzQ3LjkwNjI1IDQ4Ni43NTc4MTIgTCAzODkuMjAzMTI1IDQ4Ni43NTc4MTIgTCAzODkuMjAzMTI1IDQ1NC43NzczNDQgTCAzNDcuOTA2MjUgNDU0Ljc3NzM0NCBaIE0gMzQ3LjkwNjI1IDQ4Ni43NTc4MTIgIi8+CjxwYXRoIGZpbGwtcnVsZT0ibm9uemVybyIgZmlsbD0iI2ZmZmZmZiIgZmlsbC1vcGFjaXR5PSIxIiBkPSJNIDM0OC41OTc2NTYgNDg2LjA2NjQwNiBMIDM4OC41MTE3MTkgNDg2LjA2NjQwNiBMIDM4OC41MTE3MTkgNDU1LjQ2ODc1IEwgMzQ4LjU5NzY1NiA0NTUuNDY4NzUgWiBNIDM4OS44OTQ1MzEgNDg3LjQ0OTIxOSBMIDM0Ny4yMTQ4NDQgNDg3LjQ0OTIxOSBMIDM0Ny4yMTQ4NDQgNDU0LjA4NTkzOCBMIDM4OS44OTQ1MzEgNDU0LjA4NTkzOCBaIE0gMzg5Ljg5NDUzMSA0ODcuNDQ5MjE5ICIvPgo8cGF0aCBmaWxsLXJ1bGU9Im5vbnplcm8iIGZpbGw9IiNmZmZmZmYiIGZpbGwtb3BhY2l0eT0iMSIgZD0iTSAzNDcuOTA2MjUgNTk0Ljc0NjA5NCBMIDM4OS4yMDMxMjUgNTk0Ljc0NjA5NCBMIDM4OS4yMDMxMjUgNDkyLjg0Mzc1IEwgMzQ3LjkwNjI1IDQ5Mi44NDM3NSBaIE0gMzQ3LjkwNjI1IDU5NC43NDYwOTQgIi8+CjxwYXRoIGZpbGwtcnVsZT0ibm9uemVybyIgZmlsbD0iI2ZmZmZmZiIgZmlsbC1vcGFjaXR5PSIxIiBkPSJNIDM0OC41OTc2NTYgNTk0LjA1NDY4OCBMIDM4OC41MTE3MTkgNTk0LjA1NDY4OCBMIDM4OC41MTE3MTkgNDkzLjUzNTE1NiBMIDM0OC41OTc2NTYgNDkzLjUzNTE1NiBaIE0gMzg5Ljg5NDUzMSA1OTUuNDM3NSBMIDM0Ny4yMTQ4NDQgNTk1LjQzNzUgTCAzNDcuMjE0ODQ0IDQ5Mi4xNTIzNDQgTCAzODkuODk0NTMxIDQ5Mi4xNTIzNDQgWiBNIDM4OS44OTQ1MzEgNTk1LjQzNzUgIi8+CjxwYXRoIGZpbGwtcnVsZT0ibm9uemVybyIgZmlsbD0iI2ZmZmZmZiIgZmlsbC1vcGFjaXR5PSIxIiBkPSJNIDQ4Mi4yOTI5NjkgNTQyLjA2MjUgTCA0ODIuMjkyOTY5IDQ1NC43NzczNDQgTCA0NDAuOTkyMTg4IDQ1NC43NzczNDQgTCA0NDAuOTkyMTg4IDUzOC45Mzc1IEMgNDQwLjk5MjE4OCA1NDYuNjc1NzgxIDQzOS41NzgxMjUgNTUxLjg0NzY1NiA0MzYuNzUgNTU0LjQ1MzEyNSBDIDQzMy45MjE4NzUgNTU3LjA1ODU5NCA0MjguMTE3MTg4IDU1OC4zNTkzNzUgNDE5LjMzOTg0NCA1NTguMzU5Mzc1IEMgNDE1LjE2Nzk2OSA1NTguMzU5Mzc1IDQxMS41OTc2NTYgNTU4LjI1IDQwOC42MjUgNTU4LjAyMzQzOCBDIDQwNS42NDQ1MzEgNTU3LjgwMDc4MSA0MDIuOTY0ODQ0IDU1Ny40NjQ4NDQgNDAwLjU4NTkzOCA1NTcuMDE5NTMxIEwgNDAwLjU4NTkzOCA1OTQuOTY4NzUgQyA0MDQuOTAyMzQ0IDU5NS44NjMyODEgNDA5LjAzMTI1IDU5Ni40NTcwMzEgNDEyLjk3NjU2MiA1OTYuNzU3ODEyIEMgNDE2LjkxNzk2OSA1OTcuMDU0Njg4IDQyMS4xMjUgNTk3LjIwMzEyNSA0MjUuNTg5ODQ0IDU5Ny4yMDMxMjUgQyA0NDYuMTI1IDU5Ny4yMDMxMjUgNDYwLjcxMDkzOCA1OTIuOTYwOTM4IDQ2OS4zNDM3NSA1ODQuNDc2NTYyIEMgNDc3Ljk3MjY1NiA1NzUuOTk2MDk0IDQ4Mi4yOTI5NjkgNTYxLjg1OTM3NSA0ODIuMjkyOTY5IDU0Mi4wNjI1ICIvPgo8cGF0aCBmaWxsLXJ1bGU9Im5vbnplcm8iIGZpbGw9IiNmZmZmZmYiIGZpbGwtb3BhY2l0eT0iMSIgZD0iTSA0MDEuMjc3MzQ0IDU5NC40MDYyNSBDIDQwNS4zMjgxMjUgNTk1LjIyMjY1NiA0MDkuMjgxMjUgNTk1Ljc4MTI1IDQxMy4wMjczNDQgNTk2LjA2NjQwNiBDIDQxNi45NDUzMTIgNTk2LjM2MzI4MSA0MjEuMTcxODc1IDU5Ni41MTE3MTkgNDI1LjU4OTg0NCA1OTYuNTExNzE5IEMgNDQ1Ljg0Mzc1IDU5Ni41MTE3MTkgNDYwLjM5ODQzOCA1OTIuMjk2ODc1IDQ2OC44NTkzNzUgNTgzLjk4NDM3NSBDIDQ3Ny4zMTI1IDU3NS42NzU3ODEgNDgxLjYwMTU2MiA1NjEuNTcwMzEyIDQ4MS42MDE1NjIgNTQyLjA2MjUgTCA0ODEuNjAxNTYyIDQ1NS40Njg3NSBMIDQ0MS42ODM1OTQgNDU1LjQ2ODc1IEwgNDQxLjY4MzU5NCA1MzguOTM3NSBDIDQ0MS42ODM1OTQgNTQ2Ljk1MzEyNSA0NDAuMjIyNjU2IDU1Mi4xOTE0MDYgNDM3LjIxODc1IDU1NC45NjA5MzggQyA0MzQuMjM0Mzc1IDU1Ny43MTQ4NDQgNDI4LjM4MjgxMiA1NTkuMDUwNzgxIDQxOS4zMzk4NDQgNTU5LjA1MDc4MSBDIDQxNS4xNjAxNTYgNTU5LjA1MDc4MSA0MTEuNTM5MDYyIDU1OC45Mzc1IDQwOC41NzAzMTIgNTU4LjcxNDg0NCBDIDQwNS45MTc5NjkgNTU4LjUxNTYyNSA0MDMuNDY4NzUgNTU4LjIyMjY1NiA0MDEuMjc3MzQ0IDU1Ny44NDc2NTYgWiBNIDQyNS41ODk4NDQgNTk3Ljg5NDUzMSBDIDQyMS4xMzY3MTkgNTk3Ljg5NDUzMSA0MTYuODc1IDU5Ny43NDIxODggNDEyLjkyMTg3NSA1OTcuNDQ1MzEyIEMgNDA4Ljk0OTIxOSA1OTcuMTQ0NTMxIDQwNC43NSA1OTYuNTM5MDYyIDQwMC40NDUzMTIgNTk1LjY0ODQzOCBMIDM5OS44OTQ1MzEgNTk1LjUzNTE1NiBMIDM5OS44OTQ1MzEgNTU2LjE4NzUgTCA0MDAuNzE0ODQ0IDU1Ni4zMzk4NDQgQyA0MDMuMDU0Njg4IDU1Ni43ODEyNSA0MDUuNzM0Mzc1IDU1Ny4xMTMyODEgNDA4LjY3NTc4MSA1NTcuMzM1OTM4IEMgNDExLjYwNTQ2OSA1NTcuNTU0Njg4IDQxNS4xOTUzMTIgNTU3LjY2Nzk2OSA0MTkuMzM5ODQ0IDU1Ny42Njc5NjkgQyA0MjcuODk4NDM4IDU1Ny42Njc5NjkgNDMzLjYwMTU2MiA1NTYuNDE0MDYyIDQzNi4yODEyNSA1NTMuOTQ1MzEyIEMgNDM4Ljk0OTIxOSA1NTEuNDg4MjgxIDQ0MC4zMDA3ODEgNTQ2LjQzNzUgNDQwLjMwMDc4MSA1MzguOTM3NSBMIDQ0MC4zMDA3ODEgNDU0LjA4NTkzOCBMIDQ4Mi45ODA0NjkgNDU0LjA4NTkzOCBMIDQ4Mi45ODA0NjkgNTQyLjA2MjUgQyA0ODIuOTgwNDY5IDU2MS45NTMxMjUgNDc4LjU1NDY4OCA1NzYuMzkwNjI1IDQ2OS44MjgxMjUgNTg0Ljk2ODc1IEMgNDYxLjEwMTU2MiA1OTMuNTQ2ODc1IDQ0Ni4yMTQ4NDQgNTk3Ljg5NDUzMSA0MjUuNTg5ODQ0IDU5Ny44OTQ1MzEgIi8+CjxwYXRoIGZpbGwtcnVsZT0ibm9uemVybyIgZmlsbD0iI2ZmZmZmZiIgZmlsbC1vcGFjaXR5PSIxIiBkPSJNIDUzNy44NzUgNTk0Ljc0NjA5NCBMIDU3OS4zOTg0MzggNTk0Ljc0NjA5NCBMIDU3OS4zOTg0MzggNTQ0Ljc0MjE4OCBMIDYyNi45NDkyMTkgNDU0Ljc3NzM0NCBMIDU4NC41MzUxNTYgNDU0Ljc3NzM0NCBMIDU1OS4zMDg1OTQgNTA3LjY4MzU5NCBMIDUzNi4wODk4NDQgNDU0Ljc3NzM0NCBMIDQ4OC45ODgyODEgNDU0Ljc3NzM0NCBMIDUzNy44NzUgNTQ0Ljc0MjE4OCBaIE0gNTM3Ljg3NSA1OTQuNzQ2MDk0ICIvPgo8cGF0aCBmaWxsLXJ1bGU9Im5vbnplcm8iIGZpbGw9IiNmZmZmZmYiIGZpbGwtb3BhY2l0eT0iMSIgZD0iTSA1MzguNTY2NDA2IDU5NC4wNTQ2ODggTCA1NzguNzEwOTM4IDU5NC4wNTQ2ODggTCA1NzguNzEwOTM4IDU0NC41NzAzMTIgTCA1NzguNzg5MDYyIDU0NC40MTc5NjkgTCA2MjUuODAwNzgxIDQ1NS40Njg3NSBMIDU4NC45Njg3NSA0NTUuNDY4NzUgTCA1NTkuMjgxMjUgNTA5LjM0Mzc1IEwgNTM1LjYzNjcxOSA0NTUuNDY4NzUgTCA0OTAuMTQ4NDM4IDQ1NS40Njg3NSBMIDUzOC41NjY0MDYgNTQ0LjU2NjQwNiBaIE0gNTgwLjA4OTg0NCA1OTUuNDM3NSBMIDUzNy4xODM1OTQgNTk1LjQzNzUgTCA1MzcuMTgzNTk0IDU0NC45MTc5NjkgTCA0ODcuODI0MjE5IDQ1NC4wODU5MzggTCA1MzYuNTQyOTY5IDQ1NC4wODU5MzggTCA1NTkuMzM1OTM4IDUwNi4wMjM0MzggTCA1ODQuMDk3NjU2IDQ1NC4wODU5MzggTCA2MjguMDk3NjU2IDQ1NC4wODU5MzggTCA1ODAuMDg5ODQ0IDU0NC45MTAxNTYgWiBNIDU4MC4wODk4NDQgNTk1LjQzNzUgIi8+CjxwYXRoIGZpbGwtcnVsZT0ibm9uemVybyIgZmlsbD0iI2ZmZmZmZiIgZmlsbC1vcGFjaXR5PSIxIiBkPSJNIDczMi45ODQzNzUgNTU3LjQ2ODc1IEwgNjc2LjUwNzgxMiA1NTcuNDY4NzUgTCA2NzYuNTA3ODEyIDU0MC45NDUzMTIgTCA3MjIuNzE0ODQ0IDU0MC45NDUzMTIgTCA3MjIuNzE0ODQ0IDUwNy4wMTU2MjUgTCA2NzYuNTA3ODEyIDUwNy4wMTU2MjUgTCA2NzYuNTA3ODEyIDQ5MS4xNjQwNjIgTCA3MzAuOTc2NTYyIDQ5MS4xNjQwNjIgTCA3MzAuOTc2NTYyIDQ1NC43NzczNDQgTCA2MzUuMjA3MDMxIDQ1NC43NzczNDQgTCA2MzUuMjA3MDMxIDU5NC43NDYwOTQgTCA3MzIuOTg0Mzc1IDU5NC43NDYwOTQgWiBNIDczMi45ODQzNzUgNTU3LjQ2ODc1ICIvPgo8cGF0aCBmaWxsLXJ1bGU9Im5vbnplcm8iIGZpbGw9IiNmZmZmZmYiIGZpbGwtb3BhY2l0eT0iMSIgZD0iTSA2MzUuODk4NDM4IDU5NC4wNTQ2ODggTCA3MzIuMjkyOTY5IDU5NC4wNTQ2ODggTCA3MzIuMjkyOTY5IDU1OC4xNTYyNSBMIDY3NS44MTY0MDYgNTU4LjE1NjI1IEwgNjc1LjgxNjQwNiA1NDAuMjUzOTA2IEwgNzIyLjAyNzM0NCA1NDAuMjUzOTA2IEwgNzIyLjAyNzM0NCA1MDcuNzA3MDMxIEwgNjc1LjgxNjQwNiA1MDcuNzA3MDMxIEwgNjc1LjgxNjQwNiA0OTAuNDcyNjU2IEwgNzMwLjI4NTE1NiA0OTAuNDcyNjU2IEwgNzMwLjI4NTE1NiA0NTUuNDY4NzUgTCA2MzUuODk4NDM4IDQ1NS40Njg3NSBaIE0gNzMzLjY3NTc4MSA1OTUuNDM3NSBMIDYzNC41MTU2MjUgNTk1LjQzNzUgTCA2MzQuNTE1NjI1IDQ1NC4wODU5MzggTCA3MzEuNjY3OTY5IDQ1NC4wODU5MzggTCA3MzEuNjY3OTY5IDQ5MS44NTU0NjkgTCA2NzcuMTk5MjE5IDQ5MS44NTU0NjkgTCA2NzcuMTk5MjE5IDUwNi4zMjQyMTkgTCA3MjMuNDEwMTU2IDUwNi4zMjQyMTkgTCA3MjMuNDEwMTU2IDU0MS42NDA2MjUgTCA2NzcuMTk5MjE5IDU0MS42NDA2MjUgTCA2NzcuMTk5MjE5IDU1Ni43NzczNDQgTCA3MzMuNjc1NzgxIDU1Ni43NzczNDQgWiBNIDczMy42NzU3ODEgNTk1LjQzNzUgIi8+CjxwYXRoIGZpbGwtcnVsZT0ibm9uemVybyIgZmlsbD0iI2ZmZmZmZiIgZmlsbC1vcGFjaXR5PSIxIiBkPSJNIDc4NS4yMjI2NTYgNTI1LjMyMDMxMiBMIDgzMS42NTYyNSA1OTQuNzQ2MDk0IEwgODcwLjcyMjY1NiA1OTQuNzQ2MDk0IEwgODcwLjcyMjY1NiA0NTQuNzc3MzQ0IEwgODMyLjEwMTU2MiA0NTQuNzc3MzQ0IEwgODMyLjEwMTU2MiA1MjggTCA3ODUuMjIyNjU2IDQ1NC43NzczNDQgTCA3NDYuNjAxNTYyIDQ1NC43NzczNDQgTCA3NDYuNjAxNTYyIDU5NC43NDYwOTQgTCA3ODUuMjIyNjU2IDU5NC43NDYwOTQgWiBNIDc4NS4yMjI2NTYgNTI1LjMyMDMxMiAiLz4KPHBhdGggZmlsbC1ydWxlPSJub256ZXJvIiBmaWxsPSIjZmZmZmZmIiBmaWxsLW9wYWNpdHk9IjEiIGQ9Ik0gODMyLjAyNzM0NCA1OTQuMDU0Njg4IEwgODcwLjAzNTE1NiA1OTQuMDU0Njg4IEwgODcwLjAzNTE1NiA0NTUuNDY4NzUgTCA4MzIuNzk2ODc1IDQ1NS40Njg3NSBMIDgzMi43OTY4NzUgNTMwLjM2MzI4MSBMIDc4NC44NDc2NTYgNDU1LjQ2ODc1IEwgNzQ3LjI5Mjk2OSA0NTUuNDY4NzUgTCA3NDcuMjkyOTY5IDU5NC4wNTQ2ODggTCA3ODQuNTM1MTU2IDU5NC4wNTQ2ODggTCA3ODQuNTM1MTU2IDUyMy4wNDI5NjkgWiBNIDg3MS40MTc5NjkgNTk1LjQzNzUgTCA4MzEuMjg5MDYyIDU5NS40Mzc1IEwgNzg1LjkxNzk2OSA1MjcuNTk3NjU2IEwgNzg1LjkxNzk2OSA1OTUuNDM3NSBMIDc0NS45MTQwNjIgNTk1LjQzNzUgTCA3NDUuOTE0MDYyIDQ1NC4wODU5MzggTCA3ODUuNjAxNTYyIDQ1NC4wODU5MzggTCA4MzEuNDE0MDYyIDUyNS42MzY3MTkgTCA4MzEuNDE0MDYyIDQ1NC4wODU5MzggTCA4NzEuNDE3OTY5IDQ1NC4wODU5MzggWiBNIDg3MS40MTc5NjkgNTk1LjQzNzUgIi8+CjxwYXRoIGZpbGwtcnVsZT0ibm9uemVybyIgZmlsbD0iI2ZmZmZmZiIgZmlsbC1vcGFjaXR5PSIxIiBkPSJNIDkzNC43MjY1NjIgMzkyLjczMDQ2OSBMIDE0NS4yNzM0MzggMzkyLjczMDQ2OSBMIDE0NS4yNzM0MzggNjg2Ljk4NDM3NSBMIDQzNi41MDc4MTIgNjg2Ljk4NDM3NSBMIDQzNi41MDc4MTIgNjcwIEwgMTYwLjA0Mjk2OSA2NzAgTCAxNjAuMDQyOTY5IDQwOS43MTQ4NDQgTCA5MTkuOTU3MDMxIDQwOS43MTQ4NDQgTCA5MTkuOTU3MDMxIDY3MCBMIDY0My40OTIxODggNjcwIEwgNjQzLjQ5MjE4OCA2ODYuOTg0Mzc1IEwgOTM0LjcyNjU2MiA2ODYuOTg0Mzc1IFogTSA5MzQuNzI2NTYyIDM5Mi43MzA0NjkgIi8+CjxwYXRoIGZpbGwtcnVsZT0ibm9uemVybyIgZmlsbD0iI2ZmZmZmZiIgZmlsbC1vcGFjaXR5PSIxIiBkPSJNIDY0OC4zMzIwMzEgNjgyLjE0NDUzMSBMIDkyOS44ODY3MTkgNjgyLjE0NDUzMSBMIDkyOS44ODY3MTkgMzk3LjU3MDMxMiBMIDE1MC4xMTMyODEgMzk3LjU3MDMxMiBMIDE1MC4xMTMyODEgNjgyLjE0NDUzMSBMIDQzMS42Njc5NjkgNjgyLjE0NDUzMSBMIDQzMS42Njc5NjkgNjc0LjgzNTkzOCBMIDE1NS4yMDMxMjUgNjc0LjgzNTkzOCBMIDE1NS4yMDMxMjUgNDA0Ljg3NSBMIDkyNC43OTY4NzUgNDA0Ljg3NSBMIDkyNC43OTY4NzUgNjc0LjgzNTkzOCBMIDY0OC4zMzIwMzEgNjc0LjgzNTkzOCBaIE0gOTM5LjU2MjUgNjkxLjgyNDIxOSBMIDYzOC42NTIzNDQgNjkxLjgyNDIxOSBMIDYzOC42NTIzNDQgNjY1LjE2MDE1NiBMIDkxNS4xMTcxODggNjY1LjE2MDE1NiBMIDkxNS4xMTcxODggNDE0LjU1NDY4OCBMIDE2NC44ODI4MTIgNDE0LjU1NDY4OCBMIDE2NC44ODI4MTIgNjY1LjE2MDE1NiBMIDQ0MS4zNDc2NTYgNjY1LjE2MDE1NiBMIDQ0MS4zNDc2NTYgNjkxLjgyNDIxOSBMIDE0MC40MzM1OTQgNjkxLjgyNDIxOSBMIDE0MC40MzM1OTQgMzg3Ljg5MDYyNSBMIDkzOS41NjI1IDM4Ny44OTA2MjUgWiBNIDkzOS41NjI1IDY5MS44MjQyMTkgIi8+Cjwvc3ZnPg==" alt="HijyenLab" width="140" height="54"><p>Custom-printed wet towels, wet wipes and Oshibori.</p><p class="hl-unvan">İKA Kurumsal Tedarik Hizmetleri Ltd. Şti.</p></div>
+  <nav class="hl-alt-k" aria-label="Footer menu"><b>Menu</b><a href="#hl-atolye-uygulama"><strong>Get a quote</strong></a><a href="#product">Products</a><a href="#references">References</a><a href="#baskisiz">Plain products</a><a href="#ucretsiz-numune">Free samples</a><a href="#certificates">Certificates</a></nav>
+  <div class="hl-alt-k"><b>Contact</b><a href="tel:+905425699869">+90 542 569 98 69</a><a href="https://wa.me/905425699869?text=Hello%2C%20I%20would%20like%20some%20information." target="_blank" rel="noopener">Message us on WhatsApp</a><a href="mailto:info@hijyenlab.com">info@hijyenlab.com</a><span>Talatpaşa Cad. No:5, 34394 Levent, Istanbul, Türkiye</span><span class="hl-alt-sos"><a href="https://wa.me/905425699869?text=Hello%2C%20I%20would%20like%20some%20information." target="_blank" rel="noopener" aria-label="Message us on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2a8.2 8.2 0 01-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2 5.2 5.2 0 001.1 2.7 11.8 11.8 0 004.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 001.8-1.3 2.2 2.2 0 00.2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg></a><a href="https://www.instagram.com/hijyenlab/" target="_blank" rel="noopener" aria-label="HijyenLab on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3" fill="currentColor"/></svg></a><a href="https://x.com/hijyenlab" target="_blank" rel="noopener" aria-label="HijyenLab on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.8 3h3.1l-6.8 7.8L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg></a></span></div>
+</div><div class="hl-alt-sat"><span>© <span class="hl-yil">2026</span> HijyenLab. All rights reserved.</span><span class="hl-alt-l"><a href="#gizlilik" data-hl-gizlilik>Privacy notice</a><a href="#cerez-ayarlari" class="hl-cerez-ac">Cookie settings</a></span></div>
+<script>(function(){var e=document.querySelectorAll('.hl-yil');for(var i=0;i<e.length;i++)e[i].textContent=new Date().getFullYear();})();</script>
+</footer></section>
+
+<dialog class="hl-gizlilik" id="gizlilik" aria-label="Close"><button type="button" class="hl-gz-kapat" aria-label="Close">×</button>
+<style>
+.hl-kvkk{--lac:#1638c4;--koyu:#0b2286;--gri:#5f6b76;--cizgi:#dee5f9;max-width:860px;margin:0 auto;padding:48px 20px 64px;font-family:Blinker,Helvetica,Arial,sans-serif;color:#383838;font-size:17px;line-height:1.6}
+.hl-kvkk *{box-sizing:border-box}
+.hl-kvkk .ust{border-bottom:1px solid var(--cizgi);padding-bottom:22px;margin-bottom:26px}
+.hl-kvkk .cip{display:inline-block;background:#c9f0ff;color:#0b2286;font-weight:700;font-size:14px;border-radius:999px;padding:4px 12px}
+.hl-kvkk h1{font-size:36px;line-height:1.15;color:var(--lac);margin:12px 0 8px;font-weight:700}
+.hl-kvkk .tarih{font-size:15px;color:var(--gri);margin:0}
+.hl-kvkk h2{font-size:22px;line-height:1.25;color:var(--koyu);margin:34px 0 10px;font-weight:700}
+.hl-kvkk p{margin:0 0 12px}
+.hl-kvkk ul{margin:0 0 14px;padding-left:22px}
+.hl-kvkk li{margin:0 0 6px}
+.hl-kvkk b{color:var(--koyu)}
+.hl-kvkk a{color:var(--lac);font-weight:700}
+.hl-kvkk .kutu{background:#f4f8ff;border-radius:18px;padding:18px 22px;margin:0 0 14px}
+.hl-kvkk .kutu p:last-child{margin:0}
+.hl-kvkk table{width:100%;border-collapse:collapse;margin:0 0 14px;font-size:16px}
+.hl-kvkk th,.hl-kvkk td{text-align:left;vertical-align:top;border-bottom:1px solid var(--cizgi);padding:10px 12px 10px 0}
+.hl-kvkk th{color:var(--koyu);font-weight:700;width:34%}
+.hl-kvkk .geri{display:inline-block;margin-top:28px;text-decoration:none}
+@media(max-width:560px){.hl-kvkk{padding:32px 16px 48px;font-size:16px}.hl-kvkk h1{font-size:28px}.hl-kvkk h2{font-size:19px;margin-top:28px}.hl-kvkk table,.hl-kvkk tbody,.hl-kvkk tr,.hl-kvkk th,.hl-kvkk td{display:block;width:100%}.hl-kvkk th{border:0;padding:12px 0 2px}.hl-kvkk td{padding:0 0 12px}.hl-kvkk .kutu{padding:16px}}
+</style>
+<article class="hl-kvkk" lang="en">
+<div class="ust">
+<span class="cip">Personal data protection</span>
+<h1>Privacy notice</h1>
+<p class="tarih">Last updated: December 2026</p>
+</div>
+
+<p>This notice explains how we process the personal data of people who use the hijyenlab.com website, request a quote, samples or information from us, or contact us. It is prepared under Article 10 of the Turkish Personal Data Protection Law No. 6698 ("KVKK").</p>
+
+<h2>1. Data controller</h2>
+<div class="kutu">
+<p><b>İKA Kurumsal Tedarik Hizmetleri Ltd. Şti.</b> (HijyenLab)<br>
+Address: Talatpaşa Cad. No:5, 34394 Levent, Istanbul, Türkiye<br>
+E-mail: <a href="mailto:info@hijyenlab.com">info@hijyenlab.com</a></p>
+</div>
+
+<h2>2. Which personal data do we process?</h2>
+<table>
+<tr><th>Identity</th><td>Full name</td></tr>
+<tr><th>Contact</th><td>Phone number, e-mail address, business name, delivery and billing address</td></tr>
+<tr><th>Customer transactions</th><td>Products you are interested in, business type, your messages, quote, sample and order details, and our correspondence with you</td></tr>
+<tr><th>Design information</th><td>The logo, colour and design preferences you send us</td></tr>
+<tr><th>Financial</th><td>Tax office and tax number, or equivalent company details, required for invoicing</td></tr>
+<tr><th>Transaction security</th><td>IP address, browser and device information, website usage logs</td></tr>
+</table>
+<p>We do not ask for special categories of personal data, such as health data. Please do not include such information in your messages.</p>
+
+<h2>3. Why do we process your data?</h2>
+<ul>
+<li>To respond to your requests for quotes, samples and information, to contact you and to prepare quotes</li>
+<li>To prepare your custom-printed product design and send it for your approval</li>
+<li>To produce, ship and deliver your order</li>
+<li>To carry out invoicing, accounting and our other legal obligations</li>
+<li>To make repeat orders easier and to manage our customer relationships</li>
+<li>To keep our website and systems secure</li>
+<li>To protect our rights in the event of a dispute</li>
+</ul>
+
+<h2>4. How and on what legal grounds do we collect your data?</h2>
+<p>We collect your data directly from you, partly by automated and partly by non-automated means, through the contact form on our website, WhatsApp, phone, e-mail and our social media accounts.</p>
+<p>We process this data on the following legal grounds listed in Article 5(2) of the KVKK:</p>
+<ul>
+<li>It is directly related to the conclusion or performance of a contract (quotes, samples, orders and delivery)</li>
+<li>It is necessary for us to comply with our legal obligations (invoices and accounting records)</li>
+<li>It is necessary to establish, exercise or protect a right</li>
+<li>It is necessary for our legitimate interests, provided that it does not harm your fundamental rights and freedoms (website security, customer relationships)</li>
+</ul>
+<p>We send campaign and promotional messages only if you give your separate consent. You can withdraw your consent at any time.</p>
+
+<h2>5. Who do we share your data with?</h2>
+<p>We may share your data only to the extent necessary for the purposes above, in accordance with Articles 8 and 9 of the KVKK, with:</p>
+<ul>
+<li>Courier and freight companies that deliver samples and orders</li>
+<li>Our financial adviser and our e-invoicing service provider</li>
+<li>Companies that provide our website hosting, e-mail and IT services</li>
+<li>Authorised public authorities, when legally required</li>
+</ul>
+<p>The servers of WhatsApp and some e-mail, cloud and hosting services may be located outside Türkiye. When we use these services, we transfer your data abroad in accordance with the conditions set out in Article 9 of the KVKK.</p>
+
+<h2>6. How long do we keep your data?</h2>
+<p>We keep your data for as long as necessary for the purpose for which it is processed and for the periods required by applicable law. Invoices and accounting records are kept for the periods required by tax and commercial law. Information relating to requests that do not turn into an order is deleted, destroyed or anonymised no later than 2 years after the request is concluded.</p>
+
+<h2>7. Your rights under Article 11 of the KVKK</h2>
+<p>By contacting us, you have the right to:</p>
+<ul>
+<li>learn whether your personal data is being processed,</li>
+<li>request information about the processing if it has been processed,</li>
+<li>learn the purpose of the processing and whether the data is used for that purpose,</li>
+<li>know the third parties in Türkiye or abroad to whom your data is transferred,</li>
+<li>request correction if your data is incomplete or inaccurate,</li>
+<li>request deletion or destruction of your data under the conditions of Article 7 of the KVKK,</li>
+<li>request that third parties to whom your data has been transferred be notified of any correction, deletion or destruction,</li>
+<li>object to a result that is against you and arises solely from the analysis of your data by automated systems,</li>
+<li>claim compensation if you suffer damage because of unlawful processing.</li>
+</ul>
+
+<h2>8. How can you apply?</h2>
+<p>You can send your request, together with information that allows us to verify your identity:</p>
+<ul>
+<li>in writing (with a wet-ink signature) to Talatpaşa Cad. No:5, 34394 Levent, Istanbul, Türkiye, or</li>
+<li>to <a href="mailto:info@hijyenlab.com">info@hijyenlab.com</a> from the e-mail address registered in our system, or with a secure electronic signature or mobile signature.</li>
+</ul>
+<p>We will respond to your request free of charge within 30 days at the latest, depending on its nature. If the request involves an additional cost, a fee may be charged according to the tariff set by the Turkish Personal Data Protection Board. If your request is rejected, if you find our response insufficient, or if we do not respond in time, you may file a complaint with the Personal Data Protection Board.</p>
+
+<h2>9. Cookies</h2>
+<p>Our website uses cookies and browser storage that are necessary for it to work (for example your language preference and your cookie choice: "hl-dil-secim", "hl-cerez"). These do not identify you personally.</p>
+<p>Google Analytics cookies for visit statistics (_ga, _ga_*; 2 years) and Google Ads cookies for measuring our ads (_gcl_*; 90 days) are only activated if you consent in the cookie banner. If you do not consent, these cookies are not set; Google only receives cookieless, anonymous signals.</p>
+<p>You can change your choice at any time with the "Cookie settings" link at the bottom of the page.</p>
+
+<p style="font-size:14px;color:#5f6b76;margin-top:22px">This English text is a translation of our Turkish privacy notice (KVKK Aydınlatma Metni). In case of any discrepancy, the Turkish version prevails.</p>
+</article>
+</dialog>
+<style>
+.hl-gizlilik{border:0;padding:0;width:min(920px,94vw);max-height:90vh;border-radius:20px;box-shadow:0 30px 80px rgba(5,15,60,.35);overflow:auto}
+.hl-gizlilik::backdrop{background:rgba(5,15,60,.6)}
+.hl-gizlilik .hl-kvkk{padding-top:56px}
+.hl-gz-kapat{position:sticky;top:10px;float:right;margin:10px;z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:#1638c4;color:#fff;font-size:26px;line-height:1;cursor:pointer}
+.hl-gz-kapat:focus-visible{outline:3px solid #9fe2ff;outline-offset:2px}
+/* temanın kendi yukarı çık düğmesi (The7) gizlenir; sayfadaki kobalt düğme kullanılır */
+.scroll-top,#the7-back-to-top,.dt-btn-to-top{display:none!important}
+</style>
+<script>
+/* Gizlilik metni: bağlantıya basınca sayfa içinde açılır; tarayıcı desteklemiyorsa metne kaydırır */
+(function(){var d=document.getElementById('gizlilik');if(!d)return;document.body.appendChild(d);
+function ac(e){if(e)e.preventDefault();if(d.showModal){if(!d.open)d.showModal();}else{d.setAttribute('open','');d.scrollIntoView();}}
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-hl-gizlilik]');if(a)ac(e);});
+d.querySelector('.hl-gz-kapat').addEventListener('click',function(){d.close?d.close():d.removeAttribute('open');});
+d.addEventListener('click',function(e){if(e.target===d)d.close();});
+if(location.hash==='#gizlilik')ac();})();
+</script>
