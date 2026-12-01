@@ -3,7 +3,7 @@
 <!-- Dil önerisi şeridi: ziyaretçinin tarayıcı dili bu sayfanın dilinden farklıysa ve o dilde sayfamız varsa, üstte engellemeyen bir öneri gösterir (otomatik yönlendirme YOK). Seçim tarayıcıda hatırlanır. Adresler data-diller içinde. -->
 <div class="hl-dil" hidden data-diller='{"tr":"/","en":"/en/","de":"/de/","fr":"/fr/","es":"/es/","ru":"/ru/","ro":"/ro/","ar":"/ar/","el":"/el/","bg":"/bg/"}'><span class="hl-dil-m"></span><a class="hl-dil-a" href="/"></a><button type="button" class="hl-dil-x">&#10005;</button></div>
 <style>
-.hl-dil{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 14px;background:#f4f8ff;color:#0b2286;font:500 15.5px/1.35 Blinker,Helvetica,Arial,sans-serif;padding:9px 48px 9px 16px;position:relative;text-align:center}
+.hl-dil{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 14px;background:#f4f8ff;color:#0b2286;font:500 15.5px/1.35 Commissioner,Blinker,Helvetica,Arial,sans-serif;padding:9px 48px 9px 16px;position:relative;text-align:center}
 .hl-dil[hidden]{display:none!important}
 .hl-dil-a{background:#1638c4;color:#fff!important;text-decoration:none;font-weight:700;border-radius:999px;padding:7px 16px;min-height:36px;display:inline-flex;align-items:center}
 .hl-dil-a:hover{background:#0b2286}
@@ -32,7 +32,7 @@ b.hidden=false;})();
 </script>
 <section class="hl-ac" aria-label="HijyenLab: η επιλογή των καλύτερων">
 <style>
-.hl-ac{--lac:#1638c4;--koyu:#0a1f7b;--yesil:#c9f0ff;--sure:6.5s;font-family:Blinker,Helvetica,Arial,sans-serif;color:#fff;position:relative;z-index:2;overflow:hidden;
+.hl-ac{--lac:#1638c4;--koyu:#0a1f7b;--yesil:#c9f0ff;--sure:6.5s;font-family:Commissioner,Blinker,Helvetica,Arial,sans-serif;color:#fff;position:relative;z-index:2;overflow:hidden;
   background:radial-gradient(60% 80% at 8% 10%,rgba(104,126,217,.35),transparent 60%),linear-gradient(160deg,#2948c9 0%,#0a1f7b 70%);padding:60px 28px 64px}
 .hl-ac::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.022) 0 2px,transparent 2px 46px);pointer-events:none}
 .hl-ac *{box-sizing:border-box}
@@ -41,7 +41,7 @@ b.hidden=false;})();
 .hl-ac .hl-sol{padding-right:64px;position:relative;z-index:3}
 .hl-ac .hl-ust{display:flex;align-items:center;gap:12px;font-size:15px;font-weight:700;letter-spacing:.04em;color:var(--yesil);margin-bottom:18px}
 .hl-ac .hl-ust::before{content:"";width:34px;height:2px;background:var(--yesil)}
-.hl-ac h1 .hl-h1-alt{display:block;font-size:.36em;line-height:1.2;font-weight:600;letter-spacing:0;margin-top:.4em;color:rgba(255,255,255,.92)!important}.hl-ac h1{font-family:Blinker,Helvetica,Arial,sans-serif;font-weight:700;font-size:clamp(50px,5.6vw,84px);line-height:.98;letter-spacing:-.015em;margin:0;color:#fff!important}
+.hl-ac h1 .hl-h1-alt{display:block;font-size:.36em;line-height:1.2;font-weight:600;letter-spacing:0;margin-top:.4em;color:rgba(255,255,255,.92)!important}.hl-ac h1{font-family:Commissioner,Blinker,Helvetica,Arial,sans-serif;font-weight:700;font-size:clamp(50px,5.6vw,84px);line-height:.98;letter-spacing:-.015em;margin:0;color:#fff!important}
 .hl-ac .hl-alt{font-size:clamp(19px,1.6vw,22px);line-height:1.5;color:#dbe8f4;margin:22px 0 40px;max-width:430px}
 .hl-ac .hl-liste{display:grid;gap:2px;border-left:1px solid rgba(255,255,255,.16)}
 .hl-ac .hl-liste button{all:unset;cursor:pointer;position:relative;display:block;padding:11px 0 11px 22px;font-size:21px;font-weight:700;color:rgba(255,255,255,.42);transition:color .35s}
@@ -82,6 +82,7 @@ b.hidden=false;})();
 .hl-ac .hl-pk{position:absolute;left:0;top:50%;transform:translateY(-50%);width:44%;height:500px;z-index:3;pointer-events:none}
 .hl-ac .hl-grup{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:16px;opacity:0;transition:opacity .35s ease}
 .hl-ac .hl-grup.on{opacity:1;transition:none}
+@media(min-width:470px) and (max-width:980px){.hl-ac .hl-grup img{width:auto;max-width:88%;max-height:calc(25% - 8px);object-fit:contain}}
 .hl-ac .hl-grup img{width:88%;filter:drop-shadow(0 18px 22px rgba(6,18,32,.5))}
 .hl-ac .hl-grup.on img{animation:hlpop .65s cubic-bezier(.34,1.45,.64,1) both}
 .hl-ac .hl-grup.on img:nth-child(1){animation-delay:.5s}.hl-ac .hl-grup.on img:nth-child(2){animation-delay:1.05s}.hl-ac .hl-grup.on img:nth-child(3){animation-delay:1.6s}.hl-ac .hl-grup.on img:nth-child(4){animation-delay:2.15s}
@@ -126,7 +127,7 @@ b.hidden=false;})();
   </div>
   <div class="hl-sag">
     <button type="button" class="hl-dur" aria-pressed="false" aria-label="Παύση προβολής"><span class="hl-dur-i" aria-hidden="true"></span></button>
-    <div class="hl-cerceve"><img class="hl-f" data-s="0" src="gorseller/sektor-otellerde-800.jpg" srcset="gorseller/sektor-otellerde-800.jpg 800w, gorseller/sektor-otellerde-1200.jpg 1200w" sizes="(max-width:960px) 100vw, 60vw" alt="" width="1440" height="810" fetchpriority="high"><img class="hl-f" data-s="1" data-src="gorseller/sektor-cafe-restoran-1200.jpg" alt="" width="1440" height="810"><img class="hl-f" data-s="2" data-src="gorseller/sektor-resmikurum-1200.jpg" alt="" width="1440" height="810"><img class="hl-f" data-s="3" data-src="gorseller/sektor-ofis-1200.jpg" alt="" width="1440" height="810"><div class="hl-etk" aria-hidden="true"><span data-s="0">Για ξενοδοχεία</span><span data-s="1">Για καφέ και εστιατόρια</span><span data-s="2">Για δημόσιους φορείς</span><span data-s="3">Για επιχειρήσεις</span></div></div>
+    <div class="hl-cerceve"><img class="hl-f" data-s="0" src="gorseller/sektor-otellerde-800.jpg" srcset="gorseller/sektor-otellerde-800.jpg 800w, gorseller/sektor-otellerde-1200.jpg 1200w" sizes="(max-width:960px) 100vw, 60vw" alt="" width="1440" height="810" fetchpriority="high"><img class="hl-f" data-s="1" data-src="gorseller/sektor-cafe-restoran-1200.jpg" data-srcset="gorseller/sektor-cafe-restoran-800.jpg 800w, gorseller/sektor-cafe-restoran-1200.jpg 1200w" sizes="(max-width:960px) 100vw, 60vw" alt="" width="1440" height="810"><img class="hl-f" data-s="2" data-src="gorseller/sektor-resmikurum-1200.jpg" data-srcset="gorseller/sektor-resmikurum-800.jpg 800w, gorseller/sektor-resmikurum-1200.jpg 1200w" sizes="(max-width:960px) 100vw, 60vw" alt="" width="1440" height="810"><img class="hl-f" data-s="3" data-src="gorseller/sektor-ofis-1200.jpg" data-srcset="gorseller/sektor-ofis-800.jpg 800w, gorseller/sektor-ofis-1200.jpg 1200w" sizes="(max-width:960px) 100vw, 60vw" alt="" width="1440" height="810"><div class="hl-etk" aria-hidden="true"><span data-s="0">Για ξενοδοχεία</span><span data-s="1">Για καφέ και εστιατόρια</span><span data-s="2">Για δημόσιους φορείς</span><span data-s="3">Για επιχειρήσεις</span></div></div>
     <div class="hl-pk" aria-hidden="true"><div class="hl-grup" data-s="0"><img src="gorseller/pk-sheraton.webp" alt="" width="420" height="154" loading="eager" decoding="async"><img src="gorseller/pk-swiss.webp" alt="" width="420" height="154" loading="eager" decoding="async"><img src="gorseller/pk-hilton.webp" alt="" width="420" height="154" loading="eager" decoding="async"><img src="gorseller/pk-moven.webp" alt="" width="420" height="154" loading="eager" decoding="async"></div><div class="hl-grup" data-s="1"><img src="gorseller/pk-lacivert.webp" alt="" width="420" height="154" loading="lazy" decoding="async"><img src="gorseller/pk-divan.webp" alt="" width="420" height="154" loading="lazy" decoding="async"><img src="gorseller/pk-sahan.webp" alt="" width="420" height="154" loading="lazy" decoding="async"><img src="gorseller/pk-garson.webp" alt="" width="420" height="154" loading="lazy" decoding="async"></div><div class="hl-grup" data-s="2"><img src="gorseller/pk-ep.webp" alt="" width="420" height="154" loading="lazy" decoding="async"><img src="gorseller/pk-ibb.webp" alt="" width="420" height="154" loading="lazy" decoding="async"><img src="gorseller/pk-valilik.webp" alt="" width="420" height="154" loading="lazy" decoding="async"><img src="gorseller/pk-botas.webp" alt="" width="420" height="154" loading="lazy" decoding="async"></div><div class="hl-grup" data-s="3"><img src="gorseller/pk-vestel.webp" alt="" width="420" height="154" loading="lazy" decoding="async"><img src="gorseller/pk-tubitak.webp" alt="" width="420" height="154" loading="lazy" decoding="async"><img src="gorseller/pk-total.webp" alt="" width="420" height="154" loading="lazy" decoding="async"><img src="gorseller/pk-akbank.webp" alt="" width="420" height="154" loading="lazy" decoding="async"></div></div>
   </div>
 </div>
@@ -137,7 +138,7 @@ b.hidden=false;})();
 try{var q=(new URLSearchParams(location.search).get('sektor')||'').toLowerCase(),m={otel:0,restoran:1,kafe:1,cafe:1,kurum:2,kamu:2,resmi:2,sirket:3,kurumsal:3};if(q in m){ilk=m[q];tik=true;}}catch(e){}
 function sec(x){var once=k.querySelector('.hl-f.on');if(once&&+once.getAttribute('data-s')!==x){once.classList.add('cik');setTimeout(function(){once.classList.remove('cik')},2100);}i=x;k.querySelectorAll('[data-s]').forEach(function(e){var on=+e.getAttribute('data-s')===x;e.classList.remove('on');if(e.tagName==='BUTTON')e.setAttribute('aria-selected',on?'true':'false');});
  void k.offsetWidth;k.querySelectorAll('[data-s="'+x+'"]').forEach(function(e){e.classList.add('on')});
- k.querySelectorAll('img[data-src]').forEach(function(m){var s=+m.getAttribute('data-s');if(s===x||s===(x+1)%n){m.src=m.getAttribute('data-src');m.removeAttribute('data-src');}});}
+ k.querySelectorAll('img[data-src]').forEach(function(m){var s=+m.getAttribute('data-s');if(s===x||s===(x+1)%n){if(m.getAttribute('data-srcset'))m.srcset=m.getAttribute('data-srcset');m.src=m.getAttribute('data-src');m.removeAttribute('data-src');}});}
 function bas(){clearInterval(t);t=null;if(db){db.setAttribute('aria-pressed',tik?'true':'false');db.setAttribute('aria-label',tik?'Έναρξη προβολής':'Παύση προβολής');}var d=ust||tik||!gor||!hazir||document.hidden;k.classList.toggle('durdu',ust||tik);if(d)return;
  t=setInterval(function(){sec((i+1)%n)},6500);}
 k.querySelectorAll('.hl-liste button').forEach(function(b){b.addEventListener('click',function(){tik=true;sec(+b.getAttribute('data-s'));bas();})});
@@ -155,11 +156,11 @@ document.addEventListener('visibilitychange',bas);if(!hazir)window.addEventListe
 .hl-yukari.on{opacity:1;visibility:visible;transform:none}
 .hl-yukari:hover{background:#0b2286}.hl-yukari:focus-visible{outline:3px solid #9fe2ff;outline-offset:3px}
 .hl-yukari svg{width:22px;height:22px}
-@media(max-width:760px){.hl-yukari{right:14px;bottom:calc(16px + env(safe-area-inset-bottom))}body.hl-serit-acik .hl-yukari{bottom:calc(84px + env(safe-area-inset-bottom))}}
+@media(max-width:760px){.hl-yukari{right:14px;bottom:calc(16px + env(safe-area-inset-bottom))}body.hl-serit-acik .hl-yukari{bottom:calc(84px + env(safe-area-inset-bottom))}.hl-yukari.son{bottom:calc(72px + env(safe-area-inset-bottom))}}
 @media(prefers-reduced-motion:reduce){.hl-yukari{transition:none}}
 .hl-serit{display:none}
 @media(max-width:760px){
-.hl-serit{display:flex;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:9990;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);box-shadow:0 -6px 20px rgba(11,34,134,.14);transform:translateY(120%);transition:transform .3s ease;font-family:Blinker,Helvetica,Arial,sans-serif}
+.hl-serit{display:flex;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:9990;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);box-shadow:0 -6px 20px rgba(11,34,134,.14);transform:translateY(120%);transition:transform .3s ease;font-family:Commissioner,Blinker,Helvetica,Arial,sans-serif}
 .hl-serit.on{transform:none}
 .hl-serit a{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none}
 .hl-serit-f{background:#c9f0ff;color:#0b2286;border:1px solid #9fe2ff}
@@ -181,7 +182,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 /* En üste çık: sayfa aşağı kaydırılınca sağ altta belirir; telefonda alt şeridin üstünde durur */
 (function(){function kur(){var y=document.querySelector('.hl-yukari');if(!y)return;document.body.appendChild(y);
 var az=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches,t=false;
-function bak(){t=false;y.classList.toggle('on',(window.pageYOffset||document.documentElement.scrollTop)>600);}
+function bak(){t=false;var st=window.pageYOffset||document.documentElement.scrollTop,de=document.documentElement;y.classList.toggle('on',st>600);y.classList.toggle('son',st+window.innerHeight>de.scrollHeight-90);}
 window.addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(bak);}},{passive:true});bak();
 y.addEventListener('click',function(){window.scrollTo({top:0,behavior:az?'auto':'smooth'});});}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',kur);else kur();})();

@@ -63,7 +63,7 @@
 @media(max-width:680px){.hl-ref{padding:48px 0 56px;--hl-w:150px;--hl-h:77px;--hl-ara:12px}.hl-ref .hl-ref-sira:nth-child(1){--d:27.5s}.hl-ref .hl-ref-sira:nth-child(2){--d:29.7s}.hl-ref .hl-ref-sira:nth-child(3){--d:30.8s}.hl-ref .hl-ref-sira:nth-child(4){--d:28.6s}.hl-ref h2{font-size:34px}.hl-ref .hl-giris{font-size:18px}.hl-ref .hl-ic{padding:0 16px}}
 @media(prefers-reduced-motion:reduce){.hl-ref .hl-dur{display:none}.hl-ref .hl-ref-sira{height:auto}.hl-ref .hl-l{position:static;animation:none;will-change:auto}.hl-ref .hl-ref-grup{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--hl-ara)}}
 .hl-ref .hl-dur{min-height:44px;padding-top:0!important;padding-bottom:0!important}
-.hl-ref .hl-ref-sira:nth-child(1){--d:29.7s}.hl-ref .hl-ref-sira:nth-child(2){--d:28.2s}@media(max-width:680px){.hl-ref .hl-ref-sira:nth-child(1){--d:24.8s}.hl-ref .hl-ref-sira:nth-child(2){--d:23.8s}}</style>
+.hl-ref:not(.gor) .hl-l{background-image:none!important}.hl-ref .hl-ref-sira:nth-child(1){--d:29.7s}.hl-ref .hl-ref-sira:nth-child(2){--d:28.2s}@media(max-width:680px){.hl-ref .hl-ref-sira:nth-child(1){--d:24.8s}.hl-ref .hl-ref-sira:nth-child(2){--d:23.8s}}</style>
 <div class="hl-ic">
   <h2 id="hl-ref-baslik">مراجعنا</h2>
   <p class="hl-giris">نماذج من العلامات التجارية الدولية للفنادق والمطاعم والشركات التي ننتج لها مناشف مبللة مطبوعة بالشعار.</p>
@@ -77,4 +77,5 @@
 (function(){var k=document.currentScript.closest('.hl-ref');if(!k)return;var b=k.querySelector('.hl-dur'),y=k.querySelector('.hl-dur-y');
 b.addEventListener('click',function(){var d=k.classList.toggle('durdu');b.setAttribute('aria-pressed',d?'true':'false');y.textContent=d?'استئناف التمرير':'إيقاف التمرير';});})();
 </script>
+<script>/* HIZ: logolar bölüm ekrana yaklaşınca yüklenir */(function(){var r=document.getElementById('referanslar');if(!r)return;if(!('IntersectionObserver' in window)){r.classList.add('gor');return;}var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){r.classList.add('gor');o.disconnect();}},{rootMargin:'800px 0px'});o.observe(r);})();</script>
 </section>
