@@ -653,6 +653,81 @@ b.addEventListener('click',function(){var d=k.classList.toggle('durdu');b.setAtt
 <script>/* HIZ: logolar bölüm ekrana yaklaşınca yüklenir */(function(){var r=document.getElementById('referanslar');if(!r)return;if(!('IntersectionObserver' in window)){r.classList.add('gor');return;}var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){r.classList.add('gor');o.disconnect();}},{rootMargin:'800px 0px'});o.observe(r);})();</script>
 </section>
 
+<!-- HijyenLab · İhracat ve belgeler bölümü (görseller: teslim paketindeki gorseller/ klasörü https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/hl-gorsel/ adresine yüklenir; küçük olanlar dosyanın içindedir) -->
+<section class="hl-sr" id="sertifikalar" aria-labelledby="hl-sr-baslik">
+<style>
+.hl-sr{--lac:#1638c4;--yesil:#c9f0ff;--acik:#a2afe7;font-family:Blinker,Helvetica,Arial,sans-serif;color:#fff;background:radial-gradient(120% 130% at 85% 15%,#687ed9 0%,#405ccf 50%,#2d4cca 100%);padding:76px 20px 80px;overflow:hidden;position:relative;z-index:2}
+.hl-sr *{box-sizing:border-box}
+.hl-sr .hl-ic{max-width:1180px;margin:0 auto}
+.hl-sr .hl-ust{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 48px;align-items:end}
+.hl-sr .hl-harita{grid-column:1/-1;position:relative;margin-top:18px}
+.hl-sr .hl-harita img{width:100%;height:auto;display:block}
+.hl-sr .hl-harita svg{position:absolute;left:0;top:0;width:100%;aspect-ratio:1440/536;height:auto}
+.hl-sr .hl-etiket{display:inline-block;background:var(--yesil);color:#0b2286;font-weight:700;font-size:15px;border-radius:999px;padding:5px 14px;margin-bottom:14px}
+.hl-sr h2{font-family:Blinker,Helvetica,Arial,sans-serif;font-size:52px;line-height:1.04;font-weight:700;color:#fff;margin:0 0 16px}
+.hl-sr .hl-giris{font-size:20px;line-height:1.55;color:#f4f8ff;margin:0;max-width:520px}
+.hl-sr .hl-maddeler{list-style:none;margin:0;padding:0;display:grid;gap:12px;font-size:18px;color:#f4f8ff}
+.hl-sr .hl-maddeler li{display:flex;align-items:center;gap:12px}
+.hl-sr .hl-maddeler li::before{content:"";flex:none;width:24px;height:24px;border-radius:50%;background:var(--yesil) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%231f3f1f' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+.hl-sr .hl-belgeler{list-style:none;margin:30px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.hl-sr .hl-belgeler li{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.24);border-radius:20px;padding:16px 18px;display:flex;align-items:center;gap:16px;text-align:left}
+.hl-sr .hl-muhur{flex:none;width:86px;height:86px;border-radius:50%;background:var(--r,#1638c4);color:#fff;display:grid;place-items:center;text-align:center;position:relative;box-shadow:0 0 0 3px rgba(255,255,255,.85)}
+.hl-sr .hl-muhur::before{content:"";position:absolute;inset:5px;border-radius:50%;border:1.5px dashed rgba(255,255,255,.6)}
+.hl-sr .hl-muhur .hl-ik{position:relative;display:block;width:24px;height:24px;margin:0 auto 3px}.hl-sr .hl-muhur>b,.hl-sr .hl-muhur>.hl-ik{position:relative}.hl-sr .hl-muhur{flex-direction:column;align-content:center}.hl-sr .hl-muhur-logo{background:#fff;box-shadow:0 0 0 3px var(--r),0 0 0 6px rgba(255,255,255,.85)}.hl-sr .hl-muhur-logo::before{display:none}.hl-sr .hl-muhur-logo img{width:80%;height:auto;border-radius:50%}.hl-sr .hl-muhur .hl-ce{width:48%;height:auto;position:relative}
+.hl-sr .hl-muhur b{font-size:18px;line-height:1;font-weight:700;color:#fff!important}
+.hl-sr .hl-muhur b small{display:block;font-size:13px;font-weight:700;margin-top:3px;color:#fff!important}
+.hl-sr .hl-belgeler li>span:last-child{font-size:17px;line-height:1.3;color:#f4f8ff}
+.hl-sr .hl-cevre{margin-top:30px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:stretch}
+.hl-sr .hl-cevre-bas h3{font-family:Blinker,Helvetica,Arial,sans-serif;font-size:28px;line-height:1.15;font-weight:700;color:#fff;margin:4px 0 8px}
+.hl-sr .hl-cevre-bas p{font-size:17px;line-height:1.5;color:#f4f8ff;margin:0 0 14px}
+.hl-sr .hl-gd{display:inline-flex;align-items:center;gap:8px;background:var(--yesil);color:#0b2286;font-weight:700;font-size:15px;border-radius:999px;padding:6px 14px}
+.hl-sr .hl-gd svg{width:20px;height:20px}
+.hl-sr .hl-cevre-oge{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.24);border-radius:20px;padding:16px 18px 18px;display:flex;flex-direction:column;gap:4px}
+.hl-sr .hl-cevre-oge img{width:100%;height:110px;object-fit:contain;margin-bottom:8px;filter:drop-shadow(0 10px 14px rgba(0,0,0,.18))}
+.hl-sr .hl-cevre-oge small{font-size:14px;font-weight:700;color:var(--yesil)}
+.hl-sr .hl-cevre-oge b{font-size:17px;line-height:1.3;color:#fff}
+@media(max-width:1000px){.hl-sr .hl-ust{grid-template-columns:minmax(0,1fr)}.hl-sr .hl-harita{order:3}.hl-sr .hl-belgeler{grid-template-columns:repeat(2,minmax(0,1fr))}.hl-sr .hl-cevre{grid-template-columns:repeat(2,minmax(0,1fr))}.hl-sr .hl-cevre-bas{grid-column:1/-1}}
+@media(max-width:600px){.hl-sr{padding:48px 16px 52px}.hl-sr .hl-cevre{gap:10px;margin-top:24px}.hl-sr .hl-cevre-bas h3{font-size:24px}.hl-sr .hl-cevre-bas p{font-size:16px}.hl-sr .hl-cevre-oge{padding:12px 12px 14px;border-radius:16px}.hl-sr .hl-cevre-oge img{height:70px}.hl-sr .hl-cevre-oge b{font-size:15px}.hl-sr h2{font-size:34px}.hl-sr .hl-giris{font-size:17px}.hl-sr .hl-maddeler{font-size:16px}.hl-sr .hl-belgeler{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:20px}.hl-sr .hl-belgeler li{flex-direction:column;text-align:center;gap:5px;padding:8px 2px;border-radius:12px}.hl-sr .hl-muhur{width:44px;height:44px;box-shadow:0 0 0 3px rgba(255,255,255,.12)}.hl-sr .hl-muhur::before{inset:3px}.hl-sr .hl-muhur .hl-ik{display:none}.hl-sr .hl-muhur-logo{box-shadow:0 0 0 2px var(--r)}.hl-sr .hl-muhur b{font-size:11px}.hl-sr .hl-muhur b small{font-size:7.5px;margin-top:1px}.hl-sr .hl-belgeler li>span:last-child{font-size:10.5px;line-height:1.2}}
+.hl-sr .hl-no{display:none}@media(max-width:600px){.hl-sr .hl-muhur b small{display:none}.hl-sr .hl-muhur{width:48px!important;height:48px!important}.hl-sr .hl-muhur b{font-size:12px!important}.hl-sr .hl-no{display:block;font-style:normal;font-weight:700;font-size:11.5px;color:#fff;margin-bottom:1px}.hl-sr .hl-belgeler li>span:last-child{font-size:11.5px!important}}
+</style>
+<div class="hl-ic">
+  <div class="hl-ust">
+    <div>
+      <span class="hl-etiket">Belgeli üretim</span>
+      <h2 id="hl-sr-baslik">Her ülkeye ihracat</h2>
+      <p class="hl-giris">Uluslararası kalite, gıda güvenliği ve çevre belgelerimiz sayesinde ürünlerimizi her ülkeye gönderebiliyoruz.</p>
+      </div>
+      <ul class="hl-maddeler">
+        <li>Kalite, gıda güvenliği ve çevre yönetiminde ISO belgeli üretim</li>
+        <li>Kokularımız IFRA sertifikalı, güvenlik bilgi formlarımız (MSDS) hazır</li>
+      </ul>
+    <div class="hl-harita" aria-hidden="true">
+      <img src="https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/hl-gorsel/sertifika-dunya.webp" alt="" width="1440" height="536" loading="lazy" decoding="async">
+      <svg viewBox="0 0 1440 536" preserveAspectRatio="xMidYMid meet"><g fill="none" stroke="#e8fbe1" stroke-opacity=".55" stroke-width="1.1" stroke-linecap="round"><path d="M851 152 Q634 20 417 130"><title>Kanada</title></path><path d="M851 152 Q632 31 412 156"><title>ABD</title></path><path d="M851 152 Q790 99 729 117"><title>Fransa</title></path><path d="M851 152 Q794 96 737 109"><title>Belçika</title></path><path d="M851 152 Q818 115 786 119"><title>Avusturya</title></path><path d="M851 152 Q785 90 720 106"><title>İngiltere</title></path><path d="M851 152 Q826 128 802 133"><title>Sırbistan</title></path><path d="M851 152 Q832 136 813 141"><title>Bulgaristan</title></path><path d="M851 152 Q833 146 815 160"><title>Yunanistan</title></path><path d="M851 152 Q889 155 926 211"><title>Katar</title></path><path d="M851 152 Q881 152 912 194"><title>Kuveyt</title></path><path d="M851 152 Q874 150 897 179"><title>Irak</title></path><path d="M851 152 Q807 79 763 72"><title>Norveç</title></path><path d="M851 152 Q852 156 853 171"><title>KKTC</title></path><path d="M851 152 Q875 135 899 145"><title>Gürcistan</title></path><path d="M851 152 Q888 139 926 169"><title>İran</title></path><path d="M851 152 Q861 102 870 89"><title>Rusya</title></path><path d="M851 152 Q924 108 997 147"><title>Özbekistan</title></path><path d="M851 152 Q902 127 954 160"><title>Türkmenistan</title></path><path d="M851 152 Q885 132 920 150"><title>Azerbaycan</title></path><path d="M851 152 Q835 90 819 74"><title>Estonya</title></path><path d="M851 152 Q834 97 816 84"><title>Letonya</title></path><path d="M851 152 Q848 161 845 192"><title>Mısır</title></path><path d="M851 152 Q824 120 796 122"><title>Macaristan</title></path><path d="M851 152 Q828 109 804 103"><title>Polonya</title></path></g><g fill="#e8fbe1"><circle cx="417" cy="130" r="2.6"/><circle cx="412" cy="156" r="2.6"/><circle cx="729" cy="117" r="2.6"/><circle cx="737" cy="109" r="2.6"/><circle cx="786" cy="119" r="2.6"/><circle cx="720" cy="106" r="2.6"/><circle cx="802" cy="133" r="2.6"/><circle cx="813" cy="141" r="2.6"/><circle cx="815" cy="160" r="2.6"/><circle cx="926" cy="211" r="2.6"/><circle cx="912" cy="194" r="2.6"/><circle cx="897" cy="179" r="2.6"/><circle cx="763" cy="72" r="2.6"/><circle cx="853" cy="171" r="2.6"/><circle cx="899" cy="145" r="2.6"/><circle cx="926" cy="169" r="2.6"/><circle cx="870" cy="89" r="2.6"/><circle cx="997" cy="147" r="2.6"/><circle cx="954" cy="160" r="2.6"/><circle cx="920" cy="150" r="2.6"/><circle cx="819" cy="74" r="2.6"/><circle cx="816" cy="84" r="2.6"/><circle cx="845" cy="192" r="2.6"/><circle cx="796" cy="122" r="2.6"/><circle cx="804" cy="103" r="2.6"/></g><circle cx="851" cy="152" r="26" fill="#c9f0ff" fill-opacity=".22"/><circle cx="851" cy="152" r="7" fill="#c9f0ff"/></svg>
+    </div>
+  </div>
+  <ul class="hl-belgeler">
+    <li><span class="hl-muhur" style="--r:#3f74ab"><svg class="hl-ik" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="1.6"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19M4.2 7h15.6M4.2 17h15.6"/></g></svg><b>ISO<small>9001:2015</small></b></span><span><em class="hl-no">ISO 9001:2015</em>Kalite yönetimi</span></li>
+    <li><span class="hl-muhur" style="--r:#2f7a4c"><svg class="hl-ik" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="1.6"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19M4.2 7h15.6M4.2 17h15.6"/></g></svg><b>ISO<small>14001:2026</small></b></span><span><em class="hl-no">ISO 14001:2026</em>Çevre yönetimi</span></li>
+    <li><span class="hl-muhur" style="--r:#9a6634"><svg class="hl-ik" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="1.6"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19M4.2 7h15.6M4.2 17h15.6"/></g></svg><b>ISO<small>22000:2018</small></b></span><span><em class="hl-no">ISO 22000:2018</em>Gıda güvenliği</span></li>
+    <li><span class="hl-muhur" style="--r:#a8504a"><svg class="hl-ik" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="1.6"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19M4.2 7h15.6M4.2 17h15.6"/></g></svg><b>ISO<small>45001:2018</small></b></span><span><em class="hl-no">ISO 45001:2018</em>İş sağlığı ve güvenliği</span></li>
+    <li><span class="hl-muhur" style="--r:#6a58a0"><svg class="hl-ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 3v6c0 5.2-3.4 9.3-8 11-4.6-1.7-8-5.8-8-11V5z" fill="none" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"/><path d="M8 12l3 3 5-6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><b>GMP</b></span><span>İyi üretim uygulamaları</span></li>
+    <li><span class="hl-muhur" style="--r:#4f6f8f"><svg class="hl-ce" viewBox="0 0 280 200" role="img" aria-label="CE işareti"><path fill="#fff" d="M110 200v-41a59 59 0 0 1 0-118V0a100 100 0 0 0 0 200z"/><path fill="#fff" d="M270 200v-41a59 59 0 0 1-57.4-48H270V91h-57.4A59 59 0 0 1 270 41V0a100 100 0 0 0 0 200z"/></svg></span><span>Avrupa uygunluk işareti</span></li>
+    <li><span class="hl-muhur hl-muhur-logo" style="--r:#c27a9e"><img src="https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/hl-gorsel/sertifika-ifra-logo.webp" alt="IFRA logosu" width="240" height="240" loading="lazy" decoding="async"></span><span>Koku standartlarına uygunluk</span></li>
+    <li><span class="hl-muhur" style="--r:#2e7878"><svg class="hl-ik" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"><path d="M6 2.5h8l4.5 4.5v14.5H6z"/><path d="M14 2.5V7h4.5"/></g><path d="M12 10.5c-1.7 2.2-2.6 3.6-2.6 4.8a2.6 2.6 0 0 0 5.2 0c0-1.2-.9-2.6-2.6-4.8z" fill="#fff"/></svg><b>MSDS</b></span><span>Güvenlik bilgi formu</span></li>
+  </ul>
+  <div class="hl-cevre">
+    <div class="hl-cevre-bas">
+      <h3>Kullanıldıktan sonra da değerli</h3>
+      <p>Ambalajı da içindeki havlu da geri dönüştürülebilir. Üretimimiz ISO 14001 çevre yönetim sistemiyle belgeli.</p>
+      <span class="hl-gd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 19H4.5a1.5 1.5 0 01-1.3-2.25l3.1-5.4"/><path d="M11 19h8.5a1.5 1.5 0 001.3-2.25l-1.6-2.75"/><path d="M14 16l-3 3 3 3"/><path d="M8.6 7.6l1.3-2.3a1.5 1.5 0 012.6 0l3.4 5.9"/><path d="M4 11.2l2.3-.2.9 2.2"/><path d="M15.6 12.6l.3-2.4 2.3.6"/></svg>Geri dönüştürülebilir</span>
+    </div>
+    <div class="hl-cevre-oge"><img src="https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/hl-gorsel/sertifika-paket.webp" alt="Tek malzeme OPP ambalajlı HijyenLab ıslak havlu paketi" width="641" height="324" loading="lazy"><small>Ambalaj</small><b>Tek malzeme OPP, tek tek paketli</b></div>
+    <div class="hl-cevre-oge"><img src="https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/hl-gorsel/sertifika-havlu.webp" alt="Rulo halinde nonwoven ıslak havlu" width="641" height="324" loading="lazy"><small>Havlu</small><b>60 gr/m² çapraz doku nonwoven</b></div>
+  </div>
+</div>
+</section>
+
 <!-- HijyenLab · Ücretsiz numune bölümü (görseller: teslim paketindeki gorseller/ klasörü https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/hl-gorsel/ adresine yüklenir; küçük olanlar dosyanın içindedir) -->
 <section class="hl-nm" id="ucretsiz-numune" aria-labelledby="hl-nm-baslik">
 <style>
@@ -721,6 +796,47 @@ b.addEventListener('click',function(){var s=document.querySelectorAll('#iletisim
 try{g=new Date().toLocaleString('en-US',{timeZone:'Europe/Istanbul',weekday:'short'});}catch(x){g=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][new Date().getDay()];}
 if(g==='Fri'||g==='Sat'||g==='Sun')for(var i=0;i<e.length;i++)e[i].textContent='pazartesi günü';})();
 </script>
+</section>
+
+<!-- HijyenLab · Kendi bünyemizde baskı bölümü (görseller: teslim paketindeki gorseller/ klasörü https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/hl-gorsel/ adresine yüklenir; küçük olanlar dosyanın içindedir) -->
+<section class="hl-bk hl-bka" id="baski" aria-labelledby="hl-bka-b">
+<style>
+.hl-bk{--lac:#1638c4;--yesil:#c9f0ff;font-family:Blinker,Helvetica,Arial,sans-serif;color:#2c3640;padding:76px 20px 80px;overflow:hidden;position:relative;z-index:2}
+.hl-bk *{box-sizing:border-box}
+.hl-bk .hl-ic{max-width:1180px;margin:0 auto}
+.hl-bk .hl-etiket{display:inline-block;background:var(--yesil);color:#0b2286;font-weight:700;font-size:15px;border-radius:999px;padding:5px 14px;margin-bottom:14px}
+.hl-bk h2{font-family:Blinker,Helvetica,Arial,sans-serif;font-size:48px;line-height:1.05;font-weight:700;color:var(--lac);margin:0 0 14px}
+.hl-bk .hl-giris{font-size:20px;line-height:1.55;margin:0;max-width:560px}
+.hl-bk img{display:block;height:auto;max-width:100%}
+
+.hl-bka{background:linear-gradient(180deg,#fff,#f2f7fb)}
+.hl-bka .hl-bas{text-align:center;max-width:720px;margin:0 auto 44px}.hl-bka .hl-giris{margin:0 auto}
+.hl-bka .hl-hat{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.hl-bka .hl-hat::before{content:"";position:absolute;left:4%;right:4%;top:92px;height:14px;border-radius:7px;background:repeating-linear-gradient(90deg,#dbe6f0 0 18px,#e9f0f6 18px 36px)}
+.hl-bka .hl-ist{position:relative;text-align:center}
+.hl-bka .hl-ist .hl-g{height:190px;display:flex;align-items:center;justify-content:center}
+.hl-bka .hl-ist .hl-g img{width:96%}
+.hl-bka .hl-no{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--lac);color:#fff;font-weight:700;margin:8px 0 8px}
+.hl-bka h3{font-family:Blinker,Helvetica,Arial,sans-serif;font-size:22px;color:var(--lac);margin:0 0 6px;overflow-wrap:anywhere;hyphens:auto}
+.hl-bka .hl-ist p{margin:0;font-size:16.5px;line-height:1.45;color:#4a5560}
+.hl-bka .hl-ekran{width:86%;background:#fff;border:1px solid #dbe4ec;border-radius:14px;padding:12px 12px 16px;box-shadow:0 10px 24px rgba(22,56,196,.10)}
+.hl-bka .hl-ekran i{display:block;height:8px;width:38px;border-radius:4px;background:#e3eaf1;margin-bottom:10px}
+.hl-bka .hl-ekran img{border-radius:6px}
+.hl-bka .hl-klise{display:flex;justify-content:center;filter:drop-shadow(0 8px 12px rgba(22,56,196,.18))}
+.hl-bka .hl-klise span{width:56px;height:96px;border-radius:8px;transform:skewY(-8deg);box-shadow:0 8px 16px rgba(22,56,196,.18);display:grid;place-items:center;font-weight:700;color:#fff;font-size:13px}
+@media(max-width:900px){.hl-bka .hl-hat{grid-template-columns:repeat(2,minmax(0,1fr))}.hl-bka .hl-hat::before{display:none}}
+@media(max-width:560px){.hl-bk{padding:48px 16px 56px}.hl-bk h2{font-size:34px}.hl-bk .hl-giris{font-size:18px}.hl-bka .hl-ist .hl-g{height:130px}}
+</style>
+<div class="hl-ic">
+  <div class="hl-bas"><span class="hl-etiket">Kendi bünyemizde baskı</span><h2 id="hl-bka-b">Tasarımdan pakete, hepsi bizde</h2>
+  <p class="hl-giris">Grafik tasarımdan klişeye, baskıdan selefona kadar her adım kendi bünyemizde; renk de süre de bizim kontrolümüzde.</p></div>
+  <ol class="hl-hat" style="list-style:none;margin:0;padding:0">
+    <li class="hl-ist"><div class="hl-g"><div class="hl-ekran"><i></i><img src="https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/hl-gorsel/baski-tasarim-ekran.webp" alt="" width="700" height="280" loading="lazy"></div></div><span class="hl-no">1</span><h3>Tasarım</h3><p>Logonuzla görseli en geç 2 saat içinde ücretsiz hazırlıyoruz; onaylayana kadar değişiklik ücretsiz.</p></li>
+    <li class="hl-ist"><div class="hl-g"><div class="hl-klise"><svg width="150" height="120" viewBox="0 0 150 120" role="img" aria-label="Flekso baskı klişesi" style="max-width:100%;height:auto"><defs><linearGradient id="hl-kl-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7fb7d9"/><stop offset="1" stop-color="#3f7fae"/></linearGradient></defs><g transform="skewY(-6) translate(0,12)"><rect x="18" y="14" width="114" height="84" rx="8" fill="url(#hl-kl-g)" opacity=".92"/><g fill="none" stroke="#d9eef9" stroke-width="3.5"><rect x="34" y="34" width="50" height="22" rx="2"/><path d="M34 70q14-6 28 0t28 0t28 0"/></g><path d="M92 36v18M100 36v18M108 36v18" stroke="#d9eef9" stroke-width="3" opacity=".8"/><rect x="18" y="14" width="114" height="84" rx="8" fill="none" stroke="#fff" stroke-opacity=".5"/></g></svg></div></div><span class="hl-no">2</span><h3>Klişe</h3><p>Klişe bir kez hazırlanır; tekrar siparişte yeniden ücret alınmaz.</p></li>
+    <li class="hl-ist"><div class="hl-g"><img src="https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/hl-gorsel/baski-renkli-baskili.webp" alt="" width="700" height="350" loading="lazy"></div><span class="hl-no">3</span><h3>Flekso baskı</h3><p>Ambalajınız kendi baskı hattımızda flekso tekniğiyle basılır.</p></li>
+    <li class="hl-ist"><div class="hl-g"><img src="https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/hl-gorsel/baski-renkli-selefonlu.webp" alt="Renkli zeminli, selefonlu HijyenLab paketi" width="700" height="350" loading="lazy"></div><span class="hl-no">4</span><h3>Selefon</h3><p>Renkli zeminli ambalajlara mat ya da parlak koruyucu film (selefon) uygulanır.</p></li>
+  </ol>
+</div>
 </section>
 
 <!-- HijyenLab · Tasarım Atölyesi bölümü (görseller: teslim paketindeki gorseller/ klasörü https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/hl-gorsel/ adresine yüklenir; küçük olanlar dosyanın içindedir) -->
@@ -846,122 +962,6 @@ d.addEventListener('click',function(){var h=(y||k).getBoundingClientRect().top+w
     <ul class="hl-artilar"><li>Klişe ücreti yok</li><li>En az 1 koli</li><li>Her çeşitten koli alınabilir</li></ul>
     <p class="hl-bz-koku">Baskısız ürünlerde koku: rulo ve katlı havluda Flambeau, ıslak mendil ve Oshibori'de Yeşil Çay.</p>
     <a class="hl-buton" href="#hl-atolye-uygulama">Baskısız fiyat alın</a>
-  </div>
-</div>
-</section>
-
-<!-- HijyenLab · Kendi bünyemizde baskı bölümü (görseller: teslim paketindeki gorseller/ klasörü https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/hl-gorsel/ adresine yüklenir; küçük olanlar dosyanın içindedir) -->
-<section class="hl-bk hl-bka" id="baski" aria-labelledby="hl-bka-b">
-<style>
-.hl-bk{--lac:#1638c4;--yesil:#c9f0ff;font-family:Blinker,Helvetica,Arial,sans-serif;color:#2c3640;padding:76px 20px 80px;overflow:hidden;position:relative;z-index:2}
-.hl-bk *{box-sizing:border-box}
-.hl-bk .hl-ic{max-width:1180px;margin:0 auto}
-.hl-bk .hl-etiket{display:inline-block;background:var(--yesil);color:#0b2286;font-weight:700;font-size:15px;border-radius:999px;padding:5px 14px;margin-bottom:14px}
-.hl-bk h2{font-family:Blinker,Helvetica,Arial,sans-serif;font-size:48px;line-height:1.05;font-weight:700;color:var(--lac);margin:0 0 14px}
-.hl-bk .hl-giris{font-size:20px;line-height:1.55;margin:0;max-width:560px}
-.hl-bk img{display:block;height:auto;max-width:100%}
-
-.hl-bka{background:linear-gradient(180deg,#fff,#f2f7fb)}
-.hl-bka .hl-bas{text-align:center;max-width:720px;margin:0 auto 44px}.hl-bka .hl-giris{margin:0 auto}
-.hl-bka .hl-hat{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
-.hl-bka .hl-hat::before{content:"";position:absolute;left:4%;right:4%;top:92px;height:14px;border-radius:7px;background:repeating-linear-gradient(90deg,#dbe6f0 0 18px,#e9f0f6 18px 36px)}
-.hl-bka .hl-ist{position:relative;text-align:center}
-.hl-bka .hl-ist .hl-g{height:190px;display:flex;align-items:center;justify-content:center}
-.hl-bka .hl-ist .hl-g img{width:96%}
-.hl-bka .hl-no{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--lac);color:#fff;font-weight:700;margin:8px 0 8px}
-.hl-bka h3{font-family:Blinker,Helvetica,Arial,sans-serif;font-size:22px;color:var(--lac);margin:0 0 6px;overflow-wrap:anywhere;hyphens:auto}
-.hl-bka .hl-ist p{margin:0;font-size:16.5px;line-height:1.45;color:#4a5560}
-.hl-bka .hl-ekran{width:86%;background:#fff;border:1px solid #dbe4ec;border-radius:14px;padding:12px 12px 16px;box-shadow:0 10px 24px rgba(22,56,196,.10)}
-.hl-bka .hl-ekran i{display:block;height:8px;width:38px;border-radius:4px;background:#e3eaf1;margin-bottom:10px}
-.hl-bka .hl-ekran img{border-radius:6px}
-.hl-bka .hl-klise{display:flex;justify-content:center;filter:drop-shadow(0 8px 12px rgba(22,56,196,.18))}
-.hl-bka .hl-klise span{width:56px;height:96px;border-radius:8px;transform:skewY(-8deg);box-shadow:0 8px 16px rgba(22,56,196,.18);display:grid;place-items:center;font-weight:700;color:#fff;font-size:13px}
-@media(max-width:900px){.hl-bka .hl-hat{grid-template-columns:repeat(2,minmax(0,1fr))}.hl-bka .hl-hat::before{display:none}}
-@media(max-width:560px){.hl-bk{padding:48px 16px 56px}.hl-bk h2{font-size:34px}.hl-bk .hl-giris{font-size:18px}.hl-bka .hl-ist .hl-g{height:130px}}
-</style>
-<div class="hl-ic">
-  <div class="hl-bas"><span class="hl-etiket">Kendi bünyemizde baskı</span><h2 id="hl-bka-b">Tasarımdan pakete, hepsi bizde</h2>
-  <p class="hl-giris">Grafik tasarımdan klişeye, baskıdan selefona kadar her adım kendi bünyemizde; renk de süre de bizim kontrolümüzde.</p></div>
-  <ol class="hl-hat" style="list-style:none;margin:0;padding:0">
-    <li class="hl-ist"><div class="hl-g"><div class="hl-ekran"><i></i><img src="https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/hl-gorsel/baski-tasarim-ekran.webp" alt="" width="700" height="280" loading="lazy"></div></div><span class="hl-no">1</span><h3>Tasarım</h3><p>Logonuzla görseli en geç 2 saat içinde ücretsiz hazırlıyoruz; onaylayana kadar değişiklik ücretsiz.</p></li>
-    <li class="hl-ist"><div class="hl-g"><div class="hl-klise"><svg width="150" height="120" viewBox="0 0 150 120" role="img" aria-label="Flekso baskı klişesi" style="max-width:100%;height:auto"><defs><linearGradient id="hl-kl-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7fb7d9"/><stop offset="1" stop-color="#3f7fae"/></linearGradient></defs><g transform="skewY(-6) translate(0,12)"><rect x="18" y="14" width="114" height="84" rx="8" fill="url(#hl-kl-g)" opacity=".92"/><g fill="none" stroke="#d9eef9" stroke-width="3.5"><rect x="34" y="34" width="50" height="22" rx="2"/><path d="M34 70q14-6 28 0t28 0t28 0"/></g><path d="M92 36v18M100 36v18M108 36v18" stroke="#d9eef9" stroke-width="3" opacity=".8"/><rect x="18" y="14" width="114" height="84" rx="8" fill="none" stroke="#fff" stroke-opacity=".5"/></g></svg></div></div><span class="hl-no">2</span><h3>Klişe</h3><p>Klişe bir kez hazırlanır; tekrar siparişte yeniden ücret alınmaz.</p></li>
-    <li class="hl-ist"><div class="hl-g"><img src="https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/hl-gorsel/baski-renkli-baskili.webp" alt="" width="700" height="350" loading="lazy"></div><span class="hl-no">3</span><h3>Flekso baskı</h3><p>Ambalajınız kendi baskı hattımızda flekso tekniğiyle basılır.</p></li>
-    <li class="hl-ist"><div class="hl-g"><img src="https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/hl-gorsel/baski-renkli-selefonlu.webp" alt="Renkli zeminli, selefonlu HijyenLab paketi" width="700" height="350" loading="lazy"></div><span class="hl-no">4</span><h3>Selefon</h3><p>Renkli zeminli ambalajlara mat ya da parlak koruyucu film (selefon) uygulanır.</p></li>
-  </ol>
-</div>
-</section>
-
-<!-- HijyenLab · İhracat ve belgeler bölümü (görseller: teslim paketindeki gorseller/ klasörü https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/hl-gorsel/ adresine yüklenir; küçük olanlar dosyanın içindedir) -->
-<section class="hl-sr" id="sertifikalar" aria-labelledby="hl-sr-baslik">
-<style>
-.hl-sr{--lac:#1638c4;--yesil:#c9f0ff;--acik:#a2afe7;font-family:Blinker,Helvetica,Arial,sans-serif;color:#fff;background:radial-gradient(120% 130% at 85% 15%,#687ed9 0%,#405ccf 50%,#2d4cca 100%);padding:76px 20px 80px;overflow:hidden;position:relative;z-index:2}
-.hl-sr *{box-sizing:border-box}
-.hl-sr .hl-ic{max-width:1180px;margin:0 auto}
-.hl-sr .hl-ust{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 48px;align-items:end}
-.hl-sr .hl-harita{grid-column:1/-1;position:relative;margin-top:18px}
-.hl-sr .hl-harita img{width:100%;height:auto;display:block}
-.hl-sr .hl-harita svg{position:absolute;left:0;top:0;width:100%;aspect-ratio:1440/536;height:auto}
-.hl-sr .hl-etiket{display:inline-block;background:var(--yesil);color:#0b2286;font-weight:700;font-size:15px;border-radius:999px;padding:5px 14px;margin-bottom:14px}
-.hl-sr h2{font-family:Blinker,Helvetica,Arial,sans-serif;font-size:52px;line-height:1.04;font-weight:700;color:#fff;margin:0 0 16px}
-.hl-sr .hl-giris{font-size:20px;line-height:1.55;color:#f4f8ff;margin:0;max-width:520px}
-.hl-sr .hl-maddeler{list-style:none;margin:0;padding:0;display:grid;gap:12px;font-size:18px;color:#f4f8ff}
-.hl-sr .hl-maddeler li{display:flex;align-items:center;gap:12px}
-.hl-sr .hl-maddeler li::before{content:"";flex:none;width:24px;height:24px;border-radius:50%;background:var(--yesil) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%231f3f1f' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
-.hl-sr .hl-belgeler{list-style:none;margin:30px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.hl-sr .hl-belgeler li{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.24);border-radius:20px;padding:16px 18px;display:flex;align-items:center;gap:16px;text-align:left}
-.hl-sr .hl-muhur{flex:none;width:86px;height:86px;border-radius:50%;background:var(--r,#1638c4);color:#fff;display:grid;place-items:center;text-align:center;position:relative;box-shadow:0 0 0 3px rgba(255,255,255,.85)}
-.hl-sr .hl-muhur::before{content:"";position:absolute;inset:5px;border-radius:50%;border:1.5px dashed rgba(255,255,255,.6)}
-.hl-sr .hl-muhur .hl-ik{position:relative;display:block;width:24px;height:24px;margin:0 auto 3px}.hl-sr .hl-muhur>b,.hl-sr .hl-muhur>.hl-ik{position:relative}.hl-sr .hl-muhur{flex-direction:column;align-content:center}.hl-sr .hl-muhur-logo{background:#fff;box-shadow:0 0 0 3px var(--r),0 0 0 6px rgba(255,255,255,.85)}.hl-sr .hl-muhur-logo::before{display:none}.hl-sr .hl-muhur-logo img{width:80%;height:auto;border-radius:50%}.hl-sr .hl-muhur .hl-ce{width:48%;height:auto;position:relative}
-.hl-sr .hl-muhur b{font-size:18px;line-height:1;font-weight:700;color:#fff!important}
-.hl-sr .hl-muhur b small{display:block;font-size:13px;font-weight:700;margin-top:3px;color:#fff!important}
-.hl-sr .hl-belgeler li>span:last-child{font-size:17px;line-height:1.3;color:#f4f8ff}
-.hl-sr .hl-cevre{margin-top:30px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:stretch}
-.hl-sr .hl-cevre-bas h3{font-family:Blinker,Helvetica,Arial,sans-serif;font-size:28px;line-height:1.15;font-weight:700;color:#fff;margin:4px 0 8px}
-.hl-sr .hl-cevre-bas p{font-size:17px;line-height:1.5;color:#f4f8ff;margin:0 0 14px}
-.hl-sr .hl-gd{display:inline-flex;align-items:center;gap:8px;background:var(--yesil);color:#0b2286;font-weight:700;font-size:15px;border-radius:999px;padding:6px 14px}
-.hl-sr .hl-gd svg{width:20px;height:20px}
-.hl-sr .hl-cevre-oge{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.24);border-radius:20px;padding:16px 18px 18px;display:flex;flex-direction:column;gap:4px}
-.hl-sr .hl-cevre-oge img{width:100%;height:110px;object-fit:contain;margin-bottom:8px;filter:drop-shadow(0 10px 14px rgba(0,0,0,.18))}
-.hl-sr .hl-cevre-oge small{font-size:14px;font-weight:700;color:var(--yesil)}
-.hl-sr .hl-cevre-oge b{font-size:17px;line-height:1.3;color:#fff}
-@media(max-width:1000px){.hl-sr .hl-ust{grid-template-columns:minmax(0,1fr)}.hl-sr .hl-harita{order:3}.hl-sr .hl-belgeler{grid-template-columns:repeat(2,minmax(0,1fr))}.hl-sr .hl-cevre{grid-template-columns:repeat(2,minmax(0,1fr))}.hl-sr .hl-cevre-bas{grid-column:1/-1}}
-@media(max-width:600px){.hl-sr{padding:48px 16px 52px}.hl-sr .hl-cevre{gap:10px;margin-top:24px}.hl-sr .hl-cevre-bas h3{font-size:24px}.hl-sr .hl-cevre-bas p{font-size:16px}.hl-sr .hl-cevre-oge{padding:12px 12px 14px;border-radius:16px}.hl-sr .hl-cevre-oge img{height:70px}.hl-sr .hl-cevre-oge b{font-size:15px}.hl-sr h2{font-size:34px}.hl-sr .hl-giris{font-size:17px}.hl-sr .hl-maddeler{font-size:16px}.hl-sr .hl-belgeler{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:20px}.hl-sr .hl-belgeler li{flex-direction:column;text-align:center;gap:5px;padding:8px 2px;border-radius:12px}.hl-sr .hl-muhur{width:44px;height:44px;box-shadow:0 0 0 3px rgba(255,255,255,.12)}.hl-sr .hl-muhur::before{inset:3px}.hl-sr .hl-muhur .hl-ik{display:none}.hl-sr .hl-muhur-logo{box-shadow:0 0 0 2px var(--r)}.hl-sr .hl-muhur b{font-size:11px}.hl-sr .hl-muhur b small{font-size:7.5px;margin-top:1px}.hl-sr .hl-belgeler li>span:last-child{font-size:10.5px;line-height:1.2}}
-.hl-sr .hl-no{display:none}@media(max-width:600px){.hl-sr .hl-muhur b small{display:none}.hl-sr .hl-muhur{width:48px!important;height:48px!important}.hl-sr .hl-muhur b{font-size:12px!important}.hl-sr .hl-no{display:block;font-style:normal;font-weight:700;font-size:11.5px;color:#fff;margin-bottom:1px}.hl-sr .hl-belgeler li>span:last-child{font-size:11.5px!important}}
-</style>
-<div class="hl-ic">
-  <div class="hl-ust">
-    <div>
-      <span class="hl-etiket">Belgeli üretim</span>
-      <h2 id="hl-sr-baslik">Her ülkeye ihracat</h2>
-      <p class="hl-giris">Uluslararası kalite, gıda güvenliği ve çevre belgelerimiz sayesinde ürünlerimizi her ülkeye gönderebiliyoruz.</p>
-      </div>
-      <ul class="hl-maddeler">
-        <li>Kalite, gıda güvenliği ve çevre yönetiminde ISO belgeli üretim</li>
-        <li>Kokularımız IFRA sertifikalı, güvenlik bilgi formlarımız (MSDS) hazır</li>
-      </ul>
-    <div class="hl-harita" aria-hidden="true">
-      <img src="https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/hl-gorsel/sertifika-dunya.webp" alt="" width="1440" height="536" loading="lazy" decoding="async">
-      <svg viewBox="0 0 1440 536" preserveAspectRatio="xMidYMid meet"><g fill="none" stroke="#e8fbe1" stroke-opacity=".55" stroke-width="1.1" stroke-linecap="round"><path d="M851 152 Q634 20 417 130"><title>Kanada</title></path><path d="M851 152 Q632 31 412 156"><title>ABD</title></path><path d="M851 152 Q790 99 729 117"><title>Fransa</title></path><path d="M851 152 Q794 96 737 109"><title>Belçika</title></path><path d="M851 152 Q818 115 786 119"><title>Avusturya</title></path><path d="M851 152 Q785 90 720 106"><title>İngiltere</title></path><path d="M851 152 Q826 128 802 133"><title>Sırbistan</title></path><path d="M851 152 Q832 136 813 141"><title>Bulgaristan</title></path><path d="M851 152 Q833 146 815 160"><title>Yunanistan</title></path><path d="M851 152 Q889 155 926 211"><title>Katar</title></path><path d="M851 152 Q881 152 912 194"><title>Kuveyt</title></path><path d="M851 152 Q874 150 897 179"><title>Irak</title></path><path d="M851 152 Q807 79 763 72"><title>Norveç</title></path><path d="M851 152 Q852 156 853 171"><title>KKTC</title></path><path d="M851 152 Q875 135 899 145"><title>Gürcistan</title></path><path d="M851 152 Q888 139 926 169"><title>İran</title></path><path d="M851 152 Q861 102 870 89"><title>Rusya</title></path><path d="M851 152 Q924 108 997 147"><title>Özbekistan</title></path><path d="M851 152 Q902 127 954 160"><title>Türkmenistan</title></path><path d="M851 152 Q885 132 920 150"><title>Azerbaycan</title></path><path d="M851 152 Q835 90 819 74"><title>Estonya</title></path><path d="M851 152 Q834 97 816 84"><title>Letonya</title></path><path d="M851 152 Q848 161 845 192"><title>Mısır</title></path><path d="M851 152 Q824 120 796 122"><title>Macaristan</title></path><path d="M851 152 Q828 109 804 103"><title>Polonya</title></path></g><g fill="#e8fbe1"><circle cx="417" cy="130" r="2.6"/><circle cx="412" cy="156" r="2.6"/><circle cx="729" cy="117" r="2.6"/><circle cx="737" cy="109" r="2.6"/><circle cx="786" cy="119" r="2.6"/><circle cx="720" cy="106" r="2.6"/><circle cx="802" cy="133" r="2.6"/><circle cx="813" cy="141" r="2.6"/><circle cx="815" cy="160" r="2.6"/><circle cx="926" cy="211" r="2.6"/><circle cx="912" cy="194" r="2.6"/><circle cx="897" cy="179" r="2.6"/><circle cx="763" cy="72" r="2.6"/><circle cx="853" cy="171" r="2.6"/><circle cx="899" cy="145" r="2.6"/><circle cx="926" cy="169" r="2.6"/><circle cx="870" cy="89" r="2.6"/><circle cx="997" cy="147" r="2.6"/><circle cx="954" cy="160" r="2.6"/><circle cx="920" cy="150" r="2.6"/><circle cx="819" cy="74" r="2.6"/><circle cx="816" cy="84" r="2.6"/><circle cx="845" cy="192" r="2.6"/><circle cx="796" cy="122" r="2.6"/><circle cx="804" cy="103" r="2.6"/></g><circle cx="851" cy="152" r="26" fill="#c9f0ff" fill-opacity=".22"/><circle cx="851" cy="152" r="7" fill="#c9f0ff"/></svg>
-    </div>
-  </div>
-  <ul class="hl-belgeler">
-    <li><span class="hl-muhur" style="--r:#3f74ab"><svg class="hl-ik" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="1.6"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19M4.2 7h15.6M4.2 17h15.6"/></g></svg><b>ISO<small>9001:2015</small></b></span><span><em class="hl-no">ISO 9001:2015</em>Kalite yönetimi</span></li>
-    <li><span class="hl-muhur" style="--r:#2f7a4c"><svg class="hl-ik" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="1.6"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19M4.2 7h15.6M4.2 17h15.6"/></g></svg><b>ISO<small>14001:2026</small></b></span><span><em class="hl-no">ISO 14001:2026</em>Çevre yönetimi</span></li>
-    <li><span class="hl-muhur" style="--r:#9a6634"><svg class="hl-ik" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="1.6"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19M4.2 7h15.6M4.2 17h15.6"/></g></svg><b>ISO<small>22000:2018</small></b></span><span><em class="hl-no">ISO 22000:2018</em>Gıda güvenliği</span></li>
-    <li><span class="hl-muhur" style="--r:#a8504a"><svg class="hl-ik" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="1.6"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19M4.2 7h15.6M4.2 17h15.6"/></g></svg><b>ISO<small>45001:2018</small></b></span><span><em class="hl-no">ISO 45001:2018</em>İş sağlığı ve güvenliği</span></li>
-    <li><span class="hl-muhur" style="--r:#6a58a0"><svg class="hl-ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 3v6c0 5.2-3.4 9.3-8 11-4.6-1.7-8-5.8-8-11V5z" fill="none" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"/><path d="M8 12l3 3 5-6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><b>GMP</b></span><span>İyi üretim uygulamaları</span></li>
-    <li><span class="hl-muhur" style="--r:#4f6f8f"><svg class="hl-ce" viewBox="0 0 280 200" role="img" aria-label="CE işareti"><path fill="#fff" d="M110 200v-41a59 59 0 0 1 0-118V0a100 100 0 0 0 0 200z"/><path fill="#fff" d="M270 200v-41a59 59 0 0 1-57.4-48H270V91h-57.4A59 59 0 0 1 270 41V0a100 100 0 0 0 0 200z"/></svg></span><span>Avrupa uygunluk işareti</span></li>
-    <li><span class="hl-muhur hl-muhur-logo" style="--r:#c27a9e"><img src="https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/hl-gorsel/sertifika-ifra-logo.webp" alt="IFRA logosu" width="240" height="240" loading="lazy" decoding="async"></span><span>Koku standartlarına uygunluk</span></li>
-    <li><span class="hl-muhur" style="--r:#2e7878"><svg class="hl-ik" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"><path d="M6 2.5h8l4.5 4.5v14.5H6z"/><path d="M14 2.5V7h4.5"/></g><path d="M12 10.5c-1.7 2.2-2.6 3.6-2.6 4.8a2.6 2.6 0 0 0 5.2 0c0-1.2-.9-2.6-2.6-4.8z" fill="#fff"/></svg><b>MSDS</b></span><span>Güvenlik bilgi formu</span></li>
-  </ul>
-  <div class="hl-cevre">
-    <div class="hl-cevre-bas">
-      <h3>Kullanıldıktan sonra da değerli</h3>
-      <p>Ambalajı da içindeki havlu da geri dönüştürülebilir. Üretimimiz ISO 14001 çevre yönetim sistemiyle belgeli.</p>
-      <span class="hl-gd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 19H4.5a1.5 1.5 0 01-1.3-2.25l3.1-5.4"/><path d="M11 19h8.5a1.5 1.5 0 001.3-2.25l-1.6-2.75"/><path d="M14 16l-3 3 3 3"/><path d="M8.6 7.6l1.3-2.3a1.5 1.5 0 012.6 0l3.4 5.9"/><path d="M4 11.2l2.3-.2.9 2.2"/><path d="M15.6 12.6l.3-2.4 2.3.6"/></svg>Geri dönüştürülebilir</span>
-    </div>
-    <div class="hl-cevre-oge"><img src="https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/hl-gorsel/sertifika-paket.webp" alt="Tek malzeme OPP ambalajlı HijyenLab ıslak havlu paketi" width="641" height="324" loading="lazy"><small>Ambalaj</small><b>Tek malzeme OPP, tek tek paketli</b></div>
-    <div class="hl-cevre-oge"><img src="https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/hl-gorsel/sertifika-havlu.webp" alt="Rulo halinde nonwoven ıslak havlu" width="641" height="324" loading="lazy"><small>Havlu</small><b>60 gr/m² çapraz doku nonwoven</b></div>
   </div>
 </div>
 </section>

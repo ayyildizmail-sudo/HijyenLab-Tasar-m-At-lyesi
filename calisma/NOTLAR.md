@@ -299,3 +299,5 @@ D (koruyun) maddeleri: kullanıcıyla konuşulacak.
   boyut ve konum, altında yer gölgesi; kartlar kendi renginde (pembe/sarı/şeftali/açık yeşil).
 - Fotoğraflar kullanıcının gönderdiği örneklerden kesildi. Kullanıcı "lisansları yok, kullanabilirsin" dedi (karar kullanıcıda).
   Uyarı verildi: bir kısmı stok sitelerinden olabilir; kullanıcı telifsiz arama istemedi. Dosyalar: urunler/gorseller/koku-*.png
+
+- 01.12.2026 bölüm sırası güncellendi: Açılış, Ürünler, Sıcak/serin, Referanslar, İhracat+belgeler+çevre, Numune, Baskı, Tasarım Atölyesi, Baskısız, SSS, İletişim (güven bölümleri tekliften önce).

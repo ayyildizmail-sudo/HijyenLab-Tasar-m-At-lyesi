@@ -25,12 +25,13 @@ YENİ BÖLÜM SIRASI (menünün altından itibaren, yukarıdan aşağıya):
    2. Ürünler           (hijyenlab-urunler-bolumu.html)
    3. Sıcak ya da serin (hijyenlab-sicak-soguk-bolumu.html)
    4. Referanslar       (hijyenlab-referanslar-bolumu.html)
-   5. Ücretsiz numune   (hijyenlab-numune-bolumu.html)
-   6. Tasarım Atölyesi  (hijyenlab-atolye-bolumu.html)
-   7. Baskısız ürünler  (hijyenlab-baskisiz-bolumu.html)
-   8. Kendi baskımız    (hijyenlab-baski-bolumu.html)
-   9. Her ülkeye ihracat, belgeler ve çevre (hijyenlab-sertifika-bolumu.html)
-  10. İletişim ve alt bilgi (hijyenlab-iletisim-bolumu.html)
+   5. Her ülkeye ihracat, belgeler ve çevre (hijyenlab-sertifika-bolumu.html)
+   6. Ücretsiz numune   (hijyenlab-numune-bolumu.html)
+   7. Kendi baskımız    (hijyenlab-baski-bolumu.html)
+   8. Tasarım Atölyesi  (hijyenlab-atolye-bolumu.html)
+   9. Baskısız ürünler  (hijyenlab-baskisiz-bolumu.html)
+  10. Sık sorulan sorular (hijyenlab-sss-bolumu.html)
+  11. İletişim ve alt bilgi (hijyenlab-iletisim-bolumu.html)
    Yeni bölümleri eski bölümlerin yerine koyarken bu sırayı esas alın. Elementor'da bölümü
    tutup sürükleyerek ya da bölümün sağ tık menüsündeki taşıma ile sıralayabilirsiniz.
 
