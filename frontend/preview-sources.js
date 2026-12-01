@@ -12,17 +12,17 @@ globalThis.PrivatePreviewSamples = [
       0,
       0,
       709,
-      322
+      333
     ],
     "back": [
       0,
       0,
       709,
-      320
+      306
     ],
     "hashes": {
-      "front": "1b59c64a09b35ac4299f20e4aa09fb6da08012596ba2f2902c6109257008f090",
-      "back": "f5b93e7c822e3df924d44086481b65ea1f45d3cb653c18dcd4137e7049e3b508"
+      "front": "f6dee00c0364b226f69e7defd8d1c869dae86a6b3c1d762f84de6877f2600212",
+      "back": "a2f85d2fb86ee64f000d83b25d0f7e04dc3fa019f2e639703d77788a9e531cfb"
     }
   },
   {
@@ -37,17 +37,17 @@ globalThis.PrivatePreviewSamples = [
       0,
       0,
       709,
-      322
+      333
     ],
     "back": [
       0,
       0,
       709,
-      320
+      306
     ],
     "hashes": {
-      "front": "284acd8b17f8c5da6934656c3bf5c9702268c066e54eab6ce60dcba784109926",
-      "back": "fb51b27231b06759cf3e5815f259dc15cab401bee29874c20b5f4ada46a03e8a"
+      "front": "efb0d31a0e24a4328588f145a6c4b006fbcad019513ddb034e08343b6eafef77",
+      "back": "0960d2a30da0fe0072b73e1b33f05403299794fa92d2078c77bf1d680947c771"
     }
   },
   {
@@ -62,17 +62,17 @@ globalThis.PrivatePreviewSamples = [
       0,
       0,
       709,
-      322
+      333
     ],
     "back": [
       0,
       0,
       709,
-      320
+      306
     ],
     "hashes": {
-      "front": "c1ea5c4225761a0f69aae4cc0dab6a2d6e9ee9c65fcf587411adfb7b07dd38c9",
-      "back": "e3d314087188c0036b86142df163df28cc84054e288c6585a640ba3915e1f1d5"
+      "front": "84ad184187d763e3c11ea42d4ddf845d4c5eccefe07407668e20d8ee21cf9cf7",
+      "back": "a2f85d2fb86ee64f000d83b25d0f7e04dc3fa019f2e639703d77788a9e531cfb"
     }
   },
   {
@@ -87,17 +87,17 @@ globalThis.PrivatePreviewSamples = [
       0,
       0,
       709,
-      322
+      365
     ],
     "back": [
       0,
       0,
       709,
-      320
+      306
     ],
     "hashes": {
-      "front": "bf17506d1bf974a2ad24fe198f86583be13493fb8101b502ac6b631b8d3cbe6c",
-      "back": "b0ada7b786c66001ea7e8c4994916ed1fa1130efd4224e76bd8a4ae04fb70bb9"
+      "front": "ed63f1c2c70f3be214debc82a428bda2c8743fa6ceea88cd743a4b0f927a1d56",
+      "back": "0ffa4c825faec7a62b64c6832ed355046d2c1e85b1dc6840db9e3647c0c1f474"
     }
   },
   {
@@ -112,17 +112,17 @@ globalThis.PrivatePreviewSamples = [
       0,
       0,
       709,
-      322
+      333
     ],
     "back": [
       0,
       0,
       709,
-      320
+      306
     ],
     "hashes": {
-      "front": "53e50301242ba8b05a3eca13a87df0e5901f9b848c9f274b8a4577159bcee13f",
-      "back": "9e3e8af41f3b4399af845b72ba6d26976be16accfb908a58dcbd241a3b7fd689"
+      "front": "dc98b5a2ac606ac3b9702d16864e0fe458a29e82a484109b2bbfad96d933b135",
+      "back": "a2f85d2fb86ee64f000d83b25d0f7e04dc3fa019f2e639703d77788a9e531cfb"
     }
   },
   {

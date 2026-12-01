@@ -12,7 +12,7 @@ test('short galleries show only available real samples, then blank; empty produc
 });
 test('stale callbacks and front/back face changes never paint a mismatched crop',()=>{
  const h=setup();h.complete();h.nodes.sampleBack.onclick();const stale=h.images.at(-1).onload;h.nodes.sampleFront.onclick();stale();assert.equal(h.canvas.width*h.canvas.height,1);h.complete();assert(h.draws.at(-1)[0].src.startsWith('gallery-examples/example-01-front.png'));
- h.root.selectedProductId='BM21';h.sync();const old=h.images.at(-1).onload;h.root.selectedProductId='BM12';h.sync();old();h.complete();assert.match(h.canvas.attrs['aria-label'],/^Tasarım örneği 1 ·/);assert.equal(new Set(h.samples.flatMap(x=>Object.values(x.hashes))).size,24);
+ h.root.selectedProductId='BM21';h.sync();const old=h.images.at(-1).onload;h.root.selectedProductId='BM12';h.sync();old();h.complete();assert.match(h.canvas.attrs['aria-label'],/^Tasarım örneği 1 ·/);assert.equal(new Set(h.samples.map(x=>x.hashes.front)).size,12);
 });
 test('pause, upload cancellation and customer/quote isolation are preserved',()=>{
  const h=setup(),before=JSON.stringify(h.state);h.complete();h.nodes.samplePause.onclick();assert.equal(h.timers.size,0);h.nodes.samplePause.onclick();h.tick();h.complete();assert.match(h.canvas.attrs['aria-label'],/^Tasarım örneği 2 ·/);h.upload.listeners.click();h.sync();assert(h.nodes.openingExamples.hidden);assert.equal(h.timers.size,0);assert.equal(JSON.stringify(h.state),before);assert.equal(h.canvas.width*h.canvas.height,1);

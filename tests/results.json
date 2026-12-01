@@ -44,7 +44,7 @@
     "status": "PASS"
   },
   {
-    "name": "Existing cliché pending flag",
+    "name": "Legacy existing cliché normalizes to new pricing without pending discount",
     "status": "PASS"
   },
   {
