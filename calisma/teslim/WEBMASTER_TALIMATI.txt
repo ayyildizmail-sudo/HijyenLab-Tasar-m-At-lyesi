@@ -395,3 +395,14 @@ YENİ BÖLÜM SIRASI (menünün altından itibaren, yukarıdan aşağıya):
    Code eklentisi ya da Yoast / Rank Math'in şema alanı). Türkçe ana sayfaya A bloğu, her dilin ana sayfasına
    kendi B bloğu. Dosyadaki "LOGO-ADRESI" kısmını logonun sitedeki gerçek adresiyle değiştirin. Ekledikten
    sonra Google'ın "Zengin Sonuçlar Testi" (search.google.com/test/rich-results) ile kontrol edin.
+
+26) GOOGLE BAŞLIK / AÇIKLAMA VE DİL BAĞLANTILARI
+   hijyenlab-seo-basliklar.txt: her dilin ana sayfası için Google'da görünecek başlık ve açıklama (Yoast/Rank Math)
+   ile WPML hreflang ve canonical kontrolü.
+
+27) YAZI TİPLERİ (hız + Rusça/Bulgarca/Yunanca)
+   a) Blinker yalnızca 400, 600 ve 700 kalınlıklarıyla yüklensin (300 ve 800 kullanılmıyor).
+   b) Rusça, Bulgarca ve Yunanca sayfalarda "Commissioner" yazı tipi de yüklensin (400, 600, 700; Kiril ve Yunan
+      alt kümeleri). Bölüm dosyaları bu dillerde önce Commissioner'ı kullanır; Blinker'da bu harfler yok.
+   c) Avrupa (KVKK/GDPR) açısından yazı tiplerini Google sunucusundan değil sitenin kendisinden yükleyin
+      (The7 > Typography'de yerel yükleme ya da "OMGF" eklentisi).

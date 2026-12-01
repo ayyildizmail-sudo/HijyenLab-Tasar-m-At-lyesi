@@ -1,0 +1,55 @@
+HijyenLab · Ana sayfa için Google başlığı ve açıklaması (her dil)
+====================================================================
+Nereye: Yoast SEO / Rank Math → ana sayfa düzenleme → "SEO başlığı" ve "Meta açıklama".
+WPML ile her dilin ana sayfasına kendi satırları girilir. Başlık ~60, açıklama ~155 karakteri geçmez.
+
+TR  /
+  Başlık:    Logolu Rulo Islak Havlu, Islak Mendil ve Oshibori Üreticisi | HijyenLab
+  Açıklama:  Otel, restoran ve kurumlara logolu rulo ıslak havlu, sıcak/soğuk havlu, ıslak mendil ve Oshibori. Ücretsiz numune, 2 saatte ücretsiz tasarım.
+
+EN  /en/
+  Title:       Custom Wet Towels, Wet Wipes & Oshibori Manufacturer | HijyenLab
+  Description: Logo-printed roll wet towels, hot and cold towels, wet wipes and Oshibori for hotels, restaurants and companies. Free samples, free design in 2 hours.
+
+DE  /de/
+  Titel:        Feuchttücher, Erfrischungstücher & Oshibori mit Logo | HijyenLab
+  Beschreibung: Hersteller von Feuchttüchern auf der Rolle, heißen und kalten Tüchern, Erfrischungstüchern und Oshibori mit Ihrem Logo. Kostenlose Muster.
+
+FR  /fr/
+  Titre:        Serviettes humides, lingettes et Oshibori personnalisés | HijyenLab
+  Description:  Fabricant de serviettes humides en rouleau, serviettes chaudes et froides, lingettes et Oshibori avec votre logo pour hôtels et restaurants. Échantillons gratuits.
+
+ES  /es/
+  Título:       Toallas húmedas, toallitas y Oshibori con logotipo | HijyenLab
+  Descripción:  Fabricante de toallas húmedas en rollo, toallas calientes y frías, toallitas y Oshibori con su logotipo para hoteles y restaurantes. Muestras gratis.
+
+RU  /ru/
+  Заголовок:    Влажные полотенца, салфетки и осибори с логотипом | HijyenLab
+  Описание:     Производитель рулонных влажных полотенец, горячих и холодных полотенец, влажных салфеток и осибори с вашим логотипом для отелей и ресторанов.
+
+RO  /ro/
+  Titlu:        Șervețele umede, prosoape calde și Oshibori cu logo | HijyenLab
+  Descriere:    Producător de șervețele umede rulou, prosoape calde și reci, șervețele în plic și Oshibori cu logo pentru hoteluri și restaurante. Mostre gratuite.
+
+AR  /ar/
+  العنوان:      مناشف مبللة ومناديل وأوشيبوري بشعاركم | HijyenLab
+  الوصف:        مصنّع المناشف المبللة الملفوفة والمناشف الساخنة والباردة والمناديل المبللة والأوشيبوري بشعاركم للفنادق والمطاعم. عينات مجانية.
+
+EL  /el/
+  Τίτλος:       Υγρές πετσέτες, μαντηλάκια και Oshibori με λογότυπο | HijyenLab
+  Περιγραφή:    Κατασκευαστής υγρών πετσετών ρολό, ζεστών και κρύων πετσετών, υγρών μαντηλιών και Oshibori με το λογότυπό σας για ξενοδοχεία και εστιατόρια.
+
+BG  /bg/
+  Заглавие:     Мокри кърпи, кърпички и осибори с лого | HijyenLab
+  Описание:     Производител на навити мокри кърпи, топли и студени кърпи, мокри кърпички и осибори с вашето лого за хотели и ресторанти. Безплатни мостри.
+
+
+DİLLERİN BİRBİRİNİ GÖSTERMESİ (hreflang)
+---------------------------------------
+WPML → Ayarlar → "Dil URL biçimi: dizin (/en/ …)" seçili ve "hreflang bağlantılarını ekle" açık olsun.
+Kontrol: ana sayfanın kaynak kodunda her dil için şu satırlar görünmeli (WPML kendisi ekler):
+  <link rel="alternate" hreflang="tr" href="https://www.hijyenlab.com/">
+  <link rel="alternate" hreflang="en" href="https://www.hijyenlab.com/en/">
+  … (de, fr, es, ru, ro, ar, el, bg)
+  <link rel="alternate" hreflang="x-default" href="https://www.hijyenlab.com/en/">
+Her dil kendi adresini "canonical" olarak göstermeli (Yoast/Rank Math bunu kendisi yapar; başka dile canonical verilmemeli).
