@@ -87,17 +87,17 @@ globalThis.PrivatePreviewSamples = [
       0,
       0,
       709,
-      365
+      296
     ],
     "back": [
       0,
       0,
       709,
-      306
+      308
     ],
     "hashes": {
-      "front": "ed63f1c2c70f3be214debc82a428bda2c8743fa6ceea88cd743a4b0f927a1d56",
-      "back": "0ffa4c825faec7a62b64c6832ed355046d2c1e85b1dc6840db9e3647c0c1f474"
+      "front": "4ad13a332775f00f15a02100042e22e4dc9a9d911da07434bff5b57c392fde0a",
+      "back": "8a54f4654f279c38d05ba29974142c56b7e3ca1c0c881c777b84d9a3255b143d"
     }
   },
   {
