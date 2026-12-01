@@ -4,6 +4,7 @@ import vm from 'node:vm';
 import {readFileSync} from 'node:fs';
 import {createRequire} from 'node:module';
 import ts from 'typescript';
+import catalog from '../frontend/product-catalog.js';
 const require=createRequire(import.meta.url),safety=require('../frontend/content-safety.js');
 const app=readFileSync(new URL('../frontend/app.js',import.meta.url),'utf8'),rear=readFileSync(new URL('../frontend/rear-preview.js',import.meta.url),'utf8');
 function functionSource(source,name){const ast=ts.createSourceFile('test.js',source,ts.ScriptTarget.Latest,true,ts.ScriptKind.JS);const node=ast.statements.find(n=>ts.isFunctionDeclaration(n)&&n.name?.text===name);assert.ok(node,name);return node.getText(ast);}
@@ -43,7 +44,7 @@ test('whole-field quotation removes only an old local block notice and preserves
  controls.status.textContent='Unrelated file error';box.showContentSafetyBlock();assert.equal(controls.status.textContent,'Unrelated file error');
 });
 test('actual request validation covers nested notes and unprinted contacts',()=>{
- const source=readFileSync(new URL('../frontend/visitor-requests.js',import.meta.url),'utf8'),context={HijyenContentSafety:safety};vm.createContext(context);vm.runInContext(source,context);
+ const source=readFileSync(new URL('../frontend/visitor-requests.js',import.meta.url),'utf8'),context={HijyenContentSafety:safety,ProductCatalog:catalog};vm.createContext(context);vm.runInContext(source,context);
  const p={contact:{contactName:'Ali',phone:'05550000000'},printMode:'unprinted',productId:'BM12',fragrance:'flambau',quantity:400,design:null};
  for(const override of [{notes:'fuck you'},{contact:{...p.contact,companyName:'fick dich'}},{design:{rearText:'hijo de puta'}}])assert.match(context.HijyenLabVisitorRequests.requestError({...p,...override}),/içerik kurallarımıza/);
  assert.equal(context.HijyenLabVisitorRequests.requestError(p),'');

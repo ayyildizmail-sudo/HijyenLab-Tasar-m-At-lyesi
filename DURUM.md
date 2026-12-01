@@ -22,7 +22,7 @@ Tek komut:
 node scripts/run-tests.mjs
 ```
 
-Sonuç (26 Kasım 2026): **231 dosya, 219 geçti, 12 gizli görsel bekliyor, 0 başarısız.** Ürün kuralları kontrolü ve dosya sürüm kontrolü de geçti. Sunucu testleri (`npm run test:server`) 34/34.
+Sonuç (1 Aralık 2026): **243 dosya (`.test.cjs` ve `.test.mjs`), 231 geçti, 12 gizli görsel bekliyor, 0 başarısız.** Ürün kuralları kontrolü ve dosya sürüm kontrolü de geçti. Sunucu testleri (`npm run test:server`) 35/35.
 
 Komut ayrıca şunları kontrol eder:
 - `scripts/sync-commercial-rules.mjs --check`: sunucudaki kural kopyası katalogla aynı mı?
@@ -39,6 +39,26 @@ node scripts/prepare-legacy-frontend.mjs --preview-only && node scripts/run-fram
 ```
 
 Bu komutla derleme 26 Kasım'da başarıyla tamamlandı.
+
+
+**Otomatik test (GitHub Actions, `.github/workflows/test.yml`):** Her gönderimde ve çekme isteğinde şu adımlar çalışır:
+- lint
+- test kapısı
+- sunucu testleri
+- derleme
+- yerel duman testi (`scripts/smoke-local.mjs`): yeni yerel D1 kurar; sayfaları, yönetim panelini ve talep uçlarını dener; geçerli bir talebi kaydedip okur.
+- canlı bağımlılıklarda güvenlik taraması
+
+CI makinesine geliştirme ortamıyla aynı yazı tipleri (sans-serif = Inter) ve Python PIL kurulur. 1 Aralık'ta ilk tam yeşil sonuç alındı.
+
+**Makineye duyarlı testler (çözüldü, 1 Aralık 2026):** Üç sentetik görsel testi (`flexo-single-family-gradient`, `flexo-three-ink-rendered`, `source-package-ground`) girdi görselini o anda çiziyordu. Yazı ve renk geçişi işlemciye göre birkaç piksel farklı çıktığı için bu testler Xeon 6975P'de geçiyor, EPYC 9V74 ve Xeon 8573C'de kırılıyordu. Artık girdiler `tests/fixtures/frozen/` içindeki PNG'lerden okunuyor (`tests/helpers/frozen-canvas.cjs`). Girdiyi bilerek yeniden üretmek için: `HIJYENLAB_FREEZE_FIXTURES=1 node tests/<ad>.test.cjs`. Sonrasında üç CI çalıştırmasının üçü de yeşil geçti, biri EPYC'deydi.
+
+**Bağımlılıklar (1 Aralık 2026):**
+- next 16.4.6; react, react-dom ve react-server-dom-webpack 19.3.1.
+- Kullanılmayan zod ve @hookform/resolvers kaldırıldı.
+- `npm audit --omit=dev`: 0 açık.
+- Kalan açıklar yalnızca yerel geliştirme araçlarında: wrangler/miniflare, vite, drizzle-kit, ayrıca vinext'in kullanılmayan og/görsel bağımlılıkları.
+- vinext ve Cloudflare eklentisi henüz yükseltilmedi.
 
 ## 3. Ürün kuralları: tek kaynak
 
@@ -90,12 +110,13 @@ Bunlar yapılmadı. Bu ortamda yapılamazlar ya da ürün sahibinin kararını g
 6. Eğik veya kavisli tabela yazısı için kullanıcının köşe işaretleyerek onayladığı bir "düzleştirme önerisi".
 7. Gizli görsel testleri için erişimi kısıtlı ayrı bir test ortamı.
 8. Ön yüzde global değişkenlere bağımlılığın envanteri ve kademeli olarak modüllere ayrılması.
+9. **Açılış mockupları değişecek (ürün sahibi isteği, 1 Aralık 2026):** Uygulama açılınca otomatik dönen tasarım örnekleri farklı firmalarla değiştirilecek. Hem renkli zemin hem beyaz zemin örnekleri olacak. Firma listesi ve logo kullanım izinleri ürün sahibinden alınacak (`frontend/preview-sources.js`, `frontend/gallery-examples/`). — YAPILDI: Hilton, Yakamengen, Rixos, Uluova (orijinal tasarım), Swissotel.
 
 
 ## 6a. Canlıya alırken dikkat
 
 1. **Önce veritabanı, sonra kod:** `drizzle/0005_lead_heater_request.sql`, yeni sunucu kodundan önce canlı D1'e uygulanmalı. Aksi halde talep kaydı `heater_quantity` sütununu bulamaz ve başarısız olur. Önce yedek alınmalı, mümkünse önce deneme D1'inde çalıştırılmalı.
-2. **Talep kaydı içerik denetimi bağlı değil:** `server/lead-service.mjs`, her talebi `guardTransmission` ile denetliyor, ama API uçları bir denetim servisi vermiyor (`adapter` boş). Bu yüzden talep kaydı açılsa bile her talep `content_check_unavailable` hatasıyla reddedilir. Bu sorun 27 Kasım'dan önce de vardı. Talep kaydını açmadan önce bir denetim servisi bağlanmalı ya da denetimin nasıl yapılacağına karar verilmeli.
+2. **Talep kaydı içerik denetimi (1 Aralık 2026'da karara bağlandı):** Ürün sahibi "yerel denetim yeter" kararını verdi. Talepler sunucudaki yerel küfür ve hakaret listesinden geçiyor, temizse kaydediliyor. Yönetim panelinde "otomatik bağlam denetimi yapılmadı" notu çıkıyor. Dış servis kullanılmıyor. Önceki durum şuydu: `server/lead-service.mjs`, her talebi `guardTransmission` ile denetliyor, ama API uçları bir denetim servisi vermiyor (`adapter` boş). Bu yüzden talep kaydı açılsa bile her talep `content_check_unavailable` hatasıyla reddedilir. Bu sorun 27 Kasım'dan önce de vardı. Talep kaydını açmadan önce bir denetim servisi bağlanmalı ya da denetimin nasıl yapılacağına karar verilmeli.
 
 ## 7. Klasör rehberi
 

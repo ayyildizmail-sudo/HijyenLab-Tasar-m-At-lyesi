@@ -1,7 +1,9 @@
 /* eslint-disable @typescript-eslint/no-require-imports -- Native-canvas/PNG/JPEG regression, not browser or customer-source evidence. */
 'use strict';
 const {test}=require('node:test'),assert=require('node:assert/strict'),{createHash}=require('node:crypto');
-const {createCanvas,loadImage,ImageData}=require('@napi-rs/canvas'),{propose}=require('../frontend/flexo-design-proposal'),{gradientArtwork,flatArtwork}=require('./helpers/single-family-gradient.cjs');
+const {createCanvas,loadImage,ImageData}=require('@napi-rs/canvas'),{propose}=require('../frontend/flexo-design-proposal'),G=require('./helpers/single-family-gradient.cjs'),{frozenCanvas}=require('./helpers/frozen-canvas.cjs');
+// CPU-independent inputs: gradients are replayed from tests/fixtures/frozen (see tests/helpers/frozen-canvas.cjs).
+const gradientArtwork=(family='gold')=>frozenCanvas('sfg-gradient-'+family,()=>G.gradientArtwork(family)),flatArtwork=(colors=['#000080','#0000ff'])=>frozenCanvas('sfg-flat-'+colors.join('-').replace(/#/g,''),()=>G.flatArtwork(colors));
 const pixels=c=>c.getContext('2d').getImageData(0,0,c.width,c.height).data;
 const digest=d=>createHash('sha256').update(d).digest('hex');
 async function roundtrip(c,quality='png'){

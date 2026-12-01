@@ -1,0 +1,53 @@
+# Otomatik test kapısı: her gönderimde ve çekme isteğinde çalışır.
+# Gizli müşteri görselleri burada yoktur; o testler tests/private-fixture-tests.json listesinde ayrı raporlanır
+# ve kapıyı kırmaz. Canlı siteye, Cloudflare hesabına veya uzak veritabanına dokunmaz.
+name: Test kapısı
+
+on:
+  push:
+    branches: ['main', 'ozellik/**', 'deneme/**', 'duzeltme/**', 'claude/**']
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: test-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      WRANGLER_SEND_METRICS: 'false'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.13'
+          cache: npm
+      - name: Makine bilgisi
+        run: lscpu | grep -E 'Model name|Flags' | cut -c1-160
+      - name: Yazı tipleri ve Python görsel kütüphanesi (geliştirme ortamıyla aynı)
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q --no-install-recommends fontconfig fonts-crosextra-caladea fonts-crosextra-carlito fonts-dejavu-core fonts-dejavu-mono fonts-freefont-ttf fonts-inter fonts-ipafont-gothic fonts-jetbrains-mono fonts-liberation fonts-liberation2 fonts-noto-color-emoji fonts-opensymbol fonts-tlwg-loma-otf fonts-unifont fonts-wqy-zenhei python3-pil python3-numpy
+          # Geliştirme ortamında sans-serif = Inter; görsel testler aynı yazı tipini görmeli.
+          printf '%s\n' '<?xml version="1.0"?>' '<!DOCTYPE fontconfig SYSTEM "urn:fontconfig:fonts.dtd">' '<fontconfig><alias><family>sans-serif</family><prefer><family>Inter</family></prefer></alias><alias><family>system-ui</family><prefer><family>Inter</family></prefer></alias></fontconfig>' | sudo tee /etc/fonts/conf.d/56-prefer-inter.conf >/dev/null
+          fc-cache -f >/dev/null
+          fc-match sans-serif
+      - name: Bağımlılıkları kur
+        run: npm ci --no-fund --no-audit
+      - name: Lint
+        run: npx eslint frontend server lib app tests scripts --quiet
+      - name: Test kapısı (ön yüz, ürün kuralları, dosya sürümleri)
+        run: node scripts/run-tests.mjs
+      - name: Sunucu testleri
+        run: npm run test:server
+      - name: Derleme (gizli görsel kapısı olmadan)
+        run: node scripts/prepare-legacy-frontend.mjs --preview-only && node scripts/run-framework.mjs build
+      - name: Yerel duman testi (yeni yerel D1, sayfalar ve API uçları)
+        run: node scripts/smoke-local.mjs
+      - name: Canlı bağımlılık güvenlik taraması
+        run: npm audit --omit=dev --audit-level=high

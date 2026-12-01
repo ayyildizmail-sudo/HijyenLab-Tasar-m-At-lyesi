@@ -32,7 +32,7 @@
     "status": "PASS"
   },
   {
-    "id": "existing_plate_remains_unverified_not_free",
+    "id": "legacy_existing_plate_normalizes_to_new_without_discount",
     "status": "PASS"
   },
   {

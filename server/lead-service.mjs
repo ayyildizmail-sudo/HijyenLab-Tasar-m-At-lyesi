@@ -45,7 +45,7 @@ export function handleCapabilities(request,env){if(request.method!=='GET')return
 export async function handleLeadIngest(request,env,db,now=Date.now(),moderationOptions={}){
  if(request.method!=='POST')return error('method_not_allowed',405);if(!capabilities(env).leadEnabled)return error('collection_disabled',503);if(!mutationAllowed(request))return error('origin_not_allowed',403);if(new URL(request.url).search)return error('invalid_request',400);
  let value;try{value=await body(request);}catch{return error('invalid_request',400);}if(!validateLead(value))return error('invalid_request',400);
- const moderation=await guardTransmission(value,moderationOptions);
+ const moderation=await guardTransmission(value,{localOnly:true,...moderationOptions});
  if(!moderation.allowed)return error(moderation.state==='blocked'?'content_blocked':moderation.state==='review_needed'?'content_review_needed':'content_check_unavailable',moderation.state==='blocked'?422:moderation.state==='review_needed'?409:503);
  const id=value.requestId.toLowerCase(),phone=value.contact.phone.replace(/\D/g,''),expires=now+days(env.LEAD_RETENTION_DAYS,365)*DAY;
  try{const hash=await digest({...value,requestId:id}),results=successful(await db.batch([

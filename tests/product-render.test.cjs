@@ -1,6 +1,6 @@
 'use strict';
 const fs=require('fs'),path=require('path'),assert=require('assert/strict'),vm=require('vm'),crypto=require('crypto'),{createCanvas,loadImage}=require('@napi-rs/canvas'),G=require('../frontend/product-geometry.js'),C=require('../frontend/product-catalog.js');
-const OUT='/workspace/scratch/d698780c5c28/product39-evidence';fs.mkdirSync(OUT,{recursive:true});
+const OUT=require('node:path').join(require('node:os').tmpdir(),'hijyenlab-product39-evidence');fs.mkdirSync(OUT,{recursive:true});
 function fn(source,name){const start=source.indexOf('function '+name+'(');assert(start>=0);let i=source.indexOf('{',start),depth=1;for(++i;depth;i++){if(source[i]==='{')depth++;else if(source[i]==='}')depth--;}return source.slice(start,i);}
 const scope={};vm.createContext(scope);vm.runInContext(fn(fs.readFileSync('frontend/app.js','utf8'),'materialColor')+'\n'+fn(fs.readFileSync('frontend/rear-preview.js','utf8'),'tintRearPixels'),scope);
 const hash=b=>crypto.createHash('sha256').update(b).digest('hex');

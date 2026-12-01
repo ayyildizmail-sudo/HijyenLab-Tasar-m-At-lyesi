@@ -1,5 +1,7 @@
 'use strict';
 const assert=require('node:assert/strict'),path=require('node:path'),fs=require('node:fs'),crypto=require('node:crypto'),{createCanvas,loadImage}=require('@napi-rs/canvas');
+// CPU-independent inputs: text is replayed from tests/fixtures/frozen (see tests/helpers/frozen-canvas.cjs).
+require('./helpers/frozen-canvas.cjs').installFrozenText('spg');
 const P=require('../frontend/source-package-ground.js'),B=require('../frontend/background.js'),S=require('../frontend/source-ground-scope.js'),C=require('../frontend/combined-inks.js'),PrintInks=require('../frontend/print-inks.js');
 const sha='a'.repeat(64);let cases=0;
 function canvas(w=240,h=200,bg='#ffffff'){const c=createCanvas(w,h),x=c.getContext('2d');x.fillStyle=bg;x.fillRect(0,0,w,h);return c;}
