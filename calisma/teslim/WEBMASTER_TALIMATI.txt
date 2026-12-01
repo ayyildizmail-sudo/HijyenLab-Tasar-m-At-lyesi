@@ -406,3 +406,21 @@ YENİ BÖLÜM SIRASI (menünün altından itibaren, yukarıdan aşağıya):
       alt kümeleri). Bölüm dosyaları bu dillerde önce Commissioner'ı kullanır; Blinker'da bu harfler yok.
    c) Avrupa (KVKK/GDPR) açısından yazı tiplerini Google sunucusundan değil sitenin kendisinden yükleyin
       (The7 > Typography'de yerel yükleme ya da "OMGF" eklentisi).
+
+28) ÇEREZ İZNİ (Google Consent Mode v2, bütün diller)
+   a) Çerez şeridi açılış bölümü dosyasında hazırdır (10 dilde). İlk ziyarette altta çıkar: Reddet / Ayarlar /
+      Kabul et. Seçim tarayıcıda saklanır; alt bilgideki "Çerez ayarları" bağlantısı şeridi yeniden açar.
+   b) hijyenlab-cerez-head.html dosyasındaki bloğu bütün sayfaların <head> bölümüne, GTM ve gtag kodlarından
+      ÖNCE ekleyin (WPCode eklentisi, "Header – en üst" konumu). Bu olmadan şerit yasal olarak eksik kalır.
+   c) Sitede başka bir çerez eklentisi (CookieYes, Complianz vb.) varsa kapatın; çift şerit olmasın.
+   d) GTM'de (GTM-N2ZGRNSZ) "Yönetici > Container Settings > Enable consent overview" açın; GA4 etiketinin
+      "Consent Settings" bölümünde "analytics_storage" gerekli olsun.
+   e) Aydınlatma metinlerine (TR KVKK ve dillerdeki gizlilik metinleri) kullanılan çerezleri ekleyin:
+      _ga, _ga_* (Google Analytics, 2 yıl), _gcl_* (Google Ads, 90 gün) ve tarayıcıda saklanan "hl-cerez" seçimi.
+
+29) ZİYARETÇİ ÖLÇÜMÜ (Google Analytics G-YTYTTW115Q)
+   a) Bölümler tıklamaları sitedeki Google Analytics koduna doğrudan gönderir; Tag Manager'da ek ayar GEREKMEZ.
+      Olaylar: hl_whatsapp, hl_eposta, hl_telefon, hl_atolye, hl_baskisiz, hl_numune, hl_tekrar_siparis,
+      hl_dil_secimi, hl_cerez_secimi (parametreler: bolum, dil, metin).
+   b) Tek gereken: Google Analytics kodu (G-YTYTTW115Q) Türkçe sayfadaki gibi BÜTÜN dillerdeki sayfalarda da
+      yüklü olsun. Canlı sitede /en/ sayfasında şu an yok.

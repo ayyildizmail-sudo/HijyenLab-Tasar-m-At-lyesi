@@ -187,3 +187,70 @@ window.addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(
 y.addEventListener('click',function(){window.scrollTo({top:0,behavior:az?'auto':'smooth'});});}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',kur);else kur();})();
 </script>
+<div class="hl-cerez" role="dialog" aria-modal="false" aria-labelledby="hl-cerez-b" hidden>
+<div class="hl-cerez-ic">
+<p class="hl-cerez-b" id="hl-cerez-b">Cookies</p>
+<p class="hl-cerez-m">We use cookies to improve our website and measure visits. Essential cookies are always on; analytics and advertising cookies are only switched on with your consent. <a href="/en/privacy-notice/" target="_blank" rel="noopener">Privacy notice</a></p>
+<div class="hl-cerez-ayar" hidden>
+<label><input type="checkbox" checked disabled> <span><b>Essential</b> Needed for the website to work; always on.</span></label>
+<label><input type="checkbox" data-c="analiz"> <span><b>Analytics</b> Number of visits and clicks (Google Analytics).</span></label>
+<label><input type="checkbox" data-c="reklam"> <span><b>Advertising</b> Measuring our ads (Google Ads).</span></label>
+</div>
+<div class="hl-cerez-d">
+<button type="button" class="hl-c-red">Reject</button>
+<button type="button" class="hl-c-ayar">Settings</button>
+<button type="button" class="hl-c-kaydet" hidden>Save choices</button>
+<button type="button" class="hl-c-kabul">Accept</button>
+</div>
+</div>
+</div>
+<style>
+.hl-cerez{position:fixed;left:16px;right:16px;bottom:16px;z-index:9995;font-family:Blinker,Helvetica,Arial,sans-serif;display:flex;justify-content:center;pointer-events:none}
+.hl-cerez[hidden],.hl-cerez [hidden]{display:none!important}
+.hl-cerez-ic{pointer-events:auto;width:100%;max-width:760px;background:#fff;color:#1d2a44;border:1px solid #dfe7f5;border-radius:18px;box-shadow:0 18px 50px rgba(11,34,134,.22);padding:18px 20px}
+.hl-cerez-b{margin:0 0 4px;font-size:19px;font-weight:700;color:#0b2286}
+.hl-cerez-m{margin:0;font-size:15px;line-height:1.5;color:#3a4a66}
+.hl-cerez-m a{color:#1638c4;font-weight:700}
+.hl-cerez-ayar{display:grid;gap:10px;margin:14px 0 0}
+.hl-cerez-ayar label{display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.4;cursor:pointer}
+.hl-cerez-ayar input{width:20px;height:20px;margin:1px 0 0;accent-color:#1638c4;flex:none}
+.hl-cerez-ayar b{color:#0b2286;margin-right:4px}
+.hl-cerez-d{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin-top:14px}
+.hl-cerez-d button{min-height:44px;padding:0 18px;border-radius:999px;font:700 15px Blinker,Helvetica,Arial,sans-serif;cursor:pointer;border:1px solid #1638c4;background:#fff;color:#1638c4}
+.hl-cerez-d .hl-c-kabul,.hl-cerez-d .hl-c-kaydet{background:#1638c4;color:#fff}
+.hl-cerez-d button:focus-visible{outline:3px solid #9fe2ff;outline-offset:2px}
+body.hl-cerez-acik .hl-serit,body.hl-cerez-acik .hl-yukari{visibility:hidden}
+@media(max-width:560px){.hl-cerez{left:8px;right:8px;bottom:8px}.hl-cerez-ic{padding:16px}.hl-cerez-d button{flex:1 1 40%}}
+</style>
+<script>
+/* ÇEREZ İZNİ: Google izin modu (Consent Mode v2). Varsayılan "reddedildi" satırı <head>'de, GTM'den ÖNCE olmalı (webmaster talimatı 28).
+   Seçim tarayıcıda "hl-cerez" adıyla saklanır; alt bilgideki "Cookie settings" bağlantısı şeridi yeniden açar. */
+(function(){function kur(){var c=document.querySelector('.hl-cerez');if(!c)return;document.body.appendChild(c);
+window.dataLayer=window.dataLayer||[];function gtag(){window.dataLayer.push(arguments);}
+var ay=c.querySelector('.hl-cerez-ayar'),kd=c.querySelector('.hl-c-kaydet'),ab=c.querySelector('.hl-c-ayar'),ka=c.querySelector('[data-c="analiz"]'),kr=c.querySelector('[data-c="reklam"]');
+function oku(){try{return JSON.parse(localStorage.getItem('hl-cerez')||'null');}catch(e){return null;}}
+function uygula(v){gtag('consent','update',{analytics_storage:v.a?'granted':'denied',ad_storage:v.r?'granted':'denied',ad_user_data:v.r?'granted':'denied',ad_personalization:v.r?'granted':'denied'});gtag('event','hl_cerez_secimi',{analiz:v.a?1:0,reklam:v.r?1:0});}
+function kapat(){c.hidden=true;document.body.classList.remove('hl-cerez-acik');}
+function ac(){var v=oku()||{a:0,r:0};ka.checked=!!v.a;kr.checked=!!v.r;c.hidden=false;document.body.classList.add('hl-cerez-acik');}
+function sec(a,r){var v={a:a?1:0,r:r?1:0,t:new Date().toISOString().slice(0,10)};try{localStorage.setItem('hl-cerez',JSON.stringify(v));}catch(e){}uygula(v);kapat();}
+c.querySelector('.hl-c-kabul').addEventListener('click',function(){sec(1,1);});
+c.querySelector('.hl-c-red').addEventListener('click',function(){sec(0,0);});
+ab.addEventListener('click',function(){ay.hidden=false;kd.hidden=false;ab.hidden=true;});
+kd.addEventListener('click',function(){sec(ka.checked,kr.checked);});
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.hl-cerez-ac');if(a){e.preventDefault();ay.hidden=false;kd.hidden=false;ab.hidden=true;ac();}});
+var v=oku();if(v)uygula(v);else ac();}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',kur);else kur();})();
+</script>
+<script>
+/* ÖLÇÜM: tıklamaları sitedeki Google Analytics'e (gtag, G-YTYTTW115Q) doğrudan gönderir ve Tag Manager için dataLayer'a da yazar; GTM'de ek ayar gerekmez. Çerez yazmaz; ölçümün açılıp açılmayacağına çerez izni + GTM karar verir.
+   Olay adları: hl_whatsapp, hl_eposta, hl_telefon, hl_atolye, hl_numune, hl_baskisiz, hl_tekrar_siparis, hl_dil_secimi */
+(function(){if(window.hl_olcum)return;window.hl_olcum=1;window.dataLayer=window.dataLayer||[];
+function g(){window.dataLayer.push(arguments);}
+function gonder(ad,el){var b=el&&el.closest?el.closest('section'):null;var bo=b?(b.id||(b.className||'').split(' ')[0]):'',dl=document.documentElement.lang||'',mt=((el&&el.textContent)||'').trim().slice(0,60);g('event',ad,{bolum:bo,dil:dl,metin:mt});window.dataLayer.push({event:ad,hl_bolum:b?(b.id||(b.className||'').split(' ')[0]):'',hl_dil:document.documentElement.lang||'',hl_metin:((el&&el.textContent)||'').trim().slice(0,60)});}
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a,button');if(!a)return;var h=a.getAttribute('href')||'',t=decodeURIComponent(h).toLowerCase();
+if(a.closest('.hl-dil')){gonder('hl_dil_secimi',a);return;}
+if(h.indexOf('wa.me/')>-1){gonder(t.indexOf('numune')>-1||t.indexOf('sample')>-1||a.closest('#ucretsiz-numune')?'hl_numune':(a.closest('.hl-tkr,.hl-tekrar')||t.indexOf('tekrar')>-1)?'hl_tekrar_siparis':'hl_whatsapp',a);return;}
+if(h.indexOf('mailto:')===0){gonder('hl_eposta',a);return;}
+if(h.indexOf('tel:')===0){gonder('hl_telefon',a);return;}
+if(a.classList.contains('hl-baslat')||h.indexOf('#hl-atolye-uygulama')>-1||h.indexOf('HijyenLab-Tasar-m-At-lyesi')>-1){gonder(a.closest('#baskisiz')?'hl_baskisiz':'hl_atolye',a);return;}},true);})();
+</script>
