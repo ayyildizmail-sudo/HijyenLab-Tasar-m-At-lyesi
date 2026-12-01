@@ -292,3 +292,4 @@ D (koruyun) maddeleri: kullanıcıyla konuşulacak.
 - Google Analytics mülkü: "Hijyenlab - GA4" 371492512; veri akışında G-YTYTTW115Q olduğu kullanıcı tarafından doğrulandı.
 - Webmaster işi 3 adım: tek başlık kodu + dil başına tek dosya + WPML'de el/bg. Görseller GitHub Pages'ten (depo açık kalmalı).
 - Satış Asistanı malzemeleri siteye EKLENMEYECEK; yalnız uyum raporu yazıldı (Claude Docs).
+- Üretim ve baskı kendi tesislerimizde (kullanıcı teyidi, 01.12.2026). "Kendi bünyemizde" ifadeleri doğru; Yunanca başlık "όλα στις δικές μας εγκαταστάσεις".
