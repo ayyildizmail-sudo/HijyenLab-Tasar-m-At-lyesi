@@ -24,7 +24,7 @@ for (const file of files) {
   const output = (run.stdout || '') + (run.stderr || '');
   if (run.status === 0) result.pass.push(name);
   else if (privateNames.has(name) && marker.test(output)) result.private.push(name);
-  else result.fail.push({ name, reason: (output.match(/(AssertionError[^\n]*|Error[^\n]*|not ok[^\n]*)/) || [run.error?.message || 'exit ' + run.status])[0].slice(0, 200) });
+  else { if (process.env.CI) console.log('----- ' + name + ' çıktısı (son 60 satır) -----\n' + output.split('\n').filter(l => !/^\s+at /.test(l)).slice(-60).join('\n')); result.fail.push({ name, reason: (output.match(/(AssertionError[^\n]*|Error[^\n]*|not ok[^\n]*)/) || [run.error?.message || 'exit ' + run.status])[0].slice(0, 200) }); }
 }
 const checks = [['commercial rules', ['scripts/sync-commercial-rules.mjs', '--check']], ['asset versions', ['scripts/check-version-assets.mjs']]];
 const checkFails = [];
