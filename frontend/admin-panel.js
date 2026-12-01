@@ -64,6 +64,7 @@
         for (const [label, value] of values) details.append(node('dt', label), node('dd', text(value)));
         article.append(details, node('p', 'Talep no: ' + text(lead.id) + ' · Saklama sonu: ' + date(lead.expiresAt), 'adminHint'));
         if (lead.printMode === 'unprinted') article.append(node('p', 'Baskısız; klişe uygulanmaz', 'adminNotice'));
+        article.append(node('p', 'İçerik denetimi: yalnız yerel küfür/hakaret listesi. Otomatik bağlam denetimi yapılmadı; yazıları gözle kontrol edin.', 'adminHint'));
         if (lead.printMode !== 'unprinted' && lead.design) {
           const designDetails = node('details'), designTitle = node('summary', 'Gönderilen tasarım bilgileri'), designList = node('dl');
           for (const [label, value] of [['Zemin', lead.design.background], ['Ön yüz yazısı', lead.design.frontText], ['Ön yüz yazı tipi', {simple:'Sade',classic:'Klasik',bold:'Güçlü'}[lead.design.frontTextStyle] || lead.design.frontFont], ['Ön baskı renkleri', Array.isArray(lead.design.frontInkColors) ? lead.design.frontInkColors.join(', ') : null], ['Arka yüz yazısı', lead.design.rearText], ['Arka baskı rengi', lead.design.rearInkColor], ['QR bağlantısı', lead.design.qrEnabled === true ? lead.design.qrUrl : null]]) designList.append(node('dt', label), node('dd', text(value)));

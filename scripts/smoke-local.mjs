@@ -45,6 +45,16 @@ try {
     check('lead POST rejects other origin', cross.status === 403, 'status ' + cross.status);
     const bad = await fetch(origin + '/api/leads', { method: 'POST', headers: { origin, 'content-type': 'application/json' }, body: JSON.stringify({ heaterQuantity: 99 }) });
     check('lead POST rejects invalid body', bad.status === 400, 'status ' + bad.status + ' ' + await bad.text());
+    const lead = { requestId: crypto.randomUUID(), kind: 'complete', printMode: 'printed', consent: { accepted: true, version: 'lead-v1' }, productId: 'BM12', quantity: 5200, fragrance: 'flambau',
+      contact: { companyName: 'Duman Testi', contactName: 'Test Kişi', phone: '0555 000 00 00', email: '', province: 'İstanbul', district: '' },
+      design: { background: '#ffffff', frontInkColors: ['#102f59'], frontText: '', frontFont: 'sans-serif', rearText: '', rearInkColor: '', qrEnabled: false, qrUrl: '' }, heaterQuantity: 1 };
+    const sent = await fetch(origin + '/api/leads', { method: 'POST', headers: { origin, 'content-type': 'application/json' }, body: JSON.stringify(lead) });
+    check('valid lead is stored (local content check)', sent.status === 201, 'status ' + sent.status + ' ' + (sent.status === 201 ? '' : await sent.text()));
+    const listed = await (await fetch(origin + '/api/admin/leads', { headers: { 'oai-authenticated-user-id': owner, 'oai-authenticated-user-email': 'owner@example.com' } })).json();
+    const rows = listed.leads || listed.items || listed;
+    check('owner sees the lead with heater quantity', Array.isArray(rows) && rows.some(r => r.id === lead.requestId && r.heaterQuantity === 1));
+    const abuse = await fetch(origin + '/api/leads', { method: 'POST', headers: { origin, 'content-type': 'application/json' }, body: JSON.stringify({ ...lead, requestId: crypto.randomUUID(), contact: { ...lead.contact, contactName: 'fuck you', phone: '0555 000 00 01' } }) });
+    check('abusive lead is blocked', abuse.status === 422, 'status ' + abuse.status);
     const frag = await fetch(origin + '/api/fragrance-preferences'); check('fragrance preferences route answers', frag.status < 500, 'status ' + frag.status);
   }
 } finally { stop(); }

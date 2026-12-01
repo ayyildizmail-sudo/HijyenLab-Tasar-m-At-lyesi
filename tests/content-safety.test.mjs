@@ -58,15 +58,23 @@ test('canonical lead handler blocks before database write, disabled flags unchan
  const p={requestId:'00000000-0000-4000-8000-000000000001',kind:'complete',printMode:'unprinted',consent:{accepted:true,version:'lead-v1'},productId:'BM12',quantity:400,fragrance:'flambau',design:null,contact:{companyName:'Clean',contactName:'Ali',phone:'05550000000',email:'',province:'',district:''}};
  const request=()=>new Request('https://example.test/api/leads',{method:'POST',headers:{origin:'https://example.test','content-type':'application/json'},body:JSON.stringify(p)});
  const env={ADMIN_USER_IDS:'["owner"]',LEAD_COLLECTION_ENABLED:'true',LEAD_RETENTION_DAYS:'30'};
- let wrote=false;const db={batch(){wrote=true;throw Error('must not write');}};
- const r=await handleLeadIngest(request(),env,db);assert.equal(r.status,503);assert.deepEqual(await r.json(),{error:'content_check_unavailable'});assert.equal(wrote,false);
+ let wrote=false;const db={prepare(){return{bind(){return this;}};},batch(){wrote=true;throw Error('must not write');}};
+ // Product owner decision (1 Dec 2026): no context service is configured, so a clean local check lets the lead reach the database.
+ const r=await handleLeadIngest(request(),env,db);assert.equal(wrote,true,'clean lead passes the local check and is written');assert.equal(r.status,503);wrote=false;
  assert.deepEqual(await (await handleLeadIngest(request(),{},db)).json(),{error:'collection_disabled'});
  p.contact.contactName='fuck you';assert.equal((await handleLeadIngest(request(),env,db)).status,422);assert.equal(wrote,false);
  p.contact.contactName='Ali';p.serverApproval=true;assert.equal((await handleLeadIngest(request(),env,db)).status,400);delete p.serverApproval;
  for(const adapter of [{assess:async()=>{throw Error('provider unavailable');}},{assess:async()=>({state:'approved',revision:'stale',policyVersion:POLICY_VERSION})}]){assert.equal((await handleLeadIngest(request(),env,db,Date.now(),{adapter})).status,503);assert.equal(wrote,false);}
 });
+test('local-only mode: clean passes without a provider, abuse still blocked, default stays fail-closed',async()=>{
+ const clean={contact:{contactName:'Ali'},design:null};
+ const out=await guardTransmission(clean,{localOnly:true});assert.equal(out.allowed,true);assert.equal(out.state,'clear_local');assert.equal(out.contextReviewed,false);assert.equal(out.legalApproval,false);
+ assert.equal((await guardTransmission({contact:{contactName:'fuck you'},design:null},{localOnly:true})).allowed,false);
+ assert.equal((await guardTransmission(clean)).allowed,false,'default without localOnly stays closed');
+ assert.equal((await guardTransmission(clean,{localOnly:'yes'})).allowed,false,'only literal true enables it');
+});
 test('gate is wired in canonical handler, not only the client or thin route',()=>{
- const source=readFileSync(new URL('../server/lead-service.mjs',import.meta.url),'utf8');assert.ok(source.indexOf('await guardTransmission(value,moderationOptions)')<source.indexOf('db.batch(['));
+ const source=readFileSync(new URL('../server/lead-service.mjs',import.meta.url),'utf8');assert.ok(source.indexOf('await guardTransmission(value,{localOnly:true,...moderationOptions})')>0&&source.indexOf('await guardTransmission(value,{localOnly:true,...moderationOptions})')<source.indexOf('db.batch(['));
 });
 test('hung adapter times out rather than leaving submission pending forever',async()=>{
  const out=await guardTransmission(normal,{timeoutMs:5,adapter:{assess:()=>new Promise(()=>{})}});assert.equal(out.allowed,false);assert.equal(out.state,'service_unavailable');

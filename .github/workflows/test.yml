@@ -27,6 +27,11 @@ jobs:
         with:
           node-version: '22.13'
           cache: npm
+      - name: Yazı tipleri ve Python görsel kütüphanesi (geliştirme ortamıyla aynı)
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q --no-install-recommends fontconfig fonts-crosextra-caladea fonts-crosextra-carlito fonts-dejavu-core fonts-dejavu-mono fonts-freefont-ttf fonts-inter fonts-ipafont-gothic fonts-jetbrains-mono fonts-liberation fonts-liberation2 fonts-noto-color-emoji fonts-opensymbol fonts-tlwg-loma-otf fonts-unifont fonts-wqy-zenhei python3-pil python3-numpy
+          fc-cache -f >/dev/null
       - name: Bağımlılıkları kur
         run: npm ci --no-fund --no-audit
       - name: Lint

@@ -90,12 +90,13 @@ Bunlar yapılmadı. Bu ortamda yapılamazlar ya da ürün sahibinin kararını g
 6. Eğik veya kavisli tabela yazısı için kullanıcının köşe işaretleyerek onayladığı bir "düzleştirme önerisi".
 7. Gizli görsel testleri için erişimi kısıtlı ayrı bir test ortamı.
 8. Ön yüzde global değişkenlere bağımlılığın envanteri ve kademeli olarak modüllere ayrılması.
+9. **Açılış mockupları değişecek (ürün sahibi isteği, 1 Aralık 2026):** Uygulama açılınca otomatik dönen tasarım örnekleri farklı firmalarla değiştirilecek. Hem renkli zemin hem beyaz zemin örnekleri olacak. Firma listesi ve logo kullanım izinleri ürün sahibinden alınacak (`frontend/preview-sources.js`, `frontend/gallery-examples/`).
 
 
 ## 6a. Canlıya alırken dikkat
 
 1. **Önce veritabanı, sonra kod:** `drizzle/0005_lead_heater_request.sql`, yeni sunucu kodundan önce canlı D1'e uygulanmalı. Aksi halde talep kaydı `heater_quantity` sütununu bulamaz ve başarısız olur. Önce yedek alınmalı, mümkünse önce deneme D1'inde çalıştırılmalı.
-2. **Talep kaydı içerik denetimi bağlı değil:** `server/lead-service.mjs`, her talebi `guardTransmission` ile denetliyor, ama API uçları bir denetim servisi vermiyor (`adapter` boş). Bu yüzden talep kaydı açılsa bile her talep `content_check_unavailable` hatasıyla reddedilir. Bu sorun 27 Kasım'dan önce de vardı. Talep kaydını açmadan önce bir denetim servisi bağlanmalı ya da denetimin nasıl yapılacağına karar verilmeli.
+2. **Talep kaydı içerik denetimi (1 Aralık 2026'da karara bağlandı):** Ürün sahibi "yerel denetim yeter" kararını verdi. Talepler sunucudaki yerel küfür ve hakaret listesinden geçiyor, temizse kaydediliyor. Yönetim panelinde "otomatik bağlam denetimi yapılmadı" notu çıkıyor. Dış servis kullanılmıyor. Önceki durum şuydu: `server/lead-service.mjs`, her talebi `guardTransmission` ile denetliyor, ama API uçları bir denetim servisi vermiyor (`adapter` boş). Bu yüzden talep kaydı açılsa bile her talep `content_check_unavailable` hatasıyla reddedilir. Bu sorun 27 Kasım'dan önce de vardı. Talep kaydını açmadan önce bir denetim servisi bağlanmalı ya da denetimin nasıl yapılacağına karar verilmeli.
 
 ## 7. Klasör rehberi
 
