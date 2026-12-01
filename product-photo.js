@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-require-imports -- Browser/CommonJS module: Node tests load it with require. */
 /* Ürün/tabela fotoğrafından baskılı yüzeyi ve üzerindeki logoyu yerel olarak ayırır.
    Yapay zekâ veya dış servis kullanmaz; görsel cihazdan çıkmaz. Saf fonksiyonlar (tarayıcı ve Node).
    Adımlar: renk grupları → baskılı yüzey adayı (büyük, dikdörtgene yakın, içinde baskı olan düz renkli bölge)

@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-require-imports -- Browser/CommonJS module: Node tests load the catalog with require. */
 /* Separate application requests. Feature-gated, explicit consent, no automatic lead capture. */
 (function(root){'use strict';
 const UUID=/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;

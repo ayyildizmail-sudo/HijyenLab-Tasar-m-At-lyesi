@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-require-imports -- Browser/CommonJS module: Node tests load it with require. */
 /* Fotoğraftan ayrılan logodaki yazıları okuyup temiz yazı tipiyle yeniden çizer.
    Okuma: yerel metin tanıma modeli (PP-OCRv3, tarayıcıda; dışarıya hiçbir şey gönderilmez) — recognize() ile verilir.
    Türkçe harfler (Ş Ç Ğ İ Ö Ü) modelde yok: harfin üstündeki/altındaki işaretlerden tamamlanır.
