@@ -230,7 +230,7 @@ def test_guvenlik_kontrolu_yakalar(metin, tur):
 
 @pytest.mark.parametrize("metin", [
     "Klinik ve muayenehaneler de müşterimiz.", "Virüs değil, sadece logo :)",
-    "Logonuzu gönderin, görseli 12 saat içinde ücretsiz hazırlayalım.",
+    "Logonuzu gönderin, görseli en geç 2 saat içinde ücretsiz hazırlayalım.",
     "Denemek isterseniz baskısız tek koli de gönderebiliriz; deneme kolisi ücretlidir.",
     "Oshibori adet başına 15 g ağırlığındadır.", "Kağıt peçete değil, kumaş gibi yumuşak.",
 ])

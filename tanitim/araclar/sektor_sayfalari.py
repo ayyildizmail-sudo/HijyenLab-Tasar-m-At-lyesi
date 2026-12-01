@@ -89,10 +89,10 @@ SAYFALAR = {
               "görseli biz hazırlarız, grafik onayından sonra üretip sevk ederiz.",
         urunler=["mendil", "rulo", "katli"],
         faydalar=[("Bütün ürün ailesi", "Rulo, katlı, mendil ve Oshibori; beyaz veya renkli zemin, logolu ya da baskısız."),
-                  ("Müşterinize özel görsel", "Her müşteriniz için logolu ürün görseli 12 saatte, ücretsiz; onaydan sonra üretim."),
+                  ("Müşterinize özel görsel", "Her müşteriniz için logolu ürün görseli en geç 2 saatte, ücretsiz; onaydan sonra üretim."),
                   ("Düzenli tedarik", "Aynı tasarımla tekrar siparişte klişe bedeli yok; birden çok müşteri için aynı kalite.")],
         servis=[],
-        cagri="Bir müşterinizin logosunu gönderin, örnek görseli 12 saat içinde ücretsiz hazırlayalım.",
+        cagri="Bir müşterinizin logosunu gönderin, örnek görseli en geç 2 saat içinde ücretsiz hazırlayalım.",
     ),
 }
 
@@ -153,7 +153,7 @@ def sayfa(ad: str, s: dict) -> str:
         orta += (f'<div class="gr"><h3>{e(baslik_gr)}</h3>'
                  f'<div style="grid-template-columns:repeat({len(liste)},1fr)">{gercek}</div></div>')
     belgeler = "".join(f"<span><b>{a}</b><i>{b}</i></span>" for a, b in BELGELER)
-    cagri = s.get("cagri", "Logonuzu gönderin, işletmenize özel görseli 12 saat içinde ücretsiz hazırlayalım.")
+    cagri = s.get("cagri", "Logonuzu gönderin, işletmenize özel görseli en geç 2 saat içinde ücretsiz hazırlayalım.")
     return (f'<!doctype html><html lang="tr"><head><meta charset="utf-8"><title>HijyenLab · {e(s["etiket"])}</title>'
             f'<style>{CSS}</style></head><body><section class="s">'
             f'<div class="bas"><div class="ust"><img src="../varliklar/hijyenlab_logo.svg" alt="HijyenLab"><div class="et">{e(s["etiket"])}</div></div>'

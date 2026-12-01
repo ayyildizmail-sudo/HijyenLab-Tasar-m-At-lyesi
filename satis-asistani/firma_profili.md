@@ -1,5 +1,5 @@
 ---
-profil_surumu: 2026-11-27a
+profil_surumu: 2026-12-01a
 fiyat_paylasilabilir: hayir
 ---
 
@@ -94,7 +94,7 @@ Koli başına ücretlendirilir. Bodrum teslimatlarında kargo ücreti alınmaz.
 - Toptancı (otel-restoran malzemesi) / reklam ve promosyon ajansı: ürünü kendileri kullanmaz, kendi müşterilerine
   sunar. Anlatım: "Müşterilerinize onların logosuyla ıslak havlu ve mendil sunabilirsiniz; tasarımı ve logolu görseli
   biz hazırlarız, üretim ve sevkiyatı biz yaparız." Düzenli tedarik ve birden çok müşteri için aynı kalite vurgulanır.
-  Çağrı bu sektörde: "Bir müşterinizin logosunu gönderin, örnek görseli 12 saat içinde ücretsiz hazırlayalım." Bayi/toptan fiyatı,
+  Çağrı bu sektörde: "Bir müşterinizin logosunu gönderin, örnek görseli en geç 2 saat içinde ücretsiz hazırlayalım." Bayi/toptan fiyatı,
   komisyon veya özel iskonto sözü verilmez; fiyat her iş için teklif ile verilir.
 
 ## Sıcak ya da serin servis
@@ -132,9 +132,9 @@ Teknik terim yerine şu onaylı ifadeler kullanılır:
 - Gönderim tarihi konusunda söz verilmez; ekip teyit eder.
 
 ## Çağrı
-Her tanıtım mailinin tek çağrısı: "Logonuzu gönderin, işletmenize özel görseli 12 saat içinde ücretsiz hazırlayalım."
-(Toptancı ve ajanslarda: "Bir müşterinizin logosunu gönderin, örnek görseli 12 saat içinde ücretsiz hazırlayalım.")
-Logolu görsel söz verildiği gibi 12 saat içinde hazırlanır (iş günü değil, saat).
+Her tanıtım mailinin tek çağrısı: "Logonuzu gönderin, işletmenize özel görseli en geç 2 saat içinde ücretsiz hazırlayalım."
+(Toptancı ve ajanslarda: "Bir müşterinizin logosunu gönderin, örnek görseli en geç 2 saat içinde ücretsiz hazırlayalım.")
+Logolu görsel söz verildiği gibi en geç 2 saat içinde hazırlanır (iş günü değil, saat). Sitede de aynı söz yazar.
 
 ## Müşteriye ASLA söylenmeyecekler
 - Üretim partnerinin adı veya yeri

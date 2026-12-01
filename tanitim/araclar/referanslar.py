@@ -45,7 +45,7 @@ h2 span{font-size:8.5pt;font-weight:400;color:#4a5f7a}
 figure{text-align:center}figure img{width:100%;display:block}.g3 img{aspect-ratio:1.6;object-fit:cover}.g4 img{aspect-ratio:1.7;object-fit:contain}
 figcaption{font-size:7.6pt;font-weight:600;color:#0b3558;line-height:1.2;margin-top:.3mm}
 .alt{position:absolute;left:0;right:0;bottom:0;background:#0b3558;color:#eaf2fa;padding:4mm 16mm;display:flex;justify-content:space-between;align-items:center;font-size:9pt}
-.alt b{color:#fff;font-size:10.5pt}.alt span:last-child{white-space:nowrap}.not{position:absolute;left:16mm;right:16mm;bottom:21mm;font-size:7pt;color:#4a5f7a}"""
+.alt b{color:#fff;font-size:10pt;white-space:nowrap}.alt span:last-child{white-space:nowrap}.not{position:absolute;left:16mm;right:16mm;bottom:21mm;font-size:7pt;color:#4a5f7a}"""
 
 
 def kart(gorsel, isim):
@@ -65,7 +65,7 @@ def sayfa():
             f'<div class="bas"><img src="varliklar/hijyenlab_logo.svg" alt="HijyenLab"><h1>Referanslarımız<span>{toplam} müşterimiz için ürettiğimiz logolu ıslak havlu ve mendiller</span></h1></div>'
             f'<div class="ic">{bolumler}</div>'
             f'<p class="not">Logolar müşterilerimizin izniyle kullanılmıştır; markalar sahiplerine aittir. Görseller baskılı paketlerin temsili sunumudur.</p>'
-            f'<div class="alt"><span><b>Logonuzu gönderin, ürününüzü 12 saat içinde ücretsiz görselleştirelim.</b></span>'
+            f'<div class="alt"><span><b>Logonuzu gönderin; görseli en geç 2 saatte, ücretsiz.</b></span>'
             f'<span>0 (542) 569 98 69 · info@hijyenlab.com · hijyenlab.com</span></div></section></body></html>')
 
 
