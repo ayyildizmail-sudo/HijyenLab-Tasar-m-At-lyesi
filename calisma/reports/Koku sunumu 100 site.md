@@ -87,7 +87,7 @@ Quiz, koku çarkı ve aile filtresi yalnız onlarca kokusu olan markalarda (Jo M
 
 **Bodrum Mandalinası adı Türk alıcıya zaten tanıdık.** Eyüp Sabri Tuncer, mendil ve kolonyada "Çeşme limonundan Bodrum mandalinasına" uzanan yer + meyve adlarını yıllardır kullanıyor ([Akakçe](https://www.akakce.com/islak-mendil/eyup-sabri-tuncer.html)). Bir kullanıcı yorumu Bodrum Mandalinası'nı serinin favorileri arasında sayıyor ([Parfumo](https://www.parfumo.com/Perfumes/Eyuep_Sabri_Tuncer/eme_Limonu)). Bu tanıdıklık bir avantaj. Ancak aynı adı taşıdığı için görselde HijyenLab kimliği öne çıkmalı.
 
-**Flambau ise tek başına bir şey anlatmıyor.** Türk müşteri için anlamı belirsiz bir ad. Yanına mutlaka kısa bir aile sözcüğü konmalı (ör. "çiçeksi").
+**Flambeau ise tek başına bir şey anlatmıyor.** Türk müşteri için anlamı belirsiz bir ad. Yanına mutlaka kısa bir aile sözcüğü konmalı (ör. "çiçeksi").
 
 **Türk markaları kokuyu çoğunlukla yalnız yazıyla gösteriyor.** Karaca, Madame Coco, Rebul, Beypazarı ve Vivident ad + nota listesi ya da "X aromalı" kalıbını kullanıyor. Hiçbirinde renk kodu ya da çizim bulunamadı. Logolu ıslak havlu için koku seçeneklerini görsel olarak listeleyen bir Türk B2B sayfasına da rastlanmadı. Dolayısıyla küçük, renkli bir blok bu pazarda kolayca fark edilir.
 
@@ -99,7 +99,7 @@ Dört araştırmacının önerileri birbirine çok yakındı ve tek bir tabloda 
 
 | Koku | Vurgu rengi | Açık zemin | Yazı rengi | İkon | Örnek tanım (onaya bağlı) |
 |---|---|---|---|---|---|
-| Flambau | #d6457a gül-pembe | #fdeaf1 | lacivert #29537b | beş yapraklı çiçek | Çiçeksi · yumuşak |
+| Flambeau | #d6457a gül-pembe | #fdeaf1 | lacivert #29537b | beş yapraklı çiçek | Çiçeksi · yumuşak |
 | Limon | #e0b100 limon sarısı | #fff6cc | koyu #7a5d00 ya da lacivert, **beyaz asla** | limon dilimi | Ferah · klasik |
 | Bodrum Mandalinası | #ec7a1c mandalina | #ffeedd | lacivert | yapraklı mandalina | Tatlı narenciye · Ege |
 | Yeşil Çay | #4f8a3c çay yeşili | #e8f3e1 | lacivert | damarlı çay yaprağı | Temiz · dingin |
@@ -117,7 +117,7 @@ Dört araştırmacının önerileri birbirine çok yakındı ve tek bir tabloda 
 
 ## Dikkat edilecekler
 
-**Tanım sözcükleri ve notalar tedarikçiden gelmeli.** Tablodaki "çiçeksi · yumuşak" gibi sözcükler öneridir, uydurma nota değildir. Flambau'nun ve diğer kokuların gerçek notaları kaynaklarda yoktu. Nota satırı yazılacaksa koku tedarikçinizin formül bilgisi kullanılmalı.
+**Tanım sözcükleri ve notalar tedarikçiden gelmeli.** Tablodaki "çiçeksi · yumuşak" gibi sözcükler öneridir, uydurma nota değildir. Flambeau'nun ve diğer kokuların gerçek notaları kaynaklarda yoktu. Nota satırı yazılacaksa koku tedarikçinizin formül bilgisi kullanılmalı.
 
 **Erişilebilirlik: bilgi yalnız renkle verilmemeli.** Her kartta ad ve ikon da bulunmalı. Sarı zemin üstüne beyaz yazı konmamalı. Blok tıklanabilir yapılırsa düzgün etiketli bir radyo grubu olarak kurulmalı. Seçili durum yalnız renkle değil, kalın kenar ya da tik işaretiyle de gösterilmeli ([dev.to](https://dev.to/agentkit/color-and-size-swatches-the-product-page-pattern-quietly-excluding-blind-shoppers-2p03); [Shopify](https://www.shopify.com/partners/blog/3-product-detail-page-accessibility-issues-to-fix-right-now)). En sade çözüm, bloğu tıklanmayan bir bilgi bloğu olarak bırakmak.
 

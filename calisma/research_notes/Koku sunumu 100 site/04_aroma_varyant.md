@@ -73,7 +73,7 @@ The extracts show three things repeatedly: (1) one colour per flavour, taken fro
   — [dev.to: swatches excluding blind shoppers](https://dev.to/agentkit/color-and-size-swatches-the-product-page-pattern-quietly-excluding-blind-shoppers-2p03); [Shopify Partners: PDP accessibility issues](https://www.shopify.com/partners/blog/3-product-detail-page-accessibility-issues-to-fix-right-now); [Craftshift (vendor)](https://craftshift.com/shopify-color-swatches-accessibility-wcag/); [Shopify theme accessibility](https://shopify.dev/docs/themes/best-practices/accessibility)
 
 ### Inferences
-- **Colour comes from the ingredient, never arbitrary.** Spindrift, Haribo, Mentos and Pukka chilled food all tie colour to the fruit or recipe. For HijyenLab that means Flambau = floral pink/lilac, Limon = yellow, Bodrum Mandalinası = orange (it can reuse the site accent #e8692c), and Yeşil Çay = green (it can reuse #c7f8b7).
+- **Colour comes from the ingredient, never arbitrary.** Spindrift, Haribo, Mentos and Pukka chilled food all tie colour to the fruit or recipe. For HijyenLab that means Flambeau = floral pink/lilac, Limon = yellow, Bodrum Mandalinası = orange (it can reuse the site accent #e8692c), and Yeşil Çay = green (it can reuse #c7f8b7).
 - **Naming formula:** name + 2–3 note words (Twinings, Pukka, Nespresso). Turkish FMCG uses "X aromalı" (Vivident, Beypazarı). A short note line under the name ("çiçeksi · yumuşak") is the cheap, high-value detail.
 - **"Families" help when there are many variants** (Nespresso, Yankee). With only 4 scents this is overkill. A single family word per scent (Çiçeksi / Narenciye / Narenciye / Ferah) is enough.
 - **"Show all, label every swatch"** (Baymard) fits 4 options perfectly. All four must be visible at once on mobile, with no horizontal scroller.
@@ -120,7 +120,7 @@ All three directions are pure HTML/CSS plus inline SVG (each icon under 1 KB), w
 
 ### Inferences (design proposals, my own)
 Shared colour tokens. These are proposed; contrast should be checked against navy text.
-- Flambau (floral): #f6d6e8 → #e7c6f2 (pink→lilac). Icon stroke #b0457f.
+- Flambeau (floral): #f6d6e8 → #e7c6f2 (pink→lilac). Icon stroke #b0457f.
 - Limon: #fff3a8 → #f9e46b. Icon stroke #b59a00 (or navy).
 - Bodrum Mandalinası: #ffd9c2 → #f7a36f. Icon uses the site orange #e8692c.
 - Yeşil Çay: #e6fbdd → #c7f8b7 (site green). Icon stroke #3d8b4a.
@@ -147,5 +147,5 @@ Shared colour tokens. These are proposed; contrast should be checked against nav
 Recommendation: B for visual impact, A if the block must stay visually quiet under the product cards. Both reuse the site's own green and orange for two of the four scents, so the palette stays coherent.
 
 ### Gaps
-- The descriptor words ("çiçeksi · yumuşak" etc.) are my proposals. Real scent notes for Flambau and the others should come from HijyenLab or its fragrance supplier.
+- The descriptor words ("çiçeksi · yumuşak" etc.) are my proposals. Real scent notes for Flambeau and the others should come from HijyenLab or its fragrance supplier.
 - The tint hex values were not contrast-tested in this research step.

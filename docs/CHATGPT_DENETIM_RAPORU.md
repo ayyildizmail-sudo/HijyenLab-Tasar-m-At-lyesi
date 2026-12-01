@@ -25,7 +25,7 @@ HijyenLab, restoran, kafe, otel gibi işletmelere logolu **ıslak havlu, ıslak 
 
 Kolonyalı mendil gibi başka bir ürün yok.
 
-**Kokular:** Flambau çiçeği, Yeşil çay, Bodrum mandalinası, Limon. Özel koku en az 20.000 adetle alınabiliyor.
+**Kokular:** Flambeau çiçeği, Yeşil çay, Bodrum mandalinası, Limon. Özel koku en az 20.000 adetle alınabiliyor.
 
 **Müşteri akışı:** üç adım.
 1. **Yükle:** Logo, hazır grafik, ürün fotoğrafı, tabela fotoğrafı, ekran görüntüsü ya da PDF yüklenir.

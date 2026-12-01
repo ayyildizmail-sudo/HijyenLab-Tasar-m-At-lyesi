@@ -61,7 +61,7 @@ B2B koku firmaları kokuyu neredeyse hiç "ürün listesi" gibi sunmuyor: (1) ko
 - Seçici arayüzlerinin görsel ayrıntısı (renk kodları, ikonlar, filtre düzeni) sayfalar açılamadığı için doğrulanamadı; Rituals renk kodlaması genel bilgiden, doğrulanmadı.
 - ScentAir quiz soruları ve Air Aroma kütüphane aile adları özetlerde yok.
 - Voitair, Scentologia, Raison d'Etre için hiç sonuç çıkmadı; Aesop otel iş birliği bulunamadı. Reed Diffusers B2B aranmadı (çağrı bütçesi), yerine Scentiment kondu.
-- Flambau'nun nota içeriği bilinmiyor; aşağıdaki yönlerde nota uydurulmadı, yalnızca aile/duygu kelimesi önerildi. Nota satırı istenirse koku tedarikçisinden alınmalı.
+- Flambeau'nun nota içeriği bilinmiyor; aşağıdaki yönlerde nota uydurulmadı, yalnızca aile/duygu kelimesi önerildi. Nota satırı istenirse koku tedarikçisinden alınmalı.
 
 ## S2. En güçlü 6 kalıp (adlı örneklerle)
 
@@ -94,7 +94,7 @@ Altı kalıp tekrar ediyor: aile etiketi, kısa nota satırı, duygu/mekân eşl
 
 ### Inferences (öneriler)
 
-Önerilen renkler (zemin açık ton / vurgu): Flambau pembe #fde7ef / #d9487a · Limon sarı #fff6cc / #c99a00 (yazı için koyu ton) · Bodrum Mandalinası turuncu #ffe9d6 / #e8731c · Yeşil Çay #e8f3df / #5f8f3e. Özel koku: beyaz zemin, lacivert kesik çizgili kenar (sitenin lacivertiyle).
+Önerilen renkler (zemin açık ton / vurgu): Flambeau pembe #fde7ef / #d9487a · Limon sarı #fff6cc / #c99a00 (yazı için koyu ton) · Bodrum Mandalinası turuncu #ffe9d6 / #e8731c · Yeşil Çay #e8f3df / #5f8f3e. Özel koku: beyaz zemin, lacivert kesik çizgili kenar (sitenin lacivertiyle).
 
 **Yön A — "Renk damlası çipleri" (en hafif, ~0,6 KB SVG)**
 - Ürün kartlarının altında tek satır: başlık "Koku seçenekleri", altında 4 hap (pill). Her hapın solunda 14 px renkli SVG damla (tek `<path>`, `fill` rengi değişir; tek `<symbol>` 4 kez `<use>`), yanında koku adı, altında küçük gri aile kelimesi: "Çiçeksi", "Narenciye", "Narenciye · Bodrum", "Yeşil / ferah".
@@ -102,17 +102,17 @@ Altı kalıp tekrar ediyor: aile etiketi, kısa nota satırı, duygu/mekân eşl
 - Telefonda haplar 2×2 + altta tam genişlik özel koku hapı. Örnek: Aroma360/G&S'nin "kısa satır" sadeliği + Rituals renk kodu.
 
 **Yön B — "Botanik mini kartlar" (en renkli, ~1,2 KB SVG)**
-- 4 küçük kart (masaüstü yan yana, telefonda 2×2), her biri açık ton zemin + 32 px tek renk çizgi SVG: çiçek (Flambau), limon dilimi (Limon), yapraklı mandalina (Bodrum Mandalinası), çay yaprağı (Yeşil Çay). Altında ad ve tek karakter kelimesi (L'Occitane "reviving" tarzı): "Zarif çiçeksi", "Ferah limon", "Ege mandalinası", "Hafif, sakin" — kelimeler HijyenLab'ın onayına bağlı; nota uydurulmadı.
+- 4 küçük kart (masaüstü yan yana, telefonda 2×2), her biri açık ton zemin + 32 px tek renk çizgi SVG: çiçek (Flambeau), limon dilimi (Limon), yapraklı mandalina (Bodrum Mandalinası), çay yaprağı (Yeşil Çay). Altında ad ve tek karakter kelimesi (L'Occitane "reviving" tarzı): "Zarif çiçeksi", "Ferah limon", "Ege mandalinası", "Hafif, sakin" — kelimeler HijyenLab'ın onayına bağlı; nota uydurulmadı.
 - Beşinci kart beyaz, kesik lacivert kenar, "+" ikonu: "Sizin kokunuz — en az 20.000 adette hazırlıyoruz" (Mood Media Custom / ADA Atelier kalıbı). Alt satırda "Kokularımız IFRA uyumlu."
 - Hareket: yalnız üzerine gelince kart `transform: translateY(-2px)`; "hareketi azalt"ta kapalı. Bodrum adı yer hikâyesini (Peninsula/Four Seasons İstanbul) ücretsiz taşır.
 
 **Yön C — "Koku yayı" (koku çarkına gönderme, ~0,9 KB SVG)**
-- Air Aroma'nın koku çarkı fikrinin sadeleşmişi: 4 renkli dilimden oluşan yarım daire (ya da tek yatay şerit) SVG; her dilimin altında/üstünde etiket. Çiçeksi'den narenciyeye, oradan yeşile doğal bir renk geçişi sırası: Flambau (pembe) → Bodrum Mandalinası (turuncu) → Limon (sarı) → Yeşil Çay (yeşil).
+- Air Aroma'nın koku çarkı fikrinin sadeleşmişi: 4 renkli dilimden oluşan yarım daire (ya da tek yatay şerit) SVG; her dilimin altında/üstünde etiket. Çiçeksi'den narenciyeye, oradan yeşile doğal bir renk geçişi sırası: Flambeau (pembe) → Bodrum Mandalinası (turuncu) → Limon (sarı) → Yeşil Çay (yeşil).
 - Yayın ortasında (veya şeridin sağında) küçük metin: "4 koku · ya da size özel (20.000 adetten)". Altında IFRA rozeti.
 - Etkileşim istenirse: dilime dokununca altındaki tek satır açıklama değişir (yalnız opacity geçişi). İstenmezse tamamen statik. En "ayırt edici" yön; en az metin.
 
 Ortak hız notları: resim/WebP yok; ikonlar satır içi SVG ve tekrar kullanılan `<symbol>`; web fontu eklenmez; CSS değişkenleriyle 4 renk; toplam blok HTML+CSS ≈ 2–3 KB.
 
 ### Gaps
-- Renk ve karakter kelimeleri öneri; Flambau'nun gerçek notaları ve marka uyumlu renkler sahibinin onayını bekler.
+- Renk ve karakter kelimeleri öneri; Flambeau'nun gerçek notaları ve marka uyumlu renkler sahibinin onayını bekler.
 - Yön C'deki sıra estetik tercihtir, bir kaynağa dayanmaz.

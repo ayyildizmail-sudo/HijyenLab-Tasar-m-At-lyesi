@@ -76,7 +76,7 @@ Koku ADLANDIRMASI üç kalıba ayrılıyor: (a) **yer + meyve/çiçek** (Bodrum 
 - Fresh Thyme ev bakım serisi: koku başına yeni renk kodu + özel bileşen illüstrasyonu; "a single colored band is placed behind scent illustrations and titles" — [Packaging of the World](https://packagingoftheworld.com/2017/06/fresh-thyme-plant-based-household.html).
 
 ### Inferences
-- Türk alıcı için en tanıdık dil **ESTuncer kalıbı** (yer + meyve; Bodrum Mandalinası, Çeşme Limonu). HijyenLab'ın "Bodrum Mandalinası" adı bu kalıba zaten uyuyor; "Flambau" ise Türk müşteri için anlamı belirsiz bir ad, bu yüzden **ad + tek satır tanım** (ör. "çiçeksi") zorunlu.
+- Türk alıcı için en tanıdık dil **ESTuncer kalıbı** (yer + meyve; Bodrum Mandalinası, Çeşme Limonu). HijyenLab'ın "Bodrum Mandalinası" adı bu kalıba zaten uyuyor; "Flambeau" ise Türk müşteri için anlamı belirsiz bir ad, bu yüzden **ad + tek satır tanım** (ör. "çiçeksi") zorunlu.
 - Kolonya/mendil listelerindeki **nota piramidi** (ESTuncer, Pereja) bu kategoride müşterinin beklediği bir bilgi; ama B2B ana sayfa bloğu için fazla ayrıntı. Tek satır (2–3 sözcük) yeterli; piramit varsa açılır alana konabilir.
 - Bebek/hassas markaları (Molfix, WaterWipes, Pampers, Huggies) kokuyu "risk" olarak çerçeveliyor; HijyenLab'ın "IFRA uyumlu" satırı bu kaygıya karşı doğru bir güvence. Kokuyu seçici olarak öne çıkaran bir ıslak havlu B2B tedarikçisine rastlanmadı.
 - Renk, kokuyu ayırmanın sektördeki en yaygın ve en ucuz yolu (Mrs. Meyer's, Method sıvısı, L'Occitane tüpleri, Rituals koleksiyonları). Fotoğraf yerine CSS rengi + küçük SVG ikon aynı işi neredeyse sıfır ağırlıkla görüyor.
@@ -123,12 +123,12 @@ En güçlü altı kalıp: (1) koku başına sabit renk, (2) bileşen illüstrasy
 
 | Koku | Vurgu | Açık zemin | İkon (SVG) | Tanım önerisi (sahibin onayına) |
 |---|---|---|---|---|
-| Flambau | #d6457a (gül-pembe) | #fdeaf1 | 5 yapraklı çiçek | "Çiçeksi · yumuşak" |
+| Flambeau | #d6457a (gül-pembe) | #fdeaf1 | 5 yapraklı çiçek | "Çiçeksi · yumuşak" |
 | Limon | #e0b100 (limon sarısı; yazıda koyu #7a5d00) | #fff6cc | limon dilimi (daire + 8 dilim çizgisi) | "Ferah · klasik" |
 | Bodrum Mandalinası | #ec7a1c (mandalina) | #ffeedd | yapraklı mandalina | "Tatlı narenciye · güneşli" |
 | Yeşil Çay | #4f8a3c (çay yeşili) | #e8f3e1 | tek çay yaprağı + damar | "Temiz · dingin" |
 
-> Tanımlar uydurma nota değil, ruh hâli sözcüğü; HijyenLab'ın gerçek nota bilgisi (tedarikçi formülü) gelmeden nota piramidi yazılmamalı. "Flambau" adının yanında "çiçeksi" sözcüğü özellikle gerekli; ad tek başına kokuyu anlatmıyor.
+> Tanımlar uydurma nota değil, ruh hâli sözcüğü; HijyenLab'ın gerçek nota bilgisi (tedarikçi formülü) gelmeden nota piramidi yazılmamalı. "Flambeau" adının yanında "çiçeksi" sözcüğü özellikle gerekli; ad tek başına kokuyu anlatmıyor.
 
 **Yön A: "Dört renkli kart" (Mrs. Meyer's + Fresh Thyme renk bandı)**
 - Masaüstünde 4 eşit kart tek sıra, telefonda 2×2 ızgara (kart ~150 px yüksek). Her kart: açık zemin rengi, üstte 4 px vurgu rengi çizgisi, ortada 44 px tinted daire içinde satır içi SVG ikon (stroke = vurgu, fill = açık ton), altında koku adı (kalın) ve 2 sözcüklük tanım (küçük, gri).
@@ -139,7 +139,7 @@ En güçlü altı kalıp: (1) koku başına sabit renk, (2) bileşen illüstrasy
 
 **Yön B: "Koku şeridi" (Aesop sözcükleri + Rituals renk koleksiyonu)**
 - Tek yatay hap: 4 eşit renk bölümü, aralarında 12 px'lik CSS `linear-gradient` geçişleri (renk blend'i hissi; blur yok). Her bölümde küçük beyaz SVG ikon + koku adı.
-- Şeridin altında tek satır tanım alanı; bölümler `<button>` (veya radio + `:checked`): dokununca/tıklayınca o kokunun tanımı ve vurgu rengi altta görünür (opacity geçişi). Varsayılan seçili: Flambau (veya en çok sipariş edilen, veri varsa).
+- Şeridin altında tek satır tanım alanı; bölümler `<button>` (veya radio + `:checked`): dokununca/tıklayınca o kokunun tanımı ve vurgu rengi altta görünür (opacity geçişi). Varsayılan seçili: Flambeau (veya en çok sipariş edilen, veri varsa).
 - Telefonda şerit 2 satıra kırılmaz; yatay kaydırmalı çip satırına dönüşür (`overflow-x:auto; scroll-snap`), her çip vurgu renginde dolgulu, aktif olan beyaz kenarlı.
 - Ağırlık: ~2 KB + birkaç satır JS (ya da JS'siz radio). Daha "tasarımlı", ama tek bakışta dört kokuyu birden okutması A'dan zayıf; tanımlar gizli kalır.
 
@@ -157,6 +157,6 @@ En güçlü altı kalıp: (1) koku başına sabit renk, (2) bileşen illüstrasy
 - Tavsiye: **A** (en okunur ve en hafif), detay isteyen için B'nin "tanım satırı" fikri A'ya eklenebilir.
 
 ### Gaps
-- Kokuların gerçek nota bilgisi (tedarikçi formülü) ve "Flambau" adının kökeni bilinmiyor; tanım sözcükleri öneri, HijyenLab onayı gerekir.
+- Kokuların gerçek nota bilgisi (tedarikçi formülü) ve "Flambeau" adının kökeni bilinmiyor; tanım sözcükleri öneri, HijyenLab onayı gerekir.
 - Hangi kokunun en çok sipariş edildiği verisi yok; "en popüler" etiketi bu yüzden önerilmedi.
 - Rakip B2B ıslak havlu sitelerinin koku sunumu bu çalışmanın kapsamı dışında kaldı.
