@@ -110,7 +110,7 @@ Bunlar yapılmadı. Bu ortamda yapılamazlar ya da ürün sahibinin kararını g
 6. Eğik veya kavisli tabela yazısı için kullanıcının köşe işaretleyerek onayladığı bir "düzleştirme önerisi".
 7. Gizli görsel testleri için erişimi kısıtlı ayrı bir test ortamı.
 8. Ön yüzde global değişkenlere bağımlılığın envanteri ve kademeli olarak modüllere ayrılması.
-9. **Açılış mockupları değişecek (ürün sahibi isteği, 1 Aralık 2026):** Uygulama açılınca otomatik dönen tasarım örnekleri farklı firmalarla değiştirilecek. Hem renkli zemin hem beyaz zemin örnekleri olacak. Firma listesi ve logo kullanım izinleri ürün sahibinden alınacak (`frontend/preview-sources.js`, `frontend/gallery-examples/`). — YAPILDI: Hilton, Yakamengen, Rixos, Uluova (orijinal tasarım), Swissotel.
+9. **Açılış mockupları değişecek (ürün sahibi isteği, 1 Aralık 2026):** Uygulama açılınca otomatik dönen tasarım örnekleri farklı firmalarla değiştirilecek. Hem renkli zemin hem beyaz zemin örnekleri olacak. Firma listesi ve logo kullanım izinleri ürün sahibinden alınacak (`frontend/preview-sources.js`, `frontend/gallery-examples/`). — YAPILDI: Hilton, Yakamengen, Rixos, Uluova (müşterinin açık tasarımından ön + arka yüz), Swissotel.
 
 
 ## 6a. Canlıya alırken dikkat
