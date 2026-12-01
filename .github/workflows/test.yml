@@ -1,0 +1,43 @@
+# Otomatik test kapısı: her gönderimde ve çekme isteğinde çalışır.
+# Gizli müşteri görselleri burada yoktur; o testler tests/private-fixture-tests.json listesinde ayrı raporlanır
+# ve kapıyı kırmaz. Canlı siteye, Cloudflare hesabına veya uzak veritabanına dokunmaz.
+name: Test kapısı
+
+on:
+  push:
+    branches: ['main', 'ozellik/**', 'deneme/**', 'duzeltme/**', 'claude/**']
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: test-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      WRANGLER_SEND_METRICS: 'false'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.13'
+          cache: npm
+      - name: Bağımlılıkları kur
+        run: npm ci --no-fund --no-audit
+      - name: Lint
+        run: npx eslint frontend server lib app tests scripts --quiet
+      - name: Test kapısı (ön yüz, ürün kuralları, dosya sürümleri)
+        run: node scripts/run-tests.mjs
+      - name: Sunucu testleri
+        run: npm run test:server
+      - name: Derleme (gizli görsel kapısı olmadan)
+        run: node scripts/prepare-legacy-frontend.mjs --preview-only && node scripts/run-framework.mjs build
+      - name: Yerel duman testi (yeni yerel D1, sayfalar ve API uçları)
+        run: node scripts/smoke-local.mjs
+      - name: Canlı bağımlılık güvenlik taraması
+        run: npm audit --omit=dev --audit-level=high
