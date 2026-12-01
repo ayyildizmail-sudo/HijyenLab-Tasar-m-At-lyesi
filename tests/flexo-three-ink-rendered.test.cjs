@@ -2,6 +2,8 @@
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict'),{createHash}=require('node:crypto');
 const {createCanvas,loadImage,ImageData}=require('@napi-rs/canvas'),{proposePixels,propose}=require('../frontend/flexo-design-proposal');
+// CPU-independent inputs: text is replayed from tests/fixtures/frozen (see tests/helpers/frozen-canvas.cjs).
+require('./helpers/frozen-canvas.cjs').installFrozenText('flexo3');
 function make(){const c=createCanvas(360,240),x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,360,240);return {c,x};}
 function tile(x,color,left,top,w=65,h=65){x.fillStyle=color;x.fillRect(left,top,w,h);}
 function pixels(c){return c.getContext('2d').getImageData(0,0,c.width,c.height).data;}
