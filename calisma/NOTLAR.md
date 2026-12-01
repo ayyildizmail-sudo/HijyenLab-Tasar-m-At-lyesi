@@ -301,3 +301,5 @@ D (koruyun) maddeleri: kullanıcıyla konuşulacak.
   Uyarı verildi: bir kısmı stok sitelerinden olabilir; kullanıcı telifsiz arama istemedi. Dosyalar: urunler/gorseller/koku-*.png
 
 - 01.12.2026 bölüm sırası güncellendi: Açılış, Ürünler, Sıcak/serin, Referanslar, İhracat+belgeler+çevre, Numune, Baskı, Tasarım Atölyesi, Baskısız, SSS, İletişim (güven bölümleri tekliften önce).
+
+- 01.12.2026 Dile özel otel fotoğrafları (acilis/otel-dil): fotoğrafçı adları sitede gösterilmeyecek; lisans sorumluluğunu kullanıcı üstlendi, tekrar gündeme getirilmeyecek. Kaynak listesi: acilis/otel-dil/kaynak.json ve tum-adaylar-kaynaklar.txt.
