@@ -28,7 +28,7 @@ Durumlar: **Kodda** = ilgili mekanizma doğrudan okundu, uçtan uca başarı gar
 | KDV hariç gösterim ve koli içi adet | `index.html` KDV notu; `product-catalog.js`, `persona-ux.js` | Kodda; fiyat formülü tamsayı kuruş kullanır. |
 | Yalnız il; Muğla ise ilçe; Bodrum ücretsiz teslim | `shipping-location.js`, `app.js:leadValues/installLeadGate`, `unprinted-flow.js:pricing` | Kodda; il değişince Muğla dışı ilçe veri değeri boş. Yerel saf fonksiyon kontrolü geçti. |
 | Baskısız beyaz; beyaz fiyat; klişe yok; 1 koli/katları; kargo | `unprinted-flow.js`, `unprinted-ui.js` | Kodda; üç mevcut üründe 15 bağımsız temel hesap/ret kontrolü geçti. |
-| Baskısız havluda sabit Flambau; mendilde Yeşil çay | `unprinted-ui.js`, `visitor-requests.js` | Havlu kodda. Islak mendil henüz katalogda yok; gelecekteki sabit Yeşil çay akışı tamamlandı denemez. |
+| Baskısız havluda sabit Flambeau; mendilde Yeşil çay | `unprinted-ui.js`, `visitor-requests.js` | Havlu kodda. Islak mendil henüz katalogda yok; gelecekteki sabit Yeşil çay akışı tamamlandı denemez. |
 | Baskılı havlu kokuları 63/19/11/7; sayı gizli, büyükten küçüğe | `fragrance.js` 315/95/55/35 seed; `fragrance-ui.js` | Kodda; canlı tercih servisi ve eşzamanlı sıralama bu geçişte çalıştırılmadı. Tek kişinin çok kez oy sayılmaması farklı test kapsamıdır. |
 | Satıcı/kamu özel fiyatı otomatik verilmesin | `contact-help.js`, müşteri odaklı arayüz | Kaynakta ayrı görüşme yolu; yeni indirim kuralı eklenmedi. Son uçtan uca geçişte doğrulanmalı. |
 | Fiyat öncesi işletme/yetkili/telefon | `app.js:leadError/leadValues/installLeadGate` | Kodda; alan girmek kayıt veya doğrulanmış kimlik değildir. |

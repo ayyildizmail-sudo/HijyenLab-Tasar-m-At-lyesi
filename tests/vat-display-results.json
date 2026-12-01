@@ -60,7 +60,15 @@
     "status": "PASS"
   },
   {
-    "name": "Existing cliché keeps provisional plate caveat and included arithmetic",
+    "name": "Legacy existing cliché has no approval caveat and keeps new-plate arithmetic",
+    "status": "PASS"
+  },
+  {
+    "name": "JPG after obsolete input uses new-plate amount with no existing-plate caveat",
+    "status": "PASS"
+  },
+  {
+    "name": "Actual reference JPG title does not claim a created design",
     "status": "PASS"
   },
   {

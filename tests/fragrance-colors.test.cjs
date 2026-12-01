@@ -21,7 +21,7 @@ for(const [id,p] of Object.entries(palettes)){
 for(const tone of ['tint','border','active','selected']){
  assert.equal(new Set(ids.map(id=>palettes[id][tone])).size,4,`four distinct ${tone} colors`);
  const pink=rgb(palettes.flambau[tone]),green=rgb(palettes.green_tea[tone]);
- assert(pink[0]>pink[2]&&pink[2]>pink[1],'Flambau is flower pink, not green');
+ assert(pink[0]>pink[2]&&pink[2]>pink[1],'Flambeau is flower pink, not green');
  assert(green[1]>green[0]&&green[1]>green[2],'Green Tea is leaf green, not citrus yellow');
 }
 assert.match(ui,/flambau:'🌸'/,'preserves flower emoji');

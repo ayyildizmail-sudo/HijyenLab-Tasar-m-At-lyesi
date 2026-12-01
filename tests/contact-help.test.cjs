@@ -118,7 +118,7 @@ console.log('PASS summary draft: fresh validated quote only, product/quantity/fr
 const unprintedMessage=api.buildMessage({printMode:'unprinted',product:'BM545',quantity:625,phone:'PRIVATE'});
 assert.match(unprintedMessage,/Baskısız; klişe uygulanmaz/);assert(!unprintedMessage.includes('PRIVATE'));
 dialog.close();
-browser.getHijyenLabSummaryHelpContext=()=>({printMode:'unprinted',product:'BM545',quantity:625,fragrance:'Flambau'});
+browser.getHijyenLabSummaryHelpContext=()=>({printMode:'unprinted',product:'BM545',quantity:625,fragrance:'Flambeau'});
 assert.equal(browser.HijyenLabContactHelp.openSummaryDraft(),true);assert.match(nodes.get('contactMessage').value,/baskısız ürün teklifini/);assert.match(nodes.get('contactMessage').value,/Baskısız; klişe uygulanmaz/);
 browser.getHijyenLabSummaryHelpContext=()=>({printMode:'printed',product:'BM545',quantity:625,fragrance:'Limon'});let blockedMode=false;nodes.get('contactProceed').onclick({preventDefault(){blockedMode=true;}});assert.equal(blockedMode,true);
 console.log('PASS unprinted help: explicit mode, carton quantity context, no PII, and mode-switch freshness guard; no outbound activation.');

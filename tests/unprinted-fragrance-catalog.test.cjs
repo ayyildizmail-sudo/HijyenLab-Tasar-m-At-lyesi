@@ -12,10 +12,10 @@ const source = name => fs.readFileSync(path.join(__dirname, '../frontend', name)
 
 // 1 November owner clarification. BM545 is tested separately as unchanged legacy behavior.
 const clarified = [
-  ['BM15', [25, 25], 'flambau', 'Flambau'],
-  ['BM12', [25, 30], 'flambau', 'Flambau'],
-  ['BM11', [30, 30], 'flambau', 'Flambau'],
-  ['BM13', [30, 35], 'flambau', 'Flambau'],
+  ['BM15', [25, 25], 'flambau', 'Flambeau'],
+  ['BM12', [25, 30], 'flambau', 'Flambeau'],
+  ['BM11', [30, 30], 'flambau', 'Flambeau'],
+  ['BM13', [30, 35], 'flambau', 'Flambeau'],
   ['BM21', [7, 12], 'green_tea', 'Yeşil çay'],
 ];
 
@@ -142,7 +142,7 @@ test('all four printed fragrances remain selectable for every existing product',
   }
 });
 
-test('folded 20×25 retains prior Flambau behavior without extending the clarification', async () => {
+test('folded 20×25 retains prior Flambeau behavior without extending the clarification', async () => {
   const { c } = fixture();
   await c.selectProduct('BM545');
   await c.setPrintMode('unprinted');
