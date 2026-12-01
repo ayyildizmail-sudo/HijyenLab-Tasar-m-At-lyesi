@@ -280,3 +280,9 @@ D (koruyun) maddeleri: kullanıcıyla konuşulacak.
 - Baskısız hataları (kullanıcı onayıyla düzeltildi): koli kutusu/fiyat uyuşmazlığı, üst sınır mesajı,
   "Baskısız ürününüz" başlığı, özet/JPG başlığı "Ürün ve teklif önizlemesi"/"ÖN TEKLİF", "Fiyatı gör" düğmesi ortalandı.
   Not: atölyenin kaynağı deneme/asama1 dalı; değişiklikler şimdilik yalnız Pages (onizleme) üzerinde.
+
+## 01.12.2026 — Yeni iş listesi (kullanıcı kararları)
+- YAPILACAK: 1) Lighthouse hız/SEO kontrolü, 2) SSS bölümü (önce TR taslak onaya), 4) şirket bilgisi (JSON-LD),
+  5) atölye düzeltmelerini deneme/asama1 dalına işle (izin verildi), 6) bütün dil/ekran testleri (önce rapor).
+- HATIRLAT (bu işler bitince sor): 3) çerez izni + ziyaretçi ölçümü (GA4), 7) ülkelere göre otel görselleri.
+- "Gerçek hayatta" bölümü: görseller bekleniyor (kullanıcı HeyGen ile üretecek); gelince "Görseller temsilidir" notu eklenecek.

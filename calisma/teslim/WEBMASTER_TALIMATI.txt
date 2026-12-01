@@ -389,3 +389,9 @@ YENİ BÖLÜM SIRASI (menünün altından itibaren, yukarıdan aşağıya):
    b) Atölye tam ekranda açıldığında en üstte "← HijyenLab'a dön" şeridi görünür; ana sayfanın atölye bölümüne
       döner. Atölye sitenin içine gömülüyken bu şerit görünmez. Atölye kendi sunucusuna taşınınca bu dosya
       (site-return.js) ve baskısız düzeltmeleri de birlikte taşınmalıdır.
+
+25) GOOGLE İÇİN ŞİRKET BİLGİSİ (schema.org)
+   hijyenlab-google-sema.html dosyasındaki blokları sayfaların <head> bölümüne ekleyin (WPCode / Header Footer
+   Code eklentisi ya da Yoast / Rank Math'in şema alanı). Türkçe ana sayfaya A bloğu, her dilin ana sayfasına
+   kendi B bloğu. Dosyadaki "LOGO-ADRESI" kısmını logonun sitedeki gerçek adresiyle değiştirin. Ekledikten
+   sonra Google'ın "Zengin Sonuçlar Testi" (search.google.com/test/rich-results) ile kontrol edin.

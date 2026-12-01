@@ -1,0 +1,144 @@
+<!-- HijyenLab · Google için şirket bilgisi (schema.org, JSON-LD)
+     Ziyaretçi görmez; Google ve diğer arama motorları okur. Sayfanın <head> bölümüne eklenir.
+     WordPress: "WPCode" / "Header Footer Code" eklentisi ya da SEO eklentisinin (Yoast/Rank Math) özel şema alanı.
+     1) "LOGO-ADRESI" kısmını, hijyenlab-logo-kobalt.png yüklendikten sonraki gerçek adresiyle değiştirin.
+     2) TÜRKÇE ana sayfaya A bloğunu (şirket + site), her dilin ana sayfasına yalnızca o dilin B bloğunu ekleyin.
+     3) SEO eklentisi zaten "Organization" şeması üretiyorsa A bloğundaki şirket kısmını çift olmaması için onunla birleştirin. -->
+
+<!-- A) TÜRKÇE ANA SAYFA -->
+<script type="application/ld+json">[
+ {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "https://www.hijyenlab.com/#kurum",
+  "name": "HijyenLab",
+  "legalName": "İKA Kurumsal Tedarik Hizmetleri Ltd. Şti.",
+  "url": "https://www.hijyenlab.com/",
+  "logo": "https://www.hijyenlab.com/LOGO-ADRESI/hijyenlab-logo-kobalt.png",
+  "description": "İstanbul merkezli logolu rulo ıslak havlu, katlı ıslak havlu, ıslak mendil ve Oshibori üreticisi.",
+  "email": "info@hijyenlab.com",
+  "telephone": "+90-542-569-98-69",
+  "address": {
+   "@type": "PostalAddress",
+   "streetAddress": "Talatpaşa Cad. No:5",
+   "addressLocality": "Levent, İstanbul",
+   "postalCode": "34394",
+   "addressCountry": "TR"
+  },
+  "sameAs": [
+   "https://www.instagram.com/hijyenlab/",
+   "https://x.com/hijyenlab"
+  ],
+  "contactPoint": [
+   {
+    "@type": "ContactPoint",
+    "contactType": "sales",
+    "email": "info@hijyenlab.com",
+    "telephone": "+90-542-569-98-69",
+    "availableLanguage": [
+     "tr"
+    ]
+   },
+   {
+    "@type": "ContactPoint",
+    "contactType": "sales",
+    "email": "info@hijyenlab.com",
+    "availableLanguage": [
+     "en",
+     "de",
+     "fr",
+     "es",
+     "ru",
+     "ro",
+     "ar",
+     "el",
+     "bg"
+    ]
+   }
+  ],
+  "hasOfferCatalog": {
+   "@type": "OfferCatalog",
+   "name": "Ürünler",
+   "itemListElement": [
+    {
+     "@type": "Offer",
+     "itemOffered": {
+      "@type": "Product",
+      "name": "Logolu rulo ıslak havlu",
+      "description": "25×25, 25×30, 30×30, 30×35 cm; 60 gr/m² dokumasız kumaş; tek tek paketli."
+     }
+    },
+    {
+     "@type": "Offer",
+     "itemOffered": {
+      "@type": "Product",
+      "name": "Logolu katlı ıslak havlu",
+      "description": "20×25 cm; tek tek paketli."
+     }
+    },
+    {
+     "@type": "Offer",
+     "itemOffered": {
+      "@type": "Product",
+      "name": "Logolu ıslak mendil",
+      "description": "Paket 7×12 cm, açılınca 16×18 cm."
+     }
+    },
+    {
+     "@type": "Offer",
+     "itemOffered": {
+      "@type": "Product",
+      "name": "Logolu Oshibori",
+      "description": "%100 pamuk, 22,5×24,5 cm; sıcak veya soğuk servis."
+     }
+    },
+    {
+     "@type": "Offer",
+     "itemOffered": {
+      "@type": "Product",
+      "name": "Islak havlu ısıtıcısı BM41",
+      "description": "Paketli ıslak havluları 80°C'de sıcak tutar."
+     }
+    }
+   ]
+  }
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": "https://www.hijyenlab.com/#site",
+  "url": "https://www.hijyenlab.com/",
+  "name": "HijyenLab",
+  "inLanguage": "tr",
+  "publisher": {
+   "@id": "https://www.hijyenlab.com/#kurum"
+  }
+ }
+]</script>
+
+<!-- B) English ana sayfası (/en/) -->
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "@id": "https://www.hijyenlab.com/en/#site", "url": "https://www.hijyenlab.com/en/", "name": "HijyenLab", "inLanguage": "en", "publisher": {"@id": "https://www.hijyenlab.com/#kurum"}}</script>
+
+<!-- B) Deutsch ana sayfası (/de/) -->
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "@id": "https://www.hijyenlab.com/de/#site", "url": "https://www.hijyenlab.com/de/", "name": "HijyenLab", "inLanguage": "de", "publisher": {"@id": "https://www.hijyenlab.com/#kurum"}}</script>
+
+<!-- B) Français ana sayfası (/fr/) -->
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "@id": "https://www.hijyenlab.com/fr/#site", "url": "https://www.hijyenlab.com/fr/", "name": "HijyenLab", "inLanguage": "fr", "publisher": {"@id": "https://www.hijyenlab.com/#kurum"}}</script>
+
+<!-- B) Español ana sayfası (/es/) -->
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "@id": "https://www.hijyenlab.com/es/#site", "url": "https://www.hijyenlab.com/es/", "name": "HijyenLab", "inLanguage": "es", "publisher": {"@id": "https://www.hijyenlab.com/#kurum"}}</script>
+
+<!-- B) Русский ana sayfası (/ru/) -->
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "@id": "https://www.hijyenlab.com/ru/#site", "url": "https://www.hijyenlab.com/ru/", "name": "HijyenLab", "inLanguage": "ru", "publisher": {"@id": "https://www.hijyenlab.com/#kurum"}}</script>
+
+<!-- B) Română ana sayfası (/ro/) -->
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "@id": "https://www.hijyenlab.com/ro/#site", "url": "https://www.hijyenlab.com/ro/", "name": "HijyenLab", "inLanguage": "ro", "publisher": {"@id": "https://www.hijyenlab.com/#kurum"}}</script>
+
+<!-- B) العربية ana sayfası (/ar/) -->
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "@id": "https://www.hijyenlab.com/ar/#site", "url": "https://www.hijyenlab.com/ar/", "name": "HijyenLab", "inLanguage": "ar", "publisher": {"@id": "https://www.hijyenlab.com/#kurum"}}</script>
+
+<!-- B) Ελληνικά ana sayfası (/el/) -->
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "@id": "https://www.hijyenlab.com/el/#site", "url": "https://www.hijyenlab.com/el/", "name": "HijyenLab", "inLanguage": "el", "publisher": {"@id": "https://www.hijyenlab.com/#kurum"}}</script>
+
+<!-- B) Български ana sayfası (/bg/) -->
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "@id": "https://www.hijyenlab.com/bg/#site", "url": "https://www.hijyenlab.com/bg/", "name": "HijyenLab", "inLanguage": "bg", "publisher": {"@id": "https://www.hijyenlab.com/#kurum"}}</script>
