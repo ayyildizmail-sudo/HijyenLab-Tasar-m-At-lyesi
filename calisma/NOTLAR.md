@@ -293,3 +293,9 @@ D (koruyun) maddeleri: kullanıcıyla konuşulacak.
 - Webmaster işi 3 adım: tek başlık kodu + dil başına tek dosya + WPML'de el/bg. Görseller GitHub Pages'ten (depo açık kalmalı).
 - Satış Asistanı malzemeleri siteye EKLENMEYECEK; yalnız uyum raporu yazıldı (Claude Docs).
 - Üretim ve baskı kendi tesislerimizde (kullanıcı teyidi, 01.12.2026). "Kendi bünyemizde" ifadeleri doğru; Yunanca başlık "όλα στις δικές μας εγκαταστάσεις".
+
+## 01.12.2026 — Koku bölümü: gerçek fotoğraflar
+- Çizimler kaldırıldı; yerine gerçek fotoğraf (Flambeau çiçeği, limon dilimi, mandalina dilimi, yeşil çay filizi), hepsi aynı kare
+  boyut ve konum, altında yer gölgesi; kartlar kendi renginde (pembe/sarı/şeftali/açık yeşil).
+- Fotoğraflar kullanıcının gönderdiği örneklerden kesildi. Kullanıcı "lisansları yok, kullanabilirsin" dedi (karar kullanıcıda).
+  Uyarı verildi: bir kısmı stok sitelerinden olabilir; kullanıcı telifsiz arama istemedi. Dosyalar: urunler/gorseller/koku-*.png
