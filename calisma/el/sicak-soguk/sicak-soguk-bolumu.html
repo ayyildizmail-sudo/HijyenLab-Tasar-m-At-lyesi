@@ -2,8 +2,8 @@
      Mevcut sıcak/soğuk kullanım slaytının (Slider Revolution) YERİNE, Elementor "HTML" bileşeni olarak eklenmek üzere hazırlandı. -->
 <section class="hl-ss2" id="sicak-soguk" aria-labelledby="hl-ss2-baslik" data-mod="sicak">
 <style>
-.hl-ss2{--lac:#1638c4;--sic:#e8692c;--ser:#1638c4;--ana:var(--sic);--zemin1:#fff6ee;--zemin2:#ffe4cf;font-family:Commissioner,Blinker,Helvetica,Arial,sans-serif;color:#2c3640;background:radial-gradient(120% 90% at 70% 40%,var(--zemin2),var(--zemin1) 60%);padding:76px 20px 70px;overflow:hidden;transition:background .6s}
-.hl-ss2[data-mod="serin"]{--ana:var(--ser);--zemin1:#f2f8fd;--zemin2:#d7ebfa}
+.hl-ss2{--lac:#1638c4;--sic:#e8692c;--ser:#1638c4;--ana:var(--sic);--zemin1:#fff6ee;--zemin2:#ffe4cf;--disk:#fddcc6;--halka:#f6c7a7;font-family:Commissioner,Blinker,Helvetica,Arial,sans-serif;color:#2c3640;background:radial-gradient(120% 90% at 70% 40%,var(--zemin2),var(--zemin1) 60%);padding:76px 20px 70px;overflow:hidden;transition:background .6s}
+.hl-ss2[data-mod="serin"]{--ana:var(--ser);--zemin1:#f2f8fd;--zemin2:#d7ebfa;--disk:#cfe4f8;--halka:#b3d2f0}
 .hl-ss2 *{box-sizing:border-box}
 .hl-ss2 .hl-ic{max-width:1180px;margin:0 auto}
 .hl-ss2 .hl-ust{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:30px;align-items:center}
@@ -21,13 +21,12 @@
 .hl-ss2 .hl-derece b{font-size:64px;line-height:1;color:var(--ana);transition:color .6s;font-weight:700}
 .hl-ss2 .hl-derece span{font-size:18px;color:#5b6570;max-width:240px;line-height:1.35}
 .hl-ss2 .hl-sahne{position:relative;aspect-ratio:1.25}
-.hl-ss2 .hl-hale{position:absolute;left:0;right:0;top:8%;bottom:4%;background:radial-gradient(ellipse 50% 46% at 50% 58%,color-mix(in srgb,var(--ana) 34%,transparent),transparent 100%);transition:background .6s}
+.hl-ss2 .hl-disk{position:absolute;left:50%;top:56%;width:66%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:var(--disk);transition:background .6s}
+.hl-ss2 .hl-disk::after{content:"";position:absolute;inset:-6%;border-radius:50%;border:1.5px solid var(--halka);transition:border-color .6s}
+.hl-ss2 .hl-isaret{position:absolute;right:9%;top:6%;width:64px;height:64px;border-radius:50%;background:#fff;box-shadow:0 10px 26px rgba(30,40,60,.12);display:grid;place-items:center;color:var(--ana);transition:color .6s}
+.hl-ss2 .hl-isaret svg{position:absolute;width:30px;height:30px;transition:opacity .45s,transform .45s}
+.hl-ss2[data-mod="sicak"] .hl-isaret .s2,.hl-ss2[data-mod="serin"] .hl-isaret .s1{opacity:0;transform:rotate(-60deg) scale(.6)}
 .hl-ss2 .hl-rulo{position:absolute;left:4%;right:4%;bottom:10%;width:92%;height:auto}
-.hl-ss2 .hl-buhar{position:absolute;left:27%;bottom:44%;width:34%;opacity:.0;transition:opacity .6s;pointer-events:none}
-.hl-ss2[data-mod="sicak"] .hl-buhar{opacity:.5}
-.hl-ss2 .hl-kar{position:absolute;inset:0;opacity:0;transition:opacity .6s;pointer-events:none}
-.hl-ss2[data-mod="serin"] .hl-kar{opacity:1}
-.hl-ss2 .hl-kar i{position:absolute;color:#8fc3ea;font-style:normal;text-shadow:0 0 10px #fff}
 .hl-ss2 .hl-adimlar{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;counter-reset:a}
 .hl-ss2 .hl-adimlar li{background:rgba(255,255,255,.82);border-radius:22px;padding:22px 22px 24px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;box-shadow:0 8px 24px rgba(60,40,20,.06)}
 .hl-ss2 .hl-adimlar .hl-g{width:76px;height:76px;border-radius:18px;background:#fff;display:grid;place-items:center;overflow:hidden;position:relative}
@@ -42,7 +41,7 @@
 .hl-ss2 .hl-alt b{color:var(--lac);font-weight:700}
 .hl-ss2 [hidden]{display:none!important}
 @media(max-width:960px){.hl-ss2 .hl-ust{grid-template-columns:minmax(0,1fr)}.hl-ss2 .hl-sahne{order:-1;max-width:620px;margin:0 auto;width:100%}.hl-ss2 h2{font-size:42px}.hl-ss2 .hl-adimlar{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:560px){.hl-ss2{padding:48px 16px 52px}.hl-ss2 h2{font-size:34px}.hl-ss2 .hl-giris{font-size:18px}.hl-ss2 .hl-derece b{font-size:48px}.hl-ss2 .hl-sec button{padding:12px 18px;font-size:17px}.hl-ss2 .hl-sahne{aspect-ratio:1.7}.hl-ss2 .hl-derece{margin-top:18px}.hl-ss2 .hl-adimlar{gap:10px;margin-top:20px}.hl-ss2 .hl-adimlar li{padding:14px 16px;gap:14px;border-radius:18px}.hl-ss2 .hl-adimlar .hl-g{width:58px;height:58px}.hl-ss2 .hl-adimlar .hl-g svg{width:32px;height:32px}.hl-ss2 .hl-adimlar h3{font-size:19px}.hl-ss2 .hl-adimlar p{font-size:15.5px}.hl-ss2 .hl-alt{font-size:15px;margin-top:18px}}
+@media(max-width:560px){.hl-ss2 .hl-disk{width:47%;top:53%}.hl-ss2 .hl-isaret{width:50px;height:50px;right:6%;top:4%}.hl-ss2 .hl-isaret svg{width:24px;height:24px}.hl-ss2{padding:48px 16px 52px}.hl-ss2 h2{font-size:34px}.hl-ss2 .hl-giris{font-size:18px}.hl-ss2 .hl-derece b{font-size:48px}.hl-ss2 .hl-sec button{padding:12px 18px;font-size:17px}.hl-ss2 .hl-sahne{aspect-ratio:1.7}.hl-ss2 .hl-derece{margin-top:18px}.hl-ss2 .hl-adimlar{gap:10px;margin-top:20px}.hl-ss2 .hl-adimlar li{padding:14px 16px;gap:14px;border-radius:18px}.hl-ss2 .hl-adimlar .hl-g{width:58px;height:58px}.hl-ss2 .hl-adimlar .hl-g svg{width:32px;height:32px}.hl-ss2 .hl-adimlar h3{font-size:19px}.hl-ss2 .hl-adimlar p{font-size:15.5px}.hl-ss2 .hl-alt{font-size:15px;margin-top:18px}}
 @media(prefers-reduced-motion:reduce){.hl-ss2,.hl-ss2 *{transition:none!important}}
 .hl-ss2 .hl-adimlar a{display:inline-block;padding:13px 0;margin:-13px 0}
 </style>
@@ -59,9 +58,8 @@
       <div class="hl-derece" data-p="serin" hidden><b>+4°C</b><span>Παραμένει δροσερή στο ψυγείο, μέσα στη συσκευασία της</span></div>
     </div>
     <div class="hl-sahne" aria-hidden="true">
-      <div class="hl-hale"></div>
-      <img class="hl-buhar" src="gorseller/buhar.png" alt="" width="360" height="434" loading="lazy" decoding="async">
-      <div class="hl-kar"><i style="left:14%;top:16%;font-size:28px">❄</i><i style="left:78%;top:12%;font-size:22px">❄</i><i style="left:86%;top:46%;font-size:30px">❄</i><i style="left:8%;top:52%;font-size:20px">❄</i><i style="left:46%;top:6%;font-size:18px">❄</i><i style="left:64%;top:30%;font-size:16px">❄</i></div>
+      <div class="hl-disk"></div>
+      <span class="hl-isaret"><svg class="s1" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><circle cx="18" cy="18" r="6.5" fill="currentColor"/><path d="M18 3v4M18 29v4M3 18h4M29 18h4M7.4 7.4l2.8 2.8M25.8 25.8l2.8 2.8M7.4 28.6l2.8-2.8M25.8 10.2l2.8-2.8"/></svg><svg class="s2" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M18 3v30M5 10.5l26 15M5 25.5l26-15M14 5.5l4 3.5 4-3.5M14 30.5l4-3.5 4 3.5"/></svg></span>
       <img class="hl-rulo" src="gorseller/rulolar.png" alt="Πακέτα υγρής πετσέτας ρολό με λογότυπο, για ζεστό ή κρύο σερβίρισμα" width="2000" height="824" loading="lazy" decoding="async">
     </div>
   </div>
