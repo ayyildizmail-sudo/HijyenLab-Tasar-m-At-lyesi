@@ -286,3 +286,9 @@ D (koruyun) maddeleri: kullanıcıyla konuşulacak.
   5) atölye düzeltmelerini deneme/asama1 dalına işle (izin verildi), 6) bütün dil/ekran testleri (önce rapor).
 - HATIRLAT (bu işler bitince sor): 3) çerez izni + ziyaretçi ölçümü (GA4), 7) ülkelere göre otel görselleri.
 - "Gerçek hayatta" bölümü: görseller bekleniyor (kullanıcı HeyGen ile üretecek); gelince "Görseller temsilidir" notu eklenecek.
+
+## 01.12.2026 — Kararlar
+- CE işareti sitede kalacak (kullanıcı kararı; satış asistanı denetçisinin itirazına rağmen).
+- Google Analytics mülkü: "Hijyenlab - GA4" 371492512 (kullanıcının seçtiği). Sitedeki kimlik G-YTYTTW115Q.
+- Webmaster işi 3 adım: tek başlık kodu + dil başına tek dosya + WPML'de el/bg. Görseller GitHub Pages'ten (depo açık kalmalı).
+- Satış Asistanı malzemeleri siteye EKLENMEYECEK; yalnız uyum raporu yazıldı (Claude Docs).
