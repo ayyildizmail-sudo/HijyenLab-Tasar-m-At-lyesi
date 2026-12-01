@@ -112,7 +112,10 @@ function proposePixels(data,width,height){
  const toWhite=(c,a)=>{const v=a.map(n=>255-n),den=v.reduce((n,x)=>n+x*x,0);if(!den)return distance(c,a);const t=Math.max(0,Math.min(1,v.reduce((n,x,k)=>n+x*(c[k]-a[k]),0)/den));return distance(c,a.map((n,k)=>n+t*v[k]));};
  // A real pale ink has a large run of identical pixels; an edge halo is a few scattered shades.
  const biggestBin=g=>Math.max(0,...g.bins.map(b=>b.count));
- const edgeBlend=g=>g.cores===0&&biggestBin(g)<Math.max(48,total*.01)&&groups.some(h=>h.cores>=Math.max(8,total*.0005)&&toWhite(g.color,h.color)<=16);
+ // ...and it sits right next to that ink: nearly every sampled pixel has the ink within two pixels.
+ // Separate pale lettering far from any ink is never treated as a halo.
+ const nextToInk=(g,h)=>{const pts=g.bins.flatMap(b=>b.samples);if(!pts.length)return false;let near=0;for(const p of pts){const x=p%width,y=Math.floor(p/width);let hit=false;for(let dy=-2;dy<=2&&!hit;dy++)for(let dx=-2;dx<=2&&!hit;dx++){const xx=x+dx,yy=y+dy;if(xx<0||yy<0||xx>=width||yy>=height)continue;const q=yy*width+xx;if(data[q*4+3]>=250&&distance(color(q),h.color)<40)hit=true;}if(hit)near++;}return near>=pts.length*.8;};
+ const edgeBlend=g=>g.cores===0&&biggestBin(g)<Math.max(48,total*.01)&&groups.some(h=>h.cores>=Math.max(8,total*.0005)&&toWhite(g.color,h.color)<=16&&nextToInk(g,h));
  const stable=groups.map((g,k)=>({g,k})).filter(({g})=>!edgeBlend(g)&&(g.cores>=Math.max(8,total*.0005)||g.bins.some(b=>(b.count>=6&&b.max.every((v,k)=>v-b.min[k]<=2))||coherentTinyBin(b))));
  if(!stable.length||stable.length>36)return decline('source-core-complexity-needs-review');
  const nearest=(c,list)=>list.reduce((best,j)=>distance(c,groups[j].color)<distance(c,groups[best].color)?j:best,list[0]);

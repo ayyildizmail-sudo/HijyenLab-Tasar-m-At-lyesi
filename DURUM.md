@@ -22,7 +22,7 @@ Tek komut:
 node scripts/run-tests.mjs
 ```
 
-Sonuç (26 Kasım 2026): **231 dosya, 219 geçti, 12 gizli görsel bekliyor, 0 başarısız.** Ürün kuralları kontrolü ve dosya sürüm kontrolü de geçti. Sunucu testleri (`npm run test:server`) 34/34.
+Sonuç (1 Aralık 2026): **243 dosya (`.test.cjs` ve `.test.mjs`), 231 geçti, 12 gizli görsel bekliyor, 0 başarısız.** Ürün kuralları kontrolü ve dosya sürüm kontrolü de geçti. Sunucu testleri (`npm run test:server`) 35/35.
 
 Komut ayrıca şunları kontrol eder:
 - `scripts/sync-commercial-rules.mjs --check`: sunucudaki kural kopyası katalogla aynı mı?
@@ -39,6 +39,26 @@ node scripts/prepare-legacy-frontend.mjs --preview-only && node scripts/run-fram
 ```
 
 Bu komutla derleme 26 Kasım'da başarıyla tamamlandı.
+
+
+**Otomatik test (GitHub Actions, `.github/workflows/test.yml`):** Her gönderimde ve çekme isteğinde şu adımlar çalışır:
+- lint
+- test kapısı
+- sunucu testleri
+- derleme
+- yerel duman testi (`scripts/smoke-local.mjs`): yeni yerel D1 kurar; sayfaları, yönetim panelini ve talep uçlarını dener; geçerli bir talebi kaydedip okur.
+- canlı bağımlılıklarda güvenlik taraması
+
+CI makinesine geliştirme ortamıyla aynı yazı tipleri (sans-serif = Inter) ve Python PIL kurulur. 1 Aralık'ta ilk tam yeşil sonuç alındı.
+
+**Bilinen risk:** `flexo-single-family-gradient`, `flexo-three-ink-rendered` ve `source-package-ground` testleri CI'da iki çalıştırmada kırıldı, sonra kodları değişmeden geçti. Bunlar piksel düzeyinde sentetik görsel testleri. Tekrar kırılırlarsa kararsızlığın kaynağı incelenmeli. Sessizce atlanmamalı.
+
+**Bağımlılıklar (1 Aralık 2026):**
+- next 16.4.6; react, react-dom ve react-server-dom-webpack 19.3.1.
+- Kullanılmayan zod ve @hookform/resolvers kaldırıldı.
+- `npm audit --omit=dev`: 0 açık.
+- Kalan açıklar yalnızca yerel geliştirme araçlarında: wrangler/miniflare, vite, drizzle-kit, ayrıca vinext'in kullanılmayan og/görsel bağımlılıkları.
+- vinext ve Cloudflare eklentisi henüz yükseltilmedi.
 
 ## 3. Ürün kuralları: tek kaynak
 

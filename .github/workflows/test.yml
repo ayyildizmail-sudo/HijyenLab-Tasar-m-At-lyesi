@@ -27,6 +27,8 @@ jobs:
         with:
           node-version: '22.13'
           cache: npm
+      - name: Makine bilgisi
+        run: lscpu | grep -E 'Model name|Flags' | cut -c1-160
       - name: Yazı tipleri ve Python görsel kütüphanesi (geliştirme ortamıyla aynı)
         run: |
           sudo apt-get update -q
