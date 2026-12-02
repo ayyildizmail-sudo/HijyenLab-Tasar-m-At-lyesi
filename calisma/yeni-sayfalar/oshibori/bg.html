@@ -47,27 +47,28 @@ details{background:#fff;border-radius:18px;margin-top:12px;box-shadow:0 6px 18px
 .kg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
 .kk{--c:#d6457a;--t:#fde3ec;position:relative;border-radius:24px;background:var(--t);padding:50px 20px 24px;text-align:center;overflow:hidden}
 .kk.f{--c:#d6457a;--t:#fdebf1}.kk.l{--c:#b88a00;--t:#fff6d3}.kk.m{--c:#e06a12;--t:#ffeddc}.kk.c{--c:#4f8a3c;--t:#e9f4e2}
-.kk .y{position:relative;width:150px;height:150px;margin:6px auto 14px;border-radius:50%;background:#fff;box-shadow:0 14px 30px color-mix(in srgb,var(--c) 22%,transparent)}
-.kk .y img{position:absolute;inset:12px;width:126px;height:126px;object-fit:contain;filter:drop-shadow(0 8px 10px rgba(30,30,40,.18))}
+.kk .y{position:relative;width:150px;height:150px;margin:6px auto 14px}.kk .y::after{content:"";position:absolute;left:18%;right:18%;bottom:2px;height:14px;border-radius:50%;background:radial-gradient(closest-side,rgba(40,40,50,.28),rgba(40,40,50,0));z-index:0}
+.kk .y img{position:absolute;inset:4px 4px 14px;width:142px;height:132px;object-fit:contain;z-index:1;filter:drop-shadow(0 6px 8px rgba(30,30,40,.16))}
 .kk .ai{display:inline-block;font-size:13px;font-weight:700;color:var(--c);border:1.5px solid color-mix(in srgb,var(--c) 40%,#fff);background:#fff;border-radius:999px;padding:3px 12px}
 .kk h3{margin:10px 0 4px;font-size:22px;color:#0b2286}.kk p{margin:0;font-size:16px;color:#4a5560}
-.kk .rz{position:absolute;top:14px;right:14px;background:var(--lac);color:#fff;font-size:12.5px;font-weight:700;border-radius:999px;padding:4px 10px}
+.kk .rz{position:absolute;top:14px;right:14px;left:14px;text-align:center;background:var(--lac);color:#fff;font-size:12.5px;font-weight:700;border-radius:999px;padding:4px 10px}
 .kalt{display:grid;grid-template-columns:1.3fr 1fr;gap:16px;margin-top:18px}
 .kalt>div{display:flex;align-items:center;gap:14px;background:var(--zemin);border-radius:18px;padding:16px 18px;font-size:16px;color:#3a4552}
 .kalt img{width:52px;height:52px;flex:none;background:#fff;border-radius:50%;padding:6px}.kalt .art{width:40px;height:40px;flex:none;border-radius:50%;background:var(--lac);color:#fff;display:grid;place-items:center;font-size:22px;font-weight:700}
-@media(max-width:860px){.kg{grid-template-columns:1fr 1fr}.kalt{grid-template-columns:1fr}.kk .y{width:120px;height:120px}.kk .y img{inset:10px;width:100px;height:100px}}
+@media(max-width:860px){.kg{grid-template-columns:1fr 1fr}.kalt{grid-template-columns:1fr}.kk .y{width:120px;height:120px}.kk .y img{inset:2px 4px 12px;width:112px;height:106px}}
 td{overflow-wrap:anywhere;hyphens:auto}h1,h2,h3{overflow-wrap:break-word;hyphens:auto}
+@media(max-width:860px){.kk .rz{font-size:11.5px;padding:4px 8px}}
 </style>
 
 <div class="not">Taslak önizleme · Yalnızca size özel, sitede yayında değil. Üst menü ve alt bilgi sitedeki WordPress temasından gelecek.</div>
 <header class="wp"><div class="ic"><b>HijyenLab</b><nav><span>Начало</span><span>Продукти ▾</span><span>Референции</span><span>Дизайн студио</span><span>Контакти</span></nav></div></header>
 <main>
-<div class="ic yol"><a href="#" onclick="return false">Начало</a> › <a href="#" onclick="return false">Продукти</a> › Oshibori</div>
+<div class="ic yol"><a href="#" data-hl="ana" onclick="return false">Начало</a> › <a href="#" data-hl="urunler" onclick="return false">Продукти</a> › Oshibori</div>
 <section class="ic kahraman">
   <div><span class="etiket">100% памук · истинска кърпа</span>
   <h1>Oshibori с лого<small>Топла кърпа от 100% памук</small></h1>
   <p>Посрещнете гостите си с истинска кърпа. Oshibori е мокра кърпа от 100% памук с истинска хавлиена текстура, за еднократна употреба и индивидуално опакована. Вашето лого е върху опаковката – в ръцете на госта.</p>
-  <a class="btn a" href="#" onclick="return false">Поискайте безплатни мостри</a><a class="btn b" href="#" onclick="return false">Получете оферта с Вашето лого</a></div>
+  <a class="btn a" href="#" data-hl="numune" onclick="return false">Поискайте безплатни мостри</a><a class="btn b" href="#" data-hl="fiyat" onclick="return false">Получете оферта с Вашето лого</a></div>
   <div class="gorsel"><img src="g/sahne.jpg" alt="Пакетче Oshibori с лого и кърпа от 100% памук"></div>
 </section>
 <section class="bolum z"><div class="ic iki">
@@ -96,7 +97,7 @@ td{overflow-wrap:anywhere;hyphens:auto}h1,h2,h3{overflow-wrap:break-word;hyphens
   <div class="servis">
     <div class="sv s"><img src="g/isitici.jpg" alt="Нагревател за мокри кърпи BM41"><div><b>80°C</b><h3>Топла кърпа</h3><p>Нашият нагревател BM41 поддържа пакетчетата постоянно топли при 80°C и побира 60–70 пакетчета. Без нагревател – средно 10 секунди в микровълнова фурна.</p></div></div>
     <div class="sv c"><img src="g/buzdolabi.jpg" alt="Студена кърпа в хладилника"><div><b>+4°C</b><h3>Студена кърпа</h3><p>Съхранява се в хладилник при +4°C; в горещите дни носи свежест на гостите Ви.</p></div></div>
-  </div><p style="margin-top:18px">И кърпите, и нагревателят – от нас. <a href="#" onclick="return false" style="color:var(--lac);font-weight:700">Вижте нагревателя за мокри кърпи →</a></p></div></section>
+  </div><p style="margin-top:18px">И кърпите, и нагревателят – от нас. <a href="#" data-hl="isitici" onclick="return false" style="color:var(--lac);font-weight:700">Вижте нагревателя за мокри кърпи →</a></p></div></section>
 <section class="bolum"><div class="ic iki">
   <div><h2>Технически данни</h2><table>
     <tr><td>Размер</td><td>22,5×24,5 cm</td></tr><tr><td>Материал</td><td>100% памук, истинска хавлиена текстура</td></tr>
@@ -130,8 +131,8 @@ td{overflow-wrap:anywhere;hyphens:auto}h1,h2,h3{overflow-wrap:break-word;hyphens
   <details><summary>Каква е минималната поръчка за Oshibori с лого?</summary><p>Минималната поръчка е 1 палет (36 кашона, 9 000 бр.) – както за Oshibori с лого, така и без печат.</p></details>
   <details><summary>Мога ли да получа безплатна мостра?</summary><p>Да. Разкажете ни за Вашия бизнес – изпращаме мострите най-късно на следващия работен ден; доставката е за сметка на клиента.</p></details>
   <details><summary>Плаща ли се печатна форма при всяка поръчка?</summary><p>Не. Печатната форма се изработва веднъж; при повторни поръчки със същия дизайн не я заплащате отново.</p></details>
-  <div class="bant"><div><h2>Поискайте мостра Oshibori още сега</h2><p>Изпращаме ги най-късно на следващия работен ден; доставката е за сметка на клиента.</p></div><div><a class="btn a" href="#" onclick="return false">Поискайте безплатни мостри</a><a class="btn w" href="#" onclick="return false">Пишете ни в WhatsApp</a></div></div>
-  <b style="color:var(--lac)">Свързани страници</b><div class="ilgili"><a href="#" onclick="return false">Нагревател за мокри кърпи</a><a href="#" onclick="return false">Сервиране на топли и студени кърпи</a><a href="#" onclick="return false">Навита мокра кърпа</a><a href="#" onclick="return false">Мокри кърпички за ресторанти</a></div>
+  <div class="bant"><div><h2>Поискайте мостра Oshibori още сега</h2><p>Изпращаме ги най-късно на следващия работен ден; доставката е за сметка на клиента.</p></div><div><a class="btn a" href="#" data-hl="numune" onclick="return false">Поискайте безплатни мостри</a><a class="btn w" href="#" data-hl="wa" onclick="return false">Пишете ни в WhatsApp</a></div></div>
+  <b style="color:var(--lac)">Свързани страници</b><div class="ilgili"><a href="#" data-hl="isitici" onclick="return false">Нагревател за мокри кърпи</a><a href="#" data-hl="sicak" onclick="return false">Сервиране на топли и студени кърпи</a><a href="#" data-hl="urunler" onclick="return false">Навита мокра кърпа</a><a href="#" data-hl="urunler" onclick="return false">Мокри кърпички за ресторанти</a></div>
 </div></section>
 </main>
 <footer class="alt">Долен колонтитул (от темата на WordPress)</footer>

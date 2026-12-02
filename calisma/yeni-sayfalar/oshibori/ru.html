@@ -47,27 +47,28 @@ details{background:#fff;border-radius:18px;margin-top:12px;box-shadow:0 6px 18px
 .kg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
 .kk{--c:#d6457a;--t:#fde3ec;position:relative;border-radius:24px;background:var(--t);padding:50px 20px 24px;text-align:center;overflow:hidden}
 .kk.f{--c:#d6457a;--t:#fdebf1}.kk.l{--c:#b88a00;--t:#fff6d3}.kk.m{--c:#e06a12;--t:#ffeddc}.kk.c{--c:#4f8a3c;--t:#e9f4e2}
-.kk .y{position:relative;width:150px;height:150px;margin:6px auto 14px;border-radius:50%;background:#fff;box-shadow:0 14px 30px color-mix(in srgb,var(--c) 22%,transparent)}
-.kk .y img{position:absolute;inset:12px;width:126px;height:126px;object-fit:contain;filter:drop-shadow(0 8px 10px rgba(30,30,40,.18))}
+.kk .y{position:relative;width:150px;height:150px;margin:6px auto 14px}.kk .y::after{content:"";position:absolute;left:18%;right:18%;bottom:2px;height:14px;border-radius:50%;background:radial-gradient(closest-side,rgba(40,40,50,.28),rgba(40,40,50,0));z-index:0}
+.kk .y img{position:absolute;inset:4px 4px 14px;width:142px;height:132px;object-fit:contain;z-index:1;filter:drop-shadow(0 6px 8px rgba(30,30,40,.16))}
 .kk .ai{display:inline-block;font-size:13px;font-weight:700;color:var(--c);border:1.5px solid color-mix(in srgb,var(--c) 40%,#fff);background:#fff;border-radius:999px;padding:3px 12px}
 .kk h3{margin:10px 0 4px;font-size:22px;color:#0b2286}.kk p{margin:0;font-size:16px;color:#4a5560}
-.kk .rz{position:absolute;top:14px;right:14px;background:var(--lac);color:#fff;font-size:12.5px;font-weight:700;border-radius:999px;padding:4px 10px}
+.kk .rz{position:absolute;top:14px;right:14px;left:14px;text-align:center;background:var(--lac);color:#fff;font-size:12.5px;font-weight:700;border-radius:999px;padding:4px 10px}
 .kalt{display:grid;grid-template-columns:1.3fr 1fr;gap:16px;margin-top:18px}
 .kalt>div{display:flex;align-items:center;gap:14px;background:var(--zemin);border-radius:18px;padding:16px 18px;font-size:16px;color:#3a4552}
 .kalt img{width:52px;height:52px;flex:none;background:#fff;border-radius:50%;padding:6px}.kalt .art{width:40px;height:40px;flex:none;border-radius:50%;background:var(--lac);color:#fff;display:grid;place-items:center;font-size:22px;font-weight:700}
-@media(max-width:860px){.kg{grid-template-columns:1fr 1fr}.kalt{grid-template-columns:1fr}.kk .y{width:120px;height:120px}.kk .y img{inset:10px;width:100px;height:100px}}
+@media(max-width:860px){.kg{grid-template-columns:1fr 1fr}.kalt{grid-template-columns:1fr}.kk .y{width:120px;height:120px}.kk .y img{inset:2px 4px 12px;width:112px;height:106px}}
 td{overflow-wrap:anywhere;hyphens:auto}h1,h2,h3{overflow-wrap:break-word;hyphens:auto}
+@media(max-width:860px){.kk .rz{font-size:11.5px;padding:4px 8px}}
 </style>
 
 <div class="not">Taslak önizleme · Yalnızca size özel, sitede yayında değil. Üst menü ve alt bilgi sitedeki WordPress temasından gelecek.</div>
 <header class="wp"><div class="ic"><b>HijyenLab</b><nav><span>Главная</span><span>Продукция ▾</span><span>Клиенты</span><span>Дизайн-студия</span><span>Контакты</span></nav></div></header>
 <main>
-<div class="ic yol"><a href="#" onclick="return false">Главная</a> › <a href="#" onclick="return false">Продукция</a> › Oshibori</div>
+<div class="ic yol"><a href="#" data-hl="ana" onclick="return false">Главная</a> › <a href="#" data-hl="urunler" onclick="return false">Продукция</a> › Oshibori</div>
 <section class="ic kahraman">
   <div><span class="etiket">100% хлопок · настоящее полотенце</span>
   <h1>Oshibori с логотипом<small>Горячее полотенце из 100% хлопка</small></h1>
   <p>Встречайте гостей настоящим полотенцем. Oshibori — одноразовое влажное полотенце из 100% хлопка с настоящей махровой текстурой в индивидуальной упаковке. Ваш логотип — на упаковке, в руках Вашего гостя.</p>
-  <a class="btn a" href="#" onclick="return false">Запросите бесплатные образцы</a><a class="btn b" href="#" onclick="return false">Узнайте цену с Вашим логотипом</a></div>
+  <a class="btn a" href="#" data-hl="numune" onclick="return false">Запросите бесплатные образцы</a><a class="btn b" href="#" data-hl="fiyat" onclick="return false">Узнайте цену с Вашим логотипом</a></div>
   <div class="gorsel"><img src="g/sahne.jpg" alt="Упаковка Oshibori с логотипом и полотенце из 100% хлопка"></div>
 </section>
 <section class="bolum z"><div class="ic iki">
@@ -96,7 +97,7 @@ td{overflow-wrap:anywhere;hyphens:auto}h1,h2,h3{overflow-wrap:break-word;hyphens
   <div class="servis">
     <div class="sv s"><img src="g/isitici.jpg" alt="Подогреватель влажных полотенец BM41"><div><b>80°C</b><h3>Горячее полотенце</h3><p>Наш подогреватель BM41 постоянно поддерживает упаковки при 80°C и вмещает 60–70 упаковок. Без подогревателя — в среднем 10 секунд в микроволновой печи.</p></div></div>
     <div class="sv c"><img src="g/buzdolabi.jpg" alt="Холодное полотенце в холодильнике"><div><b>+4°C</b><h3>Холодное полотенце</h3><p>Хранится в холодильнике при +4°C и освежает Ваших гостей в жаркие дни.</p></div></div>
-  </div><p style="margin-top:18px">И полотенца, и подогреватель — от одного поставщика. <a href="#" onclick="return false" style="color:var(--lac);font-weight:700">Подробнее о подогревателе влажных полотенец →</a></p></div></section>
+  </div><p style="margin-top:18px">И полотенца, и подогреватель — от одного поставщика. <a href="#" data-hl="isitici" onclick="return false" style="color:var(--lac);font-weight:700">Подробнее о подогревателе влажных полотенец →</a></p></div></section>
 <section class="bolum"><div class="ic iki">
   <div><h2>Технические характеристики</h2><table>
     <tr><td>Размер</td><td>22,5×24,5 см</td></tr><tr><td>Материал</td><td>100% хлопок, настоящая махровая текстура</td></tr>
@@ -130,8 +131,8 @@ td{overflow-wrap:anywhere;hyphens:auto}h1,h2,h3{overflow-wrap:break-word;hyphens
   <details><summary>Каков минимальный заказ Oshibori с логотипом?</summary><p>Минимальный заказ — 1 паллета (36 коробок, 9 000 шт.), с логотипом или без печати. На одной паллете можно комбинировать разные продукты.</p></details>
   <details><summary>Можно получить бесплатный образец?</summary><p>Да. Расскажите нам о Вашем бизнесе — отправим образец не позднее следующего рабочего дня. Образцы бесплатные, доставку оплачивает заказчик.</p></details>
   <details><summary>Плата за печатную форму взимается при каждом заказе?</summary><p>Нет. Печатная форма изготавливается один раз; при повторных заказах с тем же дизайном плата за неё не взимается.</p></details>
-  <div class="bant"><div><h2>Запросите образец Oshibori прямо сейчас</h2><p>Отправим не позднее следующего рабочего дня; стоимость доставки оплачивает заказчик.</p></div><div><a class="btn a" href="#" onclick="return false">Запросите бесплатные образцы</a><a class="btn w" href="#" onclick="return false">Напишите нам в WhatsApp</a></div></div>
-  <b style="color:var(--lac)">Смотрите также</b><div class="ilgili"><a href="#" onclick="return false">Подогреватель влажных полотенец</a><a href="#" onclick="return false">Подача горячих и холодных полотенец</a><a href="#" onclick="return false">Рулонное влажное полотенце</a><a href="#" onclick="return false">Влажные салфетки для ресторанов</a></div>
+  <div class="bant"><div><h2>Запросите образец Oshibori прямо сейчас</h2><p>Отправим не позднее следующего рабочего дня; стоимость доставки оплачивает заказчик.</p></div><div><a class="btn a" href="#" data-hl="numune" onclick="return false">Запросите бесплатные образцы</a><a class="btn w" href="#" data-hl="wa" onclick="return false">Напишите нам в WhatsApp</a></div></div>
+  <b style="color:var(--lac)">Смотрите также</b><div class="ilgili"><a href="#" data-hl="isitici" onclick="return false">Подогреватель влажных полотенец</a><a href="#" data-hl="sicak" onclick="return false">Подача горячих и холодных полотенец</a><a href="#" data-hl="urunler" onclick="return false">Рулонное влажное полотенце</a><a href="#" data-hl="urunler" onclick="return false">Влажные салфетки для ресторанов</a></div>
 </div></section>
 </main>
 <footer class="alt">Подвал сайта (из темы WordPress)</footer>

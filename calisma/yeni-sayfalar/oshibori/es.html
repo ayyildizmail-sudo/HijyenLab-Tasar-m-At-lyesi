@@ -47,27 +47,28 @@ details{background:#fff;border-radius:18px;margin-top:12px;box-shadow:0 6px 18px
 .kg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
 .kk{--c:#d6457a;--t:#fde3ec;position:relative;border-radius:24px;background:var(--t);padding:50px 20px 24px;text-align:center;overflow:hidden}
 .kk.f{--c:#d6457a;--t:#fdebf1}.kk.l{--c:#b88a00;--t:#fff6d3}.kk.m{--c:#e06a12;--t:#ffeddc}.kk.c{--c:#4f8a3c;--t:#e9f4e2}
-.kk .y{position:relative;width:150px;height:150px;margin:6px auto 14px;border-radius:50%;background:#fff;box-shadow:0 14px 30px color-mix(in srgb,var(--c) 22%,transparent)}
-.kk .y img{position:absolute;inset:12px;width:126px;height:126px;object-fit:contain;filter:drop-shadow(0 8px 10px rgba(30,30,40,.18))}
+.kk .y{position:relative;width:150px;height:150px;margin:6px auto 14px}.kk .y::after{content:"";position:absolute;left:18%;right:18%;bottom:2px;height:14px;border-radius:50%;background:radial-gradient(closest-side,rgba(40,40,50,.28),rgba(40,40,50,0));z-index:0}
+.kk .y img{position:absolute;inset:4px 4px 14px;width:142px;height:132px;object-fit:contain;z-index:1;filter:drop-shadow(0 6px 8px rgba(30,30,40,.16))}
 .kk .ai{display:inline-block;font-size:13px;font-weight:700;color:var(--c);border:1.5px solid color-mix(in srgb,var(--c) 40%,#fff);background:#fff;border-radius:999px;padding:3px 12px}
 .kk h3{margin:10px 0 4px;font-size:22px;color:#0b2286}.kk p{margin:0;font-size:16px;color:#4a5560}
-.kk .rz{position:absolute;top:14px;right:14px;background:var(--lac);color:#fff;font-size:12.5px;font-weight:700;border-radius:999px;padding:4px 10px}
+.kk .rz{position:absolute;top:14px;right:14px;left:14px;text-align:center;background:var(--lac);color:#fff;font-size:12.5px;font-weight:700;border-radius:999px;padding:4px 10px}
 .kalt{display:grid;grid-template-columns:1.3fr 1fr;gap:16px;margin-top:18px}
 .kalt>div{display:flex;align-items:center;gap:14px;background:var(--zemin);border-radius:18px;padding:16px 18px;font-size:16px;color:#3a4552}
 .kalt img{width:52px;height:52px;flex:none;background:#fff;border-radius:50%;padding:6px}.kalt .art{width:40px;height:40px;flex:none;border-radius:50%;background:var(--lac);color:#fff;display:grid;place-items:center;font-size:22px;font-weight:700}
-@media(max-width:860px){.kg{grid-template-columns:1fr 1fr}.kalt{grid-template-columns:1fr}.kk .y{width:120px;height:120px}.kk .y img{inset:10px;width:100px;height:100px}}
+@media(max-width:860px){.kg{grid-template-columns:1fr 1fr}.kalt{grid-template-columns:1fr}.kk .y{width:120px;height:120px}.kk .y img{inset:2px 4px 12px;width:112px;height:106px}}
 td{overflow-wrap:anywhere;hyphens:auto}h1,h2,h3{overflow-wrap:break-word;hyphens:auto}
+@media(max-width:860px){.kk .rz{font-size:11.5px;padding:4px 8px}}
 </style>
 
 <div class="not">Taslak önizleme · Yalnızca size özel, sitede yayında değil. Üst menü ve alt bilgi sitedeki WordPress temasından gelecek.</div>
 <header class="wp"><div class="ic"><b>HijyenLab</b><nav><span>Inicio</span><span>Productos ▾</span><span>Referencias</span><span>Estudio de diseño</span><span>Contacto</span></nav></div></header>
 <main>
-<div class="ic yol"><a href="#" onclick="return false">Inicio</a> › <a href="#" onclick="return false">Productos</a> › Oshibori</div>
+<div class="ic yol"><a href="#" data-hl="ana" onclick="return false">Inicio</a> › <a href="#" data-hl="urunler" onclick="return false">Productos</a> › Oshibori</div>
 <section class="ic kahraman">
   <div><span class="etiket">100% algodón · auténtica toalla</span>
   <h1>Oshibori con logotipo<small>Toalla caliente 100% algodón</small></h1>
   <p>Reciba a sus clientes con una toalla de verdad. El Oshibori es una toalla húmeda 100% algodón, con auténtica textura de rizo, de un solo uso y envasada individualmente. Su logotipo va en el envase, en las manos de su cliente.</p>
-  <a class="btn a" href="#" onclick="return false">Solicite muestras gratis</a><a class="btn b" href="#" onclick="return false">Pida presupuesto con su logotipo</a></div>
+  <a class="btn a" href="#" data-hl="numune" onclick="return false">Solicite muestras gratis</a><a class="btn b" href="#" data-hl="fiyat" onclick="return false">Pida presupuesto con su logotipo</a></div>
   <div class="gorsel"><img src="g/sahne.jpg" alt="Paquete de Oshibori con logotipo y toalla 100% algodón"></div>
 </section>
 <section class="bolum z"><div class="ic iki">
@@ -96,7 +97,7 @@ td{overflow-wrap:anywhere;hyphens:auto}h1,h2,h3{overflow-wrap:break-word;hyphens
   <div class="servis">
     <div class="sv s"><img src="g/isitici.jpg" alt="Calentador de toallas húmedas BM41"><div><b>80°C</b><h3>Toalla caliente</h3><p>Nuestro calentador BM41 mantiene los paquetes a 80°C constantes y tiene capacidad para 60–70 paquetes. Sin calentador, bastan unos 10 segundos en el microondas.</p></div></div>
     <div class="sv c"><img src="g/buzdolabi.jpg" alt="Toalla fría en el frigorífico"><div><b>+4°C</b><h3>Toalla fría</h3><p>Se conserva en el frigorífico a +4°C y ofrece a sus clientes un momento de frescor en los días de calor.</p></div></div>
-  </div><p style="margin-top:18px">Toallas y calentador, todo de un mismo proveedor. <a href="#" onclick="return false" style="color:var(--lac);font-weight:700">Ver el calentador de toallas húmedas →</a></p></div></section>
+  </div><p style="margin-top:18px">Toallas y calentador, todo de un mismo proveedor. <a href="#" data-hl="isitici" onclick="return false" style="color:var(--lac);font-weight:700">Ver el calentador de toallas húmedas →</a></p></div></section>
 <section class="bolum"><div class="ic iki">
   <div><h2>Especificaciones técnicas</h2><table>
     <tr><td>Medidas</td><td>22,5×24,5 cm</td></tr><tr><td>Material</td><td>100% algodón, auténtica textura de rizo</td></tr>
@@ -130,8 +131,8 @@ td{overflow-wrap:anywhere;hyphens:auto}h1,h2,h3{overflow-wrap:break-word;hyphens
   <details><summary>¿Cuál es el pedido mínimo de Oshibori con logotipo?</summary><p>El pedido mínimo es de 1 palé (36 cajas, 9.000 uds.), con logotipo o sin impresión. Puede combinar distintos productos en el mismo palé.</p></details>
   <details><summary>¿Puedo recibir muestras gratis?</summary><p>Sí. Cuéntenos sobre su negocio y enviaremos su muestra a más tardar el siguiente día hábil. Las muestras son gratuitas; los gastos de envío corren a cargo del cliente.</p></details>
   <details><summary>¿Se cobra la plancha de impresión en cada pedido?</summary><p>No. La plancha se fabrica una sola vez; en los pedidos repetidos con el mismo diseño no se vuelve a cobrar.</p></details>
-  <div class="bant"><div><h2>Solicite ya su muestra de Oshibori</h2><p>Enviamos a más tardar el siguiente día hábil; los gastos de envío corren a cargo del cliente.</p></div><div><a class="btn a" href="#" onclick="return false">Solicite muestras gratis</a><a class="btn w" href="#" onclick="return false">Escríbanos por WhatsApp</a></div></div>
-  <b style="color:var(--lac)">Páginas relacionadas</b><div class="ilgili"><a href="#" onclick="return false">Calentador de toallas húmedas</a><a href="#" onclick="return false">Servicio de toallas calientes y frías</a><a href="#" onclick="return false">Toalla húmeda en rollo</a><a href="#" onclick="return false">Toallitas húmedas para restaurantes</a></div>
+  <div class="bant"><div><h2>Solicite ya su muestra de Oshibori</h2><p>Enviamos a más tardar el siguiente día hábil; los gastos de envío corren a cargo del cliente.</p></div><div><a class="btn a" href="#" data-hl="numune" onclick="return false">Solicite muestras gratis</a><a class="btn w" href="#" data-hl="wa" onclick="return false">Escríbanos por WhatsApp</a></div></div>
+  <b style="color:var(--lac)">Páginas relacionadas</b><div class="ilgili"><a href="#" data-hl="isitici" onclick="return false">Calentador de toallas húmedas</a><a href="#" data-hl="sicak" onclick="return false">Servicio de toallas calientes y frías</a><a href="#" data-hl="urunler" onclick="return false">Toalla húmeda en rollo</a><a href="#" data-hl="urunler" onclick="return false">Toallitas húmedas para restaurantes</a></div>
 </div></section>
 </main>
 <footer class="alt">Pie de página (del tema de WordPress)</footer>

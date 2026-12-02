@@ -47,28 +47,29 @@ details{background:#fff;border-radius:18px;margin-top:12px;box-shadow:0 6px 18px
 .kg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
 .kk{--c:#d6457a;--t:#fde3ec;position:relative;border-radius:24px;background:var(--t);padding:50px 20px 24px;text-align:center;overflow:hidden}
 .kk.f{--c:#d6457a;--t:#fdebf1}.kk.l{--c:#b88a00;--t:#fff6d3}.kk.m{--c:#e06a12;--t:#ffeddc}.kk.c{--c:#4f8a3c;--t:#e9f4e2}
-.kk .y{position:relative;width:150px;height:150px;margin:6px auto 14px;border-radius:50%;background:#fff;box-shadow:0 14px 30px color-mix(in srgb,var(--c) 22%,transparent)}
-.kk .y img{position:absolute;inset:12px;width:126px;height:126px;object-fit:contain;filter:drop-shadow(0 8px 10px rgba(30,30,40,.18))}
+.kk .y{position:relative;width:150px;height:150px;margin:6px auto 14px}.kk .y::after{content:"";position:absolute;left:18%;right:18%;bottom:2px;height:14px;border-radius:50%;background:radial-gradient(closest-side,rgba(40,40,50,.28),rgba(40,40,50,0));z-index:0}
+.kk .y img{position:absolute;inset:4px 4px 14px;width:142px;height:132px;object-fit:contain;z-index:1;filter:drop-shadow(0 6px 8px rgba(30,30,40,.16))}
 .kk .ai{display:inline-block;font-size:13px;font-weight:700;color:var(--c);border:1.5px solid color-mix(in srgb,var(--c) 40%,#fff);background:#fff;border-radius:999px;padding:3px 12px}
 .kk h3{margin:10px 0 4px;font-size:22px;color:#0b2286}.kk p{margin:0;font-size:16px;color:#4a5560}
-.kk .rz{position:absolute;top:14px;right:14px;background:var(--lac);color:#fff;font-size:12.5px;font-weight:700;border-radius:999px;padding:4px 10px}
+.kk .rz{position:absolute;top:14px;right:14px;left:14px;text-align:center;background:var(--lac);color:#fff;font-size:12.5px;font-weight:700;border-radius:999px;padding:4px 10px}
 .kalt{display:grid;grid-template-columns:1.3fr 1fr;gap:16px;margin-top:18px}
 .kalt>div{display:flex;align-items:center;gap:14px;background:var(--zemin);border-radius:18px;padding:16px 18px;font-size:16px;color:#3a4552}
 .kalt img{width:52px;height:52px;flex:none;background:#fff;border-radius:50%;padding:6px}.kalt .art{width:40px;height:40px;flex:none;border-radius:50%;background:var(--lac);color:#fff;display:grid;place-items:center;font-size:22px;font-weight:700}
-@media(max-width:860px){.kg{grid-template-columns:1fr 1fr}.kalt{grid-template-columns:1fr}.kk .y{width:120px;height:120px}.kk .y img{inset:10px;width:100px;height:100px}}
+@media(max-width:860px){.kg{grid-template-columns:1fr 1fr}.kalt{grid-template-columns:1fr}.kk .y{width:120px;height:120px}.kk .y img{inset:2px 4px 12px;width:112px;height:106px}}
 td{overflow-wrap:anywhere;hyphens:auto}h1,h2,h3{overflow-wrap:break-word;hyphens:auto}
+@media(max-width:860px){.kk .rz{font-size:11.5px;padding:4px 8px}}
 body,button{font-family:"Noto Sans Arabic",Blinker,Helvetica,Arial,sans-serif!important}
 </style>
 
 <div class="not">Taslak önizleme · Yalnızca size özel, sitede yayında değil. Üst menü ve alt bilgi sitedeki WordPress temasından gelecek.</div>
 <header class="wp"><div class="ic"><b>HijyenLab</b><nav><span>الصفحة الرئيسية</span><span>المنتجات ▾</span><span>عملاؤنا</span><span>استوديو التصميم</span><span>اتصل بنا</span></nav></div></header>
 <main>
-<div class="ic yol"><a href="#" onclick="return false">الصفحة الرئيسية</a> › <a href="#" onclick="return false">المنتجات</a> › Oshibori</div>
+<div class="ic yol"><a href="#" data-hl="ana" onclick="return false">الصفحة الرئيسية</a> › <a href="#" data-hl="urunler" onclick="return false">المنتجات</a> › Oshibori</div>
 <section class="ic kahraman">
   <div><span class="etiket">قطن 100% · منشفة حقيقية</span>
   <h1>Oshibori بشعاركم<small>منشفة ساخنة من القطن 100%</small></h1>
   <p>استقبلوا ضيوفكم بمنشفة حقيقية. Oshibori منشفة مبللة من القطن 100% بملمس المنشفة الحقيقية، للاستخدام مرة واحدة ومغلّفة بشكل فردي. شعاركم على العبوة، وفي يد ضيفكم.</p>
-  <a class="btn a" href="#" onclick="return false">اطلبوا عينات مجانية</a><a class="btn b" href="#" onclick="return false">احصلوا على عرض سعر بشعاركم</a></div>
+  <a class="btn a" href="#" data-hl="numune" onclick="return false">اطلبوا عينات مجانية</a><a class="btn b" href="#" data-hl="fiyat" onclick="return false">احصلوا على عرض سعر بشعاركم</a></div>
   <div class="gorsel"><img src="g/sahne.jpg" alt="عبوة Oshibori مطبوعة بالشعار ومنشفة من القطن 100%"></div>
 </section>
 <section class="bolum z"><div class="ic iki">
@@ -97,7 +98,7 @@ body,button{font-family:"Noto Sans Arabic",Blinker,Helvetica,Arial,sans-serif!im
   <div class="servis">
     <div class="sv s"><img src="g/isitici.jpg" alt="جهاز BM41 لتسخين المناشف المبللة"><div><b>80°C</b><h3>منشفة ساخنة</h3><p>يحافظ جهاز التسخين BM41 على العبوات ساخنة باستمرار عند 80 درجة مئوية، ويتّسع لـ 60–70 عبوة. وإن لم يتوفر جهاز تسخين، فتكفي نحو 10 ثوانٍ في الميكروويف.</p></div></div>
     <div class="sv c"><img src="g/buzdolabi.jpg" alt="منشفة باردة في الثلاجة"><div><b>+4°C</b><h3>منشفة باردة</h3><p>تُحفظ في الثلاجة عند 4 درجات مئوية؛ وتمنح ضيوفكم انتعاشًا في الأيام الحارة.</p></div></div>
-  </div><p style="margin-top:18px">المناشف وجهاز التسخين من مورّد واحد. <a href="#" onclick="return false" style="color:var(--lac);font-weight:700">تعرّفوا على جهاز تسخين المناشف المبللة ←</a></p></div></section>
+  </div><p style="margin-top:18px">المناشف وجهاز التسخين من مورّد واحد. <a href="#" data-hl="isitici" onclick="return false" style="color:var(--lac);font-weight:700">تعرّفوا على جهاز تسخين المناشف المبللة ←</a></p></div></section>
 <section class="bolum"><div class="ic iki">
   <div><h2>المواصفات الفنية</h2><table>
     <tr><td>المقاس</td><td>22.5×24.5 سم</td></tr><tr><td>الخامة</td><td>قطن 100%، بملمس المنشفة الحقيقية</td></tr>
@@ -131,8 +132,8 @@ body,button{font-family:"Noto Sans Arabic",Blinker,Helvetica,Arial,sans-serif!im
   <details><summary>ما الحد الأدنى لطلب Oshibori المطبوع بالشعار؟</summary><p>الحد الأدنى للطلب باليت واحد (36 كرتونة، 9,000 قطعة)، سواء لـ Oshibori المطبوع بالشعار أو بدون طباعة.</p></details>
   <details><summary>هل يمكنني الحصول على عينة مجانية؟</summary><p>نعم. أخبرونا عن نشاطكم التجاري؛ تُشحن عيناتكم في يوم العمل التالي كحدّ أقصى، وتكاليف الشحن على العميل.</p></details>
   <details><summary>هل تُحتسب رسوم لوح الطباعة في كل طلب؟</summary><p>لا. يُصنع لوح الطباعة مرة واحدة فقط؛ ولا رسوم على اللوح عند إعادة الطلب بالتصميم نفسه.</p></details>
-  <div class="bant"><div><h2>اطلبوا عينة Oshibori الآن</h2><p>تُشحن في يوم العمل التالي كحدّ أقصى، وتكاليف الشحن على العميل.</p></div><div><a class="btn a" href="#" onclick="return false">اطلبوا عينات مجانية</a><a class="btn w" href="#" onclick="return false">راسلونا عبر WhatsApp</a></div></div>
-  <b style="color:var(--lac)">صفحات ذات صلة</b><div class="ilgili"><a href="#" onclick="return false">جهاز تسخين المناشف المبللة</a><a href="#" onclick="return false">تقديم المناشف الساخنة والباردة</a><a href="#" onclick="return false">منشفة مبللة ملفوفة</a><a href="#" onclick="return false">مناديل مبللة للمطاعم</a></div>
+  <div class="bant"><div><h2>اطلبوا عينة Oshibori الآن</h2><p>تُشحن في يوم العمل التالي كحدّ أقصى، وتكاليف الشحن على العميل.</p></div><div><a class="btn a" href="#" data-hl="numune" onclick="return false">اطلبوا عينات مجانية</a><a class="btn w" href="#" data-hl="wa" onclick="return false">راسلونا عبر WhatsApp</a></div></div>
+  <b style="color:var(--lac)">صفحات ذات صلة</b><div class="ilgili"><a href="#" data-hl="isitici" onclick="return false">جهاز تسخين المناشف المبللة</a><a href="#" data-hl="sicak" onclick="return false">تقديم المناشف الساخنة والباردة</a><a href="#" data-hl="urunler" onclick="return false">منشفة مبللة ملفوفة</a><a href="#" data-hl="urunler" onclick="return false">مناديل مبللة للمطاعم</a></div>
 </div></section>
 </main>
 <footer class="alt">تذييل الصفحة (من قالب WordPress)</footer>

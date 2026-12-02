@@ -47,27 +47,28 @@ details{background:#fff;border-radius:18px;margin-top:12px;box-shadow:0 6px 18px
 .kg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
 .kk{--c:#d6457a;--t:#fde3ec;position:relative;border-radius:24px;background:var(--t);padding:50px 20px 24px;text-align:center;overflow:hidden}
 .kk.f{--c:#d6457a;--t:#fdebf1}.kk.l{--c:#b88a00;--t:#fff6d3}.kk.m{--c:#e06a12;--t:#ffeddc}.kk.c{--c:#4f8a3c;--t:#e9f4e2}
-.kk .y{position:relative;width:150px;height:150px;margin:6px auto 14px;border-radius:50%;background:#fff;box-shadow:0 14px 30px color-mix(in srgb,var(--c) 22%,transparent)}
-.kk .y img{position:absolute;inset:12px;width:126px;height:126px;object-fit:contain;filter:drop-shadow(0 8px 10px rgba(30,30,40,.18))}
+.kk .y{position:relative;width:150px;height:150px;margin:6px auto 14px}.kk .y::after{content:"";position:absolute;left:18%;right:18%;bottom:2px;height:14px;border-radius:50%;background:radial-gradient(closest-side,rgba(40,40,50,.28),rgba(40,40,50,0));z-index:0}
+.kk .y img{position:absolute;inset:4px 4px 14px;width:142px;height:132px;object-fit:contain;z-index:1;filter:drop-shadow(0 6px 8px rgba(30,30,40,.16))}
 .kk .ai{display:inline-block;font-size:13px;font-weight:700;color:var(--c);border:1.5px solid color-mix(in srgb,var(--c) 40%,#fff);background:#fff;border-radius:999px;padding:3px 12px}
 .kk h3{margin:10px 0 4px;font-size:22px;color:#0b2286}.kk p{margin:0;font-size:16px;color:#4a5560}
-.kk .rz{position:absolute;top:14px;right:14px;background:var(--lac);color:#fff;font-size:12.5px;font-weight:700;border-radius:999px;padding:4px 10px}
+.kk .rz{position:absolute;top:14px;right:14px;left:14px;text-align:center;background:var(--lac);color:#fff;font-size:12.5px;font-weight:700;border-radius:999px;padding:4px 10px}
 .kalt{display:grid;grid-template-columns:1.3fr 1fr;gap:16px;margin-top:18px}
 .kalt>div{display:flex;align-items:center;gap:14px;background:var(--zemin);border-radius:18px;padding:16px 18px;font-size:16px;color:#3a4552}
 .kalt img{width:52px;height:52px;flex:none;background:#fff;border-radius:50%;padding:6px}.kalt .art{width:40px;height:40px;flex:none;border-radius:50%;background:var(--lac);color:#fff;display:grid;place-items:center;font-size:22px;font-weight:700}
-@media(max-width:860px){.kg{grid-template-columns:1fr 1fr}.kalt{grid-template-columns:1fr}.kk .y{width:120px;height:120px}.kk .y img{inset:10px;width:100px;height:100px}}
+@media(max-width:860px){.kg{grid-template-columns:1fr 1fr}.kalt{grid-template-columns:1fr}.kk .y{width:120px;height:120px}.kk .y img{inset:2px 4px 12px;width:112px;height:106px}}
 td{overflow-wrap:anywhere;hyphens:auto}h1,h2,h3{overflow-wrap:break-word;hyphens:auto}
+@media(max-width:860px){.kk .rz{font-size:11.5px;padding:4px 8px}}
 </style>
 
 <div class="not">Taslak önizleme · Yalnızca size özel, sitede yayında değil. Üst menü ve alt bilgi sitedeki WordPress temasından gelecek.</div>
 <header class="wp"><div class="ic"><b>HijyenLab</b><nav><span>Home</span><span>Products ▾</span><span>References</span><span>Design Studio</span><span>Contact</span></nav></div></header>
 <main>
-<div class="ic yol"><a href="#" onclick="return false">Home</a> › <a href="#" onclick="return false">Products</a> › Oshibori</div>
+<div class="ic yol"><a href="#" data-hl="ana" onclick="return false">Home</a> › <a href="#" data-hl="urunler" onclick="return false">Products</a> › Oshibori</div>
 <section class="ic kahraman">
   <div><span class="etiket">100% cotton · real towel</span>
   <h1>Custom-Printed Oshibori<small>100% cotton hot towel</small></h1>
   <p>Welcome your guests with a real towel. Oshibori is a 100% cotton wet towel with a real terry texture, single-use and individually wrapped. Your logo is on the pack, right in your guest's hand.</p>
-  <a class="btn a" href="#" onclick="return false">Request free samples</a><a class="btn b" href="#" onclick="return false">Get a quote with your logo</a></div>
+  <a class="btn a" href="#" data-hl="numune" onclick="return false">Request free samples</a><a class="btn b" href="#" data-hl="fiyat" onclick="return false">Get a quote with your logo</a></div>
   <div class="gorsel"><img src="g/sahne.jpg" alt="Custom-printed Oshibori pack and 100% cotton towel"></div>
 </section>
 <section class="bolum z"><div class="ic iki">
@@ -96,7 +97,7 @@ td{overflow-wrap:anywhere;hyphens:auto}h1,h2,h3{overflow-wrap:break-word;hyphens
   <div class="servis">
     <div class="sv s"><img src="g/isitici.jpg" alt="BM41 wet towel warmer"><div><b>80°C</b><h3>Hot towel</h3><p>Our BM41 warmer keeps the packs at a constant 80°C and holds 60–70 packs. No warmer? About 10 seconds in the microwave.</p></div></div>
     <div class="sv c"><img src="g/buzdolabi.jpg" alt="Cold towel in the fridge"><div><b>+4°C</b><h3>Cold towel</h3><p>Kept in the fridge at +4°C, it brings your guests refreshment on hot days.</p></div></div>
-  </div><p style="margin-top:18px">The towels and the warmer, all from one supplier. <a href="#" onclick="return false" style="color:var(--lac);font-weight:700">See the wet towel warmer →</a></p></div></section>
+  </div><p style="margin-top:18px">The towels and the warmer, all from one supplier. <a href="#" data-hl="isitici" onclick="return false" style="color:var(--lac);font-weight:700">See the wet towel warmer →</a></p></div></section>
 <section class="bolum"><div class="ic iki">
   <div><h2>Specifications</h2><table>
     <tr><td>Size</td><td>22.5×24.5 cm</td></tr><tr><td>Material</td><td>100% cotton, real terry texture</td></tr>
@@ -130,8 +131,8 @@ td{overflow-wrap:anywhere;hyphens:auto}h1,h2,h3{overflow-wrap:break-word;hyphens
   <details><summary>What is the minimum order for custom-printed Oshibori?</summary><p>The minimum order is 1 pallet (36 cartons, 9,000 pcs), for custom-printed and plain Oshibori alike.</p></details>
   <details><summary>Can I get free samples?</summary><p>Yes. Tell us about your business and we will ship your samples by the next business day; shipping is paid by the customer.</p></details>
   <details><summary>Is there a plate charge on every order?</summary><p>No. The printing plate is made once; there is no plate charge on repeat orders with the same design.</p></details>
-  <div class="bant"><div><h2>Request your Oshibori samples today</h2><p>Shipped by the next business day; shipping is paid by the customer.</p></div><div><a class="btn a" href="#" onclick="return false">Request free samples</a><a class="btn w" href="#" onclick="return false">Message us on WhatsApp</a></div></div>
-  <b style="color:var(--lac)">Related pages</b><div class="ilgili"><a href="#" onclick="return false">Wet towel warmer</a><a href="#" onclick="return false">Hot and cold towel service</a><a href="#" onclick="return false">Roll wet towel</a><a href="#" onclick="return false">Wet wipes for restaurants</a></div>
+  <div class="bant"><div><h2>Request your Oshibori samples today</h2><p>Shipped by the next business day; shipping is paid by the customer.</p></div><div><a class="btn a" href="#" data-hl="numune" onclick="return false">Request free samples</a><a class="btn w" href="#" data-hl="wa" onclick="return false">Message us on WhatsApp</a></div></div>
+  <b style="color:var(--lac)">Related pages</b><div class="ilgili"><a href="#" data-hl="isitici" onclick="return false">Wet towel warmer</a><a href="#" data-hl="sicak" onclick="return false">Hot and cold towel service</a><a href="#" data-hl="urunler" onclick="return false">Roll wet towel</a><a href="#" data-hl="urunler" onclick="return false">Wet wipes for restaurants</a></div>
 </div></section>
 </main>
 <footer class="alt">Footer (from the WordPress theme)</footer>
