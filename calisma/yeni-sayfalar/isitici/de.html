@@ -1,0 +1,153 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="margin:0">
+<title>Entwurf Seite Handtuchwärmer</title><meta name="claude:viewport-fit-sides" content="cover">
+<link href="https://fonts.googleapis.com/css2?family=Blinker:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--lac:#1638c4;--kobalt:#0f2a9e;--buz:#c9f0ff;--gri:#5b6570;--zemin:#f3f6fd}
+*{box-sizing:border-box;min-width:0}:root{color-scheme:light}html,body{background:#fff}body{margin:0;font-family:Blinker,Helvetica,Arial,sans-serif;color:#2c3640;background:#fff;font-size:18px;line-height:1.55}
+.ic{max-width:1240px;margin:0 auto;padding-left:max(5vw,20px,env(safe-area-inset-left,0px));padding-right:max(5vw,20px,env(safe-area-inset-right,0px))}
+.wp{background:#fff;border-bottom:1px solid #e6ebf5}.wp .ic{display:flex;align-items:center;justify-content:space-between;height:68px}
+.wp b{font-size:26px;color:var(--lac);letter-spacing:.5px}.wp nav{display:flex;gap:26px;font-weight:600;color:#3a4552;font-size:16px}.wp nav span:nth-child(2){color:var(--lac)}
+.not{background:#fff6d6;color:#6b5600;font-size:14px;text-align:center;padding:6px}
+.yol{font-size:14px;color:var(--gri);padding-top:18px}.yol a{color:var(--lac);text-decoration:none}
+.kahraman{display:grid;grid-template-columns:.85fr 1.3fr;gap:32px;align-items:center;padding-top:20px;padding-bottom:56px}
+.etiket{display:inline-block;background:var(--buz);color:var(--kobalt);font-weight:700;font-size:15px;padding:6px 14px;border-radius:999px}
+h1{font-size:52px;line-height:1.04;color:var(--lac);margin:14px 0 16px}h1 small{display:block;font-size:24px;color:#2c3640;font-weight:600;margin-top:10px}
+h2{font-size:36px;line-height:1.1;color:var(--lac);margin:0 0 14px}
+.btn{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:18px;border-radius:999px;padding:14px 26px;text-decoration:none;margin:6px 10px 0 0}
+.btn.a{background:var(--lac);color:#fff}.btn.b{background:#fff;color:var(--lac);box-shadow:inset 0 0 0 2px var(--lac)}.btn.w{background:#2e7d46;color:#fff}
+.gorsel{background:var(--zemin);border-radius:28px;padding:22px;display:grid;place-items:center}.gorsel img{max-width:100%;height:auto;display:block}
+.bolum{padding:56px 0}.bolum.z{background:var(--zemin)}
+.iki{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.kartlar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:24px}
+.kart{background:#fff;border-radius:22px;padding:22px;box-shadow:0 8px 24px rgba(20,40,90,.07)}.kart h3{margin:10px 0 6px;color:var(--lac);font-size:21px}.kart p{margin:0;font-size:16.5px;color:#4a5560}
+.ikon{width:46px;height:46px;border-radius:14px;background:var(--buz);display:grid;place-items:center;color:var(--lac);font-weight:700;font-size:22px}
+.kokular{display:flex;gap:6px;margin-top:10px}.kokular img{width:40px;height:40px;object-fit:contain}
+.servis{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:22px}
+.sv{border-radius:24px;padding:26px;display:grid;grid-template-columns:150px 1fr;gap:20px;align-items:center}.sv img{width:150px;height:120px;object-fit:contain;background:#fff;border-radius:16px;padding:8px}
+.sv.s{background:linear-gradient(135deg,#fff0e4,#ffe0c9)}.sv.c{background:linear-gradient(135deg,#eef6fe,#d7ebfa)}
+.sv b{font-size:40px;line-height:1}.sv.s b{color:#e8692c}.sv.c b{color:var(--lac)}.sv h3{margin:4px 0;font-size:22px;color:#2c3640}.sv p{margin:0;font-size:16.5px}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 8px 24px rgba(20,40,90,.07)}
+td{padding:12px 18px;border-bottom:1px solid #edf1f8;font-size:17px}td:first-child{font-weight:700;color:var(--lac);width:42%}
+.sektor{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px}.sektor div{border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 8px 24px rgba(20,40,90,.07)}
+.sektor img{width:100%;height:180px;object-fit:cover;display:block}.sektor h3{margin:14px 18px 4px;color:var(--lac);font-size:21px}.sektor p{margin:0 18px 18px;font-size:16.5px;color:#4a5560}
+.adimlar{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:22px;counter-reset:a}.adim{background:#fff;border-radius:22px;padding:22px;box-shadow:0 8px 24px rgba(20,40,90,.07)}
+.adim::before{counter-increment:a;content:counter(a);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--lac);color:#fff;font-weight:700;margin-bottom:10px}.adim h3{margin:0 0 4px;font-size:20px;color:var(--lac)}.adim p{margin:0;font-size:16px}
+.rozetler{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}.rozetler span{background:#fff;border:1px solid #dfe6f5;border-radius:999px;padding:10px 18px;font-weight:600;font-size:16px;color:#2c3640}
+details{background:#fff;border-radius:18px;margin-top:12px;box-shadow:0 6px 18px rgba(20,40,90,.06)}summary{cursor:pointer;padding:18px 22px;font-weight:700;font-size:19px;color:var(--lac);list-style:none}details p{margin:0;padding:0 22px 18px;color:#4a5560}
+.bant{background:var(--lac);color:#fff;border-radius:28px;padding:40px;display:flex;align-items:center;justify-content:space-between;gap:20px;margin:56px 0}.bant h2{color:#fff;margin:0}.bant p{margin:6px 0 0;color:#dfe6ff}
+.bant .btn.a{background:#fff;color:var(--lac)}
+.ilgili{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}.ilgili a{color:var(--lac);font-weight:700;text-decoration:none;border-bottom:2px solid var(--buz)}
+.alt{background:#0f1f5c;color:#c9d3f5;font-size:15px;padding:26px 0;text-align:center}
+@media(max-width:860px){.kahraman,.iki,.servis{grid-template-columns:1fr}.kartlar,.adimlar{grid-template-columns:1fr 1fr}.sektor{grid-template-columns:1fr}h1{font-size:38px}h2{font-size:28px}.sv{grid-template-columns:100px 1fr}.sv img{width:100px;height:90px}.bant{flex-direction:column;align-items:flex-start;padding:28px}.wp nav{display:none}.kahraman .gorsel{order:-1}}
+@media(max-width:480px){.kartlar,.adimlar{grid-template-columns:1fr}}
+.sektor.s5{grid-template-columns:repeat(5,1fr)}.sektor.s5 img{height:150px}.sektor.s5 h3{font-size:19px}.sektor.s5 p{font-size:15.5px}
+@media(max-width:1100px){.sektor.s5{grid-template-columns:repeat(3,1fr)}}@media(max-width:860px){.sektor.s5{grid-template-columns:1fr 1fr}}@media(max-width:480px){.sektor.s5{grid-template-columns:1fr}}
+.koku{padding:56px 0;background:#fff}
+.koku .bas{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:24px}.koku .bas p{margin:0;color:var(--gri);max-width:520px}
+.kg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.kk{--c:#d6457a;--t:#fde3ec;position:relative;border-radius:24px;background:var(--t);padding:50px 20px 24px;text-align:center;overflow:hidden}
+.kk.f{--c:#d6457a;--t:#fdebf1}.kk.l{--c:#b88a00;--t:#fff6d3}.kk.m{--c:#e06a12;--t:#ffeddc}.kk.c{--c:#4f8a3c;--t:#e9f4e2}
+.kk .y{position:relative;width:150px;height:150px;margin:6px auto 14px;border-radius:50%;background:#fff;box-shadow:0 14px 30px color-mix(in srgb,var(--c) 22%,transparent)}
+.kk .y img{position:absolute;inset:12px;width:126px;height:126px;object-fit:contain;filter:drop-shadow(0 8px 10px rgba(30,30,40,.18))}
+.kk .ai{display:inline-block;font-size:13px;font-weight:700;color:var(--c);border:1.5px solid color-mix(in srgb,var(--c) 40%,#fff);background:#fff;border-radius:999px;padding:3px 12px}
+.kk h3{margin:10px 0 4px;font-size:22px;color:#0b2286}.kk p{margin:0;font-size:16px;color:#4a5560}
+.kk .rz{position:absolute;top:14px;right:14px;background:var(--lac);color:#fff;font-size:12.5px;font-weight:700;border-radius:999px;padding:4px 10px}
+.kalt{display:grid;grid-template-columns:1.3fr 1fr;gap:16px;margin-top:18px}
+.kalt>div{display:flex;align-items:center;gap:14px;background:var(--zemin);border-radius:18px;padding:16px 18px;font-size:16px;color:#3a4552}
+.kalt img{width:52px;height:52px;flex:none;background:#fff;border-radius:50%;padding:6px}.kalt .art{width:40px;height:40px;flex:none;border-radius:50%;background:var(--lac);color:#fff;display:grid;place-items:center;font-size:22px;font-weight:700}
+@media(max-width:860px){.kg{grid-template-columns:1fr 1fr}.kalt{grid-template-columns:1fr}.kk .y{width:120px;height:120px}.kk .y img{inset:10px;width:100px;height:100px}}
+.ozel{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:22px}
+.oz{background:#fff;border-radius:22px;padding:22px;box-shadow:0 8px 24px rgba(20,40,90,.07)}.oz b{display:block;font-size:34px;line-height:1;color:var(--lac)}.oz b small{font-size:18px}.oz span{display:block;margin-top:6px;font-size:16px;color:#4a5560}
+.galeri{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:18px;margin-top:22px}.galeri figure{margin:0;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 8px 24px rgba(20,40,90,.07)}
+.galeri img,.galeri video{width:100%;height:260px;object-fit:cover;display:block;background:#f3f6fd}.galeri figcaption{padding:12px 16px;font-size:15.5px;color:#4a5560}
+.urunler{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:22px}.urunler div{background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 8px 24px rgba(20,40,90,.07)}.urunler img{width:100%;height:190px;object-fit:contain;background:#fff;padding:10px;display:block}.urunler h3{margin:6px 18px 4px;color:var(--lac);font-size:20px}.urunler p{margin:0 18px 18px;font-size:15.5px;color:#4a5560}
+.uyari{margin-top:16px;font-size:15.5px;color:#7a5b00;background:#fff6d6;border-radius:14px;padding:10px 16px;display:inline-block}
+@media(max-width:860px){.ozel{grid-template-columns:1fr 1fr}.galeri,.urunler{grid-template-columns:1fr}.galeri img,.galeri video{height:220px}}
+td{overflow-wrap:anywhere;hyphens:auto}h1,h2,h3{overflow-wrap:break-word;hyphens:auto}
+</style>
+<div class="not">Taslak önizleme · Yalnızca size özel, sitede yayında değil. Üst menü ve alt bilgi sitedeki WordPress temasından gelecek.</div>
+<header class="wp"><div class="ic"><b>HijyenLab</b><nav><span>Startseite</span><span>Produkte ▾</span><span>Referenzen</span><span>Designstudio</span><span>Kontakt</span></nav></div></header>
+<main>
+<div class="ic yol"><a href="#" onclick="return false">Startseite</a> › <a href="#" onclick="return false">Produkte</a> › Handtuchwärmer</div>
+<section class="ic kahraman">
+  <div><span class="etiket">70–80 °C · mit Thermostat · UV-Lampe</span>
+  <h1>Handtuchwärmer BM41<small>Jederzeit ein warmes Tuch für Ihre Gäste</small></h1>
+  <p>Der BM41 hält verpackte Feuchttücher und Oshibori per Thermostat bei etwa 70–80 °C warm – direkt in ihrer Verpackung. Ihr Service reicht das Päckchen dem Gast; das Tuch bleibt hygienisch.</p>
+  <a class="btn a" href="#" onclick="return false">Wärmer anfragen</a><a class="btn b" href="#" onclick="return false">Kostenlose Muster anfordern</a></div>
+  <div class="gorsel" style="background:#fff;padding:0"><img src="g/bm41-6.jpg" alt="Handtuchwärmer BM41 mit geöffnetem Deckel und zwei Edelstahlkörben" style="width:100%"></div>
+</section>
+<section class="bolum z"><div class="ic"><h2>Der BM41 auf einen Blick</h2>
+  <div class="ozel">
+    <div class="oz"><b>70–80<small>°C</small></b><span>Per Thermostat während des ganzen Service warm</span></div>
+    <div class="oz"><b>60–70</b><span>Päckchen Kapazität – reicht auch zu Stoßzeiten</span></div>
+    <div class="oz"><b>23<small> L</small></b><span>Innenvolumen, zwei herausnehmbare Edelstahlkörbe</span></div>
+    <div class="oz"><b>200<small> W</small></b><span>Heizleistung · zusätzlich 6-W-UV-Lampe</span></div>
+  </div></div></section>
+<section class="bolum"><div class="ic iki">
+  <div class="gorsel" style="background:#fff"><img src="g/bm41-4.jpg" alt="Handtuchwärmer BM41 von vorne"></div>
+  <div><h2>Wofür ist er da?</h2><p>Ein Handtuchwärmer (auch Heißtuchschrank genannt) hält verpackte Tücher auf Serviertemperatur. Da die Päckchen ungeöffnet erwärmt werden, bleibt das Tuch hygienisch; Ihr Service reicht das Päckchen direkt dem Gast.</p>
+  <p>Ein Wärmer ist kein Muss: Ohne ihn erwärmen sich die Päckchen in der Mikrowelle in etwa 10 Sekunden. Mit Wärmer aber läuft der Service mit heißen Tüchern durchgehend und mühelos.</p></div>
+</div></section>
+<section class="bolum z"><div class="ic"><h2>Im Detail</h2>
+  <div class="galeri">
+    <figure><video src="g/sepet.mp4" poster="g/sepet_poster.jpg" autoplay muted loop playsinline></video><figcaption>Körbe lassen sich leicht einsetzen und herausnehmen</figcaption></figure>
+    <figure><img src="g/bm41-8.jpg" alt="Die zwei herausgenommenen Edelstahlkörbe des Handtuchwärmers BM41"><figcaption>Zwei Edelstahlkörbe, leicht zu reinigen</figcaption></figure>
+    <figure><img src="g/bm41-5.jpg" alt="Handtuchwärmer BM41 auf der Theke"><figcaption>Braucht wenig Platz auf der Theke</figcaption></figure>
+  </div></div></section>
+<section class="bolum"><div class="ic"><h2>Für welche Produkte?</h2>
+  <div class="urunler">
+    <div><img src="g/oshibori.jpg" alt="Oshibori mit Logo"><h3>Oshibori</h3><p>100 % Baumwolle, echte Frottee-Struktur. <a href="#" onclick="return false" style="color:var(--lac);font-weight:700">Mehr erfahren →</a></p></div>
+    <div><img src="g/rulo.jpg" alt="Feuchte Rolltücher mit Ihrem Logo"><h3>Feuchtes Rolltuch 25×30</h3><p>Großes Tuch aus kleinem Päckchen.</p></div>
+    <div><img src="g/katli.jpg" alt="Gefaltete Feuchttücher mit Ihrem Logo"><h3>Gefaltetes Feuchttuch 20×25</h3><p>Gleiches Material wie das Rolltuch.</p></div>
+  </div><span class="uyari">Erfrischungstücher sollten nicht heiß serviert werden.</span></div></section>
+<section class="bolum z"><div class="ic iki">
+  <div><h2>Technische Daten</h2><table>
+    <tr><td>Modell</td><td>BM41</td></tr><tr><td>Temperatur</td><td>Etwa 70–80 °C, mit Thermostat</td></tr><tr><td>Kapazität</td><td>60–70 Päckchen</td></tr>
+    <tr><td>Volumen</td><td>23 Liter</td></tr><tr><td>Leistung</td><td>200 W Heizung + 6 W UV-Lampe</td></tr><tr><td>Stromversorgung</td><td>220–230 V · 50/60 Hz · Schutzkontaktsteckdose</td></tr><tr><td>Außenmaße</td><td>45,2×28,5×35 cm</td></tr><tr><td>Gewicht</td><td>Ca. 5 kg</td></tr>
+    <tr><td>Deckel</td><td>Ein Deckel mit Silikondichtung</td></tr><tr><td>Körbe</td><td>2 herausnehmbare Drahtkörbe aus Edelstahl</td></tr><tr><td>UV-Lampe</td><td>Eigener Schalter, Zyklus von ca. 30 Minuten</td></tr></table></div>
+  <div class="gorsel" style="background:#fff"><img src="g/bm41-6.jpg" alt="Innenansicht des BM41"></div>
+</div></section>
+<section class="bolum z"><div class="ic iki">
+  <div><h2>Gebrauch und Pflege</h2><ul class="hl-li" style="padding-left:20px;margin:0;display:grid;gap:8px">
+  <li>Legen Sie die Päckchen in die Körbe; überfüllen Sie die Körbe nicht und legen Sie keine Päckchen direkt auf den Boden.</li>
+  <li>Vorsicht beim Öffnen des Deckels: heiße Luft. Nehmen Sie die Päckchen bei Bedarf mit einer Zange heraus.</li>
+  <li>Vor der Reinigung den Stecker ziehen und abkühlen lassen; mit einem weichen Tuch abwischen, keine Scheuermittel verwenden.</li>
+  <li>Nur in Innenräumen, mit mindestens 3 cm Abstand ringsum und an einer Schutzkontaktsteckdose betreiben.</li></ul></div>
+  <div class="gorsel" style="background:#fff"><img src="g/bm41-8.jpg" alt="BM41 mit herausgenommenen Körben"></div>
+</div></section>
+<section class="bolum"><div class="ic"><h2>Für wen?</h2>
+  <div class="sektor">
+    <div><img src="g/s_restoran_1.jpg" alt=""><h3>Restaurants und Cafés</h3><p>Heiße Tücher vor und nach dem Essen.</p></div>
+    <div><img src="g/s_otel_1.jpg" alt=""><h3>Hotels</h3><p>Im Restaurant, beim Empfang und in der Lobby.</p></div>
+    <div><img src="g/s_spa_4.jpg" alt=""><h3>Spa und Wellness</h3><p>Heiße Tücher vor und nach Behandlungen.</p></div>
+  </div>
+  <h2 style="margin-top:46px">Warum HijyenLab?</h2>
+  <div class="rozetler"><span>Tücher und Wärmer aus einer Hand</span><span>Tücher mit Logo aus eigener Produktion</span><span>ISO-zertifizierte Produktion</span><span>IFRA-konforme Düfte</span><span>Kostenlose Muster</span></div>
+</div></section>
+<section class="bolum z"><div class="ic"><h2>Häufige Fragen</h2>
+  <details open><summary>Auf welcher Temperatur hält der Wärmer die Tücher?</summary><p>Per Thermostat auf etwa 70–80 °C.</p></details>
+  <details><summary>Wie viele Päckchen fasst er auf einmal?</summary><p>60–70 Päckchen.</p></details>
+  <details><summary>Kann man heiße Tücher auch ohne Wärmer servieren?</summary><p>Ja. Die Päckchen erwärmen sich in der Mikrowelle in etwa 10 Sekunden.</p></details>
+  <details><summary>Wird der Wärmer separat verkauft?</summary><p>Ja, der Wärmer wird getrennt von den Tüchern verkauft. Schreiben Sie uns für Informationen und Preise.</p></details>
+  <div class="bant"><div><h2>Informationen zum Wärmer anfordern</h2><p>Schreiben Sie uns für Preis und Lieferung – Ihre Tuchmuster schicken wir gleich mit.</p></div><div><a class="btn a" href="#" onclick="return false">Wärmer anfragen</a><a class="btn w" href="#" onclick="return false">Schreiben Sie uns auf WhatsApp</a></div></div>
+  <b style="color:var(--lac)">Verwandte Seiten</b><div class="ilgili"><a href="#" onclick="return false">Oshibori</a><a href="#" onclick="return false">Heiße und kalte Tücher servieren</a><a href="#" onclick="return false">Feuchtes Rolltuch</a></div>
+</div></section>
+</main>
+<footer class="alt">Fußzeile (aus dem WordPress-Theme)</footer>
+<button type="button" class="hl-yukari" aria-label="Nach oben"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<style>
+.hl-yukari{position:fixed;right:20px;bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:9991;width:48px;height:48px;padding:0;border:0;border-radius:50%;background:#1638c4;color:#fff;box-shadow:0 6px 18px rgba(11,34,134,.28);display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .25s,transform .25s,visibility .25s,background .2s}
+.hl-yukari.on{opacity:1;visibility:visible;transform:none}
+.hl-yukari:hover{background:#0b2286}
+.hl-yukari:focus-visible{outline:3px solid #9fe2ff;outline-offset:3px}
+.hl-yukari svg{width:22px;height:22px}
+@media(max-width:680px){.hl-yukari{right:14px;bottom:calc(16px + env(safe-area-inset-bottom,0px))}}
+@media(prefers-reduced-motion:reduce){.hl-yukari{transition:none}}
+</style>
+<script>
+{const b=document.querySelector('.hl-yukari');if(b){const g=()=>b.classList.toggle('on',scrollY>600);addEventListener('scroll',g,{passive:true});g();
+b.addEventListener('click',()=>{const r=matchMedia('(prefers-reduced-motion: reduce)').matches;scrollTo({top:0,behavior:r?'auto':'smooth'});});}}
+</script>
+
+<script>document.documentElement.lang="de";document.documentElement.dir="ltr";</script>
+</body></html>

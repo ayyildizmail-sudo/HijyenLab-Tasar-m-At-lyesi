@@ -1,0 +1,17 @@
+{
+ "oshibori": {
+  "baslik": "Logolu Oshibori · %100 Pamuklu Sıcak Havlu | HijyenLab",
+  "aciklama": "Otel ve restoranlar için logolu, tek tek paketli %100 pamuklu Oshibori. Isıtıcısıyla sıcak, buzdolabında soğuk servis. Ücretsiz numune.",
+  "adres": "/oshibori/"
+ },
+ "isitici": {
+  "baslik": "Islak Havlu Isıtıcısı BM41 · Sıcak Havlu Makinesi | HijyenLab",
+  "aciklama": "Paketli ıslak havlu ve Oshiboriyi termostatla yaklaşık 70–80°C'de sıcak tutan BM41 ısıtıcı. 60–70 paket kapasite, iki paslanmaz sepet, UV lamba.",
+  "adres": "/islak-havlu-isiticisi/"
+ },
+ "sicak-soguk": {
+  "baslik": "Sıcak Havlu ve Soğuk Havlu Servisi · Restoran ve Oteller | HijyenLab",
+  "aciklama": "Aynı havlu, iki karşılama: kışın 70–80°C'de sıcak havlu, yazın +4°C'de soğuk havlu. Logolu rulo, katlı havlu ve Oshibori ile.",
+  "adres": "/sicak-soguk-havlu-servisi/"
+ }
+}

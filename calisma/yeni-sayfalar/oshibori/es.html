@@ -1,0 +1,154 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="margin:0">
+<title>Oshibori Sayfa Taslağı</title><meta name="claude:viewport-fit-sides" content="cover">
+<link href="https://fonts.googleapis.com/css2?family=Blinker:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--lac:#1638c4;--kobalt:#0f2a9e;--buz:#c9f0ff;--gri:#5b6570;--zemin:#f3f6fd}
+*{box-sizing:border-box;min-width:0}:root{color-scheme:light}html,body{background:#fff}body{margin:0;font-family:Blinker,Helvetica,Arial,sans-serif;color:#2c3640;background:#fff;font-size:18px;line-height:1.55}
+.ic{max-width:1240px;margin:0 auto;padding-left:max(5vw,20px,env(safe-area-inset-left,0px));padding-right:max(5vw,20px,env(safe-area-inset-right,0px))}
+.wp{background:#fff;border-bottom:1px solid #e6ebf5}.wp .ic{display:flex;align-items:center;justify-content:space-between;height:68px}
+.wp b{font-size:26px;color:var(--lac);letter-spacing:.5px}.wp nav{display:flex;gap:26px;font-weight:600;color:#3a4552;font-size:16px}.wp nav span:nth-child(2){color:var(--lac)}
+.not{background:#fff6d6;color:#6b5600;font-size:14px;text-align:center;padding:6px}
+.yol{font-size:14px;color:var(--gri);padding-top:18px}.yol a{color:var(--lac);text-decoration:none}
+.kahraman{display:grid;grid-template-columns:1fr 1.05fr;gap:40px;align-items:center;padding-top:20px;padding-bottom:56px}
+.etiket{display:inline-block;background:var(--buz);color:var(--kobalt);font-weight:700;font-size:15px;padding:6px 14px;border-radius:999px}
+h1{font-size:52px;line-height:1.04;color:var(--lac);margin:14px 0 16px}h1 small{display:block;font-size:24px;color:#2c3640;font-weight:600;margin-top:10px}
+h2{font-size:36px;line-height:1.1;color:var(--lac);margin:0 0 14px}
+.btn{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:18px;border-radius:999px;padding:14px 26px;text-decoration:none;margin:6px 10px 0 0}
+.btn.a{background:var(--lac);color:#fff}.btn.b{background:#fff;color:var(--lac);box-shadow:inset 0 0 0 2px var(--lac)}.btn.w{background:#2e7d46;color:#fff}
+.gorsel{background:var(--zemin);border-radius:28px;padding:22px;display:grid;place-items:center}.gorsel img{max-width:100%;height:auto;display:block}
+.bolum{padding:56px 0}.bolum.z{background:var(--zemin)}
+.iki{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.kartlar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:24px}
+.kart{background:#fff;border-radius:22px;padding:22px;box-shadow:0 8px 24px rgba(20,40,90,.07)}.kart h3{margin:10px 0 6px;color:var(--lac);font-size:21px}.kart p{margin:0;font-size:16.5px;color:#4a5560}
+.ikon{width:46px;height:46px;border-radius:14px;background:var(--buz);display:grid;place-items:center;color:var(--lac);font-weight:700;font-size:22px}
+.kokular{display:flex;gap:6px;margin-top:10px}.kokular img{width:40px;height:40px;object-fit:contain}
+.servis{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:22px}
+.sv{border-radius:24px;padding:26px;display:grid;grid-template-columns:150px 1fr;gap:20px;align-items:center}.sv img{width:150px;height:120px;object-fit:contain;background:#fff;border-radius:16px;padding:8px}
+.sv.s{background:linear-gradient(135deg,#fff0e4,#ffe0c9)}.sv.c{background:linear-gradient(135deg,#eef6fe,#d7ebfa)}
+.sv b{font-size:40px;line-height:1}.sv.s b{color:#e8692c}.sv.c b{color:var(--lac)}.sv h3{margin:4px 0;font-size:22px;color:#2c3640}.sv p{margin:0;font-size:16.5px}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 8px 24px rgba(20,40,90,.07)}
+td{padding:12px 18px;border-bottom:1px solid #edf1f8;font-size:17px}td:first-child{font-weight:700;color:var(--lac);width:42%}
+.sektor{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px}.sektor div{border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 8px 24px rgba(20,40,90,.07)}
+.sektor img{width:100%;height:180px;object-fit:cover;display:block}.sektor h3{margin:14px 18px 4px;color:var(--lac);font-size:21px}.sektor p{margin:0 18px 18px;font-size:16.5px;color:#4a5560}
+.adimlar{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:22px;counter-reset:a}.adim{background:#fff;border-radius:22px;padding:22px;box-shadow:0 8px 24px rgba(20,40,90,.07)}
+.adim::before{counter-increment:a;content:counter(a);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--lac);color:#fff;font-weight:700;margin-bottom:10px}.adim h3{margin:0 0 4px;font-size:20px;color:var(--lac)}.adim p{margin:0;font-size:16px}
+.rozetler{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}.rozetler span{background:#fff;border:1px solid #dfe6f5;border-radius:999px;padding:10px 18px;font-weight:600;font-size:16px;color:#2c3640}
+details{background:#fff;border-radius:18px;margin-top:12px;box-shadow:0 6px 18px rgba(20,40,90,.06)}summary{cursor:pointer;padding:18px 22px;font-weight:700;font-size:19px;color:var(--lac);list-style:none}details p{margin:0;padding:0 22px 18px;color:#4a5560}
+.bant{background:var(--lac);color:#fff;border-radius:28px;padding:40px;display:flex;align-items:center;justify-content:space-between;gap:20px;margin:56px 0}.bant h2{color:#fff;margin:0}.bant p{margin:6px 0 0;color:#dfe6ff}
+.bant .btn.a{background:#fff;color:var(--lac)}
+.ilgili{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}.ilgili a{color:var(--lac);font-weight:700;text-decoration:none;border-bottom:2px solid var(--buz)}
+.alt{background:#0f1f5c;color:#c9d3f5;font-size:15px;padding:26px 0;text-align:center}
+@media(max-width:860px){.kahraman,.iki,.servis{grid-template-columns:1fr}.kartlar,.adimlar{grid-template-columns:1fr 1fr}.sektor{grid-template-columns:1fr}h1{font-size:38px}h2{font-size:28px}.sv{grid-template-columns:100px 1fr}.sv img{width:100px;height:90px}.bant{flex-direction:column;align-items:flex-start;padding:28px}.wp nav{display:none}.kahraman .gorsel{order:-1}}
+@media(max-width:480px){.kartlar,.adimlar{grid-template-columns:1fr}}
+.sektor.s5{grid-template-columns:repeat(5,1fr)}.sektor.s5 img{height:150px}.sektor.s5 h3{font-size:19px}.sektor.s5 p{font-size:15.5px}
+@media(max-width:1100px){.sektor.s5{grid-template-columns:repeat(3,1fr)}}@media(max-width:860px){.sektor.s5{grid-template-columns:1fr 1fr}}@media(max-width:480px){.sektor.s5{grid-template-columns:1fr}}
+.koku{padding:56px 0;background:#fff}
+.koku .bas{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:24px}.koku .bas p{margin:0;color:var(--gri);max-width:520px}
+.kg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.kk{--c:#d6457a;--t:#fde3ec;position:relative;border-radius:24px;background:var(--t);padding:50px 20px 24px;text-align:center;overflow:hidden}
+.kk.f{--c:#d6457a;--t:#fdebf1}.kk.l{--c:#b88a00;--t:#fff6d3}.kk.m{--c:#e06a12;--t:#ffeddc}.kk.c{--c:#4f8a3c;--t:#e9f4e2}
+.kk .y{position:relative;width:150px;height:150px;margin:6px auto 14px;border-radius:50%;background:#fff;box-shadow:0 14px 30px color-mix(in srgb,var(--c) 22%,transparent)}
+.kk .y img{position:absolute;inset:12px;width:126px;height:126px;object-fit:contain;filter:drop-shadow(0 8px 10px rgba(30,30,40,.18))}
+.kk .ai{display:inline-block;font-size:13px;font-weight:700;color:var(--c);border:1.5px solid color-mix(in srgb,var(--c) 40%,#fff);background:#fff;border-radius:999px;padding:3px 12px}
+.kk h3{margin:10px 0 4px;font-size:22px;color:#0b2286}.kk p{margin:0;font-size:16px;color:#4a5560}
+.kk .rz{position:absolute;top:14px;right:14px;background:var(--lac);color:#fff;font-size:12.5px;font-weight:700;border-radius:999px;padding:4px 10px}
+.kalt{display:grid;grid-template-columns:1.3fr 1fr;gap:16px;margin-top:18px}
+.kalt>div{display:flex;align-items:center;gap:14px;background:var(--zemin);border-radius:18px;padding:16px 18px;font-size:16px;color:#3a4552}
+.kalt img{width:52px;height:52px;flex:none;background:#fff;border-radius:50%;padding:6px}.kalt .art{width:40px;height:40px;flex:none;border-radius:50%;background:var(--lac);color:#fff;display:grid;place-items:center;font-size:22px;font-weight:700}
+@media(max-width:860px){.kg{grid-template-columns:1fr 1fr}.kalt{grid-template-columns:1fr}.kk .y{width:120px;height:120px}.kk .y img{inset:10px;width:100px;height:100px}}
+td{overflow-wrap:anywhere;hyphens:auto}h1,h2,h3{overflow-wrap:break-word;hyphens:auto}
+</style>
+
+<div class="not">Taslak önizleme · Yalnızca size özel, sitede yayında değil. Üst menü ve alt bilgi sitedeki WordPress temasından gelecek.</div>
+<header class="wp"><div class="ic"><b>HijyenLab</b><nav><span>Inicio</span><span>Productos ▾</span><span>Referencias</span><span>Estudio de diseño</span><span>Contacto</span></nav></div></header>
+<main>
+<div class="ic yol"><a href="#" onclick="return false">Inicio</a> › <a href="#" onclick="return false">Productos</a> › Oshibori</div>
+<section class="ic kahraman">
+  <div><span class="etiket">100% algodón · auténtica toalla</span>
+  <h1>Oshibori con logotipo<small>Toalla caliente 100% algodón</small></h1>
+  <p>Reciba a sus clientes con una toalla de verdad. El Oshibori es una toalla húmeda 100% algodón, con auténtica textura de rizo, de un solo uso y envasada individualmente. Su logotipo va en el envase, en las manos de su cliente.</p>
+  <a class="btn a" href="#" onclick="return false">Solicite muestras gratis</a><a class="btn b" href="#" onclick="return false">Pida presupuesto con su logotipo</a></div>
+  <div class="gorsel"><img src="g/sahne.jpg" alt="Paquete de Oshibori con logotipo y toalla 100% algodón"></div>
+</section>
+<section class="bolum z"><div class="ic iki">
+  <div class="gorsel" style="background:#fff"><img src="g/cift.jpg" alt="Oshibori con logotipo en envase blanco y de color"></div>
+  <div><h2>¿Qué es el Oshibori?</h2><p>El Oshibori es una tradición de la hospitalidad japonesa: una toalla caliente o fría que se ofrece al cliente antes o después de comer. El Oshibori de HijyenLab mide 22,5×24,5 cm y se fabrica en 100% algodón, con auténtica textura de rizo. A diferencia de las toallitas húmedas de tejido no tejido, se siente en la mano como una toalla de verdad.</p></div>
+</div></section>
+<section class="bolum"><div class="ic"><h2>¿Por qué Oshibori?</h2>
+  <div class="kartlar">
+    <div class="kart"><div class="ikon">✋</div><h3>Auténtica textura de rizo</h3><p>100% algodón: su cliente nota la diferencia al primer contacto.</p></div>
+    <div class="kart"><div class="ikon">✓</div><h3>Higiénico</h3><p>De un solo uso y envasado individualmente: una toalla nueva para cada cliente.</p></div>
+    <div class="kart"><div class="ikon">★</div><h3>Su marca en la mesa</h3><p>Su logotipo se imprime en el envase, blanco o de color.</p></div>
+    <div class="kart"><div class="ikon">☀</div><h3>Caliente o frío</h3><p>A 80°C en el calentador o fresco a +4°C en el frigorífico: ideal en cualquier estación.</p></div>
+  </div></div></section>
+<section class="koku"><div class="ic">
+  <div class="bas"><div><span class="etiket">Fragancias disponibles</span><h2 style="margin-top:12px">Elija la fragancia</h2></div><p>Elija entre cuatro fragancias para su Oshibori con logotipo. El Oshibori sin impresión lleva fragancia de té verde.</p></div>
+  <div class="kg">
+    <div class="kk c"><span class="rz">La más elegida para el Oshibori</span><div class="y"><img src="g/koku-cay.png" alt="Hojas de té verde"></div><span class="ai">Fresca</span><h3>Té verde</h3><p>Limpia, serena y ligera</p></div>
+    <div class="kk f"><div class="y"><img src="g/koku-flambeau.png" alt="Flor de Flambeau"></div><span class="ai">Floral</span><h3>Flor de Flambeau</h3><p>Un frescor floral suave y elegante</p></div>
+    <div class="kk l"><div class="y"><img src="g/koku-limon.png" alt="Rodaja de limón"></div><span class="ai">Cítrica</span><h3>Limón</h3><p>El frescor clásico y vivo del limón</p></div>
+    <div class="kk m"><div class="y"><img src="g/koku-mandalina.png" alt="Rodaja de mandarina"></div><span class="ai">Cítrica</span><h3>Mandarina de Bodrum</h3><p>Dulce y soleada mandarina del Egeo</p></div>
+    
+  </div>
+  <div class="kalt"><div><img src="g/ifra-logo.png" alt="Logotipo de IFRA"><span><b>Nuestras fragancias cumplen las normas IFRA.</b> Si lo desea, también puede fabricarse con agua de colonia.</span></div><div><span class="art">+</span><span><b>¿Tiene su propia fragancia?</b> Creamos una fragancia exclusiva para su marca a partir de 1 palé.</span></div></div>
+</div></section>
+<section class="bolum z"><div class="ic"><h2>Servicio caliente o frío</h2><p>La misma toalla, dos bienvenidas: caliente en invierno, fresca en verano.</p>
+  <div class="servis">
+    <div class="sv s"><img src="g/isitici.jpg" alt="Calentador de toallas húmedas BM41"><div><b>80°C</b><h3>Toalla caliente</h3><p>Nuestro calentador BM41 mantiene los paquetes a 80°C constantes y tiene capacidad para 60–70 paquetes. Sin calentador, bastan unos 10 segundos en el microondas.</p></div></div>
+    <div class="sv c"><img src="g/buzdolabi.jpg" alt="Toalla fría en el frigorífico"><div><b>+4°C</b><h3>Toalla fría</h3><p>Se conserva en el frigorífico a +4°C y ofrece a sus clientes un momento de frescor en los días de calor.</p></div></div>
+  </div><p style="margin-top:18px">Toallas y calentador, todo de un mismo proveedor. <a href="#" onclick="return false" style="color:var(--lac);font-weight:700">Ver el calentador de toallas húmedas →</a></p></div></section>
+<section class="bolum"><div class="ic iki">
+  <div><h2>Especificaciones técnicas</h2><table>
+    <tr><td>Medidas</td><td>22,5×24,5 cm</td></tr><tr><td>Material</td><td>100% algodón, auténtica textura de rizo</td></tr>
+    <tr><td>Envase</td><td>Envasado individualmente, de un solo uso</td></tr><tr><td>Impresión</td><td>Su logotipo en el envase, blanco o de color</td></tr>
+    <tr><td>Fragancia</td><td>Flambeau, Limón, Mandarina de Bodrum, Té verde</td></tr><tr><td>Pedido mínimo (con logotipo)</td><td>1 palé (36 cajas · 9.000 uds.)</td></tr>
+    <tr><td>Sin impresión</td><td>Mín. 1 palé (36 cajas), fragancia de té verde</td></tr><tr><td>Fabricación y entrega</td><td>~25 días tras la aprobación · ~20 días en pedidos repetidos · transporte internacional no incluido</td></tr>
+    <tr><td>Servicio</td><td>Caliente (80°C) o frío (+4°C)</td></tr></table></div>
+  <div class="gorsel"><img src="g/renkli.jpg" alt="Oshibori con logotipo en envase de color"></div>
+</div></section>
+<section class="bolum z"><div class="ic"><h2>¿Para quién es?</h2>
+  <div class="sektor s5">
+    <div><img src="g/s_restoran_1.jpg" alt="Servicio de Oshibori en un restaurante"><h3>Restaurantes</h3><p>Antes y después de la comida, en restaurantes japoneses, asiáticos, de carnes y de marisco.</p></div>
+    <div><img src="g/s_otel_1.jpg" alt="Bienvenida en el vestíbulo de un hotel"><h3>Hoteles</h3><p>En la bienvenida, el vestíbulo, junto a la piscina y en las habitaciones.</p></div>
+    <div><img src="g/s_yat_3.jpg" alt="Velero en el mar"><h3>Yates y barcos</h3><p>Una toalla fría refrescante o una bienvenida caliente para sus invitados en cubierta.</p></div>
+    <div><img src="g/s_ucak_1.jpg" alt="Asientos en la cabina de un avión"><h3>Aerolíneas</h3><p>Para pasajeros de business y primera clase, antes del vuelo y después de la comida.</p></div>
+    <div><img src="g/s_spa_4.jpg" alt="Camilla de spa y toalla"><h3>Spa y bienestar</h3><p>Antes y después de los tratamientos, en rituales de masaje y hammam.</p></div>
+  </div></section>
+<section class="bolum"><div class="ic"><h2>¿Cómo hacer un pedido?</h2>
+  <div class="adimlar">
+    <div class="adim"><h3>Envíe su logotipo</h3><p>Basta con un archivo, una foto o una captura de pantalla.</p></div>
+    <div class="adim"><h3>Diseño gratis</h3><p>El diseño de su envase, listo en un plazo de 2 horas.</p></div>
+    <div class="adim"><h3>Fabricación</h3><p>En nuestra propia planta; nunca imprimimos sin su aprobación.</p></div>
+    <div class="adim"><h3>Entrega</h3><p>A toda Turquía y a cualquier país del mundo.</p></div>
+  </div>
+  <h2 style="margin-top:46px">¿Por qué HijyenLab?</h2>
+  <div class="rozetler"><span>Fabricación e impresión en nuestra propia planta</span><span>ISO 9001 · 14001 · 22000 · 45001</span><span>Conforme a CE y GMP</span><span>Fragancias conformes a IFRA</span><span>Muestras gratis</span></div>
+</div></section>
+<section class="bolum z"><div class="ic"><h2>Preguntas frecuentes</h2>
+  <details open><summary>¿Qué diferencia hay entre el Oshibori y una toalla húmeda?</summary><p>El Oshibori es una toalla 100% algodón con auténtica textura de rizo. Las toallas húmedas en rollo y plegadas se fabrican con tejido no tejido. El Oshibori se siente más grueso y suave en la mano, como una toalla de verdad.</p></details>
+  <details><summary>¿Cómo se calienta el Oshibori?</summary><p>En el calentador de toallas húmedas BM41 se mantiene a 80°C constantes dentro de su envase. Sin calentador, se calienta en el microondas en unos 10 segundos.</p></details>
+  <details><summary>¿Cuál es el pedido mínimo de Oshibori con logotipo?</summary><p>El pedido mínimo es de 1 palé (36 cajas, 9.000 uds.), con logotipo o sin impresión. Puede combinar distintos productos en el mismo palé.</p></details>
+  <details><summary>¿Puedo recibir muestras gratis?</summary><p>Sí. Cuéntenos sobre su negocio y enviaremos su muestra a más tardar el siguiente día hábil. Las muestras son gratuitas; los gastos de envío corren a cargo del cliente.</p></details>
+  <details><summary>¿Se cobra la plancha de impresión en cada pedido?</summary><p>No. La plancha se fabrica una sola vez; en los pedidos repetidos con el mismo diseño no se vuelve a cobrar.</p></details>
+  <div class="bant"><div><h2>Solicite ya su muestra de Oshibori</h2><p>Enviamos a más tardar el siguiente día hábil; los gastos de envío corren a cargo del cliente.</p></div><div><a class="btn a" href="#" onclick="return false">Solicite muestras gratis</a><a class="btn w" href="#" onclick="return false">Escríbanos por WhatsApp</a></div></div>
+  <b style="color:var(--lac)">Páginas relacionadas</b><div class="ilgili"><a href="#" onclick="return false">Calentador de toallas húmedas</a><a href="#" onclick="return false">Servicio de toallas calientes y frías</a><a href="#" onclick="return false">Toalla húmeda en rollo</a><a href="#" onclick="return false">Toallitas húmedas para restaurantes</a></div>
+</div></section>
+</main>
+<footer class="alt">Pie de página (del tema de WordPress)</footer>
+<button type="button" class="hl-yukari" aria-label="Volver arriba"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<style>
+.hl-yukari{position:fixed;right:20px;bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:9991;width:48px;height:48px;padding:0;border:0;border-radius:50%;background:#1638c4;color:#fff;box-shadow:0 6px 18px rgba(11,34,134,.28);display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .25s,transform .25s,visibility .25s,background .2s}
+.hl-yukari.on{opacity:1;visibility:visible;transform:none}
+.hl-yukari:hover{background:#0b2286}
+.hl-yukari:focus-visible{outline:3px solid #9fe2ff;outline-offset:3px}
+.hl-yukari svg{width:22px;height:22px}
+@media(max-width:680px){.hl-yukari{right:14px;bottom:calc(16px + env(safe-area-inset-bottom,0px))}}
+@media(prefers-reduced-motion:reduce){.hl-yukari{transition:none}}
+</style>
+<script>
+{const b=document.querySelector('.hl-yukari');if(b){const g=()=>b.classList.toggle('on',scrollY>600);addEventListener('scroll',g,{passive:true});g();
+b.addEventListener('click',()=>{const r=matchMedia('(prefers-reduced-motion: reduce)').matches;scrollTo({top:0,behavior:r?'auto':'smooth'});});}}
+</script>
+
+<script>document.documentElement.lang="es";document.documentElement.dir="ltr";</script>
+</body></html>

@@ -1,0 +1,177 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="margin:0">
+<title>Hot &amp; cold service page draft</title><meta name="claude:viewport-fit-sides" content="cover">
+<link href="https://fonts.googleapis.com/css2?family=Blinker:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--lac:#1638c4;--kobalt:#0f2a9e;--buz:#c9f0ff;--gri:#5b6570;--zemin:#f3f6fd}
+*{box-sizing:border-box;min-width:0}:root{color-scheme:light}html,body{background:#fff}body{margin:0;font-family:Blinker,Helvetica,Arial,sans-serif;color:#2c3640;background:#fff;font-size:18px;line-height:1.55}
+.ic{max-width:1240px;margin:0 auto;padding-left:max(5vw,20px,env(safe-area-inset-left,0px));padding-right:max(5vw,20px,env(safe-area-inset-right,0px))}
+.wp{background:#fff;border-bottom:1px solid #e6ebf5}.wp .ic{display:flex;align-items:center;justify-content:space-between;height:68px}
+.wp b{font-size:26px;color:var(--lac);letter-spacing:.5px}.wp nav{display:flex;gap:26px;font-weight:600;color:#3a4552;font-size:16px}.wp nav span:nth-child(2){color:var(--lac)}
+.not{background:#fff6d6;color:#6b5600;font-size:14px;text-align:center;padding:6px}
+.yol{font-size:14px;color:var(--gri);padding-top:18px}.yol a{color:var(--lac);text-decoration:none}
+.kahraman{display:grid;grid-template-columns:1fr 1.05fr;gap:40px;align-items:center;padding-top:20px;padding-bottom:56px}
+.etiket{display:inline-block;background:var(--buz);color:var(--kobalt);font-weight:700;font-size:15px;padding:6px 14px;border-radius:999px}
+h1{font-size:52px;line-height:1.04;color:var(--lac);margin:14px 0 16px}h1 small{display:block;font-size:24px;color:#2c3640;font-weight:600;margin-top:10px}
+h2{font-size:36px;line-height:1.1;color:var(--lac);margin:0 0 14px}
+.btn{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:18px;border-radius:999px;padding:14px 26px;text-decoration:none;margin:6px 10px 0 0}
+.btn.a{background:var(--lac);color:#fff}.btn.b{background:#fff;color:var(--lac);box-shadow:inset 0 0 0 2px var(--lac)}.btn.w{background:#2e7d46;color:#fff}
+.gorsel{background:var(--zemin);border-radius:28px;padding:22px;display:grid;place-items:center}.gorsel img{max-width:100%;height:auto;display:block}
+.bolum{padding:56px 0}.bolum.z{background:var(--zemin)}
+.iki{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.kartlar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:24px}
+.kart{background:#fff;border-radius:22px;padding:22px;box-shadow:0 8px 24px rgba(20,40,90,.07)}.kart h3{margin:10px 0 6px;color:var(--lac);font-size:21px}.kart p{margin:0;font-size:16.5px;color:#4a5560}
+.ikon{width:46px;height:46px;border-radius:14px;background:var(--buz);display:grid;place-items:center;color:var(--lac);font-weight:700;font-size:22px}
+.kokular{display:flex;gap:6px;margin-top:10px}.kokular img{width:40px;height:40px;object-fit:contain}
+.servis{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:22px}
+.sv{border-radius:24px;padding:26px;display:grid;grid-template-columns:150px 1fr;gap:20px;align-items:center}.sv img{width:150px;height:120px;object-fit:contain;background:#fff;border-radius:16px;padding:8px}
+.sv.s{background:linear-gradient(135deg,#fff0e4,#ffe0c9)}.sv.c{background:linear-gradient(135deg,#eef6fe,#d7ebfa)}
+.sv b{font-size:40px;line-height:1}.sv.s b{color:#e8692c}.sv.c b{color:var(--lac)}.sv h3{margin:4px 0;font-size:22px;color:#2c3640}.sv p{margin:0;font-size:16.5px}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 8px 24px rgba(20,40,90,.07)}
+td{padding:12px 18px;border-bottom:1px solid #edf1f8;font-size:17px}td:first-child{font-weight:700;color:var(--lac);width:42%}
+.sektor{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px}.sektor div{border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 8px 24px rgba(20,40,90,.07)}
+.sektor img{width:100%;height:180px;object-fit:cover;display:block}.sektor h3{margin:14px 18px 4px;color:var(--lac);font-size:21px}.sektor p{margin:0 18px 18px;font-size:16.5px;color:#4a5560}
+.adimlar{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:22px;counter-reset:a}.adim{background:#fff;border-radius:22px;padding:22px;box-shadow:0 8px 24px rgba(20,40,90,.07)}
+.adim::before{counter-increment:a;content:counter(a);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--lac);color:#fff;font-weight:700;margin-bottom:10px}.adim h3{margin:0 0 4px;font-size:20px;color:var(--lac)}.adim p{margin:0;font-size:16px}
+.rozetler{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}.rozetler span{background:#fff;border:1px solid #dfe6f5;border-radius:999px;padding:10px 18px;font-weight:600;font-size:16px;color:#2c3640}
+details{background:#fff;border-radius:18px;margin-top:12px;box-shadow:0 6px 18px rgba(20,40,90,.06)}summary{cursor:pointer;padding:18px 22px;font-weight:700;font-size:19px;color:var(--lac);list-style:none}details p{margin:0;padding:0 22px 18px;color:#4a5560}
+.bant{background:var(--lac);color:#fff;border-radius:28px;padding:40px;display:flex;align-items:center;justify-content:space-between;gap:20px;margin:56px 0}.bant h2{color:#fff;margin:0}.bant p{margin:6px 0 0;color:#dfe6ff}
+.bant .btn.a{background:#fff;color:var(--lac)}
+.ilgili{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}.ilgili a{color:var(--lac);font-weight:700;text-decoration:none;border-bottom:2px solid var(--buz)}
+.alt{background:#0f1f5c;color:#c9d3f5;font-size:15px;padding:26px 0;text-align:center}
+@media(max-width:860px){.kahraman,.iki,.servis{grid-template-columns:1fr}.kartlar,.adimlar{grid-template-columns:1fr 1fr}.sektor{grid-template-columns:1fr}h1{font-size:38px}h2{font-size:28px}.sv{grid-template-columns:100px 1fr}.sv img{width:100px;height:90px}.bant{flex-direction:column;align-items:flex-start;padding:28px}.wp nav{display:none}.kahraman .gorsel{order:-1}}
+@media(max-width:480px){.kartlar,.adimlar{grid-template-columns:1fr}}
+.sektor.s5{grid-template-columns:repeat(5,1fr)}.sektor.s5 img{height:150px}.sektor.s5 h3{font-size:19px}.sektor.s5 p{font-size:15.5px}
+@media(max-width:1100px){.sektor.s5{grid-template-columns:repeat(3,1fr)}}@media(max-width:860px){.sektor.s5{grid-template-columns:1fr 1fr}}@media(max-width:480px){.sektor.s5{grid-template-columns:1fr}}
+.koku{padding:56px 0;background:#fff}
+.koku .bas{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:24px}.koku .bas p{margin:0;color:var(--gri);max-width:520px}
+.kg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.kk{--c:#d6457a;--t:#fde3ec;position:relative;border-radius:24px;background:var(--t);padding:50px 20px 24px;text-align:center;overflow:hidden}
+.kk.f{--c:#d6457a;--t:#fdebf1}.kk.l{--c:#b88a00;--t:#fff6d3}.kk.m{--c:#e06a12;--t:#ffeddc}.kk.c{--c:#4f8a3c;--t:#e9f4e2}
+.kk .y{position:relative;width:150px;height:150px;margin:6px auto 14px;border-radius:50%;background:#fff;box-shadow:0 14px 30px color-mix(in srgb,var(--c) 22%,transparent)}
+.kk .y img{position:absolute;inset:12px;width:126px;height:126px;object-fit:contain;filter:drop-shadow(0 8px 10px rgba(30,30,40,.18))}
+.kk .ai{display:inline-block;font-size:13px;font-weight:700;color:var(--c);border:1.5px solid color-mix(in srgb,var(--c) 40%,#fff);background:#fff;border-radius:999px;padding:3px 12px}
+.kk h3{margin:10px 0 4px;font-size:22px;color:#0b2286}.kk p{margin:0;font-size:16px;color:#4a5560}
+.kk .rz{position:absolute;top:14px;right:14px;background:var(--lac);color:#fff;font-size:12.5px;font-weight:700;border-radius:999px;padding:4px 10px}
+.kalt{display:grid;grid-template-columns:1.3fr 1fr;gap:16px;margin-top:18px}
+.kalt>div{display:flex;align-items:center;gap:14px;background:var(--zemin);border-radius:18px;padding:16px 18px;font-size:16px;color:#3a4552}
+.kalt img{width:52px;height:52px;flex:none;background:#fff;border-radius:50%;padding:6px}.kalt .art{width:40px;height:40px;flex:none;border-radius:50%;background:var(--lac);color:#fff;display:grid;place-items:center;font-size:22px;font-weight:700}
+@media(max-width:860px){.kg{grid-template-columns:1fr 1fr}.kalt{grid-template-columns:1fr}.kk .y{width:120px;height:120px}.kk .y img{inset:10px;width:100px;height:100px}}
+.ss{--ana:#e8692c}.ss[data-mod=serin]{--ana:#1638c4}
+.sahne{position:relative;aspect-ratio:1.3;border-radius:28px;overflow:hidden;background:radial-gradient(120% 90% at 70% 40%,#ffd3b4,#ffeee1 62%);transition:background .6s}
+.ss[data-mod=serin] .sahne{background:radial-gradient(120% 90% at 70% 40%,#cfe4f8,#f2f8fd 62%)}
+.sahne .rl{position:absolute;left:5%;width:90%;bottom:8%;height:auto;z-index:2}
+.fx{position:absolute;inset:0;pointer-events:none;transition:opacity .6s}.fx-s{z-index:3}.fx-c{z-index:1;opacity:0}.ss[data-mod=serin] .fx-s{opacity:0}.ss[data-mod=serin] .fx-c{opacity:1}
+.isik{position:absolute;left:50%;top:44%;width:62%;aspect-ratio:1.4;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(255,140,80,.38),rgba(255,140,80,0));z-index:0;transition:opacity .6s;animation:isik 5s ease-in-out infinite}.ss[data-mod=serin] .isik{opacity:0}
+@keyframes isik{0%,100%{opacity:.7}50%{opacity:1}}
+.hl-bh{position:absolute;bottom:41%;height:auto;margin-left:-14%;opacity:0;transform-origin:50% 100%;animation:bh var(--t) cubic-bezier(.35,.1,.45,1) var(--g) infinite;filter:drop-shadow(0 0 1.5px rgba(180,100,60,.22))}
+@keyframes bh{0%{transform:translate(0,22%) scale(.55,.45) rotate(var(--r));opacity:0}18%{opacity:.95}55%{opacity:.75}100%{transform:translate(var(--x),-34%) scale(1.35,1.25) rotate(calc(var(--r)*-1.6));opacity:0}}
+.hl-kr{position:absolute;fill:none;stroke:#fff;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 1.2px #5d9bd8) drop-shadow(0 1px 4px rgba(40,100,180,.35));animation:kr var(--t) ease-in-out var(--g) infinite}
+@keyframes kr{0%,100%{transform:rotate(0) scale(.92);opacity:.75}50%{transform:rotate(30deg) scale(1.04);opacity:1}}
+.sec{display:inline-grid;grid-template-columns:1fr 1fr;background:#fff;border-radius:999px;padding:6px;box-shadow:0 10px 30px rgba(60,40,20,.10);margin-top:8px}
+.sec button{border:0;background:none;cursor:pointer;font:700 18px Blinker,Helvetica,Arial,sans-serif;color:#5b6570;padding:12px 26px;border-radius:999px}
+.sec button[aria-pressed=true]{background:var(--ana);color:#fff}
+.adim3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:20px;counter-reset:a}
+.adim3 li{list-style:none;background:#fff;border-radius:22px;padding:22px;box-shadow:0 8px 24px rgba(20,40,90,.07)}
+.adim3 li::before{counter-increment:a;content:counter(a);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;color:#fff;font-weight:700;margin-bottom:10px;background:var(--c,#e8692c)}
+.adim3 h3{margin:0 0 4px;font-size:20px;color:var(--lac)}.adim3 p{margin:0;font-size:16px;color:#4a5560}
+.iki-s{display:grid;grid-template-columns:280px 1fr;gap:28px;align-items:center}.iki-s img{width:200px;height:170px;object-fit:contain;background:#fff;border-radius:22px;padding:10px;box-shadow:0 8px 24px rgba(20,40,90,.07)}
+.tablo-s td:not(:first-child){text-align:center;font-weight:700}.tablo-s .e{color:#2e7d46}.tablo-s .h{color:#b0711a;font-weight:600}
+.sektor.s4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.neden{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:22px}
+@media(max-width:860px){.adim3,.neden{grid-template-columns:1fr}.iki-s{grid-template-columns:1fr}.iki-s img{width:100%}.sektor.s4{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.sektor.s4{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.hl-bh,.hl-kr,.isik{animation:none}.hl-bh{display:none}}
+.urunler{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.urunler div{background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 8px 24px rgba(20,40,90,.07)}.urunler img{width:100%;height:190px;object-fit:contain;background:#fff;padding:10px;display:block}.urunler h3{margin:6px 18px 14px;color:var(--lac);font-size:20px}
+@media(max-width:860px){.urunler{grid-template-columns:1fr 1fr!important}}
+.olcek{display:grid;grid-template-columns:1fr 1fr;gap:14px}.olcek figure{margin:0;background:#fff;border-radius:18px;padding:12px;box-shadow:0 8px 24px rgba(20,40,90,.07)}.olcek img{width:100%;height:auto;display:block}.olcek figcaption{font-size:14.5px;color:var(--gri);margin-top:6px}.olcek b{display:block;color:var(--lac);font-size:17px}
+.iki-s .kutu{width:280px;height:210px;background:#fff;border-radius:22px;box-shadow:0 8px 24px rgba(20,40,90,.07);display:flex;align-items:flex-end;justify-content:center;padding:10px}.iki-s .kutu img{box-shadow:none;padding:0;border-radius:0;background:none;object-fit:contain}
+@media(max-width:860px){.iki-s .kutu{width:100%}}
+.bas2{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:22px}.bas2 h2{margin:0}.bas2 p{margin:0;color:var(--gri);font-size:15.5px}
+.pkg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.pk{margin:0;background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 10px 28px rgba(20,40,90,.08);display:flex;flex-direction:column}
+.pk .pg{background:linear-gradient(135deg,#fff3ea 0%,#fff 50%,#eaf3fd 100%);padding:18px 14px 8px}.pk img{width:100%;height:auto;display:block;mix-blend-mode:multiply}
+.pk figcaption{padding:14px 18px 18px}.pk b{display:block;font-size:20px;color:var(--lac)}.pk .ol{display:block;font-size:14.5px;color:var(--gri);margin:2px 0 12px}
+.chs{display:flex;flex-wrap:wrap;gap:6px}.ch{font-size:13.5px;font-weight:700;border-radius:999px;padding:5px 11px}.ch.s{background:#ffe7d6;color:#c2541a}.ch.c{background:#dcebfb;color:#1638c4}.ch.y{background:#f1f2f4;color:#7a8089}
+@media(max-width:1000px){.pkg{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.pkg{gap:10px}.pk b{font-size:17px}.pk figcaption{padding:12px}.pk .ol{font-size:13px}.ch{font-size:12.5px;padding:4px 9px}}
+td{overflow-wrap:anywhere;hyphens:auto}h1,h2,h3{overflow-wrap:break-word;hyphens:auto}
+</style>
+<div class="not">Taslak önizleme · Yalnızca size özel, sitede yayında değil. Üst menü ve alt bilgi sitedeki WordPress temasından gelecek.</div>
+<header class="wp"><div class="ic"><b>HijyenLab</b><nav><span>Home</span><span>Products ▾</span><span>References</span><span>Design Studio</span><span>Contact</span></nav></div></header>
+<main class="ss" data-mod="sicak">
+<div class="ic yol"><a href="#" onclick="return false">Home</a> › <a href="#" onclick="return false">Products</a> › Hot and cold towel service</div>
+<section class="ic kahraman">
+  <div><span class="etiket">One towel, two ways to welcome</span>
+  <h1>Hot and cold towel service<small>Warming hands in winter, refreshing in summer</small></h1>
+  <p>Serve the same product to suit the season: hot at about 70–80°C from the warmer, or cool at +4°C from the fridge.</p>
+  <div class="sec" role="group" aria-label="Serving style"><button type="button" data-v="sicak" aria-pressed="true">Hot</button><button type="button" data-v="serin" aria-pressed="false">Cold</button></div>
+  <div style="margin-top:18px"><a class="btn a" href="#" onclick="return false">Request free samples</a><a class="btn b" href="#" onclick="return false">Get a quote with your logo</a></div></div>
+  <div class="sahne" aria-hidden="true"><svg width="0" height="0" style="position:absolute"><defs><symbol id="hl-k1" viewBox="-12 -12 24 24"><path d="M0.00 0.00L0.00 -10.00M0.00 -3.50L2.77 -5.10M0.00 -3.50L-2.77 -5.10M0.00 -6.00L2.25 -7.30M0.00 -6.00L-2.25 -7.30M0.00 -8.20L1.39 -9.00M0.00 -8.20L-1.39 -9.00M0.00 0.00L8.66 -5.00M3.03 -1.75L5.80 -0.15M3.03 -1.75L3.03 -4.95M5.20 -3.00L7.45 -1.70M5.20 -3.00L5.20 -5.60M7.10 -4.10L8.49 -3.30M7.10 -4.10L7.10 -5.70M-0.00 0.00L8.66 5.00M3.03 1.75L3.03 4.95M3.03 1.75L5.80 0.15M5.20 3.00L5.20 5.60M5.20 3.00L7.45 1.70M7.10 4.10L7.10 5.70M7.10 4.10L8.49 3.30M-0.00 0.00L0.00 10.00M0.00 3.50L-2.77 5.10M0.00 3.50L2.77 5.10M0.00 6.00L-2.25 7.30M0.00 6.00L2.25 7.30M0.00 8.20L-1.39 9.00M0.00 8.20L1.39 9.00M0.00 -0.00L-8.66 5.00M-3.03 1.75L-5.80 0.15M-3.03 1.75L-3.03 4.95M-5.20 3.00L-7.45 1.70M-5.20 3.00L-5.20 5.60M-7.10 4.10L-8.49 3.30M-7.10 4.10L-7.10 5.70M0.00 0.00L-8.66 -5.00M-3.03 -1.75L-3.03 -4.95M-3.03 -1.75L-5.80 -0.15M-5.20 -3.00L-5.20 -5.60M-5.20 -3.00L-7.45 -1.70M-7.10 -4.10L-7.10 -5.70M-7.10 -4.10L-8.49 -3.30"/></symbol><symbol id="hl-k2" viewBox="-12 -12 24 24"><path d="M0.00 0.00L0.00 -10.00M0.00 -5.00L1.91 -6.10M0.00 -5.00L-1.91 -6.10M0.00 -8.00L1.56 -8.90M0.00 -8.00L-1.56 -8.90M0.00 0.00L8.66 -5.00M4.33 -2.50L6.24 -1.40M4.33 -2.50L4.33 -4.70M6.93 -4.00L8.49 -3.10M6.93 -4.00L6.93 -5.80M-0.00 0.00L8.66 5.00M4.33 2.50L4.33 4.70M4.33 2.50L6.24 1.40M6.93 4.00L6.93 5.80M6.93 4.00L8.49 3.10M-0.00 0.00L0.00 10.00M0.00 5.00L-1.91 6.10M0.00 5.00L1.91 6.10M0.00 8.00L-1.56 8.90M0.00 8.00L1.56 8.90M0.00 -0.00L-8.66 5.00M-4.33 2.50L-6.24 1.40M-4.33 2.50L-4.33 4.70M-6.93 4.00L-8.49 3.10M-6.93 4.00L-6.93 5.80M0.00 0.00L-8.66 -5.00M-4.33 -2.50L-4.33 -4.70M-4.33 -2.50L-6.24 -1.40M-6.93 -4.00L-6.93 -5.80M-6.93 -4.00L-8.49 -3.10M0.00 -2.60L2.25 -1.30L2.25 1.30L0.00 2.60L-2.25 1.30L-2.25 -1.30Z"/></symbol><symbol id="hl-k3" viewBox="-12 -12 24 24"><path d="M0.00 0.00L0.00 -10.00M0.00 -2.80L1.56 -3.70M0.00 -2.80L-1.56 -3.70M0.00 -4.60L2.25 -5.90M0.00 -4.60L-2.25 -5.90M0.00 -6.60L2.08 -7.80M0.00 -6.60L-2.08 -7.80M0.00 -8.60L1.13 -9.25M0.00 -8.60L-1.13 -9.25M0.00 0.00L8.66 -5.00M2.42 -1.40L3.98 -0.50M2.42 -1.40L2.42 -3.20M3.98 -2.30L6.24 -1.00M3.98 -2.30L3.98 -4.90M5.72 -3.30L7.79 -2.10M5.72 -3.30L5.72 -5.70M7.45 -4.30L8.57 -3.65M7.45 -4.30L7.45 -5.60M-0.00 0.00L8.66 5.00M2.42 1.40L2.42 3.20M2.42 1.40L3.98 0.50M3.98 2.30L3.98 4.90M3.98 2.30L6.24 1.00M5.72 3.30L5.72 5.70M5.72 3.30L7.79 2.10M7.45 4.30L7.45 5.60M7.45 4.30L8.57 3.65M-0.00 0.00L0.00 10.00M0.00 2.80L-1.56 3.70M0.00 2.80L1.56 3.70M0.00 4.60L-2.25 5.90M0.00 4.60L2.25 5.90M0.00 6.60L-2.08 7.80M0.00 6.60L2.08 7.80M0.00 8.60L-1.13 9.25M0.00 8.60L1.13 9.25M0.00 -0.00L-8.66 5.00M-2.42 1.40L-3.98 0.50M-2.42 1.40L-2.42 3.20M-3.98 2.30L-6.24 1.00M-3.98 2.30L-3.98 4.90M-5.72 3.30L-7.79 2.10M-5.72 3.30L-5.72 5.70M-7.45 4.30L-8.57 3.65M-7.45 4.30L-7.45 5.60M0.00 0.00L-8.66 -5.00M-2.42 -1.40L-2.42 -3.20M-2.42 -1.40L-3.98 -0.50M-3.98 -2.30L-3.98 -4.90M-3.98 -2.30L-6.24 -1.00M-5.72 -3.30L-5.72 -5.70M-5.72 -3.30L-7.79 -2.10M-7.45 -4.30L-7.45 -5.60M-7.45 -4.30L-8.57 -3.65"/></symbol></defs></svg><span class="isik"></span><div class="fx fx-c"><svg class="hl-kr" style="left:12%;top:14%;width:48px;--g:0s;--t:5s" viewBox="-12 -12 24 24"><use href="#hl-k1" x="-12" y="-12" width="24" height="24"/></svg><svg class="hl-kr" style="left:80%;top:10%;width:36px;--g:-1.6s;--t:6s" viewBox="-12 -12 24 24"><use href="#hl-k3" x="-12" y="-12" width="24" height="24"/></svg><svg class="hl-kr" style="left:86%;top:48%;width:53px;--g:-3s;--t:5.5s" viewBox="-12 -12 24 24"><use href="#hl-k2" x="-12" y="-12" width="24" height="24"/></svg><svg class="hl-kr" style="left:7%;top:54%;width:34px;--g:-2.2s;--t:6.5s" viewBox="-12 -12 24 24"><use href="#hl-k3" x="-12" y="-12" width="24" height="24"/></svg><svg class="hl-kr" style="left:48%;top:3%;width:28px;--g:-0.8s;--t:5s" viewBox="-12 -12 24 24"><use href="#hl-k2" x="-12" y="-12" width="24" height="24"/></svg><svg class="hl-kr" style="left:68%;top:28%;width:22px;--g:-2.8s;--t:6s" viewBox="-12 -12 24 24"><use href="#hl-k1" x="-12" y="-12" width="24" height="24"/></svg><svg class="hl-kr" style="left:28%;top:30%;width:20px;--g:-4s;--t:5.4s" viewBox="-12 -12 24 24"><use href="#hl-k2" x="-12" y="-12" width="24" height="24"/></svg></div><div class="fx fx-s"><img class="hl-bh" src="g/buhar-0.webp" alt="" width="320" height="520" decoding="async" style="left:36%;width:29%;--g:0s;--t:6.2s;--r:-4deg;--x:-6%"><img class="hl-bh" src="g/buhar-1.webp" alt="" width="320" height="520" decoding="async" style="left:44%;width:32%;--g:-0.9s;--t:6.8s;--r:3deg;--x:4%"><img class="hl-bh" src="g/buhar-2.webp" alt="" width="320" height="520" decoding="async" style="left:52%;width:31%;--g:-1.8s;--t:6.4s;--r:6deg;--x:8%"><img class="hl-bh" src="g/buhar-3.webp" alt="" width="320" height="520" decoding="async" style="left:60%;width:29%;--g:-2.7s;--t:7s;--r:-3deg;--x:-4%"><img class="hl-bh" src="g/buhar-4.webp" alt="" width="320" height="520" decoding="async" style="left:48%;width:36%;--g:-3.6s;--t:6.6s;--r:1deg;--x:2%"><img class="hl-bh" src="g/buhar-5.webp" alt="" width="320" height="520" decoding="async" style="left:40%;width:30%;--g:-4.5s;--t:7.2s;--r:-5deg;--x:-8%"><img class="hl-bh" src="g/buhar-2.webp" alt="" width="320" height="520" decoding="async" style="left:57%;width:34%;--g:-5.4s;--t:6.9s;--r:4deg;--x:6%"></div><img class="rl" src="g/rulolar.png" alt="Custom-printed roll wet towels"></div>
+</section>
+<section class="bolum z"><div class="ic"><div class="iki-s"><div class="kutu"><img src="g/bm41-6.jpg" alt="BM41 wet towel warmer" style="width:255px;height:auto"></div><div><h2>Hot towel service: 3 steps</h2></div></div>
+  <ol class="adim3" style="--c:#e8692c;padding:0">
+    <li><h3>Place in the warmer</h3><p>Arrange the packs in the warmer, unopened.</p></li>
+    <li><h3>Ready at 70–80°C</h3><p>No warmer? About 10 seconds in a microwave is enough.</p></li>
+    <li><h3>Serve your guest</h3><p>Welcome your guests with a warm towel before or after the meal.</p></li>
+  </ol><p style="margin-top:16px"><a href="#" onclick="return false" style="color:var(--lac);font-weight:700">See the BM41 wet towel warmer →</a></p></div></section>
+<section class="bolum"><div class="ic"><div class="iki-s"><div class="kutu"><img src="g/buzdolabi.jpg" alt="Cold towel in the fridge" style="height:188px;width:auto"></div><div><h2>Cold towel service: 3 steps</h2></div></div>
+  <ol class="adim3" style="--c:#1638c4;padding:0">
+    <li style="--c:#1638c4"><h3>Put in the fridge</h3><p>Keep the packs in the fridge, unopened.</p></li>
+    <li><h3>Stays cool at +4°C</h3><p>Keep them as long as you like; they are always ready to serve.</p></li>
+    <li><h3>Serve your guest</h3><p>On hot days especially, a cool towel brings instant refreshment.</p></li>
+  </ol></div></section>
+<section class="bolum z"><div class="ic">
+  <div class="bas2"><h2>Which products can be served hot or cold?</h2><p>Packs are shown to scale relative to each other.</p></div>
+  <div class="pkg"><figure class="pk"><div class="pg"><img src="g/olcek-rulo.jpg" alt="Roll wet towel pack"></div><figcaption><b>Roll wet towel</b><span class="ol">25×30 cm · pack 17 cm</span><span class="chs"><span class="ch s">Hot ✓</span><span class="ch c">Cold ✓</span></span></figcaption></figure><figure class="pk"><div class="pg"><img src="g/olcek-oshibori.jpg" alt="Oshibori pack"></div><figcaption><b>Oshibori</b><span class="ol">100% cotton · pack 17 cm</span><span class="chs"><span class="ch s">Hot ✓</span><span class="ch c">Cold ✓</span></span></figcaption></figure><figure class="pk"><div class="pg"><img src="g/olcek-katli.jpg" alt="Folded wet towel pack"></div><figcaption><b>Folded wet towel</b><span class="ol">20×25 cm · pack 14 cm</span><span class="chs"><span class="ch s">Hot ✓</span><span class="ch c">Cold ✓</span></span></figcaption></figure><figure class="pk"><div class="pg"><img src="g/olcek-mendil.jpg" alt="Wet wipe pack"></div><figcaption><b>Wet wipe</b><span class="ol">16×18 cm · pack 12 cm</span><span class="chs"><span class="ch y" title="Hot service not recommended for wet wipes">Hot ✕</span><span class="ch c">Cold ✓</span></span></figcaption></figure></div>
+</div></section>
+<section class="bolum"><div class="ic"><h2>Why hot or cold towels?</h2>
+  <div class="neden">
+    <div class="kart"><div class="ikon">★</div><h3>A memorable welcome</h3><p>Your guests feel cared for from the very first moment.</p></div>
+    <div class="kart"><div class="ikon">✓</div><h3>Hygiene</h3><p>Single-use, individually wrapped towels.</p></div>
+    <div class="kart"><div class="ikon">◎</div><h3>Your brand on the table</h3><p>Your logo on every pack.</p></div>
+    <div class="kart"><div class="ikon">◷</div><h3>Long shelf life</h3><p>Packed towels stay as moist as day one for 2 years.</p></div>
+  </div></div></section>
+<section class="bolum z"><div class="ic"><h2>Who is it for?</h2>
+  <div class="sektor s4">
+    <div><img src="g/s_restoran_1.jpg" alt=""><h3>Restaurants</h3><p>Before and after meals, especially with finger food.</p></div>
+    <div><img src="g/s_otel_1.jpg" alt=""><h3>Hotels</h3><p>At check-in, by the pool and on the beach.</p></div>
+    <div><img src="g/s_yat_3.jpg" alt=""><h3>Yachts and boats</h3><p>A refreshing cold towel on deck.</p></div>
+    <div><img src="g/s_spa_4.jpg" alt=""><h3>Spa and wellness</h3><p>Hot towels before and after treatments.</p></div>
+  </div>
+  <h2 style="margin-top:46px">Why HijyenLab?</h2>
+  <div class="rozetler"><span>Towels, warmer and printing from one source</span><span>Made in our own facility</span><span>Free design within 2 hours</span><span>Four fragrances, IFRA compliant</span><span>Free samples</span></div>
+</div></section>
+<section class="bolum"><div class="ic"><h2>Frequently asked questions</h2>
+  <details open><summary>Which products can be served as hot towels?</summary><p>Roll wet towels, folded wet towels and Oshibori. Hot service is not recommended for wet wipes.</p></details>
+  <details><summary>How do you prepare cold towels?</summary><p>Keep the packs in the fridge at +4°C, unopened.</p></details>
+  <details><summary>Can I serve hot towels without a warmer?</summary><p>Yes. The packs heat up in a microwave in about 10 seconds.</p></details>
+  <details><summary>How long do packed towels stay moist?</summary><p>They stay as moist as day one for 2 years.</p></details>
+  <div class="bant"><div><h2>Hot or cold, try your samples</h2><p>Shipped by the next business day; shipping is paid by the customer.</p></div><div><a class="btn a" href="#" onclick="return false">Request free samples</a><a class="btn w" href="#" onclick="return false">Message us on WhatsApp</a></div></div>
+  <b style="color:var(--lac)">Related pages</b><div class="ilgili"><a href="#" onclick="return false">Oshibori</a><a href="#" onclick="return false">Wet towel warmer</a><a href="#" onclick="return false">Roll wet towel</a></div>
+</div></section>
+</main>
+<footer class="alt">Footer (from the WordPress theme)</footer>
+<script>
+{const k=document.querySelector('.ss'),bt=k.querySelectorAll('.sec button');let elle=false,n=0;
+function sec(v){k.dataset.mod=v;bt.forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v))}
+bt.forEach(b=>b.addEventListener('click',()=>{elle=true;sec(b.dataset.v)}));
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const t=setInterval(()=>{if(elle||++n>8){clearInterval(t);return}sec(k.dataset.mod==='sicak'?'serin':'sicak')},5000)}}
+</script>
+
+<button type="button" class="hl-yukari" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<style>
+.hl-yukari{position:fixed;right:20px;bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:9991;width:48px;height:48px;padding:0;border:0;border-radius:50%;background:#1638c4;color:#fff;box-shadow:0 6px 18px rgba(11,34,134,.28);display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .25s,transform .25s,visibility .25s,background .2s}
+.hl-yukari.on{opacity:1;visibility:visible;transform:none}
+.hl-yukari:hover{background:#0b2286}
+.hl-yukari:focus-visible{outline:3px solid #9fe2ff;outline-offset:3px}
+.hl-yukari svg{width:22px;height:22px}
+@media(max-width:680px){.hl-yukari{right:14px;bottom:calc(16px + env(safe-area-inset-bottom,0px))}}
+@media(prefers-reduced-motion:reduce){.hl-yukari{transition:none}}
+</style>
+<script>
+{const b=document.querySelector('.hl-yukari');if(b){const g=()=>b.classList.toggle('on',scrollY>600);addEventListener('scroll',g,{passive:true});g();
+b.addEventListener('click',()=>{const r=matchMedia('(prefers-reduced-motion: reduce)').matches;scrollTo({top:0,behavior:r?'auto':'smooth'});});}}
+</script>
+
+<script>document.documentElement.lang="en";document.documentElement.dir="ltr";</script>
+</body></html>
