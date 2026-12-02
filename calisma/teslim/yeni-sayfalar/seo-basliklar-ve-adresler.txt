@@ -1,0 +1,132 @@
+HijyenLab · Yeni sayfalar: adres, Google başlığı ve açıklaması (her dil)
+Nereye: WordPress sayfa adresi (kalıcı bağlantı) + Yoast SEO başlığı ve meta açıklama
+
+======================================================================
+OSHIBORI
+======================================================================
+TR  Adres:     /oshibori/
+    Başlık:    Logolu Oshibori · %100 Pamuklu Sıcak Havlu | HijyenLab
+    Açıklama:  Otel ve restoranlar için logolu, tek tek paketli %100 pamuklu Oshibori. Isıtıcısıyla sıcak, buzdolabında soğuk servis. Ücretsiz numune.
+
+EN  Adres:     /en/oshibori-towels/
+    Başlık:    Oshibori Towels with Your Logo · 100% Cotton | HijyenLab
+    Açıklama:  Custom-printed, individually wrapped 100% cotton Oshibori for hotels and restaurants. Serve hot from the warmer or cold from the fridge. Free samples.
+
+DE  Adres:     /de/oshibori-tuecher/
+    Başlık:    Oshibori-Tücher mit Logo · 100 % Baumwolle | HijyenLab
+    Açıklama:  Oshibori aus 100 % Baumwolle mit Ihrem Logo, einzeln verpackt, für Hotels und Restaurants. Heiß aus dem Wärmer oder kalt aus dem Kühlschrank. Gratis Muster.
+
+FR  Adres:     /fr/serviettes-oshibori/
+    Başlık:    Serviettes Oshibori personnalisées · 100 % coton | HijyenLab
+    Açıklama:  Oshibori 100 % coton avec votre logo, emballés un par un, pour hôtels et restaurants. Chauds au chauffe-serviettes, froids au frigo. Échantillons gratuits.
+
+ES  Adres:     /es/oshibori/
+    Başlık:    Oshibori con logotipo · Toalla caliente 100% algodón | HijyenLab
+    Açıklama:  Oshibori 100% algodón con su logotipo, envasado individualmente, para hoteles y restaurantes. Servicio caliente o frío. Muestras gratis.
+
+RU  Adres:     /ru/oshibori/
+    Başlık:    Осибори с логотипом: горячие полотенца из 100% хлопка | HijyenLab
+    Açıklama:  Осибори (Oshibori) из 100% хлопка с Вашим логотипом, в индивидуальной упаковке, для отелей и ресторанов. Горячая и холодная подача. Бесплатные образцы.
+
+RO  Adres:     /ro/oshibori/
+    Başlık:    Oshibori cu logo · Prosop cald din bumbac 100% | HijyenLab
+    Açıklama:  Oshibori din bumbac 100% cu logo-ul dumneavoastră, ambalat individual, pentru hoteluri și restaurante. Servire caldă cu încălzitor sau rece. Mostre gratuite.
+
+AR  Adres:     /ar/oshibori/
+    Başlık:    مناشف Oshibori بشعاركم · قطن 100% | HijyenLab
+    Açıklama:  مناشف Oshibori من القطن 100%، مغلّفة بشكل فردي ومطبوعة بشعاركم للفنادق والمطاعم. تُقدَّم ساخنة مع جهاز التسخين أو باردة من الثلاجة. عينات مجانية.
+
+EL  Adres:     /el/oshibori/
+    Başlık:    Oshibori με λογότυπο · Ζεστή πετσέτα 100% βαμβάκι | HijyenLab
+    Açıklama:  Oshibori από 100% βαμβάκι, ατομικά συσκευασμένο, με το λογότυπό σας για ξενοδοχεία και εστιατόρια. Ζεστό με θερμαντήρα, κρύο από το ψυγείο. Δωρεάν δείγματα.
+
+BG  Adres:     /bg/oshibori/
+    Başlık:    Oshibori с лого · Топла кърпа от 100% памук | HijyenLab
+    Açıklama:  Oshibori от 100% памук с Вашето лого, индивидуално опаковани, за хотели и ресторанти. Топли с нагревател, студени от хладилника. Безплатни мостри.
+
+======================================================================
+ISLAK HAVLU ISITICISI
+======================================================================
+TR  Adres:     /islak-havlu-isiticisi/
+    Başlık:    Islak Havlu Isıtıcısı BM41 · Sıcak Havlu Makinesi | HijyenLab
+    Açıklama:  Paketli ıslak havlu ve Oshiboriyi termostatla yaklaşık 70–80°C'de sıcak tutan BM41 ısıtıcı. 60–70 paket kapasite, iki paslanmaz sepet, UV lamba.
+
+EN  Adres:     /en/towel-warmer/
+    Başlık:    Hot Towel Warmer BM41 · Wet Towel Heater | HijyenLab
+    Açıklama:  BM41 towel warmer keeps packed wet towels and Oshibori at about 70–80°C by thermostat. Holds 60–70 packs, two stainless steel baskets, UV lamp.
+
+DE  Adres:     /de/handtuchwaermer/
+    Başlık:    Handtuchwärmer BM41 · Wärmer für Erfrischungstücher | HijyenLab
+    Açıklama:  Der Handtuchwärmer BM41 hält verpackte Feuchttücher und Oshibori per Thermostat bei ca. 70–80 °C. 60–70 Päckchen, zwei Edelstahlkörbe, UV-Lampe.
+
+FR  Adres:     /fr/chauffe-serviettes/
+    Başlık:    Chauffe-serviettes BM41 pour serviettes chaudes | HijyenLab
+    Açıklama:  Le chauffe-serviettes BM41 maintient serviettes humides en sachet et Oshibori à environ 70–80 °C. 60–70 sachets, deux paniers en inox, lampe UV.
+
+ES  Adres:     /es/calentador-toallas-humedas/
+    Başlık:    Calentador de toallas húmedas BM41 con termostato | HijyenLab
+    Açıklama:  Calentador BM41 que mantiene toallas húmedas envasadas y Oshibori a unos 70–80°C con termostato. Capacidad para 60–70 paquetes, dos cestas inox y lámpara UV.
+
+RU  Adres:     /ru/podogrevatel-vlazhnyh-polotenec/
+    Başlık:    Подогреватель влажных полотенец BM41 | HijyenLab
+    Açıklama:  Подогреватель BM41 с термостатом держит упакованные влажные полотенца и Oshibori при 70–80°C. Вместимость 60–70 упаковок, две корзины из нержавейки, УФ-лампа.
+
+RO  Adres:     /ro/incalzitor-servetele-umede/
+    Başlık:    Încălzitor de șervețele umede BM41 | HijyenLab
+    Açıklama:  Încălzitorul BM41 menține șervețelele umede ambalate și Oshibori la circa 70–80°C, cu termostat. Capacitate de 60–70 de pachete, două coșuri inox, lampă UV.
+
+AR  Adres:     /ar/towel-warmer/
+    Başlık:    جهاز تسخين المناشف المبللة BM41 | HijyenLab
+    Açıklama:  جهاز BM41 يحفظ المناشف المبللة المغلّفة و Oshibori ساخنة عند نحو 70–80 درجة مئوية بمنظم حرارة. سعة 60–70 عبوة، سلّتان من الفولاذ المقاوم للصدأ، مصباح UV.
+
+EL  Adres:     /el/thermantiras-ygron-petseton/
+    Başlık:    Θερμαντήρας υγρών πετσετών BM41 · Ζεστή πετσέτα | HijyenLab
+    Açıklama:  Ο BM41 διατηρεί συσκευασμένες υγρές πετσέτες και Oshibori στους 70–80°C περίπου με θερμοστάτη. Χωρητικότητα 60–70 πακέτα, δύο ανοξείδωτα καλάθια, λάμπα UV.
+
+BG  Adres:     /bg/nagrevatel-za-mokri-karpi/
+    Başlık:    Нагревател за мокри кърпи BM41 · Топли кърпи | HijyenLab
+    Açıklama:  BM41 поддържа опаковани мокри кърпи и Oshibori топли при около 70–80°C с термостат. Капацитет 60–70 пакетчета, два коша от неръждаема стомана, UV лампа.
+
+======================================================================
+SICAK VE SOĞUK HAVLU SERVISI
+======================================================================
+TR  Adres:     /sicak-soguk-havlu-servisi/
+    Başlık:    Sıcak Havlu ve Soğuk Havlu Servisi · Restoran ve Oteller | HijyenLab
+    Açıklama:  Aynı havlu, iki karşılama: kışın 70–80°C'de sıcak havlu, yazın +4°C'de soğuk havlu. Logolu rulo, katlı havlu ve Oshibori ile.
+
+EN  Adres:     /en/hot-cold-towel-service/
+    Başlık:    Hot and Cold Towel Service for Restaurants & Hotels | HijyenLab
+    Açıklama:  One towel, two ways to welcome: hot towels at 70–80°C in winter, cold towels at +4°C in summer. With custom-printed roll, folded towels and Oshibori.
+
+DE  Adres:     /de/heisse-und-kalte-tuecher/
+    Başlık:    Heiße und kalte Tücher für Restaurants und Hotels | HijyenLab
+    Açıklama:  Ein Tuch, zwei Arten zu empfangen: im Winter heiß bei 70–80 °C, im Sommer kalt bei +4 °C. Mit Rolltüchern, gefalteten Tüchern und Oshibori mit Logo.
+
+FR  Adres:     /fr/serviettes-chaudes-et-froides/
+    Başlık:    Serviettes chaudes et froides : restaurants et hôtels | HijyenLab
+    Açıklama:  Une serviette, deux accueils : chaude à 70–80 °C en hiver, froide à +4 °C en été. Avec serviettes en rouleau, pliées et Oshibori personnalisés.
+
+ES  Adres:     /es/servicio-toallas-calientes-frias/
+    Başlık:    Toallas calientes y frías para restaurantes y hoteles | HijyenLab
+    Açıklama:  La misma toalla, dos bienvenidas: caliente a 70–80°C en invierno y fría a +4°C en verano. Toallas húmedas en rollo, plegadas y Oshibori con su logotipo.
+
+RU  Adres:     /ru/podacha-goryachih-i-holodnyh-polotenec/
+    Başlık:    Горячие и холодные полотенца для ресторанов и отелей | HijyenLab
+    Açıklama:  Одно полотенце — два вида заботы: зимой горячее при 70–80°C, летом холодное при +4°C. Рулонные и сложенные влажные полотенца и Oshibori с логотипом.
+
+RO  Adres:     /ro/servire-servetele-calde-si-reci/
+    Başlık:    Șervețele calde și reci pentru hoteluri, restaurante | HijyenLab
+    Açıklama:  Același șervețel, două feluri de a primi oaspeții: cald la 70–80°C iarna, rece la +4°C vara. Șervețele umede rulou, pliate și Oshibori cu logo.
+
+AR  Adres:     /ar/hot-cold-towel-service/
+    Başlık:    تقديم المناشف الساخنة والباردة للمطاعم والفنادق | HijyenLab
+    Açıklama:  منشفة واحدة وترحيب بطريقتين: ساخنة عند 70–80 درجة مئوية شتاءً، وباردة عند 4 درجات مئوية صيفًا. مناشف ملفوفة ومطوية و Oshibori بشعاركم.
+
+EL  Adres:     /el/zesti-kai-krya-petseta/
+    Başlık:    Ζεστή και κρύα πετσέτα · Εστιατόρια, ξενοδοχεία | HijyenLab
+    Açıklama:  Η ίδια πετσέτα, δύο τρόποι υποδοχής: ζεστή στους 70–80°C τον χειμώνα, κρύα στους +4°C το καλοκαίρι. Πετσέτες ρολό, διπλωμένες και Oshibori με λογότυπο.
+
+BG  Adres:     /bg/topli-i-studeni-karpi/
+    Başlık:    Топли и студени кърпи · Ресторанти и хотели | HijyenLab
+    Açıklama:  Една кърпа, два начина на посрещане: топла при 70–80°C през зимата, студена при +4°C през лятото. С навити и сгънати мокри кърпи и Oshibori с лого.
+

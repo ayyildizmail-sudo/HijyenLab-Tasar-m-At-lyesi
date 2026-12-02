@@ -1,0 +1,40 @@
+HijyenLab · Yeni ürün sayfaları · WEBMASTER TALİMATI (kısa)
+=============================================================
+3 yeni sayfa × 10 dil: Oshibori, Islak havlu ısıtıcısı, Sıcak ve soğuk havlu servisi.
+Ana sayfa talimatı (WEBMASTER_TALIMATI.txt) önce uygulanmış olmalı; başlık kodu bu sayfalarda da çalışır.
+Toplam iş: 4 adım.
+
+1) GÖRSELLERİ YÜKLEYİN (bir kez)
+   "gorseller" klasöründeki 36 dosyanın hepsini sunucuda şu klasöre yükleyin:
+     /wp-content/uploads/hijyenlab-yeni-sayfalar/
+   (FTP ya da dosya yöneticisiyle; dosya adlarını DEĞİŞTİRMEYİN. Sayfalar görselleri bu adresten çağırır.)
+
+2) TÜRKÇE SAYFALARI AÇIN
+   Sayfalar → Yeni ekle → başlığı yazın → Elementor ile düzenle → tek bir "HTML" bileşeni →
+   ilgili dosyanın TAMAMINI yapıştırın → Yayımla.
+   Sayfa ayarı: "Sayfa düzeni: Elementor Tam Genişlik". Kalıcı bağlantıyı (adres) aşağıdaki gibi girin.
+     Oshibori                       /oshibori/                    → tr/hijyenlab-oshibori-tr.html
+     Islak havlu ısıtıcısı          /islak-havlu-isiticisi/       → tr/hijyenlab-isitici-tr.html
+     Sıcak ve soğuk havlu servisi   /sicak-soguk-havlu-servisi/   → tr/hijyenlab-sicak-soguk-tr.html
+   Yoast SEO kutusuna Google başlığı ve meta açıklamayı girin: seo-basliklar-ve-adresler.txt
+
+3) DİĞER 9 DİL (WPML)
+   Her Türkçe sayfada WPML "Çeviriler" kutusundan dilin yanındaki "+" ile çeviriyi oluşturun →
+   aynı şekilde tek HTML bileşenine o dilin dosyasını yapıştırın (klasör adı = dil kodu, ör. en/hijyenlab-oshibori-en.html).
+   Her dilin adresini (kalıcı bağlantı), Google başlığını ve açıklamasını seo-basliklar-ve-adresler.txt'den girin.
+   ÖNEMLİ: adresleri listede yazıldığı gibi girin; sayfalardaki bağlantılar birbirine bu adreslerle gider
+   (ör. /en/towel-warmer/, /de/oshibori-tuecher/).
+
+4) MENÜ
+   Görünüm → Menüler → "Ürünler" altına üç sayfayı ekleyin (her dilin menüsünde, WPML menü eşitleme ile).
+   Ana sayfadaki ürün kartlarından bağlantı istenirse ayrıca bildirilecek; şimdilik gerekmez.
+
+BİTTİ. Kontrol: her sayfayı telefonda ve bilgisayarda açın → görseller görünmeli, "Ücretsiz numune isteyin"
+ana sayfanın numune bölümüne, WhatsApp düğmesi WhatsApp'a gitmeli; sağ altta yukarı çık düğmesi çıkmalı.
+
+Notlar
+- Dosyalar sitenin temasından etkilenmeyecek şekilde hazırlandı (bütün stiller sayfanın kendi kutusunda).
+- Arapça sayfalar sağdan sola kendiliğinden düzenlenir; ayrıca ayar gerekmez.
+- Yunanca ve Bulgarca için ana sayfa talimatındaki 3. adım (WPML'de dillerin açılması) önce yapılmış olmalı.
+- Isıtıcı sayfasındaki kısa video da (islak-havlu-isiticisi-bm41-sepet.mp4) aynı görsel klasörüne yüklenir.
+- Sayfalarda üst menü ve alt bilgi yoktur; bunlar sitenin temasından gelir.
