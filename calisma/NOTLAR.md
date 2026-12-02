@@ -310,3 +310,4 @@ D (koruyun) maddeleri: kullanıcıyla konuşulacak.
 - Taslaklar (yayında değil, özel önizleme): Oshibori sayfası https://claude.ai/artifact/LNQBWAgPRBxcPrigGutQZX · Isıtıcı sayfası https://claude.ai/artifact/GZFBkUDQgv6xyg7GGZMjtC. Oshibori sayfasında özel koku en az 10.000 adet (yalnız o sayfa). Yeni sayfaların hepsine yukarı çık düğmesi.
 - 02.12.2026 Ana sayfada Oshibori kartlarının altına "Oshibori kimler için?" 5 fotoğraflı satır eklendi (kullanıcı onaylı, 10 dil).
 - 02.12.2026 Oshibori ve ısıtıcı sayfası taslakları kullanıcı tarafından onaylandı (çeviri ve webmaster teslimi sırada).
+- 02.12.2026 Yeni sayfaların yabancı dil sürümlerinde de ana sayfadaki yurt dışı koşulları geçerli (en az 1 palet, kargo müşteriye ait, uluslararası kargo hariç, özel koku 1 palet) — kullanıcı onaylı.
