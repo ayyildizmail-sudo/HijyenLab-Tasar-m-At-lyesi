@@ -140,3 +140,9 @@ Bunlar yapılmadı. Bu ortamda yapılamazlar ya da ürün sahibinin kararını g
 - Süresi dolan talepler artık her yeni talepte de siliniyor (yalnız panel açılınca değil).
 - Siteye gömme: sitenin 85vh çerçevesiyle telefonda denendi; yardım çubuğu tıklanabiliyor, yükleme ana sayfayı kaydırmıyor. Kod değişikliği gerekmedi.
 - Ürün sahibi kararı: talep formu ilk günden açık olacak. Bu yüzden yayından önce yönetim paneli başlık taklidi canlıda denenmeli ve D1 yedeği alınmalı (0004 tabloları yeniden kuruyor).
+
+## Yayın öncesi hazırlık (2 Aralık 2026)
+
+- 0004/0005 göçü, içinde kayıt olan bir kopyada denendi: veri kaybı yok (`tests/migration-data-preservation.test.mjs`). Yedek ve sıra: `docs/YEDEK_VE_GOC.md`.
+- Yönetim paneli başlık taklidi betiği: `node scripts/admin-spoof-check.mjs https://<canlı-adres>`. Yerelde (platform yokken) sahte başlığı doğru yakaladı. **Canlıda henüz çalıştırılmadı.**
+- `yayin/hazirlik` dalı: DENEME rozeti ve demo/prototip yazıları kaldırıldı. Birleştirilmedi. Sayfada arama motoru engeli (noindex) zaten yok.
