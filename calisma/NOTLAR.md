@@ -308,4 +308,4 @@ D (koruyun) maddeleri: kullanıcıyla konuşulacak.
 
 - 02.12.2026 Isıtıcı bilgileri resmî kılavuza göre düzeltildi: cam kapak yerine silikon contalı kapak, "sürekli 80°C" yerine yaklaşık 70–80°C (ana sayfa, sıcak/serin, SSS; 10 dil). 60–70 paket kullanıcı onaylı.
 - Taslaklar (yayında değil, özel önizleme): Oshibori sayfası https://claude.ai/artifact/LNQBWAgPRBxcPrigGutQZX · Isıtıcı sayfası https://claude.ai/artifact/GZFBkUDQgv6xyg7GGZMjtC. Oshibori sayfasında özel koku en az 10.000 adet (yalnız o sayfa). Yeni sayfaların hepsine yukarı çık düğmesi.
-- Onay bekleyen: ana sayfada Oshibori kartlarının altına "Oshibori kimler için?" 5 fotoğraf satırı.
+- 02.12.2026 Ana sayfada Oshibori kartlarının altına "Oshibori kimler için?" 5 fotoğraflı satır eklendi (kullanıcı onaylı, 10 dil).
