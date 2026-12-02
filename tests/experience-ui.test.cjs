@@ -8,7 +8,7 @@ for (const panel of ['summary', 'pricing']) assert.equal(E.stepFromPanels(id => 
 for (const text of ['Dosya en fazla 8 MB olmalı.', 'Dosya boş veya 8 MB sınırını aşıyor.', 'Görsel boyutları bu cihaz önizlemesi için çok büyük veya geçersiz.', 'JPEG başlığı geçersiz.', 'WebP dosyası eksik.', 'Bu görselden temiz logo ayrılamadı. Fotoğrafı teklifin içine koymuyoruz. Temiz logo dosyasını ayrıca yükleyin.', 'PDF sayfası açılamadı: test']) {
   const error = E.uploadFailure(text); assert(error); assert.equal(error.raw, text); assert(error.short.length < 120);
 }
-const unsupported = 'Bu cihaz demosu HEIC/HEIF ve TIFF dosyalarını açamıyor. PNG, JPG veya PDF olarak dışa aktarın.';
+const unsupported = 'Bu cihazda HEIC/HEIF ve TIFF dosyaları açılamıyor. PNG, JPG veya PDF olarak dışa aktarın.';
 assert(E.onStatus(unsupported).includes('HEIC/HEIF ve TIFF'));
 for (const message of ['Logo yüklendi.', 'Yeni görsel işleniyor; eski tasarımın teklifi kullanılmaz.', 'QR kod için menü veya bağlantı adresini yazın.', 'Geçerli bir telefon numarası yazın.', 'Teklif önizlemeniz hazır.']) { assert.equal(E.uploadFailure(message), null); assert.equal(E.onStatus(message), message); }
 assert(!/fetch\(|localStorage|sessionStorage|navigator\.share|wa\.me/.test(source));

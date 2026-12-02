@@ -241,7 +241,7 @@ async function routeUploadedFile(file,mode='auto'){
  try{
   if(file.size>UploadFormat.MAX_BYTES)throw Error('Dosya en fazla 8 MB olmalı.');
   const bytes=await file.arrayBuffer();if(!processingSession.isCurrent(token))return;
-  const info=UploadFormat.inspect(new Uint8Array(bytes));if(info.needsDecoder)throw Error('Bu cihaz demosu HEIC/HEIF ve TIFF dosyalarını açamıyor. PNG, JPG veya PDF olarak dışa aktarın.');
+  const info=UploadFormat.inspect(new Uint8Array(bytes));if(info.needsDecoder)throw Error('Bu cihazda HEIC/HEIF ve TIFF dosyaları açılamıyor. PNG, JPG veya PDF olarak dışa aktarın.');
   const identity=await sourceIdentity(file,bytes);if(!processingSession.isCurrent(token))return;processingSession.setSource(token,identity);
   let normalized;if(['pdf','svg','png','jpeg'].includes(info.type))normalized=new File([file],file.name.replace(/\.[^.]*$/,'')+'.'+(info.type==='jpeg'?'jpg':info.type),{type:info.mime});
   else{const bitmap=await createImageBitmap(new Blob([bytes],{type:info.mime}));try{UploadFormat.dimensions(bitmap.width,bitmap.height);if(!processingSession.isCurrent(token))return;const c=document.createElement('canvas');c.width=bitmap.width;c.height=bitmap.height;c.getContext('2d').drawImage(bitmap,0,0);const blob=await new Promise(resolve=>c.toBlob(resolve,'image/png'));if(!processingSession.isCurrent(token))return;if(!blob)throw Error('Görsel dönüştürülemedi.');normalized=new File([blob],file.name.replace(/\.[^.]*$/,'')+'.png',{type:'image/png'});}finally{bitmap.close();}}
