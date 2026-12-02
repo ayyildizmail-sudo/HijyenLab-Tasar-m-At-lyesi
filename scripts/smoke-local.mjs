@@ -31,6 +31,10 @@ try {
   if (up) {
     const home = await fetch(origin + '/'); const html = await home.text();
     check('GET / serves the app', home.ok && html.includes('unifiedUpload'), 'status ' + home.status);
+    const csp = home.headers.get('content-security-policy') || '';
+    check('GET / sends CSP header with frame-ancestors for hijyenlab.com', csp.includes("frame-ancestors 'self' https://www.hijyenlab.com") && csp.includes("script-src 'self'"), csp.slice(0, 80));
+    check('GET / sends nosniff', /^nosniff(, ?nosniff)?$/.test(home.headers.get('x-content-type-options') || ''), String(home.headers.get('x-content-type-options')));
+    check('GET / has no inline Cloudflare residue', !html.includes('__CF$cv$params'));
     const app = await fetch(origin + '/app.js'); check('GET /app.js', app.ok, 'status ' + app.status);
     const caps = await (await fetch(origin + '/api/lead-capabilities')).json();
     check('lead capabilities on', caps.leadEnabled === true);

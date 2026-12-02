@@ -42,13 +42,21 @@ async function digest(value){const data=await crypto.subtle.digest('SHA-256',new
 function successful(results){if(!Array.isArray(results)||results.some(r=>r.success===false))throw Error('database');return results;}
 export function handleCapabilities(request,env){if(request.method!=='GET')return error('method_not_allowed',405);return reply(capabilities(env));}
 // moderationOptions is server-only dependency injection; routes never populate it from client/env.
+// Per-address brake against scripted floods. In-memory per Worker instance, so it is a first line only:
+// a Cloudflare WAF rate-limit rule (and optionally Turnstile) is the durable control at go-live.
+// The address is kept only in memory for the window and is never stored in the database.
+export const IP_WINDOW_MS=10*60*1000,IP_MAX=5;
+const ipHits=new Map();
+export function ipAllowed(ip,now=Date.now()){if(!ip)return true;for(const [k,v] of ipHits)if(v.every(ts=>now-ts>=IP_WINDOW_MS))ipHits.delete(k);const hits=(ipHits.get(ip)||[]).filter(ts=>now-ts<IP_WINDOW_MS);if(hits.length>=IP_MAX){ipHits.set(ip,hits);return false;}hits.push(now);ipHits.set(ip,hits);return true;}
+export function resetIpLimit(){ipHits.clear();}
 export async function handleLeadIngest(request,env,db,now=Date.now(),moderationOptions={}){
- if(request.method!=='POST')return error('method_not_allowed',405);if(!capabilities(env).leadEnabled)return error('collection_disabled',503);if(!mutationAllowed(request))return error('origin_not_allowed',403);if(new URL(request.url).search)return error('invalid_request',400);
+ if(request.method!=='POST')return error('method_not_allowed',405);if(!capabilities(env).leadEnabled)return error('collection_disabled',503);if(!mutationAllowed(request))return error('origin_not_allowed',403);if(!ipAllowed(request.headers.get('cf-connecting-ip'),now))return error('rate_limited',429);if(new URL(request.url).search)return error('invalid_request',400);
  let value;try{value=await body(request);}catch{return error('invalid_request',400);}if(!validateLead(value))return error('invalid_request',400);
  const moderation=await guardTransmission(value,{localOnly:true,...moderationOptions});
  if(!moderation.allowed)return error(moderation.state==='blocked'?'content_blocked':moderation.state==='review_needed'?'content_review_needed':'content_check_unavailable',moderation.state==='blocked'?422:moderation.state==='review_needed'?409:503);
  const id=value.requestId.toLowerCase(),phone=value.contact.phone.replace(/\D/g,''),expires=now+days(env.LEAD_RETENTION_DAYS,365)*DAY;
- try{const hash=await digest({...value,requestId:id}),results=successful(await db.batch([
+ // Expired requests are deleted whenever a new one arrives, not only when the admin panel is opened.
+ try{await purgeExpired(db,now);const hash=await digest({...value,requestId:id}),results=successful(await db.batch([
   db.prepare(`INSERT INTO leads (id,kind,print_mode,created_at,expires_at,status,revision,product_id,quantity,fragrance,contact_json,design_json,phone_key,consent_version,payload_hash,heater_quantity) SELECT ?,?,?,?,?,'new',0,?,?,?,?,?,?,?,?,? WHERE (SELECT COUNT(*) FROM leads WHERE created_at>=?)<20 AND (SELECT COUNT(*) FROM leads WHERE phone_key=? AND created_at>=?)<3 ON CONFLICT(id) DO NOTHING`).bind(id,value.kind,value.printMode,now,expires,value.productId,value.quantity,value.fragrance,JSON.stringify(value.contact),value.design===null?null:JSON.stringify(value.design),phone,LEAD_CONSENT_VERSION,hash,value.heaterQuantity??null,now-60000,phone,now-DAY),
   db.prepare('SELECT id,payload_hash,expires_at FROM leads WHERE id=?').bind(id)
  ]));const row=results[1].results?.[0];if(!row)return error('rate_limited',429);if(row.payload_hash!==hash)return error('idempotency_conflict',409);if(row.expires_at<=now)return error('request_expired',409);return reply({accepted:true,requestId:id},results[0].meta?.changes===0?200:201);

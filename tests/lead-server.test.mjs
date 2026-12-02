@@ -113,3 +113,19 @@ test('optional towel warmer request: 1–20 units, never with BM21, stored and r
  const list=await expect(await api.handleAdminLeads(req('/api/admin/leads',undefined,'GET'),env,db,owner),200);
  const rows=list.leads||list.items||list;const mine=(Array.isArray(rows)?rows:[]).find(r=>r.id===p.requestId);assert.equal(mine?.heaterQuantity,3);
 });
+
+test('per-address brake: sixth lead from one address within ten minutes is refused before any write, other addresses unaffected',async()=>{
+ api.resetIpLimit();const db=database();
+ const from=(ip,p,t=now)=>{const r=req('/api/leads',p);r.headers.set('cf-connecting-ip',ip);return api.handleLeadIngest(r,env,db,t);};
+ for(let i=0;i<5;i++){const p=lead({contact:{...lead().contact,phone:'+90 555 000 00 1'+i}});assert.notEqual((await from('203.0.113.7',p)).status,429);}
+ await expect(await from('203.0.113.7',lead({contact:{...lead().contact,phone:'+90 555 000 00 99'}})),429);
+ assert.notEqual((await from('198.51.100.9',lead({contact:{...lead().contact,phone:'+90 555 000 00 98'}}))).status,429);
+ assert.equal(api.ipAllowed('203.0.113.7',now+api.IP_WINDOW_MS+1),true);
+ api.resetIpLimit();
+});
+test('expired leads are purged when a new lead arrives, without opening the admin panel',async()=>{
+ api.resetIpLimit();const db=database(),old=lead();await ingest(db,old);
+ const later=now+31*86400000;await api.handleLeadIngest(req('/api/leads',lead({contact:{...lead().contact,phone:'+90 555 111 22 33'}})),env,db,later);
+ assert.equal(db.sql.prepare('SELECT COUNT(*) AS n FROM leads WHERE id=?').get(old.requestId.toLowerCase()).n,0);
+ api.resetIpLimit();
+});

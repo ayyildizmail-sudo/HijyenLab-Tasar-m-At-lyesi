@@ -128,3 +128,15 @@ Bunlar yapılmadı. Bu ortamda yapılamazlar ya da ürün sahibinin kararını g
 | `scripts/` | Test kapısı, kural eşitleme, dosya sürümleme, derleme yardımcıları. |
 | `docs/` | Güncel teknik notlar (TCMB servisi, flekso üretim, kaynak zemin kapsamı vb.). |
 | `docs/arsiv/` | Eski sürüm notları ve kanıt belgeleri. Yalnızca tarihsel kayıt. |
+
+## Kurul denetimi sonrası yapılanlar (2 Aralık 2026)
+- Görünmez logo (zeminle aynı renk) ve boş görsel artık onaylanamıyor; tek tıkla zemin önerisi var (`frontend/visibility-guard.js`).
+- 160 pikselden küçük kaynaklarda bulanıklık uyarısı. Bulanık ya da düşük kontrastlı fotoğrafta kaybolan kelime için otomatik kontrol HENÜZ YOK.
+- "Görsel hazırlanıyor…" yazısının takılı kalması düzeltildi.
+- Hazır müşteri sonuçları yalnız birebir dosya özetiyle eşleşiyor; şekil benzerliği ve dosyası olmayan kayıtlar kaldırıldı.
+- Teklif: "Demo" yerine "Ön teklif · 15 gün geçerlidir"; WhatsApp özet mesajında klişe, kargo ve toplam; Oshibori teslim yazısı teyitli; ısıtıcı satırında kargo.
+- Güvenlik: sayfa CSP'si HTTP başlığı olarak da gönderiliyor (`frontend/_headers`), yalnız hijyenlab.com gömebilir; nosniff, HSTS; kopyalanmış Cloudflare betiği silindi.
+- Talep formu: aynı adresten 10 dakikada en fazla 5 talep (sunucu belleğinde, kalıcı değil). Canlıda Cloudflare WAF oran sınırı kuralı ve istenirse Turnstile eklenmeli (hesap ayarı gerekir).
+- Süresi dolan talepler artık her yeni talepte de siliniyor (yalnız panel açılınca değil).
+- Siteye gömme: sitenin 85vh çerçevesiyle telefonda denendi; yardım çubuğu tıklanabiliyor, yükleme ana sayfayı kaydırmıyor. Kod değişikliği gerekmedi.
+- Ürün sahibi kararı: talep formu ilk günden açık olacak. Bu yüzden yayından önce yönetim paneli başlık taklidi canlıda denenmeli ve D1 yedeği alınmalı (0004 tabloları yeniden kuruyor).
