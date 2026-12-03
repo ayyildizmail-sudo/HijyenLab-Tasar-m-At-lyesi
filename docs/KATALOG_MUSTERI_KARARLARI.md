@@ -26,3 +26,5 @@ Sarıhan Fresh (restoran), Orkun Group (şirketler)
 ## Sektör sayfaları
 - **Restoran:** ürün kartları gerçek müşterilerle: mendil Gürkan Şef, rulo 7 Mehmet, katlı Lacivert. Galeri: Novikov, Sahan, Garson Şükrü, Tarihi Kazancılar (kalır)
 - **Otel:** katlı Divan, rulo Sheraton, Oshibori kartı doku görseliyle kalır. Galeri: Çırağan Palace, Four Seasons, Hilton, Marriott (kalır)
+- **Kuaför / güzellik merkezi:** ürün kartları Zehra Bora (rulo, katlı, kendi bordo renginde zemin). Galeri: Zehra Bora'nın üç ürünü (kalır)
+- **Toptancı / ajans:** ürün kartları örnek markalarla kalır. Galeri: Hilton (otel), Sahan (restoran), Akbank (kurumsal), İBB (kamu)

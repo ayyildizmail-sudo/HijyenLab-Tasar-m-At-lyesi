@@ -24,13 +24,15 @@ SERVIS = {
     "serin": ("../varliklar/buzdolabi_paketli.jpg", "Serin servis", "+4°C buzdolabında bekletilip serin sunulur."),
 }
 
-# Her sayfada o sektöre uygun örnek marka tasarımları (araclar/ornek_markalar.py)
+# Ürün kartları: "c:<ad>" = gerçek müşteri (varliklar/cesitler/<ad>.jpg), "g:<ad>" = gorseller/<ad>.jpg,
+# düz ad = örnek marka tasarımı (araclar/ornek_markalar.py). Kararlar: docs/KATALOG_MUSTERI_KARARLARI.md
 GORSEL = {
-    "restoran": {"mendil": "ornek_mendil_kose", "rulo": "ornek_rulo_ocakbasi_kirmizi", "katli": "ornek_katli_yesil"},
-    "otel": {"katli": "ornek_katli_mavikoy", "rulo": "ornek_rulo_mavikoy"},
-    "kuafor": {"rulo": "ornek_rulo_salon", "katli": "ornek_katli_salon", "renkli": "ornek_rulo_salon_bordo"},
+    "restoran": {"mendil": "c:gurkan_sef_mendil", "rulo": "c:yedi_mehmet_rulo", "katli": "c:lacivert_katli"},
+    "otel": {"katli": "c:divan_katli", "rulo": "c:sheraton_rulo"},
+    "kuafor": {"rulo": "c:zehra_bora_rulo", "katli": "c:zehra_bora_katli", "renkli": "g:sektor_zehra_bora_renkli"},
     "toptanci": {"mendil": "ornek_mendil_kose", "rulo": "ornek_rulo_liman", "katli": "ornek_katli_mavikoy"},
 }
+ORNEK_KARTLI = {"toptanci"}   # ürün kartlarında örnek marka kalan sayfalar
 
 # Her sektör sayfasında YALNIZ o sektörün müşterileri (varliklar/cesitler/<ad>_<tip>.jpg, araclar/tum_cesitler.py).
 # Güzellik merkezi sektöründe tek müşteri olduğu için onun üç ürünü gösterilir; toptancı/ajans kendi müşterilerine
@@ -43,7 +45,7 @@ GERCEK = {
     "kuafor": ("Güzellik merkezi müşterimiz için ürettiklerimiz", [("zehra_bora_rulo", "Zehra Bora · rulo"),
                ("zehra_bora_katli", "Zehra Bora · katlı"), ("zehra_bora_mendil", "Zehra Bora · mendil")]),
     "toptanci": ("Farklı sektörlerden müşterilerimiz için ürettiklerimiz", [("hilton_rulo", "Hilton · otel"),
-                 ("sahan_rulo", "Sahan · restoran"), ("zehra_bora_rulo", "Zehra Bora · güzellik"), ("akbank_rulo", "Akbank · kurumsal")]),
+                 ("sahan_rulo", "Sahan · restoran"), ("akbank_rulo", "Akbank · kurumsal"), ("ibb_rulo", "İBB · kamu")]),
 }
 
 BELGELER = [('ISO 9001:2015', 'Kalite'), ('ISO 14001:2015', 'Çevre'), ('ISO 22000:2018', 'Gıda güvenliği'), ('ISO 45001:2018', 'İş sağlığı'), ('GMP', 'İyi üretim'), ('CE', 'Uygunluk'), ('IFRA', 'Koku standardı')]
@@ -133,7 +135,11 @@ h1{font-family:"Inter Display","Inter",sans-serif;font-size:24pt;line-height:1.1
 def sayfa(ad: str, s: dict) -> str:
     def gorsel(k):
         g = GORSEL.get(ad, {}).get(k)
-        return f"../gorseller/{g}.jpg" if g else URUN[k][0]
+        if not g:
+            return URUN[k][0]
+        if g.startswith("c:"):
+            return f"../varliklar/cesitler/{g[2:]}.jpg"
+        return f"../gorseller/{g[2:] if g.startswith('g:') else g}.jpg"
     urunler = "".join(f'<div class="u"><div class="r"><img src="{gorsel(k)}" alt=""></div><b>{e(URUN[k][1])}</b>'
                       f'<span>{e(URUN[k][2])}</span></div>' for k in s["urunler"])
     faydalar = "".join(f"<div><b>{e(a)}</b><p>{e(b)}</p></div>" for a, b in s["faydalar"])
@@ -162,7 +168,7 @@ def sayfa(ad: str, s: dict) -> str:
             f'<div class="cagri"><div><span class="cip">ÜCRETSİZ</span><b>{e(cagri)}</b><p><b class="iki">Ücretsiz:</b> numune, kargo bizden · <b class="iki">Ücretli:</b> denemek için baskısız tek koli, fiyatı teklifle · Geri dönüştürülebilir ürünler</p></div>'
             f'<div class="il">0 (542) 569 98 69<br>info@hijyenlab.com<br>hijyenlab.com</div></div>'
             f'<div class="alt"><span>İKA Kurumsal Tedarik Hizmetleri Ltd. Şti.</span>'
-            f'<span>Üstteki marka adları örnek tasarımdır; alttakiler müşterilerimizdir (izinle).</span></div>'
+            f'<span>{"Üstteki marka adları örnek tasarımdır; alttakiler müşterilerimizdir (izinle)." if ad in ORNEK_KARTLI else "Görsellerdeki logolar müşterilerimize aittir (izinle)."}</span></div>'
             f"</section></body></html>")
 
 
