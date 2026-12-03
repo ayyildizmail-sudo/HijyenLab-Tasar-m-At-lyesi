@@ -15,7 +15,19 @@ from gercek_logolar import sik_kirp  # noqa: E402
 
 CIKTI = KOK / "varliklar" / "cesitler"
 CESIT = {"rulo": "BM12", "katli": "BM545", "mendil": "BM21"}
+# Beyaz pakette soluk kalan açık renkli logolar: renk tonu korunur, koyulaştırılır (1 = olduğu gibi)
+KOYULASTIR = {"mandarin": 0.62, "rixos": 0.66}
 ZEMIN = {"michelin": (150, 22, 38), "ciragan": (43, 38, 35), "merit": (30, 37, 102), "novikov": (190, 27, 38)}   # renkli/koyu zeminli paketler (logonun kendi zemini)
+
+
+def koyu_logo(logo: Path, k: float) -> Path:
+    """Logonun rengini koyulaştırır (ton aynı kalır); geçici kopya döner, özgün dosyaya dokunmaz."""
+    import numpy as np
+    A = np.array(Image.open(logo).convert("RGBA")).astype(float)
+    A[..., :3] *= k
+    hedef = CIKTI / f"_{logo.stem}_koyu.png"
+    Image.fromarray(A.clip(0, 255).astype("uint8"), "RGBA").save(hedef)
+    return hedef
 
 
 def uret(adlar=None):
@@ -26,9 +38,10 @@ def uret(adlar=None):
         ad = logo.stem
         if adlar and ad not in adlar:
             continue
+        kaynak = koyu_logo(logo, KOYULASTIR[ad]) if ad in KOYULASTIR else logo
         for tip, urun in CESIT.items():
             hedef = CIKTI / f"{ad}_{tip}.jpg"
-            M.urun_mockup(urun, logo, hedef, zemin=ZEMIN.get(ad, (255, 255, 255)))
+            M.urun_mockup(urun, kaynak, hedef, zemin=ZEMIN.get(ad, (255, 255, 255)))
             for ek in CIKTI.glob(f"{ad}_{tip}.zemin.png"):
                 ek.unlink()
             sik_kirp(hedef)
