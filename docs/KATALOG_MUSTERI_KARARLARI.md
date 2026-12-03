@@ -17,3 +17,12 @@ VOM Hotel, Salonika Suites, Serüven, Cotto, Kültür Sofrası, YAF Diesel, Mich
 
 ## Referans sayfasına eklenir
 Sarıhan Fresh (restoran), Orkun Group (şirketler)
+
+## Katalog diğer sayfalar
+- 4. sayfa: zemin karşılaştırması Novikov Bodrum; ön yüz Garson Şükrü; arka yüz temsili iletişim (örnek)
+- 3. sayfa (ısıtıcı/buzdolabı): olduğu gibi kalır
+- Mandarin Oriental ve Rixos: beyaz pakette logo koyulaştırılır
+
+## Sektör sayfaları
+- **Restoran:** ürün kartları gerçek müşterilerle: mendil Gürkan Şef, rulo 7 Mehmet, katlı Lacivert. Galeri: Novikov, Sahan, Garson Şükrü, Tarihi Kazancılar (kalır)
+- **Otel:** katlı Divan, rulo Sheraton, Oshibori kartı doku görseliyle kalır. Galeri: Çırağan Palace, Four Seasons, Hilton, Marriott (kalır)
