@@ -15,10 +15,9 @@ GRUPLAR = [
                  ("k:sheraton", "Sheraton"), ("k:swissotel", "Swissôtel"), ("k:mandarin", "Mandarin Oriental"),
                  ("k:movenpick", "Mövenpick"), ("k:doubletree", "DoubleTree by Hilton"), ("k:rixos", "Rixos"),
                  ("k:titanic", "Titanic"), ("k:merit", "Merit"), ("k:divan", "Divan"), ("k:barut", "Barut Hotels"),
-                 ("k:tui", "TUI Magic Life"), ("c:vom", "VOM Hotel"), ("c:salonika", "Salonika Suites")]),
+                 ("k:tui", "TUI Magic Life")]),
     ("Restoran, kafe ve güzellik", [("k:novikov", "Novikov Bodrum"), ("k:sahan", "Sahan"), ("k:lacivert", "Lacivert"), ("k:garson_sukru", "Garson Şükrü"),
-                 ("k:gurkan_sef", "Gürkan Şef"), ("k:yedi_mehmet", "7 Mehmet"), ("c:kazancilar", "Tarihi Kazancılar"),
-                 ("c:seruven", "Serüven"), ("c:cotto", "Cotto"), ("c:kultur_sofrasi", "Kültür Sofrası"),
+                 ("k:gurkan_sef", "Gürkan Şef"), ("k:yedi_mehmet", "7 Mehmet"), ("c:kazancilar", "Tarihi Kazancılar"), ("c:sarihan", "Sarıhan Fresh"),
                  ("c:zehra_bora", "Zehra Bora")]),
     ("Kamu kurumları", [("k:ibb", "İstanbul Büyükşehir Bld."), ("k:istanbul_valiligi", "İstanbul Valiliği"),
                  ("k:ankara_bb", "Ankara Büyükşehir Bld."), ("k:ankara_valiligi", "Ankara Valiliği"),
@@ -29,7 +28,7 @@ GRUPLAR = [
                  ("k:bodrum_ozel_egitim", "Bodrum Özel Eğitim M.")]),
     ("Şirketler", [("k:akbank", "Akbank"), ("k:denizbank", "DenizBank"), ("k:turk_telekom", "Türk Telekom"),
                  ("k:vestel", "Vestel"), ("k:petrol_ofisi", "Petrol Ofisi"), ("k:total", "Total"),
-                 ("k:stone", "Stone Group"), ("k:cevheri", "Cevheri"), ("c:yaf", "YAF Diesel"), ("c:michelin", "Michelin")]),
+                 ("k:stone", "Stone Group"), ("k:cevheri", "Cevheri"), ("c:orkun", "Orkun Group")]),
 ]
 
 CSS = """@page{size:A4;margin:0}*{box-sizing:border-box;margin:0;padding:0}
