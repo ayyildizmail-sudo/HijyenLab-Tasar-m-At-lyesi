@@ -407,8 +407,8 @@ def canli_gonderim_eksikleri() -> list[str]:
     eksik = []
     if not gk.yasak_terimler():
         eksik.append(".env içinde YASAK_TERIMLER boş (üretim ortağının adı yazılmalı; yoksa ad kontrolü çalışmaz)")
-    if not AYAR.firma_mersis or not AYAR.firma_adres:
-        eksik.append(".env içinde FIRMA_MERSIS ve FIRMA_ADRES yazılmalı (ticari ileti alt bilgisi)")
+    if not (AYAR.firma_mersis or AYAR.firma_vergi) or not AYAR.firma_adres:
+        eksik.append(".env içinde FIRMA_MERSIS (ya da FIRMA_VERGI) ve FIRMA_ADRES yazılmalı (ticari ileti alt bilgisi)")
     with vt.baglanti() as con:
         if vt.deneme_kaydi_sayisi(con):
             eksik.append("Deneme modunda 'gönderilmiş gibi' kaydedilenler sıfırlanmadı (Özet → Deneme kayıtlarını sıfırla)")

@@ -67,7 +67,7 @@ def test_iki_tiklama_tek_mail(monkeypatch):
 
 
 def test_canli_gonderim_eksik_ayarla_engellenir(monkeypatch):
-    monkeypatch.setattr(islemler, "AYAR", dataclasses.replace(islemler.AYAR, deneme_modu=False, firma_mersis=""))
+    monkeypatch.setattr(islemler, "AYAR", dataclasses.replace(islemler.AYAR, deneme_modu=False, firma_mersis="", firma_vergi=""))
     monkeypatch.setattr(eposta, "gonder", lambda m: pytest.fail("gönderilmemeli"))
     with vt.baglanti() as con:
         tid = islemler._taslak_kaydet(con, "cevap", "a@b.com", "k", "Merhaba", None)

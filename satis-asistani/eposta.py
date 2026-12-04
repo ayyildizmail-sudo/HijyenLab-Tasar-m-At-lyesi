@@ -28,6 +28,7 @@ def alt_bilgi() -> str:
     """Tanıtım/hatırlatma alt bilgisi: çıkış yolu + gönderenin tanıtıcı bilgileri (unvan, MERSİS, adres)."""
     kimlik = " · ".join(x for x in ("İKA Kurumsal Tedarik Hizmetleri Ltd. Şti.",
                                     f"MERSİS: {AYAR.firma_mersis}" if AYAR.firma_mersis else "",
+                                    AYAR.firma_vergi,
                                     AYAR.firma_adres, "hijyenlab.com", "0 (542) 569 98 69") if x)
     return ("\n\n--\n"
             "Bu maili işletmenizin herkese açık kurumsal iletişim adresine gönderdik. "
