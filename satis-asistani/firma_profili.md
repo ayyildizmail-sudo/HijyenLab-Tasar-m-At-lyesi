@@ -1,5 +1,5 @@
 ---
-profil_surumu: 2026-12-01a
+profil_surumu: 2026-12-04a
 fiyat_paylasilabilir: hayir
 ---
 
@@ -172,11 +172,16 @@ sonra tek cümlelik kanıt (izinli referanslar), sonra işletmenin adıyla kişi
   kuaför, kurumsal firmalar). Müşteri "daha önce ne bastınız?" diye sorarsa "gerçek baskı fotoğraflarımızı
   paylaşabiliriz" denir; fotoğraflar insan onayıyla eklenir.
 - Bütün müşterilerden referans izni alındı. Tanıtım mailinde güven için sektöre uygun en fazla 3 referans adı
-  kullanılır (otel: Çırağan Palace Kempinski, Four Seasons, Hilton, Mandarin Oriental, Sheraton, Swissôtel, Mövenpick, Marriott,
-  DoubleTree by Hilton, Titanic, Rixos, Merit, Divan, Barut Hotels; güzellik: Zehra Bora; restoran: Sahan, Novikov,
-  Lacivert, Garson Şükrü, Gürkan Şef, 7 Mehmet, Tarihi Kazancılar; kurumsal: Akbank, Türk Telekom, Vestel, İstanbul Büyükşehir Belediyesi, TÜBİTAK BİLGEM, BOTAŞ,
-  DenizBank, Petrol Ofisi). Listede olmayan
-  isim ve rakam ("yüzlerce işletme" vb.) uydurulmaz.
+  kullanılır:
+  - Otel, araç kiralama: Çırağan Palace Kempinski, Four Seasons, Hilton, Mandarin Oriental, Sheraton, Swissôtel,
+    Mövenpick, Marriott, DoubleTree by Hilton, Titanic, Rixos, Merit, Divan, Barut Hotels, TUI Magic Life
+  - Restoran, kebapçı, balıkçı, kafe, pastane, catering: Sahan, Novikov, Lacivert, Garson Şükrü, Gürkan Şef, 7 Mehmet,
+    Tarihi Kazancılar
+  - Spa ve güzellik merkezi: Hürrem Sultan Hamamı, Çırağan Palace Kempinski, Four Seasons, Mandarin Oriental,
+    Swissôtel, Mövenpick (otellerin spa'ları)
+  - Toptancı ve ajans: Hilton, Çırağan Palace Kempinski, Sahan, Novikov, Akbank, İstanbul Büyükşehir Belediyesi
+  - Kuaför ve berber: referans adı yazılmaz
+  Listede olmayan isim ve rakam ("yüzlerce işletme") uydurulmaz.
 - Gerçek baskılarda görülen seçenekler anlatılabilir: beyaz zeminde 1–2 renk logo, arka yüzde telefon, web,
   Instagram veya adres; koyu renkli zemin; aynı pakette birden fazla marka (ortak promosyon).
 

@@ -314,3 +314,17 @@ def test_gelen_mail_etiketten_kacamaz():
 
 def test_whatsapp_ret_satiri():
     assert '"ret" yazmanız yeterli' in im.whatsapp_metni({"ad": "X", "tur": "kebapci"})
+
+
+# --- Referans grupları (4 Aralık 2026 kararları) --------------------------------------------
+
+def test_referans_gruplari(monkeypatch):
+    assert "Hürrem Sultan Hamamı" in im.referanslar("spa") and "Zehra Bora" not in im.TUM_REFERANSLAR
+    assert im.referanslar("guzellik") == im.referanslar("spa")
+    assert im.referanslar("kuafor") == []
+    assert {"Hilton", "Sahan", "Akbank"} <= set(im.referanslar("toptanci"))
+    assert "TUI Magic Life" in im.referanslar("otel") and "Sarıhan Fresh" not in im.TUM_REFERANSLAR
+    gorulen = {}
+    monkeypatch.setattr(yz, "_sor", lambda istem, tip, model, effort="": gorulen.setdefault("istem", istem))
+    yz.tanitim_maili_yaz({"ad": "Makas Kuaför", "tur": "kuafor"})
+    assert "HİÇBİR müşteri ya da marka adı yazma" in gorulen["istem"] and "Hilton" not in gorulen["istem"]

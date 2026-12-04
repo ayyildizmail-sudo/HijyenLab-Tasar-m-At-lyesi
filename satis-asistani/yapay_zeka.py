@@ -206,7 +206,16 @@ def tanitim_maili_yaz(musteri: dict, hatirlatma: bool = False, onceki: str = "")
         )
     else:
         from iletisim_metinleri import referanslar
-        refs = ", ".join(referanslar(musteri.get("tur")))
+        ref_liste = referanslar(musteri.get("tur"))
+        refs = ", ".join(ref_liste)
+        if ref_liste:
+            kanit = (f"2) KANIT: Tek cümlede ne yaptığımızı söyle ve şu izinli referanslardan bu sektöre en uygun 2-3 "
+                     f"tanesini adıyla an: {refs}. (ör. 'Sahan, Novikov ve Garson Şükrü'nün masalarındaki logolu ıslak "
+                     "mendil ve havluları biz üretiyoruz.') Listede olmayan isim, rakam ('yüzlerce işletme') veya iddia uydurma. ")
+        else:
+            kanit = ("2) KANIT: Tek cümlede ne yaptığımızı söyle (ör. 'Logolu, tek tek paketli ıslak havluları biz "
+                     "üretiyoruz.'). Bu sektörde HİÇBİR müşteri ya da marka adı yazma; rakam ('yüzlerce işletme') veya "
+                     "iddia uydurma. ")
         gorev = (
             "Bu işletmeye ilk kez yazıyoruz. Amaç: maili açan kişi ilk iki satırda 'bu bana yazılmış' desin. "
             "Reklam broşürü gibi değil, işletmeyi tanıyan birinin kısa notu gibi yaz. 50-90 kelime, 3 kısa paragraf:\n"
@@ -214,11 +223,10 @@ def tanitim_maili_yaz(musteri: dict, hatirlatma: bool = False, onceki: str = "")
             "logolarına bağla. Canlı ve somut yaz ama resmiyetten uzaklaşma (ör. balıkçı: 'Liman Balık'ta misafir "
             "son lokmasını alır, hesabı öder ve kalkar. Masada kalan son şey çoğu zaman bir ıslak mendildir; giderken "
             "cebine giren de odur. O mendilin üzerinde Liman Balık yazsa, misafir sizi evine kadar götürür.'; otel: havuz "
-            "başında misafire uzatılan serin havlu; kuaför: tıraştan sonra uzatılan sıcak havlu). 'HijyenLab olarak', 'firmamız', "
-            "'sizlere', 'merhaba, ben…' ile AÇMA; bizden değil, onların müşterisinden başla.\n"
-            "2) KANIT: Tek cümlede ne yaptığımızı söyle ve şu izinli referanslardan bu sektöre en uygun 2-3 tanesini "
-            f"adıyla an: {refs}. (ör. 'Sahan, Novikov ve Garson Şükrü'nün masalarındaki logolu ıslak mendil ve "
-            "havluları biz üretiyoruz.') Listede olmayan isim, rakam ('yüzlerce işletme') veya iddia uydurma. Kumaştan söz "
+            "başında misafire uzatılan serin havlu; spa: bakımın sonunda uzatılan sıcak havlu; kuaför: tıraştan sonra "
+            "uzatılan sıcak havlu). 'HijyenLab olarak', 'firmamız', 'sizlere', 'merhaba, ben…' ile AÇMA; bizden değil, "
+            "onların müşterisinden başla.\n"
+            + kanit + "Kumaştan söz "
             "edeceksen en fazla yarım cümle: 'kağıt peçete değil, kumaş gibi yumuşak'.\n"
             "3) ÇAĞRI: Profildeki çağrıyı işletmenin adıyla kişiselleştir (ör. 'Logonuzu bu maile yanıt olarak "
             "gönderin; Liman Balık logolu paketin görselini en geç 2 saat içinde, ücretsiz hazırlayıp gönderelim.'). Tek çağrı, "

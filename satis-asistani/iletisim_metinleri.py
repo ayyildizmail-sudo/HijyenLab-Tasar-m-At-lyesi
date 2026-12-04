@@ -35,19 +35,24 @@ CAGRI_OZEL = {
 }
 CAGRI_OZEL["ajans"] = CAGRI_OZEL["toptanci"]
 # İzinli referanslar (bütün müşterilerden izin alındı). Tanıtım mailinde sektöre göre en fazla 3 isim kullanılır.
+# Kararlar: docs/KATALOG_MUSTERI_KARARLARI.md (Hakan Bey ile tek tek, 4 Aralık 2026)
 REFERANSLAR = {
     "otel": ["Çırağan Palace Kempinski", "Four Seasons", "Hilton", "Mandarin Oriental", "Sheraton", "Swissôtel",
-             "Mövenpick", "Marriott", "DoubleTree by Hilton", "Titanic", "Rixos", "Merit", "Divan", "Barut Hotels"],
+             "Mövenpick", "Marriott", "DoubleTree by Hilton", "Titanic", "Rixos", "Merit", "Divan", "Barut Hotels",
+             "TUI Magic Life"],
     "restoran": ["Sahan", "Novikov", "Lacivert", "Garson Şükrü", "Gürkan Şef", "7 Mehmet", "Tarihi Kazancılar"],
-    "guzellik": ["Zehra Bora"],
-    "kurumsal": ["Akbank", "Türk Telekom", "Vestel", "İstanbul Büyükşehir Belediyesi", "TÜBİTAK BİLGEM", "BOTAŞ",
-                 "DenizBank", "Petrol Ofisi"],
+    "spa": ["Hürrem Sultan Hamamı", "Çırağan Palace Kempinski", "Four Seasons", "Mandarin Oriental", "Swissôtel",
+            "Mövenpick"],
+    # Toptancı ve ajanslar ürünü restoran, otel ve kurumlara satar: her sektörden tanıdık isimler
+    "karma": ["Hilton", "Çırağan Palace Kempinski", "Sahan", "Novikov", "Akbank", "İstanbul Büyükşehir Belediyesi"],
+    "yok": [],   # kuaför ve berber: mail gider, referans adı yazılmaz
 }
 REFERANS_GRUBU = {
     **dict.fromkeys(("otel", "arac_kiralama"), "otel"),
     **dict.fromkeys(("restoran", "kebapci", "balik", "fast_food", "kafe", "pastane", "catering"), "restoran"),
-    **dict.fromkeys(("kuafor", "guzellik", "spa"), "guzellik"),
-    **dict.fromkeys(("toptanci", "ajans"), "kurumsal"),
+    **dict.fromkeys(("guzellik", "spa"), "spa"),
+    "kuafor": "yok",
+    **dict.fromkeys(("toptanci", "ajans"), "karma"),
 }
 TUM_REFERANSLAR = sorted({ad for liste in REFERANSLAR.values() for ad in liste})
 
