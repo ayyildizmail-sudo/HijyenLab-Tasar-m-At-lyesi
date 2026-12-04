@@ -15,7 +15,7 @@ info@hijyenlab.com için yapay zeka destekli satış asistanı:
   - Fiyat paylaşımı kapalıyken rakam
   - Teslim, indirim veya garanti vaadi
   - Başka bir müşterinin adı
-  - `.env` içindeki `YASAK_TERIMLER` (ör. üretim partnerinin adı)
+  - `.env` içindeki `YASAK_TERIMLER` (isteğe bağlı: müşteriye yazılmasını istemediğiniz terimler)
 
   Her bulguyu "gördüm" diye işaretlemeden "Onayla ve gönder" düğmesi açılmaz. Siz metni düzeltirseniz, son metin gönderirken yeniden kontrol edilir.
 - **Rakamları kod hesaplar:** Yapay zeka hiçbir zaman kendi başına fiyat yazmaz. Fiyatlar yalnız `fiyatlar.json` dosyasında durur. Fiyat paylaşımı açıksa teklif tutarını `teklif_hesapla.py` hesaplar, yapay zeka yalnız metni yazar.
@@ -80,7 +80,7 @@ Sonra `.env` dosyasını açıp doldurun:
 | `MAIL_SIFRESI` | Mail sağlayıcınızın **uygulama şifresi** bölümünden alın. Normal şifrenizi yazmayın. |
 | `IMAP_SUNUCU` / `SMTP_SUNUCU` | Sağlayıcınızın ayar sayfasından alın (aşağıdaki tabloya bakın). |
 | `ANTHROPIC_API_KEY` | console.anthropic.com → API Keys |
-| `YASAK_TERIMLER` | Müşteriye asla yazılmaması gereken isimler (ör. üretim partneri), virgülle |
+| `YASAK_TERIMLER` | İsteğe bağlı: müşteriye asla yazılmaması gereken terimler, virgülle |
 | `PANEL_SIFRESI` | Kendiniz belirleyin. |
 
 | Sağlayıcı | IMAP | SMTP |
@@ -126,9 +126,7 @@ Windows'ta Görev Zamanlayıcı ile `python calistir.py otomatik` komutunu saatl
 1. Alan adınızda **SPF, DKIM ve DMARC** kayıtları kurulu olsun. DMARC'a `p=none` ile başlayın. Tanıtım için mümkünse ayrı bir alt alan adı kullanın.
 2. Yeni bir adresten gönderiyorsanız ilk hafta günde 5–10 mail ile "ısındırın" (`GUNLUK_TANITIM_LIMITI`, varsayılan 10).
 3. 6563 sayılı Kanun / İYS ve KVKK aydınlatma metni için mali müşavir veya avukat teyidi alın. Gelen mailler yapay zeka için yurt dışına gönderildiğinden KVKK yurt dışı aktarım şartlarını da teyit ettirin.
-4. `.env` içinde şunlar **zorunludur**; biri eksikse `DENEME_MODU=0` olsa bile hiçbir mail gitmez ve Özet sayfasında kırmızı uyarı çıkar:
-   - `YASAK_TERIMLER` (üretim ortağının adı)
-   - `FIRMA_MERSIS` ve `FIRMA_ADRES` (tanıtım maillerinin alt bilgisinde gönderenin tanıtıcı bilgileri)
+4. Tanıtım maillerinin alt bilgisindeki şirket bilgileri (unvan, MERSİS, vergi dairesi/no, adres) varsayılan olarak doludur; değişirse `.env` içinde `FIRMA_MERSIS`, `FIRMA_VERGI`, `FIRMA_ADRES` ile güncelleyin. Biri boş kalırsa `DENEME_MODU=0` olsa bile hiçbir mail gitmez ve Özet sayfasında kırmızı uyarı çıkar.
 5. Deneme modunda "gönderilmiş gibi" kaydedilenleri sıfırlayın: Özet → **Deneme kayıtlarını sıfırla** (veya `python calistir.py deneme-sifirla`). Böylece o işletmelere ilk tanıtım maili gerçekten gider ve hiç almadıkları bir maile hatırlatma gitmez.
 6. Ondan sonra `DENEME_MODU=0` yapın.
 

@@ -5,8 +5,8 @@ işaretler ve "Onayla ve gönder" ancak kullanıcı her bulguyu "gördüm" diye
 işaretleyince açılır. Sistem talimatındaki yasaklar modelin uyacağı kurallardır;
 bu modül ise garantidir.
 
-Üretici firma adı gibi hassas terimler koda gömülmez; .env veya ayar dosyasından
-YASAK_TERIMLER olarak (virgülle ayrılmış) okunur.
+Müşteriye yazılmasını istemediğiniz ek terimler (isteğe bağlı) .env içinde
+YASAK_TERIMLER olarak (virgülle ayrılmış) verilebilir.
 """
 from __future__ import annotations
 

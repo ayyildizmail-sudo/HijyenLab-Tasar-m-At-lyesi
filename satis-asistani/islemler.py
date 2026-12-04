@@ -405,8 +405,6 @@ def _gelen_kutusunu_isle(ilerleme, klasor: str) -> dict:
 def canli_gonderim_eksikleri() -> list[str]:
     """Gerçek gönderime (DENEME_MODU=0) geçmeden tamamlanması gerekenler. Biri eksikse hiçbir mail gitmez."""
     eksik = []
-    if not gk.yasak_terimler():
-        eksik.append(".env içinde YASAK_TERIMLER boş (üretim ortağının adı yazılmalı; yoksa ad kontrolü çalışmaz)")
     if not (AYAR.firma_mersis or AYAR.firma_vergi) or not AYAR.firma_adres:
         eksik.append(".env içinde FIRMA_MERSIS (ya da FIRMA_VERGI) ve FIRMA_ADRES yazılmalı (ticari ileti alt bilgisi)")
     with vt.baglanti() as con:

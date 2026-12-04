@@ -1,5 +1,5 @@
 ---
-profil_surumu: 2026-12-04b
+profil_surumu: 2026-12-04c
 fiyat_paylasilabilir: hayir
 ---
 
@@ -17,6 +17,7 @@ fiyat_paylasilabilir: hayir
 - Şirket: İKA Kurumsal Tedarik Hizmetleri Ltd. Şti.
 - İletişim: info@hijyenlab.com · 0 (542) 569 98 69 · hijyenlab.com
 - İş: İşletmelere özel logolu, tek tek paketli tek kullanımlık ıslak havlu ve ıslak mendil üretimi ve tedariki.
+- HijyenLab üreticidir: baskı ve paketleme kendi tesisimizde yapılır; ISO belgeleri HijyenLab/İKA adınadır.
 - Slogan: "Masada kalan son şey: logonuz." (ikincil: "İşletmenizin markası, müşterinizin her temasında.")
 
 Bir restoranın masaya koyduğu havlu, bir otelin misafire verdiği mendil, bir kuaförün kullandığı havlu,
@@ -137,7 +138,6 @@ Her tanıtım mailinin tek çağrısı: "Logonuzu gönderin, işletmenize özel 
 Logolu görsel söz verildiği gibi en geç 2 saat içinde hazırlanır (iş günü değil, saat). Sitede de aynı söz yazar.
 
 ## Müşteriye ASLA söylenmeyecekler
-- Üretim partnerinin adı veya yeri
 - Geçmiş özel teklif fiyatları
 - Başka müşterilerin adları (yalnız 'Gerçek baskı örnekleri' bölümündeki izinli referanslar anılabilir)
 - Steril, medikal, antibakteriyel, klinik kullanıma uygun gibi belgelenmemiş iddialar

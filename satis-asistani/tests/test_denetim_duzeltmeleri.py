@@ -329,3 +329,9 @@ def test_referans_gruplari(monkeypatch):
     yz.tanitim_maili_yaz({"ad": "Makas Kuaför", "tur": "kuafor"})
     assert "HİÇBİR müşteri" in gorulen["istem"] and "Hilton" not in gorulen["istem"]
     assert "Türkiye'nin önde gelen kuaför ve güzellik merkezleri" in gorulen["istem"]
+
+
+def test_canli_gonderim_yasak_terim_istemez(monkeypatch):
+    """HijyenLab üreticidir; üretim ortağı adı yoktur, YASAK_TERIMLER isteğe bağlıdır."""
+    monkeypatch.delenv("YASAK_TERIMLER", raising=False)
+    assert islemler.canli_gonderim_eksikleri() == []
