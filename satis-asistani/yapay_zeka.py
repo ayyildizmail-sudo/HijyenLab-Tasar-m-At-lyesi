@@ -213,9 +213,9 @@ def tanitim_maili_yaz(musteri: dict, hatirlatma: bool = False, onceki: str = "")
                      f"tanesini adıyla an: {refs}. (ör. 'Sahan, Novikov ve Garson Şükrü'nün masalarındaki logolu ıslak "
                      "mendil ve havluları biz üretiyoruz.') Listede olmayan isim, rakam ('yüzlerce işletme') veya iddia uydurma. ")
         else:
-            kanit = ("2) KANIT: Tek cümlede ne yaptığımızı söyle (ör. 'Logolu, tek tek paketli ıslak havluları biz "
-                     "üretiyoruz.'). Bu sektörde HİÇBİR müşteri ya da marka adı yazma; rakam ('yüzlerce işletme') veya "
-                     "iddia uydurma. ")
+            kanit = ("2) KANIT: Tek cümlede ne yaptığımızı söyle ve şu ifadeyi kullan: 'Türkiye'nin önde gelen kuaför ve "
+                     "güzellik merkezleri için logolu, tek tek paketli ıslak havlu üretiyoruz.' Bu sektörde HİÇBİR müşteri "
+                     "ya da marka adı yazma; rakam ('yüzlerce işletme') veya başka iddia uydurma. ")
         gorev = (
             "Bu işletmeye ilk kez yazıyoruz. Amaç: maili açan kişi ilk iki satırda 'bu bana yazılmış' desin. "
             "Reklam broşürü gibi değil, işletmeyi tanıyan birinin kısa notu gibi yaz. 50-90 kelime, 3 kısa paragraf:\n"

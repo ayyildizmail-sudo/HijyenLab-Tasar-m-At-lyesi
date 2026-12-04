@@ -33,6 +33,6 @@ Sarıhan Fresh (restoran), Orkun Group (şirketler)
 - **Otel ve araç kiralama:** Çırağan Palace Kempinski, Four Seasons, Hilton, Mandarin Oriental, Sheraton, Swissôtel, Mövenpick, Marriott, DoubleTree by Hilton, Titanic, Rixos, Merit, Divan, Barut Hotels, TUI Magic Life (eklendi)
 - **Restoran grubu:** Sahan, Novikov, Lacivert, Garson Şükrü, Gürkan Şef, 7 Mehmet, Tarihi Kazancılar (Sarıhan Fresh yazılmaz)
 - **Spa ve güzellik merkezleri** (yeni kategori, kuaför yerine): Hürrem Sultan Hamamı (baskı fotoğraflarından), Çırağan Palace Kempinski, Four Seasons, Mandarin Oriental, Swissôtel, Mövenpick. Zehra Bora mail referansından çıkarıldı
-- **Kuaför ve berber:** mail gider, referans adı yazılmaz
+- **Kuaför ve berber:** mail gider, referans adı yazılmaz; yerine "Türkiye'nin önde gelen kuaför ve güzellik merkezleri için ... üretiyoruz" denir. Kuaför sektör sayfası olduğu gibi kalır
 - **Toptancı ve ajans:** Hilton, Çırağan Palace Kempinski, Sahan, Novikov, Akbank, İstanbul Büyükşehir Belediyesi
 - WhatsApp mesajında referans adı yok

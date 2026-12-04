@@ -1,5 +1,5 @@
 ---
-profil_surumu: 2026-12-04a
+profil_surumu: 2026-12-04b
 fiyat_paylasilabilir: hayir
 ---
 
@@ -180,7 +180,7 @@ sonra tek cümlelik kanıt (izinli referanslar), sonra işletmenin adıyla kişi
   - Spa ve güzellik merkezi: Hürrem Sultan Hamamı, Çırağan Palace Kempinski, Four Seasons, Mandarin Oriental,
     Swissôtel, Mövenpick (otellerin spa'ları)
   - Toptancı ve ajans: Hilton, Çırağan Palace Kempinski, Sahan, Novikov, Akbank, İstanbul Büyükşehir Belediyesi
-  - Kuaför ve berber: referans adı yazılmaz
+  - Kuaför ve berber: referans adı yazılmaz; kanıt cümlesi "Türkiye'nin önde gelen kuaför ve güzellik merkezleri için logolu, tek tek paketli ıslak havlu üretiyoruz."
   Listede olmayan isim ve rakam ("yüzlerce işletme") uydurulmaz.
 - Gerçek baskılarda görülen seçenekler anlatılabilir: beyaz zeminde 1–2 renk logo, arka yüzde telefon, web,
   Instagram veya adres; koyu renkli zemin; aynı pakette birden fazla marka (ortak promosyon).

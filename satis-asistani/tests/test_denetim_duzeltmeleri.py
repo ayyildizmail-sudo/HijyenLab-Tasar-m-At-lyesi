@@ -327,4 +327,5 @@ def test_referans_gruplari(monkeypatch):
     gorulen = {}
     monkeypatch.setattr(yz, "_sor", lambda istem, tip, model, effort="": gorulen.setdefault("istem", istem))
     yz.tanitim_maili_yaz({"ad": "Makas Kuaför", "tur": "kuafor"})
-    assert "HİÇBİR müşteri ya da marka adı yazma" in gorulen["istem"] and "Hilton" not in gorulen["istem"]
+    assert "HİÇBİR müşteri" in gorulen["istem"] and "Hilton" not in gorulen["istem"]
+    assert "Türkiye'nin önde gelen kuaför ve güzellik merkezleri" in gorulen["istem"]
