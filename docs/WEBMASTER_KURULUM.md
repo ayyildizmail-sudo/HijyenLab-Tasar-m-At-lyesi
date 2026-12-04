@@ -1,6 +1,10 @@
 Merhaba,
 
-hijyenlab.com hostingimize (cPanel) bir web uygulaması kurmamız gerekiyor. Uygulamanın dosyaları ekteki ZIP'te (HijyenLab_Satis_Asistani_Kurulum.zip). Aşağıda uygulamanın ne olduğunu, sizden neler istediğimizi ve sorabileceğiniz soruların cevaplarını yazdım.
+hijyenlab.com hostingimize (cPanel) bir web uygulaması kurmamız gerekiyor. Uygulamanın dosyaları, mail ekine sığması için 3 parça ZIP olarak ekte:
+  HijyenLab_Satis_Asistani_Kurulum_Parca1_3.zip  -> uygulamanın tüm kodu + çalışması için gereken dosyalar (incelemek için yalnız bu yeterli; testler bu parçayla tek başına geçer)
+  HijyenLab_Satis_Asistani_Kurulum_Parca2_3.zip  -> tanıtım görselleri (1. kısım)
+  HijyenLab_Satis_Asistani_Kurulum_Parca3_3.zip  -> tanıtım görselleri (2. kısım) ve video
+Üçünü de aynı klasöre açın; hepsi aynı hijyenlab-satis-asistani/ klasörünün içine yerleşir, birbirinin üzerine yazmaz. Aşağıda uygulamanın ne olduğunu, sizden neler istediğimizi ve sorabileceğiniz soruların cevaplarını yazdım.
 
 == 1) UYGULAMA NEDİR? ==
 
