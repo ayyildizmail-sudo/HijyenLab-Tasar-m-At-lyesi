@@ -261,6 +261,16 @@ def test_panel_giris_sayfalar_ve_cikis():
 
 def test_env_git_disinda():
     kok = Path(__file__).resolve().parents[1]
+    # Sunucuya ZIP ile kurulumda git deposu yoktur: o zaman .gitignore içeriğine bakılır.
+    try:
+        depo = subprocess.run(["git", "rev-parse", "--is-inside-work-tree"], cwd=kok,
+                              capture_output=True).returncode == 0
+    except FileNotFoundError:
+        depo = False
+    if not depo:
+        satirlar = (kok / ".gitignore").read_text(encoding="utf-8").split()
+        assert ".env" in satirlar, ".env, .gitignore içinde yok!"
+        return
     r = subprocess.run(["git", "check-ignore", "-q", str(kok / ".env")], cwd=kok)
     assert r.returncode == 0, ".env git tarafından yok sayılmıyor!"
 
