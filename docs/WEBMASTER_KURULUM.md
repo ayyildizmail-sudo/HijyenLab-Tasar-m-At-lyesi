@@ -17,7 +17,7 @@ hijyenlab.com hostingimize (cPanel) bir web uygulaması kurmamız gerekiyor. Uyg
 - Python paketleri: satis-asistani/requirements.txt (anthropic, flask, requests, python-dotenv, pydantic, dnspython, pillow, numpy, scipy, pytest).
 - Node.js, PHP, Docker, root yetkisi GEREKMEZ.
 - Ayarlar: satis-asistani/.env dosyası (örnek: .env.example). Şifreler yalnız bu dosyada durur.
-- Disk: kurulum yaklaşık 15 MB + Python paketleri (~250 MB). Bellek: istek başına az; arka planda sürekli çalışan süreç yok (saatlik cron dışında).
+- Disk: kurulum yaklaşık 50 MB + Python paketleri (~250 MB). Bellek: istek başına az; arka planda sürekli çalışan süreç yok (saatlik cron dışında).
 
 Klasör yapısı (ZIP açılınca):
   hijyenlab-satis-asistani/
