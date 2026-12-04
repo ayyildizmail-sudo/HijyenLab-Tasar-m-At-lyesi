@@ -38,6 +38,11 @@ def _gizli_anahtar() -> str:
 
 
 app.secret_key = _gizli_anahtar()
+if os.getenv("PANEL_HTTPS") == "1":   # panel internette (ör. https://panel.hijyenlab.com) yayındaysa
+    from werkzeug.middleware.proxy_fix import ProxyFix
+    app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1, x_host=1)
+    app.config.update(SESSION_COOKIE_SECURE=True, SESSION_COOKIE_HTTPONLY=True, SESSION_COOKIE_SAMESITE="Lax",
+                      PERMANENT_SESSION_LIFETIME=8 * 3600)
 VARSAYILAN_SIFRELER = {"", "degistirin"}
 
 # --- Arka plan işi (müşteri bulma, gelen kutusu vb. uzun sürebilir) -------------
