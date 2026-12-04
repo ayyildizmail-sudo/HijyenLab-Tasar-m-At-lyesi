@@ -155,7 +155,8 @@ def siniflandir(mail: dict, onceki_yazisma: str = "") -> Siniflandirma:
 
 def cevap_yaz(mail: dict, s: Siniflandirma, onceki_yazisma: str = "", hesaplanan_teklif: str = "",
               ek_adi: str = "") -> CevapTaslagi:
-    gorev = "Aşağıdaki gelen maile cevap taslağı yaz.\n"
+    gorev = ("Aşağıdaki gelen maile cevap taslağı yaz. Sıcak, somut ve ilgi çekici ol ama resmiyetten uzaklaşma; "
+             "kalıp cümleler ('bilgilerinize sunarız', 'memnuniyetle') yerine müşterinin işletmesine özgü bir cümle kur.\n")
     if ek_adi:
         gorev += (f"Bu maile ek olarak '{ek_adi}' tanıtım dosyası (PDF) eklenecek. Metinde tek cümleyle ekten söz et "
                   "(ör. 'Ürünlerimizi ve müşterilerimiz için ürettiklerimizi ekteki sayfada görebilirsiniz.'); "
@@ -197,7 +198,7 @@ def tanitim_maili_yaz(musteri: dict, hatirlatma: bool = False, onceki: str = "")
     if hatirlatma:
         gorev = (
             "Bu işletmeye birkaç gün önce aşağıdaki tanıtım mailini gönderdik, cevap gelmedi. "
-            "En fazla 70 kelimelik, baskı yapmayan, kibar bir hatırlatma yaz. İlk mailin tekrarı olmasın; "
+            "En fazla 70 kelimelik, baskı yapmayan, kibar bir hatırlatma yaz; canlı ve somut ama resmi bir dille. İlk mailin tekrarı olmasın; "
             "profilden TEK bir yeni bilgi ver (ör. denemek isteyene her çeşitten baskısız tek koli gönderebilmemiz; bunu "
             "anarsan ÜCRETLİ olduğunu açıkça yaz, ücretsiz numuneyle karıştırma; ya da tekrar siparişte klişe "
             "alınmaması, ürünlerin geri dönüştürülebilir olması veya sezon öncesi hazırlık). Konu satırı önceki konunun başına 'Ynt: ' eklenmiş hali olsun.\n"
@@ -210,24 +211,25 @@ def tanitim_maili_yaz(musteri: dict, hatirlatma: bool = False, onceki: str = "")
             "Bu işletmeye ilk kez yazıyoruz. Amaç: maili açan kişi ilk iki satırda 'bu bana yazılmış' desin. "
             "Reklam broşürü gibi değil, işletmeyi tanıyan birinin kısa notu gibi yaz. 50-90 kelime, 3 kısa paragraf:\n"
             "1) AÇILIŞ: İşletmenin kendi müşterisinin yaşadığı TEK bir anı, işletmenin adıyla anlat ve onu "
-            "logolarına bağla (ör. kebapçı: 'Örnek Kebap'ta yemek biter, hesap ödenir; masada son kalan şey "
-            "çoğu zaman bir mendildir. O mendilin üzerinde sizin logonuz olsa?'; otel: havuz başında misafire "
-            "uzatılan serin havlu; kuaför: tıraştan sonra uzatılan sıcak havlu). 'HijyenLab olarak', 'firmamız', "
+            "logolarına bağla. Canlı ve somut yaz ama resmiyetten uzaklaşma (ör. balıkçı: 'Liman Balık'ta misafir "
+            "son lokmasını alır, hesabı öder ve kalkar. Masada kalan son şey çoğu zaman bir ıslak mendildir; giderken "
+            "cebine giren de odur. O mendilin üzerinde Liman Balık yazsa, misafir sizi evine kadar götürür.'; otel: havuz "
+            "başında misafire uzatılan serin havlu; kuaför: tıraştan sonra uzatılan sıcak havlu). 'HijyenLab olarak', 'firmamız', "
             "'sizlere', 'merhaba, ben…' ile AÇMA; bizden değil, onların müşterisinden başla.\n"
             "2) KANIT: Tek cümlede ne yaptığımızı söyle ve şu izinli referanslardan bu sektöre en uygun 2-3 tanesini "
-            f"adıyla an: {refs}. (ör. 'Çırağan Palace, Four Seasons ve Hilton'ın logolu ıslak havlularını biz "
-            "üretiyoruz.') Listede olmayan isim, rakam ('yüzlerce işletme') veya iddia uydurma. Kumaştan söz "
+            f"adıyla an: {refs}. (ör. 'Sahan, Novikov ve Garson Şükrü'nün masalarındaki logolu ıslak mendil ve "
+            "havluları biz üretiyoruz.') Listede olmayan isim, rakam ('yüzlerce işletme') veya iddia uydurma. Kumaştan söz "
             "edeceksen en fazla yarım cümle: 'kağıt peçete değil, kumaş gibi yumuşak'.\n"
             "3) ÇAĞRI: Profildeki çağrıyı işletmenin adıyla kişiselleştir (ör. 'Logonuzu bu maile yanıt olarak "
-            "gönderin; Örnek Kebap logolu paketin görselini en geç 2 saat içinde ücretsiz hazırlayıp size gönderelim.'). Tek çağrı, "
+            "gönderin; Liman Balık logolu paketin görselini en geç 2 saat içinde, ücretsiz hazırlayıp gönderelim.'). Tek çağrı, "
             "fiyat yok, en az sipariş adedi yok, numune teklifi yok, teslim sözü yok, ürün listesi yok (gerekirse tek ürün adı).\n"
             "Yetkilinin adını bilmiyorsak 'Merhaba,' ile başla, isim uydurma. "
             "Zincirse kanıt cümlesinden sonra bütün şubelere aynı tasarımla tedarik edebileceğimizi yarım cümleyle ekle. "
             "Toptancı veya reklam/promosyon ajansıysa açılışta onların müşterisinin anını anlat, ürünü kendi "
             "müşterilerine sunabilecekleri markalı bir ürün olarak sun, tasarım ve üretimin bizde olduğunu söyle, "
             "çağrıyı profildeki toptancı/ajans çağrısıyla yap; bayi fiyatı veya iskonto sözü verme. "
-            "Konu satırı 3-7 kelime, işletme adını içersin ve merak uyandırsın (ör. 'Örnek Kebap masasında son "
-            "kalan şey', 'Mavi Koy havuz başında bir havlu'); büyük harf, ünlem, 'reklam', 'fırsat', 'ücretsiz', "
+            "Konu satırı 3-8 kelime, işletme adını içersin ve merak uyandırsın; soru da olabilir (ör. 'Liman Balık'ta "
+            "hesaptan sonra masada ne kalıyor?', 'Mavi Koy havuz başında bir havlu'); büyük harf, ünlem, 'reklam', 'fırsat', 'ücretsiz', "
             "'teklif' gibi spam kelimeleri konu satırında kullanma.\n"
         )
     return _sor(f"{gorev}\n<isletme>\n{isletme}\n</isletme>", TanitimMaili, AYAR.model_yazim, effort="medium")

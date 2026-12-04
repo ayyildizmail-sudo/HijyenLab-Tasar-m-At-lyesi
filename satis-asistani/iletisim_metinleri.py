@@ -9,9 +9,9 @@ from __future__ import annotations
 import re
 from urllib.parse import quote
 
-IMZA = "Hakan Ayyıldız · Satış · HijyenLab\nhijyenlab.com"
+IMZA = "HijyenLab · hijyenlab.com"
 CIKIS = "Bu tür mesaj almak istemezseniz \"ret\" yazmanız yeterli."   # ticari iletide ret hakkı
-CAGRI = "Logonuzu buraya gönderirseniz ürününüzün logolu görselini en geç 2 saat içinde ücretsiz hazırlayıp size iletelim."
+CAGRI = "Logonuzu buraya gönderin; logolu paketin görselini en geç 2 saat içinde ücretsiz hazırlayıp buradan iletelim."
 
 # Sektöre göre tek cümlelik kullanım anı (firma profilindeki anlatım)
 SEKTOR_CUMLESI = {
@@ -31,8 +31,7 @@ SEKTOR_CUMLESI = {
     "ajans": "müşterilerinize sunabileceğiniz, onların logosunu taşıyan tek tek paketli ıslak havlu ve mendil",
 }
 CAGRI_OZEL = {
-    "toptanci": "Bir müşterinizin logosunu buraya gönderirseniz örnek görseli en geç 2 saat içinde ücretsiz hazırlayıp size iletelim; "
-                "tasarım, üretim ve sevkiyatı biz yapıyoruz.",
+    "toptanci": "Bir müşterinizin logosunu buraya gönderin; örnek görseli en geç 2 saat içinde ücretsiz hazırlayıp buradan iletelim.",
 }
 CAGRI_OZEL["ajans"] = CAGRI_OZEL["toptanci"]
 # İzinli referanslar (bütün müşterilerden izin alındı). Tanıtım mailinde sektöre göre en fazla 3 isim kullanılır.
@@ -60,13 +59,39 @@ def referanslar(tur: str | None) -> list[str]:
 VARSAYILAN = "müşterilerinize sunulan, logonuzu taşıyan tek tek paketli ıslak havlu ve mendil"
 
 
+# WhatsApp açılışı: işletmenin müşterisinin yaşadığı an ({ad} = işletme adı)
+SEKTOR_ANI = {
+    "kebapci": "Kebabın ardından masaya bırakılan ıslak mendil, misafirin sizden götürdüğü son şey.",
+    "restoran": "Yemeğin ardından masaya bırakılan ıslak mendil, misafirin sizden götürdüğü son şey.",
+    "balik": "Balığın ardından masaya bırakılan ıslak mendil, misafirin sizden götürdüğü son şey.",
+    "fast_food": "Her paket servisin içinden çıkan ıslak mendil, müşterinin elinde kalan son şey.",
+    "kafe": "Kahvenin yanında sunulan ıslak havlu, misafirin masada en son dokunduğu şey.",
+    "pastane": "Tatlının yanında uzatılan ıslak mendil, misafirin masada en son dokunduğu şey.",
+    "otel": "Havuz başında uzatılan serin havlu, misafirin tatilden aklında kalan küçük ayrıntılardan biri.",
+    "kuafor": "Tıraştan sonra uzatılan sıcak havlu, müşterinin koltuktan kalkmadan önceki son anı.",
+    "guzellik": "Bakımın sonunda uzatılan sıcak havlu, müşterinin salonunuzdan aklında kalan son an.",
+    "spa": "Bakımın sonunda uzatılan sıcak havlu, misafirin aklında kalan son an.",
+    "catering": "Etkinlik masasındaki ıslak mendil, davetlinin eve götürdüğü küçük bir hatıra.",
+    "arac_kiralama": "Araçta misafire uzatılan ıslak mendil, yolculuğun ilk ikramı.",
+    "toptanci": "Restoran ve otel müşterilerinizin masasına kendi logolarıyla giden ıslak havlu ve mendil, sizin de satabileceğiniz bir ürün.",
+    "ajans": "Müşterilerinizin logosuyla masaya giden ıslak havlu ve mendil, her gün görülen bir promosyon ürünü.",
+}
+VARSAYILAN_AN = "Masaya bırakılan ıslak mendil, müşterinin sizden götürdüğü son şey."
+
+
 def whatsapp_metni(musteri: dict) -> str:
     ad = (musteri.get("ad") or "").strip()
-    cumle = SEKTOR_CUMLESI.get(musteri.get("tur") or "", VARSAYILAN)
-    selam = f"Merhaba, {ad} için yazıyorum." if ad else "Merhaba,"
-    return (f"{selam} HijyenLab olarak {cumle} üretiyoruz. "
-            "Kağıt peçete değil: kumaş gibi yumuşak, tek tek paketli.\n\n"
-            f"{CAGRI_OZEL.get(musteri.get('tur') or '', CAGRI)}\n\n{IMZA}\n\n{CIKIS}")
+    tur = musteri.get("tur") or ""
+    selam = (f"Merhaba, {ad} için yazıyorum; ben HijyenLab'dan Hakan Ayyıldız." if ad
+             else "Merhaba, ben HijyenLab'dan Hakan Ayyıldız.")
+    if tur in CAGRI_OZEL:
+        govde = (f"{SEKTOR_ANI[tur]} Tasarımı ve logolu görseli biz hazırlıyoruz, üretip sevk ediyoruz: tek tek paketli, "
+                 "kağıt peçete değil, kumaş gibi yumuşak.")
+    else:
+        sahip = f"{ad} logosu" if ad else "sizin logonuz"
+        govde = (f"{SEKTOR_ANI.get(tur, VARSAYILAN_AN)} Üzerinde {sahip} olsun istiyoruz: tek tek paketli, "
+                 "kağıt peçete değil, kumaş gibi yumuşak.")
+    return f"{selam}\n\n{govde}\n\n{CAGRI_OZEL.get(tur, CAGRI)}\n\n{IMZA}\n{CIKIS}"
 
 
 def telefon_notu(musteri: dict) -> str:

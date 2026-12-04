@@ -606,16 +606,20 @@ def teklif_olustur(firma: str, eposta_adresi: str, teslim_yeri: str, secenekler:
         return tid
 
 
+def teklif_konusu(t) -> str:
+    return f"{t['firma']} için logolu ürün teklifiniz ({t['teklif_no']})"
+
+
 def teklif_mail_metni(t) -> tuple[str, str]:
     """Teklif maili: rakam içermez (rakamlar ekteki görselde, kodla hesaplanmış olarak durur)."""
     hitap = f"Merhaba {t['kisi']}," if t["kisi"] else "Merhaba,"
-    konu = f"HijyenLab fiyat teklifi · {t['firma']} ({t['teklif_no']})"
     metin = (f"{hitap}\n\n"
-             "Talebiniz için hazırladığımız fiyat teklifini, logonuzla ürün görseliyle birlikte ekte bulabilirsiniz.\n\n"
+             "Logonuzla hazırladığımız ürün görseli ve fiyat teklifi ekte; paketin masanızda nasıl duracağını "
+             "görselde görebilirsiniz.\n\n"
              f"Teklifimiz {_tr_tarih(t['gecerlilik'])} tarihine kadar geçerlidir. Onaylamak ya da adet, zemin rengi "
-             "veya ürün değişikliği istemek için bu maile cevap vermeniz yeterli.\n\n"
-             "Kumaşı elinizde görmek isterseniz ücretsiz numune de gönderebiliriz, kargo bizden.\n\n" + IMZA)
-    return konu, metin
+             "veya ürünü değiştirmek için bu maile yanıt vermeniz yeterli; isteğinize göre yeni görseli hazırlarız.\n\n"
+             "Kumaşı elinizde görmek isterseniz ücretsiz numune de gönderelim, kargo bizden.\n\n" + IMZA)
+    return teklif_konusu(t), metin
 
 
 def teklif_taslagi_olustur(teklif_id: int) -> int:
@@ -641,14 +645,13 @@ def teklif_taslagi_olustur(teklif_id: int) -> int:
 def teklif_takip_metni(t) -> tuple[str, str]:
     hitap = f"Merhaba {t['kisi']}," if t["kisi"] else "Merhaba,"
     gonderim = _tr_tarih((t["gonderim"] or t["tarih"])[:10])
-    konu = f"Ynt: HijyenLab fiyat teklifi · {t['firma']} ({t['teklif_no']})"
     metin = (f"{hitap}\n\n"
-             f"{gonderim} tarihinde gönderdiğimiz {t['teklif_no']} numaralı fiyat teklifimizi inceleme fırsatınız "
-             f"oldu mu? Teklifimiz {_tr_tarih(t['gecerlilik'])} tarihine kadar geçerli.\n\n"
-             "Adet, zemin rengi ya da ürün konusunda değiştirmek istediğiniz bir şey varsa yazmanız yeterli; "
-             "görseli ve teklifi yeniden hazırlarız. Kumaşı denemek isterseniz ücretsiz numune de gönderebiliriz.\n\n"
+             f"{gonderim} tarihinde gönderdiğimiz {t['teklif_no']} numaralı teklifi inceleme fırsatınız oldu mu? "
+             f"Teklifimiz {_tr_tarih(t['gecerlilik'])} tarihine kadar geçerli.\n\n"
+             "Belki farklı bir zemin rengi ya da başka bir ölçü aklınızdadır; yazmanız yeterli, görseli ve teklifi "
+             "buna göre yeniden hazırlarız. Kumaşı denemek isterseniz numune de ücretsiz, kargo bizden.\n\n"
              + IMZA)
-    return konu, metin
+    return "Ynt: " + teklif_konusu(t), metin
 
 
 def teklif_takip_taslaklari_olustur(gun: int | None = None, ilerleme=print) -> int:
