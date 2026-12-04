@@ -35,7 +35,7 @@ class Ayarlar:
     tanitim_klasoru: str = os.getenv("TANITIM_KLASORU") or str(Path(__file__).resolve().parents[1] / "tanitim")
     # Ticari ileti alt bilgisinde gönderenin tanıtıcı bilgileri (6563 / Yönetmelik)
     # (vergi levhasından: İKA Kurumsal Tedarik Hizmetleri Limited Şirketi)
-    firma_mersis: str = os.getenv("FIRMA_MERSIS", "")
+    firma_mersis: str = os.getenv("FIRMA_MERSIS", "0470133161800001")   # şirket kaşesinden
     firma_vergi: str = os.getenv("FIRMA_VERGI", "Zincirlikuyu V.D. 4701331618")
     firma_adres: str = os.getenv("FIRMA_ADRES", "Esentepe Mah. Talat Paşa Cad. No: 5 İç Kapı No: 6 Şişli / İstanbul")
     panel_sifresi: str = os.getenv("PANEL_SIFRESI", "")
