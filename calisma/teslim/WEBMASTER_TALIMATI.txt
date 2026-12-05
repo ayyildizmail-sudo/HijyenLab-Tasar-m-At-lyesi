@@ -1,7 +1,9 @@
 HijyenLab · Ana sayfa yenileme · WEBMASTER TALİMATI (kısa)
 ==========================================================
-Ana sayfa için 3 adım + SEO için 2 adım. Ana sayfada görsel yüklemek, form kurmak, Tag Manager ayarı GEREKMEZ.
-(Yeni sayfalar ve blog ayrı bir pakettir; onay verilince 6. adım uygulanacak.)
+Ana sayfa için 3 adım + SEO için 2 adım + yeni sayfalar (6) + blog (7). Ana sayfada görsel yüklemek, form kurmak,
+Tag Manager ayarı GEREKMEZ.
+ÖNEMLİ: Ana sayfa dosyaları artık yeni sayfalara ve bloga bağlantı veriyor (ürün kartları ve alt menü).
+6. ve 7. adımları ana sayfayla AYNI GÜN yapın; yoksa bu bağlantılar boş sayfaya gider.
 
 1) TEK BAŞLIK KODU (bir kez, bütün site)
    WPCode eklentisi (yoksa kurun: Eklentiler → Yeni ekle → "WPCode") → Kod Parçacıkları → Yeni ekle →
@@ -47,7 +49,7 @@ Ana sayfa için 3 adım + SEO için 2 adım. Ana sayfada görsel yüklemek, form
    Kontrol: Tarayıcıda örn. hijyenlab.com/en/ → sağ tık → Sayfa kaynağını görüntüle → "canonical" arayın →
    https://www.hijyenlab.com/en/ yazmalı. Aynı yerde 10 dilin "hreflang" satırı görünmeli.
 
-6) YENİ SAYFALAR (Oshibori, ısıtıcı, sıcak-soğuk) · YALNIZCA ONAY GELİNCE
+6) YENİ SAYFALAR (Oshibori, ısıtıcı, sıcak-soğuk) · HijyenLab_Yeni_Sayfalar.zip
    a) Görseller: HijyenLab_Yeni_Sayfalar.zip içindeki gorseller/ klasöründeki 37 dosyayı (video dahil) FTP veya
       dosya yöneticisiyle /wp-content/uploads/hijyenlab-yeni-sayfalar/ klasörüne yükleyin. Klasörü siz oluşturun.
       Ortam Kütüphanesi'ne YÜKLEMEYİN (adlar ve yollar değişir, görseller kırılır).
@@ -56,6 +58,19 @@ Ana sayfa için 3 adım + SEO için 2 adım. Ana sayfada görsel yüklemek, form
       seo-basliklar-ve-adresler.txt → Elementor → tek "HTML" bileşeni → ilgili dosyanın TAMAMINI yapıştırın
       (ör. tr/hijyenlab-oshibori-tr.html) → Sayfa düzeni: Elementor Tam Genişlik → Yayınla.
    c) WPML'de her sayfayı Türkçesinin çevirisi olarak bağlayın (dil değiştirici doğru sayfaya gitsin).
+
+7) BLOG (yalnızca Türkçe, 10 yazı + blog ana sayfası) · HijyenLab_Blog.zip
+   a) Görseller: zip içindeki gorseller/ klasöründeki 16 dosyayı FTP veya dosya yöneticisiyle
+      /wp-content/uploads/hijyenlab-blog/ klasörüne yükleyin. Klasörü siz oluşturun. Ortam Kütüphanesi'ne YÜKLEMEYİN.
+      Kontrol: https://www.hijyenlab.com/wp-content/uploads/hijyenlab-blog/blog-rulo-cift.webp açılmalı.
+   b) Önce "Blog" adlı bir SAYFA açın, adresi /blog/ olsun → Elementor → tek "HTML" bileşeni →
+      00-blog-ana-sayfa.html dosyasının TAMAMINI yapıştırın → Sayfa düzeni: Elementor Tam Genişlik → Yayınla.
+   c) 10 yazının her biri için yeni bir SAYFA açın (yazı/post değil) → "Üst sayfa" olarak Blog'u seçin ve kalıcı
+      bağlantıyı seo-basliklar-ve-adresler.txt'deki adrese göre ayarlayın (ör. /blog/oshibori-nedir/) →
+      Elementor → tek "HTML" bileşeni → ilgili dosyanın TAMAMINI yapıştırın (ör. 02-oshibori-nedir.html) →
+      Elementor Tam Genişlik → Yoast başlığı ve açıklaması aynı dosyadan → Yayınla.
+      Not: Yazının başlığı (H1) HTML'in içinde var; tema sayfa başlığını ayrıca gösteriyorsa "Başlığı gizle" seçin.
+   d) Kontrol: hijyenlab.com/blog/ açılmalı, 10 kart görünmeli, her kart kendi yazısına gitmeli.
 
 BİTTİ. Kontrol: ana sayfayı gizli pencerede açın → altta çerez şeridi çıkmalı; "Kabul et" deyince kaybolmalı.
 

@@ -1,0 +1,57 @@
+HijyenLab · Blog: adres, Google başlığı ve açıklaması (yalnızca Türkçe)
+Nereye: WordPress sayfa adresi (kalıcı bağlantı) + Yoast SEO başlığı ve meta açıklama
+
+00  Adres:     /blog/
+    Dosya:     00-blog-ana-sayfa.html
+    Başlık:    Blog · Islak Havlu, Oshibori ve Sıcak Havlu Rehberi | HijyenLab
+    Açıklama:  Rulo ıslak havlu, Oshibori, sıcak havlu servisi, ölçüler, kokular ve logolu sipariş hakkında merak edilenler. HijyenLab blog.
+
+01  Adres:     /blog/rulo-islak-havlu-nedir/
+    Dosya:     01-rulo-islak-havlu-nedir.html
+    Başlık:    Rulo Islak Havlu Nedir? Islak Mendilden Farkı | HijyenLab
+    Açıklama:  Rulo ıslak havlu nedir, ıslak mendilden farkı ne? Ölçüler, sıcak ve soğuk servis, logolu baskı ve koku seçenekleri tek yazıda.
+
+02  Adres:     /blog/oshibori-nedir/
+    Dosya:     02-oshibori-nedir.html
+    Başlık:    Oshibori Nedir? Pamuklu Sıcak Havlu Rehberi | HijyenLab
+    Açıklama:  Oshibori nedir, ıslak havludan farkı ne, nasıl ısıtılır? %100 pamuklu sıcak havlunun kullanımı ve kimler için uygun olduğu.
+
+03  Adres:     /blog/sicak-havlu-servisi-nasil-kurulur/
+    Dosya:     03-sicak-havlu-servisi-nasil-kurulur.html
+    Başlık:    Restoranda Sıcak Havlu Servisi Nasıl Kurulur? | HijyenLab
+    Açıklama:  Restoranınızda sıcak havlu servisini üç adımda kurun: doğru ürün, ıslak havlu ısıtıcısı ve servis anı. İpuçları ve soğuk havlu önerisi.
+
+04  Adres:     /blog/islak-mendil-islak-havlu-olculeri/
+    Dosya:     04-islak-mendil-islak-havlu-olculeri.html
+    Başlık:    Islak Mendil ve Islak Havlu Ölçüleri Rehberi | HijyenLab
+    Açıklama:  Rulo, katlı ıslak havlu, ıslak mendil ve Oshibori ölçüleri: paket ölçüsü ile açık ölçü farkı, hangi ölçü nereye uygun, tablo ile.
+
+05  Adres:     /blog/logolu-islak-mendil-logo-dosyasi/
+    Dosya:     05-logolu-islak-mendil-logo-dosyasi.html
+    Başlık:    Logolu Islak Mendil İçin Logo Dosyası Hazırlama | HijyenLab
+    Açıklama:  Logolu ıslak mendil siparişinde logo dosyası nasıl olmalı? Vektör dosya, çözünürlük, Pantone ve yerleşim için kısa kontrol listesi.
+
+06  Adres:     /blog/logolu-islak-havlu-siparis-fiyat-sure/
+    Dosya:     06-logolu-islak-havlu-siparis-fiyat-sure.html
+    Başlık:    Logolu Islak Havlu: En Az Sipariş, Fiyat ve Süre | HijyenLab
+    Açıklama:  Logolu ıslak havluda en az sipariş adedi, fiyatı etkileyen etkenler ve üretim süresi. Teklif karşılaştırma listesi ve adet hesabı örneği.
+
+07  Adres:     /blog/ifra-nedir-islak-havlu-kokulari/
+    Dosya:     07-ifra-nedir-islak-havlu-kokulari.html
+    Başlık:    IFRA Nedir? Islak Havlu Kokuları ve Güvenlik | HijyenLab
+    Açıklama:  IFRA nedir, IFRA uyumlu koku ne anlama gelir? Islak havlu koku seçenekleri, MSDS belgesi ve işletmeniz için koku seçme ipuçları.
+
+08  Adres:     /blog/otel-restoran-islak-havlu-secimi/
+    Dosya:     08-otel-restoran-islak-havlu-secimi.html
+    Başlık:    Otel ve Restoran İçin Islak Havlu Nasıl Seçilir? | HijyenLab
+    Açıklama:  Otel ve restoranınız için doğru ıslak havlu: ürün, ölçü, koku, sıcak ya da soğuk servis ve ısıtıcı seçimi için adım adım rehber.
+
+09  Adres:     /blog/kolonyali-mendil-mi-kokulu-islak-havlu-mu/
+    Dosya:     09-kolonyali-mendil-mi-kokulu-islak-havlu-mu.html
+    Başlık:    Kokulu Islak Havlu mu, Kolonyalı Mendil mi? | HijyenLab
+    Açıklama:  Kokulu ıslak havlu ile kolonyalı mendil arasındaki farklar: içerik, kullanım, sıcak servis ve koku seçenekleri.
+
+10  Adres:     /blog/sicak-havlu-mu-soguk-havlu-mu/
+    Dosya:     10-sicak-havlu-mu-soguk-havlu-mu.html
+    Başlık:    Sıcak Havlu mu Soğuk Havlu mu? Mevsime Göre Servis | HijyenLab
+    Açıklama:  Sıcak havlu mu soğuk havlu mu? Mevsime göre karşılama önerileri, ısıtıcı ve buzdolabı sıcaklıkları, uygun ürünler ve stok planlama.
