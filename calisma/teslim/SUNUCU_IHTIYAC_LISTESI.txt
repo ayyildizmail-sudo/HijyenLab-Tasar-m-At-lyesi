@@ -1,0 +1,69 @@
+HijyenLab · SUNUCU İHTİYAÇ LİSTESİ (webmaster / sunucu yöneticisi için)
+=====================================================================
+İki iş var: A) Tasarım Atölyesi'ni kendi sunucumuzda tam çalışır açmak, B) İletişim formunun e-postaya da gitmesi.
+Şu anki durum: Atölye GitHub'daki deneme sürümünden gösteriliyor. Fiyat hesaplanıyor ama talep kaydı ve e-posta
+kapalı ("Yerel önizleme hazır. Gönderim yapılmadı." yazıyor). İletişim formu yalnızca WhatsApp'ı açıyor.
+
+
+A) TASARIM ATÖLYESİ
+-------------------
+Uygulamanın yapısı
+- Cloudflare Workers üzerinde çalışan bir web uygulaması (Vite + React 19, "vinext" katmanı).
+- Veritabanı: Cloudflare D1 (SQLite). Şema ve migration'lar Drizzle ile (drizzle/0000–0003).
+- Node 24 (en az 22.13) ve npm 11 ile derlenir: npm ci → npm run test:server → npm run build.
+- Kaynak kod: bu GitHub deposunda (main = V89, canli-onyuz-kurtarma dalı = canlıdaki ön yüz).
+
+Önerilen kurulum: ALT ALAN ADI
+- Adres: tasarim.hijyenlab.com (önce test için test-tasarim.hijyenlab.com).
+- Neden: Ana WordPress sitesine dokunulmaz, ayrı açılır, ayrı geri alınır. iPhone Safari'de iframe içinde
+  kayıt (taslak) sorunu yaşanmaz.
+- Ana sitedeki atölye bölümü ve düğmeler bu adrese bağlanır (adres hazır olunca biz değiştiririz).
+
+Gerekenler
+ 1. Cloudflare hesabı (ücretsiz plan başlangıç için yeter; trafik artarsa Workers Paid ~5 $/ay).
+ 2. hijyenlab.com DNS'inde tasarim alt alanı için kayıt (Cloudflare'e yönlendirme). DNS değişikliğini
+    şirket sahibi onaylar.
+ 3. Bir D1 veritabanı ("hijyenlab-atolye") ve migration'ların çalıştırılması.
+ 4. Ortam değişkenleri:
+      LEAD_COLLECTION_ENABLED=true      (talepler kaydedilsin)
+      ANALYTICS_ENABLED=true            (isteğe bağlı)
+      LEAD_RETENTION_DAYS=365           (KVKK: talepleri ne kadar saklayacağımız; şirket karar verir)
+      ANALYTICS_RETENTION_DAYS=90
+      ADMIN_USER_IDS=...                (yönetim paneline girecek kişiler)
+      LOGO_VISION_API_KEY=...           (yalnızca V91 logo tanıma özelliği kullanılacaksa)
+ 5. Döviz kuru: Oshibori fiyatı dolar üzerinden TCMB kuruyla hesaplanıyor. Sunucunun
+    https://www.tcmb.gov.tr/kurlar/today.xml adresine erişebilmesi gerekir (günde bir kez okunur, önbelleğe alınır).
+ 6. E-posta: Yeni talep geldiğinde info@hijyenlab.com'a bildirim. Cloudflare'de bir e-posta gönderme
+    servisi gerekir (ör. Resend, Postmark veya Mailgun; hepsinin ücretsiz başlangıç kotası var).
+    Gönderen adresi için hijyenlab.com'a SPF ve DKIM kaydı eklenmeli.
+
+Yayından önce düzeltilmesi gereken bilinen hatalar (yazılım tarafı, bizim işimiz)
+ - Veritabanı kısıtı: drizzle/0003 yalnızca 3 ürünü kabul ediyor; 30×30, 30×35, mendil ve Oshibori talepleri
+   reddediliyor. Yeni bir migration ile 7 ürün açılacak.
+ - İki sekmede aynı anda tasarım yapılırsa ilk taslak kayboluyor.
+ - Testlerin Node 24 ile tekrar çalıştırılması (renk sayısı = klişe bedeli testleri).
+
+Kabul kontrolü
+ - tasarim.hijyenlab.com açılıyor, logo yükleniyor, fiyat görünüyor.
+ - Teklif gönderilince yönetim panelinde talep görünüyor ve info@hijyenlab.com'a e-posta geliyor.
+ - 7 ürünün hepsinde talep kaydı başarılı.
+ - Gerçek iPhone (Safari) ve Android (Chrome) telefonda deneme yapıldı.
+
+
+B) İLETİŞİM FORMU E-POSTASI
+---------------------------
+Hedef: Ziyaretçi formu doldurunca talep info@hijyenlab.com'a e-posta olarak gelsin; WhatsApp seçeneği de kalsın.
+
+Gerekenler (WordPress tarafında, sunucu kurmadan)
+ 1. "WP Mail SMTP" eklentisi kurulup şirket e-posta hesabıyla (info@hijyenlab.com) bağlanmalı.
+    Test e-postası gelmeli. (Bu yapılmazsa WordPress e-postaları spam'e düşer ya da hiç gitmez.)
+ 2. WPCode → Yeni ekle → tür: PHP → "Her yerde çalıştır": hijyenlab-form-eposta.php dosyasını yapıştırın
+    (dosya pakette hazır; ana sayfadaki form bu adrese zaten gönderiyor). Formu alan küçük bir adres açar: /wp-json/hijyenlab/v1/talep
+    - Spam koruması: gizli tuzak alanı ve aynı IP'den dakikada en fazla 3 gönderim.
+    - Kişisel veri veritabanına yazılmaz, yalnızca e-posta gönderilir.
+ 3. hijyenlab.com alan adına SPF ve DKIM kayıtları (e-posta sağlayıcısının verdiği değerler).
+
+Kabul kontrolü
+ - Ana sayfadaki formdan deneme gönderimi → info@hijyenlab.com'a 1 dakika içinde e-posta.
+ - Gizli pencerede 4 kez üst üste gönderim → 4.'sü reddedilir.
+ - WhatsApp düğmesi eskisi gibi çalışır.

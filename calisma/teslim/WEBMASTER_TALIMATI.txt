@@ -1,13 +1,15 @@
 HijyenLab · Ana sayfa yenileme · WEBMASTER TALİMATI (kısa)
 ==========================================================
-Toplam iş: 3 adım. Görsel yüklemek, form kurmak, sayfa açmak, Tag Manager ayarı GEREKMEZ.
+Ana sayfa için 3 adım + SEO için 2 adım. Ana sayfada görsel yüklemek, form kurmak, Tag Manager ayarı GEREKMEZ.
+(Yeni sayfalar ve blog ayrı bir pakettir; onay verilince 6. adım uygulanacak.)
 
 1) TEK BAŞLIK KODU (bir kez, bütün site)
    WPCode eklentisi (yoksa kurun: Eklentiler → Yeni ekle → "WPCode") → Kod Parçacıkları → Yeni ekle →
    "Kendi kodunu ekle" → tür: HTML → konum: "Site Geneli Başlık" → hijyenlab-baslik-kodu.html dosyasının
    TAMAMINI yapıştırın → Etkin → Kaydet.
    (Çerez izni, Google Analytics'in eksik dillerde de çalışması, Google şirket bilgisi ve sayfa başlıkları bununla
-   tamamlanır. Sitede başka bir çerez eklentisi varsa kapatın.)
+   tamamlanır. Çerez şeridi artık ana sayfa dışındaki BÜTÜN sayfalarda da kendiliğinden çıkar.
+   Sitede başka bir çerez eklentisi varsa kapatın. Eski başlık kodu kuruluysa yenisiyle DEĞİŞTİRİN.)
 
 2) ANA SAYFALAR (her dil için bir kez)
    Her dilin ana sayfasını Elementor ile açın → eski içeriği silin → tek bir "HTML" bileşeni ekleyin →
@@ -28,11 +30,38 @@ Toplam iş: 3 adım. Görsel yüklemek, form kurmak, sayfa açmak, Tag Manager a
    Bu iki dil sitede henüz kurulu değil. WPML → Diller → "Dil ekle/kaldır" → Ελληνικά ve Български işaretleyin →
    Kaydet. Sonra her biri için ana sayfanın çevirisini oluşturup 2. adımdaki dosyayı yapıştırın.
 
+4) GOOGLE VE PAYLAŞIM BİLGİLERİ (Yoast SEO, her dilin ana sayfası)
+   Her dilin ana sayfasında: Düzenle → Yoast SEO kutusu →
+   a) "SEO başlığı" ve "Meta açıklama": hijyenlab-seo-basliklar.txt dosyasındaki o dilin satırlarını yapıştırın.
+   b) "Sosyal" (Facebook / X) sekmesi: başlık ve açıklama aynı; görsel olarak hijyenlab-paylasim-1200x630.jpg
+      dosyasını yükleyin. Eski "KISA BİR SÜRE İÇİN KARGO ÜCRETSİZ!" açıklaması HER YERDEN silinmeli
+      (Yoast → Ayarlar → Site temsili ve Sosyal ayarlarına da bakın).
+   c) Yoast → Ayarlar → Site temsili → Diğer profiller: Instagram https://www.instagram.com/hijyenlab/,
+      X https://x.com/hijyenlab, LinkedIn şirket sayfası adresi (açılınca).
+
+5) YABANCI DİLLERDE CANONICAL HATASI (önemli, Google sıralamasını etkiliyor)
+   Şu an /en/ /de/ /fr/ /es/ /ru/ /ro/ /ar/ ana sayfalarının hepsi Google'a "asıl sayfam Türkçe ana sayfa" diyor
+   (<link rel="canonical" href="https://www.hijyenlab.com/">). Bu yüzden yabancı diller Google'da çıkmıyor.
+   Düzeltme: Her yabancı ana sayfada Yoast SEO → Gelişmiş → "Kurallı URL (canonical)" alanını BOŞ bırakın
+   (içinde hijyenlab.com/ yazıyorsa silin) → Güncelle. WPML → Ayarlar → "SEO seçenekleri"nde hreflang açık olsun.
+   Kontrol: Tarayıcıda örn. hijyenlab.com/en/ → sağ tık → Sayfa kaynağını görüntüle → "canonical" arayın →
+   https://www.hijyenlab.com/en/ yazmalı. Aynı yerde 10 dilin "hreflang" satırı görünmeli.
+
+6) YENİ SAYFALAR (Oshibori, ısıtıcı, sıcak-soğuk) · YALNIZCA ONAY GELİNCE
+   a) Görseller: HijyenLab_Yeni_Sayfalar.zip içindeki gorseller/ klasöründeki 37 dosyayı (video dahil) FTP veya
+      dosya yöneticisiyle /wp-content/uploads/hijyenlab-yeni-sayfalar/ klasörüne yükleyin. Klasörü siz oluşturun.
+      Ortam Kütüphanesi'ne YÜKLEMEYİN (adlar ve yollar değişir, görseller kırılır).
+      Kontrol: https://www.hijyenlab.com/wp-content/uploads/hijyenlab-yeni-sayfalar/oshibori-tabak-yesil-cay.webp açılmalı.
+   b) Her dil için yeni sayfa açın → adres (kalıcı bağlantı), Yoast başlığı ve açıklaması:
+      seo-basliklar-ve-adresler.txt → Elementor → tek "HTML" bileşeni → ilgili dosyanın TAMAMINI yapıştırın
+      (ör. tr/hijyenlab-oshibori-tr.html) → Sayfa düzeni: Elementor Tam Genişlik → Yayınla.
+   c) WPML'de her sayfayı Türkçesinin çevirisi olarak bağlayın (dil değiştirici doğru sayfaya gitsin).
+
 BİTTİ. Kontrol: ana sayfayı gizli pencerede açın → altta çerez şeridi çıkmalı; "Kabul et" deyince kaybolmalı.
 
 Notlar
 - KVKK / gizlilik metinleri ana sayfanın içinde açılır pencere olarak gelir; ayrı sayfa açmak gerekmez.
-- İletişim formu gönderilince müşterinin WhatsApp'ı dolu mesajla açılır; eklenti/sunucu gerekmez.
+- İletişim formu şu an WhatsApp'ı dolu mesajla açar. E-postaya da gitmesi için: SUNUCU_IHTIYAC_LISTESI.txt, bölüm B.
 - Görseller GitHub Pages'ten gelir (ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/hl-gorsel/).
-- Tasarım Atölyesi şimdilik deneme sürümüdür; gerçek sürüm hazır olunca ayrıca bildirilecek.
+- Tasarım Atölyesi şimdilik deneme sürümüdür. Kendi sunucumuzda tam çalışır açmak için: SUNUCU_IHTIYAC_LISTESI.txt, bölüm A.
 - Ayrıntılı eski talimat (bölüm bölüm kurulum, isteğe bağlı ayarlar): EK_AYRINTILI_TALIMAT.txt
