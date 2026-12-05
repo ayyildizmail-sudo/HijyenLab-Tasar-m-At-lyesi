@@ -100,7 +100,7 @@ for i, y in enumerate(yazilar):
     open(f'{OUT}/{y["dosya"]}', 'w', encoding='utf-8').write(sayfa)
 
 # Görseli olmayan yazılar için kart görseli
-YEDEK = {5: 'olcek-mendil.jpg', 9: 'koku-limon.png'}
+YEDEK = {5: 'olcek-mendil.jpg', 9: 'koku-limon.png', 10: 'bm41-6.jpg'}
 for y in yazilar:
     if not y['gorsel'] and y['n'] in YEDEK:
         y['gorsel'] = gorsel(re.match(r'(.*)', YEDEK[y['n']])).split('"')[1]
