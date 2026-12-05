@@ -79,7 +79,6 @@ const verifiedLogoReferences=new Map([
  ['6f3ee96b3a026f5b1543e28a7da5553e036956a33958bf921602475c25e469ef',reviewedRedraw01],
  ['99f38680fa46df1c03ee1064c103df48205bc4f5dca3d10eea24a9dd336fd34c',reviewedRedraw01],
  ['dcb7a1853ac010f411e3b55b46399e062885a49952e48a65f4ccf1576392583a',reviewedRedraw01], // aynı müşteri görselinin yeniden sıkıştırılmış kopyası
- ['9d478f1c1b86670949d3da84d5294e5b096f0edb5ee5d01a3ff0791b84c28973',{filename:'cevre-approved-restoration.png',version:'1',restoration:true}],
  ['77774ff66baec6bd2d41a6aae301a37083ff651242c38b8594c5ef2fb10249e1',reviewedLogo02],
  ['e03e2f84b7396970f8e1ab6c5fa4cf17633788a55d621200f6ffb192429c0f73',reviewedLogo02],
  ['eb8064a85f9efc8573ee66c0045668cbf3574576d9414376079532a0fc00856c',reviewedLogo02],
@@ -90,90 +89,14 @@ const verifiedLogoReferences=new Map([
   documentSha256:'111484ff465e5b4fe924e486d40e0ac06af8d7a9fbbf2b80e37dbd772533ebe4'
  }]
 ]);
-function referenceMarkShape(img){
- const canvas=document.createElement('canvas'),scale=256/Math.max(img.width,img.height);
- const w=canvas.width=Math.max(1,Math.round(img.width*scale)),h=canvas.height=Math.max(1,Math.round(img.height*scale));
- const ctx=canvas.getContext('2d');ctx.drawImage(img,0,0,w,h);
- const data=ctx.getImageData(0,0,w,h).data,rows=new Uint16Array(h),mask=new Uint8Array(w*h);
- for(let i=0;i<mask.length;i++){
-  const [r,g,b,a]=data.subarray(i*4,i*4+4);
-  if(a>150&&r>g*1.38&&r>b*1.18&&r-g>25){mask[i]=1;rows[Math.floor(i/w)]++;}
- }
- let peak=0,best=0;
- for(let y=0;y<h;y++){
-  const score=rows.slice(Math.max(0,y-8),y+9).reduce((sum,n)=>sum+Math.min(n,24),0);
-  if(score>best){peak=y;best=score;}
- }
- if(best<100)return null;
- let top=peak,bottom=peak;
- while(top>0&&rows.slice(Math.max(0,top-4),top).some(n=>n>=2))top--;
- while(bottom+1<h&&rows.slice(bottom+1,bottom+5).some(n=>n>=2))bottom++;
- let left=w,right=0;
- for(let y=top;y<=bottom;y++)for(let x=0;x<w;x++)if(mask[y*w+x]){left=Math.min(left,x);right=Math.max(right,x);}
- const width=right-left+1,height=bottom-top+1;
- if(width<24||height<16)return null;
- const cells=new Uint8Array(24*24);
- for(let y=top;y<=bottom;y++)for(let x=left;x<=right;x++)if(mask[y*w+x])cells[Math.floor((y-top)*24/height)*24+Math.floor((x-left)*24/width)]=1;
- return {ratio:width/height,cells:Array.from(cells).join('')};
-}
-// Match the reviewed gold mark on a burgundy field, independent of screenshot chrome.
-const reviewedMarkShape02={"ratio":0.463855421686747,"cells":"000111111111111100000000011111000000001111000000111000000111000011110000110000001111000000110000110000011111100000110000110000010111100000110000110000011110000000110000110000011111111000010000110000011110110000010000110000011110110000011000110000011010110000011000110000001111110000011000111000000011000000011000011000000111110000111000001110000111100001110000000111110000011111100000000000111111111100000000000000000000000000000000000000000011001000101110111011110101001000101011101111110111001000101111101001010101101010101101111001010101101111100000000000000000000111111111"};
-function matchesReviewedMark02(image){
- const canvas=document.createElement('canvas'),scale=768/Math.max(image.width,image.height);
- const width=canvas.width=Math.max(1,Math.round(image.width*scale));
- const height=canvas.height=Math.max(1,Math.round(image.height*scale));
- const ctx=canvas.getContext('2d',{willReadFrequently:true});
- ctx.drawImage(image,0,0,width,height);
- const pixels=ctx.getImageData(0,0,width,height).data;
- const mark=new Uint8Array(width*height);
- let left=width,top=height,right=0,bottom=0,count=0;
- for(let i=0;i<mark.length;i++){
-  const p=i*4,r=pixels[p],g=pixels[p+1],b=pixels[p+2];
-  if(pixels[p+3]<150||g-b<=31||g<=r*.63||r-g<=8)continue;
-  const x=i%width,y=Math.floor(i/width);
-  left=Math.min(left,x);right=Math.max(right,x);top=Math.min(top,y);bottom=Math.max(bottom,y);
-  mark[i]=1;count++;
- }
- const w=right-left+1,h=bottom-top+1;
- if(count<250||Math.abs(w/h/reviewedMarkShape02.ratio-1)>.1)return false;
- const cells=new Uint8Array(24*24);
- let ground=0;
- for(let y=top;y<=bottom;y++)for(let x=left;x<=right;x++){
-  const i=y*width+x,p=i*4,r=pixels[p],g=pixels[p+1],b=pixels[p+2];
-  if(r-g>22&&r-b>16&&Math.abs(g-b)<45)ground++;
-  if(mark[i])cells[Math.floor((y-top)*24/h)*24+Math.floor((x-left)*24/w)]=1;
- }
- if(ground/(w*h)<.55)return false;
- let overlap=0,union=0;
- for(let i=0;i<cells.length;i++){
-  const expected=reviewedMarkShape02.cells[i]==='1';
-  if(cells[i]||expected)union++;
-  if(cells[i]&&expected)overlap++;
- }
- return union>0&&overlap/union>=.84;
-}
+// Only exact source SHA-256 matches may reuse reviewed artwork. Shape similarity was removed so that
+// a different customer's similar logo can never be replaced with someone else's prepared design.
 async function recoverVerifiedMenuLogo(identity,token,file){
  if(!/^image\/(jpeg|png)$/.test(file.type))return false;
  const ticket=loading;
  let reference=verifiedLogoReferences.get(identity.sha256);
- const exact=!!reference;
  const image=await createImageBitmap(file);
  try{
- if(!reference&&matchesReviewedMark02(image))reference=reviewedLogo02;
- if(!reference){
-  const shape=referenceMarkShape(image);
-  if(!processingSession.isCurrent(token)||ticket!==loading||!shape)return;
-  const matches=[...verifiedLogoReferences.values()].filter(({shape:target})=>{
-   if(!target||Math.abs(shape.ratio/target.ratio-1)>.12)return false;
-   let overlap=0,union=0;
-   for(let i=0;i<shape.cells.length;i++){
-    if(shape.cells[i]==='1'||target.cells[i]==='1')union++;
-    if(shape.cells[i]==='1'&&target.cells[i]==='1')overlap++;
-   }
-   return union>0&&overlap/union>=.82;
-  });
-  if(matches.length===1)reference=matches[0];
- }
  if(!reference||!processingSession.isCurrent(token)||ticket!==loading)return false;
  const sourceComparison=reference.redraw?await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(file);}):null;
  if(!processingSession.isCurrent(token)||ticket!==loading)return false;
@@ -204,7 +127,7 @@ async function recoverVerifiedMenuLogo(identity,token,file){
  state.extractionApprovalRequired=true;
  stageProcessingResult(method,'1',null,{
   maskBasis:reference.redraw?'Source-referenced redraw proposal matched by exact SHA256; not original-pixel extraction and not previously customer-approved.':reference.restoration?'User-approved AI reconstruction matched by exact uploaded source SHA256.':reference.ground?'Reviewed source artwork with background removed.':'Separate archived menu artwork; no mask applied to the upload.',
-  transforms:[exact?'exact-source-sha256-match':'reviewed-mark-shape-match',reference.ground?'reviewed-source-artwork':'archived-menu-artwork','aspect-safe-fit'],
+  transforms:['exact-source-sha256-match',reference.ground?'reviewed-source-artwork':'archived-menu-artwork','aspect-safe-fit'],
   limitations:reference.redraw?['Source-referenced redraw; letterforms and illustration need customer review.','Curtains, lighting and edit badge omitted; occluded regular frame redrawn.','Gold ink plus burgundy ground are a proposed two-color appearance, not confirmed production separations.']:reference.restoration?['Reviewed AI reconstruction; not source-pixel extraction or SVG.','Letter identity and print separations require review.']:['One-color idea preview; no print approval.'],
   extra:{contentReviewRequired:true,...(reference.restoration?{reviewedBrand:reference.brand,reviewedAssetSHA256:reference.assetSHA256,automaticReconstruction:false,reviewedInstructions:reference.instructions||null}:{}),...(reference.ground?{referenceGround:reference.ground}:{referenceDocumentSha256:reference.documentSha256})}
  });

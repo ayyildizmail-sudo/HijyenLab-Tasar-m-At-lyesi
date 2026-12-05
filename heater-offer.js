@@ -24,7 +24,7 @@
   function setRequested(n) { const v = Number.isSafeInteger(n) ? Math.max(0, Math.min(MAX_QUANTITY, n)) : 0; const changed = v !== requested; requested = v; return changed; }
   function requestedQuantity(productId) { return applies(productId) ? requested : 0; }
   // Line added to the customer's WhatsApp message; empty when nothing was requested.
-  function requestLine(productId) { const n = requestedQuantity(productId); return n ? '\nEk ürün talebi: Isıtıcı dolap ' + OFFER.model + ' × ' + n + ' adet (350 USD + KDV / adet, teklif toplamına dahil değil; havlularla aynı sevkiyatta)' : ''; }
+  function requestLine(productId) { const n = requestedQuantity(productId); return n ? '\nEk ürün talebi: Isıtıcı dolap ' + OFFER.model + ' × ' + n + ' adet (350 USD + KDV / adet, kargo adet başına 350 TL + KDV; teklif toplamına dahil değil; havlularla aynı sevkiyatta)' : ''; }
   function applies(productId) { return typeof productId === 'string' && productId.length > 0 && !EXCLUDED_PRODUCTS.includes(productId); }
 
   const QUOTE_HEIGHT = 470;
