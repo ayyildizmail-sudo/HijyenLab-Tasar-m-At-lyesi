@@ -34,7 +34,7 @@ Ana sayfa için 3 adım + SEO için 2 adım. Ana sayfada görsel yüklemek, form
    Her dilin ana sayfasında: Düzenle → Yoast SEO kutusu →
    a) "SEO başlığı" ve "Meta açıklama": hijyenlab-seo-basliklar.txt dosyasındaki o dilin satırlarını yapıştırın.
    b) "Sosyal" (Facebook / X) sekmesi: başlık ve açıklama aynı; görsel olarak hijyenlab-paylasim-1200x630.jpg
-      dosyasını yükleyin. Eski "KISA BİR SÜRE İÇİN KARGO ÜCRETSİZ!" açıklaması HER YERDEN silinmeli
+      dosyasını yükleyin (yabancı dillerde hijyenlab-paylasim-1200x630-en.jpg). Eski "KISA BİR SÜRE İÇİN KARGO ÜCRETSİZ!" açıklaması HER YERDEN silinmeli
       (Yoast → Ayarlar → Site temsili ve Sosyal ayarlarına da bakın).
    c) Yoast → Ayarlar → Site temsili → Diğer profiller: Instagram https://www.instagram.com/hijyenlab/,
       X https://x.com/hijyenlab, LinkedIn şirket sayfası adresi (açılınca).
