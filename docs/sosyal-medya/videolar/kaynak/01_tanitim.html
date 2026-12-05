@@ -1,0 +1,134 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+  html,body{margin:0;padding:0;background:#163a63;overflow:hidden}
+  body{font-family:'Inter',sans-serif;color:#fff}
+  #stage{position:relative;overflow:hidden;background:radial-gradient(120% 80% at 50% 40%,#2a5f9a 0%,#1d4b80 45%,#123358 100%)}
+  #core{position:absolute;width:1080px;height:1080px;left:50%;top:50%;transform:translate(-50%,-50%)}
+  .abs{position:absolute}
+  .t{position:absolute;left:0;right:0;text-align:center;font-weight:800;letter-spacing:-0.02em;line-height:1.05}
+  .sub{font-weight:600;color:#cfe3ff}
+  /* sign photo */
+  #photo{z-index:5;left:260px;top:330px;width:560px;height:420px;border-radius:14px;
+    background:linear-gradient(160deg,#6b5a4c,#3f342c 60%,#2b231e);box-shadow:0 30px 60px rgba(0,0,0,.45);transform-origin:50% 50%}
+  #photoBorder{position:absolute;inset:-18px;border-radius:20px;background:#f4f1ea;z-index:-1}
+  #brick{position:absolute;inset:0;border-radius:14px;opacity:.35;
+    background-image:linear-gradient(#0000 47%,#00000055 47% 53%,#0000 53%),linear-gradient(90deg,#0000 48%,#00000044 48% 52%,#0000 52%);
+    background-size:100% 46px,92px 46px}
+  #sign{position:absolute;left:60px;top:80px;width:440px;height:260px;border-radius:22px;background:#f2e3c2;
+    box-shadow:inset 0 0 0 10px #5b3a29;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  #sign .n{font-family:'DejaVu Serif',serif;font-weight:700;font-size:86px;color:#5b3a29;letter-spacing:.04em;line-height:1}
+  #sign .s{font-size:26px;font-weight:700;color:#8a5a3c;letter-spacing:.32em;margin-top:14px}
+  .chip{position:absolute;display:flex;align-items:center;gap:14px;font-size:34px;font-weight:700;
+    background:#ffffff;color:#1d4b80;border-radius:999px;padding:14px 28px 14px 18px;box-shadow:0 10px 24px rgba(0,0,0,.25)}
+  .chip svg{width:34px;height:34px}
+  /* package */
+  #pack{left:90px;top:360px;width:900px;height:380px}
+  /* steps */
+  .step{position:absolute;width:300px;text-align:center}
+  .step .c{width:120px;height:120px;border-radius:50%;background:#fff;color:#1d4b80;font-size:64px;font-weight:800;
+    display:flex;align-items:center;justify-content:center;margin:0 auto 22px}
+  .step .l{font-size:40px;font-weight:700;line-height:1.15}
+  .arrow{position:absolute;top:470px;width:60px;height:6px;background:#cfe3ff;border-radius:3px}
+  /* wordmark */
+  #wm{left:50%;top:300px;transform:translateX(-50%);border:12px solid #fff;padding:26px 48px 18px;text-align:center}
+  #wm .a{font-size:150px;font-weight:900;letter-spacing:.02em;line-height:.9}
+  #wm .b{font-size:56px;font-weight:800;letter-spacing:.5em;margin-top:6px;padding-left:.5em}
+  .pill{display:inline-block;background:#fff;color:#1d4b80;font-weight:800;border-radius:999px;padding:20px 44px;font-size:44px}
+</style></head>
+<body>
+<div id="stage">
+ <div id="topmark" class="abs" style="left:0;right:0;text-align:center;font-weight:900;font-size:40px;letter-spacing:.12em;color:#cfe3ff">HİJYEN LAB</div>
+ <div id="core">
+  <!-- S1 -->
+  <div class="t" id="s1a" style="top:380px;font-size:104px">Logonuzun dosyası</div>
+  <div class="t" id="s1b" style="top:510px;font-size:104px">elinizde yok mu?</div>
+  <!-- S2/S3 -->
+  <div class="t sub" id="s2a" style="top:150px;font-size:62px">Sadece tabela fotoğrafı mı var?</div>
+  <div class="t" id="s3a" style="top:110px;font-size:150px">Yeter.</div>
+  <div id="photo" class="abs">
+    
+    <div id="brick"></div>
+    <div id="sign"><div class="n">ÖRNEK</div><div class="s">KAFE &amp; PASTANE</div></div>
+  </div>
+  <div class="chip" id="c1" style="left:120px;top:830px"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="#1d4b80" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Açı düzeltildi</div>
+  <div class="chip" id="c2" style="left:560px;top:830px"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="#1d4b80" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Renkler korundu</div>
+  <div class="chip" id="c3" style="left:290px;top:930px"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="#1d4b80" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Yazı yeniden çizildi</div>
+  <!-- S4 -->
+  <svg id="pack" class="abs" viewBox="0 0 900 380">
+    <defs><linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#eef2f7"/><stop offset="1" stop-color="#d9e1ea"/></linearGradient></defs>
+    <path id="packPath" fill="url(#pg)" d=""/>
+    <path d="M80 70 H820 M80 310 H820" stroke="#c9d3de" stroke-width="3" fill="none"/>
+  </svg>
+  <div class="t" id="packLbl" style="top:641px;font-size:30px;color:#5b6b7d;font-weight:700;letter-spacing:.25em">ISLAK HAVLU</div>
+  <div class="t" id="s4a" style="top:150px;font-size:96px">Ambalajınız ekranda.</div>
+  <div class="t sub" id="s4b" style="top:840px;font-size:48px">Ön ve arka yüz, renk, yazı</div>
+  <!-- S5 -->
+  <div class="t" id="s5a" style="top:170px;font-size:92px">Tasarım + fiyat,<br>3 adımda</div>
+  <div class="step" id="st1" style="left:45px;top:410px"><div class="c">1</div><div class="l">Logonuzu<br>yükleyin</div></div>
+  <div class="arrow" id="ar1" style="left:345px"></div>
+  <div class="step" id="st2" style="left:390px;top:410px"><div class="c">2</div><div class="l">Tasarımınızı<br>görün</div></div>
+  <div class="arrow" id="ar2" style="left:690px"></div>
+  <div class="step" id="st3" style="left:735px;top:410px"><div class="c">3</div><div class="l">Teklifi<br>alın</div></div>
+  <div class="t sub" id="s5b" style="top:800px;font-size:46px">Vektör dosya ya da tasarımcı gerekmez</div>
+  <!-- S6 -->
+  <div id="wm" class="abs"><div class="a">HİJYEN</div><div class="b">LAB</div></div>
+  <div class="t sub" id="s6a" style="top:660px;font-size:44px">Logolu ıslak havlu · ıslak mendil · oshibori</div>
+  <div class="t" id="s6b" style="top:780px"><span class="pill">Bağlantı profilde</span></div>
+ </div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const out=x=>1-Math.pow(1-x,3);
+const back=x=>{const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const seg=(t,a,b)=>clamp((t-a)/(b-a));
+// visible window with fade in/out
+function win(t,a,b,fi=.35,fo=.35){return Math.min(out(seg(t,a,a+fi)),1-ease(seg(t,b-fo,b)))}
+function set(id,op,tf){const e=$(id);e.style.opacity=op;e.style.transform=tf||''}
+function setup(W,H){const s=$('stage');const tm=$('topmark');if(H>W*1.3){tm.style.top=(H*0.1)+'px'}else{tm.style.display='none'}s.style.width=W+'px';s.style.height=H+'px';
+  // zigzag package path
+  let d='M40 40';const n=12,h=300/n;
+  d='M60 40 H840';for(let i=0;i<n;i++){d+=` L${i%2?840:870} ${40+h*(i+1)}`}
+  d+=' H60';for(let i=0;i<n;i++){d+=` L${i%2?60:30} ${340-h*(i+1)}`}d+='Z';
+  $('packPath').setAttribute('d',d);}
+const T=22;
+function render(t){$('topmark').style.opacity=1-seg(t,18.8,19.1);
+  // S1 0-3.4
+  let w=win(t,0,3.4);
+  set('s1a',Math.min(w,out(seg(t,0.1,0.6))),`translateY(${(1-out(seg(t,0.1,0.6)))*40}px)`);
+  set('s1b',Math.min(w,out(seg(t,0.5,1.0))),`translateY(${(1-out(seg(t,0.5,1.0)))*40}px)`);
+  // S2 3.4-6.6 question; photo 3.6-15.2
+  w=win(t,3.4,6.6);set('s2a',w,`translateY(${(1-out(seg(t,3.4,3.8)))*30}px)`);
+  const pin=out(seg(t,3.6,4.2));
+  const fix=ease(seg(t,7.2,9.2));      // straighten + sharpen
+  const toPack=ease(seg(t,11.0,12.2)); // move into package
+  const ph=$('photo');
+  const rot=-10*(1-fix), ry=24*(1-fix), sk=-4*(1-fix);
+  const sc=(0.85+0.15*pin)*(1-0.35*toPack);
+  const ty=(1-pin)*60 + toPack*(-10);
+  ph.style.opacity=Math.min(pin,1-seg(t,15.0,15.4));
+  ph.style.transform=`translateY(${ty}px) perspective(1400px) rotateY(${ry}deg) rotate(${rot}deg) skewX(${sk}deg) scale(${sc})`;
+  const blur=4*(1-fix);ph.style.filter=`blur(${blur}px) saturate(${0.55+0.45*fix}) brightness(${0.78+0.22*fix}) contrast(${0.8+0.2*fix})`;
+  ph.style.background=`linear-gradient(160deg,rgba(107,90,76,${1-fix}),rgba(63,52,44,${1-fix}) 60%,rgba(43,35,30,${1-fix}))`;
+  ph.style.boxShadow=`0 0 0 18px rgba(244,241,234,${1-fix}), 0 30px 60px rgba(0,0,0,${0.45*(1-fix)})`;
+  $('brick').style.opacity=0.35*(1-fix);
+  // S3 Yeter 6.6-11
+  w=win(t,6.6,11.0);set('s3a',w,`scale(${0.7+0.3*back(seg(t,6.6,7.1))})`);
+  [['c1',9.3],['c2',9.7],['c3',10.1]].forEach(([id,a])=>{const p=seg(t,a,a+.35);set(id,Math.min(out(p),1-seg(t,10.7,11.0)),`scale(${0.6+0.4*back(p)})`)});
+  // S4 package 11-15.4
+  const pk=win(t,10.9,15.4,.5,.4);set('pack',pk,`translateY(${(1-out(seg(t,10.9,11.5)))*80}px)`);
+  set('packLbl',Math.min(pk,seg(t,12.2,12.6)));
+  w=win(t,11.6,15.4);set('s4a',w,`translateY(${(1-out(seg(t,11.6,12.0)))*30}px)`);
+  w=win(t,12.6,15.4);set('s4b',w);
+  // S5 steps 15.4-19
+  w=win(t,15.4,19.0);set('s5a',w,`translateY(${(1-out(seg(t,15.4,15.8)))*30}px)`);
+  [['st1',15.9],['ar1',16.3],['st2',16.5],['ar2',16.9],['st3',17.1]].forEach(([id,a])=>{const p=seg(t,a,a+.4);set(id,Math.min(out(p),win(t,15.4,19.0)),id.startsWith('ar')?`scaleX(${out(p)})`:`translateY(${(1-back(p))*50}px)`)});
+  w=win(t,17.7,19.0);set('s5b',w);
+  // S6 19-22
+  const p6=seg(t,19.1,19.7);set('wm',out(p6),`translateX(-50%) scale(${0.8+0.2*back(p6)})`);
+  set('s6a',out(seg(t,19.7,20.1)));set('s6b',out(seg(t,20.1,20.5)),`scale(${0.8+0.2*back(seg(t,20.1,20.5))})`);
+}
+</script>
+</body></html>
