@@ -1,0 +1,102 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+  html,body{margin:0;padding:0;background:#163a63;overflow:hidden}
+  body{font-family:'Inter',sans-serif;color:#fff}
+  #stage{position:relative;overflow:hidden;background:radial-gradient(120% 80% at 50% 40%,#2a5f9a 0%,#1d4b80 45%,#123358 100%)}
+  .layer{position:absolute;inset:0}
+  .core{position:absolute;width:1080px;height:1080px;left:50%;top:50%;transform:translate(-50%,-50%)}
+  .abs{position:absolute}
+  .t{position:absolute;left:0;right:0;text-align:center;font-weight:800;letter-spacing:-0.02em;line-height:1.05}
+  .tm{position:absolute;left:50%;width:300px;margin-left:-150px}
+  .ill{position:absolute;left:340px;top:250px;width:400px;height:400px}
+  .nm{top:700px;font-size:104px;font-weight:900}
+  .ds{top:830px;font-size:46px;font-weight:700;opacity:.8}
+  .cnt{top:150px;font-size:40px;font-weight:800;letter-spacing:.2em}
+  .pill{display:inline-block;background:#fff;color:#1d4b80;font-weight:800;border-radius:999px;padding:20px 44px;font-size:44px}
+</style></head>
+<body>
+<div id="stage">
+ <img id="topW" class="tm" src="assets/logo-white.png">
+ <img id="intro" class="abs" src="assets/logo-white.png" style="left:50%;top:50%;width:720px;margin-left:-360px;margin-top:-137px">
+ <div class="core">
+  <div class="t" id="q1" style="top:390px;font-size:100px">Masanızın kokusu</div>
+  <div class="t" id="q2" style="top:510px;font-size:100px">ne olsun?</div>
+ </div>
+ <!-- scent layers -->
+ <div class="layer" id="L0" style="background:#f7c6d9;color:#6b1f45"><img class="tm" src="assets/logo-navy.png"><div class="core">
+   <div class="t cnt">1 / 4</div>
+   <svg class="ill" id="i0" viewBox="-200 -200 400 400"><g id="g0">
+     <ellipse cx="0" cy="-95" rx="62" ry="100" fill="#e2598b"/><ellipse cx="0" cy="-95" rx="62" ry="100" fill="#e2598b" transform="rotate(60)"/><ellipse cx="0" cy="-95" rx="62" ry="100" fill="#e2598b" transform="rotate(120)"/><ellipse cx="0" cy="-95" rx="62" ry="100" fill="#e2598b" transform="rotate(180)"/><ellipse cx="0" cy="-95" rx="62" ry="100" fill="#e2598b" transform="rotate(240)"/><ellipse cx="0" cy="-95" rx="62" ry="100" fill="#e2598b" transform="rotate(300)"/>
+     <ellipse cx="0" cy="-70" rx="30" ry="60" fill="#f07fa8" transform="rotate(30)"/><ellipse cx="0" cy="-70" rx="30" ry="60" fill="#f07fa8" transform="rotate(150)"/><ellipse cx="0" cy="-70" rx="30" ry="60" fill="#f07fa8" transform="rotate(270)"/>
+     <circle r="48" fill="#f6c445"/></g></svg>
+   <div class="t nm">Flambau çiçeği</div><div class="t ds">Çiçeksi</div></div></div>
+ <div class="layer" id="L1" style="background:#cfe8c8;color:#1f4d2b"><img class="tm" src="assets/logo-navy.png"><div class="core">
+   <div class="t cnt">2 / 4</div>
+   <svg class="ill" id="i1" viewBox="-200 -200 400 400"><g id="g1">
+     <path d="M0 150 C -150 60 -140 -110 0 -170 C 140 -110 150 60 0 150Z" fill="#4e9a5b" transform="rotate(-28) translate(-40 0)"/>
+     <path d="M0 150 C -150 60 -140 -110 0 -170 C 140 -110 150 60 0 150Z" fill="#6dbb72" transform="rotate(32) translate(50 10) scale(.82)"/>
+     <path d="M-40 140 L-40 -150" stroke="#2f6b3a" stroke-width="8" fill="none" transform="rotate(-28) translate(0 0)"/>
+     <path d="M0 130 L0 -130" stroke="#3f8a4a" stroke-width="7" fill="none" transform="rotate(32) translate(50 10)"/></g></svg>
+   <div class="t nm">Yeşil çay</div><div class="t ds">Ferah</div></div></div>
+ <div class="layer" id="L2" style="background:#ffd3a1;color:#7a3a06"><img class="tm" src="assets/logo-navy.png"><div class="core">
+   <div class="t cnt">3 / 4</div>
+   <svg class="ill" id="i2" viewBox="-200 -200 400 400"><g id="g2">
+     <circle r="180" fill="#f28c1b"/><circle r="160" fill="#ffe2b8"/><circle r="148" fill="#f7a23b"/>
+     <g stroke="#ffe2b8" stroke-width="10"><line x1="0" y1="0" x2="0" y2="-148"/><line x1="0" y1="0" x2="0" y2="-148" transform="rotate(36)"/><line x1="0" y1="0" x2="0" y2="-148" transform="rotate(72)"/><line x1="0" y1="0" x2="0" y2="-148" transform="rotate(108)"/><line x1="0" y1="0" x2="0" y2="-148" transform="rotate(144)"/><line x1="0" y1="0" x2="0" y2="-148" transform="rotate(180)"/><line x1="0" y1="0" x2="0" y2="-148" transform="rotate(216)"/><line x1="0" y1="0" x2="0" y2="-148" transform="rotate(252)"/><line x1="0" y1="0" x2="0" y2="-148" transform="rotate(288)"/><line x1="0" y1="0" x2="0" y2="-148" transform="rotate(324)"/></g>
+     <circle r="22" fill="#ffe2b8"/></g></svg>
+   <div class="t nm" style="font-size:88px;top:712px">Bodrum mandalinası</div><div class="t ds">Tatlı narenciye</div></div></div>
+ <div class="layer" id="L3" style="background:#fff1a8;color:#6b5a00"><img class="tm" src="assets/logo-navy.png"><div class="core">
+   <div class="t cnt">4 / 4</div>
+   <svg class="ill" id="i3" viewBox="-200 -200 400 400"><g id="g3">
+     <circle r="180" fill="#e0b800"/><circle r="162" fill="#fffbe0"/><circle r="150" fill="#f2d43a"/>
+     <g stroke="#fffbe0" stroke-width="10"><line x1="0" y1="0" x2="0" y2="-150"/><line x1="0" y1="0" x2="0" y2="-150" transform="rotate(45)"/><line x1="0" y1="0" x2="0" y2="-150" transform="rotate(90)"/><line x1="0" y1="0" x2="0" y2="-150" transform="rotate(135)"/><line x1="0" y1="0" x2="0" y2="-150" transform="rotate(180)"/><line x1="0" y1="0" x2="0" y2="-150" transform="rotate(225)"/><line x1="0" y1="0" x2="0" y2="-150" transform="rotate(270)"/><line x1="0" y1="0" x2="0" y2="-150" transform="rotate(315)"/></g>
+     <circle r="20" fill="#fffbe0"/></g></svg>
+   <div class="t nm">Limon</div><div class="t ds">Canlı narenciye</div></div></div>
+ <!-- end layer -->
+ <div class="layer" id="LE" style="background:radial-gradient(120% 80% at 50% 40%,#2a5f9a 0%,#1d4b80 45%,#123358 100%)"><div class="core">
+   <div class="t" id="h1" style="top:300px;font-size:120px">Hangisi sizin?</div>
+   <div class="t" id="h2" style="top:450px;font-size:56px;font-weight:700;color:#cfe3ff">Yorumlara yazın</div>
+   <div class="t" id="h3" style="top:600px;font-size:44px;font-weight:700;color:#cfe3ff">Özel koku: 20.000 adet ve üzeri</div>
+   <img id="wm" class="abs" src="assets/logo-white.png" style="left:50%;width:760px;top:330px">
+   <div class="t" id="e2" style="top:700px"><span class="pill">Bağlantı profilde</span></div>
+ </div></div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const out=x=>1-Math.pow(1-x,3);
+const back=x=>{const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const seg=(t,a,b)=>clamp((t-a)/(b-a));
+function win(t,a,b,fi=.35,fo=.35){return Math.min(out(seg(t,a,a+fi)),1-ease(seg(t,b-fo,b)))}
+function set(id,op,tf){const e=$(id);e.style.opacity=op;e.style.transform=tf||''}
+let TALL=false;
+function setup(W,H){const s=$('stage');s.style.width=W+'px';s.style.height=H+'px';TALL=H>W*1.3;
+  document.querySelectorAll('.tm').forEach(m=>{if(TALL){m.style.top=(H*0.085)+'px'}else{m.style.display='none'}});}
+const S=2.2,D=2.8;
+function reveal(id,t,a){const p=ease(seg(t,a,a+0.65));const l=$(id);l.style.clipPath=`circle(${p*80}% at 50% 50%)`;l.style.visibility=p>0?'visible':'hidden';}
+function render(T0){
+  const t=T0-1.6;
+  const pi=seg(T0,0.1,0.6),po=seg(T0,1.25,1.6);set('intro',Math.min(out(pi),1-ease(po)),`scale(${0.85+0.15*back(pi)+0.1*po})`);
+  $('topW').style.opacity=seg(T0,1.4,1.8);
+  set('q1',win(t,0.1,S+0.4),`translateY(${(1-out(seg(t,0.1,0.5)))*40}px)`);
+  set('q2',win(t,0.4,S+0.4),`translateY(${(1-out(seg(t,0.4,0.8)))*40}px)`);
+  for(let i=0;i<4;i++){
+    const a=S+i*D; reveal('L'+i,t,a);
+    const p=seg(t,a+0.25,a+0.8);
+    $('i'+i).style.transform=`scale(${0.3+0.7*back(p)})`; $('i'+i).style.opacity=out(p);
+    $('g'+i).setAttribute('transform',`rotate(${(t-a)*14})`);
+    const L=$('L'+i); L.querySelector('.nm').style.opacity=out(seg(t,a+0.5,a+0.9)); L.querySelector('.nm').style.transform=`translateY(${(1-out(seg(t,a+0.5,a+0.9)))*30}px)`;
+    L.querySelector('.ds').style.opacity=0.8*out(seg(t,a+0.75,a+1.1));
+    L.querySelector('.cnt').style.opacity=out(seg(t,a+0.3,a+0.6));
+  }
+  const e=S+4*D; reveal('LE',t,e);
+  set('h1',Math.min(out(seg(t,e+0.3,e+0.7)),1-seg(t,e+2.6,e+2.9)),`scale(${0.8+0.2*back(seg(t,e+0.3,e+0.7))})`);
+  set('h2',Math.min(out(seg(t,e+0.6,e+1.0)),1-seg(t,e+2.6,e+2.9)));
+  set('h3',Math.min(out(seg(t,e+0.9,e+1.3)),1-seg(t,e+2.6,e+2.9)));
+  const p6=seg(t,e+3.0,e+3.6);set('wm',out(p6),`translateX(-50%) scale(${0.8+0.2*back(p6)})`);
+  set('e2',out(seg(t,e+3.5,e+3.9)),`scale(${0.8+0.2*back(seg(t,e+3.5,e+3.9))})`);
+}
+</script>
+</body></html>
