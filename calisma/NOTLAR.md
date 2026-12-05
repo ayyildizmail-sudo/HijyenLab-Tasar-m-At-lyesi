@@ -15,7 +15,7 @@
 - Eski "Ürünler" bölümü kaldırıldı; yerine yeni "Ürünlerimiz" (id="urunler").
 - Kategoriler: rulo (25×25, 25×30, 30×30, 30×35; görsel yalnız 25×30), katlı 20×25, mendil 7×12; Oshibori ve ısıtıcı dolap ayrı lacivert bölümde yan yana.
 - Fiyat sitede yok; fiyat/teklif Tasarım Atölyesi'nde.
-- Gramaj: rulo ve katlı 60 gr/m² çapraz doku nonwoven; mendil 45 gr/m² petekli doku; Oshibori %100 pamuk, adet başına 15 g.
+- Gramaj: rulo ve katlı 60 gr/m² çapraz doku nonwoven; mendil 50 gr/m² dokumasız (nonwoven) kumaş; Oshibori %100 pamuk, adet başına 15 g.
 - Rulo metni: "Dokumasız nonwoven kumaşı sayesinde hem yumuşak hem dayanıklıdır; kullanırken yırtılmaz, tüy bırakmaz."
 - Ürün görselleri HijyenLab baskılı, birbirine göre gerçek ölçü oranında; 20×25 gölgesi 25×30 ile aynı (düzleştirme yok).
 - Oshibori mockup: ince-uzun tok paket, altında paketle aynı doğrultuda Hakan Bey'in gönderdiği havlu fotoğrafı (birebir).
