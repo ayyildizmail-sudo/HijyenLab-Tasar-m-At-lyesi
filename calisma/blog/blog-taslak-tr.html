@@ -1,4 +1,12 @@
-<title>Blog Yazıları Taslak</title>
+<style id="kokular4">.kokular4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:18px 0 20px}
+.kk4{--c:#d6457a;--t:#fdebf1;position:relative;background:var(--t);border-radius:20px;padding:40px 14px 18px;text-align:center}
+.kk4.l{--c:#a87d00;--t:#fff6d3}.kk4.m{--c:#d9600c;--t:#ffeddc}.kk4.c{--c:#3f7d2e;--t:#e9f4e2}
+.kk4 .y{width:104px;height:104px;margin:0 auto 12px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 10px 22px rgba(30,30,40,.08)}
+.kk4 .y img{width:84px;height:84px;object-fit:contain;margin:0;border-radius:0;box-shadow:none;background:none}
+.kk4 .tur{display:inline-block;font-size:12.5px;font-weight:700;color:var(--c);background:#fff;border-radius:999px;padding:2px 10px}
+.kk4 h3{margin:8px 0 4px;font-size:18px;color:#0b2286;line-height:1.2}.kk4 p{margin:0;font-size:15px;line-height:1.4;color:#4a5560}
+.kk4 .rz{position:absolute;top:10px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#1638c4;color:#fff;font-size:11.5px;font-weight:700;border-radius:999px;padding:3px 9px}
+@media(max-width:700px){.kokular4{grid-template-columns:1fr 1fr;gap:10px}.kk4{padding:36px 10px 14px}.kk4 .y{width:84px;height:84px}.kk4 .y img{width:68px;height:68px}.kk4 h3{font-size:16.5px}.kk4 p{font-size:14px}.kk4 .rz{font-size:10.5px}}</style><title>Blog Yazıları Taslak</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link href="https://fonts.googleapis.com/css2?family=Blinker:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -357,16 +365,14 @@ details{background:#f3f6fd;border-radius:14px;margin:8px 0}summary{cursor:pointe
   <h2>IFRA bir yasa mı?</h2>
   <p>Hayır. IFRA standartları bir devlet düzenlemesi değil, koku sektörünün kendi koyduğu kurallardır; yani bir öz düzenlemedir. Ancak IFRA'ya üye şirketler için bağlayıcıdır. Bu yüzden "IFRA uyumlu" ifadesi, kokunun bu sektör standartları çerçevesinde hazırlandığını gösterir.</p>
   <p>Bir not: IFRA uyumu kokuyla ilgili bir güvenlik standardıdır. Ürünün tıbbi ya da koruyucu bir özelliği olduğu anlamına gelmez; ıslak havlu, misafirin ellerini ve yüzünü tazelemek için kullanılan bir üründür.</p>
-  <figure><div class="dortlu"><img src="g/koku-flambeau.png" alt="Flambeau kokusu" loading="lazy"><img src="g/koku-limon.png" alt="Limon kokusu" loading="lazy"><img src="g/koku-mandalina.png" alt="Bodrum Mandalinası kokusu" loading="lazy"><img src="g/koku-cay.png" alt="Yeşil Çay kokusu" loading="lazy"></div><figcaption>Dört koku: Flambeau, Limon, Bodrum Mandalinası, Yeşil Çay.</figcaption></figure>
   <h2>HijyenLab ürünlerinde hangi kokular var?</h2>
   <p>Bütün baskılı <a class="ic-l" href="/#urunler">ürünlerimizde</a> dört koku arasından seçim yapabilirsiniz. Kokularımız IFRA uyumludur.</p>
-  <div class="tablo"><table>
-    <tr><th>Koku</th><th>Karakter</th></tr>
-    <tr><td>Flambeau çiçeği</td><td>Çiçeksi; yumuşak, zarif bir ferahlık. En çok tercih edilen koku.</td></tr>
-    <tr><td>Limon</td><td>Narenciye; klasik, canlı limon tazeliği.</td></tr>
-    <tr><td>Bodrum Mandalinası</td><td>Narenciye; tatlı, güneşli Ege mandalinası.</td></tr>
-    <tr><td>Yeşil Çay</td><td>Ferah; temiz, dingin ve hafif. Oshibori'de en çok tercih edilen koku.</td></tr>
-  </table></div>
+  <div class="kokular4">
+    <div class="kk4 f"><span class="rz">En çok tercih edilen</span><div class="y"><img src="g/koku-flambeau.png" alt="Flambeau çiçeği kokusu" loading="lazy"></div><span class="tur">Çiçeksi</span><h3>Flambeau çiçeği</h3><p>Yumuşak, zarif bir ferahlık.</p></div>
+    <div class="kk4 l"><div class="y"><img src="g/koku-limon.png" alt="Limon kokusu" loading="lazy"></div><span class="tur">Narenciye</span><h3>Limon</h3><p>Klasik, canlı limon tazeliği.</p></div>
+    <div class="kk4 m"><div class="y"><img src="g/koku-mandalina.png" alt="Bodrum Mandalinası kokusu" loading="lazy"></div><span class="tur">Narenciye</span><h3>Bodrum Mandalinası</h3><p>Tatlı, güneşli Ege mandalinası.</p></div>
+    <div class="kk4 c"><span class="rz">Oshibori'de favori</span><div class="y"><img src="g/koku-cay.png" alt="Yeşil Çay kokusu" loading="lazy"></div><span class="tur">Ferah</span><h3>Yeşil Çay</h3><p>Temiz, dingin ve hafif.</p></div>
+  </div>
   <p>Baskısız ürünlerde koku sabittir: rulo ve katlı havluda Flambeau, ıslak mendil ve <a class="ic-l" href="/oshibori/">Oshibori</a>'de Yeşil Çay. Talep edilirse kolonyalı üretim de yapılabilir. 20.000 adetten itibaren markanıza özel bir koku da hazırlayabiliyoruz.</p>
   <h2>Kokular hangi belgelerle destekleniyor?</h2>
   <p>Kokularımız IFRA uyumludur ve güvenlik bilgi formlarımız (MSDS) hazırdır. Güvenlik bilgi formunu satın alma sürecinizde talep edebilirsiniz. Üretimimiz ayrıca ISO 9001, ISO 14001, ISO 22000 ve ISO 45001 belgelidir; GMP ve CE uygundur.</p>
