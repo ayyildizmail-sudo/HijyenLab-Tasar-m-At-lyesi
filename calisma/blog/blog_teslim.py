@@ -46,7 +46,7 @@ CSS = '''<style id="hl-blog-stil">
 .hl-blog .kart{display:flex;flex-direction:column;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 8px 24px rgba(20,40,90,.08);text-decoration:none;color:inherit}
 .hl-blog .kart .r{background:var(--zemin);aspect-ratio:16/10;display:grid;place-items:center;padding:12px}.hl-blog .kart .r img{width:100%;height:100%;object-fit:contain}
 .hl-blog .kart .m{padding:16px 18px 20px}.hl-blog .kart h2{font-size:21px;margin:8px 0 6px;color:var(--lac)}.hl-blog .kart p{font-size:16px;color:#4a5560;margin:0 0 10px}.hl-blog .kart .dv{font-weight:700;color:var(--lac)}
-''' + re.search(r'<style id="kokular4">(.*?)</style>', t, re.S).group(1).replace('.kokular4', '.hl-blog .kokular4').replace('.kk4', '.hl-blog .kk4').replace('.hl-blog .hl-blog', '.hl-blog') + '''
+''' + re.search(r'<style id="kokular4">(.*?)</style>', t, re.S).group(1).replace('.kokular4', '.hl-blog .kokular4').replace('.kk4', '.hl-blog .kk4').replace('.hl-blog .hl-blog', '.hl-blog') + '\n' + re.sub(r'\.olcek4', '.hl-blog .olcek4', re.search(r'<style id="olcek4">(.*?)</style>', t, re.S).group(1)) + '''
 @media(max-width:600px){.hl-blog h1{font-size:30px}.hl-blog h2{font-size:22px}.hl-blog .ikili{grid-template-columns:1fr 1fr}.hl-blog{font-size:17px}.hl-blog .kartlar{grid-template-columns:1fr}}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Blinker:wght@400;600;700&display=swap" rel="stylesheet">
@@ -55,11 +55,17 @@ YUKARI = open('/tmp/claude-0/-home-user-HijyenLab-Tasar-m-At-lyesi/fd779e78-e5cb
 YUKARI = YUKARI[YUKARI.index('<button type="button" class="hl-yukari"'):]
 YUKARI = YUKARI[:YUKARI.rindex('</script>') + 9]
 
+ADLAR = {'bm41-6.jpg': 'islak-havlu-isiticisi-bm41.webp', 'koku-cay.png': 'islak-havlu-kokusu-cay.webp', 'koku-flambeau.png': 'islak-havlu-kokusu-flambeau.webp',
+         'koku-limon.png': 'islak-havlu-kokusu-limon.webp', 'koku-mandalina.png': 'islak-havlu-kokusu-mandalina.webp',
+         'olcek-rulo.jpg': 'rulo-islak-havlu-paketi.webp', 'olcek-oshibori.jpg': 'oshibori-paketi.webp', 'olcek-katli.jpg': 'katli-islak-havlu-paketi.webp', 'olcek-mendil.jpg': 'islak-mendil-paketi.webp',
+         'olcek-rulo-k.jpg': 'rulo-islak-havlu-paketi-olcek.webp', 'olcek-oshibori-k.jpg': 'oshibori-paketi-olcek.webp', 'olcek-katli-k.jpg': 'katli-islak-havlu-paketi-olcek.webp', 'olcek-mendil-k.jpg': 'islak-mendil-paketi-olcek.webp',
+         'oshibori-tabak.jpg': 'oshibori-tabakta-yesil-cay-kokulu.webp', 'rulo-cift.jpg': 'logolu-rulo-islak-havlu-beyaz-renkli.webp', 'rulolar.png': 'sicak-havlu-rulo-islak-havlu.webp',
+         's_restoran_1.jpg': 'restoranda-islak-havlu-servisi.webp'}
 ad = {}
 def gorsel(m):
     f = m.group(1)
     if f not in ad:
-        yeni = 'blog-' + os.path.splitext(f)[0].replace('_', '-') + '.webp'
+        yeni = ADLAR.get(f) or 'blog-' + os.path.splitext(f)[0].replace('_', '-') + '.webp'
         im = Image.open(f'{G}/{f}'); im.load()
         if im.mode not in ('RGB', 'RGBA'): im = im.convert('RGBA')
         if im.width > 1400: im = im.resize((1400, round(im.height * 1400 / im.width)), Image.LANCZOS)
@@ -111,4 +117,6 @@ L = ['HijyenLab · Blog: adres, Google başlığı ve açıklaması (yalnızca T
 for y in yazilar:
     L += [f'{y["n"]:02d}  Adres:     {y["adres"]}', f'    Dosya:     {y["dosya"]}', f'    Başlık:    {y["baslik"]}', f'    Açıklama:  {y["aciklama"]}', '']
 open(f'{OUT}/seo-basliklar-ve-adresler.txt', 'w', encoding='utf-8').write('\n'.join(L))
+import subprocess
+subprocess.run(['python3', K + '/seo_son.py', OUT], check=True)
 print('tamam', len(ad), 'görsel', len(yazilar), 'yazı')
