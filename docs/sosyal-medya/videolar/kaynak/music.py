@@ -1,5 +1,5 @@
 import numpy as np, wave, sys
-sr=44100; bpm=112; beat=60/bpm; T=float(sys.argv[2]); n=int(sr*T)
+sr=44100; V=sys.argv[3] if len(sys.argv)>3 else 'a'; bpm=112 if V=='a' else 104; beat=60/bpm; T=float(sys.argv[2]); n=int(sr*T)
 t=np.arange(n)/sr; L=np.zeros(n); R=np.zeros(n)
 def note(f): return 440*2**((f-69)/12)
 def env(dur,a=0.01,d=0.3,s=0.0,rel=0.05):
@@ -13,6 +13,8 @@ def add(sig,start,pan=0.5,gain=1.0):
 # C - G - Am - F, 2 bars each? 1 bar (4 beats) per chord
 prog=[[60,64,67],[55,59,62,67],[57,60,64],[53,57,60,65]]
 bass=[36,43,45,41]
+if V=='b':
+    prog=[[57,60,64],[53,57,60,65],[60,64,67],[55,59,62,67]]; bass=[45,41,36,43]
 bar=4*beat; nb=int(T/bar)+1
 rng=np.random.default_rng(7)
 for b in range(nb):
