@@ -98,7 +98,7 @@
         <label>Gewünschtes Produkt<select class="hl-urun-sec"><option>Bitte wählen</option><option>Feuchtes Rolltuch</option><option>Gefaltetes Feuchttuch</option><option>Erfrischungstuch</option><option>Oshibori</option><option>Handtuchwärmer</option><option>Neutrale Produkte</option><option>Kostenlose Muster</option></select></label>
         <details class="hl-daha"><summary>Weitere Angaben (optional)</summary><div class="hl-iki"><label>Name des Betriebs<input type="text" autocomplete="organization"></label><label>E-Mail<input type="email" autocomplete="email"></label></div><label>Ihre Nachricht<textarea rows="3"></textarea></label></details>
         <label class="hl-onay"><input type="checkbox" required> <span>Ich habe die <a href="/de/privacy-notice/" target="_blank" rel="noopener">Datenschutzhinweise</a> gelesen. *</span></label>
-        <button type="submit">Kontakt aufnehmen</button>
+        <input type="text" name="hl-web" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0"><button type="submit">Kontakt aufnehmen</button>
         <span class="hl-wa-bas" hidden>Hallo, könnten Sie mich anrufen?</span>
         <p class="hl-form-not" role="status" hidden>WhatsApp wird geöffnet; senden Sie einfach die Nachricht.</p>
       </form>
@@ -107,10 +107,10 @@
       (function(){var f=document.currentScript&&document.currentScript.previousElementSibling;if(!f||!f.classList.contains('hl-form'))f=document.querySelector('.hl-il .hl-form');if(!f)return;
       function ad(el){var l=el.closest('label');if(!l)return '';for(var i=0;i<l.childNodes.length;i++){var n=l.childNodes[i];if(n.nodeType===3&&n.textContent.trim())return n.textContent.replace('*','').trim();}return '';}
       f.addEventListener('submit',function(e){e.preventDefault();if(!f.reportValidity())return;var sat=[f.querySelector('.hl-wa-bas').textContent.trim()];
-      f.querySelectorAll('input[type=text],input[type=tel],input[type=email],select,textarea').forEach(function(el){var v=el.value.trim();if(el.tagName==='SELECT'&&el.selectedIndex===0)v='';if(v)sat.push((el.tagName==='TEXTAREA'?ad(el)||'':ad(el))+': '+v);});
+      f.querySelectorAll('input[type=text],input[type=tel],input[type=email],select,textarea').forEach(function(el){var v=el.value.trim();if(el.name==='hl-web')return;if(el.tagName==='SELECT'&&el.selectedIndex===0)v='';if(v)sat.push((el.tagName==='TEXTAREA'?ad(el)||'':ad(el))+': '+v);});
       var r=f.querySelector('input[name=hl-tip]:checked');if(r){var lg=f.querySelector('.hl-cip legend');sat.push((lg?lg.textContent.trim():'')+': '+r.parentNode.textContent.trim());}
       var u='https://wa.me/905425699869'+'?te'+'xt='+encodeURIComponent(sat.join('\n'));window.dataLayer=window.dataLayer||[];(function(){window.dataLayer.push(arguments);})('event','hl_form',{dil:document.documentElement.lang||''});window.dataLayer.push({event:'hl_form'});
-      var n=f.querySelector('.hl-form-not');if(n)n.hidden=false;window.open(u,'_blank','noopener');});})();
+      var n=f.querySelector('.hl-form-not');if(n)n.hidden=false;try{var hp=f.querySelector('input[name=hl-web]');fetch('/wp-json/hijyenlab/v1/talep',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({m:sat.join('\n'),dil:document.documentElement.lang||'',s:location.pathname,hp:hp?hp.value:''})}).catch(function(){});}catch(x){}window.open(u,'_blank','noopener');});})();
       </script>
       </div></div></div>
 </div></div>
