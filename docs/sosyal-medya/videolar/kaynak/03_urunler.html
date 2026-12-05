@@ -1,0 +1,118 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+  html,body{margin:0;padding:0;background:#eef3f8;overflow:hidden}
+  body{font-family:'Inter',sans-serif;color:#1d4b80}
+  #stage{position:relative;overflow:hidden;background:radial-gradient(110% 75% at 50% 42%,#ffffff 0%,#eef3f8 55%,#dbe5f0 100%)}
+  #core{position:absolute;width:1080px;height:1080px;left:50%;top:50%;transform:translate(-50%,-50%)}
+  .abs{position:absolute}
+  .t{position:absolute;left:0;right:0;text-align:center;font-weight:800;letter-spacing:-0.02em;line-height:1.05}
+  .size{font-size:150px;font-weight:900;letter-spacing:-0.03em}
+  .size small{font-size:60px;font-weight:800;margin-left:10px;color:#5d7ea6}
+  .name{font-size:54px;font-weight:700;color:#2b5a8f}
+  .prod{position:absolute;left:540px;top:565px}
+  .prod img{display:block;filter:drop-shadow(0 26px 30px rgba(20,50,90,.22))}
+  .prod .lg{position:absolute;left:50%;top:50%;mix-blend-mode:multiply}
+  .sg{width:440px;height:260px;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;box-sizing:border-box}
+  .serif{font-family:'DejaVu Serif',serif;font-weight:700}
+  .dots{position:absolute;top:905px;left:0;right:0;display:flex;justify-content:center;gap:18px}
+  .dots i{width:16px;height:16px;border-radius:50%;background:#b9cbe0}
+  .mini{position:absolute;width:440px;height:300px;text-align:center}
+  .mini .box{height:230px;display:flex;align-items:center;justify-content:center}
+  .mini .lb{font-size:34px;font-weight:800;margin-top:10px}
+  .chip{position:absolute;width:680px;height:120px;border-radius:999px;background:#fff;display:flex;align-items:center;gap:26px;padding-left:34px;box-sizing:border-box;
+    box-shadow:0 12px 30px rgba(20,50,90,.12);font-size:44px;font-weight:800}
+  .chip i{width:58px;height:58px;border-radius:50%;flex:none}
+  .pill{display:inline-block;background:#1d4b80;color:#fff;font-weight:800;border-radius:999px;padding:20px 44px;font-size:44px}
+</style></head>
+<body>
+<div id="stage">
+ <img id="topmark" class="abs" src="assets/logo-navy.png" style="left:50%;width:300px;margin-left:-150px">
+ <img id="intro" class="abs" src="assets/logo-navy.png" style="left:50%;top:50%;width:720px;margin-left:-360px;margin-top:-137px">
+ <div id="core">
+  <div class="t" id="hdr" style="top:95px;font-size:44px;font-weight:700;color:#5d7ea6">Masanıza hangisi?</div>
+  <!-- size labels -->
+  <div class="t size" id="z0" style="top:160px">25 × 30<small>cm</small></div>
+  <div class="t size" id="z1" style="top:160px">25 × 25<small>cm</small></div>
+  <div class="t size" id="z2" style="top:160px">20 × 25<small>cm</small></div>
+  <div class="t size" id="z3" style="top:160px">7 × 12<small>cm</small></div>
+  <div class="t name" id="n0" style="top:800px">Rulo ıslak havlu</div>
+  <div class="t name" id="n1" style="top:800px">Rulo ıslak havlu</div>
+  <div class="t name" id="n2" style="top:800px">Katlı ıslak havlu</div>
+  <div class="t name" id="n3" style="top:800px">Islak mendil</div>
+  <!-- products -->
+  <div class="prod" id="p0"><img src="assets/bm12.png" style="width:840px"><div class="lg" data-s="0.62">
+    <div class="sg" style="background:#f2e3c2;box-shadow:inset 0 0 0 10px #5b3a29"><div class="serif" style="font-size:86px;color:#5b3a29">ÖRNEK</div><div style="font-size:26px;font-weight:700;color:#8a5a3c;letter-spacing:.32em;margin-top:14px">KAFE &amp; PASTANE</div></div></div></div>
+  <div class="prod" id="p1"><img src="assets/bm15.png" style="width:900px"><div class="lg" data-s="0.6">
+    <div class="sg" style="background:#f7f3e8;box-shadow:inset 0 0 0 9px #1f5a3a"><div class="serif" style="font-size:92px;color:#1f5a3a">ÖRNEK</div><div style="width:250px;height:8px;background:#c0392b;border-radius:4px;margin:16px 0 12px"></div><div style="font-size:30px;font-weight:800;color:#c0392b;letter-spacing:.34em;padding-left:.34em">LOKANTA</div></div></div></div>
+  <div class="prod" id="p2"><img src="assets/bm545.png" style="width:700px"><div class="lg" data-s="0.66">
+    <div class="sg" style="background:#1b2f52;border-radius:6px"><div style="color:#d8b56a;font-size:30px;letter-spacing:.5em;padding-left:.5em">★ ★ ★ ★</div><div class="serif" style="font-size:88px;color:#e7c983;letter-spacing:.06em;margin-top:6px">ÖRNEK</div><div style="font-size:28px;font-weight:700;color:#e7c983;letter-spacing:.6em;padding-left:.6em;margin-top:8px">OTEL</div></div></div></div>
+  <div class="prod" id="p3"><img src="assets/bm21.png" style="width:560px"><div class="lg" data-s="0.62">
+    <div class="sg" style="background:transparent"><div style="width:250px;height:250px;border-radius:50%;background:#f28c1b;display:flex;flex-direction:column;align-items:center;justify-content:center"><div style="font-size:62px;font-weight:900;color:#1a1a1a;letter-spacing:-.02em">ÖRNEK</div><div style="font-size:34px;font-weight:900;color:#fff;letter-spacing:.12em">BURGER</div></div></div></div></div>
+  <div class="dots" id="dots"><i></i><i></i><i></i><i></i></div>
+  <!-- lineup -->
+  <div class="t" id="L0" style="top:130px;font-size:80px">Hepsine logonuz basılır</div>
+  <div class="mini" id="m0" style="left:70px;top:270px"><div class="box"><img src="assets/bm12.png" style="width:400px"></div><div class="lb">25 × 30 rulo</div></div>
+  <div class="mini" id="m1" style="left:570px;top:270px"><div class="box"><img src="assets/bm15.png" style="width:420px"></div><div class="lb">25 × 25 rulo</div></div>
+  <div class="mini" id="m2" style="left:70px;top:590px"><div class="box"><img src="assets/bm545.png" style="width:340px"></div><div class="lb">20 × 25 katlı</div></div>
+  <div class="mini" id="m3" style="left:570px;top:590px"><div class="box"><img src="assets/bm21.png" style="width:270px"></div><div class="lb">7 × 12 mendil</div></div>
+  <div class="t" id="L1" style="top:945px;font-size:36px;font-weight:700;color:#5d7ea6">Ayrıca 30 × 30 ve 30 × 35 rulo, oshibori</div>
+  <!-- scents -->
+  <div class="t" id="S0" style="top:170px;font-size:110px">4 koku</div>
+  <div class="chip" id="k0" style="left:200px;top:350px"><i style="background:#e98bb5"></i>Flambau çiçeği</div>
+  <div class="chip" id="k1" style="left:200px;top:490px"><i style="background:#5fae6e"></i>Yeşil çay</div>
+  <div class="chip" id="k2" style="left:200px;top:630px"><i style="background:#f39a2e"></i>Bodrum mandalinası</div>
+  <div class="chip" id="k3" style="left:200px;top:770px"><i style="background:#f2d43a"></i>Limon</div>
+  <div class="t" id="S1" style="top:925px;font-size:44px;font-weight:700;color:#2b5a8f">Özel koku: 20.000 adet ve üzeri</div>
+  <!-- end -->
+  <img id="wm" class="abs" src="assets/logo-navy.png" style="left:50%;width:760px;top:330px">
+  <div class="t" id="e1" style="top:660px;font-size:44px;font-weight:700;color:#2b5a8f">Logonuzu yükleyin, ambalajınızı görün</div>
+  <div class="t" id="e2" style="top:780px"><span class="pill">Bağlantı profilde</span></div>
+ </div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const out=x=>1-Math.pow(1-x,3);
+const back=x=>{const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const seg=(t,a,b)=>clamp((t-a)/(b-a));
+function win(t,a,b,fi=.35,fo=.35){return Math.min(out(seg(t,a,a+fi)),1-ease(seg(t,b-fo,b)))}
+function set(id,op,tf){const e=$(id);e.style.opacity=op;e.style.transform=tf||''}
+function setup(W,H){const s=$('stage');s.style.width=W+'px';s.style.height=H+'px';const tm=$('topmark');
+  if(H>W*1.3){tm.style.top=(H*0.085)+'px'}else{tm.style.display='none'}
+  document.querySelectorAll('.lg').forEach(l=>{l.style.transform=`translate(-50%,-50%) scale(${l.dataset.s})`});}
+const D=2.8;
+function render(T0){
+  const t=T0-1.6;
+  const pi=seg(T0,0.1,0.6),po=seg(T0,1.25,1.6);set('intro',Math.min(out(pi),1-ease(po)),`scale(${0.85+0.15*back(pi)+0.1*po})`);
+  $('topmark').style.opacity=Math.min(seg(T0,1.4,1.8),1-seg(t,17.4,17.7));
+  set('hdr',win(t,0,11.2));
+  const dots=$('dots').children;$('dots').style.opacity=win(t,0,11.2);
+  for(let i=0;i<4;i++){
+    const a=i*D, b=(i+1)*D;
+    const pin=ease(seg(t,i?a-0.35:a,(i?a-0.35:a)+0.55)), pout=ease(seg(t,b-0.45,b));
+    const x=(1-pin)*900 - pout*900;
+    const op=i===3?Math.min(pin,1-seg(t,10.9,11.2)):Math.min(pin,1-pout);
+    const e=$('p'+i); const w=e.querySelector('img').getBoundingClientRect().width||0;
+    e.style.opacity=op; e.style.transform=`translate(calc(-50% + ${x}px),-50%) rotate(${(1-pin)*6-pout*6}deg)`;
+    const zo=Math.min(out(seg(t,a+0.25,a+0.6)),i===3?1-seg(t,10.9,11.2):1-seg(t,b-0.45,b-0.2));
+    set('z'+i,zo,`translateY(${(1-out(seg(t,a+0.25,a+0.6)))*24}px)`);
+    set('n'+i,Math.min(out(seg(t,a+0.45,a+0.8)),i===3?1-seg(t,10.9,11.2):1-seg(t,b-0.45,b-0.2)));
+    dots[i].style.background=(t>=a&&t<b)||(i===3&&t>=a)?'#1d4b80':'#b9cbe0';
+    dots[i].style.transform=`scale(${(t>=a&&t<b)||(i===3&&t>=a)?1.25:1})`;
+  }
+  // lineup 11.2 - 14.4
+  set('L0',win(t,11.3,14.4),`translateY(${(1-out(seg(t,11.3,11.7)))*24}px)`);
+  for(let i=0;i<4;i++){const s=11.5+i*0.15;set('m'+i,win(t,s,14.4),`scale(${0.7+0.3*back(seg(t,s,s+0.4))})`)}
+  set('L1',win(t,12.4,14.4));
+  // scents 14.4 - 17.6
+  set('S0',win(t,14.5,17.6),`scale(${0.8+0.2*back(seg(t,14.5,14.9))})`);
+  for(let i=0;i<4;i++){const s=14.8+i*0.2;set('k'+i,win(t,s,17.6),`translateY(${(1-back(seg(t,s,s+0.4)))*40}px)`)}
+  set('S1',win(t,15.9,17.6));
+  // end 17.6 - 20.6
+  const p6=seg(t,17.7,18.3);set('wm',out(p6),`translateX(-50%) scale(${0.8+0.2*back(p6)})`);
+  set('e1',out(seg(t,18.3,18.7)));set('e2',out(seg(t,18.7,19.1)),`scale(${0.8+0.2*back(seg(t,18.7,19.1))})`);
+}
+</script>
+</body></html>

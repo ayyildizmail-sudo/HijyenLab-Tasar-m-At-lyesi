@@ -1,7 +1,8 @@
 import numpy as np, wave, sys
-sr=44100; V=sys.argv[3] if len(sys.argv)>3 else 'a'; bpm=112 if V=='a' else 104; beat=60/bpm; T=float(sys.argv[2]); n=int(sr*T)
+sr=44100; V=sys.argv[3] if len(sys.argv)>3 else 'a'; bpm={'a':112,'b':104,'c':120}[V]; beat=60/bpm; T=float(sys.argv[2]); n=int(sr*T)
 t=np.arange(n)/sr; L=np.zeros(n); R=np.zeros(n)
-def note(f): return 440*2**((f-69)/12)
+TR=2 if V=='c' else 0
+def note(f): return 440*2**((f+TR-69)/12)
 def env(dur,a=0.01,d=0.3,s=0.0,rel=0.05):
     m=int(dur*sr); x=np.arange(m)/sr
     e=np.where(x<a,x/a,np.maximum(s,np.exp(-(x-a)/d)))
