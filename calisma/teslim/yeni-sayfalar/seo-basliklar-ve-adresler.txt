@@ -228,8 +228,8 @@ EN  Adres:     /en/custom-printed-wet-wipes/
     Açıklama:  Wet wipes with your logo in a pocket-sized 7×12 cm pack. For restaurants, takeaway and promotions; 50 g/m², four fragrances. Free samples.
 
 DE  Adres:     /de/erfrischungstuecher-mit-logo/
-    Başlık:    Erfrischungstücher mit Logo für Restaurants | HijyenLab
-    Açıklama:  Erfrischungstücher mit Ihrem Logo im 7×12-cm-Päckchen. Für Restaurants, Lieferservice und als Werbeartikel; 50 g/m², vier Düfte. Gratis Muster.
+    Başlık:    Erfrischungstücher & Feuchttücher mit Logo | HijyenLab
+    Açıklama:  Erfrischungstücher (Feuchttücher) mit Ihrem Logo im 7×12-cm-Päckchen. Für Restaurants, Lieferservice und als Werbeartikel; vier Düfte. Gratis Muster.
 
 FR  Adres:     /fr/lingettes-personnalisees/
     Başlık:    Lingettes personnalisées pour restaurants | HijyenLab
