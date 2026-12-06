@@ -8,6 +8,7 @@ import os, re, sys, glob
 K = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # calisma/
 T = K + '/teslim'
 degisen = []
+DILLER = {'tr', 'en', 'de', 'fr', 'es', 'ru', 'ro', 'ar', 'el', 'bg', 'it'}
 
 
 def yaz(f, t, o):
@@ -174,6 +175,37 @@ if OLCUM:
             t = t.rstrip('\n') + '\n' + OLCUM2 + '\n'
         yaz(f, t, o)
 
+# 9) Blog yazılarına yazar ve tarih: görünür satır + BlogPosting şemasında datePublished/dateModified.
+#    Tarih teslim tarihidir; webmaster yayımladığı gün TARIH değerini değiştirip betiği yeniden çalıştırabilir.
+TARIH = '2026-12-06'
+YAZAR = {'tr': ('HijyenLab üretim ekibi', '6 Aralık 2026'), 'en': ('HijyenLab production team', '6 December 2026'),
+         'de': ('HijyenLab-Produktionsteam', '6. Dezember 2026'), 'fr': ('Équipe de production HijyenLab', '6 décembre 2026'),
+         'es': ('Equipo de producción de HijyenLab', '6 de diciembre de 2026'), 'ru': ('Производственная команда HijyenLab', '6 декабря 2026 г.'),
+         'ro': ('Echipa de producție HijyenLab', '6 decembrie 2026'), 'ar': ('فريق الإنتاج في HijyenLab', '6 ديسمبر 2026'),
+         'el': ('Ομάδα παραγωγής HijyenLab', '6 Δεκεμβρίου 2026'), 'bg': ('Производственият екип на HijyenLab', '6 декември 2026 г.'),
+         'it': ('Team di produzione HijyenLab', '6 dicembre 2026')}
+
+
+def blog_yazar(t, L):
+    if '<article class="hl-yazi">' not in t or '"@type": "Blog", ' in t:  # blog ana sayfası (liste) hariç
+        return t
+    ad, gun = YAZAR[L]
+    if 'class="hl-yazar"' not in t:
+        t = re.sub(r'(<div class="ust"><span>[^<]*</span>[^<]*)(</div>)',
+                   lambda m: m.group(1) + ' · <span class="hl-yazar">' + ad + '</span> · <time datetime="' + TARIH + '">' + gun + '</time>' + m.group(2), t, count=1)
+    t = re.sub(r'<span class="hl-yazar">[^<]*</span>', '<span class="hl-yazar">' + ad + '</span>', t)
+    if '"datePublished"' not in t:
+        t = t.replace('"@type": "BlogPosting", ', '"@type": "BlogPosting", "datePublished": "' + TARIH + '", "dateModified": "' + TARIH + '", ', 1)
+    if '.hl-yazar{' not in t:
+        t = t.replace('</style>', '.hl-yazi .ust .hl-yazar{all:unset;font-weight:600}\n</style>', 1)
+    return t
+
+
+for f in glob.glob(T + '/blog/*.html') + glob.glob(T + '/blog-diller/*/*.html'):
+    L = next((p for p in f.replace(os.sep, '/').split('/') if p in DILLER), 'tr')
+    t = o = open(f, encoding='utf-8').read()
+    yaz(f, blog_yazar(t, L), o)
+
 print(len(degisen), 'dosya değişti')
-for d in degisen:
+for d in degisen[:40]:
     print(' ', d)
