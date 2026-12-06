@@ -24,3 +24,9 @@ Kazanç: yaklaşık 7 ekran. Bunun 4 ekranı yalnızca Ürünler bölümünden g
 1. Önce yalnızca Türkçe görsel önizlemesi (telefon + masaüstü).
 2. Onay gelirse 11 dile uygulama ve yeniden ölçme.
 3. Ürün kartlarındaki metinler kısalacağı için metin değişikliği olarak ayrıca onaya sunulur.
+
+## Türkçe önizleme sonucu (06.12.2026)
+Araç: `calisma/araclar/ana_kisalt_tr_taslak.py` (yalnızca Türkçe, onay bekliyor; teslim dosyalarına uygulanmadı).
+- Telefon: 21,5 → **14,9** ekran (Ürünler 6,4 → 1,7 · Baskı 2,7 → 1,4 · Baskısız 1,6 → 1,0)
+- Masaüstü: 17,6 → **13,4** ekran
+- İletişim formuna dokunulmadı (alan çıkarmak formun gönderdiği bilgileri değiştirir; ayrı onay).
