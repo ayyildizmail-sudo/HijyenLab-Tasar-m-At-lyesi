@@ -345,3 +345,8 @@ D (koruyun) maddeleri: kullanıcıyla konuşulacak.
   Zincirlikuyu V.D. 470 133 1618, MERSİS 0470133161800001. Sitedeki adres "Talatpaşa Cad. No:5, 34394 Levent" — KARAR: her yerde kaşedeki adres (son_duzeltmeler.py adım 10). Yetkili (Impressum): Mustafa Basut.
 - 06.12.2026 GDPR (gizlilik penceresi 10. madde) + Impressum + alt bilgi bağlantısı 8 dilde (de fr es it ro el bg en) uygulandı: son_duzeltmeler.py adım 12, metinler araclar/gdpr_impressum.py.
   Yetkili adı (Mustafa Basut) yalnızca de ve fr'de (kullanıcı kararı). AB temsilcisi (m.27) yazılmadı — avukat kararına bırakıldı. TR, RU, AR değişmedi.
+
+## Ana sayfa kısaltma uygulandı (06.12.2026)
+- Kullanıcı onayı: 5 ürün tek ızgarada kısa kart; koku bölümü kalıyor (kompakt 2×2); "Oshibori kimler için?" kalıyor (mavi bant, küçük kartlar); Baskı 4 adım sıkı; Pantone kompakt ızgara; Baskısız telefonda yana kayan raf. İletişim formuna dokunulmadı.
+- Araç: `araclar/ana_kisalt.py`, `son_duzeltmeler.py` adım 13'ten çağrılır (11 dil, tekrar çalıştırmak güvenli).
+- Telefon ekran sayısı: TR 21,5 → 16,2 · EN 22,0 → 16,6 · DE 23,1 → 17,4 · AR 21,3 → 16,1 (diğerleri benzer).

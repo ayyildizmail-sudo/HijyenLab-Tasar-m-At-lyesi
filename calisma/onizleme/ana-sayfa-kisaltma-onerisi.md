@@ -1,4 +1,4 @@
-# Ana sayfa kısaltma önerisi (yalnızca öneri, uygulanmadı)
+# Ana sayfa kısaltma önerisi (06.12.2026 onaylandı ve 11 dile uygulandı; ayrıntı NOTLAR.md)
 
 Ölçüm (06.12.2026, Türkçe ana sayfa): telefonda **21,5 ekran**, masaüstünde **17,6 ekran**.
 Hedef: telefonda **13–14 ekran**. Hiçbir bölüm silinmez. Ayrıntı artık var olan ürün sayfalarına ve bloga taşınır.

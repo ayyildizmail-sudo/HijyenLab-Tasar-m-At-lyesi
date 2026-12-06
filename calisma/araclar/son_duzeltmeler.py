@@ -307,6 +307,21 @@ for L in GI.METIN:
             t = o = open(f, encoding='utf-8').read()
             yaz(f, gdpr(t, L), o)
 
+# 13) Ana sayfa kısaltma (06.12.2026 onaylı): Ürünler/Baskı/Baskısız sıkılaştırma, 11 dil (ana_kisalt.py).
+import ana_kisalt as AK
+for L in sorted(DILLER):
+    hedef = [f'{T}/hijyenlab-ana-sayfa-{L}.html']
+    for ek in sys.argv[1:]:
+        hedef += glob.glob(f'{ek}/ana-sayfa/{L}/index.html')
+        if L == 'tr':  # önizleme sitesinde Türkçe ana sayfa kökte
+            hedef += glob.glob(f'{ek}/ana-sayfa/index.html')
+        if L == 'it':
+            hedef += glob.glob(f'{ek}/ana.html')
+    for f in hedef:
+        if os.path.exists(f):
+            t = o = open(f, encoding='utf-8').read()
+            yaz(f, AK.kisalt(t, L), o)
+
 print(len(degisen), 'dosya değişti')
 for d in degisen[:40]:
     print(' ', d)
