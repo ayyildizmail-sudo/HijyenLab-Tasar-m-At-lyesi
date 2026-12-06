@@ -322,3 +322,12 @@ D (koruyun) maddeleri: kullanıcıyla konuşulacak.
 - Yabancı dil sayfalarındaki TR yazılı paket görselleri 10 dilde üretildi: `calisma/araclar/dil_paket.py` (teslim3.py / blog_teslim.py / derle_it.py SONRASINDA mutlaka çalıştır).
 - Pantone 2027 görseli 10 dilde: `calisma/pantone/dil_gorsel.py`. Ambalaj tasarımı / renkli / selefonlu görseller: `calisma/araclar/renkli_dil.py`.
 - İtalyanca onaylandı (06.12): SEO başlıkları, WEBMASTER_TALIMATI (WPML el, bg, it kurulumu) ve 4 zip'e eklendi. Ayrıntılı paketteki dil bölüm klasörlerinde it yok (tek dosya ana sayfa yeterli).
+
+## 06.12.2026 · 5 firma denetimi sonrası kararlar (kullanıcı)
+- Atölye "fiyat al" düğmesi: OLDUĞU GİBİ KALSIN.
+- Referans logoları: HEPSİ KALSIN. Rixos (TR) / Hilton (diğer diller): ikisi de doğru, DİLE GÖRE KALSIN.
+- CE: belge var, KALSIN. "Türkiye'nin en iyi": KALSIN. Geri dönüştürülebilir / her ülkeye uygun: belge var, KALSIN.
+- CC BY fotoğraflar: OLDUĞU GİBİ KALSIN (fotoğrafçı adı gösterilmez kuralı).
+- YAPILACAK: Arapça taşma; küçük kod hataları (blog "ja", Oshibori kapanmamış div, ES başlık çakışması); hız (lazy-load, masaüstü CLS); mikrodalga 100°C cümlesi;
+  kalıp girişleri temizle; blogda yazar + tarih; tek webmaster talimatı + eski bölüm dosyaları arşive; ana sayfa kısaltma ÖNERİSİ (onaysız uygulanmaz);
+  AB dillerinde GDPR + Impressum (firma bilgileri kullanıcıdan); İran ve Rusya AB dillerinde gizlensin; alt sayfalara tıklama ölçümü.
