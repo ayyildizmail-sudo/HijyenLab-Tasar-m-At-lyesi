@@ -350,3 +350,6 @@ D (koruyun) maddeleri: kullanıcıyla konuşulacak.
 - Kullanıcı onayı: 5 ürün tek ızgarada kısa kart; koku bölümü kalıyor (kompakt 2×2); "Oshibori kimler için?" kalıyor (mavi bant, küçük kartlar); Baskı 4 adım sıkı; Pantone kompakt ızgara; Baskısız telefonda yana kayan raf. İletişim formuna dokunulmadı.
 - Araç: `araclar/ana_kisalt.py`, `son_duzeltmeler.py` adım 13'ten çağrılır (11 dil, tekrar çalıştırmak güvenli).
 - Telefon ekran sayısı: TR 21,5 → 16,2 · EN 22,0 → 16,6 · DE 23,1 → 17,4 · AR 21,3 → 16,1 (diğerleri benzer).
+
+## Avukat onayı (06.12.2026)
+- Kullanıcı avukatla görüştü: GDPR/Impressum metinleri ve AB temsilcisi (GDPR md. 27) konusu "tamam". Metinler olduğu gibi kalıyor; AB temsilcisi metne eklenmedi.
