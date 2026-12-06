@@ -70,3 +70,18 @@ Nereye: WordPress sayfa adresi (kalıcı bağlantı) + Yoast SEO başlığı ve 
     Dosya:     13-wet-wipes-for-takeaway-orders.html
     Başlık:    Wet Wipes for Takeaway: Why and How Many? | HijyenLab
     Açıklama:  Why add wet wipes to takeaway orders, and how many per order? Monthly quantity table, sizes, fragrance and custom-printed order details.
+
+14  Adres:     /en/blog/wet-towel-fabric-nonwoven-spunlace-gsm/
+    Dosya:     14-wet-towel-fabric-nonwoven-spunlace-gsm.html
+    Başlık:    Wet Towel Fabric: Nonwoven, Spunlace and g/m² | HijyenLab
+    Açıklama:  What do nonwoven, spunlace and g/m² (gsm) mean in a wet towel quote? A fabric weight table, the fabrics HijyenLab uses and what to check in quotes.
+
+15  Adres:     /en/blog/wet-towel-warmer-use-and-cleaning/
+    Dosya:     15-wet-towel-warmer-use-and-cleaning.html
+    Başlık:    How to Use and Clean a Wet Towel Warmer | HijyenLab
+    Açıklama:  Setup, daily use and cleaning of a wet towel warmer. BM41: 70–80°C, 60–70 packs, 23 litres. No warmer? Packs heat in a microwave in about 10 seconds.
+
+16  Adres:     /en/blog/hot-towel-service-aircraft-yachts/
+    Dosya:     16-hot-towel-service-aircraft-yachts.html
+    Başlık:    Hot Towels on Planes and Yachts: When and Which? | HijyenLab
+    Açıklama:  Hot and cold towel service on airlines and yachts: when to serve, which product to choose and how to heat it. Oshibori, roll wet towels and custom printing.
