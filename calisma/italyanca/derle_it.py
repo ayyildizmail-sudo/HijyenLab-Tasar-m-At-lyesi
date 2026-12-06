@@ -10,7 +10,8 @@ SLUG={'/en/roll-wet-towels/':'/it/salviette-rinfrescanti-in-rotolo/','/en/folded
 '/en/blog/what-is-ifra-wet-towel-fragrances/':'/it/blog/cos-e-ifra-profumazioni-delle-salviette/','/en/blog/choosing-wet-towels-for-hotels-restaurants/':'/it/blog/scegliere-salviette-per-hotel-e-ristoranti/',
 '/en/blog/scented-wet-towels-vs-cologne-wipes/':'/it/blog/salviette-profumate-o-alla-colonia/','/en/blog/hot-towel-or-cold-towel/':'/it/blog/salvietta-calda-o-fredda/',
 '/en/blog/wet-towel-quote-checklist/':'/it/blog/checklist-per-il-preventivo-di-salviette/','/en/blog/how-many-wet-towels-per-month/':'/it/blog/quante-salviette-servono-al-mese/',
-'/en/blog/wet-wipes-for-takeaway-orders/':'/it/blog/salviettine-per-consegne-a-domicilio/','/en/blog/':'/it/blog/','/en/':'/it/'}
+'/en/blog/wet-wipes-for-takeaway-orders/':'/it/blog/salviettine-per-consegne-a-domicilio/',
+'/en/blog/wet-towel-fabric-nonwoven-spunlace-gsm/':'/it/blog/tessuto-salviette-non-tessuto-spunlace-gsm/','/en/blog/wet-towel-warmer-use-and-cleaning/':'/it/blog/come-usare-e-pulire-lo-scaldasalviette/','/en/blog/hot-towel-service-aircraft-yachts/':'/it/blog/salviette-calde-su-aerei-e-yacht/','/en/blog/':'/it/blog/','/en/':'/it/'}
 WA={'Hello, I would like some information.':'Buongiorno, vorrei avere alcune informazioni.',
 'Hello, I would like information about the BM41 towel warmer.':'Buongiorno, vorrei informazioni sullo scaldasalviette BM41.',
 'Hello, we have ordered before and would like to reorder with the same design. Company: ':'Buongiorno, abbiamo già ordinato da voi e vorremmo riordinare con la stessa grafica. Azienda: ',
