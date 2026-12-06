@@ -70,3 +70,18 @@ Nereye: WordPress sayfa adresi (kalıcı bağlantı) + Yoast SEO başlığı ve 
     Dosya:     13-paket-serviste-islak-mendil.html
     Başlık:    Paket Serviste Islak Mendil: Neden ve Sipariş Başına Kaç Tane? | HijyenLab
     Açıklama:  Paket servis siparişine neden ıslak mendil konur, sipariş başına kaç tane gerekir? Aylık adet tablosu, ölçüler, koku ve logolu sipariş bilgisi.
+
+14  Adres:     /blog/islak-havlu-kumasi-spunlace-gsm/
+    Dosya:     14-islak-havlu-kumasi-spunlace-gsm.html
+    Başlık:    Islak Havlu Kumaşı: Nonwoven, Spunlace ve gr/m² Nedir? | HijyenLab
+    Açıklama:  Islak havlu teklifindeki nonwoven, spunlace ve gr/m² (gsm) ne demek? Gramaj tablosu, HijyenLab ürünlerinin kumaşı ve teklif kıyaslarken bakılacaklar.
+
+15  Adres:     /blog/islak-havlu-isiticisi-kullanimi-temizligi/
+    Dosya:     15-islak-havlu-isiticisi-kullanimi-temizligi.html
+    Başlık:    Islak Havlu Isıtıcısı Nasıl Kullanılır ve Temizlenir? | HijyenLab
+    Açıklama:  Islak havlu ısıtıcısında kurulum, günlük kullanım ve temizlik adımları. BM41: 70–80°C, 60–70 paket, 23 litre. Isıtıcı yoksa mikrodalgada 10 saniye.
+
+16  Adres:     /blog/ucakta-ve-yatta-sicak-havlu/
+    Dosya:     16-ucakta-ve-yatta-sicak-havlu.html
+    Başlık:    Uçakta ve Yatta Sıcak Havlu Servisi: Ne Zaman, Hangi Havlu? | HijyenLab
+    Açıklama:  Havayollarında ve yatlarda sıcak ve soğuk havlu servisi: ne zaman sunulur, hangi ürün seçilir, nasıl ısıtılır? Oshibori, rulo ıslak havlu ve logolu sipariş.

@@ -8,7 +8,7 @@ PAKET (HijyenLab_Webmaster_Paketi.zip)
   1-baslik-kodu/        hijyenlab-baslik-kodu.html (bütün site için tek kod)
   2-ana-sayfalar/       11 dilin ana sayfası (her dil TEK dosya) + Google başlıkları + paylaşım görselleri
   3-yeni-sayfalar/      6 ürün sayfası × 11 dil + görseller + adres/başlık listesi
-  4-blog/               blog ana sayfası + 13 yazı × 11 dil + görseller + adres/başlık listeleri
+  4-blog/               blog ana sayfası + 16 yazı × 11 dil + görseller + adres/başlık listeleri
   5-site-dosyalari/     llms.txt, kobalt logo, form e-posta kodu (PHP)
   arsiv/                eski dosyalar (kullanılmaz)
 
@@ -61,7 +61,7 @@ AŞAMA 2 · TÜRKÇE (≈ 6–8 saat, 2. gün)
       3-yeni-sayfalar/seo-basliklar-ve-adresler.txt dosyasında → Elementor → HTML bileşeni →
       3-yeni-sayfalar/tr/hijyenlab-<sayfa>-tr.html → Yayınla.
   2.2 Blog: önce "Blog" adlı SAYFA, adres /blog/ → 4-blog/tr/00-blog-ana-sayfa.html → Yayınla.
-      Sonra 13 yazının her biri için yeni SAYFA (yazı/post değil) → "Üst sayfa": Blog → adres ve Yoast bilgisi
+      Sonra 16 yazının her biri için yeni SAYFA (yazı/post değil) → "Üst sayfa": Blog → adres ve Yoast bilgisi
       4-blog/tr/seo-basliklar-ve-adresler.txt dosyasında → ilgili dosya (ör. 02-oshibori-nedir.html) → Yayınla.
       Kontrol: hijyenlab.com/blog/ açılmalı, 13 kart görünmeli, her kart kendi yazısına gitmeli.
   2.3 Ana sayfa (EN SON): ana sayfayı Elementor ile açın → eski içeriği silin → HTML bileşeni →
