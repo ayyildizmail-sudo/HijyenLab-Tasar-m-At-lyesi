@@ -316,3 +316,9 @@ D (koruyun) maddeleri: kullanıcıyla konuşulacak.
 - "İngilizce ve Türkçe konuşuyoruz" ifadesi (bütün çevirileri) sitenin her yerinden KALDIRILDI; hiçbir dilde hiçbir sayfada olmayacak (kullanıcı kararı).
 - İtalyanca 11. dil olarak eklendi (calisma/italyanca: seg.py + derle_it.py, kaynak İngilizce teslim).
 - Ürün sayfası paket görselleri her dilde kendi dilinde olacak (kullanıcı kararı).
+
+
+## 06.12.2026 · Dil görselleri ve İtalyanca teslim
+- Yabancı dil sayfalarındaki TR yazılı paket görselleri 10 dilde üretildi: `calisma/araclar/dil_paket.py` (teslim3.py / blog_teslim.py / derle_it.py SONRASINDA mutlaka çalıştır).
+- Pantone 2027 görseli 10 dilde: `calisma/pantone/dil_gorsel.py`. Ambalaj tasarımı / renkli / selefonlu görseller: `calisma/araclar/renkli_dil.py`.
+- İtalyanca onaylandı (06.12): SEO başlıkları, WEBMASTER_TALIMATI (WPML el, bg, it kurulumu) ve 4 zip'e eklendi. Ayrıntılı paketteki dil bölüm klasörlerinde it yok (tek dosya ana sayfa yeterli).

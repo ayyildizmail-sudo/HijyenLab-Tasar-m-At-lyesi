@@ -44,6 +44,10 @@ BG  Adres:     /bg/oshibori/
     Başlık:    Oshibori с лого · Топла кърпа от 100% памук | HijyenLab
     Açıklama:  Oshibori от 100% памук с Вашето лого, индивидуално опаковани, за хотели и ресторанти. Топли с нагревател, студени от хладилника. Безплатни мостри.
 
+IT  Adres:     /it/oshibori/
+    Başlık:    Oshibori con logo · Salvietta calda in cotone | HijyenLab
+    Açıklama:  Oshibori in 100% cotone con il vostro logo, confezionati singolarmente, per hotel e ristoranti. Caldi dallo scaldasalviette o freddi. Campioni gratuiti.
+
 ======================================================================
 ISLAK HAVLU ISITICISI
 ======================================================================
@@ -86,6 +90,10 @@ EL  Adres:     /el/thermantiras-ygron-petseton/
 BG  Adres:     /bg/nagrevatel-za-mokri-karpi/
     Başlık:    Нагревател за мокри кърпи BM41 · Топли кърпи | HijyenLab
     Açıklama:  BM41 поддържа опаковани мокри кърпи и Oshibori топли при около 70–80°C с термостат. Капацитет 60–70 пакетчета, два коша от неръждаема стомана, UV лампа.
+
+IT  Adres:     /it/scaldasalviette/
+    Başlık:    Scaldasalviette BM41 per salviette calde | HijyenLab
+    Açıklama:  Lo scaldasalviette BM41 mantiene salviette confezionate e Oshibori a circa 70–80°C con termostato. 60–70 confezioni, due cestelli inox, lampada UV.
 
 ======================================================================
 SICAK VE SOĞUK HAVLU SERVISI
@@ -130,6 +138,10 @@ BG  Adres:     /bg/topli-i-studeni-karpi/
     Başlık:    Топли и студени кърпи · Ресторанти и хотели | HijyenLab
     Açıklama:  Една кърпа, два начина на посрещане: топла при 70–80°C през зимата, студена при +4°C през лятото. С навити и сгънати мокри кърпи и Oshibori с лого.
 
+IT  Adres:     /it/salviette-calde-e-fredde/
+    Başlık:    Salviette calde e fredde per ristoranti e hotel | HijyenLab
+    Açıklama:  Una salvietta, due modi di accogliere: calda a 70–80°C d'inverno, fredda a +4°C d'estate. Con salviette in rotolo, piegate e Oshibori personalizzati.
+
 ======================================================================
 RULO ISLAK HAVLU
 ======================================================================
@@ -172,6 +184,10 @@ EL  Adres:     /el/ygres-petsetes-rolo/
 BG  Adres:     /bg/naviti-mokri-karpi/
     Başlık:    Навити мокри кърпи с лого 25×30 cm | HijyenLab
     Açıklama:  Навити мокри кърпи с Вашето лого за хотели, ресторанти и кафенета. 25×25, 25×30, 30×30, 30×35 cm; здрав плат 60 g/m², четири аромата. Безплатни мостри.
+
+IT  Adres:     /it/salviette-rinfrescanti-in-rotolo/
+    Başlık:    Salviette rinfrescanti in rotolo con logo | HijyenLab
+    Açıklama:  Salviette rinfrescanti personalizzate in rotolo per hotel, ristoranti e caffè. Da 25×25 a 30×35 cm, tessuto 60 g/m², 4 profumazioni. Campioni gratuiti.
 
 ======================================================================
 KATLI ISLAK HAVLU
@@ -216,6 +232,10 @@ BG  Adres:     /bg/sganati-mokri-karpi/
     Başlık:    Сгънати мокри кърпи с лого 20×25 cm | HijyenLab
     Açıklama:  Сгъната мокра кърпа 20×25 cm в пакетче 14 cm. Същият плат 60 g/m² като навитата кърпа, опаковка с лого, топло или студено сервиране. Безплатни мостри.
 
+IT  Adres:     /it/salviette-rinfrescanti-piegate/
+    Başlık:    Salviette rinfrescanti piegate 20×25 cm | HijyenLab
+    Açıklama:  Salvietta rinfrescante piegata 20×25 cm, confezione da 14 cm. Stesso tessuto 60 g/m² delle salviette in rotolo, con logo, calda o fredda. Campioni gratis.
+
 ======================================================================
 LOGOLU ISLAK MENDIL
 ======================================================================
@@ -258,4 +278,8 @@ EL  Adres:     /el/ygra-mantilakia-me-logotypo/
 BG  Adres:     /bg/mokri-karpichki-s-logo/
     Başlık:    Мокри кърпички с лого за ресторанти | HijyenLab
     Açıklama:  Мокри кърпички с лого в джобно пакетче 7×12 cm за ресторанти, храна за вкъщи и реклама. 50 g/m², четири аромата. Безплатни мостри.
+
+IT  Adres:     /it/salviettine-umidificate-personalizzate/
+    Başlık:    Salviettine umidificate con logo per ristoranti | HijyenLab
+    Açıklama:  Salviettine umidificate con logo in confezione tascabile 7×12 cm. Per ristoranti, asporto e promozioni; 50 g/m², 4 profumazioni. Campioni gratuiti.
 
