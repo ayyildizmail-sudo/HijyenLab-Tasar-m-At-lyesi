@@ -55,3 +55,18 @@ Nereye: WordPress sayfa adresi (kalıcı bağlantı) + Yoast SEO başlığı ve 
     Dosya:     10-sicak-havlu-mu-soguk-havlu-mu.html
     Başlık:    Sıcak Havlu mu Soğuk Havlu mu? Mevsime Göre Servis | HijyenLab
     Açıklama:  Sıcak havlu mu soğuk havlu mu? Mevsime göre karşılama önerileri, ısıtıcı ve buzdolabı sıcaklıkları, uygun ürünler ve stok planlama.
+
+11  Adres:     /blog/islak-havlu-teklif-kontrol-listesi/
+    Dosya:     11-islak-havlu-teklif-kontrol-listesi.html
+    Başlık:    Islak Havlu Teklifi İsterken Neler Gönderilir? Kontrol Listesi | HijyenLab
+    Açıklama:  Logolu ıslak havlu ve ıslak mendil teklifi için gereken bilgiler: ürün, ölçü, adet, zemin, koku, logo, tarih ve teslim. Kopyalanabilir kısa liste.
+
+12  Adres:     /blog/restoran-aylik-islak-havlu-ihtiyaci/
+    Dosya:     12-restoran-aylik-islak-havlu-ihtiyaci.html
+    Başlık:    Restoran İçin Ayda Kaç Islak Havlu Gerekir? Hesaplama Örnekleri | HijyenLab
+    Açıklama:  Restoranınızın aylık ıslak havlu ihtiyacını hesaplayın: misafir başına 3 adet, paket serviste sipariş başına 2 mendil. Tek ve çok şubeli örnek tablolar, stok önerisi.
+
+13  Adres:     /blog/paket-serviste-islak-mendil/
+    Dosya:     13-paket-serviste-islak-mendil.html
+    Başlık:    Paket Serviste Islak Mendil: Neden ve Sipariş Başına Kaç Tane? | HijyenLab
+    Açıklama:  Paket servis siparişine neden ıslak mendil konur, sipariş başına kaç tane gerekir? Aylık adet tablosu, ölçüler, koku ve logolu sipariş bilgisi.
