@@ -116,7 +116,7 @@ RULO = dict(
          ('Ücretsiz numune alabilir miyim?', 'Evet. İşletmenizi yazın; numuneniz en geç ertesi gün kargoda, kargo masrafı bizden.'),
          ('Klişe ücreti her siparişte alınır mı?', 'Hayır. Klişe bir kez hazırlanır; aynı tasarımla tekrar siparişte yeniden ücret alınmaz.')],
     bant='Rulo ıslak havlu numunenizi hemen isteyin',
-    ilgili=[('katli', 'Katlı ıslak havlu'), ('mendil', 'Logolu ıslak mendil'), ('osh', 'Oshibori'), ('isitici', 'Islak havlu ısıtıcısı'), ('sicak', 'Sıcak ve soğuk havlu servisi')])
+    ilgili=[('katli', 'Katlı ıslak havlu'), ('mendil', 'Logolu ıslak mendil'), ('oshibori', 'Oshibori'), ('isitici', 'Islak havlu ısıtıcısı'), ('sicak', 'Sıcak ve soğuk havlu servisi')])
 
 KATLI = dict(
     adres='/katli-islak-havlu/', sekme='Katlı Islak Havlu Taslağı', kisa='Katlı ıslak havlu',
@@ -143,13 +143,13 @@ KATLI = dict(
          ('Ücretsiz numune alabilir miyim?', 'Evet. İşletmenizi yazın; numuneniz en geç ertesi gün kargoda, kargo masrafı bizden.'),
          ('Klişe ücreti her siparişte alınır mı?', 'Hayır. Klişe bir kez hazırlanır; aynı tasarımla tekrar siparişte yeniden ücret alınmaz.')],
     bant='Katlı ıslak havlu numunenizi hemen isteyin',
-    ilgili=[('rulo', 'Rulo ıslak havlu'), ('mendil', 'Logolu ıslak mendil'), ('osh', 'Oshibori'), ('isitici', 'Islak havlu ısıtıcısı')])
+    ilgili=[('rulo', 'Rulo ıslak havlu'), ('mendil', 'Logolu ıslak mendil'), ('oshibori', 'Oshibori'), ('isitici', 'Islak havlu ısıtıcısı')])
 
 MENDIL_SERVIS = '''<section class="bolum z"><div class="ic"><h2>Nerede, nasıl kullanılır?</h2><p>Cebe sığan paketiyle ıslak mendil, markanızı masadan çıkıp müşterinizin yanına taşır.</p>
   <div class="servis">
     <div class="sv c"><img src="g/olcek-mendil.jpg" alt="Logolu ıslak mendil paketi"><div><b>2</b><h3>Paket serviste</h3><p>Her siparişe 2 ıslak mendil koymanız yeterli; logonuz müşterinizin sofrasına kadar gider.</p></div></div>
     <div class="sv o"><img src="g/mendil.jpg" alt="Beyaz ve renkli zeminli ıslak mendil paketleri"><div><b>7×12</b><h3>Masada ve promosyonda</h3><p>Küçük paketi masada az yer kaplar; fuar, etkinlik ve promosyonlarda çok tercih edilir.</p></div></div>
-  </div><p style="margin-top:18px">Islak mendil oda sıcaklığında kullanılır; sıcak servis önerilmez. Sıcak servis için ''' + L('rulo', 'rulo ıslak havlu', ' style="color:var(--lac);font-weight:700"') + ', ' + L('katli', 'katlı ıslak havlu', ' style="color:var(--lac);font-weight:700"') + ' ya da ' + L('osh', 'Oshibori', ' style="color:var(--lac);font-weight:700"') + ''' kullanın.</p></div></section>'''
+  </div><p style="margin-top:18px">Islak mendil oda sıcaklığında kullanılır; sıcak servis önerilmez.</p><p style="margin-top:6px">Sıcak servise uygun ürünlerimiz: ''' + ' · '.join(L(h, a, ' style="color:var(--lac);font-weight:700"') for h, a in [('rulo', 'Rulo ıslak havlu'), ('katli', 'Katlı ıslak havlu'), ('oshibori', 'Oshibori')]) + '''</p></div></section>'''
 
 MENDIL = dict(
     adres='/logolu-islak-mendil/', sekme='Logolu Islak Mendil Taslağı', kisa='Logolu ıslak mendil',
@@ -177,7 +177,7 @@ MENDIL = dict(
          ('Ücretsiz numune alabilir miyim?', 'Evet. İşletmenizi yazın; numuneniz en geç ertesi gün kargoda, kargo masrafı bizden.'),
          ('Klişe ücreti her siparişte alınır mı?', 'Hayır. Klişe bir kez hazırlanır; aynı tasarımla tekrar siparişte yeniden ücret alınmaz.')],
     bant='Islak mendil numunenizi hemen isteyin',
-    ilgili=[('rulo', 'Rulo ıslak havlu'), ('katli', 'Katlı ıslak havlu'), ('osh', 'Oshibori')])
+    ilgili=[('rulo', 'Rulo ıslak havlu'), ('katli', 'Katlı ıslak havlu'), ('oshibori', 'Oshibori')])
 
 GORSEL = {'olcek-rulo.jpg': 'sicak-soguk/g', 'olcek-katli.jpg': 'sicak-soguk/g', 'olcek-mendil.jpg': 'sicak-soguk/g', 'rulo.jpg': 'sicak-soguk/g', 'katli.jpg': 'sicak-soguk/g',
           'mendil.jpg': 'sicak-soguk/g', 'rulolar.png': 'sicak-soguk/g', 'buzdolabi.jpg': 'oshibori/g', 'isitici.jpg': 'oshibori/g', 'ifra-logo.png': 'oshibori/g',
