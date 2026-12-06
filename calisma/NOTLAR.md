@@ -311,3 +311,8 @@ D (koruyun) maddeleri: kullanıcıyla konuşulacak.
 - 02.12.2026 Ana sayfada Oshibori kartlarının altına "Oshibori kimler için?" 5 fotoğraflı satır eklendi (kullanıcı onaylı, 10 dil).
 - 02.12.2026 Oshibori ve ısıtıcı sayfası taslakları kullanıcı tarafından onaylandı (çeviri ve webmaster teslimi sırada).
 - 02.12.2026 Yeni sayfaların yabancı dil sürümlerinde de ana sayfadaki yurt dışı koşulları geçerli (en az 1 palet, kargo müşteriye ait, uluslararası kargo hariç, özel koku 1 palet) — kullanıcı onaylı.
+
+## 06.12.2026 · Kararlar
+- "İngilizce ve Türkçe konuşuyoruz" ifadesi (bütün çevirileri) sitenin her yerinden KALDIRILDI; hiçbir dilde hiçbir sayfada olmayacak (kullanıcı kararı).
+- İtalyanca 11. dil olarak eklendi (calisma/italyanca: seg.py + derle_it.py, kaynak İngilizce teslim).
+- Ürün sayfası paket görselleri her dilde kendi dilinde olacak (kullanıcı kararı).
