@@ -389,9 +389,6 @@ def uygula(T, yaz, ekler=()):
             t = yazi_tipi(t, L)
             if L != 'tr':
                 t = ce(t, L)
-            else:
-                for a, y in TR_ANINDA:
-                    t = re.sub(a, y, t)
             t = urun_yazilar(t, L, u, blog)
             t = urun_sema(t, L, u, b)
             t = video_dugme(t, L)

@@ -375,3 +375,4 @@ Kullanıcı onayladı; çevirilerde bu farklar bilerek korunur:
 - Ana sayfa görselleri artık /wp-content/uploads/hijyenlab-site/ (eklenti teslim/gorseller'i kopyalar); GitHub Pages bağımlılığı kalktı.
 - Google Analytics yalnızca analiz çerezine izin verilince yüklenir; ürün/blog sayfalarında "Çerez ayarları" bağlantısı (izni geri çekme).
 - Kod: araclar/uzman_ana.py ve araclar/uzman_urun_blog.py, son_duzeltmeler.py sonunda çağrılır.
+- 07.12 DÜZELTME (kullanıcı): Tasarım Atölyesi Türkçe sayfada KALIR ("sitede olacak, yayınlandığında görünmeli"). WhatsApp'a çevirme geri alındı (TR ana sayfa ve TR blog). Atölye adresi GitHub deneme sürümü yerine https://tasarim.hijyenlab.com/ (yayından önce Cloudflare'de kurulmalı; SUNUCU_IHTIYAC_LISTESI A, talimat EK A). Yabancı dillerde WhatsApp bölümü olduğu gibi.

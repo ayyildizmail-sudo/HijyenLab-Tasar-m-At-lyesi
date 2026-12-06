@@ -72,8 +72,10 @@ Bitti. Sorunda: Araçlar → HijyenLab Kurulum → "Sonuç" kutusunun ekran gör
   - Eklenti kurulumdan sonra etkin kalmalı (başlık kodu ve küçük düzeltmeler ondan gelir). Silmeyin.
 
 
-EK A · TASARIM ATÖLYESİ'Nİ KENDİ SUNUCUMUZDA AÇMAK (isteğe bağlı, ayrı iş)
-  Şu an atölye GitHub'daki deneme sürümünden gösteriliyor; fiyat hesaplanıyor ama talep kaydı ve e-posta kapalı.
+EK A · TASARIM ATÖLYESİ: tasarim.hijyenlab.com (YAYINDAN ÖNCE ŞART)
+  Türkçe ana sayfadaki atölye https://tasarim.hijyenlab.com/ adresini açar. Bu adres çalışmadan Türkçe sayfa
+  yayına alınmamalı (atölye kutusu boş kalır). GitHub'daki deneme sürümü yalnızca önizleme içindi: talep kaydı ve
+  e-posta orada kapalı. Gerçek kurulumda teklifler kaydedilir ve info@hijyenlab.com'a gelir.
   - Uygulama: Cloudflare Workers (Vite + React 19, "vinext"), veritabanı Cloudflare D1 (Drizzle migration'ları
     drizzle/0000–0003). Node 24 (en az 22.13), npm 11: npm ci → npm run test:server → npm run build.
   - Önerilen adres: tasarim.hijyenlab.com (önce test-tasarim.hijyenlab.com). Ana WordPress sitesine dokunulmaz.
