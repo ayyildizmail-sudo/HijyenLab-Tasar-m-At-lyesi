@@ -234,6 +234,32 @@ for f in hepsi:
         continue
     yaz(f, adres(t), o)
 
+# 11) Blog girişlerinde kalıplar (İyi haber / Bu yazıda / Peki…?) 11 dilde sadeleştirildi (araclar/giris_sade.py).
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from giris_sade import GIRIS
+BOS = r'(?:[   ]|&nbsp;)'
+GIRIS_RE = []
+for L, ciftler in GIRIS.items():
+    for eski, yeni in ciftler:
+        desen = BOS.join(re.escape(p) for p in eski.split(' ')) if not eski.startswith(' ') else BOS + BOS.join(re.escape(p) for p in eski[1:].split(' '))
+        GIRIS_RE.append((re.compile(desen), yeni))
+
+
+def giris(t):
+    for d, y in GIRIS_RE:
+        t = d.sub(lambda m: y, t)
+    return t
+
+
+for f in hepsi:
+    if f.endswith('giris_sade.py'):
+        continue
+    try:
+        t = o = open(f, encoding='utf-8').read()
+    except (UnicodeDecodeError, IsADirectoryError):
+        continue
+    yaz(f, giris(t), o)
+
 print(len(degisen), 'dosya değişti')
 for d in degisen[:40]:
     print(' ', d)
