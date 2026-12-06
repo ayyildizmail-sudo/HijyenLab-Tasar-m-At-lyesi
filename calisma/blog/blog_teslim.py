@@ -87,11 +87,11 @@ for m in re.finditer(r'<article id="yazi(\d+)">(.*?)</article>', t, re.S):
     tur = re.search(r'<div class="ust"><span>(.*?)</span>', s).group(1)
     ilk = re.search(r'src="([^"]+)"', s)
     yazilar.append(dict(n=n, govde=s, baslik=baslik, aciklama=aciklama, adres=adres, h1=h1, giris=giris, tur=tur, gorsel=ilk.group(1) if ilk else ''))
-assert len(yazilar) == 10, len(yazilar)
+assert len(yazilar) == 13, len(yazilar)
 assert '"g/' not in ''.join(y['govde'] for y in yazilar)
 
 for i, y in enumerate(yazilar):
-    diger = [yazilar[(i + k) % 10] for k in (1, 2, 3)]
+    diger = [yazilar[(i + k) % len(yazilar)] for k in (1, 2, 3)]
     dg = '<div class="diger"><b>Blog\'daki diğer yazılar</b>' + ''.join(f'<a href="{d["adres"]}">{d["h1"]} →</a>' for d in diger) + '<a href="/blog/">Tüm yazılar →</a></div>'
     sayfa = (CSS + '<div class="hl-blog">\n<div class="yol"><a href="/">Ana sayfa</a> › <a href="/blog/">Blog</a> › ' + html.escape(y['h1']) + '</div>\n'
              + '<article class="hl-yazi">' + y['govde'].rstrip() + '\n' + dg + '\n</article>\n</div>\n' + YUKARI + '\n')
