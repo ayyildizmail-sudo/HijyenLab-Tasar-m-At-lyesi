@@ -7,6 +7,7 @@ import re, os, sys, glob, json, html
 from PIL import Image
 SITE = 'https://www.hijyenlab.com'
 KURUM = {'@id': SITE + '/#kurum'}
+DILLER = {'tr', 'en', 'de', 'fr', 'es', 'ru', 'ro', 'ar', 'el', 'bg', 'it'}
 
 
 def duz(s):
@@ -33,7 +34,9 @@ def isle(f, kok, adresler):
     t = re.sub(r'(<img\b[^>]*?)alt=""([^>]*>\s*<h3>)(.*?)(</h3>)', lambda m: m.group(1) + 'alt="' + html.escape(duz(m.group(3))) + '"' + m.group(2) + m.group(3) + m.group(4), t, flags=re.S)
     t = re.sub(r'(<img\b[^>]*?)alt=""([^>]*>\s*</div>\s*<div class="m">\s*<div class="ust">.*?</div>\s*<h2>)(.*?)(</h2>)', lambda m: m.group(1) + 'alt="' + html.escape(duz(m.group(3))) + '"' + m.group(2) + m.group(3) + m.group(4), t, flags=re.S)
     if 'application/ld+json' not in t:
-        lang = (re.search(r'lang="([a-z]{2})"', t) or [None, 'tr'])[1]
+        # Dil, klasör adından (blog-diller/<dil>/, yeni-sayfalar/<dil>/); yoksa Türkçe.
+        # Metindeki ilk lang= etiketine bakılmaz: "おしぼり" gibi bir alıntı (lang="ja") yanlış dil yazdırıyordu.
+        lang = next((p for p in f.replace(os.sep, '/').split('/') if p in DILLER), 'tr')
         adres = adresler.get(os.path.basename(f))
         if not adres:
             m = re.search(r'adres: (/\S*)', t)

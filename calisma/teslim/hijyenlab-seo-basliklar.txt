@@ -20,7 +20,7 @@ FR  /fr/
   Description:  Fabricant de serviettes humides en rouleau, serviettes chaudes et froides, lingettes et Oshibori avec votre logo pour hôtels et restaurants. Échantillons gratuits.
 
 ES  /es/
-  Título:       Toallitas húmedas personalizadas con logo | HijyenLab
+  Título:       Fabricante de toallitas húmedas con logo | HijyenLab
   Descripción:  Fabricante de toallas húmedas en rollo, toallas calientes y frías, toallitas y Oshibori con su logotipo para hoteles y restaurantes. Muestras gratis.
 
 RU  /ru/

@@ -29,6 +29,33 @@ a.addEventListener('click',function(){kaydet(o);});
 x.addEventListener('click',function(){kaydet(su);b.hidden=true;});
 b.hidden=false;})();
 </script>
+<style id="hl-ilk-ekran">/* Masaüstünde ana düğme ilk ekranda; çerez kutusu düğmeleri örtmez (05.12) */
+@media(min-width:961px) and (max-height:940px){
+ html body .hl-ac{padding:28px 28px 34px}
+ html body .hl-ac .hl-ic{min-height:0}
+ html body .hl-ac .hl-ust{margin-bottom:10px}
+ html body .hl-ac h1{font-size:clamp(44px,4.2vw,62px)!important}
+ html body .hl-ac .hl-alt{margin:12px 0 16px;font-size:18px;max-width:460px}
+ html body .hl-ac .hl-liste{display:flex;flex-wrap:wrap;gap:4px 22px;border-left:0}
+ html body .hl-ac .hl-liste button{padding:4px 0 4px 14px;font-size:17px}
+ html body .hl-ac .hl-ilt{margin-top:16px}
+ html body .hl-ac .hl-fiyat{margin-top:12px}
+}
+@media(min-width:961px){
+ html body .hl-cerez{left:auto;right:20px;bottom:20px;justify-content:flex-end}
+ html body .hl-cerez-ic{max-width:440px;padding:16px 18px}
+ html body .hl-cerez-m{font-size:14px}
+ html body .hl-cerez-d button{min-height:40px;padding:0 14px;font-size:14px}
+}
+@media(max-width:600px){
+ html body .hl-cerez{left:6px;right:6px;bottom:6px}
+ html body .hl-cerez-ic{padding:10px 12px;border-radius:14px}
+ html body .hl-cerez-b{display:none}
+ html body .hl-cerez-m{font-size:13.5px;line-height:1.38}
+ html body .hl-cerez-d{margin-top:8px;gap:6px;flex-wrap:nowrap}
+ html body .hl-cerez-d button{flex:1 1 0;min-height:40px;padding:0 6px;font-size:14px}
+}
+</style>
 <section class="hl-ac" aria-label="HijyenLab: en iyilerin tercihi">
 <style>
 .hl-ac{--lac:#1638c4;--koyu:#0a1f7b;--yesil:#c9f0ff;--sure:6.5s;font-family:Blinker,Helvetica,Arial,sans-serif;color:#fff;position:relative;z-index:2;overflow:hidden;
@@ -253,30 +280,3 @@ if(h.indexOf('mailto:')===0){gonder('hl_eposta',a);return;}
 if(h.indexOf('tel:')===0){gonder('hl_telefon',a);return;}
 if(a.classList.contains('hl-baslat')||h.indexOf('#hl-atolye-uygulama')>-1||h.indexOf('HijyenLab-Tasar-m-At-lyesi')>-1){gonder(a.closest('#baskisiz')?'hl_baskisiz':'hl_atolye',a);return;}},true);})();
 </script>
-<style id="hl-ilk-ekran">/* Masaüstünde ana düğme ilk ekranda; çerez kutusu düğmeleri örtmez (05.12) */
-@media(min-width:961px) and (max-height:940px){
- html body .hl-ac{padding:28px 28px 34px}
- html body .hl-ac .hl-ic{min-height:0}
- html body .hl-ac .hl-ust{margin-bottom:10px}
- html body .hl-ac h1{font-size:clamp(44px,4.2vw,62px)!important}
- html body .hl-ac .hl-alt{margin:12px 0 16px;font-size:18px;max-width:460px}
- html body .hl-ac .hl-liste{display:flex;flex-wrap:wrap;gap:4px 22px;border-left:0}
- html body .hl-ac .hl-liste button{padding:4px 0 4px 14px;font-size:17px}
- html body .hl-ac .hl-ilt{margin-top:16px}
- html body .hl-ac .hl-fiyat{margin-top:12px}
-}
-@media(min-width:961px){
- html body .hl-cerez{left:auto;right:20px;bottom:20px;justify-content:flex-end}
- html body .hl-cerez-ic{max-width:440px;padding:16px 18px}
- html body .hl-cerez-m{font-size:14px}
- html body .hl-cerez-d button{min-height:40px;padding:0 14px;font-size:14px}
-}
-@media(max-width:600px){
- html body .hl-cerez{left:6px;right:6px;bottom:6px}
- html body .hl-cerez-ic{padding:10px 12px;border-radius:14px}
- html body .hl-cerez-b{display:none}
- html body .hl-cerez-m{font-size:13.5px;line-height:1.38}
- html body .hl-cerez-d{margin-top:8px;gap:6px;flex-wrap:nowrap}
- html body .hl-cerez-d button{flex:1 1 0;min-height:40px;padding:0 6px;font-size:14px}
-}
-</style>
