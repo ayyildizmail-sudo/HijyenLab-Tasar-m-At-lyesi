@@ -137,6 +137,43 @@ for f in metin:
     t = o = open(f, encoding='utf-8').read()
     yaz(f, mikro(t), o)
 
+# 7) AB dillerindeki sayfalarda (de, fr, es, it, ro, el, bg) ihracat haritasından İran ve Rusya yayları çıkarıldı
+#    (AB alıcılarının uyum kontrolünde olumsuz okunabilir). TR, EN, RU, AR sayfaları olduğu gibi kalır.
+AB = ['de', 'fr', 'es', 'it', 'ro', 'el', 'bg']
+YAY = re.compile(r'<path d="M851 152 Q(?:888 139 926 169|861 102 870 89)"><title>[^<]*</title></path>')
+hedef = []
+for L in AB:
+    hedef += glob.glob(f'{T}/hijyenlab-ana-sayfa-{L}.html') + glob.glob(f'{T}/{L}/*.html')
+    for ek in sys.argv[1:]:
+        hedef += glob.glob(f'{ek}/ana-sayfa/{L}/**/*.html', recursive=True) + glob.glob(f'{ek}/{L}/**/*.html', recursive=True)
+        if L == 'it':  # İtalyanca önizleme klasörü (it_on2/ana.html)
+            hedef += glob.glob(f'{ek}/ana.html')
+for f in hedef:
+    t = o = open(f, encoding='utf-8').read()
+    yaz(f, YAY.sub('', t), o)
+
+# 8) Ürün ve blog sayfalarına tıklama ölçümü (ana sayfadaki betiğin aynısı; çerez yazmaz,
+#    izin ve GTM karar verir; iki kez yüklense de bir kez çalışır).
+ana_tr = open(T + '/hijyenlab-ana-sayfa-tr.html', encoding='utf-8').read()
+m = re.search(r"<script>\n/\* ÖLÇÜM:.*?</script>", ana_tr, re.S)
+OLCUM = m.group(0) if m else None
+# Blog ve ürün sayfasından site içi geçişler (ürün sayfası, numune, blog yazısı): hl_ic_baglanti
+OLCUM2 = ('<script>/* ÖLÇÜM 2: site içi bağlantı tıklamaları → hl_ic_baglanti (hedef = tıklanan adres) */'
+          '(function(){if(window.hl_olcum2)return;window.hl_olcum2=1;window.dataLayer=window.dataLayer||[];'
+          'document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a)return;'
+          'var h=a.getAttribute("href")||"";if(h.charAt(0)!=="/"||h.charAt(1)==="/")return;'
+          'var v={hedef:h.slice(0,100),kaynak:location.pathname.slice(0,100),dil:document.documentElement.lang||""};'
+          '(function(){window.dataLayer.push(arguments);})("event","hl_ic_baglanti",v);'
+          'window.dataLayer.push({event:"hl_ic_baglanti",hl_hedef:v.hedef,hl_kaynak:v.kaynak,hl_dil:v.dil});},true);})();</script>')
+if OLCUM:
+    for f in sayfalar:
+        t = o = open(f, encoding='utf-8').read()
+        if 'window.hl_olcum' not in t:
+            t = t.rstrip('\n') + '\n' + OLCUM + '\n'
+        if 'window.hl_olcum2' not in t:
+            t = t.rstrip('\n') + '\n' + OLCUM2 + '\n'
+        yaz(f, t, o)
+
 print(len(degisen), 'dosya değişti')
 for d in degisen:
     print(' ', d)
