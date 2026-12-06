@@ -468,7 +468,7 @@ function hlk_sayfalar_kur($dil) {
     }
     if (hlk_wpml()) do_action('wpml_switch_language', null);
     hlk_onbellek_temizle();
-    array_unshift($s, array('tamam', strtoupper($dil) . ": $yeni sayfa oluşturuldu, $guncel sayfa güncellendi (" . count($liste) . ' sayfa: 6 ürün sayfası, blog ve 16 yazı).'));
+    array_unshift($s, array('tamam', strtoupper($dil) . ": $yeni sayfa oluşturuldu, $guncel sayfa güncellendi (" . count($liste) . ' sayfa: 6 ürün sayfası, blog ve ' . (count($liste) - 7) . ' yazı).'));
     return $s;
 }
 
@@ -696,14 +696,15 @@ function hlk_durum_tablosu() {
     $diller = explode(',', HLK_DILLER);
     $o = '<table class="widefat striped" style="max-width:900px"><thead><tr><th>Dil</th><th>Ürün sayfaları</th><th>Blog + yazılar</th><th>Ana sayfa</th><th></th></tr></thead><tbody>';
     foreach ($diller as $d) {
-        $u = 0; $b = 0;
+        $u = 0; $b = 0; $bt = 0;
         foreach (hlk_sayfalar() as $x) {
             if ($x['dil'] !== $d || $x['tur'] === 'ana') continue;
+            if ($x['tur'] !== 'urun') $bt++;
             if (hlk_bul($x['grup'], $d)) { if ($x['tur'] === 'urun') $u++; else $b++; }
         }
         $aid = hlk_ana_sayfa_id($d);
         $ana = $aid && get_post_meta($aid, '_hlk_ana', true) ? '✅ yeni' : ($aid ? 'eski' : '—');
-        $o .= '<tr><td><b>' . strtoupper($d) . '</b></td><td>' . ($u === 6 ? '✅ ' : '') . "$u / 6</td><td>" . ($b === 17 ? '✅ ' : '') . "$b / 17</td><td>$ana</td>"
+        $o .= '<tr><td><b>' . strtoupper($d) . '</b></td><td>' . ($u === 6 ? '✅ ' : '') . "$u / 6</td><td>" . ($b === $bt ? '✅ ' : '') . "$b / $bt</td><td>$ana</td>"
             . '<td><button class="button hlk-tek" data-dil="' . $d . '" data-adim="sayfalar">Sayfaları kur</button> '
             . '<button class="button hlk-tek" data-dil="' . $d . '" data-adim="ana">Ana sayfayı değiştir</button> '
             . '<button class="button hlk-tek" data-dil="' . $d . '" data-adim="kontrol">Kontrol</button></td></tr>';

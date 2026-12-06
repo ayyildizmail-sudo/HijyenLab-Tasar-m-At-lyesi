@@ -41,7 +41,7 @@ for i in range(1, len(bloklar), 2):
         sayfalar.append(dict(grup='urun-' + anahtar, dil=L, tur='urun', adres=adres, slug=yol[0], ebeveyn='',
                              baslik=h1(f'{T}/{dosya}'), seo_baslik=m.group(3).strip(), seo_aciklama=m.group(4).strip(), dosya=dosya))
 
-# 2) Blog (00 = blog ana sayfası, üst sayfa; 01–16 yazılar, üst sayfa = o dilin blogu)
+# 2) Blog (00 = blog ana sayfası, üst sayfa; 01–21 yazılar, üst sayfa = o dilin blogu)
 for L in DILLER:
     klasor = T + '/blog' if L == 'tr' else f'{T}/blog-diller/{L}'
     t = open(klasor + '/seo-basliklar-ve-adresler.txt', encoding='utf-8').read()
@@ -80,7 +80,7 @@ for s in sayfalar:
     say[s['tur']] = say.get(s['tur'], 0) + 1
     assert os.path.isfile(f"{T}/{s['dosya']}"), s['dosya']
     assert len(s['seo_baslik']) > 10 and len(s['seo_aciklama']) > 40, s
-assert say == {'urun': 66, 'blog': 11, 'yazi': 176, 'ana': 11}, say
+assert say == {'urun': 66, 'blog': 11, 'yazi': 231, 'ana': 11}, say
 adresler = [s['adres'] for s in sayfalar]
 assert len(adresler) == len(set(adresler)), 'aynı adres iki kez'
 assert {s['dil'] for s in sayfalar} == set(DILLER)

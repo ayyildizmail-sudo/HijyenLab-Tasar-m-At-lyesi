@@ -118,7 +118,7 @@ for m in re.finditer(r'<article id="yazi(\d+)">(.*?)</article>', t, re.S):
     tur = re.search(r'<div class="ust"><span>(.*?)</span>', s).group(1)
     ilk = re.search(r'src="([^"]+)"', s)
     yazilar.append(dict(n=n, govde=s, baslik=baslik, aciklama=aciklama, adres=adres, h1=h1, giris=giris, tur=tur, gorsel=ilk.group(1) if ilk else ''))
-assert len(yazilar) == 16, len(yazilar)
+assert len(yazilar) == 21, len(yazilar)
 assert '"g/' not in ''.join(y['govde'] for y in yazilar)
 
 for i, y in enumerate(yazilar):

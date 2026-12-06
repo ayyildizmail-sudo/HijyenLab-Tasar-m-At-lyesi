@@ -4,7 +4,7 @@ TOPLAM SÜRE: yaklaşık 1 saat (yarısı bekleme). Tek oturumda biter.
 
 Paketin içinde size gereken TEK dosya: hijyenlab-kurulum.zip (bir WordPress eklentisi).
 Eklenti bütün işi kendisi yapar:
-  - 11 dilde (tr en de fr es ru ro ar el bg it) 6 ürün sayfası, blog sayfası ve 16 blog yazısı: 253 sayfa
+  - 11 dilde (tr en de fr es ru ro ar el bg it) 6 ürün sayfası, blog sayfası ve 21 blog yazısı: 308 sayfa
   - 11 dilin ana sayfası (eskisi yedeklenir)
   - Doğru adresler, Yoast başlık / açıklama / paylaşım görseli, WPML dil bağlantıları, görseller
   - Çerez izni + Google Analytics (başlık kodu; WPCode gerekmez), yabancı ana sayfalardaki canonical hatası
