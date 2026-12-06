@@ -1,0 +1,72 @@
+HijyenLab · Blog: adres, Google başlığı ve açıklaması (RU)
+Nereye: WordPress sayfa adresi (kalıcı bağlantı) + Yoast SEO başlığı ve meta açıklama
+
+00  Adres:     /ru/blog/
+    Dosya:     00-blog-ana-sayfa.html
+    Başlık:    Блог · Гид по влажным полотенцам и Oshibori | HijyenLab
+    Açıklama:  Рулонные влажные полотенца, Oshibori, подача горячих полотенец, размеры, ароматы и заказ с логотипом — ответы на частые вопросы. Блог HijyenLab.
+
+01  Adres:     /ru/blog/chto-takoe-rulonnoe-vlazhnoe-polotence/
+    Dosya:     01-chto-takoe-rulonnoe-vlazhnoe-polotence.html
+    Başlık:    Рулонное влажное полотенце и салфетка: отличия | HijyenLab
+    Açıklama:  Что такое рулонное влажное полотенце и чем оно отличается от влажной салфетки? Размеры, горячая и холодная подача, печать логотипа и ароматы.
+
+02  Adres:     /ru/blog/chto-takoe-oshibori/
+    Dosya:     02-chto-takoe-oshibori.html
+    Başlık:    Что такое осибори? Гид по горячим полотенцам | HijyenLab
+    Açıklama:  Что такое осибори (Oshibori), чем оно отличается от влажного полотенца и как его нагреть? Горячее полотенце из 100% хлопка: подача и применение.
+
+03  Adres:     /ru/blog/kak-organizovat-podachu-goryachih-polotenec/
+    Dosya:     03-kak-organizovat-podachu-goryachih-polotenec.html
+    Başlık:    Подача горячих полотенец в ресторане: 3 шага | HijyenLab
+    Açıklama:  Организуйте подачу горячих полотенец в ресторане за три шага: подходящий продукт, подогреватель влажных полотенец и момент подачи. Советы и летний вариант.
+
+04  Adres:     /ru/blog/razmery-vlazhnyh-salfetok-i-polotenec/
+    Dosya:     04-razmery-vlazhnyh-salfetok-i-polotenec.html
+    Başlık:    Размеры влажных салфеток и полотенец: гид | HijyenLab
+    Açıklama:  Размеры рулонных и сложенных влажных полотенец, влажных салфеток и Oshibori: упаковка и развёрнутый размер, что где уместно — с таблицей.
+
+05  Adres:     /ru/blog/fayl-logotipa-dlya-vlazhnyh-salfetok/
+    Dosya:     05-fayl-logotipa-dlya-vlazhnyh-salfetok.html
+    Başlık:    Файл логотипа для влажных салфеток с логотипом | HijyenLab
+    Açıklama:  Каким должен быть файл логотипа для заказа влажных салфеток с логотипом? Вектор, разрешение, Pantone и размещение — короткий чек-лист.
+
+06  Adres:     /ru/blog/vlazhnye-polotenca-s-logotipom-zakaz-cena-sroki/
+    Dosya:     06-vlazhnye-polotenca-s-logotipom-zakaz-cena-sroki.html
+    Başlık:    Влажные полотенца с логотипом: заказ, цена, сроки | HijyenLab
+    Açıklama:  Минимальный заказ влажных полотенец с логотипом, что влияет на цену и сроки производства. Чек-лист для сравнения предложений и пример расчёта.
+
+07  Adres:     /ru/blog/chto-takoe-ifra-aromaty-vlazhnyh-polotenec/
+    Dosya:     07-chto-takoe-ifra-aromaty-vlazhnyh-polotenec.html
+    Başlık:    Что такое IFRA? Ароматы влажных полотенец | HijyenLab
+    Açıklama:  Что такое IFRA и что значит «аромат, соответствующий IFRA»? Ароматы влажных полотенец, паспорт безопасности MSDS и советы по выбору аромата.
+
+08  Adres:     /ru/blog/vybor-vlazhnyh-polotenec-dlya-oteley-i-restoranov/
+    Dosya:     08-vybor-vlazhnyh-polotenec-dlya-oteley-i-restoranov.html
+    Başlık:    Влажные полотенца для отеля и ресторана: выбор | HijyenLab
+    Açıklama:  Правильные влажные полотенца для Вашего отеля и ресторана: продукт, размер, аромат, горячая или холодная подача и подогреватель — пошаговый гид.
+
+09  Adres:     /ru/blog/aromatizirovannoe-polotence-ili-salfetka-s-odekolonom/
+    Dosya:     09-aromatizirovannoe-polotence-ili-salfetka-s-odekolonom.html
+    Başlık:    Влажное полотенце с ароматом или с одеколоном? | HijyenLab
+    Açıklama:  Чем ароматизированное влажное полотенце отличается от салфетки с одеколоном: состав, применение, горячая подача и варианты ароматов.
+
+10  Adres:     /ru/blog/goryachee-ili-holodnoe-polotence/
+    Dosya:     10-goryachee-ili-holodnoe-polotence.html
+    Başlık:    Горячее или холодное полотенце: подача по сезону | HijyenLab
+    Açıklama:  Горячее или холодное полотенце? Советы по встрече гостей по сезону, температура в подогревателе и холодильнике, подходящая продукция и запас.
+
+11  Adres:     /ru/blog/chek-list-zaprosa-ceny-na-vlazhnye-polotenca/
+    Dosya:     11-chek-list-zaprosa-ceny-na-vlazhnye-polotenca.html
+    Başlık:    Запрос цены на влажные полотенца: чек-лист | HijyenLab
+    Açıklama:  Что нужно для запроса цены на влажные полотенца и салфетки с логотипом: продукт, размер, количество, фон, аромат, логотип, дата и доставка.
+
+12  Adres:     /ru/blog/skolko-vlazhnyh-polotenec-nuzhno-restoranu-v-mesyac/
+    Dosya:     12-skolko-vlazhnyh-polotenec-nuzhno-restoranu-v-mesyac.html
+    Başlık:    Сколько влажных полотенец нужно ресторану в месяц | HijyenLab
+    Açıklama:  Рассчитайте месячную потребность ресторана во влажных полотенцах: 3 шт. на гостя, 2 салфетки на заказ доставки. Примеры для одного и нескольких филиалов.
+
+13  Adres:     /ru/blog/vlazhnye-salfetki-dlya-dostavki/
+    Dosya:     13-vlazhnye-salfetki-dlya-dostavki.html
+    Başlık:    Влажные салфетки для доставки: зачем и сколько | HijyenLab
+    Açıklama:  Зачем класть влажные салфетки в заказ на доставку и сколько штук нужно? Таблица расхода в месяц, размеры, аромат и заказ с логотипом.

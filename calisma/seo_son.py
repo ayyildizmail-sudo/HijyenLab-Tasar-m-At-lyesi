@@ -43,20 +43,20 @@ def isle(f, kok, adresler):
         if sss:
             graf.append({'@type': 'FAQPage', '@id': SITE + (adres or '/') + '#sss', 'inLanguage': lang,
                          'mainEntity': [{'@type': 'Question', 'name': duz(q), 'acceptedAnswer': {'@type': 'Answer', 'text': duz(a)}} for q, a in sss]})
-        if 'class="hl-blog"' in t and adres and adres != '/blog/':
+        if 'class="hl-blog"' in t and adres and not re.fullmatch(r'(/[a-z]{2})?/blog/', adres):
             h1 = duz(re.search(r'<h1>(.*?)</h1>', t, re.S).group(1))
             giris = re.search(r'<p class="giris">(.*?)</p>', t, re.S)
             bp = {'@type': 'BlogPosting', 'headline': h1, 'inLanguage': lang, 'url': SITE + adres,
                   'mainEntityOfPage': SITE + adres, 'author': KURUM, 'publisher': KURUM,
-                  'isPartOf': {'@type': 'Blog', 'name': 'HijyenLab Blog', 'url': SITE + '/blog/'}}
+                  'isPartOf': {'@type': 'Blog', 'name': 'HijyenLab Blog', 'url': SITE + (re.match(r'/[a-z]{2}(?=/blog/)', adres) or [''])[0] + '/blog/'}}
             if giris:
                 bp['description'] = duz(giris.group(1))
             im = re.search(r'<article.*?<img\b[^>]*src="([^"]+)"', t, re.S)
             if im:
                 bp['image'] = SITE + im.group(1) if im.group(1).startswith('/') else im.group(1)
             graf.append(bp)
-        elif 'class="hl-blog"' in t and adres == '/blog/':
-            graf.append({'@type': 'Blog', 'name': 'HijyenLab Blog', 'url': SITE + '/blog/', 'inLanguage': lang, 'publisher': KURUM,
+        elif 'class="hl-blog"' in t and re.fullmatch(r'(/[a-z]{2})?/blog/', adres or ''):
+            graf.append({'@type': 'Blog', 'name': 'HijyenLab Blog', 'url': SITE + adres, 'inLanguage': lang, 'publisher': KURUM,
                          'blogPost': [{'@type': 'BlogPosting', 'headline': duz(h), 'url': SITE + u} for u, h in re.findall(r'<a class="kart" href="([^"]+)">.*?<h2>(.*?)</h2>', t, re.S)]})
         if graf:
             js = json.dumps({'@context': 'https://schema.org', '@graph': graf}, ensure_ascii=False).replace('</', '<\\/')

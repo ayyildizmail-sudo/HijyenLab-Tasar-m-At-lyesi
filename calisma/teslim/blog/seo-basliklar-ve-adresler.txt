@@ -1,4 +1,4 @@
-HijyenLab · Blog: adres, Google başlığı ve açıklaması (yalnızca Türkçe)
+HijyenLab · Blog: adres, Google başlığı ve açıklaması (TR)
 Nereye: WordPress sayfa adresi (kalıcı bağlantı) + Yoast SEO başlığı ve meta açıklama
 
 00  Adres:     /blog/

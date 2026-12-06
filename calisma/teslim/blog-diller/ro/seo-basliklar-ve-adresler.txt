@@ -1,0 +1,72 @@
+HijyenLab · Blog: adres, Google başlığı ve açıklaması (RO)
+Nereye: WordPress sayfa adresi (kalıcı bağlantı) + Yoast SEO başlığı ve meta açıklama
+
+00  Adres:     /ro/blog/
+    Dosya:     00-blog-ana-sayfa.html
+    Başlık:    Blog · Șervețele umede, Oshibori, prosoape calde | HijyenLab
+    Açıklama:  Șervețele umede rulou, Oshibori, servirea prosoapelor calde, dimensiuni, parfumuri și comenzi cu logo: tot ce trebuie să știți. Blogul HijyenLab.
+
+01  Adres:     /ro/blog/ce-este-servetelul-umed-rulou/
+    Dosya:     01-ce-este-servetelul-umed-rulou.html
+    Başlık:    Ce este șervețelul umed rulou? Diferențe | HijyenLab
+    Açıklama:  Ce este șervețelul umed rulou și prin ce diferă de cel în plic? Dimensiuni, servire caldă sau rece, imprimare cu logo și parfumuri, într-un singur articol.
+
+02  Adres:     /ro/blog/ce-este-oshibori/
+    Dosya:     02-ce-este-oshibori.html
+    Başlık:    Ce este Oshibori? Ghidul prosopului cald | HijyenLab
+    Açıklama:  Ce este Oshibori, prin ce diferă de șervețelul umed și cum se încălzește? Folosirea prosopului cald din bumbac 100% și pentru cine este potrivit.
+
+03  Adres:     /ro/blog/servire-servetele-calde-restaurant/
+    Dosya:     03-servire-servetele-calde-restaurant.html
+    Başlık:    Servirea șervețelelor calde în restaurant | HijyenLab
+    Açıklama:  Servirea șervețelelor calde în restaurant, în trei pași: produsul potrivit, încălzitorul de șervețele umede și momentul servirii. Plus varianta rece.
+
+04  Adres:     /ro/blog/dimensiuni-servetele-umede/
+    Dosya:     04-dimensiuni-servetele-umede.html
+    Başlık:    Dimensiuni șervețele umede: ghid complet | HijyenLab
+    Açıklama:  Dimensiunile șervețelelor umede rulou, pliate, în plic și Oshibori: pachet vs. șervețel desfăcut și ce dimensiune unde se potrivește, cu tabel.
+
+05  Adres:     /ro/blog/fisier-logo-servetele-umede-personalizate/
+    Dosya:     05-fisier-logo-servetele-umede-personalizate.html
+    Başlık:    Fișierul cu logo pentru șervețele umede | HijyenLab
+    Açıklama:  Cum trebuie să arate fișierul cu logo-ul pentru șervețele umede personalizate? Listă scurtă: fișier vectorial, rezoluție, Pantone și amplasare.
+
+06  Adres:     /ro/blog/servetele-umede-cu-logo-comanda-pret-termen/
+    Dosya:     06-servetele-umede-cu-logo-comanda-pret-termen.html
+    Başlık:    Șervețele umede cu logo: comandă, preț, termen | HijyenLab
+    Açıklama:  Comanda minimă pentru șervețele umede cu logo, ce influențează prețul și cât durează producția. Listă pentru compararea ofertelor și exemplu de calcul.
+
+07  Adres:     /ro/blog/ce-este-ifra-parfumuri-servetele-umede/
+    Dosya:     07-ce-este-ifra-parfumuri-servetele-umede.html
+    Başlık:    Ce este IFRA? Parfumuri pentru șervețele umede | HijyenLab
+    Açıklama:  Ce este IFRA și ce înseamnă un parfum conform IFRA? Opțiuni de parfum pentru șervețele umede, fișa MSDS și sfaturi pentru alegerea parfumului.
+
+08  Adres:     /ro/blog/alegerea-servetelelor-umede-hotel-restaurant/
+    Dosya:     08-alegerea-servetelelor-umede-hotel-restaurant.html
+    Başlık:    Șervețele umede pentru hoteluri și restaurante | HijyenLab
+    Açıklama:  Șervețelul umed potrivit pentru hotelul sau restaurantul dumneavoastră: produs, dimensiune, parfum, servire caldă sau rece și încălzitor, pas cu pas.
+
+09  Adres:     /ro/blog/servetel-parfumat-sau-cu-apa-de-colonie/
+    Dosya:     09-servetel-parfumat-sau-cu-apa-de-colonie.html
+    Başlık:    Șervețel umed parfumat sau cu colonie? | HijyenLab
+    Açıklama:  Diferențele dintre șervețelul umed parfumat și cel cu apă de colonie: compoziție, utilizare, servire caldă și opțiuni de parfum.
+
+10  Adres:     /ro/blog/servetel-cald-sau-rece/
+    Dosya:     10-servetel-cald-sau-rece.html
+    Başlık:    Șervețel cald sau rece? Servire pe anotimpuri | HijyenLab
+    Açıklama:  Șervețel cald sau rece? Sfaturi de primire în funcție de anotimp, temperaturile din încălzitor și frigider, produse potrivite și planificarea stocului.
+
+11  Adres:     /ro/blog/lista-verificare-oferta-servetele-umede/
+    Dosya:     11-lista-verificare-oferta-servetele-umede.html
+    Başlık:    Ofertă șervețele umede: listă de verificare | HijyenLab
+    Açıklama:  Ce informații trimiteți pentru o ofertă de șervețele umede cu logo: produs, dimensiune, cantitate, fond, parfum, logo, dată și livrare. Listă de copiat.
+
+12  Adres:     /ro/blog/cate-servetele-umede-pe-luna-restaurant/
+    Dosya:     12-cate-servetele-umede-pe-luna-restaurant.html
+    Başlık:    Câte șervețele umede pe lună în restaurant? | HijyenLab
+    Açıklama:  Calculați necesarul lunar de șervețele umede: 3 pe oaspete, 2 pe comandă la pachet. Tabele pentru una sau mai multe unități și sfaturi de stoc.
+
+13  Adres:     /ro/blog/servetele-umede-comenzi-la-pachet/
+    Dosya:     13-servetele-umede-comenzi-la-pachet.html
+    Başlık:    Șervețele umede pentru comenzi la pachet | HijyenLab
+    Açıklama:  De ce să puneți șervețele umede în comenzile la pachet și câte pe comandă? Tabel cu cantități lunare, dimensiuni, parfum și comanda cu logo.

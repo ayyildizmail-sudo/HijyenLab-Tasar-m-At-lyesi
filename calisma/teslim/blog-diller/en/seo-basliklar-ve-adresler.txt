@@ -1,0 +1,72 @@
+HijyenLab · Blog: adres, Google başlığı ve açıklaması (EN)
+Nereye: WordPress sayfa adresi (kalıcı bağlantı) + Yoast SEO başlığı ve meta açıklama
+
+00  Adres:     /en/blog/
+    Dosya:     00-blog-ana-sayfa.html
+    Başlık:    Blog · Wet Towels, Oshibori & Hot Towel Guide | HijyenLab
+    Açıklama:  Answers on roll wet towels, Oshibori, hot towel service, sizes, fragrances and custom-printed orders. The HijyenLab blog.
+
+01  Adres:     /en/blog/what-is-a-roll-wet-towel/
+    Dosya:     01-what-is-a-roll-wet-towel.html
+    Başlık:    What Is a Roll Wet Towel? Wet Towel vs Wet Wipe | HijyenLab
+    Açıklama:  What is a roll wet towel and how is it different from a wet wipe? Sizes, hot and cold service, custom printing and fragrance options in one guide.
+
+02  Adres:     /en/blog/what-is-oshibori/
+    Dosya:     02-what-is-oshibori.html
+    Başlık:    What Is Oshibori? A Guide to the Cotton Hot Towel | HijyenLab
+    Açıklama:  What is Oshibori, how is it different from a wet towel and how do you heat it? How the 100% cotton hot towel is used and who it suits.
+
+03  Adres:     /en/blog/how-to-set-up-hot-towel-service/
+    Dosya:     03-how-to-set-up-hot-towel-service.html
+    Başlık:    How to Set Up Hot Towel Service in a Restaurant | HijyenLab
+    Açıklama:  Set up hot towel service in your restaurant in three steps: the right product, a wet towel warmer and the moment of service. Tips and cold towel ideas.
+
+04  Adres:     /en/blog/wet-wipe-and-wet-towel-sizes/
+    Dosya:     04-wet-wipe-and-wet-towel-sizes.html
+    Başlık:    Wet Wipe and Wet Towel Sizes: A Complete Guide | HijyenLab
+    Açıklama:  Roll and folded wet towel, wet wipe and Oshibori sizes: pack size vs unfolded size, and which size suits which use, with a comparison table.
+
+05  Adres:     /en/blog/logo-file-for-custom-wet-wipes/
+    Dosya:     05-logo-file-for-custom-wet-wipes.html
+    Başlık:    Logo File for Custom Printed Wet Wipes | HijyenLab
+    Açıklama:  What should your logo file look like for custom-printed wet wipes? A short checklist on vector files, resolution, Pantone colours and placement.
+
+06  Adres:     /en/blog/custom-wet-towels-order-price-lead-time/
+    Dosya:     06-custom-wet-towels-order-price-lead-time.html
+    Başlık:    Custom Wet Towels: MOQ, Price & Lead Time | HijyenLab
+    Açıklama:  Minimum order for custom-printed wet towels, what affects the price and how long production takes. With a quote comparison list and quantity example.
+
+07  Adres:     /en/blog/what-is-ifra-wet-towel-fragrances/
+    Dosya:     07-what-is-ifra-wet-towel-fragrances.html
+    Başlık:    What Is IFRA? Wet Towel Fragrances and Safety | HijyenLab
+    Açıklama:  What is IFRA and what does an IFRA-compliant fragrance mean? Wet towel fragrance options, MSDS and tips on choosing a fragrance for your business.
+
+08  Adres:     /en/blog/choosing-wet-towels-for-hotels-restaurants/
+    Dosya:     08-choosing-wet-towels-for-hotels-restaurants.html
+    Başlık:    How to Choose Wet Towels for Hotels & Restaurants | HijyenLab
+    Açıklama:  The right wet towel for your hotel or restaurant: a step-by-step guide to product, size, fragrance, hot or cold service and choosing a warmer.
+
+09  Adres:     /en/blog/scented-wet-towels-vs-cologne-wipes/
+    Dosya:     09-scented-wet-towels-vs-cologne-wipes.html
+    Başlık:    Scented Wet Towels or Cologne Wipes? | HijyenLab
+    Açıklama:  The differences between scented wet towels and cologne wipes: what is inside, how they are used, hot service and fragrance options.
+
+10  Adres:     /en/blog/hot-towel-or-cold-towel/
+    Dosya:     10-hot-towel-or-cold-towel.html
+    Başlık:    Hot Towel or Cold Towel? Service by Season | HijyenLab
+    Açıklama:  Hot towel or cold towel? Seasonal welcome ideas, warmer and fridge temperatures, suitable products and year-round stock planning.
+
+11  Adres:     /en/blog/wet-towel-quote-checklist/
+    Dosya:     11-wet-towel-quote-checklist.html
+    Başlık:    Wet Towel Quote Checklist: What to Send | HijyenLab
+    Açıklama:  What to include when asking for a custom wet towel or wet wipe quote: product, size, quantity, pack, fragrance, logo, date and delivery. Copyable list.
+
+12  Adres:     /en/blog/how-many-wet-towels-per-month/
+    Dosya:     12-how-many-wet-towels-per-month.html
+    Başlık:    How Many Wet Towels Does a Restaurant Need? | HijyenLab
+    Açıklama:  Work out your restaurant's monthly wet towel needs: 3 per guest, 2 wipes per takeaway order. Single and multi-branch example tables, stock tips.
+
+13  Adres:     /en/blog/wet-wipes-for-takeaway-orders/
+    Dosya:     13-wet-wipes-for-takeaway-orders.html
+    Başlık:    Wet Wipes for Takeaway: Why and How Many? | HijyenLab
+    Açıklama:  Why add wet wipes to takeaway orders, and how many per order? Monthly quantity table, sizes, fragrance and custom-printed order details.

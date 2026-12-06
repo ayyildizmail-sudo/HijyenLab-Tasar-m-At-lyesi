@@ -1,0 +1,72 @@
+HijyenLab · Blog: adres, Google başlığı ve açıklaması (ES)
+Nereye: WordPress sayfa adresi (kalıcı bağlantı) + Yoast SEO başlığı ve meta açıklama
+
+00  Adres:     /es/blog/
+    Dosya:     00-blog-ana-sayfa.html
+    Başlık:    Blog · Guía de toallas húmedas y Oshibori | HijyenLab
+    Açıklama:  Toallas húmedas en rollo, Oshibori, servicio de toallas calientes, medidas, fragancias y pedidos con logotipo. Blog de HijyenLab.
+
+01  Adres:     /es/blog/que-es-una-toalla-humeda-en-rollo/
+    Dosya:     01-que-es-una-toalla-humeda-en-rollo.html
+    Başlık:    ¿Qué es una toalla húmeda en rollo? Diferencias | HijyenLab
+    Açıklama:  Qué es la toalla húmeda en rollo y en qué se diferencia de la toallita húmeda: medidas, servicio caliente o frío, logotipo y fragancias.
+
+02  Adres:     /es/blog/que-es-el-oshibori/
+    Dosya:     02-que-es-el-oshibori.html
+    Başlık:    ¿Qué es el Oshibori? Guía de la toalla caliente | HijyenLab
+    Açıklama:  Qué es el Oshibori, en qué se diferencia de la toalla húmeda y cómo se calienta. Usos de la toalla caliente 100% algodón y para quién es ideal.
+
+03  Adres:     /es/blog/como-montar-servicio-toallas-calientes/
+    Dosya:     03-como-montar-servicio-toallas-calientes.html
+    Başlık:    Servicio de toallas calientes en restaurantes | HijyenLab
+    Açıklama:  Monte el servicio de toallas calientes de su restaurante en tres pasos: producto adecuado, calentador de toallas húmedas y momento del servicio.
+
+04  Adres:     /es/blog/medidas-toallitas-y-toallas-humedas/
+    Dosya:     04-medidas-toallitas-y-toallas-humedas.html
+    Başlık:    Medidas de toallitas y toallas húmedas: guía | HijyenLab
+    Açıklama:  Medidas de toallas húmedas en rollo y plegadas, toallitas y Oshibori: paquete frente a toalla abierta y qué medida conviene a cada uso, con tabla.
+
+05  Adres:     /es/blog/archivo-logotipo-toallitas-humedas/
+    Dosya:     05-archivo-logotipo-toallitas-humedas.html
+    Başlık:    Archivo del logotipo para toallitas con logo | HijyenLab
+    Açıklama:  ¿Cómo debe ser el archivo del logotipo para toallitas húmedas personalizadas? Lista breve sobre archivo vectorial, resolución, Pantone y composición.
+
+06  Adres:     /es/blog/toallas-humedas-con-logo-pedido-precio-plazo/
+    Dosya:     06-toallas-humedas-con-logo-pedido-precio-plazo.html
+    Başlık:    Toallas húmedas con logo: mínimo, precio y plazo | HijyenLab
+    Açıklama:  Toallas húmedas personalizadas con logo: pedido mínimo por palé, qué influye en el precio y plazo de fabricación. Lista para comparar presupuestos.
+
+07  Adres:     /es/blog/que-es-ifra-fragancias-toallas-humedas/
+    Dosya:     07-que-es-ifra-fragancias-toallas-humedas.html
+    Başlık:    ¿Qué es IFRA? Fragancias de toallas húmedas | HijyenLab
+    Açıklama:  Qué es IFRA y qué significa una fragancia conforme a IFRA. Fragancias para toallas húmedas, ficha MSDS y consejos para elegir la de su negocio.
+
+08  Adres:     /es/blog/elegir-toallas-humedas-hotel-restaurante/
+    Dosya:     08-elegir-toallas-humedas-hotel-restaurante.html
+    Başlık:    Toallas húmedas para hoteles y restaurantes | HijyenLab
+    Açıklama:  Cómo elegir la toalla húmeda adecuada para su hotel o restaurante: producto, medida, fragancia, servicio caliente o frío y calentador, paso a paso.
+
+09  Adres:     /es/blog/toallita-de-colonia-o-toalla-perfumada/
+    Dosya:     09-toallita-de-colonia-o-toalla-perfumada.html
+    Başlık:    ¿Toalla húmeda perfumada o toallita de colonia? | HijyenLab
+    Açıklama:  Diferencias entre la toalla húmeda perfumada y la toallita de colonia: composición, uso, servicio caliente y fragancias disponibles.
+
+10  Adres:     /es/blog/toalla-caliente-o-toalla-fria/
+    Dosya:     10-toalla-caliente-o-toalla-fria.html
+    Başlık:    ¿Toalla caliente o fría? Según la estación | HijyenLab
+    Açıklama:  ¿Toalla caliente o toalla fría? Ideas de bienvenida según la estación, temperaturas de calentador y frigorífico, productos adecuados y stock.
+
+11  Adres:     /es/blog/lista-presupuesto-toallas-humedas/
+    Dosya:     11-lista-presupuesto-toallas-humedas.html
+    Başlık:    Presupuesto de toallas húmedas: lista de control | HijyenLab
+    Açıklama:  Datos para pedir presupuesto de toallas y toallitas húmedas con logo: producto, medida, cantidad, envase, fragancia, logotipo, fecha y entrega.
+
+12  Adres:     /es/blog/cuantas-toallas-humedas-necesita-un-restaurante/
+    Dosya:     12-cuantas-toallas-humedas-necesita-un-restaurante.html
+    Başlık:    ¿Cuántas toallas húmedas usa un restaurante? | HijyenLab
+    Açıklama:  Calcule el consumo mensual de toallas húmedas de su restaurante: 3 por cliente y 2 toallitas por pedido para llevar. Tablas de ejemplo y consejos de stock.
+
+13  Adres:     /es/blog/toallitas-humedas-para-delivery/
+    Dosya:     13-toallitas-humedas-para-delivery.html
+    Başlık:    Toallitas húmedas para llevar: por qué y cuántas | HijyenLab
+    Açıklama:  Por qué poner toallitas húmedas en los pedidos para llevar y cuántas por pedido. Tabla de consumo mensual, medidas, fragancia y pedido con logotipo.

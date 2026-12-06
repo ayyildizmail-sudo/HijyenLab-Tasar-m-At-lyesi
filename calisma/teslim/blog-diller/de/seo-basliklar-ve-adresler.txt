@@ -1,0 +1,72 @@
+HijyenLab · Blog: adres, Google başlığı ve açıklaması (DE)
+Nereye: WordPress sayfa adresi (kalıcı bağlantı) + Yoast SEO başlığı ve meta açıklama
+
+00  Adres:     /de/blog/
+    Dosya:     00-blog-ana-sayfa.html
+    Başlık:    Blog · Feuchttücher, Oshibori & heiße Tücher | HijyenLab
+    Açıklama:  Wissenswertes über feuchte Rolltücher, Oshibori, heiße Tücher, Größen, Düfte und Bestellungen mit Logo. Der HijyenLab-Blog.
+
+01  Adres:     /de/blog/was-ist-ein-feuchtes-rolltuch/
+    Dosya:     01-was-ist-ein-feuchtes-rolltuch.html
+    Başlık:    Feuchtes Rolltuch: Was ist das? Unterschiede | HijyenLab
+    Açıklama:  Was ist ein feuchtes Rolltuch und was unterscheidet es vom Erfrischungstuch? Größen, heiß und kalt servieren, Logodruck und Düfte.
+
+02  Adres:     /de/blog/was-ist-oshibori/
+    Dosya:     02-was-ist-oshibori.html
+    Başlık:    Was ist Oshibori? Ratgeber zum heißen Tuch | HijyenLab
+    Açıklama:  Was ist Oshibori, was unterscheidet es vom Feuchttuch und wie wird es erwärmt? Gebrauch des heißen Tuchs aus 100 % Baumwolle und für wen es passt.
+
+03  Adres:     /de/blog/heisse-tuecher-im-restaurant-servieren/
+    Dosya:     03-heisse-tuecher-im-restaurant-servieren.html
+    Başlık:    Heiße Tücher im Restaurant servieren | HijyenLab
+    Açıklama:  Heiße Tücher im Restaurant in drei Schritten: das richtige Produkt, der Handtuchwärmer und der passende Moment. Mit Tipps und Idee für kalte Tücher.
+
+04  Adres:     /de/blog/groessen-erfrischungstuecher-feuchttuecher/
+    Dosya:     04-groessen-erfrischungstuecher-feuchttuecher.html
+    Başlık:    Größen von Erfrischungs- und Feuchttüchern | HijyenLab
+    Açıklama:  Größen von feuchten Rolltüchern, gefalteten Feuchttüchern, Erfrischungstüchern und Oshibori: Päckchen- vs. Tuchmaß, welche Größe wofür – mit Tabelle.
+
+05  Adres:     /de/blog/logodatei-erfrischungstuecher-mit-logo/
+    Dosya:     05-logodatei-erfrischungstuecher-mit-logo.html
+    Başlık:    Logodatei für Erfrischungstücher mit Logo | HijyenLab
+    Açıklama:  Wie sollte die Logodatei für Erfrischungstücher mit Logo aussehen? Kurze Checkliste zu Vektordatei, Auflösung, Pantone und Platzierung.
+
+06  Adres:     /de/blog/feuchttuecher-mit-logo-mindestmenge-lieferzeit/
+    Dosya:     06-feuchttuecher-mit-logo-mindestmenge-lieferzeit.html
+    Başlık:    Feuchttücher mit Logo: Mindestmenge & Lieferzeit | HijyenLab
+    Açıklama:  Feuchttücher mit Logo: Mindestbestellmenge ab 1 Palette, Preisfaktoren und Produktionszeit. Checkliste für den Angebotsvergleich und Beispielrechnung.
+
+07  Adres:     /de/blog/was-ist-ifra-duefte-feuchttuecher/
+    Dosya:     07-was-ist-ifra-duefte-feuchttuecher.html
+    Başlık:    Was ist IFRA? Düfte für Feuchttücher | HijyenLab
+    Açıklama:  Was ist IFRA und was bedeutet IFRA-konformer Duft? Duftvarianten für Feuchttücher, Sicherheitsdatenblatt (MSDS) und Tipps zur Duftwahl.
+
+08  Adres:     /de/blog/feuchttuecher-fuer-hotel-und-restaurant/
+    Dosya:     08-feuchttuecher-fuer-hotel-und-restaurant.html
+    Başlık:    Feuchttücher für Hotel und Restaurant wählen | HijyenLab
+    Açıklama:  Das richtige Feuchttuch für Hotel und Restaurant: Schritt für Schritt zu Produkt, Größe, Duft, heißem oder kaltem Service und Handtuchwärmer.
+
+09  Adres:     /de/blog/feuchttuch-mit-duft-oder-koelnisch-wasser/
+    Dosya:     09-feuchttuch-mit-duft-oder-koelnisch-wasser.html
+    Başlık:    Feuchttuch mit Duft oder Kölnisch Wasser? | HijyenLab
+    Açıklama:  Beduftetes Feuchttuch oder Kölnisch-Wasser-Tuch? Die Unterschiede bei Inhalt, Verwendung, heißem Servieren und Duftvarianten.
+
+10  Adres:     /de/blog/heisses-oder-kaltes-tuch/
+    Dosya:     10-heisses-oder-kaltes-tuch.html
+    Başlık:    Heißes oder kaltes Tuch? Service je nach Saison | HijyenLab
+    Açıklama:  Heißes oder kaltes Tuch? Tipps für den Empfang je nach Jahreszeit, Temperaturen im Wärmer und Kühlschrank, passende Produkte und Lagerplanung.
+
+11  Adres:     /de/blog/checkliste-angebot-feuchttuecher/
+    Dosya:     11-checkliste-angebot-feuchttuecher.html
+    Başlık:    Angebot für Feuchttücher anfragen: Checkliste | HijyenLab
+    Açıklama:  Angaben für Ihr Angebot für Feuchttücher und Erfrischungstücher mit Logo: Produkt, Größe, Menge, Grund, Duft, Logo, Termin und Lieferung. Mit Liste.
+
+12  Adres:     /de/blog/feuchttuecher-monatsbedarf-restaurant/
+    Dosya:     12-feuchttuecher-monatsbedarf-restaurant.html
+    Başlık:    Feuchttücher pro Monat im Restaurant berechnen | HijyenLab
+    Açıklama:  Berechnen Sie den Monatsbedarf an Feuchttüchern: 3 pro Gast, 2 Erfrischungstücher pro Lieferung. Beispieltabellen für eine und mehrere Filialen.
+
+13  Adres:     /de/blog/erfrischungstuecher-lieferservice/
+    Dosya:     13-erfrischungstuecher-lieferservice.html
+    Başlık:    Erfrischungstücher im Lieferservice: Wie viele? | HijyenLab
+    Açıklama:  Warum Erfrischungstücher in jede Lieferbestellung gehören und wie viele pro Bestellung nötig sind: Monatstabelle, Größen, Duft und Bestellung mit Logo.

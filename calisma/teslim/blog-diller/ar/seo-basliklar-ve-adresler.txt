@@ -1,0 +1,72 @@
+HijyenLab · Blog: adres, Google başlığı ve açıklaması (AR)
+Nereye: WordPress sayfa adresi (kalıcı bağlantı) + Yoast SEO başlığı ve meta açıklama
+
+00  Adres:     /ar/blog/
+    Dosya:     00-blog-ana-sayfa.html
+    Başlık:    المدونة · المناشف المبللة و Oshibori والساخنة | HijyenLab
+    Açıklama:  كل ما تودّون معرفته عن المناشف المبللة الملفوفة و Oshibori وتقديم المناشف الساخنة والمقاسات والعطور والطلبات المطبوعة بشعاركم. مدونة HijyenLab.
+
+01  Adres:     /ar/blog/what-is-a-roll-wet-towel/
+    Dosya:     01-what-is-a-roll-wet-towel.html
+    Başlık:    ما هي المنشفة المبللة الملفوفة؟ الفرق عن المنديل | HijyenLab
+    Açıklama:  ما هي المنشفة المبللة الملفوفة وما الفرق بينها وبين المنديل المبلل؟ المقاسات، والتقديم الساخن والبارد، والطباعة بالشعار، والعطور.
+
+02  Adres:     /ar/blog/what-is-oshibori/
+    Dosya:     02-what-is-oshibori.html
+    Başlık:    ما هو Oshibori؟ دليل المنشفة القطنية الساخنة | HijyenLab
+    Açıklama:  ما هو Oshibori، وما الفرق بينه وبين المنشفة المبللة، وكيف يُسخَّن؟ استخدام المنشفة الساخنة من القطن 100% ولمن تناسب.
+
+03  Adres:     /ar/blog/how-to-set-up-hot-towel-service/
+    Dosya:     03-how-to-set-up-hot-towel-service.html
+    Başlık:    كيف تطلقون خدمة المناشف الساخنة في المطعم؟ | HijyenLab
+    Açıklama:  أطلقوا خدمة المناشف الساخنة في مطعمكم بثلاث خطوات: المنتج المناسب، وجهاز تسخين المناشف المبللة، ولحظة التقديم. نصائح وفكرة المنشفة الباردة.
+
+04  Adres:     /ar/blog/wet-wipe-and-wet-towel-sizes/
+    Dosya:     04-wet-wipe-and-wet-towel-sizes.html
+    Başlık:    دليل مقاسات المناديل والمناشف المبللة | HijyenLab
+    Açıklama:  مقاسات المناشف المبللة الملفوفة والمطوية والمناديل المبللة و Oshibori: الفرق بين مقاس العبوة والمقاس المفرود، وأي مقاس يناسب أي استخدام، مع جدول.
+
+05  Adres:     /ar/blog/logo-file-for-custom-wet-wipes/
+    Dosya:     05-logo-file-for-custom-wet-wipes.html
+    Başlık:    تجهيز ملف الشعار للمناديل المبللة المطبوعة | HijyenLab
+    Açıklama:  كيف يجب أن يكون ملف الشعار عند طلب مناديل مبللة مطبوعة بشعاركم؟ قائمة تحقق قصيرة للملف المتجهي والدقة ورمز Pantone والتنسيق.
+
+06  Adres:     /ar/blog/custom-wet-towels-minimum-order-price-lead-time/
+    Dosya:     06-custom-wet-towels-minimum-order-price-lead-time.html
+    Başlık:    مناشف مبللة بشعاركم: الحد الأدنى والسعر والمدة | HijyenLab
+    Açıklama:  الحد الأدنى لطلب المناشف المبللة المطبوعة بالشعار، والعوامل المؤثرة في السعر، ومدة الإنتاج. قائمة لمقارنة العروض ومثال لحساب الكمية.
+
+07  Adres:     /ar/blog/what-is-ifra-wet-towel-fragrances/
+    Dosya:     07-what-is-ifra-wet-towel-fragrances.html
+    Başlık:    ما هي IFRA؟ عطور المناشف المبللة والسلامة | HijyenLab
+    Açıklama:  ما هي IFRA وماذا يعني عطر مطابق لمعاييرها؟ خيارات عطور المناشف المبللة، ووثيقة MSDS، ونصائح لاختيار العطر المناسب لمنشأتكم.
+
+08  Adres:     /ar/blog/choosing-wet-towels-for-hotels-and-restaurants/
+    Dosya:     08-choosing-wet-towels-for-hotels-and-restaurants.html
+    Başlık:    كيف تختارون المنشفة المبللة للفنادق والمطاعم؟ | HijyenLab
+    Açıklama:  المنشفة المبللة المناسبة لفندقكم أو مطعمكم: دليل خطوة بخطوة لاختيار المنتج والمقاس والعطر والتقديم الساخن أو البارد وجهاز التسخين.
+
+09  Adres:     /ar/blog/scented-wet-towel-or-cologne-wipe/
+    Dosya:     09-scented-wet-towel-or-cologne-wipe.html
+    Başlık:    منشفة مبللة معطّرة أم منديل بالكولونيا؟ | HijyenLab
+    Açıklama:  الفروق بين المنشفة المبللة المعطّرة والمنديل بماء الكولونيا: المكوّنات، والاستخدام، والتقديم الساخن، وخيارات العطور.
+
+10  Adres:     /ar/blog/hot-towel-or-cold-towel/
+    Dosya:     10-hot-towel-or-cold-towel.html
+    Başlık:    منشفة ساخنة أم باردة؟ التقديم بحسب الموسم | HijyenLab
+    Açıklama:  منشفة ساخنة أم باردة؟ نصائح للترحيب بحسب الموسم، ودرجات حرارة جهاز التسخين والثلاجة، والمنتجات المناسبة، وتخطيط المخزون.
+
+11  Adres:     /ar/blog/wet-towel-quote-checklist/
+    Dosya:     11-wet-towel-quote-checklist.html
+    Başlık:    ماذا ترسلون لطلب عرض سعر مناشف مبللة؟ | HijyenLab
+    Açıklama:  المعلومات اللازمة لعرض سعر المناشف والمناديل المبللة المطبوعة بالشعار: المنتج، المقاس، الكمية، الخلفية، العطر، الشعار، التاريخ والتسليم.
+
+12  Adres:     /ar/blog/monthly-wet-towel-needs-for-restaurants/
+    Dosya:     12-monthly-wet-towel-needs-for-restaurants.html
+    Başlık:    كم منشفة مبللة يحتاج المطعم شهريًا؟ | HijyenLab
+    Açıklama:  احسبوا احتياج مطعمكم الشهري من المناشف المبللة: 3 قطع لكل ضيف، ومنديلان لكل طلب خارجي. جداول لفرع واحد وفروع متعددة، ونصائح للمخزون.
+
+13  Adres:     /ar/blog/wet-wipes-for-food-delivery/
+    Dosya:     13-wet-wipes-for-food-delivery.html
+    Başlık:    مناديل مبللة للطلبات الخارجية: لماذا وكم؟ | HijyenLab
+    Açıklama:  لماذا يوضع منديل مبلل مع الطلب الخارجي، وكم منديلًا لكل طلب؟ جدول الكميات الشهرية، والمقاسات، والعطر، ومعلومات الطلب المطبوع بالشعار.

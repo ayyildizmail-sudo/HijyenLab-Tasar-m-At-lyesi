@@ -1,16 +1,47 @@
 # Blog teslim paketi: calisma/blog/blog-taslak-tr.html → calisma/teslim/blog/
 # Her yazı ayrı HTML (Elementor HTML bileşeni), blog ana sayfası, görseller (webp), SEO listesi.
-import re, os, shutil, html
+import re, os, shutil, html, sys, json
 from PIL import Image
 K = '/home/user/HijyenLab-Tasar-m-At-lyesi/calisma'
-SRC = K + '/blog/blog-taslak-tr.html'
+DIL = sys.argv[1] if len(sys.argv) > 1 else 'tr'
+SRC = K + f'/blog/blog-taslak-{DIL}.html'
 G = K + '/blog/g'
-OUT = K + '/teslim/blog'
+OUT = K + '/teslim/blog' if DIL == 'tr' else K + f'/teslim/blog-diller/{DIL}'
 TABAN = '/wp-content/uploads/hijyenlab-blog/'
 if os.path.isdir(OUT):
     shutil.rmtree(OUT)
 os.makedirs(OUT + '/gorseller')
 t = open(SRC, encoding='utf-8').read()
+# Yabancı dil: arayüz metinleri, bağlantı haritası
+SP = '/tmp/claude-0/-home-user-HijyenLab-Tasar-m-At-lyesi/fd779e78-e5cb-5ed2-9c05-f1928d01fc0b/scratchpad'
+UI = {"Ana sayfa": "Ana sayfa", "Blog": "Blog", "Blog'daki diğer yazılar": "Blog'daki diğer yazılar", "Tüm yazılar →": "Tüm yazılar →", "Okumaya devam →": "Okumaya devam →",
+      "blog_giris": "Rulo ıslak havlu, Oshibori, sıcak havlu servisi, ölçüler, kokular ve logolu sipariş hakkında merak edilenler.",
+      "blog_baslik": "Blog · Islak Havlu, Oshibori ve Sıcak Havlu Rehberi | HijyenLab",
+      "blog_aciklama": "Rulo ıslak havlu, Oshibori, sıcak havlu servisi, ölçüler, kokular ve logolu sipariş hakkında merak edilenler. HijyenLab blog.", "blog_adres": "/blog/"}
+ANA, YUKARI_ETIKET = '/', 'Sayfanın başına dön'
+if DIL != 'tr':
+    UI = json.load(open(f'{SP}/blogceviri/ui-{DIL}.json', encoding='utf-8'))
+    ANA = f'/{DIL}/'
+    YUKARI_ETIKET = re.search(r'hl-yukari" aria-label="([^"]+)"', open(f'{K}/teslim/yeni-sayfalar/{DIL}/hijyenlab-sicak-soguk-{DIL}.html', encoding='utf-8').read()).group(1)
+    MT = json.load(open(f'{SP}/ceviri3/{DIL}.json', encoding='utf-8'))['meta']
+    UR = '#urunler' if DIL in ('ru', 'ro') else '#product'
+    HARITA = {'/#hl-atolye-uygulama': f'/{DIL}/#hl-atolye-uygulama', '/#ucretsiz-numune': f'/{DIL}/#ucretsiz-numune', '/#urunler': f'/{DIL}/{UR}',
+              '/oshibori/': MT['oshibori']['adres'], '/islak-havlu-isiticisi/': MT['isitici']['adres'], '/sicak-soguk-havlu-servisi/': MT['sicak-soguk']['adres'],
+              '/rulo-islak-havlu/': MT['rulo']['adres'], '/katli-islak-havlu/': MT['katli']['adres'], '/logolu-islak-mendil/': MT['mendil']['adres'], '/blog/': UI['blog_adres']}
+    tr = open(K + '/blog/blog-taslak-tr.html', encoding='utf-8').read()
+    ta = dict(re.findall(r'<article id="yazi(\d+)">.*?<b>Adres:</b>\s*(\S+)', tr, re.S))
+    ya = dict(re.findall(r'<article id="yazi(\d+)">.*?<b>Adres:</b>\s*(\S+)', t, re.S))
+    for n, a in ta.items():
+        HARITA[a] = ya[n]
+    def bag(m):
+        h = m.group(1)
+        assert h in HARITA or not h.startswith('/'), (DIL, h)
+        return 'href="' + HARITA.get(h, h) + '"'
+    govdeler = re.sub(r'href="([^"]+)"', bag, t[t.index('<article id="yazi1">'):])
+    t = t[:t.index('<article id="yazi1">')] + govdeler
+    # Türkçe metinli Oshibori afişi yerine yazısız fotoğraf
+    t = t.replace('g/oshibori-tabak-yesil-cay.jpg', 'g/oshibori-tabak.jpg')
+LANG = '' if DIL == 'tr' else f' lang="{DIL}"' + (' dir="rtl"' if DIL == 'ar' else '')
 
 CSS = '''<style id="hl-blog-stil">
 .hl-blog{--lac:#1638c4;--gri:#5b6570;--buz:#c9f0ff;--zemin:#f3f6fd;max-width:820px;margin:0 auto;padding:0 max(5vw,20px) 40px;color:#2c3640;font:18px/1.65 Blinker,Helvetica,Arial,sans-serif;box-sizing:border-box}
@@ -53,7 +84,7 @@ CSS = '''<style id="hl-blog-stil">
 '''
 YUKARI = open('/tmp/claude-0/-home-user-HijyenLab-Tasar-m-At-lyesi/fd779e78-e5cb-5ed2-9c05-f1928d01fc0b/scratchpad/sicaksoguk_taslak/sayfa.html', encoding='utf-8').read()
 YUKARI = YUKARI[YUKARI.index('<button type="button" class="hl-yukari"'):]
-YUKARI = YUKARI[:YUKARI.rindex('</script>') + 9]
+YUKARI = YUKARI[:YUKARI.rindex('</script>') + 9].replace('aria-label="Sayfanın başına dön"', 'aria-label="' + YUKARI_ETIKET + '"')
 
 ADLAR = {'bm41-6.jpg': 'islak-havlu-isiticisi-bm41.webp', 'koku-cay.png': 'islak-havlu-kokusu-cay.webp', 'koku-flambeau.png': 'islak-havlu-kokusu-flambeau.webp',
          'koku-limon.png': 'islak-havlu-kokusu-limon.webp', 'koku-mandalina.png': 'islak-havlu-kokusu-mandalina.webp',
@@ -92,8 +123,9 @@ assert '"g/' not in ''.join(y['govde'] for y in yazilar)
 
 for i, y in enumerate(yazilar):
     diger = [yazilar[(i + k) % len(yazilar)] for k in (1, 2, 3)]
-    dg = '<div class="diger"><b>Blog\'daki diğer yazılar</b>' + ''.join(f'<a href="{d["adres"]}">{d["h1"]} →</a>' for d in diger) + '<a href="/blog/">Tüm yazılar →</a></div>'
-    sayfa = (CSS + '<div class="hl-blog">\n<div class="yol"><a href="/">Ana sayfa</a> › <a href="/blog/">Blog</a> › ' + html.escape(y['h1']) + '</div>\n'
+    ok = ' ←' if DIL == 'ar' else ' →'
+    dg = '<div class="diger"><b>' + UI["Blog'daki diğer yazılar"] + '</b>' + ''.join(f'<a href="{d["adres"]}">{d["h1"]}{ok}</a>' for d in diger) + f'<a href="{UI["blog_adres"]}">' + UI['Tüm yazılar →'] + '</a></div>'
+    sayfa = (CSS + f'<div class="hl-blog"{LANG}>\n<div class="yol"><a href="{ANA}">' + UI['Ana sayfa'] + f'</a> › <a href="{UI["blog_adres"]}">' + UI['Blog'] + '</a> › ' + html.escape(y['h1']) + '</div>\n'
              + '<article class="hl-yazi">' + y['govde'].rstrip() + '\n' + dg + '\n</article>\n</div>\n' + YUKARI + '\n')
     slug = y['adres'].strip('/').split('/')[-1]
     y['dosya'] = f'{y["n"]:02d}-{slug}.html'
@@ -105,15 +137,15 @@ for y in yazilar:
     if not y['gorsel'] and y['n'] in YEDEK:
         y['gorsel'] = gorsel(re.match(r'(.*)', YEDEK[y['n']])).split('"')[1]
 assert all(y['gorsel'] for y in yazilar)
-kart = ''.join(f'''<a class="kart" href="{y["adres"]}"><div class="r"><img src="{y["gorsel"]}" alt="" loading="lazy"></div><div class="m"><div class="ust"><span>{y["tur"]}</span></div><h2>{y["h1"]}</h2><p>{y["giris"]}</p><span class="dv">Okumaya devam →</span></div></a>''' for y in yazilar)
-ana = (CSS + '<div class="hl-blog">\n<div class="yol"><a href="/">Ana sayfa</a> › Blog</div>\n<article class="hl-yazi"><h1>Blog</h1><p class="giris">Rulo ıslak havlu, Oshibori, sıcak havlu servisi, ölçüler, kokular ve logolu sipariş hakkında merak edilenler.</p>\n<div class="kartlar">'
+kart = ''.join(f'''<a class="kart" href="{y["adres"]}"><div class="r"><img src="{y["gorsel"]}" alt="" loading="lazy"></div><div class="m"><div class="ust"><span>{y["tur"]}</span></div><h2>{y["h1"]}</h2><p>{y["giris"]}</p><span class="dv">{UI['Okumaya devam →']}</span></div></a>''' for y in yazilar)
+ana = (CSS + f'<div class="hl-blog"{LANG}>\n<div class="yol"><a href="{ANA}">' + UI['Ana sayfa'] + '</a> › ' + UI['Blog'] + '</div>\n<article class="hl-yazi"><h1>' + UI['Blog'] + '</h1><p class="giris">' + UI['blog_giris'] + '</p>\n<div class="kartlar">'
        + kart + '</div></article>\n</div>\n' + YUKARI + '\n')
 open(f'{OUT}/00-blog-ana-sayfa.html', 'w', encoding='utf-8').write(ana)
 
-L = ['HijyenLab · Blog: adres, Google başlığı ve açıklaması (yalnızca Türkçe)',
+L = [f'HijyenLab · Blog: adres, Google başlığı ve açıklaması ({DIL.upper()})',
      'Nereye: WordPress sayfa adresi (kalıcı bağlantı) + Yoast SEO başlığı ve meta açıklama', '',
-     '00  Adres:     /blog/', '    Dosya:     00-blog-ana-sayfa.html', '    Başlık:    Blog · Islak Havlu, Oshibori ve Sıcak Havlu Rehberi | HijyenLab',
-     '    Açıklama:  Rulo ıslak havlu, Oshibori, sıcak havlu servisi, ölçüler, kokular ve logolu sipariş hakkında merak edilenler. HijyenLab blog.', '']
+     f'00  Adres:     {UI["blog_adres"]}', '    Dosya:     00-blog-ana-sayfa.html', f'    Başlık:    {UI["blog_baslik"]}',
+     f'    Açıklama:  {UI["blog_aciklama"]}', '']
 for y in yazilar:
     L += [f'{y["n"]:02d}  Adres:     {y["adres"]}', f'    Dosya:     {y["dosya"]}', f'    Başlık:    {y["baslik"]}', f'    Açıklama:  {y["aciklama"]}', '']
 open(f'{OUT}/seo-basliklar-ve-adresler.txt', 'w', encoding='utf-8').write('\n'.join(L))

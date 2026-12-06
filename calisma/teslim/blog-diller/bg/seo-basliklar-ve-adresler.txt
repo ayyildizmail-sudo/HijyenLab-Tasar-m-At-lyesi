@@ -1,0 +1,72 @@
+HijyenLab · Blog: adres, Google başlığı ve açıklaması (BG)
+Nereye: WordPress sayfa adresi (kalıcı bağlantı) + Yoast SEO başlığı ve meta açıklama
+
+00  Adres:     /bg/blog/
+    Dosya:     00-blog-ana-sayfa.html
+    Başlık:    Блог · Мокри кърпи, Oshibori и топли кърпи | HijyenLab
+    Açıklama:  Всичко за навитите мокри кърпи, Oshibori, сервирането на топли кърпи, размерите, ароматите и поръчките с лого. Блогът на HijyenLab.
+
+01  Adres:     /bg/blog/kakvo-e-navita-mokra-karpa/
+    Dosya:     01-kakvo-e-navita-mokra-karpa.html
+    Başlık:    Какво е навита мокра кърпа? Разлика с кърпичката | HijyenLab
+    Açıklama:  Какво е навита мокра кърпа и с какво се различава от мократа кърпичка? Размери, топло и студено сервиране, печат на лого и аромати.
+
+02  Adres:     /bg/blog/kakvo-e-oshibori/
+    Dosya:     02-kakvo-e-oshibori.html
+    Başlık:    Какво е Oshibori? Топла кърпа от памук | HijyenLab
+    Açıklama:  Какво е oshibori, с какво се различава от мократа кърпа и как се затопля? Употреба на топлата кърпа от 100% памук и за кого е подходяща.
+
+03  Adres:     /bg/blog/servirane-na-topli-karpi-v-restorant/
+    Dosya:     03-servirane-na-topli-karpi-v-restorant.html
+    Başlık:    Топли кърпи в ресторанта: как да започнете | HijyenLab
+    Açıklama:  Въведете сервиране на топли кърпи в ресторанта в три стъпки: подходящ продукт, нагревател за мокри кърпи и момент на сервиране. Съвети и студени кърпи.
+
+04  Adres:     /bg/blog/razmeri-na-mokri-karpi-i-karpichki/
+    Dosya:     04-razmeri-na-mokri-karpi-i-karpichki.html
+    Başlık:    Размери на мокри кърпи и мокри кърпички | HijyenLab
+    Açıklama:  Размери на навити и сгънати мокри кърпи, мокри кърпички и Oshibori: разлика между пакетче и разгъната кърпа и кой размер за какво – с таблица.
+
+05  Adres:     /bg/blog/logo-fayl-za-mokri-karpichki/
+    Dosya:     05-logo-fayl-za-mokri-karpichki.html
+    Başlık:    Файл с лого за мокри кърпички: подготовка | HijyenLab
+    Açıklama:  Какъв трябва да е файлът с логото за мокри кърпички с лого? Кратък контролен списък за векторен файл, резолюция, Pantone и разположение.
+
+06  Adres:     /bg/blog/mokri-karpi-s-logo-minimalna-porachka-tsena-srok/
+    Dosya:     06-mokri-karpi-s-logo-minimalna-porachka-tsena-srok.html
+    Başlık:    Мокри кърпи с лого: минимална поръчка и срок | HijyenLab
+    Açıklama:  Минимална поръчка за мокри кърпи с лого, какво влияе на цената и срок на производство. Списък за сравняване на оферти и пример за изчисление.
+
+07  Adres:     /bg/blog/kakvo-e-ifra-aromati-mokri-karpi/
+    Dosya:     07-kakvo-e-ifra-aromati-mokri-karpi.html
+    Başlık:    Какво е IFRA? Аромати на мокри кърпи | HijyenLab
+    Açıklama:  Какво е IFRA и какво означава аромат, съответстващ на IFRA? Аромати за мокри кърпи, MSDS и съвети за избор на аромат за Вашия бизнес.
+
+08  Adres:     /bg/blog/izbor-na-mokri-karpi-za-hotel-i-restorant/
+    Dosya:     08-izbor-na-mokri-karpi-za-hotel-i-restorant.html
+    Başlık:    Мокри кърпи за хотели и ресторанти: избор | HijyenLab
+    Açıklama:  Подходящите мокри кърпи за Вашия хотел или ресторант: ръководство стъпка по стъпка за продукт, размер, аромат, топло или студено сервиране и нагревател.
+
+09  Adres:     /bg/blog/aromatna-mokra-karpa-ili-karpichka-s-odekolon/
+    Dosya:     09-aromatna-mokra-karpa-ili-karpichka-s-odekolon.html
+    Başlık:    Ароматна мокра кърпа или кърпичка с одеколон? | HijyenLab
+    Açıklama:  Разликите между ароматната мокра кърпа и кърпичката с одеколон: състав, употреба, топло сервиране и аромати.
+
+10  Adres:     /bg/blog/topla-ili-studena-karpa/
+    Dosya:     10-topla-ili-studena-karpa.html
+    Başlık:    Топла или студена кърпа? Сервиране по сезони | HijyenLab
+    Açıklama:  Топла или студена кърпа? Съвети за посрещане според сезона, температури в нагревателя и хладилника, подходящи продукти и планиране на запаса.
+
+11  Adres:     /bg/blog/oferta-za-mokri-karpi-kontrolen-spisak/
+    Dosya:     11-oferta-za-mokri-karpi-kontrolen-spisak.html
+    Başlık:    Оферта за мокри кърпи: контролен списък | HijyenLab
+    Açıklama:  Нужна информация за оферта за мокри кърпи и кърпички с лого: продукт, размер, количество, фон, аромат, лого, дата и доставка. Списък за копиране.
+
+12  Adres:     /bg/blog/kolko-mokri-karpi-mesechno-za-restorant/
+    Dosya:     12-kolko-mokri-karpi-mesechno-za-restorant.html
+    Başlık:    Колко мокри кърпи месечно за ресторант? | HijyenLab
+    Açıklama:  Изчислете месечната нужда от мокри кърпи за ресторанта си: по 3 на гост, по 2 кърпички на поръчка за вкъщи. Примерни таблици и съвет за запаса.
+
+13  Adres:     /bg/blog/mokri-karpichki-za-dostavka-na-hrana/
+    Dosya:     13-mokri-karpichki-za-dostavka-na-hrana.html
+    Başlık:    Мокри кърпички към поръчки за вкъщи: колко? | HijyenLab
+    Açıklama:  Защо се слагат мокри кърпички към поръчките за вкъщи и колко са нужни на поръчка? Месечна таблица, размери, аромат и поръчка с лого.

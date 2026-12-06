@@ -1,0 +1,72 @@
+HijyenLab · Blog: adres, Google başlığı ve açıklaması (EL)
+Nereye: WordPress sayfa adresi (kalıcı bağlantı) + Yoast SEO başlığı ve meta açıklama
+
+00  Adres:     /el/blog/
+    Dosya:     00-blog-ana-sayfa.html
+    Başlık:    Blog · Υγρές πετσέτες, Oshibori, ζεστή πετσέτα | HijyenLab
+    Açıklama:  Υγρή πετσέτα ρολό, Oshibori, ζεστή πετσέτα, διαστάσεις, αρώματα και παραγγελίες με λογότυπο: όσα θέλετε να μάθετε. Το blog της HijyenLab.
+
+01  Adres:     /el/blog/ti-einai-i-ygri-petseta-rolo/
+    Dosya:     01-ti-einai-i-ygri-petseta-rolo.html
+    Başlık:    Υγρή πετσέτα ρολό: τι είναι και διαφορές | HijyenLab
+    Açıklama:  Τι είναι η υγρή πετσέτα ρολό και πώς διαφέρει από το υγρό μαντηλάκι; Διαστάσεις, ζεστό και κρύο σερβίρισμα, εκτύπωση λογοτύπου και αρώματα.
+
+02  Adres:     /el/blog/ti-einai-to-oshibori/
+    Dosya:     02-ti-einai-to-oshibori.html
+    Başlık:    Τι είναι το Oshibori; Οδηγός ζεστής πετσέτας | HijyenLab
+    Açıklama:  Τι είναι το Oshibori, πώς διαφέρει από την υγρή πετσέτα και πώς ζεσταίνεται; Η χρήση της βαμβακερής ζεστής πετσέτας και για ποιους ταιριάζει.
+
+03  Adres:     /el/blog/servirisma-zestis-petsetas-se-estiatorio/
+    Dosya:     03-servirisma-zestis-petsetas-se-estiatorio.html
+    Başlık:    Ζεστή πετσέτα στο εστιατόριο: πώς ξεκινάτε | HijyenLab
+    Açıklama:  Οργανώστε σερβίρισμα ζεστής πετσέτας στο εστιατόριό σας σε τρία βήματα: σωστό προϊόν, θερμαντήρας υγρών πετσετών και στιγμή σερβιρίσματος.
+
+04  Adres:     /el/blog/diastaseis-ygron-mantilion-kai-petseton/
+    Dosya:     04-diastaseis-ygron-mantilion-kai-petseton.html
+    Başlık:    Διαστάσεις υγρών μαντηλιών και πετσετών | HijyenLab
+    Açıklama:  Διαστάσεις για υγρή πετσέτα ρολό, διπλωμένη, υγρό μαντηλάκι και Oshibori: πακέτο ή ανοιγμένη πετσέτα, ποια διάσταση ταιριάζει πού, με πίνακα.
+
+05  Adres:     /el/blog/archeio-logotypou-gia-ygra-mantilakia/
+    Dosya:     05-archeio-logotypou-gia-ygra-mantilakia.html
+    Başlık:    Αρχείο λογοτύπου για υγρά μαντηλάκια | HijyenLab
+    Açıklama:  Πώς πρέπει να είναι το αρχείο λογοτύπου για υγρά μαντηλάκια με λογότυπο; Σύντομη λίστα για διανυσματικό αρχείο, ανάλυση, Pantone και διάταξη.
+
+06  Adres:     /el/blog/ygres-petsetes-me-logotypo-elachisti-paraggelia/
+    Dosya:     06-ygres-petsetes-me-logotypo-elachisti-paraggelia.html
+    Başlık:    Υγρές πετσέτες με λογότυπο: παραγγελία, χρόνος | HijyenLab
+    Açıklama:  Υγρές πετσέτες με λογότυπο: ελάχιστη παραγγελία ανά παλέτα, τι επηρεάζει την τιμή και χρόνος παραγωγής. Λίστα για σύγκριση προσφορών και υπολογισμός.
+
+07  Adres:     /el/blog/ti-einai-ifra-aromata-ygron-petseton/
+    Dosya:     07-ti-einai-ifra-aromata-ygron-petseton.html
+    Başlık:    Τι είναι η IFRA; Αρώματα υγρών πετσετών | HijyenLab
+    Açıklama:  Τι είναι η IFRA και τι σημαίνει άρωμα σύμφωνα με τα πρότυπα IFRA; Αρώματα για υγρές πετσέτες, δελτίο MSDS και συμβουλές επιλογής αρώματος.
+
+08  Adres:     /el/blog/epilogi-ygris-petsetas-gia-xenodocheia-estiatoria/
+    Dosya:     08-epilogi-ygris-petsetas-gia-xenodocheia-estiatoria.html
+    Başlık:    Υγρή πετσέτα για ξενοδοχεία και εστιατόρια | HijyenLab
+    Açıklama:  Η σωστή υγρή πετσέτα για ξενοδοχείο και εστιατόριο: οδηγός βήμα προς βήμα για προϊόν, διάσταση, άρωμα, ζεστό ή κρύο σερβίρισμα και θερμαντήρα.
+
+09  Adres:     /el/blog/aromatiki-ygri-petseta-i-mantilaki-me-kolonia/
+    Dosya:     09-aromatiki-ygri-petseta-i-mantilaki-me-kolonia.html
+    Başlık:    Αρωματική υγρή πετσέτα ή μαντηλάκι με κολόνια; | HijyenLab
+    Açıklama:  Οι διαφορές ανάμεσα στην αρωματική υγρή πετσέτα και το μαντηλάκι με κολόνια: σύνθεση, χρήση, ζεστό σερβίρισμα και επιλογές αρώματος.
+
+10  Adres:     /el/blog/zesti-i-krya-petseta/
+    Dosya:     10-zesti-i-krya-petseta.html
+    Başlık:    Ζεστή ή κρύα πετσέτα; Σερβίρισμα ανά εποχή | HijyenLab
+    Açıklama:  Ζεστή ή κρύα πετσέτα; Προτάσεις υποδοχής ανά εποχή, θερμοκρασίες θερμαντήρα και ψυγείου, κατάλληλα προϊόντα και προγραμματισμός αποθέματος.
+
+11  Adres:     /el/blog/lista-elegchou-prosforas-ygron-petseton/
+    Dosya:     11-lista-elegchou-prosforas-ygron-petseton.html
+    Başlık:    Προσφορά για υγρές πετσέτες: λίστα ελέγχου | HijyenLab
+    Açıklama:  Τι χρειάζεται για προσφορά σε υγρές πετσέτες και υγρά μαντηλάκια με λογότυπο: προϊόν, διάσταση, ποσότητα, φόντο, άρωμα, λογότυπο, ημερομηνία.
+
+12  Adres:     /el/blog/miniaia-anagki-ygron-petseton-estiatoriou/
+    Dosya:     12-miniaia-anagki-ygron-petseton-estiatoriou.html
+    Başlık:    Πόσες υγρές πετσέτες χρειάζεται ένα εστιατόριο; | HijyenLab
+    Açıklama:  Υπολογίστε τη μηνιαία ανάγκη του εστιατορίου σας σε υγρές πετσέτες: 3 ανά επισκέπτη, 2 μαντηλάκια ανά παραγγελία delivery. Πίνακες και απόθεμα.
+
+13  Adres:     /el/blog/ygra-mantilakia-gia-delivery/
+    Dosya:     13-ygra-mantilakia-gia-delivery.html
+    Başlık:    Υγρά μαντηλάκια στο delivery: γιατί και πόσα | HijyenLab
+    Açıklama:  Γιατί μπαίνει υγρό μαντηλάκι στην παραγγελία delivery και πόσα χρειάζονται; Μηνιαίος πίνακας ποσοτήτων, διαστάσεις, άρωμα και παραγγελία με λογότυπο.

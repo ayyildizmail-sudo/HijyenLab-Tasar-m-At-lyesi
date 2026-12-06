@@ -1,0 +1,72 @@
+HijyenLab · Blog: adres, Google başlığı ve açıklaması (FR)
+Nereye: WordPress sayfa adresi (kalıcı bağlantı) + Yoast SEO başlığı ve meta açıklama
+
+00  Adres:     /fr/blog/
+    Dosya:     00-blog-ana-sayfa.html
+    Başlık:    Blog · Guide des serviettes humides et Oshibori | HijyenLab
+    Açıklama:  Serviettes humides en rouleau, Oshibori, serviettes chaudes, formats, parfums et commande personnalisée : vos questions. Le blog HijyenLab.
+
+01  Adres:     /fr/blog/serviette-humide-en-rouleau-definition/
+    Dosya:     01-serviette-humide-en-rouleau-definition.html
+    Başlık:    Qu’est-ce qu’une serviette humide en rouleau ? | HijyenLab
+    Açıklama:  Serviette humide en rouleau : définition, différence avec la lingette, formats, service chaud ou froid, logo et parfums en un seul article.
+
+02  Adres:     /fr/blog/oshibori-definition/
+    Dosya:     02-oshibori-definition.html
+    Başlık:    Oshibori : la serviette chaude en coton | HijyenLab
+    Açıklama:  Qu’est-ce que l’Oshibori, quelle différence avec une serviette humide, comment le chauffer ? Usage de la serviette chaude 100 % coton et pour qui.
+
+03  Adres:     /fr/blog/service-serviettes-chaudes-restaurant/
+    Dosya:     03-service-serviettes-chaudes-restaurant.html
+    Başlık:    Service de serviettes chaudes au restaurant | HijyenLab
+    Açıklama:  Mettez en place un service de serviettes chaudes en trois étapes : le bon produit, le chauffe-serviettes et le bon moment. Conseils et option froide.
+
+04  Adres:     /fr/blog/dimensions-lingettes-serviettes-humides/
+    Dosya:     04-dimensions-lingettes-serviettes-humides.html
+    Başlık:    Dimensions des lingettes et serviettes humides | HijyenLab
+    Açıklama:  Formats des serviettes humides en rouleau et pliées, lingettes et Oshibori : taille du sachet ou de la serviette dépliée, quel format pour quel usage.
+
+05  Adres:     /fr/blog/fichier-logo-lingettes-personnalisees/
+    Dosya:     05-fichier-logo-lingettes-personnalisees.html
+    Başlık:    Fichier logo pour lingettes personnalisées | HijyenLab
+    Açıklama:  Quel fichier logo pour des lingettes personnalisées ? Fichier vectoriel, résolution, Pantone et mise en page : la check-list pour une impression nette.
+
+06  Adres:     /fr/blog/serviettes-humides-personnalisees-commande-delais/
+    Dosya:     06-serviettes-humides-personnalisees-commande-delais.html
+    Başlık:    Serviettes personnalisées : minimum, prix, délai | HijyenLab
+    Açıklama:  Serviettes humides personnalisées : commande minimum à la palette, facteurs de prix et délai de fabrication. Comparer les offres et calculer la quantité.
+
+07  Adres:     /fr/blog/ifra-parfums-serviettes-humides/
+    Dosya:     07-ifra-parfums-serviettes-humides.html
+    Başlık:    Qu’est-ce que l’IFRA ? Parfums et sécurité | HijyenLab
+    Açıklama:  Qu’est-ce que l’IFRA et que signifie un parfum conforme IFRA ? Parfums des serviettes humides, fiche MSDS et conseils pour bien choisir.
+
+08  Adres:     /fr/blog/choisir-serviette-humide-hotel-restaurant/
+    Dosya:     08-choisir-serviette-humide-hotel-restaurant.html
+    Başlık:    Serviettes humides pour hôtels et restaurants | HijyenLab
+    Açıklama:  Bien choisir la serviette humide de votre hôtel ou restaurant : produit, format, parfum, service chaud ou froid et chauffe-serviettes, étape par étape.
+
+09  Adres:     /fr/blog/serviette-parfumee-ou-lingette-eau-de-cologne/
+    Dosya:     09-serviette-parfumee-ou-lingette-eau-de-cologne.html
+    Başlık:    Serviette parfumée ou lingette eau de Cologne ? | HijyenLab
+    Açıklama:  Serviette humide parfumée ou lingette à l’eau de Cologne : composition, usage, service chaud et choix de parfums. Les différences en bref.
+
+10  Adres:     /fr/blog/serviette-chaude-ou-froide/
+    Dosya:     10-serviette-chaude-ou-froide.html
+    Başlık:    Serviette chaude ou froide ? Selon la saison | HijyenLab
+    Açıklama:  Serviette chaude ou froide ? Conseils d’accueil selon la saison, températures du chauffe-serviettes et du réfrigérateur, produits adaptés et stock.
+
+11  Adres:     /fr/blog/devis-serviettes-humides-check-list/
+    Dosya:     11-devis-serviettes-humides-check-list.html
+    Başlık:    Devis serviettes humides : la check-list | HijyenLab
+    Açıklama:  Les informations utiles pour un devis de serviettes et lingettes personnalisées : produit, format, quantité, fond, parfum, logo, date. Liste à copier.
+
+12  Adres:     /fr/blog/besoin-mensuel-serviettes-humides-restaurant/
+    Dosya:     12-besoin-mensuel-serviettes-humides-restaurant.html
+    Başlık:    Combien de serviettes humides par mois ? | HijyenLab
+    Açıklama:  Calculez le besoin mensuel de serviettes humides de votre restaurant : 3 par client, 2 lingettes par commande à emporter. Exemples et conseils de stock.
+
+13  Adres:     /fr/blog/lingettes-vente-a-emporter/
+    Dosya:     13-lingettes-vente-a-emporter.html
+    Başlık:    Lingettes pour la vente à emporter : combien ? | HijyenLab
+    Açıklama:  Pourquoi glisser une lingette dans les commandes à emporter, et combien par commande ? Tableau mensuel, dimensions, parfum et commande personnalisée.
