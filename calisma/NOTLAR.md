@@ -343,3 +343,5 @@ D (koruyun) maddeleri: kullanıcıyla konuşulacak.
 - Bekleyen (onay): kalıp girişleri metni, mikrodalga uyarı cümlesi (ambalajda alüminyum var mı?), ana sayfa kısaltma (onizleme/ana-sayfa-kisaltma-onerisi.md), GDPR + Impressum (vergi/MERSİS/yetkili adı bekleniyor).
 - 06.12.2026 Firma bilgileri (kaşeden): İKA Kurumsal Tedarik Hizmetleri Ltd. Şti., Esentepe Mah. Talatpaşa Cad. No:5/6 Şişli / İstanbul,
   Zincirlikuyu V.D. 470 133 1618, MERSİS 0470133161800001. Sitedeki adres "Talatpaşa Cad. No:5, 34394 Levent" — KARAR: her yerde kaşedeki adres (son_duzeltmeler.py adım 10). Yetkili (Impressum): Mustafa Basut.
+- 06.12.2026 GDPR (gizlilik penceresi 10. madde) + Impressum + alt bilgi bağlantısı 8 dilde (de fr es it ro el bg en) uygulandı: son_duzeltmeler.py adım 12, metinler araclar/gdpr_impressum.py.
+  Yetkili adı (Mustafa Basut) yalnızca de ve fr'de (kullanıcı kararı). AB temsilcisi (m.27) yazılmadı — avukat kararına bırakıldı. TR, RU, AR değişmedi.

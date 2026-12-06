@@ -1,4 +1,5 @@
 # GDPR bölümü (gizlilik penceresine 10. madde) ve Impressum / yasal bilgiler (8 dil).
+# Yetkili adı yalnızca de ve fr metninde (kullanıcı kararı 06.12; zorunlu olan diller).
 # Firma: İKA Kurumsal Tedarik Hizmetleri Ltd. Şti. · Yetkili: Mustafa Basut · MERSİS 0470133161800001 · Zincirlikuyu V.D. 470 133 1618
 ADRES = 'Esentepe Mah. Talatpaşa Cad. No:5/6, 34394 Şişli'
 TEL = '+90 542 569 98 69'
@@ -24,11 +25,9 @@ METIN = {
   'imp': [
    ('b', 'İKA Kurumsal Tedarik Hizmetleri Ltd. Şti.'), 'trading as HijyenLab · limited liability company under Turkish law',
    ADRES + ', Istanbul, Türkiye',
-   'Managing director: Mustafa Basut',
    'Phone: ' + TEL + ' · E-mail: ' + MAIL,
    'Central Registry System (MERSİS) no.: 0470133161800001',
    'Tax office: Zincirlikuyu · Tax no.: 470 133 1618',
-   'Responsible for content: Mustafa Basut, address as above',
   ],
  },
  'de': {
@@ -103,11 +102,9 @@ METIN = {
   'imp': [
    ('b', 'İKA Kurumsal Tedarik Hizmetleri Ltd. Şti.'), 'Marca: HijyenLab · sociedad de responsabilidad limitada de derecho turco (Limited Şirketi)',
    ADRES + ', Estambul, Turquía',
-   'Administrador: Mustafa Basut',
    'Teléfono: ' + TEL + ' · Correo electrónico: ' + MAIL,
    'Número MERSİS (sistema central de registro): 0470133161800001',
    'Oficina tributaria: Zincirlikuyu · Número fiscal: 470 133 1618',
-   'Responsable del contenido: Mustafa Basut, misma dirección',
   ],
  },
  'it': {
@@ -129,11 +126,9 @@ METIN = {
   'imp': [
    ('b', 'İKA Kurumsal Tedarik Hizmetleri Ltd. Şti.'), 'Marchio: HijyenLab · società a responsabilità limitata di diritto turco (Limited Şirketi)',
    ADRES + ', Istanbul, Turchia',
-   'Amministratore: Mustafa Basut',
    'Telefono: ' + TEL + ' · E-mail: ' + MAIL,
    'Numero MERSİS (sistema centrale di registrazione): 0470133161800001',
    'Ufficio delle imposte: Zincirlikuyu · Codice fiscale: 470 133 1618',
-   'Responsabile dei contenuti: Mustafa Basut, stesso indirizzo',
   ],
  },
  'ro': {
@@ -155,11 +150,9 @@ METIN = {
   'imp': [
    ('b', 'İKA Kurumsal Tedarik Hizmetleri Ltd. Şti.'), 'Marca: HijyenLab · societate cu răspundere limitată de drept turc (Limited Şirketi)',
    ADRES + ', Istanbul, Turcia',
-   'Administrator: Mustafa Basut',
    'Telefon: ' + TEL + ' · E-mail: ' + MAIL,
    'Număr MERSİS (sistemul central de înregistrare): 0470133161800001',
    'Administrația fiscală: Zincirlikuyu · Cod fiscal: 470 133 1618',
-   'Responsabil pentru conținut: Mustafa Basut, aceeași adresă',
   ],
  },
  'el': {
@@ -181,11 +174,9 @@ METIN = {
   'imp': [
    ('b', 'İKA Kurumsal Tedarik Hizmetleri Ltd. Şti.'), 'Εμπορικό σήμα: HijyenLab · εταιρεία περιορισμένης ευθύνης τουρκικού δικαίου (Limited Şirketi)',
    ADRES + ', Ιστανμπούλ, Τουρκία',
-   'Διαχειριστής: Mustafa Basut',
    'Τηλέφωνο: ' + TEL + ' · E-mail: ' + MAIL,
    'Αριθμός MERSİS (κεντρικό σύστημα μητρώου): 0470133161800001',
    'Εφορία: Zincirlikuyu · Αριθμός φορολογικού μητρώου: 470 133 1618',
-   'Υπεύθυνος περιεχομένου: Mustafa Basut, ίδια διεύθυνση',
   ],
  },
  'bg': {
@@ -207,11 +198,9 @@ METIN = {
   'imp': [
    ('b', 'İKA Kurumsal Tedarik Hizmetleri Ltd. Şti.'), 'Марка: HijyenLab · дружество с ограничена отговорност по турското право (Limited Şirketi)',
    ADRES + ', Истанбул, Турция',
-   'Управител: Mustafa Basut',
    'Телефон: ' + TEL + ' · Имейл: ' + MAIL,
    'Номер в MERSİS (централна регистрационна система): 0470133161800001',
    'Данъчна служба: Zincirlikuyu · Данъчен номер: 470 133 1618',
-   'Отговорен за съдържанието: Mustafa Basut, същия адрес',
   ],
  },
 }

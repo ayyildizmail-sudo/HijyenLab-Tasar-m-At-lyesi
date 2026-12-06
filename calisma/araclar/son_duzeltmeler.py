@@ -260,6 +260,53 @@ for f in hepsi:
         continue
     yaz(f, giris(t), o)
 
+# 12) GDPR bölümü (gizlilik penceresinde 10. madde) + Impressum / yasal bilgiler + alt bilgi bağlantısı
+#     8 dil: de fr es it ro el bg en (kullanıcı onayı 06.12). Metinler: araclar/gdpr_impressum.py
+import gdpr_impressum as GI
+NOT_P = '<p style="font-size:14px;color:#5f6b76;margin-top:22px">'
+ESKI_KLIK = "document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-hl-gizlilik]');if(a)ac(e);});"
+YENI_KLIK = ("document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-hl-gizlilik]');if(a){ac(e);"
+             "var h=a.getAttribute('data-hl-hedef');var x=h&&document.getElementById(h);if(x)setTimeout(function(){x.scrollIntoView();},30);}});")
+ESKI_HASH = "if(location.hash==='#gizlilik')ac();"
+YENI_HASH = ("if(location.hash==='#gizlilik')ac();if(location.hash==='#impressum'){ac();var x=document.getElementById('hl-impressum');"
+             "if(x)setTimeout(function(){x.scrollIntoView();},30);}")
+
+
+def gdpr(t, L):
+    if NOT_P not in t and 'id="hl-gdpr"' not in t:
+        return t
+    # sıra: KVKK 1–9 → GDPR (10) → çeviri notu → Impressum (pencerenin sonu)
+    t = re.sub(r'<section id="hl-gdpr">.*?</section>\n', '', t, flags=re.S)
+    t = re.sub(r'<section id="hl-impressum">.*?</section>\n?', '', t, flags=re.S)
+    t = t.replace(NOT_P, GI.gdpr_html(L) + '\n' + NOT_P, 1)
+    i = t.find(NOT_P)
+    j = t.find('</p>', i) + len('</p>')
+    t = t[:j] + '\n' + GI.imp_html(L) + t[j:]
+    if 'data-hl-hedef="hl-impressum"' not in t:
+        t = re.sub(r'(<span class="hl-alt-l"><a href="#gizlilik" data-hl-gizlilik>[^<]*</a>)',
+                   lambda m: m.group(1) + '<a href="#impressum" data-hl-gizlilik data-hl-hedef="hl-impressum">' + GI.METIN[L]['link'] + '</a>', t, count=1)
+    else:
+        t = re.sub(r'(data-hl-hedef="hl-impressum">)[^<]*', lambda m: m.group(1) + GI.METIN[L]['link'], t)
+    t = t.replace(ESKI_KLIK, YENI_KLIK)
+    ek_hash = YENI_HASH[len(ESKI_HASH):]
+    while ek_hash + ek_hash in t:  # önceki hatalı çalıştırmanın tekrarlarını temizle
+        t = t.replace(ek_hash + ek_hash, ek_hash)
+    if ek_hash not in t:
+        t = t.replace(ESKI_HASH, YENI_HASH)
+    return t
+
+
+for L in GI.METIN:
+    hedef = [f'{T}/hijyenlab-ana-sayfa-{L}.html']
+    for ek in sys.argv[1:]:
+        hedef += glob.glob(f'{ek}/ana-sayfa/{L}/index.html')
+        if L == 'it':
+            hedef += glob.glob(f'{ek}/ana.html')
+    for f in hedef:
+        if os.path.exists(f):
+            t = o = open(f, encoding='utf-8').read()
+            yaz(f, gdpr(t, L), o)
+
 print(len(degisen), 'dosya değişti')
 for d in degisen[:40]:
     print(' ', d)

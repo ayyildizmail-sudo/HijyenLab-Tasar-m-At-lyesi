@@ -89,7 +89,7 @@ AŞAMA 4 · DİĞER 9 DİL (dil başına ≈ 3–4 saat; 4.–10. gün, günde 1
   el, bg, it yeni dillerdir: önce o dilde ana sayfanın çevirisini WPML ile oluşturun.
 
 
-AŞAMA 5 · TEMA VE SİTE AYARLARI (≈ 2–3 saat; Türkçe ana sayfa yayına girdikten sonra herhangi bir gün)
+AŞAMA 5 · TEMA VE SİTE AYARLARI (≈ 3 saat; Türkçe ana sayfa yayına girdikten sonra herhangi bir gün)
   5.1 Slider Revolution başka sayfada kullanılmıyorsa eklentiyi devre dışı bırakın.
   5.2 Sağ alttaki sabit WhatsApp düğmesi: "Joinchat" eklentisini devre dışı bırakın (düğmeler sayfaların içinde var).
   5.3 The7 → Theme Options → General → "Beautiful loading" (yükleme ekranı) kapalı.
@@ -107,7 +107,20 @@ AŞAMA 5 · TEMA VE SİTE AYARLARI (≈ 2–3 saat; Türkçe ana sayfa yayına g
         Sitemap: https://www.hijyenlab.com/sitemap_index.xml
   5.9 Logo: The7 → Header → Logo (Retina dahil) ve site simgesi (favicon) → 5-site-dosyalari/hijyenlab-logo-kobalt.svg
       (yedek: .png). Alt bilgideki beyaz logo aynı kalır.
-  5.10 Yoast → Ayarlar → Site temsili: "Kuruluş", ad HijyenLab. Diğer profiller: https://www.instagram.com/hijyenlab/,
+  5.10 YASAL BİLGİLER (Impressum) BAĞLANTISI: ana sayfaların alt bilgisinde zaten var. Ana sayfa dışındaki
+       sayfalarda (ürün sayfaları, blog) temanın alt bilgisi görünür; Almanya kuralları gereği Impressum her
+       sayfadan bir tıkla açılmalı. The7 → Alt bilgi menüsüne (Görünüm → Menüler, WPML ile her dil için) şu
+       bağlantıları ekleyin:
+         de: "Impressum"            → https://www.hijyenlab.com/de/#impressum
+         fr: "Mentions légales"     → https://www.hijyenlab.com/fr/#impressum
+         es: "Aviso legal"          → https://www.hijyenlab.com/es/#impressum
+         it: "Note legali"          → https://www.hijyenlab.com/it/#impressum
+         ro: "Informații legale"    → https://www.hijyenlab.com/ro/#impressum
+         el: "Νομικές πληροφορίες"  → https://www.hijyenlab.com/el/#impressum
+         bg: "Правна информация"    → https://www.hijyenlab.com/bg/#impressum
+         en: "Legal notice"         → https://www.hijyenlab.com/en/#impressum
+       Kontrol: bağlantıya tıklayınca ana sayfada gizlilik penceresi Impressum bölümünde açılmalı.
+  5.11 Yoast → Ayarlar → Site temsili: "Kuruluş", ad HijyenLab. Diğer profiller: https://www.instagram.com/hijyenlab/,
        https://x.com/hijyenlab, LinkedIn şirket sayfası (açılınca).
 
 
