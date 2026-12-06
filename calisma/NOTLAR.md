@@ -331,3 +331,13 @@ D (koruyun) maddeleri: kullanıcıyla konuşulacak.
 - YAPILACAK: Arapça taşma; küçük kod hataları (blog "ja", Oshibori kapanmamış div, ES başlık çakışması); hız (lazy-load, masaüstü CLS); mikrodalga 100°C cümlesi;
   kalıp girişleri temizle; blogda yazar + tarih; tek webmaster talimatı + eski bölüm dosyaları arşive; ana sayfa kısaltma ÖNERİSİ (onaysız uygulanmaz);
   AB dillerinde GDPR + Impressum (firma bilgileri kullanıcıdan); İran ve Rusya AB dillerinde gizlensin; alt sayfalara tıklama ölçümü.
+
+## 06.12.2026 · Denetim düzeltmeleri uygulandı
+- ÖNEMLİ: Teslim düzeltmeleri `calisma/araclar/son_duzeltmeler.py` içinde. Sıra: derleme betikleri → dil_paket.py → son_duzeltmeler.py [önizleme klasörleri] → paketle.py.
+  İçerik: Oshibori div, ES ana sayfa başlığı ("Fabricante de toallitas húmedas con logo | HijyenLab"), açılış CLS (hl-ilk-ekran stili açılıştan önce; masaüstü CLS 0,20 → 0,02),
+  ürün/blog görselleri lazy + ilk görsel fetchpriority, ısıtıcı videosu ekrana gelince yüklenir (ilk açılış 864 KB → 229 KB), mikrodalga "100°C" 11 dilde çıkarıldı,
+  AB dillerinde (de fr es it ro el bg) haritadan İran/Rusya yayları çıkarıldı, ürün/blog sayfalarına ölçüm (hl_* + hl_ic_baglanti), blog yazar + tarih (2026-12-06).
+- Arapça taşma: form tuzak alanı left:-9999px yerine clip-path (42 dosya).
+- seo_son.py: inLanguage artık klasör adından (おしぼり alıntısı "ja" yazdırıyordu).
+- Webmaster: tek WEBMASTER_TALIMATI.txt (aşamalı plan, 35–50 saat) + tek HijyenLab_Webmaster_Paketi.zip (`araclar/paketle.py`); eski bölüm dosyaları ve talimatlar zip içinde arsiv/. 4 eski zip silindi.
+- Bekleyen (onay): kalıp girişleri metni, mikrodalga uyarı cümlesi (ambalajda alüminyum var mı?), ana sayfa kısaltma (onizleme/ana-sayfa-kisaltma-onerisi.md), GDPR + Impressum (vergi/MERSİS/yetkili adı bekleniyor).
