@@ -85,3 +85,28 @@ Nereye: WordPress sayfa adresi (kalıcı bağlantı) + Yoast SEO başlığı ve 
     Dosya:     16-zesti-petseta-se-aeroplano-kai-skafos.html
     Başlık:    Ζεστή πετσέτα σε αεροπλάνο και σκάφος: πότε και ποια; | HijyenLab
     Açıklama:  Ζεστή και κρύα πετσέτα σε αεροπορικές εταιρείες και θαλαμηγούς: πότε σερβίρεται, ποιο προϊόν να επιλέξετε, πώς ζεσταίνεται; Oshibori, πετσέτα ρολό, λογότυπο.
+
+17  Adres:     /el/blog/schediasmos-paketou-ygron-mantilion-symvoules/
+    Dosya:     17-schediasmos-paketou-ygron-mantilion-symvoules.html
+    Başlık:    Σχεδιασμός πακέτου υγρών μαντηλιών: 7 συμβουλές | HijyenLab
+    Açıklama:  Τι προσέχετε στο σχέδιο πακέτου για υγρά μαντηλάκια και υγρές πετσέτες με λογότυπο; Μέγεθος λογοτύπου, λευκό ή χρωματιστό φόντο, αντίθεση, Pantone, έλεγχος.
+
+18  Adres:     /el/blog/ygri-petseta-gia-psitopoleia-kai-psarotavernes/
+    Dosya:     18-ygri-petseta-gia-psitopoleia-kai-psarotavernes.html
+    Başlık:    Υγρή πετσέτα για ψητοπωλεία και ψαροταβέρνες | HijyenLab
+    Açıklama:  Ποια υγρή πετσέτα, ποια διάσταση και ποιο άρωμα για ψητοπωλεία και ψαροταβέρνες; Ζεστό και κρύο σερβίρισμα, delivery και προτάσεις για παραγγελία με λογότυπο.
+
+19  Adres:     /el/blog/ygra-mantilakia-me-logotypo-gia-ekdiloseis/
+    Dosya:     19-ygra-mantilakia-me-logotypo-gia-ekdiloseis.html
+    Başlık:    Υγρά μαντηλάκια με λογότυπο για εκδηλώσεις | HijyenLab
+    Açıklama:  Υγρά μαντηλάκια με λογότυπο για συνέδρια, εκθέσεις, γκαλά και φεστιβάλ: πού μοιράζονται, πόσα χρειάζεστε, πότε παραγγέλνετε; Επιλογή χωρίς εκτύπωση.
+
+20  Adres:     /el/blog/krya-petseta-se-pisina-paralia-kai-spa/
+    Dosya:     20-krya-petseta-se-pisina-paralia-kai-spa.html
+    Başlık:    Κρύα πετσέτα σε πισίνα, παραλία και spa | HijyenLab
+    Açıklama:  Σερβίρισμα κρύας πετσέτας σε πισίνα, παραλία και spa ξενοδοχείων και θερέτρων: ποιο προϊόν, ποιο άρωμα, πώς κρυώνει και πώς οργανώνεται το σερβίρισμα;
+
+21  Adres:     /el/blog/diarkeia-zois-kai-apothikefsi-ygron-petseton/
+    Dosya:     21-diarkeia-zois-kai-apothikefsi-ygron-petseton.html
+    Başlık:    Πόσο διατηρείται η υγρή πετσέτα; Αποθήκευση | HijyenLab
+    Açıklama:  Πόση είναι η διάρκεια ζωής των υγρών πετσετών και μαντηλιών, γιατί στεγνώνουν, πώς αποθηκεύονται; Μένουν υγρές 2 χρόνια· συμβουλές αποθήκευσης και αποθέματος.

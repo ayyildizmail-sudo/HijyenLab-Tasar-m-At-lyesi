@@ -85,3 +85,28 @@ Nereye: WordPress sayfa adresi (kalıcı bağlantı) + Yoast SEO başlığı ve 
     Dosya:     16-goryachie-polotenca-v-samolete-i-na-yahte.html
     Başlık:    Горячие полотенца в самолёте и на яхте: когда и какие | HijyenLab
     Açıklama:  Горячие и холодные полотенца в авиакомпаниях и на яхтах: когда подавать, какой продукт выбрать и как нагреть. Oshibori, рулонные полотенца и логотип.
+
+17  Adres:     /ru/blog/sovety-po-dizaynu-upakovki-vlazhnyh-salfetok/
+    Dosya:     17-sovety-po-dizaynu-upakovki-vlazhnyh-salfetok.html
+    Başlık:    Дизайн упаковки влажных салфеток: 7 советов | HijyenLab
+    Açıklama:  На что обратить внимание при дизайне упаковки влажных салфеток и полотенец с логотипом: размер логотипа, фон, контраст, цвет Pantone и проверка макета.
+
+18  Adres:     /ru/blog/vlazhnye-polotenca-dlya-kebabnoy-i-rybnogo-restorana/
+    Dosya:     18-vlazhnye-polotenca-dlya-kebabnoy-i-rybnogo-restorana.html
+    Başlık:    Влажные полотенца для кебабной и рыбного ресторана | HijyenLab
+    Açıklama:  Какое влажное полотенце, размер и аромат выбрать для кебабной, гриль-ресторана и рыбного ресторана? Горячая и холодная подача, доставка и заказ с логотипом.
+
+19  Adres:     /ru/blog/vlazhnye-salfetki-s-logotipom-dlya-meropriyatiy/
+    Dosya:     19-vlazhnye-salfetki-s-logotipom-dlya-meropriyatiy.html
+    Başlık:    Влажные салфетки с логотипом для мероприятий | HijyenLab
+    Açıklama:  Влажные салфетки с логотипом на конгрессах, выставках, гала-ужинах и фестивалях: где раздавать, сколько нужно и когда заказывать. Минимальный заказ и сроки.
+
+20  Adres:     /ru/blog/holodnye-polotenca-u-basseyna-na-plyazhe-i-v-spa/
+    Dosya:     20-holodnye-polotenca-u-basseyna-na-plyazhe-i-v-spa.html
+    Başlık:    Холодные полотенца у бассейна, на пляже и в спа | HijyenLab
+    Açıklama:  Подача холодных полотенец у бассейна, на пляже и в спа отелей и курортов: какой продукт и аромат выбрать, как охлаждать и как организовать подачу гостям.
+
+21  Adres:     /ru/blog/srok-godnosti-i-hranenie-vlazhnyh-polotenec/
+    Dosya:     21-srok-godnosti-i-hranenie-vlazhnyh-polotenec.html
+    Başlık:    Срок годности влажных полотенец и хранение | HijyenLab
+    Açıklama:  Каков срок годности влажных полотенец и салфеток, почему они высыхают и как их хранить? Упакованные полотенца остаются влажными 2 года; советы по хранению.

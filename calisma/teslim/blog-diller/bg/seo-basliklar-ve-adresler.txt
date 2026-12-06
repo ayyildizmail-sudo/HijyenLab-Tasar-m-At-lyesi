@@ -85,3 +85,28 @@ Nereye: WordPress sayfa adresi (kalıcı bağlantı) + Yoast SEO başlığı ve 
     Dosya:     16-topli-karpi-v-samoleta-i-na-yahtata.html
     Başlık:    Топли кърпи в самолета и на яхтата: кога и каква? | HijyenLab
     Açıklama:  Топли и студени кърпи в авиокомпаниите и на яхти: кога се поднасят, кой продукт да изберете и как да ги затоплите? Oshibori, навита мокра кърпа и поръчка с лого.
+
+17  Adres:     /bg/blog/dizayn-na-paketche-mokri-karpichki-saveti/
+    Dosya:     17-dizayn-na-paketche-mokri-karpichki-saveti.html
+    Başlık:    Дизайн на пакетче мокри кърпички: 7 съвета | HijyenLab
+    Açıklama:  На какво да обърнете внимание при дизайна на пакетче мокри кърпички и мокри кърпи с лого? Размер на логото, бял или цветен фон, контраст, Pantone и проверка.
+
+18  Adres:     /bg/blog/mokri-karpi-za-restoranti-za-kebap-i-riba/
+    Dosya:     18-mokri-karpi-za-restoranti-za-kebap-i-riba.html
+    Başlık:    Мокри кърпи за ресторанти за кебап и риба | HijyenLab
+    Açıklama:  Каква мокра кърпа, какъв размер и какъв аромат за ресторанти за кебап, скара и риба? Топло и студено сервиране, поръчки за вкъщи и съвети за поръчка с лого.
+
+19  Adres:     /bg/blog/mokri-karpichki-s-logo-za-sabitiya-i-kongresi/
+    Dosya:     19-mokri-karpichki-s-logo-za-sabitiya-i-kongresi.html
+    Başlık:    Мокри кърпички с лого за конгреси и изложения | HijyenLab
+    Açıklama:  Мокри кърпички с лого за конгреси, изложения, гала вечери и фестивали: къде се раздават, колко са нужни и кога да поръчате? Вариант без печат за малки събития.
+
+20  Adres:     /bg/blog/studeni-karpi-za-baseyn-plazh-i-spa/
+    Dosya:     20-studeni-karpi-za-baseyn-plazh-i-spa.html
+    Başlık:    Студени кърпи край басейна, на плажа и в спа | HijyenLab
+    Açıklama:  Студени кърпи край басейна, на плажа и в спа центъра на хотели и курорти: кой продукт, какъв аромат, как се охлажда и как се организира сервирането?
+
+21  Adres:     /bg/blog/srok-na-godnost-i-sahranenie-na-mokri-karpi/
+    Dosya:     21-srok-na-godnost-i-sahranenie-na-mokri-karpi.html
+    Başlık:    Колко издържа мократа кърпа? Срок и съхранение | HijyenLab
+    Açıklama:  Какъв е срокът на годност на мокрите кърпи и кърпички, защо изсъхват и как се съхраняват? Остават влажни 2 години; съвети за правилно съхранение и запас.

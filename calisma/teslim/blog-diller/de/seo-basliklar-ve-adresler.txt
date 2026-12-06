@@ -85,3 +85,28 @@ Nereye: WordPress sayfa adresi (kalıcı bağlantı) + Yoast SEO başlığı ve 
     Dosya:     16-heisse-tuecher-flugzeug-und-yacht.html
     Başlık:    Heiße Tücher im Flugzeug und auf der Yacht | HijyenLab
     Açıklama:  Heiße und kalte Tücher bei Airlines und auf Yachten: wann servieren, welches Produkt wählen, wie erwärmen? Oshibori, feuchte Rolltücher und Logodruck.
+
+17  Adres:     /de/blog/verpackungsdesign-erfrischungstuecher-tipps/
+    Dosya:     17-verpackungsdesign-erfrischungstuecher-tipps.html
+    Başlık:    Verpackungsdesign für Erfrischungstücher: 7 Tipps | HijyenLab
+    Açıklama:  Worauf kommt es beim Päckchen für Erfrischungstücher mit Logo an? Logogröße, weißer oder farbiger Grund, Kontrast, Pantone-Farbe und Prüfung vor der Freigabe.
+
+18  Adres:     /de/blog/feuchttuecher-fuer-kebab-und-fischrestaurants/
+    Dosya:     18-feuchttuecher-fuer-kebab-und-fischrestaurants.html
+    Başlık:    Feuchttücher für Kebab- und Fischrestaurants | HijyenLab
+    Açıklama:  Welches Feuchttuch, welche Größe und welcher Duft für Kebab-, Grill- und Fischrestaurants? Tipps zu heißem und kaltem Service, Lieferservice und Logodruck.
+
+19  Adres:     /de/blog/erfrischungstuecher-mit-logo-fuer-events/
+    Dosya:     19-erfrischungstuecher-mit-logo-fuer-events.html
+    Başlık:    Erfrischungstücher mit Logo für Events | HijyenLab
+    Açıklama:  Erfrischungstücher mit Logo für Kongresse, Messen, Galas und Festivals: wo verteilen, wie viele bestellen und wann? Mit Mindestmenge ab 1 Palette erklärt.
+
+20  Adres:     /de/blog/kalte-tuecher-pool-strand-spa/
+    Dosya:     20-kalte-tuecher-pool-strand-spa.html
+    Başlık:    Kalte Tücher am Pool, am Strand und im Spa | HijyenLab
+    Açıklama:  Kalte Tücher für Pool, Strand und Spa in Hotels und Resorts: welches Produkt, welcher Duft, wie kühlt man die Tücher und wie organisiert man den Service?
+
+21  Adres:     /de/blog/feuchttuecher-haltbarkeit-und-lagerung/
+    Dosya:     21-feuchttuecher-haltbarkeit-und-lagerung.html
+    Başlık:    Wie lange halten Feuchttücher? Haltbarkeit | HijyenLab
+    Açıklama:  Wie lange sind Feucht- und Erfrischungstücher haltbar, warum trocknen sie aus und wie lagert man sie? Verpackt bleiben sie 2 Jahre feucht. Tipps zur Lagerung.

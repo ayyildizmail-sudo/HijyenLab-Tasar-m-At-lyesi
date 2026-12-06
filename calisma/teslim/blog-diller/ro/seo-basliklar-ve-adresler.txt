@@ -85,3 +85,28 @@ Nereye: WordPress sayfa adresi (kalıcı bağlantı) + Yoast SEO başlığı ve 
     Dosya:     16-prosoape-calde-in-avion-si-pe-iaht.html
     Başlık:    Prosoape calde în avion și pe iaht: când și care | HijyenLab
     Açıklama:  Servirea prosoapelor calde și reci în avion și pe iaht: când se oferă, ce produs alegeți și cum îl încălziți. Oshibori, șervețel umed rulou și comenzi cu logo.
+
+17  Adres:     /ro/blog/sfaturi-design-ambalaj-servetele-umede/
+    Dosya:     17-sfaturi-design-ambalaj-servetele-umede.html
+    Başlık:    Design de ambalaj pentru șervețele umede: 7 sfaturi | HijyenLab
+    Açıklama:  La ce să fiți atenți când creați ambalajul șervețelelor umede cu logo: mărimea logo-ului, fond alb sau colorat, contrast, culoare Pantone și verificarea finală.
+
+18  Adres:     /ro/blog/servetele-umede-restaurant-kebab-gratar-peste/
+    Dosya:     18-servetele-umede-restaurant-kebab-gratar-peste.html
+    Başlık:    Șervețele umede pentru kebab, carne și pește | HijyenLab
+    Açıklama:  Ce șervețel umed, ce dimensiune și ce parfum pentru restaurantele cu kebab, grătar și pește? Servire caldă și rece, comenzi la pachet și comandă cu logo.
+
+19  Adres:     /ro/blog/servetele-umede-cu-logo-pentru-evenimente/
+    Dosya:     19-servetele-umede-cu-logo-pentru-evenimente.html
+    Başlık:    Șervețele umede cu logo pentru evenimente | HijyenLab
+    Açıklama:  Șervețele umede cu logo la congrese, târguri, gale și festivaluri: unde le oferiți, câte vă trebuie și când comandați. Comanda minimă și termenele de producție.
+
+20  Adres:     /ro/blog/prosoape-reci-la-piscina-plaja-si-spa/
+    Dosya:     20-prosoape-reci-la-piscina-plaja-si-spa.html
+    Başlık:    Prosoape reci la piscină, pe plajă și la spa | HijyenLab
+    Açıklama:  Servirea prosoapelor reci la piscină, pe plajă și la spa în hoteluri și stațiuni: ce produs, ce parfum, cum se răcesc și cum organizați servirea oaspeților.
+
+21  Adres:     /ro/blog/termen-valabilitate-pastrare-servetele-umede/
+    Dosya:     21-termen-valabilitate-pastrare-servetele-umede.html
+    Başlık:    Cât rezistă un șervețel umed? Valabilitate | HijyenLab
+    Açıklama:  Care este termenul de valabilitate al șervețelelor umede, de ce se usucă și cum se păstrează? Rămân umede 2 ani; sfaturi pentru păstrarea corectă și stoc.

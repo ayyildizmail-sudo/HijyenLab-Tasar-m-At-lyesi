@@ -85,3 +85,28 @@ Nereye: WordPress sayfa adresi (kalıcı bağlantı) + Yoast SEO başlığı ve 
     Dosya:     16-salviette-calde-su-aerei-e-yacht.html
     Başlık:    Salviette calde su aerei e yacht: quando e quali | HijyenLab
     Açıklama:  Salviette calde e fredde su aerei e yacht: quando servirle, quale prodotto scegliere e come scaldarlo. Oshibori, salviette in rotolo e stampa con logo.
+
+17  Adres:     /it/blog/design-confezione-salviettine-7-consigli/
+    Dosya:     17-design-confezione-salviettine-7-consigli.html
+    Başlık:    Design della confezione di salviettine: 7 consigli | HijyenLab
+    Açıklama:  Come creare una buona confezione di salviettine con logo? Misura del logo, fondo bianco o colorato, contrasto, colore Pantone e controlli prima di approvare.
+
+18  Adres:     /it/blog/salviette-per-ristoranti-di-kebab-e-pesce/
+    Dosya:     18-salviette-per-ristoranti-di-kebab-e-pesce.html
+    Başlık:    Salviette per ristoranti di kebab e di pesce | HijyenLab
+    Açıklama:  Quale salvietta, misura e profumazione per kebab, griglierie e ristoranti di pesce? Consigli su servizio caldo e freddo, asporto e confezioni con logo.
+
+19  Adres:     /it/blog/salviettine-personalizzate-per-eventi-e-congressi/
+    Dosya:     19-salviettine-personalizzate-per-eventi-e-congressi.html
+    Başlık:    Salviettine personalizzate per congressi ed eventi | HijyenLab
+    Açıklama:  Salviettine con logo per congressi, fiere, gala e festival: dove distribuirle, quante ne servono e quando ordinarle, con i minimi per pallet.
+
+20  Adres:     /it/blog/salviette-fredde-piscina-spiaggia-spa/
+    Dosya:     20-salviette-fredde-piscina-spiaggia-spa.html
+    Başlık:    Salviette fredde: bordo piscina, spiaggia e spa | HijyenLab
+    Açıklama:  Salviette fredde per piscina, spiaggia e spa di hotel e resort: quale prodotto e profumazione scegliere, come raffreddarle e come organizzare il servizio.
+
+21  Adres:     /it/blog/durata-e-conservazione-delle-salviette/
+    Dosya:     21-durata-e-conservazione-delle-salviette.html
+    Başlık:    Quanto durano le salviette? Durata e conservazione | HijyenLab
+    Açıklama:  Quanto durano salviette e salviettine, perché si seccano e come conservarle? Le salviette confezionate restano umide per 2 anni. Consigli di conservazione.

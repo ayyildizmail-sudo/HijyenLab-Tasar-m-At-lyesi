@@ -85,3 +85,28 @@ Nereye: WordPress sayfa adresi (kalıcı bağlantı) + Yoast SEO başlığı ve 
     Dosya:     16-hot-towel-service-on-planes-and-yachts.html
     Başlık:    المناشف الساخنة على الطائرات واليخوت: متى وأي منشفة؟ | HijyenLab
     Açıklama:  تقديم المناشف الساخنة والباردة لدى شركات الطيران وعلى اليخوت: متى تُقدَّم، وأي منتج تختارون، وكيف تُسخَّن؟ Oshibori والمنشفة الملفوفة والطلب بالشعار.
+
+17  Adres:     /ar/blog/wet-wipe-packaging-design-tips/
+    Dosya:     17-wet-wipe-packaging-design-tips.html
+    Başlık:    تصميم عبوة المناديل المبللة: 7 نصائح | HijyenLab
+    Açıklama:  ما الذي يجب مراعاته عند تصميم عبوة مناديل أو مناشف مبللة بشعاركم؟ حجم الشعار، والخلفية البيضاء أو الملوّنة، والتباين، ولون Pantone، والفحص قبل الاعتماد.
+
+18  Adres:     /ar/blog/wet-towels-for-kebab-and-seafood-restaurants/
+    Dosya:     18-wet-towels-for-kebab-and-seafood-restaurants.html
+    Başlık:    مناشف مبللة لمطاعم الكباب واللحوم والأسماك | HijyenLab
+    Açıklama:  أي منشفة مبللة وأي مقاس وأي عطر لمطاعم الكباب والمشاوي واللحوم والأسماك؟ نصائح للتقديم الساخن والبارد، وللطلبات الخارجية، وللطلب المطبوع بالشعار.
+
+19  Adres:     /ar/blog/custom-wet-wipes-for-events-and-conferences/
+    Dosya:     19-custom-wet-wipes-for-events-and-conferences.html
+    Başlık:    مناديل مبللة بالشعار للمؤتمرات والمعارض | HijyenLab
+    Açıklama:  مناديل مبللة مطبوعة بالشعار للمؤتمرات والمعارض والحفلات والمهرجانات: أين توزَّع، وكم قطعة تحتاجون، ومتى تطلبون؟ وخيار بدون طباعة للفعاليات الصغيرة.
+
+20  Adres:     /ar/blog/cold-towel-service-pool-beach-spa/
+    Dosya:     20-cold-towel-service-pool-beach-spa.html
+    Başlık:    المناشف الباردة عند المسبح والشاطئ والسبا | HijyenLab
+    Açıklama:  تقديم المناشف الباردة عند المسبح وعلى الشاطئ وفي السبا في الفنادق والمنتجعات: أي منتج تختارون، وأي عطر تفضّلون، وكيف تُبرَّد، وكيف يُنظَّم التقديم؟
+
+21  Adres:     /ar/blog/wet-towel-shelf-life-and-storage/
+    Dosya:     21-wet-towel-shelf-life-and-storage.html
+    Başlık:    كم تدوم المنشفة المبللة؟ الصلاحية والتخزين | HijyenLab
+    Açıklama:  ما مدة صلاحية المناشف والمناديل المبللة، ولماذا تجف، وكيف تُخزَّن؟ تبقى المناشف المغلّفة رطبة لمدة عامين، مع نصائح للتخزين الصحيح وحجم المخزون.
