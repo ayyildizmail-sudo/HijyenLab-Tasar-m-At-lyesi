@@ -19,19 +19,25 @@ def ekle(src, hedef):
                 plan.append((f, hedef + '/' + os.path.relpath(f, src)))
 
 
+# Webmasterın kullandığı: talimat + kurulum eklentisi (eklenti_paketle.py üretir)
+assert os.path.isfile(T + '/hijyenlab-kurulum.zip'), 'önce araclar/eklenti_paketle.py'
 ekle(T + '/WEBMASTER_TALIMATI.txt', 'WEBMASTER_TALIMATI.txt')
-ekle(T + '/hijyenlab-baslik-kodu.html', '1-baslik-kodu/hijyenlab-baslik-kodu.html')
+ekle(T + '/hijyenlab-kurulum.zip', 'hijyenlab-kurulum.zip')
+# Yedek yöntem: eklenti kullanılamazsa elle kurulum dosyaları
+Y = 'yedek-elle-kurulum/'
+ekle(T + '/ELLE_KURULUM_TALIMATI.txt', Y + 'ELLE_KURULUM_TALIMATI.txt')
+ekle(T + '/hijyenlab-baslik-kodu.html', Y + '1-baslik-kodu/hijyenlab-baslik-kodu.html')
 for L in DILLER:
-    ekle(f'{T}/hijyenlab-ana-sayfa-{L}.html', f'2-ana-sayfalar/hijyenlab-ana-sayfa-{L}.html')
+    ekle(f'{T}/hijyenlab-ana-sayfa-{L}.html', Y + f'2-ana-sayfalar/hijyenlab-ana-sayfa-{L}.html')
 for f in ['hijyenlab-seo-basliklar.txt', 'hijyenlab-paylasim-1200x630.jpg', 'hijyenlab-paylasim-1200x630-en.jpg']:
-    ekle(f'{T}/{f}', f'2-ana-sayfalar/{f}')
-ekle(T + '/yeni-sayfalar', '3-yeni-sayfalar')
+    ekle(f'{T}/{f}', Y + f'2-ana-sayfalar/{f}')
+ekle(T + '/yeni-sayfalar', Y + '3-yeni-sayfalar')
 for f in glob.glob(T + '/blog/*'):
-    ekle(f, '4-blog/' + ('gorseller' if os.path.basename(f) == 'gorseller' else 'tr/' + os.path.basename(f)))
+    ekle(f, Y + '4-blog/' + ('gorseller' if os.path.basename(f) == 'gorseller' else 'tr/' + os.path.basename(f)))
 for L in DILLER[1:]:
-    ekle(f'{T}/blog-diller/{L}', f'4-blog/{L}')
+    ekle(f'{T}/blog-diller/{L}', Y + f'4-blog/{L}')
 for f in ['llms.txt', 'hijyenlab-logo-kobalt.svg', 'hijyenlab-logo-kobalt.png', 'hijyenlab-form-eposta.php']:
-    ekle(f'{T}/{f}', f'5-site-dosyalari/{f}')
+    ekle(f'{T}/{f}', Y + f'5-site-dosyalari/{f}')
 
 # arşiv: eski kurulum yöntemi (bölüm bölüm) ve eski talimatlar
 for f in sorted(glob.glob(T + '/hijyenlab-*-bolumu.html')):

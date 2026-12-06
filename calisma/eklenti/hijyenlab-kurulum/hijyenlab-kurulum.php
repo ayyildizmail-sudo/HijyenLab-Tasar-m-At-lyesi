@@ -62,10 +62,13 @@ add_action('wp_head', function () {
 }, 99);
 
 // robots.txt (fiziksel dosya yoksa WordPress üretir)
-add_filter('robots_txt', function ($t) {
-    if (!hlk_ayar('site_duzeltmeleri')) return $t;
-    return "User-agent: *\nDisallow: /wp-content/uploads/wpo/wpo-plugins-tables-list.json\n\nSitemap: " . home_url('/sitemap_index.xml') . "\n";
-}, 999);
+// (Yoast kendi grubunu eklemesin diye en son çalışır)
+add_action('wp_loaded', function () {
+    add_filter('robots_txt', function ($t) {
+        if (!hlk_ayar('site_duzeltmeleri')) return $t;
+        return "User-agent: *\nDisallow: /wp-content/uploads/wpo/wpo-plugins-tables-list.json\n\nSitemap: " . home_url('/sitemap_index.xml') . "\n";
+    }, PHP_INT_MAX);
+});
 
 // llms.txt (kök dizine kopyalanamadıysa buradan verilir)
 add_action('init', function () {
@@ -544,7 +547,7 @@ function hlk_ana_kur($dil) {
     hlk_yoast_yaz($id, $x);
     hlk_yoast_yenile($id);
     hlk_onbellek_temizle();
-    array_unshift($s, array('tamam', strtoupper($dil) . ' ana sayfası yeni tasarımla değiştirildi (eskisi yedeklendi). Google başlığı, açıklama ve paylaşım görseli girildi.'));
+    if (!get_post_meta($id, '_hlk_yeni_ana', true)) array_unshift($s, array('tamam', strtoupper($dil) . ' ana sayfası yeni tasarımla değiştirildi (eskisi yedeklendi). Google başlığı, açıklama ve paylaşım görseli girildi.'));
     return $s;
 }
 

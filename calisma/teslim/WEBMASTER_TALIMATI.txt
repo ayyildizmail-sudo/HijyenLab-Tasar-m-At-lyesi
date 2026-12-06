@@ -1,142 +1,60 @@
-HijyenLab · Site yenileme · WEBMASTER TALİMATI (tek dosya)
-==========================================================
-Bu dosya tek talimattır. Eski talimatlar (EK_AYRINTILI_TALIMAT, SUNUCU_IHTIYAC_LISTESI, kısa talimat) ve bölüm
-bölüm kurulum dosyaları geçersizdir; yalnızca arsiv/ klasöründe, gerekirse bakmak için durur. arsiv/ klasöründen
-hiçbir şey yapıştırmayın.
+HijyenLab · Site yenileme · WEBMASTER TALİMATI
+==============================================
+TOPLAM SÜRE: yaklaşık 1 saat (yarısı bekleme). Tek oturumda biter.
 
-PAKET (HijyenLab_Webmaster_Paketi.zip)
-  1-baslik-kodu/        hijyenlab-baslik-kodu.html (bütün site için tek kod)
-  2-ana-sayfalar/       11 dilin ana sayfası (her dil TEK dosya) + Google başlıkları + paylaşım görselleri
-  3-yeni-sayfalar/      6 ürün sayfası × 11 dil + görseller + adres/başlık listesi
-  4-blog/               blog ana sayfası + 16 yazı × 11 dil + görseller + adres/başlık listeleri
-  5-site-dosyalari/     llms.txt, kobalt logo, form e-posta kodu (PHP)
-  arsiv/                eski dosyalar (kullanılmaz)
-
-Dil kodları: tr (Türkçe, adres /), en, de, fr, es, ru, ro, ar, el, bg, it (adres /en/, /de/ ...).
-
-TAHMİNİ SÜRE: toplam 35–50 saat, 2–3 haftaya yayılmış. Her şeyi bir günde yapmaya ÇALIŞMAYIN.
-Aşamalar bu sırayla yapılırsa sitede hiçbir zaman kırık bağlantı oluşmaz: önce yeni sayfalar ve blog yayına
-girer (ana sayfa henüz onlara bağlantı vermez), o dilin ana sayfası en son değiştirilir.
-
-GENEL KURALLAR
-  - Her HTML dosyası Elementor'da TEK bir "HTML" bileşenine, dosyanın TAMAMI olarak yapıştırılır. Dosyayı
-    bölmeyin, kısaltmayın; en sondaki <script type="application/ld+json"> satırını da alın.
-  - Sayfa ayarı: "Sayfa düzeni: Elementor Tam Genişlik". Tema sayfa başlığını gösteriyorsa "Başlığı gizle".
-  - Görseller FTP / dosya yöneticisiyle verilen klasöre yüklenir. Ortam Kütüphanesi'ne YÜKLEMEYİN
-    (adlar ve yollar değişir, görseller kırılır).
-  - Önbellek eklentisinde (WP Fastest Cache) her aşamadan sonra önbelleği temizleyin. "JavaScript birleştir /
-    ertele" açıksa bu sayfalarda kapatın (sayfaların içindeki küçük kodlar bozulur).
+Paketin içinde size gereken TEK dosya: hijyenlab-kurulum.zip (bir WordPress eklentisi).
+Eklenti bütün işi kendisi yapar:
+  - 11 dilde (tr en de fr es ru ro ar el bg it) 6 ürün sayfası, blog sayfası ve 16 blog yazısı: 253 sayfa
+  - 11 dilin ana sayfası (eskisi yedeklenir)
+  - Doğru adresler, Yoast başlık / açıklama / paylaşım görseli, WPML dil bağlantıları, görseller
+  - Çerez izni + Google Analytics (başlık kodu; WPCode gerekmez), yabancı ana sayfalardaki canonical hatası
+  - Yeni diller (Yunanca, Bulgarca, İtalyanca) WPML'de etkinleşir
+  - Joinchat ve eski çerez eklentisi kapanır; eski "KARGO ÜCRETSİZ" yazısı silinir
+  - robots.txt, llms.txt, telefonda yakınlaştırma, tel: bağlantısı, Impressum bağlantısı, form → e-posta kodu
+  - Önbellek temizliği; en sonda her sayfayı tek tek açıp kontrol eder ve sonucu yazar
+yedek-elle-kurulum/ klasörü yalnızca eklenti kullanılamazsa içindir; arsiv/ kullanılmaz.
 
 
-AŞAMA 0 · YEDEK (≈ 30 dk)
-  Sitenin ve veritabanının tam yedeğini alın (UpdraftPlus ya da barındırma panelinden). Sorun çıkarsa geri dönülür.
+1. YEDEK (≈ 20 dk)
+   Sitenin ve veritabanının tam yedeğini alın (UpdraftPlus ya da barındırma paneli).
+
+2. EKLENTİYİ YÜKLEYİN (≈ 5 dk)
+   Eklentiler → Yeni ekle → Eklenti yükle → hijyenlab-kurulum.zip → Şimdi kur → Etkinleştir.
+   Dosya 9 MB'tır. "Dosya çok büyük" hatası çıkarsa: zip'i bilgisayarda açın, hijyenlab-kurulum klasörünü FTP ile
+   /wp-content/plugins/ içine yükleyin, sonra Eklentiler sayfasında "Etkinleştir".
+
+3. DÜĞMEYE BASIN (≈ 15–25 dk, bekleme)
+   Araçlar → HijyenLab Kurulum.
+   a) "Ön kontrol" listesinde ❌ varsa önce onu düzeltin. Her satır ne yapılacağını söyler
+      (ör. Ayarlar → Kalıcı bağlantılar → "Yazı adı").
+   b) "Hepsini kur" düğmesine basın. Sekmeyi kapatmayın; bitince "Bitti" özeti çıkar.
+   c) ⚠️ ya da ❌ satırı varsa yazanı yapın, sonra tablodaki o dilin düğmesine yeniden basın.
+      Bir düğmeye ikinci kez basmak hiçbir şeyi çoğaltmaz, yalnızca günceller.
+   Sorun çıkarsa: aynı sayfanın altındaki "Her şeyi geri al" düğmesi kurulan sayfaları çöp kutusuna taşır ve
+   ana sayfaları eski hâline getirir.
+
+4. ELLE YAPILACAK 4 KÜÇÜK İŞ (≈ 15 dk)
+   4.1 Logo: The7 → Theme Options → Header → Logo (Retina dahil) ve Görünüm → Özelleştir → Site simgesi.
+       Dosya sunucuda hazır: /wp-content/uploads/hijyenlab-site/hijyenlab-logo-kobalt.svg (yedek: .png).
+       Alt bilgideki beyaz logo aynı kalır.
+   4.2 Göz kontrolü: gizli pencerede hijyenlab.com, hijyenlab.com/en/ ve hijyenlab.com/blog/ açın. Altta çerez
+       şeridi çıkmalı, "Kabul et" deyince kaybolmalı. Aynısını telefonda da yapın.
+   4.3 Search Console → Site haritaları → sitemap_index.xml → Gönder.
+   4.4 GA4 → Yönetici → Etkinlikler: hl_numune ve hl_whatsapp → "Önemli etkinlik" olarak işaretleyin
+       (etkinlikler ilk tıklamadan sonra listede görünür; ertesi gün de yapılabilir).
+
+Bitti. Sorunda: Araçlar → HijyenLab Kurulum → "Sonuç" kutusunun ekran görüntüsünü bize gönderin.
 
 
-AŞAMA 1 · HAZIRLIK, BÜTÜN SİTE (≈ 3–4 saat, 1. gün)
-  1.1 TEK BAŞLIK KODU
-      WPCode eklentisi (yoksa kurun) → Kod Parçacıkları → Yeni ekle → "Kendi kodunu ekle" → tür: HTML →
-      konum: "Site Geneli Başlık" → 1-baslik-kodu/hijyenlab-baslik-kodu.html dosyasının TAMAMI → Etkin → Kaydet.
-      Bununla gelenler: çerez izni (Google Consent Mode v2), bütün dillerde Google Analytics (G-YTYTTW115Q,
-      çift sayım olmaz), Google için şirket bilgisi, ana sayfa dışındaki sayfalarda çerez şeridi.
-      Sitede başka bir çerez eklentisi (CookieYes, Complianz vb.) varsa kapatın. Eski başlık kodu varsa silin.
-  1.2 YABANCI DİLLERDE CANONICAL HATASI (önemli: yabancı diller bu yüzden Google'da çıkmıyor)
-      Her yabancı ana sayfada Yoast SEO → Gelişmiş → "Kurallı URL (canonical)" alanını BOŞ bırakın (içinde
-      hijyenlab.com/ yazıyorsa silin) → Güncelle. WPML → Ayarlar → "SEO seçenekleri"nde hreflang açık olsun.
-      Kontrol: hijyenlab.com/en/ → sağ tık → Sayfa kaynağı → "canonical" arayın → https://www.hijyenlab.com/en/ yazmalı.
-  1.3 YENİ DİLLER: YUNANCA, BULGARCA, İTALYANCA
-      WPML → Diller → "Dil ekle/kaldır" → Ελληνικά, Български, Italiano → Kaydet. Adres biçimi: /el/, /bg/, /it/.
-  1.4 GÖRSELLER (iki klasör; klasörleri siz oluşturun)
-      3-yeni-sayfalar/gorseller/ içindeki BÜTÜN dosyalar → /wp-content/uploads/hijyenlab-yeni-sayfalar/
-      4-blog/gorseller/ içindeki BÜTÜN dosyalar        → /wp-content/uploads/hijyenlab-blog/
-      Kontrol: şu iki adres tarayıcıda açılmalı:
-        https://www.hijyenlab.com/wp-content/uploads/hijyenlab-yeni-sayfalar/oshibori-tabak-yesil-cay.webp
-        https://www.hijyenlab.com/wp-content/uploads/hijyenlab-blog/logolu-rulo-islak-havlu-beyaz-renkli.webp
-      (Ana sayfa görselleri sunucuya yüklenmez; dosyaların içinde yazan adresten gelir.)
-  1.5 llms.txt: 5-site-dosyalari/llms.txt dosyasını sitenin kök dizinine yükleyin
-      (adres https://www.hijyenlab.com/llms.txt olmalı).
-
-
-AŞAMA 2 · TÜRKÇE (≈ 6–8 saat, 2. gün)
-  2.1 Ürün sayfaları (6 sayfa): her biri için yeni SAYFA → adres, Yoast başlığı ve açıklaması
-      3-yeni-sayfalar/seo-basliklar-ve-adresler.txt dosyasında → Elementor → HTML bileşeni →
-      3-yeni-sayfalar/tr/hijyenlab-<sayfa>-tr.html → Yayınla.
-  2.2 Blog: önce "Blog" adlı SAYFA, adres /blog/ → 4-blog/tr/00-blog-ana-sayfa.html → Yayınla.
-      Sonra 16 yazının her biri için yeni SAYFA (yazı/post değil) → "Üst sayfa": Blog → adres ve Yoast bilgisi
-      4-blog/tr/seo-basliklar-ve-adresler.txt dosyasında → ilgili dosya (ör. 02-oshibori-nedir.html) → Yayınla.
-      Kontrol: hijyenlab.com/blog/ açılmalı, 13 kart görünmeli, her kart kendi yazısına gitmeli.
-  2.3 Ana sayfa (EN SON): ana sayfayı Elementor ile açın → eski içeriği silin → HTML bileşeni →
-      2-ana-sayfalar/hijyenlab-ana-sayfa-tr.html → Güncelle.
-      Bu dosya açılış, ürünler, referanslar, SSS, iletişim ve alt bilgi dahil HER ŞEYİ içerir. Eski slayt
-      (Slider Revolution), eski form ve eski bölümler kalmamalı. Temanın alt bilgisi yalnızca ana sayfada
-      kendiliğinden gizlenir; Tema Ayarları'nda alt bilgiyi KAPATMAYIN.
-  2.4 Yoast (Türkçe ana sayfa): "SEO başlığı" ve "Meta açıklama" 2-ana-sayfalar/hijyenlab-seo-basliklar.txt
-      dosyasındaki TR satırları. "Sosyal" sekmesi: aynı metinler + görsel hijyenlab-paylasim-1200x630.jpg.
-      Eski "KISA BİR SÜRE İÇİN KARGO ÜCRETSİZ!" açıklaması HER YERDEN silinmeli (Yoast → Ayarlar → Site temsili
-      ve Sosyal ayarlarına da bakın).
-  2.5 Kontrol: ana sayfayı gizli pencerede açın → altta çerez şeridi çıkmalı; "Kabul et" deyince kaybolmalı.
-      Ürün kartlarındaki ve alt menüdeki bağlantılar yeni sayfalara ve bloga gitmeli. Telefonda da bakın.
-
-
-AŞAMA 3 · İNGİLİZCE (≈ 4–6 saat, 3. gün)
-  Türkçedeki 2.1–2.5 adımlarının aynısı, en/ dosyalarıyla. Her sayfayı WPML'de Türkçesinin çevirisi olarak
-  bağlayın (dil değiştirici doğru sayfaya gitsin; blog yazı numaraları aynı: 01 ↔ 01).
-  Paylaşım görseli yabancı dillerde: hijyenlab-paylasim-1200x630-en.jpg.
-
-
-AŞAMA 4 · DİĞER 9 DİL (dil başına ≈ 3–4 saat; 4.–10. gün, günde 1–2 dil)
-  Sıra önerisi: de, fr, es, it, ro, el, bg, ru, ar. Her dilde aynı sıra: ürün sayfaları → blog → ana sayfa → Yoast.
-  Bir dilin ana sayfası değişene kadar o dilde eski ana sayfa kalır; yarım kalan dil siteyi bozmaz.
-  el, bg, it yeni dillerdir: önce o dilde ana sayfanın çevirisini WPML ile oluşturun.
-
-
-AŞAMA 5 · TEMA VE SİTE AYARLARI (≈ 3 saat; Türkçe ana sayfa yayına girdikten sonra herhangi bir gün)
-  5.1 Slider Revolution başka sayfada kullanılmıyorsa eklentiyi devre dışı bırakın.
-  5.2 Sağ alttaki sabit WhatsApp düğmesi: "Joinchat" eklentisini devre dışı bırakın (düğmeler sayfaların içinde var).
-  5.3 The7 → Theme Options → General → "Beautiful loading" (yükleme ekranı) kapalı.
-  5.4 Temanın "Back to top" (yukarı çık) düğmesi kapalı (sayfaların kendi düğmesi var; çift olmasın).
-  5.5 Telefonda yakınlaştırma açık olsun: sayfa kaynağında <meta name="viewport" content="width=device-width,
-      initial-scale=1"> görünmeli; "maximum-scale=1, user-scalable=0" OLMAMALI (The7 → General / Responsiveness).
-  5.6 Yazı tipleri: Blinker yalnızca bir kaynaktan, 400/600/700 kalınlıklarında yüklensin (Elementor → Ayarlar →
-      Gelişmiş → Google Fonts "Kapalı" ya da temadaki ikinci çağrıyı kaldırın). Rusça, Bulgarca, Yunanca
-      sayfalarda "Commissioner" (400/600/700, Kiril ve Yunan) de yüklensin. AB ziyaretçileri için yazı tiplerini
-      Google'dan değil sitenin kendisinden yükleyin (The7 → Typography yerel yükleme ya da "OMGF" eklentisi).
-  5.7 Üst menüdeki telefon simgesi: "callto:00905425699869" yerine "tel:+905425699869", aria-label "Telefonla arayın".
-  5.8 robots.txt tek grup olsun:
-        User-agent: *
-        Disallow: /wp-content/uploads/wpo/wpo-plugins-tables-list.json
-        Sitemap: https://www.hijyenlab.com/sitemap_index.xml
-  5.9 Logo: The7 → Header → Logo (Retina dahil) ve site simgesi (favicon) → 5-site-dosyalari/hijyenlab-logo-kobalt.svg
-      (yedek: .png). Alt bilgideki beyaz logo aynı kalır.
-  5.10 YASAL BİLGİLER (Impressum) BAĞLANTISI: ana sayfaların alt bilgisinde zaten var. Ana sayfa dışındaki
-       sayfalarda (ürün sayfaları, blog) temanın alt bilgisi görünür; Almanya kuralları gereği Impressum her
-       sayfadan bir tıkla açılmalı. The7 → Alt bilgi menüsüne (Görünüm → Menüler, WPML ile her dil için) şu
-       bağlantıları ekleyin:
-         de: "Impressum"            → https://www.hijyenlab.com/de/#impressum
-         fr: "Mentions légales"     → https://www.hijyenlab.com/fr/#impressum
-         es: "Aviso legal"          → https://www.hijyenlab.com/es/#impressum
-         it: "Note legali"          → https://www.hijyenlab.com/it/#impressum
-         ro: "Informații legale"    → https://www.hijyenlab.com/ro/#impressum
-         el: "Νομικές πληροφορίες"  → https://www.hijyenlab.com/el/#impressum
-         bg: "Правна информация"    → https://www.hijyenlab.com/bg/#impressum
-         en: "Legal notice"         → https://www.hijyenlab.com/en/#impressum
-       Kontrol: bağlantıya tıklayınca ana sayfada gizlilik penceresi Impressum bölümünde açılmalı.
-  5.11 Yoast → Ayarlar → Site temsili: "Kuruluş", ad HijyenLab. Diğer profiller: https://www.instagram.com/hijyenlab/,
-       https://x.com/hijyenlab, LinkedIn şirket sayfası (açılınca).
-
-
-AŞAMA 6 · SON KONTROL (≈ 2 saat) VE 4 HAFTA SONRA
-  - search.google.com/test/rich-results: bir ürün sayfası ve bir blog yazısı → "SSS" ve "Makale" hatasız.
-  - pagespeed.web.dev: Türkçe ana sayfa, telefon. Hedef: performans 70+, LCP 2,5 sn altı, CLS 0,1 altı.
-  - Search Console → Site haritaları: sitemap_index.xml yeniden gönderin; yeni sayfaları "URL denetimi" ile isteyin.
-  - 28 gün sonra: Search Console → "Core Web Vitals" ve "Sayfalar" raporları (yabancı dillerin dizine girdiğini görün).
-
-
-ÖLÇÜM (bilgi; ayar gerekmez)
-  Tıklamalar Google Analytics'e (G-YTYTTW115Q) kendiliğinden gider; ziyaretçi izin vermeden çerez yazılmaz.
-  Olaylar: hl_whatsapp, hl_eposta, hl_telefon, hl_atolye, hl_baskisiz, hl_numune, hl_tekrar_siparis,
-  hl_dil_secimi, hl_cerez_secimi (ana sayfa, ürün sayfaları), hl_ic_baglanti (ürün ve blog sayfalarından site içi
-  geçişler; "hedef" parametresi tıklanan adres). GA4 → Yönetici → Etkinlikler'de hl_numune ve hl_whatsapp'ı
-  "Önemli etkinlik" olarak işaretleyin.
+İSTEĞE BAĞLI (acelesi yok)
+  - Slider Revolution: yeni ana sayfalar kullanmıyor. Başka sayfada kullanılmıyorsa devre dışı bırakın.
+  - Form e-postası: form şu an WhatsApp'ı dolu mesajla açar; e-posta kodu eklentide hazır. E-postaların spam'e
+    düşmemesi için "WP Mail SMTP" eklentisini info@hijyenlab.com hesabıyla bağlayın ve hijyenlab.com'a SPF/DKIM
+    kayıtlarını girin. Deneme: formdan gönderin → 1 dakika içinde e-posta gelmeli.
+  - Yazı tipleri: Blinker'ı tek kaynaktan, 400/600/700 kalınlıklarında ve sitenin kendisinden yükleyin
+    ("OMGF" eklentisi). Rusça, Bulgarca, Yunanca için "Commissioner" da.
+  - 28 gün sonra: Search Console → "Sayfalar" ve "Core Web Vitals" raporları.
+  - Eklenti kurulumdan sonra etkin kalmalı (başlık kodu ve küçük düzeltmeler ondan gelir). Silmeyin.
 
 
 EK A · TASARIM ATÖLYESİ'Nİ KENDİ SUNUCUMUZDA AÇMAK (isteğe bağlı, ayrı iş)
@@ -155,13 +73,4 @@ EK A · TASARIM ATÖLYESİ'Nİ KENDİ SUNUCUMUZDA AÇMAK (isteğe bağlı, ayrı
   - Kabul: adres açılıyor, logo yükleniyor, fiyat görünüyor; teklif yönetim panelinde ve info@hijyenlab.com'da;
     7 ürünün hepsinde kayıt başarılı; gerçek iPhone (Safari) ve Android (Chrome) denemesi yapıldı.
 
-EK B · İLETİŞİM FORMUNUN E-POSTAYA DA GİTMESİ (isteğe bağlı, ≈ 1 saat)
-  Şu an form WhatsApp'ı dolu mesajla açar. E-posta için:
-  1. "WP Mail SMTP" eklentisi → info@hijyenlab.com hesabıyla bağlayın → test e-postası gelmeli.
-  2. WPCode → Yeni ekle → tür: PHP → "Her yerde çalıştır" → 5-site-dosyalari/hijyenlab-form-eposta.php dosyasının
-     tamamı. Formun gönderdiği adres hazır olur: /wp-json/hijyenlab/v1/talep (tuzak alan ve aynı IP'den dakikada
-     en fazla 3 gönderim koruması var; kişisel veri veritabanına yazılmaz).
-  3. hijyenlab.com'a SPF ve DKIM kayıtları (e-posta sağlayıcısının verdiği değerler).
-  Kabul: formdan deneme → 1 dakika içinde e-posta; 4 kez üst üste gönderimde 4.'sü reddedilir; WhatsApp eskisi gibi.
-
-Sorunda: hangi aşama, hangi dil ve hangi sayfa olduğunu ekran görüntüsüyle bize yazın.
+Sorunda: hangi adım ve hangi dil olduğunu ekran görüntüsüyle bize yazın.

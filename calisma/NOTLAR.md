@@ -358,3 +358,11 @@ D (koruyun) maddeleri: kullanıcıyla konuşulacak.
 Kullanıcı onayladı; çevirilerde bu farklar bilerek korunur:
 1. Logolu Oshibori en az sipariş: Türkçe 3.000 adet; diğer diller 1 palet (36 koli, 9.000 adet).
 2. Ücretsiz numune kargosu: Türkçe "kargo bizden"; diğer dillerde kargo ücretini müşteri öder.
+
+## Kurulum eklentisi (06.12.2026)
+- Webmaster işi eklentiye taşındı: `eklenti/hijyenlab-kurulum/hijyenlab-kurulum.php` + `araclar/eklenti_paketle.py` (veriyi teslimden alır, `teslim/hijyenlab-kurulum.zip`).
+  Sıra: derleme → son_duzeltmeler.py → eklenti_paketle.py → paketle.py. Süre tahmini 35–50 saat → ≈ 1 saat.
+- Eklenti: 253 ürün/blog sayfası + 11 ana sayfa (yedekli), Yoast, WPML (trid), görseller, başlık kodu (wp_head), robots/llms, viewport, tel:, Impressum, form, önbellek, kontrol, "Geri al".
+- Denendi: yerel WordPress + Elementor + Yoast + WPML taklidi (gerçek WPML ücretli, denenemedi). 11 dil × 23 sayfa kuruldu, kontrol hatasız; geri al çalıştı.
+- Yoast/WordPress "%10" dizisini siler: TR Google başlık/açıklamada "%100" → "yüzde 100" (eklenti_paketle.py).
+- Eski elle yöntem: teslim/ELLE_KURULUM_TALIMATI.txt (pakette yedek-elle-kurulum/).

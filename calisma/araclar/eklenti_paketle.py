@@ -16,7 +16,7 @@ def h1(dosya):
     t = open(dosya, encoding='utf-8').read()
     m = re.search(r'<h1[^>]*>(.*?)</h1>', t, re.S)
     assert m, dosya
-    return html.unescape(re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', '', m.group(1)))).strip()
+    return html.unescape(re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', m.group(1)))).strip()
 
 
 def bol(adres):
@@ -65,6 +65,14 @@ for m in re.finditer(r'^([A-Z]{2})\s+(/\S*)\n\s+[^:\n]+:\s+(.+)\n\s+[^:\n]+:\s+(
     sayfalar.append(dict(grup='ana', dil=L, tur='ana', adres=m.group(2), slug='', ebeveyn='', baslik='HijyenLab',
                          seo_baslik=m.group(3).strip(), seo_aciklama=m.group(4).strip(), dosya=f'hijyenlab-ana-sayfa-{L}.html',
                          paylasim='hijyenlab-paylasim-1200x630.jpg' if L == 'tr' else 'hijyenlab-paylasim-1200x630-en.jpg'))
+
+# WordPress/Yoast başlık ve açıklamada "%10" gibi dizileri kodlanmış karakter sanıp siler ("%100" → "0").
+# Bu yüzden Google başlığı ve açıklamasında "%100" → "yüzde 100" (sayfa içeriği değişmez).
+for s in sayfalar:
+    for k in ('seo_baslik', 'seo_aciklama', 'baslik'):
+        if s['dil'] == 'tr':
+            s[k] = re.sub(r'%(?=\d)', 'yüzde ', s[k])
+        assert not re.search(r'%[0-9A-Fa-f]{2}', s[k]), (s['adres'], s[k])
 
 # denetim
 say = {}
