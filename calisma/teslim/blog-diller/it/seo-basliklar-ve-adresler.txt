@@ -70,3 +70,18 @@ Nereye: WordPress sayfa adresi (kalıcı bağlantı) + Yoast SEO başlığı ve 
     Dosya:     13-salviettine-per-consegne-a-domicilio.html
     Başlık:    Salviettine per l’asporto: perché e quante? | HijyenLab
     Açıklama:  Perché aggiungere salviettine agli ordini da asporto, e quante per ordine? Tabella delle quantità mensili, misure, profumazione e ordini personalizzati.
+
+14  Adres:     /it/blog/tessuto-salviette-non-tessuto-spunlace-gsm/
+    Dosya:     14-tessuto-salviette-non-tessuto-spunlace-gsm.html
+    Başlık:    Tessuto delle salviette: non tessuto, spunlace, g/m² | HijyenLab
+    Açıklama:  Cosa significano tessuto non tessuto, spunlace e g/m² in un preventivo di salviette? Tabella delle grammature, i tessuti HijyenLab e cosa verificare.
+
+15  Adres:     /it/blog/come-usare-e-pulire-lo-scaldasalviette/
+    Dosya:     15-come-usare-e-pulire-lo-scaldasalviette.html
+    Başlık:    Come usare e pulire lo scaldasalviette | HijyenLab
+    Açıklama:  Installazione, uso e pulizia dello scaldasalviette. BM41: 70–80 °C, 60–70 confezioni, 23 litri. Senza scaldasalviette? Nel microonde in circa 10 secondi.
+
+16  Adres:     /it/blog/salviette-calde-su-aerei-e-yacht/
+    Dosya:     16-salviette-calde-su-aerei-e-yacht.html
+    Başlık:    Salviette calde su aerei e yacht: quando e quali | HijyenLab
+    Açıklama:  Salviette calde e fredde su aerei e yacht: quando servirle, quale prodotto scegliere e come scaldarlo. Oshibori, salviette in rotolo e stampa con logo.

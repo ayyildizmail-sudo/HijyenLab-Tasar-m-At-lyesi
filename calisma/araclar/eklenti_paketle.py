@@ -1,0 +1,95 @@
+# HijyenLab Kurulum eklentisini (WordPress) teslim dosyalarından üretir.
+# Çıktı: calisma/teslim/hijyenlab-kurulum.zip  (paketle.py bunu pakete "1-eklenti/" olarak koyar)
+# Sıra: derleme betikleri → son_duzeltmeler.py → eklenti_paketle.py → paketle.py
+import os, re, glob, json, zipfile, html
+
+K = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+T = K + '/teslim'
+KAYNAK = K + '/eklenti/hijyenlab-kurulum'
+OUT = T + '/hijyenlab-kurulum.zip'
+DILLER = ['tr', 'en', 'de', 'fr', 'es', 'ru', 'ro', 'ar', 'el', 'bg', 'it']
+URUN = {'OSHIBORI': 'oshibori', 'ISLAK HAVLU ISITICISI': 'isitici', 'SICAK VE SOĞUK HAVLU SERVISI': 'sicak-soguk',
+        'RULO ISLAK HAVLU': 'rulo', 'KATLI ISLAK HAVLU': 'katli', 'LOGOLU ISLAK MENDIL': 'mendil'}
+
+
+def h1(dosya):
+    t = open(dosya, encoding='utf-8').read()
+    m = re.search(r'<h1[^>]*>(.*?)</h1>', t, re.S)
+    assert m, dosya
+    return html.unescape(re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', '', m.group(1)))).strip()
+
+
+def bol(adres):
+    """'/en/blog/x/' -> ('en', ['blog','x'])"""
+    p = [x for x in adres.strip('/').split('/') if x]
+    if p and p[0] in DILLER[1:]:
+        return p[0], p[1:]
+    return 'tr', p
+
+
+sayfalar = []  # her biri: grup, dil, tur, adres, slug, ebeveyn, baslik, seo_baslik, seo_aciklama, dosya
+
+# 1) Ürün sayfaları
+t = open(T + '/yeni-sayfalar/seo-basliklar-ve-adresler.txt', encoding='utf-8').read()
+bloklar = re.split(r'\n=+\n([^\n=]+)\n=+\n', t)
+for i in range(1, len(bloklar), 2):
+    anahtar = URUN[bloklar[i].strip()]
+    for m in re.finditer(r'^([A-Z]{2})\s+Adres:\s+(\S+)\n\s+Başlık:\s+(.+)\n\s+Açıklama:\s+(.+)$', bloklar[i + 1], re.M):
+        L = m.group(1).lower(); adres = m.group(2)
+        dl, yol = bol(adres); assert dl == L and len(yol) == 1, adres
+        dosya = f'yeni-sayfalar/{L}/hijyenlab-{anahtar}-{L}.html'
+        sayfalar.append(dict(grup='urun-' + anahtar, dil=L, tur='urun', adres=adres, slug=yol[0], ebeveyn='',
+                             baslik=h1(f'{T}/{dosya}'), seo_baslik=m.group(3).strip(), seo_aciklama=m.group(4).strip(), dosya=dosya))
+
+# 2) Blog (00 = blog ana sayfası, üst sayfa; 01–16 yazılar, üst sayfa = o dilin blogu)
+for L in DILLER:
+    klasor = T + '/blog' if L == 'tr' else f'{T}/blog-diller/{L}'
+    t = open(klasor + '/seo-basliklar-ve-adresler.txt', encoding='utf-8').read()
+    for m in re.finditer(r'^(\d\d)\s+Adres:\s+(\S+)\n\s+Dosya:\s+(\S+)\n\s+Başlık:\s+(.+)\n\s+Açıklama:\s+(.+)$', t, re.M):
+        n, adres, dosya = m.group(1), m.group(2), m.group(3)
+        dl, yol = bol(adres); assert dl == L, adres
+        rel = os.path.relpath(f'{klasor}/{dosya}', T); assert os.path.isfile(f'{T}/{rel}'), rel
+        if n == '00':
+            assert len(yol) == 1, adres
+            sayfalar.append(dict(grup='blog-00', dil=L, tur='blog', adres=adres, slug=yol[0], ebeveyn='',
+                                 baslik='Blog', seo_baslik=m.group(4).strip(), seo_aciklama=m.group(5).strip(), dosya=rel))
+        else:
+            assert len(yol) == 2, adres
+            sayfalar.append(dict(grup='blog-' + n, dil=L, tur='yazi', adres=adres, slug=yol[1], ebeveyn='blog-00',
+                                 baslik=h1(f'{T}/{rel}'), seo_baslik=m.group(4).strip(), seo_aciklama=m.group(5).strip(), dosya=rel))
+
+# 3) Ana sayfalar (mevcut ana sayfanın içeriği değiştirilir; el/bg/it yoksa çevirisi oluşturulur)
+t = open(T + '/hijyenlab-seo-basliklar.txt', encoding='utf-8').read()
+for m in re.finditer(r'^([A-Z]{2})\s+(/\S*)\n\s+[^:\n]+:\s+(.+)\n\s+[^:\n]+:\s+(.+)$', t, re.M):
+    L = m.group(1).lower()
+    sayfalar.append(dict(grup='ana', dil=L, tur='ana', adres=m.group(2), slug='', ebeveyn='', baslik='HijyenLab',
+                         seo_baslik=m.group(3).strip(), seo_aciklama=m.group(4).strip(), dosya=f'hijyenlab-ana-sayfa-{L}.html',
+                         paylasim='hijyenlab-paylasim-1200x630.jpg' if L == 'tr' else 'hijyenlab-paylasim-1200x630-en.jpg'))
+
+# denetim
+say = {}
+for s in sayfalar:
+    say[s['tur']] = say.get(s['tur'], 0) + 1
+    assert os.path.isfile(f"{T}/{s['dosya']}"), s['dosya']
+    assert len(s['seo_baslik']) > 10 and len(s['seo_aciklama']) > 40, s
+assert say == {'urun': 66, 'blog': 11, 'yazi': 176, 'ana': 11}, say
+adresler = [s['adres'] for s in sayfalar]
+assert len(adresler) == len(set(adresler)), 'aynı adres iki kez'
+assert {s['dil'] for s in sayfalar} == set(DILLER)
+
+# zip: eklenti kodu + veri
+with zipfile.ZipFile(OUT, 'w', zipfile.ZIP_DEFLATED) as z:
+    for f in sorted(glob.glob(KAYNAK + '/**/*', recursive=True)):
+        if os.path.isfile(f):
+            z.write(f, 'hijyenlab-kurulum/' + os.path.relpath(f, KAYNAK))
+    z.writestr('hijyenlab-kurulum/veri/sayfalar.json', json.dumps(sayfalar, ensure_ascii=False, indent=0))
+    for s in sayfalar:
+        z.write(f"{T}/{s['dosya']}", 'hijyenlab-kurulum/veri/html/' + s['dosya'])
+    for klasor, hedef in [('yeni-sayfalar/gorseller', 'hijyenlab-yeni-sayfalar'), ('blog/gorseller', 'hijyenlab-blog')]:
+        for f in sorted(glob.glob(f'{T}/{klasor}/*')):
+            z.write(f, f'hijyenlab-kurulum/veri/gorseller/{hedef}/' + os.path.basename(f))
+    for f in ['hijyenlab-paylasim-1200x630.jpg', 'hijyenlab-paylasim-1200x630-en.jpg', 'hijyenlab-logo-kobalt.svg', 'hijyenlab-logo-kobalt.png']:
+        z.write(f'{T}/{f}', 'hijyenlab-kurulum/veri/gorseller/hijyenlab-site/' + f)
+    for f in ['hijyenlab-baslik-kodu.html', 'llms.txt', 'hijyenlab-form-eposta.php']:
+        z.write(f'{T}/{f}', 'hijyenlab-kurulum/veri/' + f)
+print(OUT, say, round(os.path.getsize(OUT) / 1e6, 1), 'MB')

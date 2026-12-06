@@ -58,3 +58,10 @@ if __name__=='__main__':
     for f in sorted(glob.glob(os.path.join(T,'blog-diller','en','*.html'))):
         n=os.path.basename(f)[:2]; ad=n+'-'+('blog-ana-sayfa' if n=='00' else BS[n]['adres'].rstrip('/').split('/')[-1])+'.html'
         uret(os.path.join(B,'blog-it.json'),f,os.path.join(T,'blog-diller','it',ad))
+    # SEO listesi (webmaster ve kurulum eklentisi bunu okur)
+    sat=['HijyenLab · Blog: adres, Google başlığı ve açıklaması (IT)','Nereye: WordPress sayfa adresi (kalıcı bağlantı) + Yoast SEO başlığı ve meta açıklama','']
+    for n in sorted(BS):
+        ad=n+'-'+('blog-ana-sayfa' if n=='00' else BS[n]['adres'].rstrip('/').split('/')[-1])+'.html'
+        assert os.path.isfile(os.path.join(T,'blog-diller','it',ad)),ad
+        sat+=[f"{n}  Adres:     {BS[n]['adres']}",f"    Dosya:     {ad}",f"    Başlık:    {BS[n]['baslik']}",f"    Açıklama:  {BS[n]['aciklama']}",'']
+    open(os.path.join(T,'blog-diller','it','seo-basliklar-ve-adresler.txt'),'w').write('\n'.join(sat))
