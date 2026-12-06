@@ -366,3 +366,12 @@ Kullanıcı onayladı; çevirilerde bu farklar bilerek korunur:
 - Denendi: yerel WordPress + Elementor + Yoast + WPML taklidi (gerçek WPML ücretli, denenemedi). 11 dil × 23 sayfa kuruldu, kontrol hatasız; geri al çalıştı.
 - Yoast/WordPress "%10" dizisini siler: TR Google başlık/açıklamada "%100" → "yüzde 100" (eklenti_paketle.py).
 - Eski elle yöntem: teslim/ELLE_KURULUM_TALIMATI.txt (pakette yedek-elle-kurulum/).
+
+## 07.12.2026 · Uzman incelemesi ve kararlar
+- Beş alanda yapay zekâ uzman incelemesi yapıldı (gerçek kişi değil): teknik SEO 6, hız 6, dönüşüm 6, çok dilli 7,5, erişilebilirlik/güvenlik 6. Rapor: https://claude.ai/artifact/WNyHcjtHoDyp6azjZ7icx2
+- KULLANICI ONAYI ("hepsine evet"): ISO 14001:2026, CE uyumlu (TR), Pantone 2027 Aqua Splash, "Türkiye'nin en iyi ıslak havlusu", otel ve kamu kurumu logolarının kullanım izni DOĞRU/İZİNLİ; olduğu gibi kalır.
+- KARAR: Tasarım Atölyesi (deneme sürümü) yayında kullanılmaz; Türkçede de diğer diller gibi "logonuzu WhatsApp/e-postayla gönderin, tasarım ve teklif en geç 2 saatte". /#hl-atolye-uygulama çapası WhatsApp bloğuna gider. Atölye hazır olunca geri eklenecek.
+- KARAR: Yabancı dillerde "CE" yerine "AB mevzuatına uygun" (ana sayfa belge rozeti EU yıldızlı rozet). Türkçede CE kalır.
+- Ana sayfa görselleri artık /wp-content/uploads/hijyenlab-site/ (eklenti teslim/gorseller'i kopyalar); GitHub Pages bağımlılığı kalktı.
+- Google Analytics yalnızca analiz çerezine izin verilince yüklenir; ürün/blog sayfalarında "Çerez ayarları" bağlantısı (izni geri çekme).
+- Kod: araclar/uzman_ana.py ve araclar/uzman_urun_blog.py, son_duzeltmeler.py sonunda çağrılır.
