@@ -206,6 +206,34 @@ for f in glob.glob(T + '/blog/*.html') + glob.glob(T + '/blog-diller/*/*.html'):
     t = o = open(f, encoding='utf-8').read()
     yaz(f, blog_yazar(t, L), o)
 
+# 10) Resmî adres (kaşedeki, kullanıcı kararı 06.12): Esentepe Mah. Talatpaşa Cad. No:5/6, 34394 Şişli / İstanbul
+#     Sitenin her yerinde "Talatpaşa Cad. No:5 ... Levent" yerine. Kaynak dosyalara da uygulanır.
+ADRES = [
+    (r'Talatpaşa Cad\. No:5([,،]) (34394 )?Levent', r'Esentepe Mah. Talatpaşa Cad. No:5/6\1 \g<2>Şişli'),
+    (r'Talatpaşa Cad\. No:5([,،]) (34394 )?ليفنت', r'Esentepe Mah. Talatpaşa Cad. No:5/6\1 \g<2>شيشلي'),
+    (r'("addressLocality":\s*")Levent', r'\1Şişli'),
+    (r'(?<!Esentepe Mah\. )Talatpaşa Cad\. No:5(?!/6)', 'Esentepe Mah. Talatpaşa Cad. No:5/6'),
+]
+
+
+def adres(t):
+    for a, b in ADRES:
+        t = re.sub(a, b, t)
+    return t
+
+
+hepsi = [f for f in glob.glob(K + '/**/*', recursive=True)
+         if f.endswith(('.html', '.txt', '.php', '.json', '.py', '.js'))
+         and '/research_notes/' not in f and '/reports/' not in f and not f.endswith('son_duzeltmeler.py')]
+for ek in sys.argv[1:]:
+    hepsi += [f for f in glob.glob(ek + '/**/*', recursive=True) if f.endswith(('.html', '.txt', '.js'))]
+for f in hepsi:
+    try:
+        t = o = open(f, encoding='utf-8').read()
+    except (UnicodeDecodeError, IsADirectoryError):
+        continue
+    yaz(f, adres(t), o)
+
 print(len(degisen), 'dosya değişti')
 for d in degisen[:40]:
     print(' ', d)
