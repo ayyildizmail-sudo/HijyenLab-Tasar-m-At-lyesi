@@ -12,6 +12,7 @@ def blok(L,taban):
     for k in T: 
         assert b.count(T[k])==1,(k); b=b.replace(T[k],C[L][k])
     b=b.replace(GH+IMG,taban+IMG)
+    if L=='ar': b=re.sub(r'<small>([^<]*)</small>',r'<small><bdi dir="ltr">\1</bdi></small>',b)
     dil=f' lang="{L}"'+(' dir="rtl"' if L=='ar' else '')
     b=b.replace('<div class="hl-yr" aria-labelledby="hl-yr-b">',f'<!-- Pantone yılın renkleri -->\n<div class="hl-yr"{dil} aria-labelledby="hl-yr-b">',1)
     return b
