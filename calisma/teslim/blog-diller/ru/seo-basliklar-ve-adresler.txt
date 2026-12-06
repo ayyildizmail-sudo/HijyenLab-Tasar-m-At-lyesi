@@ -70,3 +70,18 @@ Nereye: WordPress sayfa adresi (kalıcı bağlantı) + Yoast SEO başlığı ve 
     Dosya:     13-vlazhnye-salfetki-dlya-dostavki.html
     Başlık:    Влажные салфетки для доставки: зачем и сколько | HijyenLab
     Açıklama:  Зачем класть влажные салфетки в заказ на доставку и сколько штук нужно? Таблица расхода в месяц, размеры, аромат и заказ с логотипом.
+
+14  Adres:     /ru/blog/material-vlazhnyh-polotenec-spanleys-plotnost/
+    Dosya:     14-material-vlazhnyh-polotenec-spanleys-plotnost.html
+    Başlık:    Материал влажных полотенец: nonwoven, спанлейс, г/м² | HijyenLab
+    Açıklama:  Что значат nonwoven, спанлейс и г/м² (gsm) в предложении на влажные полотенца? Таблица плотности, материалы HijyenLab и что сравнивать при выборе.
+
+15  Adres:     /ru/blog/podogrevatel-vlazhnyh-polotenec-ispolzovanie-i-chistka/
+    Dosya:     15-podogrevatel-vlazhnyh-polotenec-ispolzovanie-i-chistka.html
+    Başlık:    Подогреватель влажных полотенец: работа и чистка | HijyenLab
+    Açıklama:  Установка, ежедневное использование и чистка подогревателя влажных полотенец. BM41: 70–80 °C, 60–70 упаковок, 23 литра. Без него: 10 секунд в микроволновке.
+
+16  Adres:     /ru/blog/goryachie-polotenca-v-samolete-i-na-yahte/
+    Dosya:     16-goryachie-polotenca-v-samolete-i-na-yahte.html
+    Başlık:    Горячие полотенца в самолёте и на яхте: когда и какие | HijyenLab
+    Açıklama:  Горячие и холодные полотенца в авиакомпаниях и на яхтах: когда подавать, какой продукт выбрать и как нагреть. Oshibori, рулонные полотенца и логотип.

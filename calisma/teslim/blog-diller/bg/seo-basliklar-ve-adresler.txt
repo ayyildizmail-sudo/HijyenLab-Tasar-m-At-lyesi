@@ -70,3 +70,18 @@ Nereye: WordPress sayfa adresi (kalıcı bağlantı) + Yoast SEO başlığı ve 
     Dosya:     13-mokri-karpichki-za-dostavka-na-hrana.html
     Başlık:    Мокри кърпички към поръчки за вкъщи: колко? | HijyenLab
     Açıklama:  Защо се слагат мокри кърпички към поръчките за вкъщи и колко са нужни на поръчка? Месечна таблица, размери, аромат и поръчка с лого.
+
+14  Adres:     /bg/blog/plat-za-mokri-karpi-spunlace-gsm/
+    Dosya:     14-plat-za-mokri-karpi-spunlace-gsm.html
+    Başlık:    Плат за мокри кърпи: nonwoven, spunlace и g/m² | HijyenLab
+    Açıklama:  Какво означават nonwoven, spunlace и g/m² (gsm) в офертата за мокри кърпи? Таблица с грамажи, платът на продуктите HijyenLab и как да сравнявате оферти.
+
+15  Adres:     /bg/blog/upotreba-i-pochistvane-na-nagrevatel-za-mokri-karpi/
+    Dosya:     15-upotreba-i-pochistvane-na-nagrevatel-za-mokri-karpi.html
+    Başlık:    Нагревател за мокри кърпи: употреба и почистване | HijyenLab
+    Açıklama:  Поставяне, ежедневна употреба и почистване на нагревателя за мокри кърпи. BM41: 70–80°C, 60–70 пакетчета, 23 литра. Без нагревател: 10 секунди в микровълнова.
+
+16  Adres:     /bg/blog/topli-karpi-v-samoleta-i-na-yahtata/
+    Dosya:     16-topli-karpi-v-samoleta-i-na-yahtata.html
+    Başlık:    Топли кърпи в самолета и на яхтата: кога и каква? | HijyenLab
+    Açıklama:  Топли и студени кърпи в авиокомпаниите и на яхти: кога се поднасят, кой продукт да изберете и как да ги затоплите? Oshibori, навита мокра кърпа и поръчка с лого.

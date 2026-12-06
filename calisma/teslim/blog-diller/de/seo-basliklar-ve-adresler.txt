@@ -70,3 +70,18 @@ Nereye: WordPress sayfa adresi (kalıcı bağlantı) + Yoast SEO başlığı ve 
     Dosya:     13-erfrischungstuecher-lieferservice.html
     Başlık:    Erfrischungstücher im Lieferservice: Wie viele? | HijyenLab
     Açıklama:  Warum Erfrischungstücher in jede Lieferbestellung gehören und wie viele pro Bestellung nötig sind: Monatstabelle, Größen, Duft und Bestellung mit Logo.
+
+14  Adres:     /de/blog/vliesstoff-spunlace-gsm-feuchttuecher/
+    Dosya:     14-vliesstoff-spunlace-gsm-feuchttuecher.html
+    Başlık:    Feuchttuch-Material: Vliesstoff, Spunlace, g/m² | HijyenLab
+    Açıklama:  Was bedeuten Vliesstoff, Spunlace und g/m² (gsm) im Feuchttuch-Angebot? Tabelle zum Flächengewicht, Material unserer Produkte und Tipps zum Vergleich.
+
+15  Adres:     /de/blog/handtuchwaermer-benutzen-und-reinigen/
+    Dosya:     15-handtuchwaermer-benutzen-und-reinigen.html
+    Başlık:    Handtuchwärmer richtig benutzen und reinigen | HijyenLab
+    Açıklama:  Aufstellung, Gebrauch und Reinigung eines Handtuchwärmers. BM41: 70–80 °C, 60–70 Päckchen, 23 Liter. Ohne Wärmer: etwa 10 Sekunden in der Mikrowelle.
+
+16  Adres:     /de/blog/heisse-tuecher-flugzeug-und-yacht/
+    Dosya:     16-heisse-tuecher-flugzeug-und-yacht.html
+    Başlık:    Heiße Tücher im Flugzeug und auf der Yacht | HijyenLab
+    Açıklama:  Heiße und kalte Tücher bei Airlines und auf Yachten: wann servieren, welches Produkt wählen, wie erwärmen? Oshibori, feuchte Rolltücher und Logodruck.

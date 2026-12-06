@@ -70,3 +70,18 @@ Nereye: WordPress sayfa adresi (kalıcı bağlantı) + Yoast SEO başlığı ve 
     Dosya:     13-ygra-mantilakia-gia-delivery.html
     Başlık:    Υγρά μαντηλάκια στο delivery: γιατί και πόσα | HijyenLab
     Açıklama:  Γιατί μπαίνει υγρό μαντηλάκι στην παραγγελία delivery και πόσα χρειάζονται; Μηνιαίος πίνακας ποσοτήτων, διαστάσεις, άρωμα και παραγγελία με λογότυπο.
+
+14  Adres:     /el/blog/yfasma-ygris-petsetas-spunlace-gsm/
+    Dosya:     14-yfasma-ygris-petsetas-spunlace-gsm.html
+    Başlık:    Ύφασμα υγρής πετσέτας: nonwoven, spunlace και g/m² | HijyenLab
+    Açıklama:  Τι σημαίνουν nonwoven, spunlace και g/m² (gsm) σε μια προσφορά υγρών πετσετών; Πίνακας βάρους, το ύφασμα των προϊόντων HijyenLab και τι να συγκρίνετε.
+
+15  Adres:     /el/blog/chrisi-katharismos-thermantira-ygron-petseton/
+    Dosya:     15-chrisi-katharismos-thermantira-ygron-petseton.html
+    Başlık:    Θερμαντήρας υγρών πετσετών: χρήση και καθαρισμός | HijyenLab
+    Açıklama:  Εγκατάσταση, χρήση και καθαρισμός του θερμαντήρα υγρών πετσετών. BM41: 70–80°C, 60–70 πακέτα, 23 λίτρα. Χωρίς θερμαντήρα: 10 δευτερόλεπτα στα μικροκύματα.
+
+16  Adres:     /el/blog/zesti-petseta-se-aeroplano-kai-skafos/
+    Dosya:     16-zesti-petseta-se-aeroplano-kai-skafos.html
+    Başlık:    Ζεστή πετσέτα σε αεροπλάνο και σκάφος: πότε και ποια; | HijyenLab
+    Açıklama:  Ζεστή και κρύα πετσέτα σε αεροπορικές εταιρείες και θαλαμηγούς: πότε σερβίρεται, ποιο προϊόν να επιλέξετε, πώς ζεσταίνεται; Oshibori, πετσέτα ρολό, λογότυπο.

@@ -70,3 +70,18 @@ Nereye: WordPress sayfa adresi (kalıcı bağlantı) + Yoast SEO başlığı ve 
     Dosya:     13-toallitas-humedas-para-delivery.html
     Başlık:    Toallitas húmedas para llevar: por qué y cuántas | HijyenLab
     Açıklama:  Por qué poner toallitas húmedas en los pedidos para llevar y cuántas por pedido. Tabla de consumo mensual, medidas, fragancia y pedido con logotipo.
+
+14  Adres:     /es/blog/tejido-toallas-humedas-spunlace-gramaje/
+    Dosya:     14-tejido-toallas-humedas-spunlace-gramaje.html
+    Başlık:    Tejido de toallas húmedas: nonwoven, spunlace, g/m² | HijyenLab
+    Açıklama:  ¿Qué significan nonwoven, spunlace y g/m² (gsm) en un presupuesto de toallas húmedas? Tabla de gramajes, tejidos de HijyenLab y qué comparar.
+
+15  Adres:     /es/blog/uso-y-limpieza-calentador-toallas-humedas/
+    Dosya:     15-uso-y-limpieza-calentador-toallas-humedas.html
+    Başlık:    Calentador de toallas húmedas: uso y limpieza | HijyenLab
+    Açıklama:  Instalación, uso diario y limpieza del calentador de toallas húmedas. BM41: 70–80 °C, 60–70 paquetes, 23 litros. Sin calentador, 10 segundos en microondas.
+
+16  Adres:     /es/blog/toallas-calientes-en-aviones-y-yates/
+    Dosya:     16-toallas-calientes-en-aviones-y-yates.html
+    Başlık:    Toallas calientes en aviones y yates: cuándo y cuál | HijyenLab
+    Açıklama:  Servicio de toallas calientes y frías en aerolíneas y yates: cuándo se ofrecen, qué producto elegir y cómo calentarlas. Oshibori, toalla en rollo y logotipo.

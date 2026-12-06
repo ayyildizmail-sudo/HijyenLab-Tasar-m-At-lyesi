@@ -70,3 +70,18 @@ Nereye: WordPress sayfa adresi (kalıcı bağlantı) + Yoast SEO başlığı ve 
     Dosya:     13-lingettes-vente-a-emporter.html
     Başlık:    Lingettes pour la vente à emporter : combien ? | HijyenLab
     Açıklama:  Pourquoi glisser une lingette dans les commandes à emporter, et combien par commande ? Tableau mensuel, dimensions, parfum et commande personnalisée.
+
+14  Adres:     /fr/blog/non-tisse-spunlace-grammage/
+    Dosya:     14-non-tisse-spunlace-grammage.html
+    Başlık:    Non-tissé, spunlace, g/m² : la matière des serviettes | HijyenLab
+    Açıklama:  Que signifient non-tissé, spunlace et g/m² (gsm) dans un devis de serviettes humides ? Tableau des grammages, matières HijyenLab et points à comparer.
+
+15  Adres:     /fr/blog/chauffe-serviettes-utilisation-nettoyage/
+    Dosya:     15-chauffe-serviettes-utilisation-nettoyage.html
+    Başlık:    Chauffe-serviettes : utilisation et nettoyage | HijyenLab
+    Açıklama:  Installation, utilisation et nettoyage d’un chauffe-serviettes. BM41 : 70–80 °C, 60 à 70 sachets, 23 litres. Sans appareil : 10 secondes au micro-ondes.
+
+16  Adres:     /fr/blog/serviette-chaude-avion-yacht/
+    Dosya:     16-serviette-chaude-avion-yacht.html
+    Başlık:    Serviette chaude en avion et sur un yacht : guide | HijyenLab
+    Açıklama:  Serviettes chaudes et froides en avion et sur un yacht : quand les servir, quel produit choisir, comment les chauffer ? Oshibori, serviette en rouleau et logo.
