@@ -85,3 +85,28 @@ Nereye: WordPress sayfa adresi (kalıcı bağlantı) + Yoast SEO başlığı ve 
     Dosya:     16-ucakta-ve-yatta-sicak-havlu.html
     Başlık:    Uçakta ve Yatta Sıcak Havlu Servisi: Ne Zaman, Hangi Havlu? | HijyenLab
     Açıklama:  Havayollarında ve yatlarda sıcak ve soğuk havlu servisi: ne zaman sunulur, hangi ürün seçilir, nasıl ısıtılır? Oshibori, rulo ıslak havlu ve logolu sipariş.
+
+17  Adres:     /blog/islak-mendil-paket-tasarimi-ipuclari/
+    Dosya:     17-islak-mendil-paket-tasarimi-ipuclari.html
+    Başlık:    Islak Mendil Paket Tasarımı: 7 İpucu | HijyenLab
+    Açıklama:  Logolu ıslak mendil ve ıslak havlu paketi tasarlarken nelere dikkat edilir? Logo boyutu, beyaz ya da renkli zemin, kontrast, Pantone rengi ve onay öncesi kontrol.
+
+18  Adres:     /blog/kebapci-ve-balik-restoraninda-islak-havlu/
+    Dosya:     18-kebapci-ve-balik-restoraninda-islak-havlu.html
+    Başlık:    Kebapçı ve Balık Restoranı İçin Islak Havlu | HijyenLab
+    Açıklama:  Kebap, ızgara ve balık restoranlarında hangi ıslak havlu, hangi ölçü ve hangi koku? Sıcak ve soğuk servis, paket servis ve logolu sipariş önerileri.
+
+19  Adres:     /blog/etkinlik-ve-kongre-icin-logolu-islak-mendil/
+    Dosya:     19-etkinlik-ve-kongre-icin-logolu-islak-mendil.html
+    Başlık:    Kongre, Fuar ve Etkinlik İçin Logolu Islak Mendil | HijyenLab
+    Açıklama:  Kongre, fuar, gala ve festivallerde logolu ıslak mendil: nerede dağıtılır, kaç adet gerekir, ne zaman sipariş verilir? Küçük etkinlikler için baskısız seçenek.
+
+20  Adres:     /blog/havuz-plaj-ve-spada-soguk-havlu/
+    Dosya:     20-havuz-plaj-ve-spada-soguk-havlu.html
+    Başlık:    Havuz Başı, Plaj ve Spa'da Soğuk Havlu Servisi | HijyenLab
+    Açıklama:  Otel ve tatil köylerinde havuz başı, plaj ve spa için soğuk havlu servisi: hangi ürün, hangi koku, nasıl soğutulur ve servis nasıl düzenlenir?
+
+21  Adres:     /blog/islak-havlu-raf-omru-ve-saklama/
+    Dosya:     21-islak-havlu-raf-omru-ve-saklama.html
+    Başlık:    Islak Havlu Ne Kadar Dayanır? Raf Ömrü ve Saklama | HijyenLab
+    Açıklama:  Islak havlu ve ıslak mendilin raf ömrü ne kadar, neden kurur, nasıl saklanır? Paketli havlular 2 yıl nemli kalır; doğru saklama ve stok önerileri.
