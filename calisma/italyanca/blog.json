@@ -1,7 +1,7 @@
 {
 "segs": [
 {
-"k": "Home",
+"k": "<a href=\"/en/\">Home</a> › Blog",
 "f": "00-blog-ana-sayfa.html",
 "t": "blok"
 },
@@ -16,7 +16,7 @@
 "t": "blok"
 },
 {
-"k": "Guide",
+"k": "<span>Guide</span>",
 "f": "00-blog-ana-sayfa.html",
 "t": "blok"
 },
@@ -27,11 +27,6 @@
 },
 {
 "k": "The product that arrives at your table after a restaurant meal, a large towel that comes out of a small pack, is usually a roll wet towel. It is also known as a rolled refreshing towel. So how is it different from a wet wipe, and which one suits which kind of business?",
-"f": "00-blog-ana-sayfa.html",
-"t": "blok"
-},
-{
-"k": "Keep reading →",
 "f": "00-blog-ana-sayfa.html",
 "t": "blok"
 },
@@ -86,7 +81,7 @@
 "t": "blok"
 },
 {
-"k": "Explainer",
+"k": "<span>Explainer</span>",
 "f": "00-blog-ana-sayfa.html",
 "t": "blok"
 },
@@ -111,7 +106,7 @@
 "t": "blok"
 },
 {
-"k": "Comparison",
+"k": "<span>Comparison</span>",
 "f": "00-blog-ana-sayfa.html",
 "t": "blok"
 },
@@ -136,7 +131,7 @@
 "t": "blok"
 },
 {
-"k": "Checklist",
+"k": "<span>Checklist</span>",
 "f": "00-blog-ana-sayfa.html",
 "t": "blok"
 },
@@ -151,7 +146,7 @@
 "t": "blok"
 },
 {
-"k": "Calculation",
+"k": "<span>Calculation</span>",
 "f": "00-blog-ana-sayfa.html",
 "t": "blok"
 },
@@ -176,7 +171,7 @@
 "t": "blok"
 },
 {
-"k": "› Blog",
+"k": "Keep reading →",
 "f": "00-blog-ana-sayfa.html",
 "t": "metin"
 },
@@ -189,6 +184,16 @@
 "k": "HijyenLab Blog",
 "f": "00-blog-ana-sayfa.html",
 "t": "ld"
+},
+{
+"k": "<a href=\"/en/\">Home</a> › <a href=\"/en/blog/\">Blog</a> › What is a roll wet towel? How it differs from a wet wipe",
+"f": "01-what-is-a-roll-wet-towel.html",
+"t": "blok"
+},
+{
+"k": "<span>Guide</span>Reading time: 4 minutes",
+"f": "01-what-is-a-roll-wet-towel.html",
+"t": "blok"
 },
 {
 "k": "What is a roll wet towel?",
@@ -301,7 +306,7 @@
 "t": "blok"
 },
 {
-"k": "warmer",
+"k": "Roll wet towels can be kept hot at about 70–80°C in a <a class=\"ic-l\" href=\"/en/towel-warmer/\">warmer</a>, or cold at +4°C in the fridge. The same product gives you a welcome that warms hands in winter and refreshes in summer. Hot service is not recommended for wet wipes.",
 "f": "01-what-is-a-roll-wet-towel.html",
 "t": "blok"
 },
@@ -361,54 +366,14 @@
 "t": "blok"
 },
 {
-"k": "Free samples shipped by the next business day (shipping paid by the customer); send your logo and get your package design and quote within 2 hours.",
+"k": "<a class=\"bt1\" href=\"/en/#hl-atolye-uygulama\">Get a quote with your logo</a><a class=\"bt2\" href=\"/en/#ucretsiz-numune\">Request free samples</a>",
 "f": "01-what-is-a-roll-wet-towel.html",
 "t": "blok"
 },
 {
-"k": "Get a quote with your logo",
+"k": "<b>More from the blog</b><a href=\"/en/blog/what-is-oshibori/\">What is Oshibori? The hot towel of hospitality →</a><a href=\"/en/blog/how-to-set-up-hot-towel-service/\">How to set up hot towel service in a restaurant →</a><a href=\"/en/blog/wet-wipe-and-wet-towel-sizes/\">A guide to wet wipe and wet towel sizes →</a><a href=\"/en/blog/\">All posts →</a>",
 "f": "01-what-is-a-roll-wet-towel.html",
 "t": "blok"
-},
-{
-"k": "Request free samples",
-"f": "01-what-is-a-roll-wet-towel.html",
-"t": "blok"
-},
-{
-"k": "More from the blog",
-"f": "01-what-is-a-roll-wet-towel.html",
-"t": "blok"
-},
-{
-"k": "What is Oshibori? The hot towel of hospitality →",
-"f": "01-what-is-a-roll-wet-towel.html",
-"t": "blok"
-},
-{
-"k": "How to set up hot towel service in a restaurant →",
-"f": "01-what-is-a-roll-wet-towel.html",
-"t": "blok"
-},
-{
-"k": "A guide to wet wipe and wet towel sizes →",
-"f": "01-what-is-a-roll-wet-towel.html",
-"t": "blok"
-},
-{
-"k": "All posts →",
-"f": "01-what-is-a-roll-wet-towel.html",
-"t": "blok"
-},
-{
-"k": "› What is a roll wet towel? How it differs from a wet wipe",
-"f": "01-what-is-a-roll-wet-towel.html",
-"t": "metin"
-},
-{
-"k": "Reading time: 4 minutes",
-"f": "01-what-is-a-roll-wet-towel.html",
-"t": "metin"
 },
 {
 "k": "Roll · 17 cm",
@@ -431,12 +396,7 @@
 "t": "metin"
 },
 {
-"k": "Roll wet towels can be kept hot at about 70–80°C in a",
-"f": "01-what-is-a-roll-wet-towel.html",
-"t": "metin"
-},
-{
-"k": ", or cold at +4°C in the fridge. The same product gives you a welcome that warms hands in winter and refreshes in summer. Hot service is not recommended for wet wipes.",
+"k": "Free samples shipped by the next business day (shipping paid by the customer); send your logo and get your package design and quote within 2 hours.",
 "f": "01-what-is-a-roll-wet-towel.html",
 "t": "metin"
 },
@@ -464,6 +424,16 @@
 "k": "Wet wipe pack",
 "f": "01-what-is-a-roll-wet-towel.html",
 "t": "attr"
+},
+{
+"k": "<a href=\"/en/\">Home</a> › <a href=\"/en/blog/\">Blog</a> › What is Oshibori? The hot towel of hospitality",
+"f": "02-what-is-oshibori.html",
+"t": "blok"
+},
+{
+"k": "What is Oshibori? <span lang=\"ja\" style=\"font-size:.65em;color:#5b6570;font-weight:600\">おしぼり</span>",
+"f": "02-what-is-oshibori.html",
+"t": "blok"
 },
 {
 "k": "Oshibori (おしぼり) is a Japanese word. It comes from the verb shiboru (絞る), meaning “to wring, to squeeze out”; the “o” at the start expresses respect and courtesy. It can also be written in kanji as 御絞り or お絞り, but in Japan it is usually written in hiragana as おしぼり. So oshibori means a towel carefully wrung out for the guest.",
@@ -516,22 +486,22 @@
 "t": "blok"
 },
 {
-"k": "Size:",
+"k": "<b>Size:</b> 22.5×24.5 cm",
 "f": "02-what-is-oshibori.html",
 "t": "blok"
 },
 {
-"k": "Material:",
+"k": "<b>Material:</b> 100% cotton, real terry texture",
 "f": "02-what-is-oshibori.html",
 "t": "blok"
 },
 {
-"k": "Packaging:",
+"k": "<b>Packaging:</b> single-use, individually wrapped; your logo is printed on the pack",
 "f": "02-what-is-oshibori.html",
 "t": "blok"
 },
 {
-"k": "Fragrance:",
+"k": "<b>Fragrance:</b> four options; Green Tea is the most popular for Oshibori",
 "f": "02-what-is-oshibori.html",
 "t": "blok"
 },
@@ -541,37 +511,37 @@
 "t": "blok"
 },
 {
+"k": "The easiest way is a wet towel <a class=\"ic-l\" href=\"/en/towel-warmer/\">warmer</a>. The BM41 warmer uses a thermostat to keep packed Oshibori hot at about 70–80°C, still in their packs, and holds 60–70 packs at a time. If you do not have a warmer, the packs heat up in a microwave in about 10 seconds. In the summer months, the same towel can be kept in the fridge at +4°C and served as a refreshing welcome.",
+"f": "02-what-is-oshibori.html",
+"t": "blok"
+},
+{
 "k": "Who uses it?",
 "f": "02-what-is-oshibori.html",
 "t": "blok"
 },
 {
-"k": "Restaurants:",
+"k": "<b>Restaurants:</b> before and after meals, especially in steak, seafood and Asian restaurants (see our <a class=\"ic-l\" href=\"/en/#product\">products</a>)",
 "f": "02-what-is-oshibori.html",
 "t": "blok"
 },
 {
-"k": "products",
+"k": "<b>Hotels:</b> at check-in, in the lobby, by the pool",
 "f": "02-what-is-oshibori.html",
 "t": "blok"
 },
 {
-"k": "Hotels:",
+"k": "<b>Yachts and boats:</b> hot or cold on deck",
 "f": "02-what-is-oshibori.html",
 "t": "blok"
 },
 {
-"k": "Yachts and boats:",
+"k": "<b>Airlines:</b> before the flight and after the meal",
 "f": "02-what-is-oshibori.html",
 "t": "blok"
 },
 {
-"k": "Airlines:",
-"f": "02-what-is-oshibori.html",
-"t": "blok"
-},
-{
-"k": "Spa and wellness:",
+"k": "<b>Spa and wellness:</b> before and after treatments",
 "f": "02-what-is-oshibori.html",
 "t": "blok"
 },
@@ -611,87 +581,22 @@
 "t": "blok"
 },
 {
-"k": "Welcome your guests with custom-printed Oshibori",
+"k": "<a class=\"bt1\" href=\"/en/oshibori-towels/\">Go to the Oshibori page</a><a class=\"bt2\" href=\"/en/#ucretsiz-numune\">Request free samples</a>",
 "f": "02-what-is-oshibori.html",
 "t": "blok"
+},
+{
+"k": "<b>More from the blog</b><a href=\"/en/blog/how-to-set-up-hot-towel-service/\">How to set up hot towel service in a restaurant →</a><a href=\"/en/blog/wet-wipe-and-wet-towel-sizes/\">A guide to wet wipe and wet towel sizes →</a><a href=\"/en/blog/logo-file-for-custom-wet-wipes/\">How to prepare your logo file for custom-printed wet wipes →</a><a href=\"/en/blog/\">All posts →</a>",
+"f": "02-what-is-oshibori.html",
+"t": "blok"
+},
+{
+"k": "Welcome your guests with custom-printed Oshibori",
+"f": "02-what-is-oshibori.html",
+"t": "metin"
 },
 {
 "k": "Min. 1 pallet (9,000 pcs) · free samples and free design within 2 hours.",
-"f": "02-what-is-oshibori.html",
-"t": "blok"
-},
-{
-"k": "Go to the Oshibori page",
-"f": "02-what-is-oshibori.html",
-"t": "blok"
-},
-{
-"k": "How to prepare your logo file for custom-printed wet wipes →",
-"f": "02-what-is-oshibori.html",
-"t": "blok"
-},
-{
-"k": "› What is Oshibori? The hot towel of hospitality",
-"f": "02-what-is-oshibori.html",
-"t": "metin"
-},
-{
-"k": "What is Oshibori?",
-"f": "02-what-is-oshibori.html",
-"t": "metin"
-},
-{
-"k": "22.5×24.5 cm",
-"f": "02-what-is-oshibori.html",
-"t": "metin"
-},
-{
-"k": "100% cotton, real terry texture",
-"f": "02-what-is-oshibori.html",
-"t": "metin"
-},
-{
-"k": "single-use, individually wrapped; your logo is printed on the pack",
-"f": "02-what-is-oshibori.html",
-"t": "metin"
-},
-{
-"k": "four options; Green Tea is the most popular for Oshibori",
-"f": "02-what-is-oshibori.html",
-"t": "metin"
-},
-{
-"k": "The easiest way is a wet towel",
-"f": "02-what-is-oshibori.html",
-"t": "metin"
-},
-{
-"k": ". The BM41 warmer uses a thermostat to keep packed Oshibori hot at about 70–80°C, still in their packs, and holds 60–70 packs at a time. If you do not have a warmer, the packs heat up in a microwave in about 10 seconds. In the summer months, the same towel can be kept in the fridge at +4°C and served as a refreshing welcome.",
-"f": "02-what-is-oshibori.html",
-"t": "metin"
-},
-{
-"k": "before and after meals, especially in steak, seafood and Asian restaurants (see our",
-"f": "02-what-is-oshibori.html",
-"t": "metin"
-},
-{
-"k": "at check-in, in the lobby, by the pool",
-"f": "02-what-is-oshibori.html",
-"t": "metin"
-},
-{
-"k": "hot or cold on deck",
-"f": "02-what-is-oshibori.html",
-"t": "metin"
-},
-{
-"k": "before the flight and after the meal",
-"f": "02-what-is-oshibori.html",
-"t": "metin"
-},
-{
-"k": "before and after treatments",
 "f": "02-what-is-oshibori.html",
 "t": "metin"
 },
@@ -706,6 +611,11 @@
 "t": "attr"
 },
 {
+"k": "<a href=\"/en/\">Home</a> › <a href=\"/en/blog/\">Blog</a> › How to set up hot towel service in a restaurant",
+"f": "03-how-to-set-up-hot-towel-service.html",
+"t": "blok"
+},
+{
 "k": "Roll wet towels, folded towels and Oshibori are suitable for hot service.",
 "f": "03-how-to-set-up-hot-towel-service.html",
 "t": "blok"
@@ -716,7 +626,7 @@
 "t": "blok"
 },
 {
-"k": "Oshibori",
+"k": "The <a class=\"ic-l\" href=\"/en/#product\">products</a> suitable for hot service are roll wet towels, folded wet towels and <a class=\"ic-l\" href=\"/en/oshibori-towels/\">Oshibori</a>. Hot service is not recommended for wet wipes. For a more special welcome, 100% cotton Oshibori is a good start; for busy everyday service, roll wet towels.",
 "f": "03-how-to-set-up-hot-towel-service.html",
 "t": "blok"
 },
@@ -726,7 +636,7 @@
 "t": "blok"
 },
 {
-"k": "BM41",
+"k": "The <a class=\"ic-l\" href=\"/en/towel-warmer/\">BM41</a> wet towel warmer takes up little counter space: 45.2×28.5×35 cm. You arrange the packs, unopened, in two stainless steel baskets, and the warmer's thermostat keeps them at about 70–80°C. With a capacity of 60–70 packs, it keeps up even at peak times.",
 "f": "03-how-to-set-up-hot-towel-service.html",
 "t": "blok"
 },
@@ -841,47 +751,22 @@
 "t": "blok"
 },
 {
-"k": "Start your hot towel service",
+"k": "<a class=\"bt1\" href=\"/en/towel-warmer/\">See the BM41 warmer</a><a class=\"bt2\" href=\"/en/#ucretsiz-numune\">Request free samples</a>",
 "f": "03-how-to-set-up-hot-towel-service.html",
 "t": "blok"
+},
+{
+"k": "<b>More from the blog</b><a href=\"/en/blog/wet-wipe-and-wet-towel-sizes/\">A guide to wet wipe and wet towel sizes →</a><a href=\"/en/blog/logo-file-for-custom-wet-wipes/\">How to prepare your logo file for custom-printed wet wipes →</a><a href=\"/en/blog/custom-wet-towels-order-price-lead-time/\">Custom-printed wet towels: minimum order, what affects the price and production time →</a><a href=\"/en/blog/\">All posts →</a>",
+"f": "03-how-to-set-up-hot-towel-service.html",
+"t": "blok"
+},
+{
+"k": "Start your hot towel service",
+"f": "03-how-to-set-up-hot-towel-service.html",
+"t": "metin"
 },
 {
 "k": "Towels, warmer and custom printing from one source.",
-"f": "03-how-to-set-up-hot-towel-service.html",
-"t": "blok"
-},
-{
-"k": "See the BM41 warmer",
-"f": "03-how-to-set-up-hot-towel-service.html",
-"t": "blok"
-},
-{
-"k": "Custom-printed wet towels: minimum order, what affects the price and production time →",
-"f": "03-how-to-set-up-hot-towel-service.html",
-"t": "blok"
-},
-{
-"k": "› How to set up hot towel service in a restaurant",
-"f": "03-how-to-set-up-hot-towel-service.html",
-"t": "metin"
-},
-{
-"k": "The",
-"f": "03-how-to-set-up-hot-towel-service.html",
-"t": "metin"
-},
-{
-"k": "suitable for hot service are roll wet towels, folded wet towels and",
-"f": "03-how-to-set-up-hot-towel-service.html",
-"t": "metin"
-},
-{
-"k": ". Hot service is not recommended for wet wipes. For a more special welcome, 100% cotton Oshibori is a good start; for busy everyday service, roll wet towels.",
-"f": "03-how-to-set-up-hot-towel-service.html",
-"t": "metin"
-},
-{
-"k": "wet towel warmer takes up little counter space: 45.2×28.5×35 cm. You arrange the packs, unopened, in two stainless steel baskets, and the warmer's thermostat keeps them at about 70–80°C. With a capacity of 60–70 packs, it keeps up even at peak times.",
 "f": "03-how-to-set-up-hot-towel-service.html",
 "t": "metin"
 },
@@ -894,6 +779,11 @@
 "k": "BM41 wet towel warmer",
 "f": "03-how-to-set-up-hot-towel-service.html",
 "t": "attr"
+},
+{
+"k": "<a href=\"/en/\">Home</a> › <a href=\"/en/blog/\">Blog</a> › A guide to wet wipe and wet towel sizes",
+"f": "04-wet-wipe-and-wet-towel-sizes.html",
+"t": "blok"
 },
 {
 "k": "Why are the pack size and the unfolded size different?",
@@ -971,42 +861,17 @@
 "t": "blok"
 },
 {
+"k": "Oshibori",
+"f": "04-wet-wipe-and-wet-towel-sizes.html",
+"t": "blok"
+},
+{
+"k": "22.5×24.5 cm",
+"f": "04-wet-wipe-and-wet-towel-sizes.html",
+"t": "blok"
+},
+{
 "k": "100% cotton",
-"f": "04-wet-wipe-and-wet-towel-sizes.html",
-"t": "blok"
-},
-{
-"k": "Pack 17 cm",
-"f": "04-wet-wipe-and-wet-towel-sizes.html",
-"t": "blok"
-},
-{
-"k": "Unfolded 25×30 cm",
-"f": "04-wet-wipe-and-wet-towel-sizes.html",
-"t": "blok"
-},
-{
-"k": "Unfolded 22.5×24.5 cm",
-"f": "04-wet-wipe-and-wet-towel-sizes.html",
-"t": "blok"
-},
-{
-"k": "Pack 14 cm",
-"f": "04-wet-wipe-and-wet-towel-sizes.html",
-"t": "blok"
-},
-{
-"k": "Unfolded 20×25 cm",
-"f": "04-wet-wipe-and-wet-towel-sizes.html",
-"t": "blok"
-},
-{
-"k": "Pack 7×12 cm",
-"f": "04-wet-wipe-and-wet-towel-sizes.html",
-"t": "blok"
-},
-{
-"k": "Unfolded 16×18 cm",
 "f": "04-wet-wipe-and-wet-towel-sizes.html",
 "t": "blok"
 },
@@ -1026,17 +891,17 @@
 "t": "blok"
 },
 {
-"k": "25×25 cm:",
+"k": "<b>25×25 cm:</b> a neat, compact size that is enough for wiping hands. With 500 per carton, a pallet of this size holds 18,000 towels.",
 "f": "04-wet-wipe-and-wet-towel-sizes.html",
 "t": "blok"
 },
 {
-"k": "25×30 cm:",
+"k": "<b>25×30 cm:</b> the most popular size; it comfortably refreshes both hands and face.",
 "f": "04-wet-wipe-and-wet-towel-sizes.html",
 "t": "blok"
 },
 {
-"k": "30×30 and 30×35 cm:",
+"k": "<b>30×30 and 30×35 cm:</b> a larger towel, for businesses that want a more generous welcome after the meal.",
 "f": "04-wet-wipe-and-wet-towel-sizes.html",
 "t": "blok"
 },
@@ -1071,6 +936,11 @@
 "t": "blok"
 },
 {
+"k": "Our wet wipe also comes in a 7×12 cm pack and unfolds to 16×18 cm; it is made from 50 g/m² nonwoven fabric. It is practical for cafés, takeaway and promotions. Note, however, that hot service is not recommended for wet wipes; if you are planning hot towels, choose roll towels, folded towels or <a class=\"ic-l\" href=\"/en/oshibori-towels/\">Oshibori</a>.",
+"f": "04-wet-wipe-and-wet-towel-sizes.html",
+"t": "blok"
+},
+{
 "k": "What size is Oshibori?",
 "f": "04-wet-wipe-and-wet-towel-sizes.html",
 "t": "blok"
@@ -1086,22 +956,22 @@
 "t": "blok"
 },
 {
-"k": "Will you serve them hot?",
+"k": "<b>Will you serve them hot?</b> Roll towels, folded towels and Oshibori can be kept at about 70–80°C in a warmer. Hot service is not recommended for wet wipes.",
 "f": "04-wet-wipe-and-wet-towel-sizes.html",
 "t": "blok"
 },
 {
-"k": "Will guests wipe only their hands, or their face too?",
+"k": "<b>Will guests wipe only their hands, or their face too?</b> For the face, 25×30 cm and above is more comfortable.",
 "f": "04-wet-wipe-and-wet-towel-sizes.html",
 "t": "blok"
 },
 {
-"k": "Will the product go into takeaway orders?",
+"k": "<b>Will the product go into takeaway orders?</b> A wet wipe that fits in a bag or pocket is usually enough.",
 "f": "04-wet-wipe-and-wet-towel-sizes.html",
 "t": "blok"
 },
 {
-"k": "How many packs should fit in the warmer?",
+"k": "<b>How many packs should fit in the warmer?</b> The BM41 warmer holds 60–70 packs at a time.",
 "f": "04-wet-wipe-and-wet-towel-sizes.html",
 "t": "blok"
 },
@@ -1166,69 +1036,64 @@
 "t": "blok"
 },
 {
-"k": "Which size is right for you?",
+"k": "<a class=\"bt1\" href=\"/en/#product\">See the products</a><a class=\"bt2\" href=\"/en/#ucretsiz-numune\">Request free samples</a>",
 "f": "04-wet-wipe-and-wet-towel-sizes.html",
 "t": "blok"
+},
+{
+"k": "<b>More from the blog</b><a href=\"/en/blog/logo-file-for-custom-wet-wipes/\">How to prepare your logo file for custom-printed wet wipes →</a><a href=\"/en/blog/custom-wet-towels-order-price-lead-time/\">Custom-printed wet towels: minimum order, what affects the price and production time →</a><a href=\"/en/blog/what-is-ifra-wet-towel-fragrances/\">What is IFRA? Wet towel fragrances and safety →</a><a href=\"/en/blog/\">All posts →</a>",
+"f": "04-wet-wipe-and-wet-towel-sizes.html",
+"t": "blok"
+},
+{
+"k": "Pack 17 cm",
+"f": "04-wet-wipe-and-wet-towel-sizes.html",
+"t": "metin"
+},
+{
+"k": "Unfolded 25×30 cm",
+"f": "04-wet-wipe-and-wet-towel-sizes.html",
+"t": "metin"
+},
+{
+"k": "Unfolded 22.5×24.5 cm",
+"f": "04-wet-wipe-and-wet-towel-sizes.html",
+"t": "metin"
+},
+{
+"k": "Pack 14 cm",
+"f": "04-wet-wipe-and-wet-towel-sizes.html",
+"t": "metin"
+},
+{
+"k": "Unfolded 20×25 cm",
+"f": "04-wet-wipe-and-wet-towel-sizes.html",
+"t": "metin"
+},
+{
+"k": "Pack 7×12 cm",
+"f": "04-wet-wipe-and-wet-towel-sizes.html",
+"t": "metin"
+},
+{
+"k": "Unfolded 16×18 cm",
+"f": "04-wet-wipe-and-wet-towel-sizes.html",
+"t": "metin"
+},
+{
+"k": "Which size is right for you?",
+"f": "04-wet-wipe-and-wet-towel-sizes.html",
+"t": "metin"
 },
 {
 "k": "Try all four products in your hands with free samples.",
 "f": "04-wet-wipe-and-wet-towel-sizes.html",
+"t": "metin"
+},
+{
+"k": "<a href=\"/en/\">Home</a> › <a href=\"/en/blog/\">Blog</a> › How to prepare your logo file for custom-printed wet wipes",
+"f": "05-logo-file-for-custom-wet-wipes.html",
 "t": "blok"
-},
-{
-"k": "See the products",
-"f": "04-wet-wipe-and-wet-towel-sizes.html",
-"t": "blok"
-},
-{
-"k": "What is IFRA? Wet towel fragrances and safety →",
-"f": "04-wet-wipe-and-wet-towel-sizes.html",
-"t": "blok"
-},
-{
-"k": "› A guide to wet wipe and wet towel sizes",
-"f": "04-wet-wipe-and-wet-towel-sizes.html",
-"t": "metin"
-},
-{
-"k": "a neat, compact size that is enough for wiping hands. With 500 per carton, a pallet of this size holds 18,000 towels.",
-"f": "04-wet-wipe-and-wet-towel-sizes.html",
-"t": "metin"
-},
-{
-"k": "the most popular size; it comfortably refreshes both hands and face.",
-"f": "04-wet-wipe-and-wet-towel-sizes.html",
-"t": "metin"
-},
-{
-"k": "a larger towel, for businesses that want a more generous welcome after the meal.",
-"f": "04-wet-wipe-and-wet-towel-sizes.html",
-"t": "metin"
-},
-{
-"k": "Our wet wipe also comes in a 7×12 cm pack and unfolds to 16×18 cm; it is made from 50 g/m² nonwoven fabric. It is practical for cafés, takeaway and promotions. Note, however, that hot service is not recommended for wet wipes; if you are planning hot towels, choose roll towels, folded towels or",
-"f": "04-wet-wipe-and-wet-towel-sizes.html",
-"t": "metin"
-},
-{
-"k": "Roll towels, folded towels and Oshibori can be kept at about 70–80°C in a warmer. Hot service is not recommended for wet wipes.",
-"f": "04-wet-wipe-and-wet-towel-sizes.html",
-"t": "metin"
-},
-{
-"k": "For the face, 25×30 cm and above is more comfortable.",
-"f": "04-wet-wipe-and-wet-towel-sizes.html",
-"t": "metin"
-},
-{
-"k": "A wet wipe that fits in a bag or pocket is usually enough.",
-"f": "04-wet-wipe-and-wet-towel-sizes.html",
-"t": "metin"
-},
-{
-"k": "The BM41 warmer holds 60–70 packs at a time.",
-"f": "04-wet-wipe-and-wet-towel-sizes.html",
-"t": "metin"
 },
 {
 "k": "What if I do not have a proper logo file?",
@@ -1236,7 +1101,7 @@
 "t": "blok"
 },
 {
-"k": "Design Studio",
+"k": "Any image of your logo will do: a file, a photo or a screenshot. If you cannot upload it in the <a class=\"ic-l\" href=\"/en/#hl-atolye-uygulama\">Design Studio</a>, send it on WhatsApp and we will upload it for you. Our graphic design team places your logo on the pack and prepares the design free of charge within 2 hours.",
 "f": "05-logo-file-for-custom-wet-wipes.html",
 "t": "blok"
 },
@@ -1391,17 +1256,17 @@
 "t": "blok"
 },
 {
-"k": "Printing plate:",
+"k": "<b>Printing plate:</b> a printing plate is made for your design. The plate is made once; there is no plate charge on repeat orders with the same design.",
 "f": "05-logo-file-for-custom-wet-wipes.html",
 "t": "blok"
 },
 {
-"k": "Flexo printing:",
+"k": "<b>Flexo printing:</b> your packaging is printed on our own flexographic printing line.",
 "f": "05-logo-file-for-custom-wet-wipes.html",
 "t": "blok"
 },
 {
-"k": "Lamination:",
+"k": "<b>Lamination:</b> coloured packs receive a matte or gloss protective laminate.",
 "f": "05-logo-file-for-custom-wet-wipes.html",
 "t": "blok"
 },
@@ -1471,54 +1336,29 @@
 "t": "blok"
 },
 {
-"k": "Send your logo, we will do the design",
+"k": "<a class=\"bt1\" href=\"/en/#hl-atolye-uygulama\">Go to the Design Studio</a><a class=\"bt2\" href=\"/en/#ucretsiz-numune\">Request free samples</a>",
 "f": "05-logo-file-for-custom-wet-wipes.html",
 "t": "blok"
+},
+{
+"k": "<b>More from the blog</b><a href=\"/en/blog/custom-wet-towels-order-price-lead-time/\">Custom-printed wet towels: minimum order, what affects the price and production time →</a><a href=\"/en/blog/what-is-ifra-wet-towel-fragrances/\">What is IFRA? Wet towel fragrances and safety →</a><a href=\"/en/blog/choosing-wet-towels-for-hotels-restaurants/\">How to choose the right wet towel for hotels and restaurants →</a><a href=\"/en/blog/\">All posts →</a>",
+"f": "05-logo-file-for-custom-wet-wipes.html",
+"t": "blok"
+},
+{
+"k": "Send your logo, we will do the design",
+"f": "05-logo-file-for-custom-wet-wipes.html",
+"t": "metin"
 },
 {
 "k": "Free package design within 2 hours in the Design Studio.",
 "f": "05-logo-file-for-custom-wet-wipes.html",
+"t": "metin"
+},
+{
+"k": "<a href=\"/en/\">Home</a> › <a href=\"/en/blog/\">Blog</a> › Custom-printed wet towels: minimum order, what affects the price and production time",
+"f": "06-custom-wet-towels-order-price-lead-time.html",
 "t": "blok"
-},
-{
-"k": "Go to the Design Studio",
-"f": "05-logo-file-for-custom-wet-wipes.html",
-"t": "blok"
-},
-{
-"k": "How to choose the right wet towel for hotels and restaurants →",
-"f": "05-logo-file-for-custom-wet-wipes.html",
-"t": "blok"
-},
-{
-"k": "› How to prepare your logo file for custom-printed wet wipes",
-"f": "05-logo-file-for-custom-wet-wipes.html",
-"t": "metin"
-},
-{
-"k": "Any image of your logo will do: a file, a photo or a screenshot. If you cannot upload it in the",
-"f": "05-logo-file-for-custom-wet-wipes.html",
-"t": "metin"
-},
-{
-"k": ", send it on WhatsApp and we will upload it for you. Our graphic design team places your logo on the pack and prepares the design free of charge within 2 hours.",
-"f": "05-logo-file-for-custom-wet-wipes.html",
-"t": "metin"
-},
-{
-"k": "a printing plate is made for your design. The plate is made once; there is no plate charge on repeat orders with the same design.",
-"f": "05-logo-file-for-custom-wet-wipes.html",
-"t": "metin"
-},
-{
-"k": "your packaging is printed on our own flexographic printing line.",
-"f": "05-logo-file-for-custom-wet-wipes.html",
-"t": "metin"
-},
-{
-"k": "coloured packs receive a matte or gloss protective laminate.",
-"f": "05-logo-file-for-custom-wet-wipes.html",
-"t": "metin"
 },
 {
 "k": "What is the minimum order?",
@@ -1556,6 +1396,11 @@
 "t": "blok"
 },
 {
+"k": "Do you need a mix? Different <a class=\"ic-l\" href=\"/en/#product\">products</a> can be combined on one pallet; plain products also have a minimum of 1 pallet. Plain products have a fixed fragrance: Flambeau in roll and folded towels, Green Tea in wet wipes and <a class=\"ic-l\" href=\"/en/oshibori-towels/\">Oshibori</a>.",
+"f": "06-custom-wet-towels-order-price-lead-time.html",
+"t": "blok"
+},
+{
 "k": "How many do I need per month?",
 "f": "06-custom-wet-towels-order-price-lead-time.html",
 "t": "blok"
@@ -1586,22 +1431,42 @@
 "t": "blok"
 },
 {
-"k": "Product type:",
+"k": "<b>Product type:</b> roll wet towels, folded towels, wet wipes and Oshibori differ in material and size. Oshibori is 100% cotton; the others are nonwoven fabric.",
 "f": "06-custom-wet-towels-order-price-lead-time.html",
 "t": "blok"
 },
 {
-"k": "Quantity:",
+"k": "<b>Size:</b> roll towels come in four sizes from 25×25 to 30×35 cm; the larger the towel, the more fabric it uses.",
 "f": "06-custom-wet-towels-order-price-lead-time.html",
 "t": "blok"
 },
 {
-"k": "Background and printing:",
+"k": "<b>Quantity:</b> our unit price does not change with quantity. Whether you order more or less, the price per towel is the same; the total simply rises in proportion to the quantity.",
+"f": "06-custom-wet-towels-order-price-lead-time.html",
+"t": "blok"
+},
+{
+"k": "<b>Background and printing:</b> the choice between a white and a coloured pack; coloured packs receive a protective laminate. The number of print colours generally affects the price as well.",
+"f": "06-custom-wet-towels-order-price-lead-time.html",
+"t": "blok"
+},
+{
+"k": "<b>Printing plate:</b> the plate is made once, with the first order; there is no plate charge on repeat orders with the same design. Plain products have no plate charge.",
+"f": "06-custom-wet-towels-order-price-lead-time.html",
+"t": "blok"
+},
+{
+"k": "<b>Fragrance:</b> you choose from four standard fragrances. From a minimum of 2 pallets, a custom fragrance can be created for your brand (for Oshibori, from 1 pallet).",
 "f": "06-custom-wet-towels-order-price-lead-time.html",
 "t": "blok"
 },
 {
 "k": "How do I get a price?",
+"f": "06-custom-wet-towels-order-price-lead-time.html",
+"t": "blok"
+},
+{
+"k": "In the <a class=\"ic-l\" href=\"/en/#hl-atolye-uygulama\">Design Studio</a>, choose your product and quantity and upload your logo; we will send you your package design and a quote within 2 hours. No sign-up is needed and the quote is not binding. You can try different products and sizes to find the option that best fits your budget.",
 "f": "06-custom-wet-towels-order-price-lead-time.html",
 "t": "blok"
 },
@@ -1616,22 +1481,27 @@
 "t": "blok"
 },
 {
-"k": "Fabric weight (g/m²):",
+"k": "<b>Fabric weight (g/m²):</b> our roll and folded towels are 60 g/m².",
 "f": "06-custom-wet-towels-order-price-lead-time.html",
 "t": "blok"
 },
 {
-"k": "Inner and outer size:",
+"k": "<b>Inner and outer size:</b> is the size in the quote the unfolded towel or the pack?",
 "f": "06-custom-wet-towels-order-price-lead-time.html",
 "t": "blok"
 },
 {
-"k": "Shipping and taxes:",
+"k": "<b>Printing plate:</b> is the plate cost included in the price, and is it charged again on repeat orders?",
 "f": "06-custom-wet-towels-order-price-lead-time.html",
 "t": "blok"
 },
 {
-"k": "Fragrance and features:",
+"k": "<b>Shipping and taxes:</b> are they included in the price or added separately?",
+"f": "06-custom-wet-towels-order-price-lead-time.html",
+"t": "blok"
+},
+{
+"k": "<b>Fragrance and features:</b> confirm in writing, in the quote, anything you cannot tell from a photo.",
 "f": "06-custom-wet-towels-order-price-lead-time.html",
 "t": "blok"
 },
@@ -1656,32 +1526,32 @@
 "t": "blok"
 },
 {
-"k": "1. Quote:",
+"k": "<b>1. Quote:</b> choose your product and quantity in the Design Studio and tell us where to deliver.",
 "f": "06-custom-wet-towels-order-price-lead-time.html",
 "t": "blok"
 },
 {
-"k": "2. Logo:",
+"k": "<b>2. Logo:</b> upload your logo or send it on WhatsApp; any image of your logo will do.",
 "f": "06-custom-wet-towels-order-price-lead-time.html",
 "t": "blok"
 },
 {
-"k": "3. Design:",
+"k": "<b>3. Design:</b> your package design is prepared free of charge within 2 hours; changes are free until approval.",
 "f": "06-custom-wet-towels-order-price-lead-time.html",
 "t": "blok"
 },
 {
-"k": "4. Approval:",
+"k": "<b>4. Approval:</b> production starts once you approve the design.",
 "f": "06-custom-wet-towels-order-price-lead-time.html",
 "t": "blok"
 },
 {
-"k": "5. Production:",
+"k": "<b>5. Production:</b> the printing plate, flexo printing and, if needed, lamination are done in our own facility.",
 "f": "06-custom-wet-towels-order-price-lead-time.html",
 "t": "blok"
 },
 {
-"k": "6. Delivery:",
+"k": "<b>6. Delivery:</b> about 25 days after approval your products are on their way (plus shipping time); a commercial invoice is issued.",
 "f": "06-custom-wet-towels-order-price-lead-time.html",
 "t": "blok"
 },
@@ -1751,127 +1621,22 @@
 "t": "blok"
 },
 {
+"k": "<a class=\"bt1\" href=\"/en/#hl-atolye-uygulama\">Get a quote</a><a class=\"bt2\" href=\"/en/#ucretsiz-numune\">Request free samples</a>",
+"f": "06-custom-wet-towels-order-price-lead-time.html",
+"t": "blok"
+},
+{
+"k": "<b>More from the blog</b><a href=\"/en/blog/what-is-ifra-wet-towel-fragrances/\">What is IFRA? Wet towel fragrances and safety →</a><a href=\"/en/blog/choosing-wet-towels-for-hotels-restaurants/\">How to choose the right wet towel for hotels and restaurants →</a><a href=\"/en/blog/scented-wet-towels-vs-cologne-wipes/\">Scented wet towels or cologne wipes? →</a><a href=\"/en/blog/\">All posts →</a>",
+"f": "06-custom-wet-towels-order-price-lead-time.html",
+"t": "blok"
+},
+{
+"k": "Get a quote with your logo",
+"f": "06-custom-wet-towels-order-price-lead-time.html",
+"t": "metin"
+},
+{
 "k": "Choose the quantity, size and fragrance; your package design and quote are ready within 2 hours.",
-"f": "06-custom-wet-towels-order-price-lead-time.html",
-"t": "blok"
-},
-{
-"k": "Get a quote",
-"f": "06-custom-wet-towels-order-price-lead-time.html",
-"t": "blok"
-},
-{
-"k": "Scented wet towels or cologne wipes? →",
-"f": "06-custom-wet-towels-order-price-lead-time.html",
-"t": "blok"
-},
-{
-"k": "› Custom-printed wet towels: minimum order, what affects the price and production time",
-"f": "06-custom-wet-towels-order-price-lead-time.html",
-"t": "metin"
-},
-{
-"k": "Do you need a mix? Different",
-"f": "06-custom-wet-towels-order-price-lead-time.html",
-"t": "metin"
-},
-{
-"k": "can be combined on one pallet; plain products also have a minimum of 1 pallet. Plain products have a fixed fragrance: Flambeau in roll and folded towels, Green Tea in wet wipes and",
-"f": "06-custom-wet-towels-order-price-lead-time.html",
-"t": "metin"
-},
-{
-"k": "roll wet towels, folded towels, wet wipes and Oshibori differ in material and size. Oshibori is 100% cotton; the others are nonwoven fabric.",
-"f": "06-custom-wet-towels-order-price-lead-time.html",
-"t": "metin"
-},
-{
-"k": "roll towels come in four sizes from 25×25 to 30×35 cm; the larger the towel, the more fabric it uses.",
-"f": "06-custom-wet-towels-order-price-lead-time.html",
-"t": "metin"
-},
-{
-"k": "our unit price does not change with quantity. Whether you order more or less, the price per towel is the same; the total simply rises in proportion to the quantity.",
-"f": "06-custom-wet-towels-order-price-lead-time.html",
-"t": "metin"
-},
-{
-"k": "the choice between a white and a coloured pack; coloured packs receive a protective laminate. The number of print colours generally affects the price as well.",
-"f": "06-custom-wet-towels-order-price-lead-time.html",
-"t": "metin"
-},
-{
-"k": "the plate is made once, with the first order; there is no plate charge on repeat orders with the same design. Plain products have no plate charge.",
-"f": "06-custom-wet-towels-order-price-lead-time.html",
-"t": "metin"
-},
-{
-"k": "you choose from four standard fragrances. From a minimum of 2 pallets, a custom fragrance can be created for your brand (for Oshibori, from 1 pallet).",
-"f": "06-custom-wet-towels-order-price-lead-time.html",
-"t": "metin"
-},
-{
-"k": "In the",
-"f": "06-custom-wet-towels-order-price-lead-time.html",
-"t": "metin"
-},
-{
-"k": ", choose your product and quantity and upload your logo; we will send you your package design and a quote within 2 hours. No sign-up is needed and the quote is not binding. You can try different products and sizes to find the option that best fits your budget.",
-"f": "06-custom-wet-towels-order-price-lead-time.html",
-"t": "metin"
-},
-{
-"k": "our roll and folded towels are 60 g/m².",
-"f": "06-custom-wet-towels-order-price-lead-time.html",
-"t": "metin"
-},
-{
-"k": "is the size in the quote the unfolded towel or the pack?",
-"f": "06-custom-wet-towels-order-price-lead-time.html",
-"t": "metin"
-},
-{
-"k": "is the plate cost included in the price, and is it charged again on repeat orders?",
-"f": "06-custom-wet-towels-order-price-lead-time.html",
-"t": "metin"
-},
-{
-"k": "are they included in the price or added separately?",
-"f": "06-custom-wet-towels-order-price-lead-time.html",
-"t": "metin"
-},
-{
-"k": "confirm in writing, in the quote, anything you cannot tell from a photo.",
-"f": "06-custom-wet-towels-order-price-lead-time.html",
-"t": "metin"
-},
-{
-"k": "choose your product and quantity in the Design Studio and tell us where to deliver.",
-"f": "06-custom-wet-towels-order-price-lead-time.html",
-"t": "metin"
-},
-{
-"k": "upload your logo or send it on WhatsApp; any image of your logo will do.",
-"f": "06-custom-wet-towels-order-price-lead-time.html",
-"t": "metin"
-},
-{
-"k": "your package design is prepared free of charge within 2 hours; changes are free until approval.",
-"f": "06-custom-wet-towels-order-price-lead-time.html",
-"t": "metin"
-},
-{
-"k": "production starts once you approve the design.",
-"f": "06-custom-wet-towels-order-price-lead-time.html",
-"t": "metin"
-},
-{
-"k": "the printing plate, flexo printing and, if needed, lamination are done in our own facility.",
-"f": "06-custom-wet-towels-order-price-lead-time.html",
-"t": "metin"
-},
-{
-"k": "about 25 days after approval your products are on their way (plus shipping time); a commercial invoice is issued.",
 "f": "06-custom-wet-towels-order-price-lead-time.html",
 "t": "metin"
 },
@@ -1879,6 +1644,16 @@
 "k": "Custom-printed roll wet towel packs",
 "f": "06-custom-wet-towels-order-price-lead-time.html",
 "t": "attr"
+},
+{
+"k": "<a href=\"/en/\">Home</a> › <a href=\"/en/blog/\">Blog</a> › What is IFRA? Wet towel fragrances and safety",
+"f": "07-what-is-ifra-wet-towel-fragrances.html",
+"t": "blok"
+},
+{
+"k": "<span>Explainer</span>Reading time: 4 minutes",
+"f": "07-what-is-ifra-wet-towel-fragrances.html",
+"t": "blok"
 },
 {
 "k": "What is IFRA?",
@@ -1906,17 +1681,17 @@
 "t": "blok"
 },
 {
-"k": "Prohibited:",
+"k": "<b>Prohibited:</b> the ingredient is not used in fragrances at all.",
 "f": "07-what-is-ifra-wet-towel-fragrances.html",
 "t": "blok"
 },
 {
-"k": "Restricted:",
+"k": "<b>Restricted:</b> the ingredient may only be used up to a certain amount.",
 "f": "07-what-is-ifra-wet-towel-fragrances.html",
 "t": "blok"
 },
 {
-"k": "Specified:",
+"k": "<b>Specified:</b> the ingredient may only be used when certain conditions are met.",
 "f": "07-what-is-ifra-wet-towel-fragrances.html",
 "t": "blok"
 },
@@ -1946,12 +1721,7 @@
 "t": "blok"
 },
 {
-"k": "Most popular",
-"f": "07-what-is-ifra-wet-towel-fragrances.html",
-"t": "blok"
-},
-{
-"k": "Floral",
+"k": "On all our custom-printed <a class=\"ic-l\" href=\"/en/#product\">products</a>, you can choose from four fragrances. Our fragrances are IFRA compliant.",
 "f": "07-what-is-ifra-wet-towel-fragrances.html",
 "t": "blok"
 },
@@ -1962,11 +1732,6 @@
 },
 {
 "k": "A soft, elegant freshness.",
-"f": "07-what-is-ifra-wet-towel-fragrances.html",
-"t": "blok"
-},
-{
-"k": "Citrus",
 "f": "07-what-is-ifra-wet-towel-fragrances.html",
 "t": "blok"
 },
@@ -1991,22 +1756,17 @@
 "t": "blok"
 },
 {
-"k": "Oshibori favourite",
-"f": "07-what-is-ifra-wet-towel-fragrances.html",
-"t": "blok"
-},
-{
-"k": "Fresh",
-"f": "07-what-is-ifra-wet-towel-fragrances.html",
-"t": "blok"
-},
-{
 "k": "Green Tea",
 "f": "07-what-is-ifra-wet-towel-fragrances.html",
 "t": "blok"
 },
 {
 "k": "Clean, calm and light.",
+"f": "07-what-is-ifra-wet-towel-fragrances.html",
+"t": "blok"
+},
+{
+"k": "Plain products have a fixed fragrance: Flambeau in roll and folded towels, Green Tea in wet wipes and <a class=\"ic-l\" href=\"/en/oshibori-towels/\">Oshibori</a>. Cologne versions are also available on request. We can also create a custom fragrance for your brand from a minimum of 2 pallets (1 pallet for Oshibori).",
 "f": "07-what-is-ifra-wet-towel-fragrances.html",
 "t": "blok"
 },
@@ -2026,27 +1786,22 @@
 "t": "blok"
 },
 {
-"k": "Think about the atmosphere of your venue:",
+"k": "<b>Think about the atmosphere of your venue:</b> citrus can suit a seaside restaurant, while Green Tea can be a good match for a calm spa or an Asian restaurant.",
 "f": "07-what-is-ifra-wet-towel-fragrances.html",
 "t": "blok"
 },
 {
-"k": "Do not compete with the food:",
+"k": "<b>Do not compete with the food:</b> towels are usually used before or after the meal; a light fragrance will not overwhelm guests.",
 "f": "07-what-is-ifra-wet-towel-fragrances.html",
 "t": "blok"
 },
 {
-"k": "Remember guests with sensitive skin:",
+"k": "<b>Remember guests with sensitive skin:</b> according to a dermatologist, high levels of alcohol and perfume can irritate the skin. Trying the fragrance with <a class=\"ic-l\" href=\"/en/#ucretsiz-numune\">samples</a> before choosing is a good idea.",
 "f": "07-what-is-ifra-wet-towel-fragrances.html",
 "t": "blok"
 },
 {
-"k": "samples",
-"f": "07-what-is-ifra-wet-towel-fragrances.html",
-"t": "blok"
-},
-{
-"k": "Ask for written confirmation:",
+"k": "<b>Ask for written confirmation:</b> fragrance and ingredient details cannot be judged from a photo; ask your supplier for documents and written details in the quote.",
 "f": "07-what-is-ifra-wet-towel-fragrances.html",
 "t": "blok"
 },
@@ -2156,82 +1911,42 @@
 "t": "blok"
 },
 {
-"k": "Try the fragrances with samples",
+"k": "<b>More from the blog</b><a href=\"/en/blog/choosing-wet-towels-for-hotels-restaurants/\">How to choose the right wet towel for hotels and restaurants →</a><a href=\"/en/blog/scented-wet-towels-vs-cologne-wipes/\">Scented wet towels or cologne wipes? →</a><a href=\"/en/blog/hot-towel-or-cold-towel/\">Hot towel or cold towel? A welcome for every season →</a><a href=\"/en/blog/\">All posts →</a>",
 "f": "07-what-is-ifra-wet-towel-fragrances.html",
 "t": "blok"
+},
+{
+"k": "Most popular",
+"f": "07-what-is-ifra-wet-towel-fragrances.html",
+"t": "metin"
+},
+{
+"k": "Floral",
+"f": "07-what-is-ifra-wet-towel-fragrances.html",
+"t": "metin"
+},
+{
+"k": "Citrus",
+"f": "07-what-is-ifra-wet-towel-fragrances.html",
+"t": "metin"
+},
+{
+"k": "Oshibori favourite",
+"f": "07-what-is-ifra-wet-towel-fragrances.html",
+"t": "metin"
+},
+{
+"k": "Fresh",
+"f": "07-what-is-ifra-wet-towel-fragrances.html",
+"t": "metin"
+},
+{
+"k": "Try the fragrances with samples",
+"f": "07-what-is-ifra-wet-towel-fragrances.html",
+"t": "metin"
 },
 {
 "k": "All four fragrances are IFRA compliant.",
-"f": "07-what-is-ifra-wet-towel-fragrances.html",
-"t": "blok"
-},
-{
-"k": "Hot towel or cold towel? A welcome for every season →",
-"f": "07-what-is-ifra-wet-towel-fragrances.html",
-"t": "blok"
-},
-{
-"k": "› What is IFRA? Wet towel fragrances and safety",
-"f": "07-what-is-ifra-wet-towel-fragrances.html",
-"t": "metin"
-},
-{
-"k": "the ingredient is not used in fragrances at all.",
-"f": "07-what-is-ifra-wet-towel-fragrances.html",
-"t": "metin"
-},
-{
-"k": "the ingredient may only be used up to a certain amount.",
-"f": "07-what-is-ifra-wet-towel-fragrances.html",
-"t": "metin"
-},
-{
-"k": "the ingredient may only be used when certain conditions are met.",
-"f": "07-what-is-ifra-wet-towel-fragrances.html",
-"t": "metin"
-},
-{
-"k": "On all our custom-printed",
-"f": "07-what-is-ifra-wet-towel-fragrances.html",
-"t": "metin"
-},
-{
-"k": ", you can choose from four fragrances. Our fragrances are IFRA compliant.",
-"f": "07-what-is-ifra-wet-towel-fragrances.html",
-"t": "metin"
-},
-{
-"k": "Plain products have a fixed fragrance: Flambeau in roll and folded towels, Green Tea in wet wipes and",
-"f": "07-what-is-ifra-wet-towel-fragrances.html",
-"t": "metin"
-},
-{
-"k": ". Cologne versions are also available on request. We can also create a custom fragrance for your brand from a minimum of 2 pallets (1 pallet for Oshibori).",
-"f": "07-what-is-ifra-wet-towel-fragrances.html",
-"t": "metin"
-},
-{
-"k": "citrus can suit a seaside restaurant, while Green Tea can be a good match for a calm spa or an Asian restaurant.",
-"f": "07-what-is-ifra-wet-towel-fragrances.html",
-"t": "metin"
-},
-{
-"k": "towels are usually used before or after the meal; a light fragrance will not overwhelm guests.",
-"f": "07-what-is-ifra-wet-towel-fragrances.html",
-"t": "metin"
-},
-{
-"k": "according to a dermatologist, high levels of alcohol and perfume can irritate the skin. Trying the fragrance with",
-"f": "07-what-is-ifra-wet-towel-fragrances.html",
-"t": "metin"
-},
-{
-"k": "before choosing is a good idea.",
-"f": "07-what-is-ifra-wet-towel-fragrances.html",
-"t": "metin"
-},
-{
-"k": "fragrance and ingredient details cannot be judged from a photo; ask your supplier for documents and written details in the quote.",
 "f": "07-what-is-ifra-wet-towel-fragrances.html",
 "t": "metin"
 },
@@ -2256,12 +1971,22 @@
 "t": "attr"
 },
 {
+"k": "<a href=\"/en/\">Home</a> › <a href=\"/en/blog/\">Blog</a> › How to choose the right wet towel for hotels and restaurants",
+"f": "08-choosing-wet-towels-for-hotels-restaurants.html",
+"t": "blok"
+},
+{
 "k": "1. When and how will you serve the towel?",
 "f": "08-choosing-wet-towels-for-hotels-restaurants.html",
 "t": "blok"
 },
 {
 "k": "The first question is the moment of service. When guests sit down, after the meal, or at the welcome in the lobby? Will you serve it hot, cold, or will guests open the pack themselves at the table?",
+"f": "08-choosing-wet-towels-for-hotels-restaurants.html",
+"t": "blok"
+},
+{
+"k": "Roll wet towels, folded towels and <a class=\"ic-l\" href=\"/en/oshibori-towels/\">Oshibori</a> can be served hot or cold: they wait at about 70–80°C in a <a class=\"ic-l\" href=\"/en/towel-warmer/\">warmer</a>, or at +4°C in the fridge. Hot service is not recommended for wet wipes; they are used at room temperature, at the table or in takeaway orders.",
 "f": "08-choosing-wet-towels-for-hotels-restaurants.html",
 "t": "blok"
 },
@@ -2406,7 +2131,7 @@
 "t": "blok"
 },
 {
-"k": "design",
+"k": "Guests use an average of 3 towels per visit; for takeaway, 2 wet wipes per order is about right. To work out your monthly needs, multiply your daily guests by 3, then by the number of days and branches. For example, for a business with 4 branches serving 100 guests a day, that comes to 100 × 3 × 30 × 4 = 36,000 towels a month. Since packed towels stay as moist as day one for 2 years, it is easy to keep several months' stock. For custom-printed orders, production takes about 25 days after <a class=\"ic-l\" href=\"/en/#hl-atolye-uygulama\">design</a> approval, plus shipping time; ordering before the season starts makes life easier.",
 "f": "08-choosing-wet-towels-for-hotels-restaurants.html",
 "t": "blok"
 },
@@ -2416,7 +2141,7 @@
 "t": "blok"
 },
 {
-"k": "free samples",
+"k": "The thickness of the fabric, the strength of the fragrance and the moisture of the towel cannot be judged from a photo. Confirm these details in writing in the quote and try the product in your hands before you decide. Your <a class=\"ic-l\" href=\"/en/#ucretsiz-numune\">free samples</a> are shipped by the next business day; shipping is paid by the customer.",
 "f": "08-choosing-wet-towels-for-hotels-restaurants.html",
 "t": "blok"
 },
@@ -2481,57 +2206,17 @@
 "t": "blok"
 },
 {
-"k": "Let us choose the right towel for your business together",
+"k": "<b>More from the blog</b><a href=\"/en/blog/scented-wet-towels-vs-cologne-wipes/\">Scented wet towels or cologne wipes? →</a><a href=\"/en/blog/hot-towel-or-cold-towel/\">Hot towel or cold towel? A welcome for every season →</a><a href=\"/en/blog/wet-towel-quote-checklist/\">What to send when you ask for a quote: a short checklist →</a><a href=\"/en/blog/\">All posts →</a>",
 "f": "08-choosing-wet-towels-for-hotels-restaurants.html",
 "t": "blok"
+},
+{
+"k": "Let us choose the right towel for your business together",
+"f": "08-choosing-wet-towels-for-hotels-restaurants.html",
+"t": "metin"
 },
 {
 "k": "Oshibori, roll towels, folded towels and the warmer from one source.",
-"f": "08-choosing-wet-towels-for-hotels-restaurants.html",
-"t": "blok"
-},
-{
-"k": "What to send when you ask for a quote: a short checklist →",
-"f": "08-choosing-wet-towels-for-hotels-restaurants.html",
-"t": "blok"
-},
-{
-"k": "› How to choose the right wet towel for hotels and restaurants",
-"f": "08-choosing-wet-towels-for-hotels-restaurants.html",
-"t": "metin"
-},
-{
-"k": "Roll wet towels, folded towels and",
-"f": "08-choosing-wet-towels-for-hotels-restaurants.html",
-"t": "metin"
-},
-{
-"k": "can be served hot or cold: they wait at about 70–80°C in a",
-"f": "08-choosing-wet-towels-for-hotels-restaurants.html",
-"t": "metin"
-},
-{
-"k": ", or at +4°C in the fridge. Hot service is not recommended for wet wipes; they are used at room temperature, at the table or in takeaway orders.",
-"f": "08-choosing-wet-towels-for-hotels-restaurants.html",
-"t": "metin"
-},
-{
-"k": "Guests use an average of 3 towels per visit; for takeaway, 2 wet wipes per order is about right. To work out your monthly needs, multiply your daily guests by 3, then by the number of days and branches. For example, for a business with 4 branches serving 100 guests a day, that comes to 100 × 3 × 30 × 4 = 36,000 towels a month. Since packed towels stay as moist as day one for 2 years, it is easy to keep several months' stock. For custom-printed orders, production takes about 25 days after",
-"f": "08-choosing-wet-towels-for-hotels-restaurants.html",
-"t": "metin"
-},
-{
-"k": "approval, plus shipping time; ordering before the season starts makes life easier.",
-"f": "08-choosing-wet-towels-for-hotels-restaurants.html",
-"t": "metin"
-},
-{
-"k": "The thickness of the fabric, the strength of the fragrance and the moisture of the towel cannot be judged from a photo. Confirm these details in writing in the quote and try the product in your hands before you decide. Your",
-"f": "08-choosing-wet-towels-for-hotels-restaurants.html",
-"t": "metin"
-},
-{
-"k": "are shipped by the next business day; shipping is paid by the customer.",
 "f": "08-choosing-wet-towels-for-hotels-restaurants.html",
 "t": "metin"
 },
@@ -2541,7 +2226,27 @@
 "t": "attr"
 },
 {
+"k": "<a href=\"/en/\">Home</a> › <a href=\"/en/blog/\">Blog</a> › Scented wet towels or cologne wipes?",
+"f": "09-scented-wet-towels-vs-cologne-wipes.html",
+"t": "blok"
+},
+{
+"k": "<span>Comparison</span>Reading time: 3 minutes",
+"f": "09-scented-wet-towels-vs-cologne-wipes.html",
+"t": "blok"
+},
+{
 "k": "What is a scented wet towel?",
+"f": "09-scented-wet-towels-vs-cologne-wipes.html",
+"t": "blok"
+},
+{
+"k": "A scented wet towel is a moist towel with a light fragrance added. Guests can comfortably wipe their hands and face, and a light fragrance stays behind. Our <a class=\"ic-l\" href=\"/en/#product\">products</a> come in four fragrances: Flambeau flower, Lemon, Bodrum Mandarin and Green Tea; all are IFRA compliant.",
+"f": "09-scented-wet-towels-vs-cologne-wipes.html",
+"t": "blok"
+},
+{
+"k": "Scented wet towels come in different sizes: from a 16×18 cm wet wipe to a 30×35 cm roll towel or 100% cotton <a class=\"ic-l\" href=\"/en/oshibori-towels/\">Oshibori</a>. Roll towels, folded towels and Oshibori can be served hot at about 70–80°C from a warmer, or cold from the fridge.",
 "f": "09-scented-wet-towels-vs-cologne-wipes.html",
 "t": "blok"
 },
@@ -2656,6 +2361,11 @@
 "t": "blok"
 },
 {
+"k": "Think about sensitive skin too: according to a dermatologist, high levels of alcohol and perfume can irritate the skin. The easiest way to decide is to try scented wet towels with <a class=\"ic-l\" href=\"/en/#ucretsiz-numune\">free samples</a>.",
+"f": "09-scented-wet-towels-vs-cologne-wipes.html",
+"t": "blok"
+},
+{
 "k": "For those who love the scent of cologne",
 "f": "09-scented-wet-towels-vs-cologne-wipes.html",
 "t": "blok"
@@ -2711,54 +2421,24 @@
 "t": "blok"
 },
 {
-"k": "Try scented wet towels",
+"k": "<b>More from the blog</b><a href=\"/en/blog/hot-towel-or-cold-towel/\">Hot towel or cold towel? A welcome for every season →</a><a href=\"/en/blog/wet-towel-quote-checklist/\">What to send when you ask for a quote: a short checklist →</a><a href=\"/en/blog/how-many-wet-towels-per-month/\">How many wet towels does your restaurant need per month? →</a><a href=\"/en/blog/\">All posts →</a>",
 "f": "09-scented-wet-towels-vs-cologne-wipes.html",
 "t": "blok"
+},
+{
+"k": "Try scented wet towels",
+"f": "09-scented-wet-towels-vs-cologne-wipes.html",
+"t": "metin"
 },
 {
 "k": "Four fragrance options, IFRA compliant.",
 "f": "09-scented-wet-towels-vs-cologne-wipes.html",
+"t": "metin"
+},
+{
+"k": "<a href=\"/en/\">Home</a> › <a href=\"/en/blog/\">Blog</a> › Hot towel or cold towel? A welcome for every season",
+"f": "10-hot-towel-or-cold-towel.html",
 "t": "blok"
-},
-{
-"k": "How many wet towels does your restaurant need per month? →",
-"f": "09-scented-wet-towels-vs-cologne-wipes.html",
-"t": "blok"
-},
-{
-"k": "› Scented wet towels or cologne wipes?",
-"f": "09-scented-wet-towels-vs-cologne-wipes.html",
-"t": "metin"
-},
-{
-"k": "Reading time: 3 minutes",
-"f": "09-scented-wet-towels-vs-cologne-wipes.html",
-"t": "metin"
-},
-{
-"k": "A scented wet towel is a moist towel with a light fragrance added. Guests can comfortably wipe their hands and face, and a light fragrance stays behind. Our",
-"f": "09-scented-wet-towels-vs-cologne-wipes.html",
-"t": "metin"
-},
-{
-"k": "come in four fragrances: Flambeau flower, Lemon, Bodrum Mandarin and Green Tea; all are IFRA compliant.",
-"f": "09-scented-wet-towels-vs-cologne-wipes.html",
-"t": "metin"
-},
-{
-"k": "Scented wet towels come in different sizes: from a 16×18 cm wet wipe to a 30×35 cm roll towel or 100% cotton",
-"f": "09-scented-wet-towels-vs-cologne-wipes.html",
-"t": "metin"
-},
-{
-"k": ". Roll towels, folded towels and Oshibori can be served hot at about 70–80°C from a warmer, or cold from the fridge.",
-"f": "09-scented-wet-towels-vs-cologne-wipes.html",
-"t": "metin"
-},
-{
-"k": "Think about sensitive skin too: according to a dermatologist, high levels of alcohol and perfume can irritate the skin. The easiest way to decide is to try scented wet towels with",
-"f": "09-scented-wet-towels-vs-cologne-wipes.html",
-"t": "metin"
 },
 {
 "k": "Where does this tradition come from?",
@@ -2787,6 +2467,11 @@
 },
 {
 "k": "Some restaurants bring towels not just once but again at certain points in the menu. For example, a hot towel at the welcome, then another fresh towel before dessert or with coffee. This small repetition adds a thoughtful rhythm to your service.",
+"f": "10-hot-towel-or-cold-towel.html",
+"t": "blok"
+},
+{
+"k": "For hot service, our <a class=\"ic-l\" href=\"/en/#product\">products</a> stay hot at about 70–80°C in a warmer, still in their packs and controlled by a thermostat. The <a class=\"ic-l\" href=\"/en/towel-warmer/\">BM41</a> warmer holds 60–70 packs at a time. No warmer? The packs heat up in a microwave in about 10 seconds.",
 "f": "10-hot-towel-or-cold-towel.html",
 "t": "blok"
 },
@@ -2871,17 +2556,22 @@
 "t": "blok"
 },
 {
-"k": "Roll wet towel:",
+"k": "<b>Roll wet towel:</b> 60 g/m² nonwoven fabric, from 25×25 to 30×35 cm; hot or cold.",
 "f": "10-hot-towel-or-cold-towel.html",
 "t": "blok"
 },
 {
-"k": "Folded wet towel:",
+"k": "<b>Folded wet towel:</b> 20×25 cm, same fabric as the roll towel; hot or cold.",
 "f": "10-hot-towel-or-cold-towel.html",
 "t": "blok"
 },
 {
-"k": "Wet wipe:",
+"k": "<b><a class=\"ic-l\" href=\"/en/oshibori-towels/\">Oshibori</a>:</b> 22.5×24.5 cm, 100% cotton; hot or cold.",
+"f": "10-hot-towel-or-cold-towel.html",
+"t": "blok"
+},
+{
+"k": "<b>Wet wipe:</b> hot service is not recommended; used at room temperature.",
 "f": "10-hot-towel-or-cold-towel.html",
 "t": "blok"
 },
@@ -2891,32 +2581,37 @@
 "t": "blok"
 },
 {
-"k": "Serve the pack sealed:",
+"k": "<b>Serve the pack sealed:</b> your staff hand the pack straight to the guest, who opens it themselves.",
 "f": "10-hot-towel-or-cold-towel.html",
 "t": "blok"
 },
 {
-"k": "Use tongs and a tray:",
+"k": "<b>Use tongs and a tray:</b> take hot packs out of the warmer with tongs and serve them on a tray.",
 "f": "10-hot-towel-or-cold-towel.html",
 "t": "blok"
 },
 {
-"k": "Open the lid carefully:",
+"k": "<b>Open the lid carefully:</b> watch out for hot air when opening the warmer's lid.",
 "f": "10-hot-towel-or-cold-towel.html",
 "t": "blok"
 },
 {
-"k": "Do not overfill the baskets:",
+"k": "<b>Do not overfill the baskets:</b> do not place packs directly on the bottom.",
 "f": "10-hot-towel-or-cold-towel.html",
 "t": "blok"
 },
 {
-"k": "Make room for used towels:",
+"k": "<b>Make room for used towels:</b> keep a separate container on the table or tray for used towels.",
 "f": "10-hot-towel-or-cold-towel.html",
 "t": "blok"
 },
 {
 "k": "How to plan stock for the whole year",
+"f": "10-hot-towel-or-cold-towel.html",
+"t": "blok"
+},
+{
+"k": "Because one product covers both seasons, stock planning becomes easier: in winter the packs go into the warmer, in summer into the fridge. Our packed towels stay as moist as day one for 2 years. When ordering before the season, allow for production taking about 25 days after <a class=\"ic-l\" href=\"/en/#hl-atolye-uygulama\">design</a> approval, or about 20 days for repeat orders, plus shipping time.",
 "f": "10-hot-towel-or-cold-towel.html",
 "t": "blok"
 },
@@ -2981,99 +2676,34 @@
 "t": "blok"
 },
 {
-"k": "Hot in winter, cold in summer",
+"k": "<a class=\"bt1\" href=\"/en/hot-cold-towel-service/\">Hot and cold service</a><a class=\"bt2\" href=\"/en/towel-warmer/\">See the BM41 warmer</a>",
 "f": "10-hot-towel-or-cold-towel.html",
 "t": "blok"
+},
+{
+"k": "<b>More from the blog</b><a href=\"/en/blog/wet-towel-quote-checklist/\">What to send when you ask for a quote: a short checklist →</a><a href=\"/en/blog/how-many-wet-towels-per-month/\">How many wet towels does your restaurant need per month? →</a><a href=\"/en/blog/wet-wipes-for-takeaway-orders/\">Wet wipes in takeaway orders: why, and how many? →</a><a href=\"/en/blog/\">All posts →</a>",
+"f": "10-hot-towel-or-cold-towel.html",
+"t": "blok"
+},
+{
+"k": "Hot in winter, cold in summer",
+"f": "10-hot-towel-or-cold-towel.html",
+"t": "metin"
 },
 {
 "k": "One towel, a welcome for both seasons.",
 "f": "10-hot-towel-or-cold-towel.html",
+"t": "metin"
+},
+{
+"k": "<a href=\"/en/\">Home</a> › <a href=\"/en/blog/\">Blog</a> › What to send when you ask for a quote: a short checklist",
+"f": "11-wet-towel-quote-checklist.html",
 "t": "blok"
 },
 {
-"k": "Hot and cold service",
-"f": "10-hot-towel-or-cold-towel.html",
+"k": "<span>Checklist</span>Reading time: 3 minutes",
+"f": "11-wet-towel-quote-checklist.html",
 "t": "blok"
-},
-{
-"k": "Wet wipes in takeaway orders: why, and how many? →",
-"f": "10-hot-towel-or-cold-towel.html",
-"t": "blok"
-},
-{
-"k": "› Hot towel or cold towel? A welcome for every season",
-"f": "10-hot-towel-or-cold-towel.html",
-"t": "metin"
-},
-{
-"k": "For hot service, our",
-"f": "10-hot-towel-or-cold-towel.html",
-"t": "metin"
-},
-{
-"k": "stay hot at about 70–80°C in a warmer, still in their packs and controlled by a thermostat. The",
-"f": "10-hot-towel-or-cold-towel.html",
-"t": "metin"
-},
-{
-"k": "warmer holds 60–70 packs at a time. No warmer? The packs heat up in a microwave in about 10 seconds.",
-"f": "10-hot-towel-or-cold-towel.html",
-"t": "metin"
-},
-{
-"k": "60 g/m² nonwoven fabric, from 25×25 to 30×35 cm; hot or cold.",
-"f": "10-hot-towel-or-cold-towel.html",
-"t": "metin"
-},
-{
-"k": "20×25 cm, same fabric as the roll towel; hot or cold.",
-"f": "10-hot-towel-or-cold-towel.html",
-"t": "metin"
-},
-{
-"k": "22.5×24.5 cm, 100% cotton; hot or cold.",
-"f": "10-hot-towel-or-cold-towel.html",
-"t": "metin"
-},
-{
-"k": "hot service is not recommended; used at room temperature.",
-"f": "10-hot-towel-or-cold-towel.html",
-"t": "metin"
-},
-{
-"k": "your staff hand the pack straight to the guest, who opens it themselves.",
-"f": "10-hot-towel-or-cold-towel.html",
-"t": "metin"
-},
-{
-"k": "take hot packs out of the warmer with tongs and serve them on a tray.",
-"f": "10-hot-towel-or-cold-towel.html",
-"t": "metin"
-},
-{
-"k": "watch out for hot air when opening the warmer's lid.",
-"f": "10-hot-towel-or-cold-towel.html",
-"t": "metin"
-},
-{
-"k": "do not place packs directly on the bottom.",
-"f": "10-hot-towel-or-cold-towel.html",
-"t": "metin"
-},
-{
-"k": "keep a separate container on the table or tray for used towels.",
-"f": "10-hot-towel-or-cold-towel.html",
-"t": "metin"
-},
-{
-"k": "Because one product covers both seasons, stock planning becomes easier: in winter the packs go into the warmer, in summer into the fridge. Our packed towels stay as moist as day one for 2 years. When ordering before the season, allow for production taking about 25 days after",
-"f": "10-hot-towel-or-cold-towel.html",
-"t": "metin"
-},
-{
-"k": "approval, or about 20 days for repeat orders, plus shipping time.",
-"f": "10-hot-towel-or-cold-towel.html",
-"t": "metin"
 },
 {
 "k": "1. Which product?",
@@ -3086,12 +2716,32 @@
 "t": "blok"
 },
 {
+"k": "<b><a class=\"ic-l\" href=\"/en/roll-wet-towels/\">Roll wet towel</a>:</b> 60 g/m² nonwoven fabric, looks elegant on the table; the most popular product in restaurants.",
+"f": "11-wet-towel-quote-checklist.html",
+"t": "blok"
+},
+{
+"k": "<b><a class=\"ic-l\" href=\"/en/folded-wet-towels/\">Folded wet towel</a>:</b> 60 g/m², 20×25 cm; its flat pack fits easily on a serving plate or bill tray.",
+"f": "11-wet-towel-quote-checklist.html",
+"t": "blok"
+},
+{
+"k": "<b><a class=\"ic-l\" href=\"/en/custom-printed-wet-wipes/\">Wet wipe</a>:</b> 50 g/m², 7×12 cm pack; an economical choice for takeaway and cafés.",
+"f": "11-wet-towel-quote-checklist.html",
+"t": "blok"
+},
+{
+"k": "<b><a class=\"ic-l\" href=\"/en/oshibori-towels/\">Oshibori</a>:</b> 100% cotton; for hot towel service.",
+"f": "11-wet-towel-quote-checklist.html",
+"t": "blok"
+},
+{
 "k": "2. Which size?",
 "f": "11-wet-towel-quote-checklist.html",
 "t": "blok"
 },
 {
-"k": "size guide",
+"k": "Roll wet towels come in four sizes: 25×25, 25×30, 30×30 and 30×35 cm. The most popular size is 25×30 cm. If you cannot decide between sizes, take a look at our <a class=\"ic-l\" href=\"/en/blog/wet-wipe-and-wet-towel-sizes/\">size guide</a> or request samples.",
 "f": "11-wet-towel-quote-checklist.html",
 "t": "blok"
 },
@@ -3106,7 +2756,7 @@
 "t": "blok"
 },
 {
-"k": "calculating monthly needs",
+"k": "When stating the quantity, keep the minimum order in mind: 1 pallet (36 cartons), which means 14,400 roll wet towels (18,000 for 25×25 cm), 22,500 folded towels, 36,000 wet wipes or 9,000 Oshibori; different products can be mixed on one pallet. If you do not know your monthly needs, a simple calculation is enough: daily guests × 3 × 30 days. For detailed examples, see our post on <a class=\"ic-l\" href=\"/en/blog/how-many-wet-towels-per-month/\">calculating monthly needs</a>.",
 "f": "11-wet-towel-quote-checklist.html",
 "t": "blok"
 },
@@ -3136,7 +2786,7 @@
 "t": "blok"
 },
 {
-"k": "logo file guide",
+"k": "Any image of your logo will do: a vector file (AI, EPS, PDF, SVG) is best, but a high-resolution PNG or JPG is fine too. Details are in our <a class=\"ic-l\" href=\"/en/blog/logo-file-for-custom-wet-wipes/\">logo file guide</a>. If you would like any text on the pack alongside your logo, such as a phone number, web address or social media account, add that as well.",
 "f": "11-wet-towel-quote-checklist.html",
 "t": "blok"
 },
@@ -3166,17 +2816,17 @@
 "t": "blok"
 },
 {
-"k": "Price:",
+"k": "<b>Price:</b> send your product and quantity through the Design Studio and you will get your quote within 2 hours. Our unit price does not change with quantity.",
 "f": "11-wet-towel-quote-checklist.html",
 "t": "blok"
 },
 {
-"k": "Package design:",
+"k": "<b>Package design:</b> a package design with your logo within 2 hours, free of charge.",
 "f": "11-wet-towel-quote-checklist.html",
 "t": "blok"
 },
 {
-"k": "Samples:",
+"k": "<b>Samples:</b> you can request free samples to see the product in your hands before deciding; shipping is paid by the customer.",
 "f": "11-wet-towel-quote-checklist.html",
 "t": "blok"
 },
@@ -3296,82 +2946,17 @@
 "t": "blok"
 },
 {
-"k": "Get your quote now",
+"k": "<b>More from the blog</b><a href=\"/en/blog/how-many-wet-towels-per-month/\">How many wet towels does your restaurant need per month? →</a><a href=\"/en/blog/wet-wipes-for-takeaway-orders/\">Wet wipes in takeaway orders: why, and how many? →</a><a href=\"/en/blog/what-is-a-roll-wet-towel/\">What is a roll wet towel? How it differs from a wet wipe →</a><a href=\"/en/blog/\">All posts →</a>",
 "f": "11-wet-towel-quote-checklist.html",
 "t": "blok"
+},
+{
+"k": "Get your quote now",
+"f": "11-wet-towel-quote-checklist.html",
+"t": "metin"
 },
 {
 "k": "Choose the product and quantity and upload your logo; your package design and quote are ready within 2 hours.",
-"f": "11-wet-towel-quote-checklist.html",
-"t": "blok"
-},
-{
-"k": "What is a roll wet towel? How it differs from a wet wipe →",
-"f": "11-wet-towel-quote-checklist.html",
-"t": "blok"
-},
-{
-"k": "› What to send when you ask for a quote: a short checklist",
-"f": "11-wet-towel-quote-checklist.html",
-"t": "metin"
-},
-{
-"k": "60 g/m² nonwoven fabric, looks elegant on the table; the most popular product in restaurants.",
-"f": "11-wet-towel-quote-checklist.html",
-"t": "metin"
-},
-{
-"k": "60 g/m², 20×25 cm; its flat pack fits easily on a serving plate or bill tray.",
-"f": "11-wet-towel-quote-checklist.html",
-"t": "metin"
-},
-{
-"k": "50 g/m², 7×12 cm pack; an economical choice for takeaway and cafés.",
-"f": "11-wet-towel-quote-checklist.html",
-"t": "metin"
-},
-{
-"k": "100% cotton; for hot towel service.",
-"f": "11-wet-towel-quote-checklist.html",
-"t": "metin"
-},
-{
-"k": "Roll wet towels come in four sizes: 25×25, 25×30, 30×30 and 30×35 cm. The most popular size is 25×30 cm. If you cannot decide between sizes, take a look at our",
-"f": "11-wet-towel-quote-checklist.html",
-"t": "metin"
-},
-{
-"k": "or request samples.",
-"f": "11-wet-towel-quote-checklist.html",
-"t": "metin"
-},
-{
-"k": "When stating the quantity, keep the minimum order in mind: 1 pallet (36 cartons), which means 14,400 roll wet towels (18,000 for 25×25 cm), 22,500 folded towels, 36,000 wet wipes or 9,000 Oshibori; different products can be mixed on one pallet. If you do not know your monthly needs, a simple calculation is enough: daily guests × 3 × 30 days. For detailed examples, see our post on",
-"f": "11-wet-towel-quote-checklist.html",
-"t": "metin"
-},
-{
-"k": "Any image of your logo will do: a vector file (AI, EPS, PDF, SVG) is best, but a high-resolution PNG or JPG is fine too. Details are in our",
-"f": "11-wet-towel-quote-checklist.html",
-"t": "metin"
-},
-{
-"k": ". If you would like any text on the pack alongside your logo, such as a phone number, web address or social media account, add that as well.",
-"f": "11-wet-towel-quote-checklist.html",
-"t": "metin"
-},
-{
-"k": "send your product and quantity through the Design Studio and you will get your quote within 2 hours. Our unit price does not change with quantity.",
-"f": "11-wet-towel-quote-checklist.html",
-"t": "metin"
-},
-{
-"k": "a package design with your logo within 2 hours, free of charge.",
-"f": "11-wet-towel-quote-checklist.html",
-"t": "metin"
-},
-{
-"k": "you can request free samples to see the product in your hands before deciding; shipping is paid by the customer.",
 "f": "11-wet-towel-quote-checklist.html",
 "t": "metin"
 },
@@ -3379,6 +2964,16 @@
 "k": "Actual size of a roll wet towel",
 "f": "11-wet-towel-quote-checklist.html",
 "t": "attr"
+},
+{
+"k": "<a href=\"/en/\">Home</a> › <a href=\"/en/blog/\">Blog</a> › How many wet towels does your restaurant need per month?",
+"f": "12-how-many-wet-towels-per-month.html",
+"t": "blok"
+},
+{
+"k": "<span>Calculation</span>Reading time: 4 minutes",
+"f": "12-how-many-wet-towels-per-month.html",
+"t": "blok"
 },
 {
 "k": "The basic calculation",
@@ -3391,17 +2986,17 @@
 "t": "blok"
 },
 {
-"k": "Dining room:",
+"k": "<b>Dining room:</b> daily guests × 3 × days open",
 "f": "12-how-many-wet-towels-per-month.html",
 "t": "blok"
 },
 {
-"k": "Takeaway:",
+"k": "<b>Takeaway:</b> daily orders × 2 × days open",
 "f": "12-how-many-wet-towels-per-month.html",
 "t": "blok"
 },
 {
-"k": "Multiple branches:",
+"k": "<b>Multiple branches:</b> add up the result for each branch",
 "f": "12-how-many-wet-towels-per-month.html",
 "t": "blok"
 },
@@ -3417,6 +3012,11 @@
 },
 {
 "k": "Daily guests",
+"f": "12-how-many-wet-towels-per-month.html",
+"t": "blok"
+},
+{
+"k": "Calculation",
 "f": "12-how-many-wet-towels-per-month.html",
 "t": "blok"
 },
@@ -3546,7 +3146,7 @@
 "t": "blok"
 },
 {
-"k": "Total",
+"k": "<b>Total</b>",
 "f": "12-how-many-wet-towels-per-month.html",
 "t": "blok"
 },
@@ -3601,17 +3201,17 @@
 "t": "blok"
 },
 {
-"k": "Type of cuisine:",
+"k": "<b>Type of cuisine:</b> on menus with a lot of finger food (wings, ribs, seafood, burgers), use per guest may increase.",
 "f": "12-how-many-wet-towels-per-month.html",
 "t": "blok"
 },
 {
-"k": "Season:",
+"k": "<b>Season:</b> in coastal and tourist areas, calculate your summer needs separately.",
 "f": "12-how-many-wet-towels-per-month.html",
 "t": "blok"
 },
 {
-"k": "Hot towel service:",
+"k": "<b>Hot towel service:</b> if you offer <a class=\"ic-l\" href=\"/en/oshibori-towels/\">Oshibori</a> or heated towels at the welcome, add these as a separate line.",
 "f": "12-how-many-wet-towels-per-month.html",
 "t": "blok"
 },
@@ -3666,59 +3266,34 @@
 "t": "blok"
 },
 {
-"k": "Get a quote for your needs",
+"k": "<a class=\"bt1\" href=\"/en/#hl-atolye-uygulama\">Get a quote</a><a class=\"bt2\" href=\"/en/roll-wet-towels/\">See the roll wet towel</a>",
 "f": "12-how-many-wet-towels-per-month.html",
 "t": "blok"
+},
+{
+"k": "<b>More from the blog</b><a href=\"/en/blog/wet-wipes-for-takeaway-orders/\">Wet wipes in takeaway orders: why, and how many? →</a><a href=\"/en/blog/what-is-a-roll-wet-towel/\">What is a roll wet towel? How it differs from a wet wipe →</a><a href=\"/en/blog/what-is-oshibori/\">What is Oshibori? The hot towel of hospitality →</a><a href=\"/en/blog/\">All posts →</a>",
+"f": "12-how-many-wet-towels-per-month.html",
+"t": "blok"
+},
+{
+"k": "Get a quote for your needs",
+"f": "12-how-many-wet-towels-per-month.html",
+"t": "metin"
 },
 {
 "k": "Enter the quantity you calculated in the Design Studio; your quote is ready within 2 hours.",
 "f": "12-how-many-wet-towels-per-month.html",
+"t": "metin"
+},
+{
+"k": "<a href=\"/en/\">Home</a> › <a href=\"/en/blog/\">Blog</a> › Wet wipes in takeaway orders: why, and how many?",
+"f": "13-wet-wipes-for-takeaway-orders.html",
 "t": "blok"
 },
 {
-"k": "See the roll wet towel",
-"f": "12-how-many-wet-towels-per-month.html",
+"k": "<span>Guide</span>Reading time: 3 minutes",
+"f": "13-wet-wipes-for-takeaway-orders.html",
 "t": "blok"
-},
-{
-"k": "› How many wet towels does your restaurant need per month?",
-"f": "12-how-many-wet-towels-per-month.html",
-"t": "metin"
-},
-{
-"k": "daily guests × 3 × days open",
-"f": "12-how-many-wet-towels-per-month.html",
-"t": "metin"
-},
-{
-"k": "daily orders × 2 × days open",
-"f": "12-how-many-wet-towels-per-month.html",
-"t": "metin"
-},
-{
-"k": "add up the result for each branch",
-"f": "12-how-many-wet-towels-per-month.html",
-"t": "metin"
-},
-{
-"k": "on menus with a lot of finger food (wings, ribs, seafood, burgers), use per guest may increase.",
-"f": "12-how-many-wet-towels-per-month.html",
-"t": "metin"
-},
-{
-"k": "in coastal and tourist areas, calculate your summer needs separately.",
-"f": "12-how-many-wet-towels-per-month.html",
-"t": "metin"
-},
-{
-"k": "if you offer",
-"f": "12-how-many-wet-towels-per-month.html",
-"t": "metin"
-},
-{
-"k": "or heated towels at the welcome, add these as a separate line.",
-"f": "12-how-many-wet-towels-per-month.html",
-"t": "metin"
 },
 {
 "k": "Why add wet wipes to takeaway orders?",
@@ -3726,22 +3301,22 @@
 "t": "blok"
 },
 {
-"k": "Convenience for the customer:",
+"k": "<b>Convenience for the customer:</b> customers eating at home, in the office or in the car do not always have a sink nearby. A wet wipe makes it easy to clean hands before and after eating.",
 "f": "13-wet-wipes-for-takeaway-orders.html",
 "t": "blok"
 },
 {
-"k": "Your brand at the table:",
+"k": "<b>Your brand at the table:</b> custom-printed wet wipes make sure everyone who opens the bag sees your brand. Many customers keep unused wipes in their bag, so your brand stays with them after the order.",
 "f": "13-wet-wipes-for-takeaway-orders.html",
 "t": "blok"
 },
 {
-"k": "A sense of care:",
+"k": "<b>A sense of care:</b> a thoughtful little detail with the order brings takeaway closer to the restaurant experience.",
 "f": "13-wet-wipes-for-takeaway-orders.html",
 "t": "blok"
 },
 {
-"k": "Reviews and repeat orders:",
+"k": "<b>Reviews and repeat orders:</b> a customer who feels cared for when opening the bag is more likely to order from you again.",
 "f": "13-wet-wipes-for-takeaway-orders.html",
 "t": "blok"
 },
@@ -3801,6 +3376,11 @@
 "t": "blok"
 },
 {
+"k": "If you also have a dining room, allow 3 per guest for it separately. Detailed examples are in our post on <a class=\"ic-l\" href=\"/en/blog/how-many-wet-towels-per-month/\">calculating monthly needs</a>.",
+"f": "13-wet-wipes-for-takeaway-orders.html",
+"t": "blok"
+},
+{
 "k": "Wet wipe: 7×12 cm pack, 16×18 cm unfolded.",
 "f": "13-wet-wipes-for-takeaway-orders.html",
 "t": "blok"
@@ -3811,12 +3391,7 @@
 "t": "blok"
 },
 {
-"k": "wet wipe",
-"f": "13-wet-wipes-for-takeaway-orders.html",
-"t": "blok"
-},
-{
-"k": "roll wet towel",
+"k": "The most popular product for takeaway is the <a class=\"ic-l\" href=\"/en/custom-printed-wet-wipes/\">wet wipe</a>. Its slim 7×12 cm pack slips easily into the bag or beside the food box; it unfolds into a 16×18 cm wipe made from 50 g/m² nonwoven fabric. For dining room service, where you want a more impressive presentation at the table, the <a class=\"ic-l\" href=\"/en/roll-wet-towels/\">roll wet towel</a> is a better fit.",
 "f": "13-wet-wipes-for-takeaway-orders.html",
 "t": "blok"
 },
@@ -3826,12 +3401,17 @@
 "t": "blok"
 },
 {
-"k": "Room temperature:",
+"k": "<b>Room temperature:</b> wet wipes are used at room temperature; hot service is not recommended.",
 "f": "13-wet-wipes-for-takeaway-orders.html",
 "t": "blok"
 },
 {
-"k": "Visibility:",
+"k": "<b>Fragrance:</b> choose a light fragrance that does not overpower the food. Plain wet wipes come in Green Tea; for custom-printed orders, you can choose from four standard fragrances. Cologne versions are also available on request.",
+"f": "13-wet-wipes-for-takeaway-orders.html",
+"t": "blok"
+},
+{
+"k": "<b>Visibility:</b> put the wipe where it will be seen first when the bag is opened, not at the bottom; this keeps your brand visible.",
 "f": "13-wet-wipes-for-takeaway-orders.html",
 "t": "blok"
 },
@@ -3886,77 +3466,22 @@
 "t": "blok"
 },
 {
-"k": "Custom-printed wet wipes for your takeaway",
+"k": "<a class=\"bt1\" href=\"/en/#hl-atolye-uygulama\">Get a quote</a><a class=\"bt2\" href=\"/en/custom-printed-wet-wipes/\">See the wet wipe</a>",
 "f": "13-wet-wipes-for-takeaway-orders.html",
 "t": "blok"
+},
+{
+"k": "<b>More from the blog</b><a href=\"/en/blog/what-is-a-roll-wet-towel/\">What is a roll wet towel? How it differs from a wet wipe →</a><a href=\"/en/blog/what-is-oshibori/\">What is Oshibori? The hot towel of hospitality →</a><a href=\"/en/blog/how-to-set-up-hot-towel-service/\">How to set up hot towel service in a restaurant →</a><a href=\"/en/blog/\">All posts →</a>",
+"f": "13-wet-wipes-for-takeaway-orders.html",
+"t": "blok"
+},
+{
+"k": "Custom-printed wet wipes for your takeaway",
+"f": "13-wet-wipes-for-takeaway-orders.html",
+"t": "metin"
 },
 {
 "k": "Choose the quantity and upload your logo; your package design and quote are ready within 2 hours.",
-"f": "13-wet-wipes-for-takeaway-orders.html",
-"t": "blok"
-},
-{
-"k": "See the wet wipe",
-"f": "13-wet-wipes-for-takeaway-orders.html",
-"t": "blok"
-},
-{
-"k": "› Wet wipes in takeaway orders: why, and how many?",
-"f": "13-wet-wipes-for-takeaway-orders.html",
-"t": "metin"
-},
-{
-"k": "customers eating at home, in the office or in the car do not always have a sink nearby. A wet wipe makes it easy to clean hands before and after eating.",
-"f": "13-wet-wipes-for-takeaway-orders.html",
-"t": "metin"
-},
-{
-"k": "custom-printed wet wipes make sure everyone who opens the bag sees your brand. Many customers keep unused wipes in their bag, so your brand stays with them after the order.",
-"f": "13-wet-wipes-for-takeaway-orders.html",
-"t": "metin"
-},
-{
-"k": "a thoughtful little detail with the order brings takeaway closer to the restaurant experience.",
-"f": "13-wet-wipes-for-takeaway-orders.html",
-"t": "metin"
-},
-{
-"k": "a customer who feels cared for when opening the bag is more likely to order from you again.",
-"f": "13-wet-wipes-for-takeaway-orders.html",
-"t": "metin"
-},
-{
-"k": "If you also have a dining room, allow 3 per guest for it separately. Detailed examples are in our post on",
-"f": "13-wet-wipes-for-takeaway-orders.html",
-"t": "metin"
-},
-{
-"k": "The most popular product for takeaway is the",
-"f": "13-wet-wipes-for-takeaway-orders.html",
-"t": "metin"
-},
-{
-"k": ". Its slim 7×12 cm pack slips easily into the bag or beside the food box; it unfolds into a 16×18 cm wipe made from 50 g/m² nonwoven fabric. For dining room service, where you want a more impressive presentation at the table, the",
-"f": "13-wet-wipes-for-takeaway-orders.html",
-"t": "metin"
-},
-{
-"k": "is a better fit.",
-"f": "13-wet-wipes-for-takeaway-orders.html",
-"t": "metin"
-},
-{
-"k": "wet wipes are used at room temperature; hot service is not recommended.",
-"f": "13-wet-wipes-for-takeaway-orders.html",
-"t": "metin"
-},
-{
-"k": "choose a light fragrance that does not overpower the food. Plain wet wipes come in Green Tea; for custom-printed orders, you can choose from four standard fragrances. Cologne versions are also available on request.",
-"f": "13-wet-wipes-for-takeaway-orders.html",
-"t": "metin"
-},
-{
-"k": "put the wipe where it will be seen first when the bag is opened, not at the bottom; this keeps your brand visible.",
 "f": "13-wet-wipes-for-takeaway-orders.html",
 "t": "metin"
 },

@@ -1,12 +1,7 @@
 {
 "segs": [
 {
-"k": "70–80°C · thermostat-controlled · UV lamp",
-"f": "hijyenlab-isitici-en.html",
-"t": "blok"
-},
-{
-"k": "A warm towel for your guests, any time",
+"k": "BM41 wet towel warmer<small>A warm towel for your guests, any time</small>",
 "f": "hijyenlab-isitici-en.html",
 "t": "blok"
 },
@@ -16,52 +11,27 @@
 "t": "blok"
 },
 {
-"k": "Ask about the warmer",
-"f": "hijyenlab-isitici-en.html",
-"t": "blok"
-},
-{
-"k": "Request free samples",
-"f": "hijyenlab-isitici-en.html",
-"t": "blok"
-},
-{
 "k": "The BM41 at a glance",
 "f": "hijyenlab-isitici-en.html",
 "t": "blok"
 },
 {
-"k": "°C",
+"k": "<b>70–80<small>°C</small></b><span>Kept warm by thermostat throughout service</span>",
 "f": "hijyenlab-isitici-en.html",
 "t": "blok"
 },
 {
-"k": "Kept warm by thermostat throughout service",
+"k": "<b>60–70</b><span>Pack capacity, enough even at peak times</span>",
 "f": "hijyenlab-isitici-en.html",
 "t": "blok"
 },
 {
-"k": "Pack capacity, enough even at peak times",
+"k": "<b>23<small> L</small></b><span>Interior volume, two removable stainless steel baskets</span>",
 "f": "hijyenlab-isitici-en.html",
 "t": "blok"
 },
 {
-"k": "L",
-"f": "hijyenlab-isitici-en.html",
-"t": "blok"
-},
-{
-"k": "Interior volume, two removable stainless steel baskets",
-"f": "hijyenlab-isitici-en.html",
-"t": "blok"
-},
-{
-"k": "W",
-"f": "hijyenlab-isitici-en.html",
-"t": "blok"
-},
-{
-"k": "Heating power · plus a 6 W UV lamp",
+"k": "<b>200<small> W</small></b><span>Heating power · plus a 6 W UV lamp</span>",
 "f": "hijyenlab-isitici-en.html",
 "t": "blok"
 },
@@ -111,7 +81,7 @@
 "t": "blok"
 },
 {
-"k": "Learn more →",
+"k": "100% cotton, real terry texture. <a href=\"/en/oshibori-towels/\" style=\"color:var(--lac);font-weight:700\">Learn more →</a>",
 "f": "hijyenlab-isitici-en.html",
 "t": "blok"
 },
@@ -132,11 +102,6 @@
 },
 {
 "k": "Same fabric as the roll towel.",
-"f": "hijyenlab-isitici-en.html",
-"t": "blok"
-},
-{
-"k": "Hot service is not recommended for wet wipes.",
 "f": "hijyenlab-isitici-en.html",
 "t": "blok"
 },
@@ -321,27 +286,7 @@
 "t": "blok"
 },
 {
-"k": "The towels and the warmer, all from one supplier",
-"f": "hijyenlab-isitici-en.html",
-"t": "blok"
-},
-{
-"k": "Custom-printed towels made in our own facility",
-"f": "hijyenlab-isitici-en.html",
-"t": "blok"
-},
-{
-"k": "ISO-certified production",
-"f": "hijyenlab-isitici-en.html",
-"t": "blok"
-},
-{
-"k": "IFRA-compliant fragrances",
-"f": "hijyenlab-isitici-en.html",
-"t": "blok"
-},
-{
-"k": "Free samples",
+"k": "<span>The towels and the warmer, all from one supplier</span><span>Custom-printed towels made in our own facility</span><span>ISO-certified production</span><span>IFRA-compliant fragrances</span><span>Free samples</span>",
 "f": "hijyenlab-isitici-en.html",
 "t": "blok"
 },
@@ -401,32 +346,37 @@
 "t": "blok"
 },
 {
-"k": "Message us on WhatsApp",
+"k": "<a class=\"btn a\" href=\"https://wa.me/905425699869?text=Hello%2C%20I%20would%20like%20information%20about%20the%20BM41%20towel%20warmer.\" target=\"_blank\" rel=\"noopener\">Ask about the warmer</a><a class=\"btn w\" href=\"https://wa.me/905425699869?text=Hello%2C%20I%20would%20like%20some%20information.\" target=\"_blank\" rel=\"noopener\">Message us on WhatsApp</a>",
 "f": "hijyenlab-isitici-en.html",
 "t": "blok"
 },
 {
-"k": "Related pages",
+"k": "<a href=\"/en/oshibori-towels/\">Oshibori</a><a href=\"/en/hot-cold-towel-service/\">Hot and cold towel service</a><a href=\"/en/roll-wet-towels/\">Roll wet towel</a>",
 "f": "hijyenlab-isitici-en.html",
 "t": "blok"
 },
 {
-"k": "Hot and cold towel service",
-"f": "hijyenlab-isitici-en.html",
-"t": "blok"
-},
-{
-"k": "Roll wet towel",
-"f": "hijyenlab-isitici-en.html",
-"t": "blok"
-},
-{
-"k": "BM41 wet towel warmer",
+"k": "70–80°C · thermostat-controlled · UV lamp",
 "f": "hijyenlab-isitici-en.html",
 "t": "metin"
 },
 {
-"k": "100% cotton, real terry texture.",
+"k": "Ask about the warmer",
+"f": "hijyenlab-isitici-en.html",
+"t": "metin"
+},
+{
+"k": "Request free samples",
+"f": "hijyenlab-isitici-en.html",
+"t": "metin"
+},
+{
+"k": "Hot service is not recommended for wet wipes.",
+"f": "hijyenlab-isitici-en.html",
+"t": "metin"
+},
+{
+"k": "Related pages",
 "f": "hijyenlab-isitici-en.html",
 "t": "metin"
 },
@@ -481,22 +431,12 @@
 "t": "attr"
 },
 {
-"k": "20×25 cm · compact pack",
-"f": "hijyenlab-katli-en.html",
-"t": "blok"
-},
-{
-"k": "A 20×25 cm towel from a 14 cm pack",
+"k": "Custom-printed folded wet towels<small>A 20×25 cm towel from a 14 cm pack</small>",
 "f": "hijyenlab-katli-en.html",
 "t": "blok"
 },
 {
 "k": "A 20×25 cm wet towel made from the same fabric as the roll towel, folded and individually wrapped. Its small, flat pack takes up little space on the table, and your logo ends up in your guest's hand.",
-"f": "hijyenlab-katli-en.html",
-"t": "blok"
-},
-{
-"k": "Get a quote with your logo",
 "f": "hijyenlab-katli-en.html",
 "t": "blok"
 },
@@ -561,11 +501,6 @@
 "t": "blok"
 },
 {
-"k": "Fragrance options",
-"f": "hijyenlab-katli-en.html",
-"t": "blok"
-},
-{
 "k": "Choose the fragrance",
 "f": "hijyenlab-katli-en.html",
 "t": "blok"
@@ -576,27 +511,12 @@
 "t": "blok"
 },
 {
-"k": "Most popular",
-"f": "hijyenlab-katli-en.html",
-"t": "blok"
-},
-{
-"k": "Floral",
-"f": "hijyenlab-katli-en.html",
-"t": "blok"
-},
-{
 "k": "Flambeau flower",
 "f": "hijyenlab-katli-en.html",
 "t": "blok"
 },
 {
 "k": "Soft, elegant floral freshness",
-"f": "hijyenlab-katli-en.html",
-"t": "blok"
-},
-{
-"k": "Citrus",
 "f": "hijyenlab-katli-en.html",
 "t": "blok"
 },
@@ -621,11 +541,6 @@
 "t": "blok"
 },
 {
-"k": "Fresh",
-"f": "hijyenlab-katli-en.html",
-"t": "blok"
-},
-{
 "k": "Green Tea",
 "f": "hijyenlab-katli-en.html",
 "t": "blok"
@@ -636,12 +551,7 @@
 "t": "blok"
 },
 {
-"k": "Our fragrances are IFRA compliant.",
-"f": "hijyenlab-katli-en.html",
-"t": "blok"
-},
-{
-"k": "Have your own fragrance?",
+"k": "<span class=\"art\">+</span><span><b>Have your own fragrance?</b> We create a custom fragrance for your brand from a minimum of 2 pallets.</span>",
 "f": "hijyenlab-katli-en.html",
 "t": "blok"
 },
@@ -656,22 +566,12 @@
 "t": "blok"
 },
 {
-"k": "70–80°C",
-"f": "hijyenlab-katli-en.html",
-"t": "blok"
-},
-{
 "k": "Hot towel",
 "f": "hijyenlab-katli-en.html",
 "t": "blok"
 },
 {
 "k": "Our BM41 warmer uses a thermostat to keep the packs at about 70–80°C, still in their packaging, and holds 60–70 packs. No warmer? About 10 seconds in the microwave.",
-"f": "hijyenlab-katli-en.html",
-"t": "blok"
-},
-{
-"k": "+4°C",
 "f": "hijyenlab-katli-en.html",
 "t": "blok"
 },
@@ -686,7 +586,7 @@
 "t": "blok"
 },
 {
-"k": "See the wet towel warmer →",
+"k": "<a href=\"/en/towel-warmer/\" style=\"color:var(--lac);font-weight:700\">See the wet towel warmer →</a>",
 "f": "hijyenlab-katli-en.html",
 "t": "blok"
 },
@@ -786,31 +686,6 @@
 "t": "blok"
 },
 {
-"k": "Pack 17 cm · towel 25×30 cm",
-"f": "hijyenlab-katli-en.html",
-"t": "blok"
-},
-{
-"k": "Folded wet towel",
-"f": "hijyenlab-katli-en.html",
-"t": "blok"
-},
-{
-"k": "Pack 14 cm · towel 20×25 cm",
-"f": "hijyenlab-katli-en.html",
-"t": "blok"
-},
-{
-"k": "Wet wipe",
-"f": "hijyenlab-katli-en.html",
-"t": "blok"
-},
-{
-"k": "Pack 7×12 cm · wipe 16×18 cm",
-"f": "hijyenlab-katli-en.html",
-"t": "blok"
-},
-{
 "k": "Restaurants",
 "f": "hijyenlab-katli-en.html",
 "t": "blok"
@@ -891,17 +766,7 @@
 "t": "blok"
 },
 {
-"k": "Production and printing in our own facility",
-"f": "hijyenlab-katli-en.html",
-"t": "blok"
-},
-{
-"k": "ISO 9001 · 14001 · 22000 · 45001",
-"f": "hijyenlab-katli-en.html",
-"t": "blok"
-},
-{
-"k": "CE and GMP compliant",
+"k": "<span>Production and printing in our own facility</span><span>ISO 9001 · 14001 · 22000 · 45001</span><span>CE and GMP compliant</span><span>IFRA-compliant fragrances</span><span>Free samples</span>",
 "f": "hijyenlab-katli-en.html",
 "t": "blok"
 },
@@ -966,14 +831,54 @@
 "t": "blok"
 },
 {
-"k": "Custom-printed wet wipes",
+"k": "<a class=\"btn a\" href=\"/en/#ucretsiz-numune\">Request free samples</a><a class=\"btn w\" href=\"https://wa.me/905425699869?text=Hello%2C%20I%20would%20like%20some%20information.\" target=\"_blank\" rel=\"noopener\">Message us on WhatsApp</a>",
 "f": "hijyenlab-katli-en.html",
 "t": "blok"
 },
 {
-"k": "Wet towel warmer",
+"k": "<a href=\"/en/roll-wet-towels/\">Roll wet towel</a><a href=\"/en/custom-printed-wet-wipes/\">Custom-printed wet wipes</a><a href=\"/en/oshibori-towels/\">Oshibori</a><a href=\"/en/towel-warmer/\">Wet towel warmer</a>",
 "f": "hijyenlab-katli-en.html",
 "t": "blok"
+},
+{
+"k": "20×25 cm · compact pack",
+"f": "hijyenlab-katli-en.html",
+"t": "metin"
+},
+{
+"k": "Get a quote with your logo",
+"f": "hijyenlab-katli-en.html",
+"t": "metin"
+},
+{
+"k": "Fragrance options",
+"f": "hijyenlab-katli-en.html",
+"t": "metin"
+},
+{
+"k": "Most popular",
+"f": "hijyenlab-katli-en.html",
+"t": "metin"
+},
+{
+"k": "Floral",
+"f": "hijyenlab-katli-en.html",
+"t": "metin"
+},
+{
+"k": "Citrus",
+"f": "hijyenlab-katli-en.html",
+"t": "metin"
+},
+{
+"k": "Fresh",
+"f": "hijyenlab-katli-en.html",
+"t": "metin"
+},
+{
+"k": "Our fragrances are IFRA compliant.",
+"f": "hijyenlab-katli-en.html",
+"t": "metin"
 },
 {
 "k": "Cologne versions are also available on request.",
@@ -981,7 +886,42 @@
 "t": "metin"
 },
 {
-"k": "We create a custom fragrance for your brand from a minimum of 2 pallets.",
+"k": "70–80°C",
+"f": "hijyenlab-katli-en.html",
+"t": "metin"
+},
+{
+"k": "+4°C",
+"f": "hijyenlab-katli-en.html",
+"t": "metin"
+},
+{
+"k": "Roll wet towel",
+"f": "hijyenlab-katli-en.html",
+"t": "metin"
+},
+{
+"k": "Pack 17 cm · towel 25×30 cm",
+"f": "hijyenlab-katli-en.html",
+"t": "metin"
+},
+{
+"k": "Folded wet towel",
+"f": "hijyenlab-katli-en.html",
+"t": "metin"
+},
+{
+"k": "Pack 14 cm · towel 20×25 cm",
+"f": "hijyenlab-katli-en.html",
+"t": "metin"
+},
+{
+"k": "Wet wipe",
+"f": "hijyenlab-katli-en.html",
+"t": "metin"
+},
+{
+"k": "Pack 7×12 cm · wipe 16×18 cm",
 "f": "hijyenlab-katli-en.html",
 "t": "metin"
 },
@@ -1016,6 +956,11 @@
 "t": "attr"
 },
 {
+"k": "BM41 wet towel warmer",
+"f": "hijyenlab-katli-en.html",
+"t": "attr"
+},
+{
 "k": "Cold towel in the fridge",
 "f": "hijyenlab-katli-en.html",
 "t": "attr"
@@ -1036,12 +981,7 @@
 "t": "attr"
 },
 {
-"k": "Pocket-sized pack · 7×12 cm",
-"f": "hijyenlab-mendil-en.html",
-"t": "blok"
-},
-{
-"k": "For restaurants, takeaway and promotions",
+"k": "Custom-printed wet wipes<small>For restaurants, takeaway and promotions</small>",
 "f": "hijyenlab-mendil-en.html",
 "t": "blok"
 },
@@ -1131,11 +1071,6 @@
 "t": "blok"
 },
 {
-"k": "7×12",
-"f": "hijyenlab-mendil-en.html",
-"t": "blok"
-},
-{
 "k": "At the table and in promotions",
 "f": "hijyenlab-mendil-en.html",
 "t": "blok"
@@ -1147,6 +1082,11 @@
 },
 {
 "k": "Wet wipes are used at room temperature; hot service is not recommended.",
+"f": "hijyenlab-mendil-en.html",
+"t": "blok"
+},
+{
+"k": "Our products for hot service: <a href=\"/en/roll-wet-towels/\" style=\"color:var(--lac);font-weight:700\">Roll wet towel</a> · <a href=\"/en/folded-wet-towels/\" style=\"color:var(--lac);font-weight:700\">Folded wet towel</a> · <a href=\"/en/oshibori-towels/\" style=\"color:var(--lac);font-weight:700\">Oshibori</a>",
 "f": "hijyenlab-mendil-en.html",
 "t": "blok"
 },
@@ -1266,7 +1206,17 @@
 "t": "blok"
 },
 {
-"k": "Our products for hot service:",
+"k": "<a href=\"/en/roll-wet-towels/\">Roll wet towel</a><a href=\"/en/folded-wet-towels/\">Folded wet towel</a><a href=\"/en/oshibori-towels/\">Oshibori</a>",
+"f": "hijyenlab-mendil-en.html",
+"t": "blok"
+},
+{
+"k": "Pocket-sized pack · 7×12 cm",
+"f": "hijyenlab-mendil-en.html",
+"t": "metin"
+},
+{
+"k": "7×12",
 "f": "hijyenlab-mendil-en.html",
 "t": "metin"
 },
@@ -1291,17 +1241,17 @@
 "t": "attr"
 },
 {
-"k": "100% cotton · real towel",
-"f": "hijyenlab-oshibori-en.html",
-"t": "blok"
-},
-{
-"k": "100% cotton hot towel",
+"k": "Custom-Printed Oshibori<small>100% cotton hot towel</small>",
 "f": "hijyenlab-oshibori-en.html",
 "t": "blok"
 },
 {
 "k": "Welcome your guests with a real towel. Oshibori is a 100% cotton wet towel with a real terry texture, single-use and individually wrapped. Your logo is on the pack, right in your guest's hand.",
+"f": "hijyenlab-oshibori-en.html",
+"t": "blok"
+},
+{
+"k": "What is Oshibori? <span class=\"jp\" lang=\"ja\">おしぼり</span>",
 "f": "hijyenlab-oshibori-en.html",
 "t": "blok"
 },
@@ -1351,12 +1301,17 @@
 "t": "blok"
 },
 {
-"k": "Most popular for Oshibori",
+"k": "<span class=\"art\">+</span><span><b>Have your own fragrance?</b> For Oshibori, we create a custom fragrance for your brand from a minimum of 1 pallet.</span>",
 "f": "hijyenlab-oshibori-en.html",
 "t": "blok"
 },
 {
 "k": "Our BM41 warmer uses a thermostat to keep the packs at about 70–80°C and holds 60–70 packs. No warmer? About 10 seconds in the microwave.",
+"f": "hijyenlab-oshibori-en.html",
+"t": "blok"
+},
+{
+"k": "The towels and the warmer, all from one supplier. <a href=\"/en/towel-warmer/\" style=\"color:var(--lac);font-weight:700\">See the wet towel warmer →</a>",
 "f": "hijyenlab-oshibori-en.html",
 "t": "blok"
 },
@@ -1456,22 +1411,17 @@
 "t": "blok"
 },
 {
-"k": "Wet wipes for restaurants",
+"k": "<a href=\"/en/towel-warmer/\">Wet towel warmer</a><a href=\"/en/hot-cold-towel-service/\">Hot and cold towel service</a><a href=\"/en/roll-wet-towels/\">Roll wet towel</a><a href=\"/en/custom-printed-wet-wipes/\">Wet wipes for restaurants</a>",
 "f": "hijyenlab-oshibori-en.html",
 "t": "blok"
 },
 {
-"k": "What is Oshibori?",
+"k": "100% cotton · real towel",
 "f": "hijyenlab-oshibori-en.html",
 "t": "metin"
 },
 {
-"k": "For Oshibori, we create a custom fragrance for your brand from a minimum of 1 pallet.",
-"f": "hijyenlab-oshibori-en.html",
-"t": "metin"
-},
-{
-"k": "The towels and the warmer, all from one supplier.",
+"k": "Most popular for Oshibori",
 "f": "hijyenlab-oshibori-en.html",
 "t": "metin"
 },
@@ -1516,12 +1466,7 @@
 "t": "attr"
 },
 {
-"k": "Our most popular product",
-"f": "hijyenlab-rulo-en.html",
-"t": "blok"
-},
-{
-"k": "Rolled refreshing towel · 25×30 cm and other sizes",
+"k": "Custom-printed roll wet towels<small>Rolled refreshing towel · 25×30 cm and other sizes</small>",
 "f": "hijyenlab-rulo-en.html",
 "t": "blok"
 },
@@ -1531,12 +1476,7 @@
 "t": "blok"
 },
 {
-"k": "cm",
-"f": "hijyenlab-rulo-en.html",
-"t": "blok"
-},
-{
-"k": "most popular",
+"k": "<span>25×25<em>cm</em></span><span class=\"on\">25×30<em>most popular</em></span><span>30×30<em>cm</em></span><span>30×35<em>cm</em></span>",
 "f": "hijyenlab-rulo-en.html",
 "t": "blok"
 },
@@ -1671,22 +1611,12 @@
 "t": "blok"
 },
 {
-"k": "25×25",
+"k": "<a href=\"/en/folded-wet-towels/\">Folded wet towel</a><a href=\"/en/custom-printed-wet-wipes/\">Custom-printed wet wipes</a><a href=\"/en/oshibori-towels/\">Oshibori</a><a href=\"/en/towel-warmer/\">Wet towel warmer</a><a href=\"/en/hot-cold-towel-service/\">Hot and cold towel service</a>",
 "f": "hijyenlab-rulo-en.html",
-"t": "metin"
+"t": "blok"
 },
 {
-"k": "25×30",
-"f": "hijyenlab-rulo-en.html",
-"t": "metin"
-},
-{
-"k": "30×30",
-"f": "hijyenlab-rulo-en.html",
-"t": "metin"
-},
-{
-"k": "30×35",
+"k": "Our most popular product",
 "f": "hijyenlab-rulo-en.html",
 "t": "metin"
 },
@@ -1701,12 +1631,7 @@
 "t": "attr"
 },
 {
-"k": "One towel, two ways to welcome",
-"f": "hijyenlab-sicak-soguk-en.html",
-"t": "blok"
-},
-{
-"k": "Warming hands in winter, refreshing in summer",
+"k": "Hot and cold towel service<small>Warming hands in winter, refreshing in summer</small>",
 "f": "hijyenlab-sicak-soguk-en.html",
 "t": "blok"
 },
@@ -1722,6 +1647,11 @@
 },
 {
 "k": "Cold",
+"f": "hijyenlab-sicak-soguk-en.html",
+"t": "blok"
+},
+{
+"k": "<a class=\"btn f\" href=\"/en/#hl-atolye-uygulama\">Get a quote with your logo</a><a class=\"btn b\" href=\"/en/#ucretsiz-numune\">Request free samples</a>",
 "f": "hijyenlab-sicak-soguk-en.html",
 "t": "blok"
 },
@@ -1761,7 +1691,7 @@
 "t": "blok"
 },
 {
-"k": "See the BM41 wet towel warmer →",
+"k": "<a href=\"/en/towel-warmer/\" style=\"color:var(--lac);font-weight:700\">See the BM41 wet towel warmer →</a>",
 "f": "hijyenlab-sicak-soguk-en.html",
 "t": "blok"
 },
@@ -1806,37 +1736,22 @@
 "t": "blok"
 },
 {
-"k": "25×30 cm · pack 17 cm",
+"k": "<b>Roll wet towel</b><span class=\"ol\">25×30 cm · pack 17 cm</span><span class=\"chs\"><span class=\"ch s\">Hot ✓</span><span class=\"ch c\">Cold ✓</span></span>",
 "f": "hijyenlab-sicak-soguk-en.html",
 "t": "blok"
 },
 {
-"k": "Hot ✓",
+"k": "<b>Oshibori</b><span class=\"ol\">100% cotton · pack 17 cm</span><span class=\"chs\"><span class=\"ch s\">Hot ✓</span><span class=\"ch c\">Cold ✓</span></span>",
 "f": "hijyenlab-sicak-soguk-en.html",
 "t": "blok"
 },
 {
-"k": "Cold ✓",
+"k": "<b>Folded wet towel</b><span class=\"ol\">20×25 cm · pack 14 cm</span><span class=\"chs\"><span class=\"ch s\">Hot ✓</span><span class=\"ch c\">Cold ✓</span></span>",
 "f": "hijyenlab-sicak-soguk-en.html",
 "t": "blok"
 },
 {
-"k": "100% cotton · pack 17 cm",
-"f": "hijyenlab-sicak-soguk-en.html",
-"t": "blok"
-},
-{
-"k": "20×25 cm · pack 14 cm",
-"f": "hijyenlab-sicak-soguk-en.html",
-"t": "blok"
-},
-{
-"k": "16×18 cm · pack 12 cm",
-"f": "hijyenlab-sicak-soguk-en.html",
-"t": "blok"
-},
-{
-"k": "Hot ✕",
+"k": "<b>Wet wipe</b><span class=\"ol\">16×18 cm · pack 12 cm</span><span class=\"chs\"><span class=\"ch y\" title=\"Hot service not recommended for wet wipes\">Hot ✕</span><span class=\"ch c\">Cold ✓</span></span>",
 "f": "hijyenlab-sicak-soguk-en.html",
 "t": "blok"
 },
@@ -1896,22 +1811,7 @@
 "t": "blok"
 },
 {
-"k": "Towels, warmer and printing from one source",
-"f": "hijyenlab-sicak-soguk-en.html",
-"t": "blok"
-},
-{
-"k": "Made in our own facility",
-"f": "hijyenlab-sicak-soguk-en.html",
-"t": "blok"
-},
-{
-"k": "Free design within 2 hours",
-"f": "hijyenlab-sicak-soguk-en.html",
-"t": "blok"
-},
-{
-"k": "Four fragrances, IFRA compliant",
+"k": "<span>Towels, warmer and printing from one source</span><span>Made in our own facility</span><span>Free design within 2 hours</span><span>Four fragrances, IFRA compliant</span><span>Free samples</span>",
 "f": "hijyenlab-sicak-soguk-en.html",
 "t": "blok"
 },
@@ -1954,6 +1854,16 @@
 "k": "Hot or cold, try your samples",
 "f": "hijyenlab-sicak-soguk-en.html",
 "t": "blok"
+},
+{
+"k": "<a href=\"/en/oshibori-towels/\">Oshibori</a><a href=\"/en/towel-warmer/\">Wet towel warmer</a><a href=\"/en/roll-wet-towels/\">Roll wet towel</a>",
+"f": "hijyenlab-sicak-soguk-en.html",
+"t": "blok"
+},
+{
+"k": "One towel, two ways to welcome",
+"f": "hijyenlab-sicak-soguk-en.html",
+"t": "metin"
 },
 {
 "k": "Serving style",

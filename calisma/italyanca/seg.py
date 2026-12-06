@@ -34,6 +34,8 @@ class P(html.parser.HTMLParser):
             return
         inner=s.t[e:o]
         icerik_blok = blk
+        if tag in SATIRICI and tag not in('button','label','option','title'):
+            return
         if tag in BLOK and not icerik_blok and not re.search(r'<(script|style|svg|img|input|select|textarea|iframe|picture|video)\b',inner) and HAR.search(re.sub(r'<[^>]+>','',inner)):
             # yalnız satır içi etiketler içeriyorsa blok segment
             etiketler=set(m.lower() for m in re.findall(r'</?([a-zA-Z0-9]+)',inner))
