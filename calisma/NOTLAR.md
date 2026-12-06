@@ -353,3 +353,8 @@ D (koruyun) maddeleri: kullanıcıyla konuşulacak.
 
 ## Avukat onayı (06.12.2026)
 - Kullanıcı avukatla görüştü: GDPR/Impressum metinleri ve AB temsilcisi (GDPR md. 27) konusu "tamam". Metinler olduğu gibi kalıyor; AB temsilcisi metne eklenmedi.
+
+## Pazar farkları onaylandı (06.12.2026)
+Kullanıcı onayladı; çevirilerde bu farklar bilerek korunur:
+1. Logolu Oshibori en az sipariş: Türkçe 3.000 adet; diğer diller 1 palet (36 koli, 9.000 adet).
+2. Ücretsiz numune kargosu: Türkçe "kargo bizden"; diğer dillerde kargo ücretini müşteri öder.
