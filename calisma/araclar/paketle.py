@@ -1,0 +1,52 @@
+# Webmaster için TEK paket: calisma/teslim/HijyenLab_Webmaster_Paketi.zip
+# Kullanılan dosyalar numaralı klasörlerde; eski bölüm dosyaları ve eski talimatlar yalnızca arsiv/ içinde.
+# Sıra: derleme betikleri → son_duzeltmeler.py → paketle.py
+import os, glob, zipfile
+
+K = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+T = K + '/teslim'
+OUT = T + '/HijyenLab_Webmaster_Paketi.zip'
+DILLER = ['tr', 'en', 'de', 'fr', 'es', 'ru', 'ro', 'ar', 'el', 'bg', 'it']
+plan = []  # (kaynak, zip içindeki yol)
+
+
+def ekle(src, hedef):
+    if os.path.isfile(src):
+        plan.append((src, hedef))
+    elif os.path.isdir(src):
+        for f in sorted(glob.glob(src + '/**/*', recursive=True)):
+            if os.path.isfile(f):
+                plan.append((f, hedef + '/' + os.path.relpath(f, src)))
+
+
+ekle(T + '/WEBMASTER_TALIMATI.txt', 'WEBMASTER_TALIMATI.txt')
+ekle(T + '/hijyenlab-baslik-kodu.html', '1-baslik-kodu/hijyenlab-baslik-kodu.html')
+for L in DILLER:
+    ekle(f'{T}/hijyenlab-ana-sayfa-{L}.html', f'2-ana-sayfalar/hijyenlab-ana-sayfa-{L}.html')
+for f in ['hijyenlab-seo-basliklar.txt', 'hijyenlab-paylasim-1200x630.jpg', 'hijyenlab-paylasim-1200x630-en.jpg']:
+    ekle(f'{T}/{f}', f'2-ana-sayfalar/{f}')
+ekle(T + '/yeni-sayfalar', '3-yeni-sayfalar')
+for f in glob.glob(T + '/blog/*'):
+    ekle(f, '4-blog/' + ('gorseller' if os.path.basename(f) == 'gorseller' else 'tr/' + os.path.basename(f)))
+for L in DILLER[1:]:
+    ekle(f'{T}/blog-diller/{L}', f'4-blog/{L}')
+for f in ['llms.txt', 'hijyenlab-logo-kobalt.svg', 'hijyenlab-logo-kobalt.png', 'hijyenlab-form-eposta.php']:
+    ekle(f'{T}/{f}', f'5-site-dosyalari/{f}')
+
+# arşiv: eski kurulum yöntemi (bölüm bölüm) ve eski talimatlar
+for f in sorted(glob.glob(T + '/hijyenlab-*-bolumu.html')):
+    ekle(f, 'arsiv/bolum-dosyalari/tr/' + os.path.basename(f))
+for L in DILLER[1:]:
+    if os.path.isdir(f'{T}/{L}'):
+        ekle(f'{T}/{L}', f'arsiv/bolum-dosyalari/{L}')
+for f in ['EK_AYRINTILI_TALIMAT.txt', 'SUNUCU_IHTIYAC_LISTESI.txt', 'hijyenlab-google-sema.html', 'hijyenlab-cerez-head.html',
+          'hijyenlab-kvkk-aydinlatma-metni.html', 'onizleme-masaustu.jpg', 'onizleme-telefon.jpg']:
+    ekle(f'{T}/{f}', 'arsiv/' + f)
+ekle(T + '/gorseller', 'arsiv/ana-sayfa-gorselleri-yedek')
+
+yollar = [h for _, h in plan]
+assert len(yollar) == len(set(yollar)), 'aynı yol iki kez'
+with zipfile.ZipFile(OUT, 'w', zipfile.ZIP_DEFLATED) as z:
+    for src, h in plan:
+        z.write(src, h)
+print(OUT, len(plan), 'dosya', round(os.path.getsize(OUT) / 1e6, 1), 'MB')
