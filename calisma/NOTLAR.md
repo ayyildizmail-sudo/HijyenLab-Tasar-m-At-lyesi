@@ -341,3 +341,5 @@ D (koruyun) maddeleri: kullanıcıyla konuşulacak.
 - seo_son.py: inLanguage artık klasör adından (おしぼり alıntısı "ja" yazdırıyordu).
 - Webmaster: tek WEBMASTER_TALIMATI.txt (aşamalı plan, 35–50 saat) + tek HijyenLab_Webmaster_Paketi.zip (`araclar/paketle.py`); eski bölüm dosyaları ve talimatlar zip içinde arsiv/. 4 eski zip silindi.
 - Bekleyen (onay): kalıp girişleri metni, mikrodalga uyarı cümlesi (ambalajda alüminyum var mı?), ana sayfa kısaltma (onizleme/ana-sayfa-kisaltma-onerisi.md), GDPR + Impressum (vergi/MERSİS/yetkili adı bekleniyor).
+- 06.12.2026 Firma bilgileri (kaşeden): İKA Kurumsal Tedarik Hizmetleri Ltd. Şti., Esentepe Mah. Talatpaşa Cad. No:5/6 Şişli / İstanbul,
+  Zincirlikuyu V.D. 470 133 1618, MERSİS 0470133161800001. Sitedeki adres "Talatpaşa Cad. No:5, 34394 Levent" — hangisi kullanılacak kullanıcıya soruldu. Yetkili adı bekleniyor.
