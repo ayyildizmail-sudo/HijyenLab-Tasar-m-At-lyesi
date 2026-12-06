@@ -130,3 +130,132 @@ BG  Adres:     /bg/topli-i-studeni-karpi/
     Başlık:    Топли и студени кърпи · Ресторанти и хотели | HijyenLab
     Açıklama:  Една кърпа, два начина на посрещане: топла при 70–80°C през зимата, студена при +4°C през лятото. С навити и сгънати мокри кърпи и Oshibori с лого.
 
+======================================================================
+RULO ISLAK HAVLU
+======================================================================
+TR  Adres:     /rulo-islak-havlu/
+    Başlık:    Logolu Rulo Islak Havlu · Rulo Islak Mendil 25×30 | HijyenLab
+    Açıklama:  Otel, restoran ve kafeler için logolu rulo ıslak havlu. 25×25, 25×30, 30×30, 30×35 cm; 60 gr/m² yırtılmayan kumaş, dört koku. Ücretsiz numune.
+
+EN  Adres:     /en/roll-wet-towels/
+    Başlık:    Custom Printed Roll Wet Towels · 25×30 cm | HijyenLab
+    Açıklama:  Custom-printed roll wet towels for hotels, restaurants and cafés. 25×25 to 30×35 cm, 60 g/m² tear-resistant fabric, four fragrances. Free samples.
+
+DE  Adres:     /de/feuchte-rolltuecher/
+    Başlık:    Feuchte Rolltücher mit Logo · 25×30 cm | HijyenLab
+    Açıklama:  Feuchte Rolltücher mit Ihrem Logo für Hotels, Restaurants und Cafés. 25×25 bis 30×35 cm, reißfester Vliesstoff 60 g/m², vier Düfte. Gratis Muster.
+
+FR  Adres:     /fr/serviettes-humides-rouleau/
+    Başlık:    Serviettes humides en rouleau personnalisées | HijyenLab
+    Açıklama:  Serviettes humides en rouleau avec votre logo pour hôtels, restaurants et cafés. De 25×25 à 30×35 cm, non-tissé 60 g/m², quatre parfums. Échantillons gratuits.
+
+ES  Adres:     /es/toallas-humedas-rollo/
+    Başlık:    Toallas húmedas en rollo con logo · 25×30 cm | HijyenLab
+    Açıklama:  Toallas húmedas en rollo con su logotipo para hoteles y restaurantes. De 25×25 a 30×35 cm, tejido de 60 g/m², cuatro fragancias. Muestras gratis.
+
+RU  Adres:     /ru/rulonnye-vlazhnye-polotenca/
+    Başlık:    Рулонные влажные полотенца с логотипом 25×30 | HijyenLab
+    Açıklama:  Рулонные влажные полотенца с логотипом для отелей, ресторанов и кафе. 25×25, 25×30, 30×30, 30×35 см; прочный материал 60 г/м², 4 аромата. Бесплатные образцы.
+
+RO  Adres:     /ro/servetele-umede-rulou/
+    Başlık:    Șervețele umede rulou cu logo · 25×30 cm | HijyenLab
+    Açıklama:  Șervețele umede rulou cu logo pentru hoteluri și restaurante. De la 25×25 la 30×35 cm, material de 60 g/m² care nu se rupe, patru parfumuri. Mostre gratuite.
+
+AR  Adres:     /ar/roll-wet-towels/
+    Başlık:    مناشف مبللة ملفوفة مطبوعة بشعاركم · 25×30 سم | HijyenLab
+    Açıklama:  مناشف مبللة ملفوفة مطبوعة بشعاركم للفنادق والمطاعم والمقاهي. مقاسات من 25×25 إلى 30×35 سم، قماش 60 غرام/م² لا يتمزق، أربعة عطور. عينات مجانية.
+
+EL  Adres:     /el/ygres-petsetes-rolo/
+    Başlık:    Υγρές πετσέτες ρολό με λογότυπο 25×30 | HijyenLab
+    Açıklama:  Υγρές πετσέτες ρολό με λογότυπο για ξενοδοχεία, εστιατόρια και καφέ. 25×25, 25×30, 30×30, 30×35 cm· ύφασμα 60 g/m², τέσσερα αρώματα. Δωρεάν δείγματα.
+
+BG  Adres:     /bg/naviti-mokri-karpi/
+    Başlık:    Навити мокри кърпи с лого 25×30 cm | HijyenLab
+    Açıklama:  Навити мокри кърпи с Вашето лого за хотели, ресторанти и кафенета. 25×25, 25×30, 30×30, 30×35 cm; здрав плат 60 g/m², четири аромата. Безплатни мостри.
+
+======================================================================
+KATLI ISLAK HAVLU
+======================================================================
+TR  Adres:     /katli-islak-havlu/
+    Başlık:    Logolu Katlı Islak Havlu 20×25 cm | HijyenLab
+    Açıklama:  14 cm'lik küçük paketten 20×25 cm katlı ıslak havlu. Rulo havluyla aynı 60 gr/m² kumaş, logolu ambalaj, sıcak ya da soğuk servis. Ücretsiz numune.
+
+EN  Adres:     /en/folded-wet-towels/
+    Başlık:    Custom Printed Folded Wet Towels 20×25 cm | HijyenLab
+    Açıklama:  A 20×25 cm folded wet towel from a compact 14 cm pack. Same 60 g/m² fabric as our roll towels, custom-printed pack, hot or cold. Free samples.
+
+DE  Adres:     /de/gefaltete-feuchttuecher/
+    Başlık:    Gefaltete Feuchttücher mit Logo 20×25 cm | HijyenLab
+    Açıklama:  Gefaltetes Feuchttuch 20×25 cm im kleinen 14-cm-Päckchen. Gleicher Vliesstoff (60 g/m²) wie das Rolltuch, mit Logo, heiß oder kalt. Gratis Muster.
+
+FR  Adres:     /fr/serviettes-humides-pliees/
+    Başlık:    Serviettes humides pliées personnalisées 20×25 | HijyenLab
+    Açıklama:  Serviette humide pliée 20×25 cm en sachet de 14 cm. Même non-tissé 60 g/m² que le rouleau, avec votre logo, chaude ou froide. Échantillons gratuits.
+
+ES  Adres:     /es/toallas-humedas-plegadas/
+    Başlık:    Toallas húmedas plegadas con logo 20×25 cm | HijyenLab
+    Açıklama:  Toalla húmeda plegada de 20×25 cm en un paquete de 14 cm. Mismo tejido de 60 g/m² que la de rollo, envase con logotipo, caliente o fría. Muestras gratis.
+
+RU  Adres:     /ru/slozhennye-vlazhnye-polotenca/
+    Başlık:    Сложенные влажные полотенца с логотипом 20×25 | HijyenLab
+    Açıklama:  Сложенное влажное полотенце 20×25 см в упаковке 14 см. Материал 60 г/м², как у рулонного, логотип на упаковке, горячая или холодная подача. Бесплатные образцы.
+
+RO  Adres:     /ro/servetele-umede-pliate/
+    Başlık:    Șervețele umede pliate cu logo 20×25 cm | HijyenLab
+    Açıklama:  Șervețel umed pliat de 20×25 cm, în pachet de 14 cm. Același material de 60 g/m² ca la rulou, ambalaj cu logo, servire caldă sau rece. Mostre gratuite.
+
+AR  Adres:     /ar/folded-wet-towels/
+    Başlık:    مناشف مبللة مطوية بشعاركم 20×25 سم | HijyenLab
+    Açıklama:  منشفة مبللة مطوية بمقاس 20×25 سم في عبوة 14 سم. القماش نفسه بوزن 60 غرام/م²، عبوة مطبوعة بشعاركم، تقديم ساخن أو بارد. عينات مجانية.
+
+EL  Adres:     /el/diplomenes-ygres-petsetes/
+    Başlık:    Διπλωμένες υγρές πετσέτες με λογότυπο 20×25 | HijyenLab
+    Açıklama:  Διπλωμένη υγρή πετσέτα 20×25 cm σε πακέτο 14 cm. Ίδιο ύφασμα 60 g/m² με την πετσέτα ρολό, με λογότυπο, ζεστή ή κρύα. Δωρεάν δείγματα.
+
+BG  Adres:     /bg/sganati-mokri-karpi/
+    Başlık:    Сгънати мокри кърпи с лого 20×25 cm | HijyenLab
+    Açıklama:  Сгъната мокра кърпа 20×25 cm в пакетче 14 cm. Същият плат 60 g/m² като навитата кърпа, опаковка с лого, топло или студено сервиране. Безплатни мостри.
+
+======================================================================
+LOGOLU ISLAK MENDIL
+======================================================================
+TR  Adres:     /logolu-islak-mendil/
+    Başlık:    Logolu Islak Mendil · Restoran ve Paket Servis İçin | HijyenLab
+    Açıklama:  Cebe sığan 7×12 cm paketli logolu ıslak mendil. Restoran, paket servis ve promosyon için; 50 gr/m², dört koku seçeneği. Ücretsiz numune.
+
+EN  Adres:     /en/custom-printed-wet-wipes/
+    Başlık:    Custom Printed Wet Wipes for Restaurants | HijyenLab
+    Açıklama:  Wet wipes with your logo in a pocket-sized 7×12 cm pack. For restaurants, takeaway and promotions; 50 g/m², four fragrances. Free samples.
+
+DE  Adres:     /de/erfrischungstuecher-mit-logo/
+    Başlık:    Erfrischungstücher mit Logo für Restaurants | HijyenLab
+    Açıklama:  Erfrischungstücher mit Ihrem Logo im 7×12-cm-Päckchen. Für Restaurants, Lieferservice und als Werbeartikel; 50 g/m², vier Düfte. Gratis Muster.
+
+FR  Adres:     /fr/lingettes-personnalisees/
+    Başlık:    Lingettes personnalisées pour restaurants | HijyenLab
+    Açıklama:  Lingettes humides avec votre logo en sachet de poche 7×12 cm. Pour restaurants, vente à emporter et promotion ; 50 g/m², quatre parfums. Échantillons gratuits.
+
+ES  Adres:     /es/toallitas-humedas-personalizadas/
+    Başlık:    Toallitas húmedas personalizadas con logo | HijyenLab
+    Açıklama:  Toallitas húmedas con su logotipo en sobre de bolsillo de 7×12 cm, para restaurantes, comida para llevar y promociones. Cuatro fragancias. Muestras gratis.
+
+RU  Adres:     /ru/vlazhnye-salfetki-s-logotipom/
+    Başlık:    Влажные салфетки с логотипом для ресторанов | HijyenLab
+    Açıklama:  Влажные салфетки с логотипом в карманной упаковке 7×12 см для ресторанов, доставки и промо. 50 г/м², четыре аромата на выбор. Бесплатные образцы.
+
+RO  Adres:     /ro/servetele-umede-personalizate/
+    Başlık:    Șervețele umede cu logo pentru restaurante | HijyenLab
+    Açıklama:  Șervețele umede personalizate, în plic de buzunar de 7×12 cm. Pentru restaurante, comenzi la pachet și promoții; 50 g/m², patru parfumuri. Mostre gratuite.
+
+AR  Adres:     /ar/custom-wet-wipes/
+    Başlık:    مناديل مبللة مطبوعة بالشعار للمطاعم | HijyenLab
+    Açıklama:  مناديل مبللة مطبوعة بشعاركم في عبوة بحجم الجيب 7×12 سم. للمطاعم والطلبات الخارجية والترويج؛ 50 غرام/م²، أربعة عطور. عينات مجانية.
+
+EL  Adres:     /el/ygra-mantilakia-me-logotypo/
+    Başlık:    Υγρά μαντηλάκια με λογότυπο για εστιατόρια | HijyenLab
+    Açıklama:  Υγρά μαντηλάκια με λογότυπο σε πακέτο τσέπης 7×12 cm για εστιατόρια, take away και διαφήμιση. 50 g/m², τέσσερα αρώματα. Δωρεάν δείγματα.
+
+BG  Adres:     /bg/mokri-karpichki-s-logo/
+    Başlık:    Мокри кърпички с лого за ресторанти | HijyenLab
+    Açıklama:  Мокри кърпички с лого в джобно пакетче 7×12 cm за ресторанти, храна за вкъщи и реклама. 50 g/m², четири аромата. Безплатни мостри.
+

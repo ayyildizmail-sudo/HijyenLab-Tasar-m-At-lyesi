@@ -49,8 +49,10 @@ Tag Manager ayarı GEREKMEZ.
    Kontrol: Tarayıcıda örn. hijyenlab.com/en/ → sağ tık → Sayfa kaynağını görüntüle → "canonical" arayın →
    https://www.hijyenlab.com/en/ yazmalı. Aynı yerde 10 dilin "hreflang" satırı görünmeli.
 
-6) YENİ SAYFALAR (Oshibori, ısıtıcı, sıcak-soğuk) · HijyenLab_Yeni_Sayfalar.zip
-   a) Görseller: HijyenLab_Yeni_Sayfalar.zip içindeki gorseller/ klasöründeki 37 dosyayı (video dahil) FTP veya
+6) YENİ SAYFALAR (Oshibori, ısıtıcı, sıcak-soğuk, rulo ıslak havlu, katlı ıslak havlu, ıslak mendil) · HijyenLab_Yeni_Sayfalar.zip
+   Toplam 6 sayfa × 10 dil = 60 sayfa. Ana sayfadaki rulo, katlı ve mendil kartlarında bu sayfalara bağlantı var;
+   bu yüzden yeni sayfaları ana sayfayla AYNI GÜN yayına alın.
+   a) Görseller: HijyenLab_Yeni_Sayfalar.zip içindeki gorseller/ klasöründeki 40 dosyayı (video dahil) FTP veya
       dosya yöneticisiyle /wp-content/uploads/hijyenlab-yeni-sayfalar/ klasörüne yükleyin. Klasörü siz oluşturun.
       Ortam Kütüphanesi'ne YÜKLEMEYİN (adlar ve yollar değişir, görseller kırılır).
       Kontrol: https://www.hijyenlab.com/wp-content/uploads/hijyenlab-yeni-sayfalar/oshibori-tabak-yesil-cay.webp açılmalı.
