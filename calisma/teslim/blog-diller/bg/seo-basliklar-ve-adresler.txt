@@ -83,7 +83,7 @@ Nereye: WordPress sayfa adresi (kalıcı bağlantı) + Yoast SEO başlığı ve 
 
 16  Adres:     /bg/blog/topli-karpi-v-samoleta-i-na-yahtata/
     Dosya:     16-topli-karpi-v-samoleta-i-na-yahtata.html
-    Başlık:    Топли кърпи в самолета и на яхтата: кога и каква? | HijyenLab
+    Başlık:    Топли кърпи в самолета и на яхтата: кога и каква?
     Açıklama:  Топли и студени кърпи в авиокомпаниите и на яхти: кога се поднасят, кой продукт да изберете и как да ги затоплите? Oshibori, навита мокра кърпа и поръчка с лого.
 
 17  Adres:     /bg/blog/dizayn-na-paketche-mokri-karpichki-saveti/

@@ -33,7 +33,7 @@ Nereye: WordPress sayfa adresi (kalıcı bağlantı) + Yoast SEO başlığı ve 
 
 06  Adres:     /ru/blog/vlazhnye-polotenca-s-logotipom-zakaz-cena-sroki/
     Dosya:     06-vlazhnye-polotenca-s-logotipom-zakaz-cena-sroki.html
-    Başlık:    Влажные полотенца с логотипом: заказ, цена, сроки | HijyenLab
+    Başlık:    Влажные полотенца с логотипом: заказ, цена, сроки
     Açıklama:  Минимальный заказ влажных полотенец с логотипом, что влияет на цену и сроки производства. Чек-лист для сравнения предложений и пример расчёта.
 
 07  Adres:     /ru/blog/chto-takoe-ifra-aromaty-vlazhnyh-polotenec/
@@ -63,7 +63,7 @@ Nereye: WordPress sayfa adresi (kalıcı bağlantı) + Yoast SEO başlığı ve 
 
 12  Adres:     /ru/blog/skolko-vlazhnyh-polotenec-nuzhno-restoranu-v-mesyac/
     Dosya:     12-skolko-vlazhnyh-polotenec-nuzhno-restoranu-v-mesyac.html
-    Başlık:    Сколько влажных полотенец нужно ресторану в месяц | HijyenLab
+    Başlık:    Сколько влажных полотенец нужно ресторану в месяц
     Açıklama:  Рассчитайте месячную потребность ресторана во влажных полотенцах: 3 шт. на гостя, 2 салфетки на заказ доставки. Примеры для одного и нескольких филиалов.
 
 13  Adres:     /ru/blog/vlazhnye-salfetki-dlya-dostavki/
@@ -73,7 +73,7 @@ Nereye: WordPress sayfa adresi (kalıcı bağlantı) + Yoast SEO başlığı ve 
 
 14  Adres:     /ru/blog/material-vlazhnyh-polotenec-spanleys-plotnost/
     Dosya:     14-material-vlazhnyh-polotenec-spanleys-plotnost.html
-    Başlık:    Материал влажных полотенец: nonwoven, спанлейс, г/м² | HijyenLab
+    Başlık:    Материал влажных полотенец: nonwoven, спанлейс, г/м²
     Açıklama:  Что значат nonwoven, спанлейс и г/м² (gsm) в предложении на влажные полотенца? Таблица плотности, материалы HijyenLab и что сравнивать при выборе.
 
 15  Adres:     /ru/blog/podogrevatel-vlazhnyh-polotenec-ispolzovanie-i-chistka/
@@ -83,7 +83,7 @@ Nereye: WordPress sayfa adresi (kalıcı bağlantı) + Yoast SEO başlığı ve 
 
 16  Adres:     /ru/blog/goryachie-polotenca-v-samolete-i-na-yahte/
     Dosya:     16-goryachie-polotenca-v-samolete-i-na-yahte.html
-    Başlık:    Горячие полотенца в самолёте и на яхте: когда и какие | HijyenLab
+    Başlık:    Горячие полотенца в самолёте и на яхте: когда и какие
     Açıklama:  Горячие и холодные полотенца в авиакомпаниях и на яхтах: когда подавать, какой продукт выбрать и как нагреть. Oshibori, рулонные полотенца и логотип.
 
 17  Adres:     /ru/blog/sovety-po-dizaynu-upakovki-vlazhnyh-salfetok/
@@ -93,7 +93,7 @@ Nereye: WordPress sayfa adresi (kalıcı bağlantı) + Yoast SEO başlığı ve 
 
 18  Adres:     /ru/blog/vlazhnye-polotenca-dlya-kebabnoy-i-rybnogo-restorana/
     Dosya:     18-vlazhnye-polotenca-dlya-kebabnoy-i-rybnogo-restorana.html
-    Başlık:    Влажные полотенца для кебабной и рыбного ресторана | HijyenLab
+    Başlık:    Влажные полотенца для кебабной и рыбного ресторана
     Açıklama:  Какое влажное полотенце, размер и аромат выбрать для кебабной, гриль-ресторана и рыбного ресторана? Горячая и холодная подача, доставка и заказ с логотипом.
 
 19  Adres:     /ru/blog/vlazhnye-salfetki-s-logotipom-dlya-meropriyatiy/

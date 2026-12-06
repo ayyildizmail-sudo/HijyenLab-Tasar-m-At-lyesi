@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name:       HijyenLab Kurulum
- * Description:       HijyenLab yeni sitesini (11 dil: ana sayfalar, 6 ürün sayfası, blog) tek düğmeyle kurar; Yoast, WPML, görseller, başlık kodu ve site ayarlarını yapar. Araçlar → HijyenLab Kurulum.
- * Version:           1.0.0
+ * Description:       HijyenLab yeni sitesini (11 dil: ana sayfalar, 6 ürün sayfası, blog) tek düğmeyle kurar; Yoast, WPML, görseller, başlık kodu ve site ayarlarını yapar. "Her şeyi geri al" değiştirdiği ayarları da geri yükler. Araçlar → HijyenLab Kurulum.
+ * Version:           1.1.0
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            HijyenLab
@@ -11,11 +11,12 @@
 
 defined('ABSPATH') || exit;
 
-define('HLK_SURUM', '1.0.0');
+define('HLK_SURUM', '1.1.0');
 define('HLK_DIR', plugin_dir_path(__FILE__));
 define('HLK_VERI', HLK_DIR . 'veri/');
 define('HLK_DILLER', 'tr,en,de,fr,es,ru,ro,ar,el,bg,it');
 define('HLK_TEL', '+905425699869');
+define('HLK_PARCA', 7); // bir istekte kurulan sayfa sayısı (zaman aşımına karşı küçük tutulur)
 
 /* =====================================================================
  * 1. SİTEDE SÜREKLİ ÇALIŞAN KISIM (ayarlar "Hazırlık" adımında açılır)
@@ -66,9 +67,13 @@ add_action('wp_head', function () {
 add_action('wp_loaded', function () {
     add_filter('robots_txt', function ($t) {
         if (!hlk_ayar('site_duzeltmeleri')) return $t;
-        return "User-agent: *\nDisallow: /wp-content/uploads/wpo/wpo-plugins-tables-list.json\n\nSitemap: " . home_url('/sitemap_index.xml') . "\n";
+        return hlk_robots_metni();
     }, PHP_INT_MAX);
 });
+
+function hlk_robots_metni() {
+    return "User-agent: *\nDisallow: /wp-content/uploads/wpo/wpo-plugins-tables-list.json\n\nSitemap: " . home_url('/sitemap_index.xml') . "\n";
+}
 
 // llms.txt (kök dizine kopyalanamadıysa buradan verilir)
 add_action('init', function () {
@@ -88,6 +93,27 @@ add_action('plugins_loaded', function () {
         require_once HLK_VERI . 'hijyenlab-form-eposta.php';
     }
 }, 20);
+
+// hreflang x-default → İngilizce sürüm (WPML'de x-default için kayıtlı bir ayar yok; WPML'in filtreleriyle yapılır).
+// Sayfanın İngilizcesi varsa x-default ona gider (ana sayfada /en/); yoksa WPML'in kendi değeri kalır.
+$GLOBALS['hlk_xdefault'] = null;
+add_filter('wpml_hreflangs', function ($h) {
+    if (!hlk_ayar('xdefault_en') || !is_array($h)) return $h;
+    foreach ($h as $kod => $url) {
+        if ($kod !== 'x-default' && preg_match('#^en([-_]|$)#i', (string) $kod)) {
+            $h['x-default'] = $url;
+            $GLOBALS['hlk_xdefault'] = $url;
+            break;
+        }
+    }
+    return $h;
+}, 99);
+// WPML x-default'u diziden ayrı ekleyen bir sürümse: çıktıda tek bir x-default kalsın, o da İngilizceye gitsin
+add_filter('wpml_hreflangs_html', function ($html) {
+    if (!hlk_ayar('xdefault_en') || !is_string($html) || empty($GLOBALS['hlk_xdefault'])) return $html;
+    $html = preg_replace('#<link[^>]+hreflang=["\']x-default["\'][^>]*>\s*#i', '', $html);
+    return $html . '<link rel="alternate" hreflang="x-default" href="' . esc_url($GLOBALS['hlk_xdefault']) . '" />' . PHP_EOL;
+}, 99);
 
 // Yasal bilgiler (Impressum) bağlantısı: ana sayfa dışındaki sayfaların en altında
 function hlk_dil() {
@@ -200,7 +226,8 @@ function hlk_html($s) {
     return is_readable($f) ? file_get_contents($f) : '';
 }
 
-// Sayfanın içeriği: Elementor (Tam Genişlik, tek HTML bileşeni) + yedek olarak blok düzenleyici içeriği
+// Sayfanın içeriği: Elementor (Tam Genişlik, tek HTML bileşeni) + yedek olarak blok düzenleyici içeriği.
+// _hlk_ozet = yazılan HTML'in md5'i: sonradan elle değiştirilip değiştirilmediği buna bakılarak anlaşılır.
 function hlk_icerik_yaz($id, $html) {
     update_post_meta($id, '_elementor_data', wp_slash(wp_json_encode(hlk_elementor_veri($html))));
     update_post_meta($id, '_elementor_edit_mode', 'builder');
@@ -213,13 +240,35 @@ function hlk_icerik_yaz($id, $html) {
     update_post_meta($id, '_elementor_page_settings', $ps);
     update_post_meta($id, '_hlk_ozet', md5($html));
     delete_post_meta($id, '_elementor_css');
+    delete_post_meta($id, '_elementor_element_cache');
 }
 
-function hlk_icerik_dogru_mu($id, $html) {
-    $d = json_decode((string) get_post_meta($id, '_elementor_data', true), true);
-    $w = isset($d[0]['elements'][0]['settings']['html']) ? $d[0]['elements'][0]['settings']['html']
-        : (isset($d[0]['elements'][0]['elements'][0]['settings']['html']) ? $d[0]['elements'][0]['elements'][0]['settings']['html'] : null);
-    return $w === $html;
+// Sayfadaki Elementor içeriğinin tamamı: eklentinin yazdığı biçimde tek bir HTML bileşeniyse onun HTML'i,
+// içerik yok / okunamıyorsa null, başka bir yapıya dönüştürülmüşse (elle eklenen bölümler vb.) false.
+function hlk_widget_html($id) {
+    $ham = get_post_meta($id, '_elementor_data', true);
+    if (!is_string($ham) || trim($ham) === '') return null;
+    $d = json_decode($ham, true);
+    if (!is_array($d) || !$d) return null;
+    if (count($d) !== 1 || empty($d[0]['elements']) || !is_array($d[0]['elements'])) return false;
+    $e = $d[0]['elements'];
+    if (count($e) === 1 && isset($e[0]['elType']) && $e[0]['elType'] === 'column') $e = isset($e[0]['elements']) && is_array($e[0]['elements']) ? $e[0]['elements'] : array();
+    if (count($e) !== 1 || !isset($e[0]['settings']['html'])) return false;
+    return (string) $e[0]['settings']['html'];
+}
+
+// 'ayni'  = paketteki hâliyle aynı
+// 'eski'  = eklentinin yazdığı hâl duruyor ama paket yenilenmiş (güncellenebilir)
+// 'bozuk' = içerik yok / boş (onarılır)
+// 'elle'  = eklentinin yazdığından farklı: elle düzenlenmiş, dokunulmaz
+function hlk_icerik_durumu($id, $html) {
+    $w = hlk_widget_html($id);
+    if ($w === null || ($w !== false && trim(wp_strip_all_tags($w)) === '' && stripos($w, '<img') === false)) return 'bozuk';
+    if ($w === false) return 'elle';
+    if ($w === $html) return 'ayni';
+    $oz = (string) get_post_meta($id, '_hlk_ozet', true);
+    if ($oz !== '' && hash_equals($oz, md5($w))) return 'eski';
+    return 'elle';
 }
 
 function hlk_yoast_yaz($id, $s) {
@@ -296,54 +345,107 @@ function hlk_eklenti_bul($parcalar) {
     return $bulunan;
 }
 
+// Hazırlığın kapatmayı önerdiği eklentiler (yalnızca yönetim sayfasında işaretli bırakılanlar kapatılır)
+function hlk_cakisan_eklentiler() {
+    if (!function_exists('is_plugin_active')) require_once ABSPATH . 'wp-admin/includes/plugin.php';
+    $gruplar = array(
+        'cerez'    => array('cookie-law-info/', 'complianz-gdpr/', 'cookie-notice/', 'gdpr-cookie-compliance/', 'cookiebot/', 'real-cookie-banner/'),
+        'whatsapp' => array('creame-whatsapp-me/', 'joinchat/'),
+    );
+    $r = array();
+    foreach ($gruplar as $g => $p) {
+        foreach (hlk_eklenti_bul($p) as $dosya => $ad) {
+            if (is_plugin_active($dosya)) $r[$dosya] = array('ad' => $ad, 'grup' => $g);
+        }
+    }
+    return $r;
+}
+
+/* ---------- Ayar yedeği (geri alma için) ----------
+ * hlk_yedek_ayar: Hazırlığın değiştirdiği her şeyin İLK değeri. Her değer yalnızca ilk kez değiştirilirken
+ * kaydedilir; yeniden kurulumda üzerine yazılmaz. "Her şeyi geri al" bunları geri yükler ve yedeği siler. */
+
+function hlk_yedek() {
+    $y = get_option('hlk_yedek_ayar', array());
+    return is_array($y) ? $y : array();
+}
+
+function hlk_yedek_al($bolum, $anahtar, $deger) {
+    $y = hlk_yedek();
+    if (!isset($y[$bolum]) || !is_array($y[$bolum])) $y[$bolum] = array();
+    if (array_key_exists((string) $anahtar, $y[$bolum])) return;
+    $y[$bolum][(string) $anahtar] = $deger;
+    if (empty($y['zaman'])) $y['zaman'] = time();
+    update_option('hlk_yedek_ayar', $y, false);
+}
+
+function hlk_yedek_secenek($ad) {
+    $yok = new stdClass();
+    $v = get_option($ad, $yok);
+    hlk_yedek_al('secenek', $ad, $v === $yok ? array('var' => false) : array('var' => true, 'deger' => $v));
+}
+
+function hlk_yedek_meta($id, $anahtar, $degerler) {
+    hlk_yedek_al('meta', (int) $id . '|' . $anahtar, array_values((array) $degerler));
+}
+
 
 /* =====================================================================
  * 3. ADIMLAR
  * ===================================================================== */
 
-// Adım 1: bütün site için hazırlık
-function hlk_hazirlik() {
+// Adım 1: bütün site için hazırlık. $kapat: yönetim sayfasında işaretli bırakılan eklenti dosyaları
+function hlk_hazirlik($kapat = array()) {
     $s = array();
-    // görseller
+    // görseller (hijyenlab-site: ana sayfa görselleri, logo, paylaşım görselleri)
     foreach (array('hijyenlab-yeni-sayfalar', 'hijyenlab-blog', 'hijyenlab-site') as $k) {
         list($t, $h) = hlk_kopyala(HLK_VERI . 'gorseller/' . $k, WP_CONTENT_DIR . '/uploads/' . $k);
         $s[] = array($h ? 'hata' : 'tamam', "Görseller → /wp-content/uploads/$k/ ($t dosya" . ($h ? ", $h dosya YAZILAMADI: klasör izinlerine bakın" : '') . ')');
     }
     // llms.txt
     $kok = ABSPATH . 'llms.txt';
+    hlk_yedek_al('dosya', 'llms.txt', is_file($kok) ? (string) @file_get_contents($kok) : null);
     if (@copy(HLK_VERI . 'llms.txt', $kok)) $s[] = array('tamam', 'llms.txt sitenin kök dizinine yazıldı.');
     else $s[] = array('tamam', 'llms.txt kök dizine yazılamadı; eklenti aynı adresten veriyor.');
     // robots.txt
     $rob = ABSPATH . 'robots.txt';
     if (is_file($rob)) {
-        @copy($rob, ABSPATH . 'robots.txt.hlk-yedek');
-        $yeni = "User-agent: *\nDisallow: /wp-content/uploads/wpo/wpo-plugins-tables-list.json\n\nSitemap: " . home_url('/sitemap_index.xml') . "\n";
-        $s[] = @file_put_contents($rob, $yeni) ? array('tamam', 'robots.txt düzeltildi (eskisi robots.txt.hlk-yedek).') : array('uyari', 'robots.txt dosyası yazılamadı. Elle: Aşama "Elle yapılacaklar" madde 3.');
+        hlk_yedek_al('dosya', 'robots.txt', (string) @file_get_contents($rob));
+        if (!is_file(ABSPATH . 'robots.txt.hlk-yedek')) @copy($rob, ABSPATH . 'robots.txt.hlk-yedek');
+        $s[] = @file_put_contents($rob, hlk_robots_metni()) ? array('tamam', 'robots.txt düzeltildi (eskisi yedeklendi; "Geri al" geri yükler).') : array('uyari', 'robots.txt dosyası yazılamadı. Elle: Aşama "Elle yapılacaklar" madde 3.');
     } else {
         $s[] = array('tamam', 'robots.txt tek grup olarak üretiliyor.');
     }
     // sürekli ayarlar
-    foreach (array('baslik_kodu', 'site_duzeltmeleri', 'form', 'impressum') as $k) hlk_ayar_yaz($k, true);
-    $s[] = array('tamam', 'Başlık kodu (çerez izni + Google Analytics + şirket bilgisi), telefonda yakınlaştırma, tel: bağlantısı, Impressum bağlantısı ve form → e-posta açıldı.');
+    foreach (array('baslik_kodu', 'site_duzeltmeleri', 'form', 'impressum', 'xdefault_en') as $k) hlk_ayar_yaz($k, true);
+    $s[] = array('tamam', 'Başlık kodu (çerez izni + Google Analytics + şirket bilgisi), telefonda yakınlaştırma, tel: bağlantısı, Impressum bağlantısı, form → e-posta ve hreflang x-default → İngilizce açıldı.');
     // WPCode'daki eski başlık kodu: çift olmasın
     global $wpdb;
     $eski = $wpdb->get_col("SELECT ID FROM {$wpdb->posts} WHERE post_type='wpcode' AND post_status='publish' AND (post_content LIKE '%TEK BAŞLIK KODU%' OR post_content LIKE '%hijyenlab_form_talep%')");
     foreach ($eski as $id) {
+        hlk_yedek_al('wpcode', $id, 'publish');
         wp_update_post(array('ID' => $id, 'post_status' => 'draft'));
-        $s[] = array('tamam', "WPCode'daki eski HijyenLab kodu (#$id) kapatıldı; artık eklenti yüklüyor.");
+        $s[] = array('tamam', "WPCode'daki eski HijyenLab kodu (#$id) kapatıldı; artık eklenti yüklüyor (Geri al yeniden açar).");
     }
-    // çakışan eklentiler
-    if (!function_exists('deactivate_plugins')) require_once ABSPATH . 'wp-admin/includes/plugin.php';
-    $kapat = hlk_eklenti_bul(array('creame-whatsapp-me/', 'joinchat/', 'cookie-law-info/', 'complianz-gdpr/', 'cookie-notice/', 'gdpr-cookie-compliance/', 'cookiebot/', 'real-cookie-banner/'));
-    foreach ($kapat as $dosya => $ad) {
-        if (is_plugin_active($dosya)) { deactivate_plugins($dosya); $s[] = array('tamam', "$ad devre dışı bırakıldı (sayfalarda kendi düğmesi / çerez şeridi var)."); }
+    // çakışan eklentiler: yalnızca yönetim sayfasında işaretli olanlar
+    $kapat = array_map('strval', (array) $kapat);
+    foreach (hlk_cakisan_eklentiler() as $dosya => $e) {
+        if (!in_array($dosya, $kapat, true)) {
+            $s[] = array('bilgi', $e['ad'] . ' açık bırakıldı (kutunun işareti kaldırılmıştı).' . ($e['grup'] === 'cerez' ? ' Sayfalarda iki çerez şeridi görünebilir.' : ' Sayfalarda iki WhatsApp düğmesi görünebilir.'));
+            continue;
+        }
+        if (!current_user_can('activate_plugins')) { $s[] = array('uyari', $e['ad'] . ': eklenti kapatma yetkiniz yok, açık bırakıldı.'); continue; }
+        hlk_yedek_al('eklenti', $dosya, $e['ad']);
+        deactivate_plugins($dosya);
+        $s[] = array('tamam', $e['ad'] . ' devre dışı bırakıldı (' . ($e['grup'] === 'cerez' ? 'yeni çerez şeridi başlık kodunda' : 'sayfalarda kendi WhatsApp düğmesi var') . '; "Her şeyi geri al" yeniden açar).');
     }
     // WPML: yeni diller
     if (hlk_wpml()) {
         global $sitepress;
-        $etkin = hlk_etkin_diller();
+        $etkin = hlk_etkin_diller_taze();
         $eksik = array_values(array_diff(array('el', 'bg', 'it'), $etkin));
         if ($eksik && is_object($sitepress) && method_exists($sitepress, 'set_active_languages')) {
+            hlk_yedek_al('wpml', 'diller', $etkin);
             try {
                 $sitepress->set_active_languages(array_merge($etkin, $eksik));
                 if (method_exists($sitepress, 'clear_cache')) $sitepress->clear_cache();
@@ -359,6 +461,7 @@ function hlk_hazirlik() {
         if (function_exists('icl_get_setting') && icl_get_setting('seo') !== null) {
             $seo = icl_get_setting('seo');
             if (is_array($seo) && empty($seo['head_langs']) && method_exists($sitepress, 'set_setting')) {
+                hlk_yedek_al('wpml', 'seo', $seo);
                 $seo['head_langs'] = 1; $sitepress->set_setting('seo', $seo, true);
                 $s[] = array('tamam', 'WPML: hreflang etiketleri açıldı.');
             }
@@ -368,6 +471,7 @@ function hlk_hazirlik() {
     }
     // Yoast: kuruluş bilgisi ve eski "KARGO ÜCRETSİZ" açıklaması
     if (class_exists('WPSEO_Options')) {
+        foreach (array('company_or_person', 'company_name', 'other_social_urls', 'twitter_site') as $k) hlk_yedek_al('yoast', $k, WPSEO_Options::get($k));
         WPSEO_Options::set('company_or_person', 'company');
         WPSEO_Options::set('company_name', 'HijyenLab');
         $diger = (array) WPSEO_Options::get('other_social_urls', array());
@@ -380,7 +484,7 @@ function hlk_hazirlik() {
     // Yabancı ana sayfalardaki yanlış canonical
     $s = array_merge($s, hlk_canonical_temizle());
     hlk_onbellek_temizle();
-    $s[] = array('tamam', 'Önbellek temizlendi.');
+    $s[] = array('tamam', 'Önbellek temizlendi. Değiştirilen ayarların eski değerleri kaydedildi ("Her şeyi geri al" geri yükler).');
     return $s;
 }
 
@@ -399,6 +503,7 @@ function hlk_kargo_temizle() {
     $kalip = '%KARGO ÜCRETSİZ%';
     $tag = get_option('blogdescription');
     if (is_string($tag) && stripos($tag, 'KARGO') !== false && stripos($tag, 'CRETS') !== false) {
+        hlk_yedek_secenek('blogdescription');
         update_option('blogdescription', '');
         $s[] = array('tamam', 'Site sloganındaki eski "KARGO ÜCRETSİZ" yazısı silindi.');
     }
@@ -408,15 +513,19 @@ function hlk_kargo_temizle() {
             if (!is_array($v)) continue;
             $deg = false;
             foreach ($v as $k => $x) {
-                if (is_string($x) && mb_stripos($x, 'KARGO ÜCRETSİZ') !== false) { $v[$k] = ''; $deg = true; }
+                if (is_string($x) && mb_stripos($x, 'KARGO ÜCRETSİZ') !== false) { hlk_yedek_al('secenek_anahtar', "$o|$k", $x); $v[$k] = ''; $deg = true; }
             }
             if ($deg) { update_option($o, $v); $s[] = array('tamam', "Yoast ayarlarındaki eski \"KARGO ÜCRETSİZ\" yazısı silindi ($o)."); }
         }
     }
-    $n = (int) $wpdb->get_var($wpdb->prepare("SELECT COUNT(*) FROM {$wpdb->postmeta} WHERE meta_key LIKE %s AND meta_value LIKE %s", '_yoast_wpseo_%', $kalip));
-    if ($n) {
-        $wpdb->query($wpdb->prepare("DELETE FROM {$wpdb->postmeta} WHERE meta_key IN ('_yoast_wpseo_metadesc','_yoast_wpseo_opengraph-description','_yoast_wpseo_twitter-description') AND meta_value LIKE %s", $kalip));
-        $s[] = array('tamam', "$n sayfadaki eski \"KARGO ÜCRETSİZ\" Google açıklaması silindi.");
+    $rows = $wpdb->get_results($wpdb->prepare("SELECT meta_id, post_id, meta_key, meta_value FROM {$wpdb->postmeta} WHERE meta_key IN ('_yoast_wpseo_metadesc','_yoast_wpseo_opengraph-description','_yoast_wpseo_twitter-description') AND meta_value LIKE %s", $kalip), ARRAY_A);
+    if ($rows) {
+        $grup = array(); $ids = array();
+        foreach ($rows as $r) { $grup[$r['post_id'] . '|' . $r['meta_key']][] = maybe_unserialize($r['meta_value']); $ids[] = (int) $r['meta_id']; }
+        foreach ($grup as $k => $v) { list($pid, $mk) = explode('|', $k, 2); hlk_yedek_meta($pid, $mk, $v); }
+        $wpdb->query("DELETE FROM {$wpdb->postmeta} WHERE meta_id IN (" . implode(',', array_map('intval', $ids)) . ')');
+        foreach (array_unique(array_map(function ($r) { return (int) $r['post_id']; }, $rows)) as $pid) wp_cache_delete($pid, 'post_meta');
+        $s[] = array('tamam', count(array_unique(wp_list_pluck($rows, 'post_id'))) . ' sayfadaki eski "KARGO ÜCRETSİZ" Google açıklaması silindi.');
     }
     if (hlk_wpml()) {
         $tablo = $wpdb->prefix . 'icl_string_translations';
@@ -440,6 +549,7 @@ function hlk_canonical_temizle() {
     foreach (explode(',', HLK_DILLER) as $d) {
         $id = hlk_ana_sayfa_id($d);
         if ($id && get_post_meta($id, '_yoast_wpseo_canonical', true)) {
+            hlk_yedek_meta($id, '_yoast_wpseo_canonical', get_post_meta($id, '_yoast_wpseo_canonical', false));
             delete_post_meta($id, '_yoast_wpseo_canonical');
             hlk_yoast_yenile($id);
             $s[] = array('tamam', strtoupper($d) . ' ana sayfasındaki yanlış canonical silindi (yabancı dillerin Google\'da çıkmamasının sebebi).');
@@ -448,15 +558,21 @@ function hlk_canonical_temizle() {
     return $s;
 }
 
-// Adım 2: bir dilin ürün sayfaları ve blogu
-function hlk_sayfalar_kur($dil) {
+// Adım 2: bir dilin ürün sayfaları ve blogu (parça parça: zaman aşımına karşı)
+function hlk_sayfa_listesi($dil) {
+    $liste = array_values(array_filter(hlk_sayfalar(), function ($x) use ($dil) { return $x['dil'] === $dil && $x['tur'] !== 'ana'; }));
+    usort($liste, function ($a, $b) { return ($a['ebeveyn'] !== '') - ($b['ebeveyn'] !== ''); }); // önce üst sayfalar
+    return $liste;
+}
+
+function hlk_sayfalar_kur($dil, $bas = 0, $adet = 0) {
     $s = array();
     if (hlk_wpml() && !in_array($dil, hlk_etkin_diller_taze(), true)) {
         return array(array('hata', strtoupper($dil) . ': WPML\'de bu dil etkin değil. Önce "1. Hazırlık" ya da WPML → Diller.'));
     }
     if (!hlk_wpml() && $dil !== 'tr') return array(array('hata', 'WPML yok: yalnızca Türkçe kurulabilir.'));
-    $liste = array_values(array_filter(hlk_sayfalar(), function ($x) use ($dil) { return $x['dil'] === $dil && $x['tur'] !== 'ana'; }));
-    usort($liste, function ($a, $b) { return ($a['ebeveyn'] !== '') - ($b['ebeveyn'] !== ''); }); // önce üst sayfalar
+    $tum = hlk_sayfa_listesi($dil);
+    $liste = $adet ? array_slice($tum, $bas, $adet) : $tum;
     if (hlk_wpml()) do_action('wpml_switch_language', $dil);
     hlk_kses_kapat();
     $yeni = 0; $guncel = 0;
@@ -467,11 +583,16 @@ function hlk_sayfalar_kur($dil) {
         else $s[] = array($r[0], $r[1]);
     }
     if (hlk_wpml()) do_action('wpml_switch_language', null);
-    hlk_onbellek_temizle();
-    array_unshift($s, array('tamam', strtoupper($dil) . ": $yeni sayfa oluşturuldu, $guncel sayfa güncellendi (" . count($liste) . ' sayfa: 6 ürün sayfası, blog ve ' . (count($liste) - 7) . ' yazı).'));
+    $son = !$adet || $bas + $adet >= count($tum);
+    if ($son) hlk_onbellek_temizle();
+    $aralik = $adet ? ' [' . ($bas + 1) . '–' . min(count($tum), $bas + $adet) . ' / ' . count($tum) . ']' : '';
+    array_unshift($s, array('tamam', strtoupper($dil) . "$aralik: $yeni sayfa oluşturuldu, $guncel sayfa güncellendi" . ($son ? ' (bu dilde toplam ' . count($tum) . ' sayfa: 6 ürün sayfası, blog ve ' . (count($tum) - 7) . ' yazı).' : '.')));
     return $s;
 }
 
+// Yeni sayfa önce TASLAK olarak, işaretleri (_hlk_grup/_hlk_dil) aynı anda yazılarak oluşturulur;
+// içerik, dil ve Yoast yazıldıktan sonra en son yayımlanır. Kesilirse işaretli bir taslak kalır:
+// sonraki denemede bulunup tamamlanır, "Geri al" da onu siler.
 function hlk_sayfa_kur($x) {
     $html = hlk_html($x);
     if ($html === '') return array('hata', $x['adres'] . ': dosya okunamadı (' . $x['dosya'] . ').');
@@ -482,29 +603,43 @@ function hlk_sayfa_kur($x) {
     }
     $id = hlk_bul($x['grup'], $x['dil']);
     $mevcut = (bool) $id;
+    if ($mevcut && hlk_icerik_durumu($id, $html) === 'elle') {
+        return array('uyari', $x['adres'] . ': içerik elle değiştirilmiş, dokunulmadı. (Paketteki hâlini istiyorsanız sayfayı çöp kutusuna taşıyıp bu dili yeniden kurun.)');
+    }
     if (!$id) {
         $c = hlk_cakisma($x['slug'], $parent, $x['dil']);
         if ($c) return array('uyari', $x['adres'] . ": bu adreste sitede zaten bir sayfa var (#$c, \"" . get_the_title($c) . '"). Dokunulmadı. O sayfayı silin ya da adresini değiştirin, sonra bu dili yeniden kurun.');
     }
-    $arr = array('post_type' => 'page', 'post_status' => 'publish', 'post_title' => $x['baslik'], 'post_name' => $x['slug'],
+    $arr = array('post_type' => 'page', 'post_title' => $x['baslik'], 'post_name' => $x['slug'],
         'post_parent' => $parent, 'post_content' => "<!-- wp:html -->\n" . $html . "\n<!-- /wp:html -->",
         'comment_status' => 'closed', 'ping_status' => 'closed', 'menu_order' => 0);
-    if ($mevcut) $arr['ID'] = $id;
-    $r = $mevcut ? wp_update_post(wp_slash($arr), true) : wp_insert_post(wp_slash($arr), true);
+    if ($mevcut) {
+        $arr['ID'] = $id;
+        $r = wp_update_post(wp_slash($arr), true);
+    } else {
+        $arr['post_status'] = 'draft';
+        $arr['meta_input'] = array('_hlk_grup' => $x['grup'], '_hlk_dil' => $x['dil'], '_hlk_surum' => HLK_SURUM);
+        $r = wp_insert_post(wp_slash($arr), true);
+    }
     if (is_wp_error($r) || !$r) return array('hata', $x['adres'] . ': kaydedilemedi (' . (is_wp_error($r) ? $r->get_error_message() : '?') . ').');
     $id = (int) $r;
-    update_post_meta($id, '_hlk_grup', $x['grup']);
-    update_post_meta($id, '_hlk_dil', $x['dil']);
     update_post_meta($id, '_hlk_surum', HLK_SURUM);
     hlk_dil_ata($id, $x['dil'], $x['grup']);
-    // dil atandıktan sonra adres yeniden (WPML aynı adresi başka dilde serbest bırakır)
-    wp_update_post(wp_slash(array('ID' => $id, 'post_name' => $x['slug'], 'post_parent' => $parent)));
     hlk_icerik_yaz($id, $html);
     hlk_yoast_yaz($id, $x);
+    // dil atandıktan sonra adres yeniden (WPML aynı adresi başka dilde serbest bırakır) ve yayına alma
+    wp_update_post(wp_slash(array('ID' => $id, 'post_name' => $x['slug'], 'post_parent' => $parent, 'post_status' => 'publish')));
     hlk_yoast_yenile($id);
     $ad = get_post_field('post_name', $id);
     if ($ad !== $x['slug']) return array('uyari', $x['adres'] . ": sayfa kuruldu ama adresi \"$ad\" oldu (aynı adlı başka bir sayfa/yazı/çöp kutusu kaydı var). O kaydı kaldırıp bu dili yeniden kurun.");
     return array($mevcut ? 'guncel' : 'yeni', '');
+}
+
+function hlk_ana_meta_anahtarlari() {
+    return array('_elementor_data', '_elementor_edit_mode', '_elementor_template_type', '_elementor_version', '_elementor_page_settings',
+        '_wp_page_template', '_yoast_wpseo_title', '_yoast_wpseo_metadesc', '_yoast_wpseo_opengraph-title',
+        '_yoast_wpseo_opengraph-description', '_yoast_wpseo_opengraph-image', '_yoast_wpseo_twitter-image', '_yoast_wpseo_canonical',
+        '_yoast_wpseo_meta-robots-noindex');
 }
 
 // Adım 3: bir dilin ana sayfası (eskisi yedeklenir; "Geri al" ile döner)
@@ -517,37 +652,56 @@ function hlk_ana_kur($dil) {
     if (hlk_wpml() && !in_array($dil, hlk_etkin_diller_taze(), true)) return array(array('hata', strtoupper($dil) . ': WPML\'de bu dil etkin değil.'));
     if (!hlk_wpml() && $dil !== 'tr') return array(array('hata', 'WPML yok: yalnızca Türkçe kurulabilir.'));
     $html = hlk_html($x);
+    if ($html === '') return array(array('hata', strtoupper($dil) . ': ana sayfa dosyası okunamadı.'));
     hlk_kses_kapat();
     $id = hlk_ana_sayfa_id($dil);
-    $s = array();
     if (!$id) {
-        $r = wp_insert_post(wp_slash(array('post_type' => 'page', 'post_status' => 'publish', 'post_title' => 'HijyenLab',
-            'post_name' => 'hijyenlab-' . $dil, 'post_content' => "<!-- wp:html -->\n" . $html . "\n<!-- /wp:html -->")), true);
-        if (is_wp_error($r)) return array(array('hata', strtoupper($dil) . ': ana sayfa oluşturulamadı.'));
+        // önceki denemede yarıda kalmış (henüz dili atanmamış) taslak var mı?
+        $q = get_posts(array('post_type' => 'page', 'post_status' => 'any', 'posts_per_page' => 1, 'fields' => 'ids', 'suppress_filters' => true,
+            'meta_query' => array(array('key' => '_hlk_yeni_ana', 'compare' => 'EXISTS'), array('key' => '_hlk_ana', 'value' => $dil))));
+        $id = $q ? (int) $q[0] : 0;
+    }
+    $s = array();
+    $yeni = false;
+    $ilk = !$id || get_post_status($id) !== 'publish';
+    if (!$id) {
+        $r = wp_insert_post(wp_slash(array('post_type' => 'page', 'post_status' => 'draft', 'post_title' => 'HijyenLab',
+            'post_name' => 'hijyenlab-' . $dil, 'post_content' => "<!-- wp:html -->\n" . $html . "\n<!-- /wp:html -->",
+            'meta_input' => array('_hlk_yeni_ana' => 1, '_hlk_ana' => $dil))), true);
+        if (is_wp_error($r) || !$r) return array(array('hata', strtoupper($dil) . ': ana sayfa oluşturulamadı.'));
         $id = (int) $r;
-        update_post_meta($id, '_hlk_yeni_ana', 1);
+    }
+    if (get_post_meta($id, '_hlk_yeni_ana', true)) {
+        $yeni = true;
+        if (hlk_icerik_durumu($id, $html) === 'elle') return array(array('uyari', strtoupper($dil) . ' ana sayfası: içerik elle değiştirilmiş, dokunulmadı.'));
         $trid = apply_filters('wpml_element_trid', null, $on, 'post_page');
         hlk_dil_ata($id, $dil, 'ana', $trid);
-        $s[] = array('tamam', strtoupper($dil) . ': bu dilde ana sayfa yoktu; Türkçe ana sayfanın çevirisi olarak oluşturuldu.');
+        $s[] = $ilk ? array('tamam', strtoupper($dil) . ': bu dilde ana sayfa yoktu; Türkçe ana sayfanın çevirisi olarak oluşturuldu.')
+                    : array('tamam', strtoupper($dil) . ' ana sayfası (eklentinin oluşturduğu) güncellendi.');
     } else {
+        $ilk = !get_post_meta($id, '_hlk_ana', true);
+        if (!$ilk && hlk_icerik_durumu($id, $html) === 'elle') {
+            return array(array('uyari', strtoupper($dil) . ' ana sayfası: içerik elle değiştirilmiş, dokunulmadı.'));
+        }
         if (!metadata_exists('post', $id, '_hlk_yedek')) {
             $p = get_post($id);
             $yedek = array('post_content' => $p->post_content, 'meta' => array());
-            foreach (array('_elementor_data', '_elementor_edit_mode', '_elementor_template_type', '_elementor_version', '_elementor_page_settings',
-                         '_wp_page_template', '_yoast_wpseo_title', '_yoast_wpseo_metadesc', '_yoast_wpseo_opengraph-title',
-                         '_yoast_wpseo_opengraph-description', '_yoast_wpseo_opengraph-image', '_yoast_wpseo_twitter-image', '_yoast_wpseo_canonical') as $k) {
+            foreach (hlk_ana_meta_anahtarlari() as $k) {
                 if (metadata_exists('post', $id, $k)) $yedek['meta'][$k] = get_post_meta($id, $k, true);
             }
             update_post_meta($id, '_hlk_yedek', wp_slash($yedek));
         }
-        wp_update_post(wp_slash(array('ID' => $id, 'post_content' => "<!-- wp:html -->\n" . $html . "\n<!-- /wp:html -->")));
     }
     update_post_meta($id, '_hlk_ana', $dil);
     hlk_icerik_yaz($id, $html);
     hlk_yoast_yaz($id, $x);
+    $guncelle = array('ID' => $id, 'post_content' => "<!-- wp:html -->\n" . $html . "\n<!-- /wp:html -->");
+    if ($yeni) $guncelle['post_status'] = 'publish';
+    wp_update_post(wp_slash($guncelle));
     hlk_yoast_yenile($id);
     hlk_onbellek_temizle();
-    if (!get_post_meta($id, '_hlk_yeni_ana', true)) array_unshift($s, array('tamam', strtoupper($dil) . ' ana sayfası yeni tasarımla değiştirildi (eskisi yedeklendi). Google başlığı, açıklama ve paylaşım görseli girildi.'));
+    if (!$yeni) array_unshift($s, $ilk ? array('tamam', strtoupper($dil) . ' ana sayfası yeni tasarımla değiştirildi (eskisi yedeklendi). Google başlığı, açıklama ve paylaşım görseli girildi.')
+                                       : array('tamam', strtoupper($dil) . ' ana sayfası güncellendi (eski hâlinin yedeği duruyor).'));
     return $s;
 }
 
@@ -571,19 +725,23 @@ function hlk_kontrol($dil, $bas, $adet) {
         $x = null;
         foreach (hlk_sayfalar() as $y) if ($y['dil'] === $dil && $y['grup'] === $k['grup']) $x = $y;
         if (!$k['id']) { $s[] = array($x['tur'] === 'ana' ? 'uyari' : 'hata', $k['adres'] . ': henüz kurulmadı.'); continue; }
-        // içerik bozulduysa (ör. WPML alan kopyalama) onar
+        if (get_post_status($k['id']) !== 'publish') { $s[] = array('uyari', $k['adres'] . ': taslak olarak kalmış (kurulum yarıda kesilmiş). Bu dilde "Sayfaları kur" / "Ana sayfayı değiştir" düğmesine yeniden basın.'); continue; }
+        // İçerik boş/bozuksa onar; eklentinin yazdığı hâl duruyorsa pakete göre güncelle; elle değiştirildiyse dokunma
         $html = hlk_html($x);
-        if (!hlk_icerik_dogru_mu($k['id'], $html)) { hlk_icerik_yaz($k['id'], $html); $s[] = array('tamam', $k['adres'] . ': içerik farklıydı, yeniden yazıldı.'); }
+        $durum = hlk_icerik_durumu($k['id'], $html);
+        if ($durum === 'bozuk') { hlk_icerik_yaz($k['id'], $html); $s[] = array('tamam', $k['adres'] . ': içerik boştu ya da bozuktu, yeniden yazıldı.'); }
+        elseif ($durum === 'eski') { hlk_icerik_yaz($k['id'], $html); $s[] = array('tamam', $k['adres'] . ': içerik paketin yeni hâliyle güncellendi.'); }
+        elseif ($durum === 'elle') { $s[] = array('uyari', $k['adres'] . ': içerik elle değiştirilmiş, dokunulmadı.'); }
         $url = get_permalink($k['id']);
         $beklenen = home_url($k['adres']);
         if (untrailingslashit($url) !== untrailingslashit($beklenen)) $s[] = array('uyari', $k['adres'] . ": WordPress adresi farklı: $url");
-        $r = wp_remote_get(add_query_arg('hlk', time(), $url), array('timeout' => 20, 'sslverify' => false, 'redirection' => 3));
+        $r = wp_remote_get(add_query_arg('hlk', time(), $url), array('timeout' => 15, 'sslverify' => false, 'redirection' => 3));
         if (is_wp_error($r)) { $s[] = array('uyari', $k['adres'] . ': sunucu kendi sayfasını açamadı (' . $r->get_error_message() . '). Tarayıcıda elle bakın.'); continue; }
         $kod = wp_remote_retrieve_response_code($r);
         $b = wp_remote_retrieve_body($r);
         $sorun = array();
         if ($kod !== 200) $sorun[] = "HTTP $kod";
-        if (strpos($b, 'hl-') === false) $sorun[] = 'yeni tasarım görünmüyor';
+        if ($durum !== 'elle' && strpos($b, 'hl-') === false) $sorun[] = 'yeni tasarım görünmüyor';
         if (preg_match('#<title>([^<]*)</title>#i', $b, $m) && trim(html_entity_decode($m[1], ENT_QUOTES, 'UTF-8')) !== $x['seo_baslik']) $sorun[] = 'Google başlığı farklı: "' . trim(html_entity_decode($m[1])) . '"';
         if (preg_match('#<link[^>]+rel=["\']canonical["\'][^>]+href=["\']([^"\']+)#i', $b, $m) && untrailingslashit(strtok($m[1], '?')) !== untrailingslashit($beklenen)) $sorun[] = 'canonical yanlış: ' . $m[1];
         if (preg_match_all('#gtag/js\?id=G-YTYTTW115Q#', $b) > 1) $sorun[] = 'Google Analytics iki kez yükleniyor';
@@ -594,29 +752,127 @@ function hlk_kontrol($dil, $bas, $adet) {
     return $s;
 }
 
-// Geri al: eklentinin kurduğu sayfalar çöp kutusuna, ana sayfalar eski hâline
+// Olmayan bir adres 404 vermeli. "404 → ana sayfa" yönlendirmesi Google'da soft 404 sayılır. Eklenti bunu yalnızca bildirir.
+function hlk_404_testi() {
+    $url = home_url('/hlk-olmayan-adres-' . strtolower(wp_generate_password(8, false, false)) . '/');
+    $r = wp_remote_get($url, array('timeout' => 15, 'sslverify' => false, 'redirection' => 0));
+    if (is_wp_error($r)) return array(array('uyari', '404 testi yapılamadı (' . $r->get_error_message() . '). Tarayıcıda olmayan bir adres açın: hata sayfası gelmeli, ana sayfaya gitmemeli.'));
+    $kod = (int) wp_remote_retrieve_response_code($r);
+    if ($kod === 404) return array(array('tamam', 'Olmayan adresler doğru şekilde "404 bulunamadı" veriyor.'));
+    $kim = array();
+    foreach (hlk_eklenti_bul(array('all-404-redirect-to-homepage/', '404-to-homepage/', 'redirect-404-to-homepage/', '404-solution/', 'redirect-404-error-page-to-homepage-or-custom-page/', '404page/', 'wp-404-auto-redirect-to-similar-post/', 'redirection/')) as $f => $ad) {
+        if (is_plugin_active($f)) $kim[] = $ad;
+    }
+    $ne = $kim ? 'Büyük olasılıkla bunu yapan eklenti: ' . implode(', ', $kim) . ' → Eklentiler sayfasında "Devre dışı bırak" (Redirection ise yalnızca 404 kuralını kapatın).'
+               : 'Bunu yapan eklentiyi ya da tema ayarını ("404 → ana sayfa") bulup kapatın.';
+    if (in_array($kod, array(301, 302, 307, 308), true)) {
+        $yer = wp_remote_retrieve_header($r, 'location');
+        return array(array('uyari', "Olmayan adresler 404 yerine $kod ile " . ($yer ? $yer . ' adresine' : 'başka bir adrese') . ' yönleniyor. Google bunu "soft 404" sayar; bozuk adresler Search Console\'da görünmez. ' . $ne . ' Eklenti bunu kendisi kapatmaz.'));
+    }
+    return array(array('uyari', "Olmayan bir adres HTTP $kod döndü (404 bekleniyordu). " . $ne));
+}
+
+// Geri al: eklentinin kurduğu sayfalar çöp kutusuna, ana sayfalar eski hâline, Hazırlığın değiştirdiği her şey ilk değerine
 function hlk_geri_al() {
     $s = array();
+    $y = hlk_yedek();
     hlk_kses_kapat();
+    if (!function_exists('activate_plugin')) require_once ABSPATH . 'wp-admin/includes/plugin.php';
+    // 1) kapatılan eklentiler (çerez eklentisi başlık kodundan önce geri gelsin)
+    if (!empty($y['eklenti'])) {
+        if (!current_user_can('activate_plugins')) {
+            $s[] = array('uyari', 'Eklenti açma yetkiniz yok: ' . implode(', ', $y['eklenti']) . ' Eklentiler sayfasından açılmalı.');
+        } else {
+            foreach ($y['eklenti'] as $dosya => $ad) {
+                if (is_plugin_active($dosya)) continue;
+                ob_start(); $r = activate_plugin($dosya); ob_end_clean();
+                $s[] = is_wp_error($r) ? array('uyari', "$ad yeniden açılamadı (" . $r->get_error_message() . '). Eklentiler sayfasından açın.') : array('tamam', "$ad yeniden açıldı.");
+            }
+        }
+    }
+    // 2) WPCode parçacıkları
+    foreach ((array) (isset($y['wpcode']) ? $y['wpcode'] : array()) as $id => $durum) {
+        if (get_post((int) $id)) { wp_update_post(array('ID' => (int) $id, 'post_status' => $durum)); $s[] = array('tamam', "WPCode parçacığı #$id yeniden açıldı."); }
+    }
+    // 3) sayfalar
     $q = get_posts(array('post_type' => 'page', 'post_status' => 'any', 'posts_per_page' => -1, 'fields' => 'ids', 'suppress_filters' => true,
         'meta_query' => array('relation' => 'OR', array('key' => '_hlk_grup', 'compare' => 'EXISTS'), array('key' => '_hlk_yeni_ana', 'compare' => 'EXISTS'))));
     foreach ($q as $id) wp_trash_post($id);
     if ($q) $s[] = array('tamam', count($q) . ' sayfa çöp kutusuna taşındı.');
     $q = get_posts(array('post_type' => 'page', 'post_status' => 'any', 'posts_per_page' => -1, 'fields' => 'ids', 'suppress_filters' => true, 'meta_key' => '_hlk_yedek'));
     foreach ($q as $id) {
-        $y = get_post_meta($id, '_hlk_yedek', true);
-        if (!is_array($y)) continue;
-        wp_update_post(wp_slash(array('ID' => $id, 'post_content' => $y['post_content'])));
-        foreach (array('_elementor_data', '_elementor_edit_mode', '_elementor_template_type', '_elementor_version', '_elementor_page_settings', '_wp_page_template',
-                     '_yoast_wpseo_title', '_yoast_wpseo_metadesc', '_yoast_wpseo_opengraph-title', '_yoast_wpseo_opengraph-description',
-                     '_yoast_wpseo_opengraph-image', '_yoast_wpseo_twitter-image', '_hlk_ozet') as $k) delete_post_meta($id, $k);
-        foreach ($y['meta'] as $k => $v) update_post_meta($id, $k, wp_slash($v));
+        $ay = get_post_meta($id, '_hlk_yedek', true);
+        if (!is_array($ay)) continue;
+        wp_update_post(wp_slash(array('ID' => $id, 'post_content' => $ay['post_content'])));
+        foreach (array_merge(hlk_ana_meta_anahtarlari(), array('_hlk_ozet')) as $k) delete_post_meta($id, $k);
+        foreach ($ay['meta'] as $k => $v) update_post_meta($id, $k, wp_slash($v));
         delete_post_meta($id, '_hlk_yedek'); delete_post_meta($id, '_hlk_ana');
         hlk_yoast_yenile($id);
         $s[] = array('tamam', 'Ana sayfa #' . $id . ' (' . strtoupper(hlk_dil_kodu($id)) . ') eski hâline döndü.');
     }
-    foreach (array('baslik_kodu', 'site_duzeltmeleri', 'form', 'impressum') as $k) hlk_ayar_yaz($k, false);
-    $s[] = array('tamam', 'Başlık kodu ve site düzeltmeleri kapatıldı. Kapatılan eklentileri (Joinchat, çerez eklentisi) isterseniz Eklentiler sayfasından yeniden açın.');
+    // 4) silinen meta değerleri (canonical, "KARGO ÜCRETSİZ" açıklamaları)
+    $n = 0;
+    foreach ((array) (isset($y['meta']) ? $y['meta'] : array()) as $k => $degerler) {
+        list($pid, $mk) = explode('|', $k, 2);
+        $pid = (int) $pid;
+        if (!get_post($pid) || metadata_exists('post', $pid, $mk)) continue;
+        foreach ((array) $degerler as $v) add_post_meta($pid, $mk, wp_slash($v));
+        hlk_yoast_yenile($pid);
+        $n++;
+    }
+    if ($n) $s[] = array('tamam', "$n silinmiş Yoast değeri (canonical / açıklama) geri yüklendi.");
+    // 5) seçenekler
+    foreach ((array) (isset($y['secenek']) ? $y['secenek'] : array()) as $ad => $v) {
+        if (!empty($v['var'])) update_option($ad, $v['deger']); else delete_option($ad);
+        $s[] = array('tamam', ($ad === 'blogdescription' ? 'Site sloganı' : $ad) . ' eski değerine döndü.');
+    }
+    foreach ((array) (isset($y['secenek_anahtar']) ? $y['secenek_anahtar'] : array()) as $k => $v) {
+        list($o, $ak) = explode('|', $k, 2);
+        $ov = get_option($o);
+        if (!is_array($ov)) continue;
+        $ov[$ak] = $v;
+        update_option($o, $ov);
+    }
+    if (!empty($y['secenek_anahtar'])) $s[] = array('tamam', 'Yoast başlık/paylaşım ayarlarındaki eski yazılar geri yüklendi.');
+    if (!empty($y['yoast']) && class_exists('WPSEO_Options')) {
+        foreach ($y['yoast'] as $k => $v) WPSEO_Options::set($k, $v);
+        $s[] = array('tamam', 'Yoast kuruluş ve sosyal hesap ayarları eski hâline döndü.');
+    }
+    // 6) WPML
+    if (!empty($y['wpml']) && hlk_wpml()) {
+        global $sitepress;
+        if (isset($y['wpml']['seo']) && is_object($sitepress) && method_exists($sitepress, 'set_setting')) {
+            $sitepress->set_setting('seo', $y['wpml']['seo'], true);
+            $s[] = array('tamam', 'WPML hreflang ayarı eski hâline döndü.');
+        }
+        if (!empty($y['wpml']['diller']) && is_object($sitepress) && method_exists($sitepress, 'set_active_languages')) {
+            $cikan = array_diff(hlk_etkin_diller_taze(), $y['wpml']['diller']);
+            if ($cikan) {
+                try {
+                    $sitepress->set_active_languages($y['wpml']['diller']);
+                    if (method_exists($sitepress, 'clear_cache')) $sitepress->clear_cache();
+                } catch (\Throwable $e) {}
+                delete_option('_icl_cache');
+                $s[] = array('tamam', 'WPML: eklenen diller (' . implode(', ', $cikan) . ') yeniden kapatıldı.');
+            }
+        }
+    }
+    // 7) robots.txt ve llms.txt
+    $d = isset($y['dosya']) ? $y['dosya'] : array();
+    if (array_key_exists('robots.txt', $d) && is_string($d['robots.txt'])) {
+        $s[] = @file_put_contents(ABSPATH . 'robots.txt', $d['robots.txt']) !== false ? array('tamam', 'robots.txt eski hâline döndü.') : array('uyari', 'robots.txt geri yazılamadı; eskisi robots.txt.hlk-yedek dosyasında.');
+    }
+    if (array_key_exists('llms.txt', $d)) {
+        $kok = ABSPATH . 'llms.txt';
+        if (is_string($d['llms.txt'])) @file_put_contents($kok, $d['llms.txt']);
+        elseif (is_file($kok) && md5_file($kok) === @md5_file(HLK_VERI . 'llms.txt')) @unlink($kok);
+        $s[] = array('tamam', 'llms.txt eski hâline döndü.');
+    }
+    // 8) eklentinin sürekli ayarları
+    foreach (array('baslik_kodu', 'site_duzeltmeleri', 'form', 'impressum', 'xdefault_en') as $k) hlk_ayar_yaz($k, false);
+    $s[] = array('tamam', 'Başlık kodu, site düzeltmeleri, form ucu ve x-default ayarı kapatıldı.');
+    if (empty($y)) $s[] = array('bilgi', 'Kayıtlı ayar yedeği yoktu (Hazırlık bu sürümle çalışmamış); yalnızca sayfalar ve ana sayfalar geri alındı.');
+    delete_option('hlk_yedek_ayar');
     hlk_onbellek_temizle();
     return $s;
 }
@@ -649,15 +905,18 @@ function hlk_durum() {
     $t = wp_get_theme();
     $s[] = array('bilgi', 'Tema: ' . $t->get('Name') . ' ' . $t->get('Version'));
     foreach (array(array('revslider/', 'Slider Revolution: yeni ana sayfalar kullanmıyor. Başka sayfada kullanılmıyorsa sonra kapatılabilir.'),
-                   array('wpcode', 'WPCode: eski HijyenLab kodu varsa Hazırlık kapatır.'),
-                   array('wp-fastest-cache/', 'WP Fastest Cache: her adımdan sonra önbellek kendiliğinden temizlenir.')) as $e) {
-        foreach (hlk_eklenti_bul(array($e[0])) as $f => $ad) if (is_plugin_active($f)) $s[] = array('bilgi', $e[1]);
+                   array('wpcode', 'WPCode: eski HijyenLab kodu varsa Hazırlık kapatır (Geri al yeniden açar).'),
+                   array('wp-fastest-cache/', 'WP Fastest Cache: her adımdan sonra önbellek kendiliğinden temizlenir.'),
+                   array('all-404-redirect-to-homepage/', '"All 404 Redirect to Homepage" etkin: olmayan adresleri ana sayfaya yönlendiriyor (Google bunu soft 404 sayar). Eklentiler sayfasından devre dışı bırakın.')) as $e) {
+        foreach (hlk_eklenti_bul(array($e[0])) as $f => $ad) if (is_plugin_active($f)) $s[] = array($e[0] === 'all-404-redirect-to-homepage/' ? 'uyari' : 'bilgi', $e[1]);
     }
     $wpfc = json_decode((string) get_option('WpFastestCache'), true);
     if (is_array($wpfc) && (!empty($wpfc['wpFastestCacheCombineJs']) || !empty($wpfc['wpFastestCacheCombineJsPowerFul']) || !empty($wpfc['wpFastestCacheRenderBlocking']))) {
         $s[] = array('uyari', 'WP Fastest Cache\'te "JS birleştir / Render Blocking JS" açık: sayfalardaki küçük kodlar bozulabilir. Kapatın (Kontrol adımı da bakar).');
     }
-    if (is_file(ABSPATH . 'robots.txt')) $s[] = array('bilgi', 'Sunucuda robots.txt dosyası var; Hazırlık düzeltir (yedeğini alır).');
+    if (is_file(ABSPATH . 'robots.txt')) $s[] = array('bilgi', 'Sunucuda robots.txt dosyası var; Hazırlık düzeltir (eskisini saklar, Geri al geri yükler).');
+    $y = hlk_yedek();
+    if (!empty($y['zaman'])) $s[] = array('bilgi', 'Ayar yedeği var (' . wp_date('d.m.Y H:i', $y['zaman']) . '): "Her şeyi geri al" Hazırlıktan önceki ayarlara döner.');
     return $s;
 }
 
@@ -675,14 +934,21 @@ add_action('wp_ajax_hlk_islem', function () {
     @set_time_limit(300);
     $adim = isset($_POST['adim']) ? sanitize_key($_POST['adim']) : '';
     $dil = isset($_POST['dil']) ? sanitize_key($_POST['dil']) : '';
+    $bas = isset($_POST['bas']) ? max(0, (int) $_POST['bas']) : 0;
     if ($dil && !in_array($dil, explode(',', HLK_DILLER), true)) wp_send_json_error('dil');
     try {
         switch ($adim) {
-            case 'hazirlik': $r = hlk_hazirlik(); break;
-            case 'sayfalar': $r = hlk_sayfalar_kur($dil); break;
+            case 'hazirlik':
+                $kapat = isset($_POST['kapat']) ? array_map('sanitize_text_field', (array) wp_unslash($_POST['kapat'])) : array();
+                $r = hlk_hazirlik($kapat); break;
+            case 'sayfalar_say':
+                $hazir = hlk_wpml() ? in_array($dil, hlk_etkin_diller_taze(), true) : $dil === 'tr';
+                wp_send_json_success(array('adet' => $hazir ? count(hlk_sayfa_listesi($dil)) : 1, 'parca' => HLK_PARCA));
+            case 'sayfalar': $r = hlk_sayfalar_kur($dil, $bas, HLK_PARCA); break;
             case 'ana': $r = hlk_ana_kur($dil); break;
             case 'kontrol_say': wp_send_json_success(array('adet' => count(hlk_kontrol_listesi($dil))));
-            case 'kontrol': $r = hlk_kontrol($dil, (int) $_POST['bas'], 4); break;
+            case 'kontrol': $r = hlk_kontrol($dil, $bas, 4); break;
+            case 'test404': $r = hlk_404_testi(); break;
             case 'geri_al': $r = hlk_geri_al(); break;
             default: wp_send_json_error('adim');
         }
@@ -712,20 +978,33 @@ function hlk_durum_tablosu() {
     return $o . '</tbody></table>';
 }
 
+function hlk_kapat_kutulari() {
+    $e = hlk_cakisan_eklentiler();
+    if (!$e) return '<p style="max-width:900px;color:#555">Kapatılacak çerez ya da WhatsApp (Joinchat) eklentisi bulunamadı.</p>';
+    $o = '<fieldset style="max-width:900px;border:1px solid #ccd0d4;background:#fff;padding:8px 14px;margin:8px 0"><legend style="font-weight:600;padding:0 4px">Hazırlık şu eklentileri KAPATACAK (istemediğinizin işaretini kaldırın; "Her şeyi geri al" yeniden açar)</legend>';
+    foreach ($e as $dosya => $x) {
+        $neden = $x['grup'] === 'cerez'
+            ? 'çerez eklentisi. Yeni sayfaların kendi çerez şeridi var; iki şerit çıkmasın diye kapatılır. Dikkat: bu eklenti YouTube, Facebook pikseli gibi başka kodları da izne bağlıyorsa onlar kapatınca izinsiz çalışabilir.'
+            : 'WhatsApp düğmesi. Yeni sayfalarda kendi WhatsApp düğmesi var; iki düğme çıkmasın diye kapatılır.';
+        $o .= '<p style="margin:6px 0"><label><input type="checkbox" class="hlk-kapat" value="' . esc_attr($dosya) . '" checked> <b>' . esc_html($x['ad']) . '</b> kapatılsın: ' . esc_html($neden) . '</label></p>';
+    }
+    return $o . '</fieldset>';
+}
+
 function hlk_sayfa() {
     $ikon = array('tamam' => '✅', 'uyari' => '⚠️', 'hata' => '❌', 'bilgi' => 'ℹ️');
     echo '<div class="wrap"><h1>HijyenLab Kurulum <small style="font-size:13px;color:#666">sürüm ' . HLK_SURUM . ' · ' . count(hlk_sayfalar()) . ' sayfa</small></h1>';
     echo '<p style="max-width:900px">Bu eklenti yeni HijyenLab sitesini kurar: 11 dilde ürün sayfaları, blog ve yazılar, ana sayfalar; Google başlıkları (Yoast), dil bağlantıları (WPML), görseller, çerez izni ve Google Analytics. '
-        . 'Aynı düğmeye ikinci kez basmak bir şeyi çoğaltmaz, yalnızca günceller. <b>Başlamadan önce sitenin tam yedeğini alın.</b></p>';
+        . 'Aynı düğmeye ikinci kez basmak bir şeyi çoğaltmaz, yalnızca günceller; elle değiştirdiğiniz sayfalara dokunmaz. <b>Başlamadan önce sitenin tam yedeğini alın; mümkünse önce bir deneme (staging) kopyasında deneyin.</b></p>';
     echo '<h2>Ön kontrol</h2><ul style="max-width:900px">';
     foreach (hlk_durum() as $d) echo '<li>' . $ikon[$d[0]] . ' ' . esc_html($d[1]) . '</li>';
     echo '</ul>';
-    echo '<h2>Tek düğme</h2><p><button id="hlk-hepsi" class="button button-primary button-hero">Hepsini kur (yaklaşık 10–20 dakika)</button></p>';
+    echo '<h2>Tek düğme</h2>' . hlk_kapat_kutulari() . '<p><button id="hlk-hepsi" class="button button-primary button-hero">Hepsini kur (yaklaşık 10–20 dakika)</button></p>';
     echo '<p style="max-width:900px;color:#555">Sırası: 1) Hazırlık → 2) her dilde ürün sayfaları ve blog → 3) her dilde ana sayfa → 4) her sayfanın açılıp açılmadığının kontrolü. Sekmeyi kapatmayın; bitince aşağıda özet çıkar. '
-        . 'Yarıda kalırsa düğmeye yeniden basın; kurulmuş olanlar yalnızca güncellenir.</p>';
-    echo '<h2>Dil dil</h2><p><button class="button hlk-tek" data-adim="hazirlik">1. Hazırlık (bütün site)</button></p><div id="hlk-tablo">' . hlk_durum_tablosu() . '</div>';
-    echo '<h2>Sonuç</h2><div id="hlk-ozet" style="max-width:900px;font-size:14px;margin-bottom:8px"></div><div id="hlk-log" style="max-width:900px;max-height:520px;overflow:auto;background:#fff;border:1px solid #ccd0d4;padding:10px;font:13px/1.6 monospace;white-space:pre-wrap">Henüz bir şey yapılmadı.</div>';
-    echo '<h2 style="margin-top:32px">Geri al</h2><p><button id="hlk-geri" class="button">Her şeyi geri al</button> <span style="color:#666">Eklentinin kurduğu sayfalar çöp kutusuna gider, ana sayfalar eski hâline döner.</span></p></div>';
+        . 'Yarıda kalırsa düğmeye yeniden basın; kurulmuş olanlar yalnızca güncellenir, yarım kalanlar (taslak) tamamlanır.</p>';
+    echo '<h2>Dil dil</h2><p><button class="button hlk-tek" data-adim="hazirlik">1. Hazırlık (bütün site; yukarıdaki kutulara bakar)</button></p><div id="hlk-tablo">' . hlk_durum_tablosu() . '</div>';
+    echo '<h2>Sonuç</h2><div id="hlk-ozet" style="max-width:900px;font-size:14px;margin-bottom:8px"></div><div id="hlk-log" role="log" aria-live="polite" style="max-width:900px;max-height:520px;overflow:auto;background:#fff;border:1px solid #ccd0d4;padding:10px;font:13px/1.6 monospace;white-space:pre-wrap">Henüz bir şey yapılmadı.</div>';
+    echo '<h2 style="margin-top:32px">Geri al</h2><p><button id="hlk-geri" class="button">Her şeyi geri al</button> <span style="color:#666;display:inline-block;max-width:760px">Eklentinin kurduğu sayfalar çöp kutusuna gider, ana sayfalar eski hâline döner; kapatılan eklentiler (çerez, Joinchat) ve WPCode kodu yeniden açılır; site sloganı, Yoast ayarları ve açıklamaları, canonical değerleri, WPML dilleri ve hreflang ayarı, robots.txt ve llms.txt Hazırlıktan önceki hâline döner. Kopyalanan görseller klasörde kalır (zararsız).</span></p></div>';
     $diller = wp_json_encode(explode(',', HLK_DILLER));
     $n = wp_create_nonce('hlk');
     $ik = wp_json_encode($ikon);
@@ -735,16 +1014,20 @@ function hlk_sayfa() {
 var D=$diller, N='$n', IK=$ik, log=document.getElementById('hlk-log'), ozet=document.getElementById('hlk-ozet'), say={tamam:0,uyari:0,hata:0,bilgi:0}, mesgul=false;
 function yaz(t){ if(log.textContent==='Henüz bir şey yapılmadı.')log.textContent=''; log.textContent+=t+'\\n'; log.scrollTop=log.scrollHeight; }
 function ist(adim,dil,bas){ var f=new FormData(); f.append('action','hlk_islem'); f.append('n',N); f.append('adim',adim); if(dil)f.append('dil',dil); if(bas!=null)f.append('bas',bas);
+  if(adim==='hazirlik') document.querySelectorAll('.hlk-kapat:checked').forEach(function(c){ f.append('kapat[]',c.value); });
   return fetch(ajaxurl,{method:'POST',body:f,credentials:'same-origin'}).then(function(r){return r.text();}).then(function(t){ var j; try{j=JSON.parse(t);}catch(e){ return {success:false,data:'Sunucu yanıtı okunamadı (zaman aşımı ya da PHP hatası): '+t.replace(/<[^>]+>/g,' ').slice(0,300)}; } return j; }); }
 function isle(j,etiket){ if(!j.success){ say.hata++; yaz('❌ '+etiket+': '+(j.data||'hata')); return; } (j.data.satirlar||[]).forEach(function(s){ say[s[0]]=(say[s[0]]||0)+1; yaz(IK[s[0]]+' '+s[1]); }); }
-async function kontrol(dil){ var j=await ist('kontrol_say',dil); if(!j.success){isle(j,dil);return;} for(var b=0;b<j.data.adet;b+=4){ isle(await ist('kontrol',dil,b),dil+' kontrol'); } }
-async function calis(adim,dil){ yaz('— '+(dil?dil.toUpperCase()+' · ':'')+adim+' …'); if(adim==='kontrol') return kontrol(dil); isle(await ist(adim,dil),adim); }
+async function parcali(say_adim,adim,dil,P){ var j=await ist(say_adim,dil); if(!j.success){isle(j,dil);return;} P=j.data.parca||P; var n=Math.max(1,j.data.adet); for(var b=0;b<n;b+=P){ isle(await ist(adim,dil,b),dil+' '+adim); } }
+async function calis(adim,dil){ yaz('— '+(dil?dil.toUpperCase()+' · ':'')+adim+' …');
+  if(adim==='kontrol'){ await parcali('kontrol_say','kontrol',dil,4); if(dil==='tr') isle(await ist('test404'),'404 testi'); return; }
+  if(adim==='sayfalar') return parcali('sayfalar_say','sayfalar',dil,7);
+  isle(await ist(adim,dil),adim); }
 function bitti(){ ozet.innerHTML='<b>Bitti.</b> ✅ '+say.tamam+' · ⚠️ '+say.uyari+' · ❌ '+say.hata+(say.hata||say.uyari?' — ⚠️ ve ❌ satırlarını okuyun; çoğu ne yapılacağını söyler.':' — sorun yok.'); mesgul=false; fetch(location.href,{credentials:'same-origin'}).then(function(r){return r.text();}).then(function(t){ var m=t.match(/<div id="hlk-tablo">([\\s\\S]*?)<\\/div>/); if(m){ document.getElementById('hlk-tablo').innerHTML=m[1]; bagla(); } }); }
 function basla(){ if(mesgul)return false; mesgul=true; say={tamam:0,uyari:0,hata:0,bilgi:0}; ozet.textContent='Çalışıyor… sekmeyi kapatmayın.'; return true; }
 document.getElementById('hlk-hepsi').onclick=async function(){ if(!basla())return; await calis('hazirlik'); for(var i=0;i<D.length;i++) await calis('sayfalar',D[i]); for(i=0;i<D.length;i++) await calis('ana',D[i]); for(i=0;i<D.length;i++) await calis('kontrol',D[i]); bitti(); };
 function bagla(){ document.querySelectorAll('.hlk-tek').forEach(function(b){ b.onclick=async function(){ if(b.dataset.adim==='ana' && !confirm(b.dataset.dil.toUpperCase()+' ana sayfası yeni tasarımla değiştirilsin mi? (Eskisi yedeklenir.)'))return; if(!basla())return; await calis(b.dataset.adim,b.dataset.dil); bitti(); }; }); }
 bagla();
-document.getElementById('hlk-geri').onclick=async function(){ if(!confirm('Eklentinin kurduğu bütün sayfalar çöp kutusuna taşınsın ve ana sayfalar eski hâline dönsün mü?'))return; if(!basla())return; await calis('geri_al'); bitti(); };
+document.getElementById('hlk-geri').onclick=async function(){ if(!confirm('Eklentinin kurduğu bütün sayfalar çöp kutusuna taşınsın; ana sayfalar, kapatılan eklentiler ve Hazırlığın değiştirdiği ayarlar eski hâline dönsün mü?'))return; if(!basla())return; await calis('geri_al'); bitti(); };
 })();
 </script>
 JS;

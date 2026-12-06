@@ -3,10 +3,19 @@
  * HijyenLab · İletişim formu → e-posta
  * WPCode → Kod Parçacıkları → Yeni ekle → "Kendi kodunu ekle" → tür: PHP Snippet →
  * Konum: "Her yerde çalıştır" (Run Everywhere) → bu dosyanın TAMAMINI yapıştırın (ilk satırdaki "<?php" HARİÇ) → Etkin → Kaydet.
+ * (HijyenLab Kurulum eklentisi bu kodu zaten yüklüyor; eklenti kullanılıyorsa WPCode'a eklemeyin.)
  * Önce "WP Mail SMTP" eklentisini info@hijyenlab.com hesabıyla kurun; yoksa e-postalar spam'e düşer ya da gitmez.
  * Ne yapar: /wp-json/hijyenlab/v1/talep adresine gelen form mesajını info@hijyenlab.com'a gönderir.
- * Kişisel veri veritabanına yazılmaz. Spam koruması: gizli tuzak alanı + aynı IP'den dakikada en fazla 3 gönderim.
+ * Kişisel veri veritabanına yazılmaz.
+ * Spam koruması:
+ *   - İstek bu siteden gelmeli: Origin, o yoksa Referer başlığı bu sitenin adresi olmalı; ikisi de yoksa reddedilir.
+ *   - Gizli tuzak alanı (hp) doluysa robottur: e-posta gönderilmez, robota "tamam" denir.
+ *   - Doldurma süresi (sure, milisaniye) gönderildiyse ve 3 saniyeden kısaysa robottur (aynı şekilde).
+ *   - Aynı IP'den 10 dakikada en fazla 8 gönderim (cömert tutuldu: aynı ağdaki/proxy arkasındaki ziyaretçiler
+ *     birbirini kilitlemesin) ve sitenin tamamı için günde en fazla 150 e-posta (e-posta bombardımanına karşı tavan).
  */
+
+defined('ABSPATH') || exit;
 
 add_action('rest_api_init', function () {
     register_rest_route('hijyenlab/v1', '/talep', array(
@@ -16,34 +25,50 @@ add_action('rest_api_init', function () {
     ));
 });
 
+function hijyenlab_form_kendi_sitemiz($url) {
+    $h = strtolower((string) wp_parse_url((string) $url, PHP_URL_HOST));
+    if ($h === '') return false;
+    $site = strtolower((string) wp_parse_url(home_url(), PHP_URL_HOST));
+    $yalin = function ($x) { return preg_replace('/^www\./', '', $x); };
+    return $yalin($h) === $yalin($site);
+}
+
 function hijyenlab_form_talep(WP_REST_Request $r) {
     $alici = 'info@hijyenlab.com';
+    $sessiz_tamam = new WP_REST_Response(array('ok' => true), 200);
 
-    // Yalnızca kendi sitemizden gelen istekler
-    $kaynak = $r->get_header('origin') ?: $r->get_header('referer');
-    if ($kaynak && stripos($kaynak, wp_parse_url(home_url(), PHP_URL_HOST)) === false) {
+    // 1) Yalnızca kendi sitemizden gelen istekler: Origin, yoksa Referer. İkisi de yoksa ya da başka siteyse: ret.
+    $kaynak = (string) $r->get_header('origin');
+    if ($kaynak === '' || $kaynak === 'null') $kaynak = (string) $r->get_header('referer');
+    if ($kaynak === '' || !hijyenlab_form_kendi_sitemiz($kaynak)) {
         return new WP_REST_Response(array('ok' => false), 403);
     }
 
-    // Tuzak alanı doluysa robot: sessizce "tamam" de
-    if (trim((string) $r->get_param('hp')) !== '') {
-        return new WP_REST_Response(array('ok' => true), 200);
-    }
+    // 2) Tuzak alanı doluysa robot: sessizce "tamam" de
+    if (trim((string) $r->get_param('hp')) !== '') return $sessiz_tamam;
 
-    // Aynı IP'den dakikada en fazla 3 gönderim
-    $ip  = isset($_SERVER['REMOTE_ADDR']) ? $_SERVER['REMOTE_ADDR'] : '';
+    // 3) Doldurma süresi: sayfa açıldıktan sonra 3 saniyeden kısa sürede gönderilen form robottur.
+    //    (Sayfa "sure" alanını henüz göndermiyorsa bu denetim atlanır.)
+    $sure = $r->get_param('sure');
+    if ($sure !== null && $sure !== '' && (int) $sure < 3000) return $sessiz_tamam;
+
+    // 4) Hız sınırı: IP başına 10 dakikada 8, site geneli günde 150 gönderim
+    $ip  = isset($_SERVER['REMOTE_ADDR']) ? (string) $_SERVER['REMOTE_ADDR'] : '';
     $key = 'hl_form_' . md5($ip);
     $say = (int) get_transient($key);
-    if ($say >= 3) {
-        return new WP_REST_Response(array('ok' => false, 'hata' => 'cok'), 429);
-    }
-    set_transient($key, $say + 1, MINUTE_IN_SECONDS);
+    if ($say >= 8) return new WP_REST_Response(array('ok' => false, 'hata' => 'cok'), 429);
+    $gun_key = 'hl_form_gun_' . wp_date('Ymd');
+    $gun = (int) get_transient($gun_key);
+    if ($gun >= 150) return new WP_REST_Response(array('ok' => false, 'hata' => 'cok'), 429);
 
     $mesaj = trim(wp_strip_all_tags((string) $r->get_param('m')));
     $mesaj = mb_substr($mesaj, 0, 3000);
     if (mb_strlen($mesaj) < 10) {
         return new WP_REST_Response(array('ok' => false), 400);
     }
+    set_transient($key, $say + 1, 10 * MINUTE_IN_SECONDS);
+    set_transient($gun_key, $gun + 1, DAY_IN_SECONDS);
+
     $dil   = preg_replace('/[^a-z\-]/i', '', (string) $r->get_param('dil'));
     $sayfa = esc_url_raw(home_url((string) $r->get_param('s')));
 

@@ -98,6 +98,12 @@ with zipfile.ZipFile(OUT, 'w', zipfile.ZIP_DEFLATED) as z:
             z.write(f, f'hijyenlab-kurulum/veri/gorseller/{hedef}/' + os.path.basename(f))
     for f in ['hijyenlab-paylasim-1200x630.jpg', 'hijyenlab-paylasim-1200x630-en.jpg', 'hijyenlab-logo-kobalt.svg', 'hijyenlab-logo-kobalt.png']:
         z.write(f'{T}/{f}', 'hijyenlab-kurulum/veri/gorseller/hijyenlab-site/' + f)
+    # ana sayfa görselleri: eklenti Hazırlıkta /wp-content/uploads/hijyenlab-site/ klasörüne kopyalar
+    ana_gorsel = sorted(f for f in glob.glob(f'{T}/gorseller/*') if os.path.isfile(f))
+    assert ana_gorsel, 'teslim/gorseller boş'
+    for f in ana_gorsel:
+        assert os.path.basename(f) not in ('hijyenlab-paylasim-1200x630.jpg', 'hijyenlab-paylasim-1200x630-en.jpg', 'hijyenlab-logo-kobalt.svg', 'hijyenlab-logo-kobalt.png'), f
+        z.write(f, 'hijyenlab-kurulum/veri/gorseller/hijyenlab-site/' + os.path.basename(f))
     for f in ['hijyenlab-baslik-kodu.html', 'llms.txt', 'hijyenlab-form-eposta.php']:
         z.write(f'{T}/{f}', 'hijyenlab-kurulum/veri/' + f)
-print(OUT, say, round(os.path.getsize(OUT) / 1e6, 1), 'MB')
+print(OUT, say, 'ana sayfa görseli:', len(ana_gorsel), round(os.path.getsize(OUT) / 1e6, 1), 'MB')

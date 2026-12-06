@@ -7,33 +7,48 @@ Eklenti bütün işi kendisi yapar:
   - 11 dilde (tr en de fr es ru ro ar el bg it) 6 ürün sayfası, blog sayfası ve 21 blog yazısı: 308 sayfa
   - 11 dilin ana sayfası (eskisi yedeklenir)
   - Doğru adresler, Yoast başlık / açıklama / paylaşım görseli, WPML dil bağlantıları, görseller
+    (ana sayfa görselleri dahil: /wp-content/uploads/hijyenlab-site/)
   - Çerez izni + Google Analytics (başlık kodu; WPCode gerekmez), yabancı ana sayfalardaki canonical hatası
   - Yeni diller (Yunanca, Bulgarca, İtalyanca) WPML'de etkinleşir
-  - Joinchat ve eski çerez eklentisi kapanır; eski "KARGO ÜCRETSİZ" yazısı silinir
+  - Joinchat ve eski çerez eklentisi kapanır (sayfadaki onay kutularıyla; istemediğinizin işaretini kaldırın);
+    eski "KARGO ÜCRETSİZ" yazısı silinir; hreflang x-default İngilizce sayfaya bağlanır
   - robots.txt, llms.txt, telefonda yakınlaştırma, tel: bağlantısı, Impressum bağlantısı, form → e-posta kodu
   - Önbellek temizliği; en sonda her sayfayı tek tek açıp kontrol eder ve sonucu yazar
 yedek-elle-kurulum/ klasörü yalnızca eklenti kullanılamazsa içindir; arsiv/ kullanılmaz.
 
+
+0. ÖNERİ: ÖNCE DENEME SİTESİNDE (staging)
+   Barındırma panelinde "Staging" varsa ya da "WP Staging" eklentisiyle sitenin kopyasını açın, 2–3. adımları
+   önce orada yapın ve sonucu gözle kontrol edin. Sorun yoksa canlıda tekrarlayın.
 
 1. YEDEK (≈ 20 dk)
    Sitenin ve veritabanının tam yedeğini alın (UpdraftPlus ya da barındırma paneli).
 
 2. EKLENTİYİ YÜKLEYİN (≈ 5 dk)
    Eklentiler → Yeni ekle → Eklenti yükle → hijyenlab-kurulum.zip → Şimdi kur → Etkinleştir.
-   Dosya 9 MB'tır. "Dosya çok büyük" hatası çıkarsa: zip'i bilgisayarda açın, hijyenlab-kurulum klasörünü FTP ile
+   Dosya 15 MB'tır. "Dosya çok büyük" hatası çıkarsa: zip'i bilgisayarda açın, hijyenlab-kurulum klasörünü FTP ile
    /wp-content/plugins/ içine yükleyin, sonra Eklentiler sayfasında "Etkinleştir".
 
 3. DÜĞMEYE BASIN (≈ 15–25 dk, bekleme)
    Araçlar → HijyenLab Kurulum.
    a) "Ön kontrol" listesinde ❌ varsa önce onu düzeltin. Her satır ne yapılacağını söyler
       (ör. Ayarlar → Kalıcı bağlantılar → "Yazı adı").
-   b) "Hepsini kur" düğmesine basın. Sekmeyi kapatmayın; bitince "Bitti" özeti çıkar.
+   b) Düğmenin üstündeki kutulara bakın: işaretli eklentiler (çerez eklentisi, Joinchat) kapatılır.
+      Çerez eklentisi YouTube / Facebook pikseli gibi başka kodları da yönetiyorsa işaretini kaldırın.
+      Sonra "Hepsini kur" düğmesine basın. Sekmeyi kapatmayın; bitince "Bitti" özeti çıkar.
+      Yarıda kesilirse yeniden basın: yarım kalan sayfalar taslak olarak bekler ve tamamlanır.
    c) ⚠️ ya da ❌ satırı varsa yazanı yapın, sonra tablodaki o dilin düğmesine yeniden basın.
-      Bir düğmeye ikinci kez basmak hiçbir şeyi çoğaltmaz, yalnızca günceller.
-   Sorun çıkarsa: aynı sayfanın altındaki "Her şeyi geri al" düğmesi kurulan sayfaları çöp kutusuna taşır ve
-   ana sayfaları eski hâline getirir.
+      Bir düğmeye ikinci kez basmak hiçbir şeyi çoğaltmaz, yalnızca günceller. Elle düzenlediğiniz sayfalara
+      dokunmaz ("elle değiştirilmiş, dokunulmadı" yazar).
+   Sorun çıkarsa: aynı sayfanın altındaki "Her şeyi geri al". Kurulan sayfalar çöp kutusuna gider, ana sayfalar,
+   kapatılan eklentiler, WPCode kodu, site sloganı, Yoast ayarları, canonical değerleri, WPML dilleri ve hreflang
+   ayarı, robots.txt ve llms.txt kurulumdan önceki hâline döner. Bunun dışındaki her şey için: 1. adımdaki yedek.
 
-4. ELLE YAPILACAK 4 KÜÇÜK İŞ (≈ 15 dk)
+4. ELLE YAPILACAK 5 KÜÇÜK İŞ (≈ 15 dk)
+   4.0 404 yönlendirmesi: canlı sitede olmayan her adres ana sayfaya 301 ile gidiyor (Google'da "soft 404").
+       Bunu yapan "All 404 Redirect to Homepage" eklentisi: Eklentiler → All 404 Redirect to Homepage →
+       Devre dışı bırak. (Kontrol adımı da bunu ⚠️ ile bildirir; eklenti kendisi kapatmaz.)
+       Deneme: hijyenlab.com/olmayan-bir-adres-xyz/ → hata sayfası gelmeli, ana sayfaya gitmemeli.
    4.1 Logo: The7 → Theme Options → Header → Logo (Retina dahil) ve Görünüm → Özelleştir → Site simgesi.
        Dosya sunucuda hazır: /wp-content/uploads/hijyenlab-site/hijyenlab-logo-kobalt.svg (yedek: .png).
        Alt bilgideki beyaz logo aynı kalır.

@@ -73,12 +73,12 @@ Nereye: WordPress sayfa adresi (kalıcı bağlantı) + Yoast SEO başlığı ve 
 
 14  Adres:     /ro/blog/material-servetele-umede-spunlace-gramaj/
     Dosya:     14-material-servetele-umede-spunlace-gramaj.html
-    Başlık:    Material șervețele umede: nonwoven, spunlace, g/m² | HijyenLab
+    Başlık:    Material șervețele umede: nonwoven, spunlace, g/m²
     Açıklama:  Ce înseamnă nonwoven, spunlace și g/m² (gsm) într-o ofertă de șervețele umede? Tabel de gramaje, materialele HijyenLab și ce comparați între oferte.
 
 15  Adres:     /ro/blog/utilizare-curatare-incalzitor-servetele-umede/
     Dosya:     15-utilizare-curatare-incalzitor-servetele-umede.html
-    Başlık:    Încălzitor de șervețele umede: utilizare și curățare | HijyenLab
+    Başlık:    Încălzitor de șervețele umede: utilizare și curățare
     Açıklama:  Instalarea, utilizarea și curățarea încălzitorului de șervețele umede. BM41: 70–80°C, 60–70 de pachete, 23 de litri. Fără încălzitor: 10 secunde la microunde.
 
 16  Adres:     /ro/blog/prosoape-calde-in-avion-si-pe-iaht/
@@ -88,7 +88,7 @@ Nereye: WordPress sayfa adresi (kalıcı bağlantı) + Yoast SEO başlığı ve 
 
 17  Adres:     /ro/blog/sfaturi-design-ambalaj-servetele-umede/
     Dosya:     17-sfaturi-design-ambalaj-servetele-umede.html
-    Başlık:    Design de ambalaj pentru șervețele umede: 7 sfaturi | HijyenLab
+    Başlık:    Design de ambalaj pentru șervețele umede: 7 sfaturi
     Açıklama:  La ce să fiți atenți când creați ambalajul șervețelelor umede cu logo: mărimea logo-ului, fond alb sau colorat, contrast, culoare Pantone și verificarea finală.
 
 18  Adres:     /ro/blog/servetele-umede-restaurant-kebab-gratar-peste/

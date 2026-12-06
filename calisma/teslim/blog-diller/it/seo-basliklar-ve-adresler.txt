@@ -73,7 +73,7 @@ Nereye: WordPress sayfa adresi (kalıcı bağlantı) + Yoast SEO başlığı ve 
 
 14  Adres:     /it/blog/tessuto-salviette-non-tessuto-spunlace-gsm/
     Dosya:     14-tessuto-salviette-non-tessuto-spunlace-gsm.html
-    Başlık:    Tessuto delle salviette: non tessuto, spunlace, g/m² | HijyenLab
+    Başlık:    Tessuto delle salviette: non tessuto, spunlace, g/m²
     Açıklama:  Cosa significano tessuto non tessuto, spunlace e g/m² in un preventivo di salviette? Tabella delle grammature, i tessuti HijyenLab e cosa verificare.
 
 15  Adres:     /it/blog/come-usare-e-pulire-lo-scaldasalviette/
@@ -88,7 +88,7 @@ Nereye: WordPress sayfa adresi (kalıcı bağlantı) + Yoast SEO başlığı ve 
 
 17  Adres:     /it/blog/design-confezione-salviettine-7-consigli/
     Dosya:     17-design-confezione-salviettine-7-consigli.html
-    Başlık:    Design della confezione di salviettine: 7 consigli | HijyenLab
+    Başlık:    Design della confezione di salviettine: 7 consigli
     Açıklama:  Come creare una buona confezione di salviettine con logo? Misura del logo, fondo bianco o colorato, contrasto, colore Pantone e controlli prima di approvare.
 
 18  Adres:     /it/blog/salviette-per-ristoranti-di-kebab-e-pesce/
@@ -98,7 +98,7 @@ Nereye: WordPress sayfa adresi (kalıcı bağlantı) + Yoast SEO başlığı ve 
 
 19  Adres:     /it/blog/salviettine-personalizzate-per-eventi-e-congressi/
     Dosya:     19-salviettine-personalizzate-per-eventi-e-congressi.html
-    Başlık:    Salviettine personalizzate per congressi ed eventi | HijyenLab
+    Başlık:    Salviettine personalizzate per congressi ed eventi
     Açıklama:  Salviettine con logo per congressi, fiere, gala e festival: dove distribuirle, quante ne servono e quando ordinarle, con i minimi per pallet.
 
 20  Adres:     /it/blog/salviette-fredde-piscina-spiaggia-spa/
@@ -108,5 +108,5 @@ Nereye: WordPress sayfa adresi (kalıcı bağlantı) + Yoast SEO başlığı ve 
 
 21  Adres:     /it/blog/durata-e-conservazione-delle-salviette/
     Dosya:     21-durata-e-conservazione-delle-salviette.html
-    Başlık:    Quanto durano le salviette? Durata e conservazione | HijyenLab
+    Başlık:    Quanto durano le salviette? Durata e conservazione
     Açıklama:  Quanto durano salviette e salviettine, perché si seccano e come conservarle? Le salviette confezionate restano umide per 2 anni. Consigli di conservazione.

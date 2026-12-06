@@ -73,7 +73,7 @@ Nereye: WordPress sayfa adresi (kalıcı bağlantı) + Yoast SEO başlığı ve 
 
 14  Adres:     /fr/blog/non-tisse-spunlace-grammage/
     Dosya:     14-non-tisse-spunlace-grammage.html
-    Başlık:    Non-tissé, spunlace, g/m² : la matière des serviettes | HijyenLab
+    Başlık:    Non-tissé, spunlace, g/m² : la matière des serviettes
     Açıklama:  Que signifient non-tissé, spunlace et g/m² (gsm) dans un devis de serviettes humides ? Tableau des grammages, matières HijyenLab et points à comparer.
 
 15  Adres:     /fr/blog/chauffe-serviettes-utilisation-nettoyage/
@@ -83,7 +83,7 @@ Nereye: WordPress sayfa adresi (kalıcı bağlantı) + Yoast SEO başlığı ve 
 
 16  Adres:     /fr/blog/serviette-chaude-avion-yacht/
     Dosya:     16-serviette-chaude-avion-yacht.html
-    Başlık:    Serviette chaude en avion et sur un yacht : guide | HijyenLab
+    Başlık:    Serviette chaude en avion et sur un yacht : guide
     Açıklama:  Serviettes chaudes et froides en avion et sur un yacht : quand les servir, quel produit choisir, comment les chauffer ? Oshibori, serviette en rouleau et logo.
 
 17  Adres:     /fr/blog/conseils-design-sachet-lingette/

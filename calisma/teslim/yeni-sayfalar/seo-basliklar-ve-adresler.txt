@@ -21,11 +21,11 @@ FR  Adres:     /fr/serviettes-oshibori/
     Açıklama:  Oshibori 100 % coton avec votre logo, emballés un par un, pour hôtels et restaurants. Chauds au chauffe-serviettes, froids au frigo. Échantillons gratuits.
 
 ES  Adres:     /es/oshibori/
-    Başlık:    Oshibori con logotipo · Toalla caliente 100% algodón | HijyenLab
+    Başlık:    Oshibori con logotipo · Toalla caliente 100% algodón
     Açıklama:  Oshibori 100% algodón con su logotipo, envasado individualmente, para hoteles y restaurantes. Servicio caliente o frío. Muestras gratis.
 
 RU  Adres:     /ru/oshibori/
-    Başlık:    Осибори с логотипом: горячие полотенца из 100% хлопка | HijyenLab
+    Başlık:    Осибори с логотипом: горячие полотенца из 100% хлопка
     Açıklama:  Осибори (Oshibori) из 100% хлопка с Вашим логотипом, в индивидуальной упаковке, для отелей и ресторанов. Горячая и холодная подача. Бесплатные образцы.
 
 RO  Adres:     /ro/oshibori/
@@ -37,7 +37,7 @@ AR  Adres:     /ar/oshibori/
     Açıklama:  مناشف Oshibori من القطن 100%، مغلّفة بشكل فردي ومطبوعة بشعاركم للفنادق والمطاعم. تُقدَّم ساخنة مع جهاز التسخين أو باردة من الثلاجة. عينات مجانية.
 
 EL  Adres:     /el/oshibori/
-    Başlık:    Oshibori με λογότυπο · Ζεστή πετσέτα 100% βαμβάκι | HijyenLab
+    Başlık:    Oshibori με λογότυπο · Ζεστή πετσέτα 100% βαμβάκι
     Açıklama:  Oshibori από 100% βαμβάκι, ατομικά συσκευασμένο, με το λογότυπό σας για ξενοδοχεία και εστιατόρια. Ζεστό με θερμαντήρα, κρύο από το ψυγείο. Δωρεάν δείγματα.
 
 BG  Adres:     /bg/oshibori/
@@ -52,7 +52,7 @@ IT  Adres:     /it/oshibori/
 ISLAK HAVLU ISITICISI
 ======================================================================
 TR  Adres:     /islak-havlu-isiticisi/
-    Başlık:    Islak Havlu Isıtıcısı BM41 · Sıcak Havlu Makinesi | HijyenLab
+    Başlık:    Islak Havlu Isıtıcısı BM41 · Sıcak Havlu Makinesi
     Açıklama:  Paketli ıslak havlu ve Oshiboriyi termostatla yaklaşık 70–80°C'de sıcak tutan BM41 ısıtıcı. 60–70 paket kapasite, iki paslanmaz sepet, UV lamba.
 
 EN  Adres:     /en/towel-warmer/
@@ -60,7 +60,7 @@ EN  Adres:     /en/towel-warmer/
     Açıklama:  BM41 towel warmer keeps packed wet towels and Oshibori at about 70–80°C by thermostat. Holds 60–70 packs, two stainless steel baskets, UV lamp.
 
 DE  Adres:     /de/handtuchwaermer/
-    Başlık:    Handtuchwärmer BM41 · Wärmer für Erfrischungstücher | HijyenLab
+    Başlık:    Handtuchwärmer BM41 · Wärmer für Erfrischungstücher
     Açıklama:  Der Handtuchwärmer BM41 hält verpackte Feuchttücher und Oshibori per Thermostat bei ca. 70–80 °C. 60–70 Päckchen, zwei Edelstahlkörbe, UV-Lampe.
 
 FR  Adres:     /fr/chauffe-serviettes/
@@ -68,7 +68,7 @@ FR  Adres:     /fr/chauffe-serviettes/
     Açıklama:  Le chauffe-serviettes BM41 maintient serviettes humides en sachet et Oshibori à environ 70–80 °C. 60–70 sachets, deux paniers en inox, lampe UV.
 
 ES  Adres:     /es/calentador-toallas-humedas/
-    Başlık:    Calentador de toallas húmedas BM41 con termostato | HijyenLab
+    Başlık:    Calentador de toallas húmedas BM41 con termostato
     Açıklama:  Calentador BM41 que mantiene toallas húmedas envasadas y Oshibori a unos 70–80°C con termostato. Capacidad para 60–70 paquetes, dos cestas inox y lámpara UV.
 
 RU  Adres:     /ru/podogrevatel-vlazhnyh-polotenec/
@@ -99,31 +99,31 @@ IT  Adres:     /it/scaldasalviette/
 SICAK VE SOĞUK HAVLU SERVISI
 ======================================================================
 TR  Adres:     /sicak-soguk-havlu-servisi/
-    Başlık:    Sıcak Havlu ve Soğuk Havlu Servisi · Restoran ve Oteller | HijyenLab
+    Başlık:    Sıcak Havlu ve Soğuk Havlu Servisi · Restoran ve Oteller
     Açıklama:  Aynı havlu, iki karşılama: kışın 70–80°C'de sıcak havlu, yazın +4°C'de soğuk havlu. Logolu rulo, katlı havlu ve Oshibori ile.
 
 EN  Adres:     /en/hot-cold-towel-service/
-    Başlık:    Hot and Cold Towel Service for Restaurants & Hotels | HijyenLab
+    Başlık:    Hot and Cold Towel Service for Restaurants & Hotels
     Açıklama:  One towel, two ways to welcome: hot towels at 70–80°C in winter, cold towels at +4°C in summer. With custom-printed roll, folded towels and Oshibori.
 
 DE  Adres:     /de/heisse-und-kalte-tuecher/
-    Başlık:    Heiße und kalte Tücher für Restaurants und Hotels | HijyenLab
+    Başlık:    Heiße und kalte Tücher für Restaurants und Hotels
     Açıklama:  Ein Tuch, zwei Arten zu empfangen: im Winter heiß bei 70–80 °C, im Sommer kalt bei +4 °C. Mit Rolltüchern, gefalteten Tüchern und Oshibori mit Logo.
 
 FR  Adres:     /fr/serviettes-chaudes-et-froides/
-    Başlık:    Serviettes chaudes et froides : restaurants et hôtels | HijyenLab
+    Başlık:    Serviettes chaudes et froides : restaurants et hôtels
     Açıklama:  Une serviette, deux accueils : chaude à 70–80 °C en hiver, froide à +4 °C en été. Avec serviettes en rouleau, pliées et Oshibori personnalisés.
 
 ES  Adres:     /es/servicio-toallas-calientes-frias/
-    Başlık:    Toallas calientes y frías para restaurantes y hoteles | HijyenLab
+    Başlık:    Toallas calientes y frías para restaurantes y hoteles
     Açıklama:  La misma toalla, dos bienvenidas: caliente a 70–80°C en invierno y fría a +4°C en verano. Toallas húmedas en rollo, plegadas y Oshibori con su logotipo.
 
 RU  Adres:     /ru/podacha-goryachih-i-holodnyh-polotenec/
-    Başlık:    Горячие и холодные полотенца для ресторанов и отелей | HijyenLab
+    Başlık:    Горячие и холодные полотенца для ресторанов и отелей
     Açıklama:  Одно полотенце — два вида заботы: зимой горячее при 70–80°C, летом холодное при +4°C. Рулонные и сложенные влажные полотенца и Oshibori с логотипом.
 
 RO  Adres:     /ro/servire-servetele-calde-si-reci/
-    Başlık:    Șervețele calde și reci pentru hoteluri, restaurante | HijyenLab
+    Başlık:    Șervețele calde și reci pentru hoteluri, restaurante
     Açıklama:  Același șervețel, două feluri de a primi oaspeții: cald la 70–80°C iarna, rece la +4°C vara. Șervețele umede rulou, pliate și Oshibori cu logo.
 
 AR  Adres:     /ar/hot-cold-towel-service/
@@ -146,7 +146,7 @@ IT  Adres:     /it/salviette-calde-e-fredde/
 RULO ISLAK HAVLU
 ======================================================================
 TR  Adres:     /rulo-islak-havlu/
-    Başlık:    Logolu Rulo Islak Havlu · Rulo Islak Mendil 25×30 | HijyenLab
+    Başlık:    Logolu Rulo Islak Havlu · Rulo Islak Mendil 25×30
     Açıklama:  Otel, restoran ve kafeler için logolu rulo ıslak havlu. 25×25, 25×30, 30×30, 30×35 cm; 60 gr/m² yırtılmayan kumaş, dört koku. Ücretsiz numune.
 
 EN  Adres:     /en/roll-wet-towels/
@@ -240,7 +240,7 @@ IT  Adres:     /it/salviette-rinfrescanti-piegate/
 LOGOLU ISLAK MENDIL
 ======================================================================
 TR  Adres:     /logolu-islak-mendil/
-    Başlık:    Logolu Islak Mendil · Restoran ve Paket Servis İçin | HijyenLab
+    Başlık:    Logolu Islak Mendil · Restoran ve Paket Servis İçin
     Açıklama:  Cebe sığan 7×12 cm paketli logolu ıslak mendil. Restoran, paket servis ve promosyon için; 50 gr/m², dört koku seçeneği. Ücretsiz numune.
 
 EN  Adres:     /en/custom-printed-wet-wipes/

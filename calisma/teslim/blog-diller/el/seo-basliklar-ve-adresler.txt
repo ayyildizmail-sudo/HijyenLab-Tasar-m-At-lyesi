@@ -73,7 +73,7 @@ Nereye: WordPress sayfa adresi (kalıcı bağlantı) + Yoast SEO başlığı ve 
 
 14  Adres:     /el/blog/yfasma-ygris-petsetas-spunlace-gsm/
     Dosya:     14-yfasma-ygris-petsetas-spunlace-gsm.html
-    Başlık:    Ύφασμα υγρής πετσέτας: nonwoven, spunlace και g/m² | HijyenLab
+    Başlık:    Ύφασμα υγρής πετσέτας: nonwoven, spunlace και g/m²
     Açıklama:  Τι σημαίνουν nonwoven, spunlace και g/m² (gsm) σε μια προσφορά υγρών πετσετών; Πίνακας βάρους, το ύφασμα των προϊόντων HijyenLab και τι να συγκρίνετε.
 
 15  Adres:     /el/blog/chrisi-katharismos-thermantira-ygron-petseton/
@@ -83,7 +83,7 @@ Nereye: WordPress sayfa adresi (kalıcı bağlantı) + Yoast SEO başlığı ve 
 
 16  Adres:     /el/blog/zesti-petseta-se-aeroplano-kai-skafos/
     Dosya:     16-zesti-petseta-se-aeroplano-kai-skafos.html
-    Başlık:    Ζεστή πετσέτα σε αεροπλάνο και σκάφος: πότε και ποια; | HijyenLab
+    Başlık:    Ζεστή πετσέτα σε αεροπλάνο και σκάφος: πότε και ποια;
     Açıklama:  Ζεστή και κρύα πετσέτα σε αεροπορικές εταιρείες και θαλαμηγούς: πότε σερβίρεται, ποιο προϊόν να επιλέξετε, πώς ζεσταίνεται; Oshibori, πετσέτα ρολό, λογότυπο.
 
 17  Adres:     /el/blog/schediasmos-paketou-ygron-mantilion-symvoules/

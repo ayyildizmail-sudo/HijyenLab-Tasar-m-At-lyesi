@@ -73,7 +73,7 @@ Nereye: WordPress sayfa adresi (kalıcı bağlantı) + Yoast SEO başlığı ve 
 
 14  Adres:     /es/blog/tejido-toallas-humedas-spunlace-gramaje/
     Dosya:     14-tejido-toallas-humedas-spunlace-gramaje.html
-    Başlık:    Tejido de toallas húmedas: nonwoven, spunlace, g/m² | HijyenLab
+    Başlık:    Tejido de toallas húmedas: nonwoven, spunlace, g/m²
     Açıklama:  ¿Qué significan nonwoven, spunlace y g/m² (gsm) en un presupuesto de toallas húmedas? Tabla de gramajes, tejidos de HijyenLab y qué comparar.
 
 15  Adres:     /es/blog/uso-y-limpieza-calentador-toallas-humedas/
@@ -83,7 +83,7 @@ Nereye: WordPress sayfa adresi (kalıcı bağlantı) + Yoast SEO başlığı ve 
 
 16  Adres:     /es/blog/toallas-calientes-en-aviones-y-yates/
     Dosya:     16-toallas-calientes-en-aviones-y-yates.html
-    Başlık:    Toallas calientes en aviones y yates: cuándo y cuál | HijyenLab
+    Başlık:    Toallas calientes en aviones y yates: cuándo y cuál
     Açıklama:  Servicio de toallas calientes y frías en aerolíneas y yates: cuándo se ofrecen, qué producto elegir y cómo calentarlas. Oshibori, toalla en rollo y logotipo.
 
 17  Adres:     /es/blog/consejos-diseno-envase-toallitas-humedas/

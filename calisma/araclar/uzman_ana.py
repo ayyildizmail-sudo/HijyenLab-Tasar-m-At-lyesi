@@ -41,7 +41,7 @@ TR_BAS = '''  <div class="hl-bas">
 </section>'''
 
 
-def tr_atolye(t):
+def tr_atolye(t, kati=True):
     if 'hl-cerceve" data-src' not in t:
         return t
     i = t.find('id="tasarim-atolyesi"'); assert i > 0
@@ -57,9 +57,9 @@ def tr_atolye(t):
         ('sitemizdeki iletişim formu ve Tasarım Atölyesi, WhatsApp,', 'sitemizdeki iletişim formu, WhatsApp,'),
     ]
     for a, b in deg:
-        assert t.count(a) == 1, a[:60]
+        assert t.count(a) == 1 or not kati, a[:60]
         t = t.replace(a, b)
-    assert 'Tasarım Atölyesi' not in re.sub(r'<!--.*?-->', '', t, flags=re.S), 'TR ana sayfada atölye kaldı'
+    assert not kati or 'Tasarım Atölyesi' not in re.sub(r'<!--.*?-->', '', t, flags=re.S), 'TR ana sayfada atölye kaldı'
     return t
 
 
@@ -115,6 +115,11 @@ def ana_genel(t):
         t = t[:i + 8] + EK_CSS + t[i + 8:]
     # yatay kaydırılan raflar klavyeyle kaydırılabilsin
     t = re.sub(r'<(div|ul) class="(hl-raf|hl-osk-kl)"(?![^>]*tabindex)', r'<\1 class="\2" tabindex="0"', t)
+    # form: doldurma süresi (sunucudaki spam önlemi için; hijyenlab-form-eposta.php "sure" alanını okur)
+    a = "f=document.querySelector('.hl-il .hl-form');if(!f)return;"
+    if 'var t0=Date.now()' not in t and a in t:
+        t = t.replace(a, a + 'var t0=Date.now();', 1)
+        t = t.replace("hp:hp?hp.value:''})", "hp:hp?hp.value:'',sure:Date.now()-t0})", 1)
     return t
 
 
@@ -247,7 +252,7 @@ def uygula(T, yaz, ekler):
             t = o = open(f, encoding='utf-8').read()
             t = gorsel(t)
             if L == 'tr':
-                t = tr_atolye(t)
+                t = tr_atolye(t, kati=f.startswith(T))
             t = ce(t, L)
             t = ana_genel(t)
             assert 'github.io' not in t, f

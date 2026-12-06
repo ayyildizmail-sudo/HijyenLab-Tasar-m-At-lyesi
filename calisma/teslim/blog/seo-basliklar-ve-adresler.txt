@@ -3,7 +3,7 @@ Nereye: WordPress sayfa adresi (kalıcı bağlantı) + Yoast SEO başlığı ve 
 
 00  Adres:     /blog/
     Dosya:     00-blog-ana-sayfa.html
-    Başlık:    Blog · Islak Havlu, Oshibori ve Sıcak Havlu Rehberi | HijyenLab
+    Başlık:    Blog · Islak Havlu, Oshibori ve Sıcak Havlu Rehberi
     Açıklama:  Rulo ıslak havlu, Oshibori, sıcak havlu servisi, ölçüler, kokular ve logolu sipariş hakkında merak edilenler. HijyenLab blog.
 
 01  Adres:     /blog/rulo-islak-havlu-nedir/
@@ -53,37 +53,37 @@ Nereye: WordPress sayfa adresi (kalıcı bağlantı) + Yoast SEO başlığı ve 
 
 10  Adres:     /blog/sicak-havlu-mu-soguk-havlu-mu/
     Dosya:     10-sicak-havlu-mu-soguk-havlu-mu.html
-    Başlık:    Sıcak Havlu mu Soğuk Havlu mu? Mevsime Göre Servis | HijyenLab
+    Başlık:    Sıcak Havlu mu Soğuk Havlu mu? Mevsime Göre Servis
     Açıklama:  Sıcak havlu mu soğuk havlu mu? Mevsime göre karşılama önerileri, ısıtıcı ve buzdolabı sıcaklıkları, uygun ürünler ve stok planlama.
 
 11  Adres:     /blog/islak-havlu-teklif-kontrol-listesi/
     Dosya:     11-islak-havlu-teklif-kontrol-listesi.html
-    Başlık:    Islak Havlu Teklifi İsterken Neler Gönderilir? Kontrol Listesi | HijyenLab
+    Başlık:    Islak Havlu Teklifi İçin Kontrol Listesi | HijyenLab
     Açıklama:  Logolu ıslak havlu ve ıslak mendil teklifi için gereken bilgiler: ürün, ölçü, adet, zemin, koku, logo, tarih ve teslim. Kopyalanabilir kısa liste.
 
 12  Adres:     /blog/restoran-aylik-islak-havlu-ihtiyaci/
     Dosya:     12-restoran-aylik-islak-havlu-ihtiyaci.html
-    Başlık:    Restoran İçin Ayda Kaç Islak Havlu Gerekir? Hesaplama Örnekleri | HijyenLab
+    Başlık:    Restoran İçin Ayda Kaç Islak Havlu Gerekir? | HijyenLab
     Açıklama:  Restoranınızın aylık ıslak havlu ihtiyacını hesaplayın: misafir başına 3 adet, paket serviste sipariş başına 2 mendil. Tek ve çok şubeli örnek tablolar, stok önerisi.
 
 13  Adres:     /blog/paket-serviste-islak-mendil/
     Dosya:     13-paket-serviste-islak-mendil.html
-    Başlık:    Paket Serviste Islak Mendil: Neden ve Sipariş Başına Kaç Tane? | HijyenLab
+    Başlık:    Paket Serviste Islak Mendil: Siparişe Kaç Tane? | HijyenLab
     Açıklama:  Paket servis siparişine neden ıslak mendil konur, sipariş başına kaç tane gerekir? Aylık adet tablosu, ölçüler, koku ve logolu sipariş bilgisi.
 
 14  Adres:     /blog/islak-havlu-kumasi-spunlace-gsm/
     Dosya:     14-islak-havlu-kumasi-spunlace-gsm.html
-    Başlık:    Islak Havlu Kumaşı: Nonwoven, Spunlace ve gr/m² Nedir? | HijyenLab
+    Başlık:    Islak Havlu Kumaşı: Nonwoven, Spunlace ve gr/m² Nedir?
     Açıklama:  Islak havlu teklifindeki nonwoven, spunlace ve gr/m² (gsm) ne demek? Gramaj tablosu, HijyenLab ürünlerinin kumaşı ve teklif kıyaslarken bakılacaklar.
 
 15  Adres:     /blog/islak-havlu-isiticisi-kullanimi-temizligi/
     Dosya:     15-islak-havlu-isiticisi-kullanimi-temizligi.html
-    Başlık:    Islak Havlu Isıtıcısı Nasıl Kullanılır ve Temizlenir? | HijyenLab
+    Başlık:    Islak Havlu Isıtıcısı Nasıl Kullanılır ve Temizlenir?
     Açıklama:  Islak havlu ısıtıcısında kurulum, günlük kullanım ve temizlik adımları. BM41: 70–80°C, 60–70 paket, 23 litre. Isıtıcı yoksa mikrodalgada 10 saniye.
 
 16  Adres:     /blog/ucakta-ve-yatta-sicak-havlu/
     Dosya:     16-ucakta-ve-yatta-sicak-havlu.html
-    Başlık:    Uçakta ve Yatta Sıcak Havlu Servisi: Ne Zaman, Hangi Havlu? | HijyenLab
+    Başlık:    Uçakta ve Yatta Sıcak Havlu Servisi: Ne Zaman, Hangisi?
     Açıklama:  Havayollarında ve yatlarda sıcak ve soğuk havlu servisi: ne zaman sunulur, hangi ürün seçilir, nasıl ısıtılır? Oshibori, rulo ıslak havlu ve logolu sipariş.
 
 17  Adres:     /blog/islak-mendil-paket-tasarimi-ipuclari/
@@ -98,7 +98,7 @@ Nereye: WordPress sayfa adresi (kalıcı bağlantı) + Yoast SEO başlığı ve 
 
 19  Adres:     /blog/etkinlik-ve-kongre-icin-logolu-islak-mendil/
     Dosya:     19-etkinlik-ve-kongre-icin-logolu-islak-mendil.html
-    Başlık:    Kongre, Fuar ve Etkinlik İçin Logolu Islak Mendil | HijyenLab
+    Başlık:    Kongre, Fuar ve Etkinlik İçin Logolu Islak Mendil
     Açıklama:  Kongre, fuar, gala ve festivallerde logolu ıslak mendil: nerede dağıtılır, kaç adet gerekir, ne zaman sipariş verilir? Küçük etkinlikler için baskısız seçenek.
 
 20  Adres:     /blog/havuz-plaj-ve-spada-soguk-havlu/
@@ -108,5 +108,5 @@ Nereye: WordPress sayfa adresi (kalıcı bağlantı) + Yoast SEO başlığı ve 
 
 21  Adres:     /blog/islak-havlu-raf-omru-ve-saklama/
     Dosya:     21-islak-havlu-raf-omru-ve-saklama.html
-    Başlık:    Islak Havlu Ne Kadar Dayanır? Raf Ömrü ve Saklama | HijyenLab
+    Başlık:    Islak Havlu Ne Kadar Dayanır? Raf Ömrü ve Saklama
     Açıklama:  Islak havlu ve ıslak mendilin raf ömrü ne kadar, neden kurur, nasıl saklanır? Paketli havlular 2 yıl nemli kalır; doğru saklama ve stok önerileri.

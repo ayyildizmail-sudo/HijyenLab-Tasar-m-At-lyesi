@@ -88,7 +88,7 @@ Nereye: WordPress sayfa adresi (kalıcı bağlantı) + Yoast SEO başlığı ve 
 
 17  Adres:     /de/blog/verpackungsdesign-erfrischungstuecher-tipps/
     Dosya:     17-verpackungsdesign-erfrischungstuecher-tipps.html
-    Başlık:    Verpackungsdesign für Erfrischungstücher: 7 Tipps | HijyenLab
+    Başlık:    Verpackungsdesign für Erfrischungstücher: 7 Tipps
     Açıklama:  Worauf kommt es beim Päckchen für Erfrischungstücher mit Logo an? Logogröße, weißer oder farbiger Grund, Kontrast, Pantone-Farbe und Prüfung vor der Freigabe.
 
 18  Adres:     /de/blog/feuchttuecher-fuer-kebab-und-fischrestaurants/

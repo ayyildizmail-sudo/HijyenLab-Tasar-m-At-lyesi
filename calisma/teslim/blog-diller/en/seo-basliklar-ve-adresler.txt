@@ -13,7 +13,7 @@ Nereye: WordPress sayfa adresi (kalıcı bağlantı) + Yoast SEO başlığı ve 
 
 02  Adres:     /en/blog/what-is-oshibori/
     Dosya:     02-what-is-oshibori.html
-    Başlık:    What Is Oshibori? A Guide to the Cotton Hot Towel | HijyenLab
+    Başlık:    What Is Oshibori? A Guide to the Cotton Hot Towel
     Açıklama:  What is Oshibori, how is it different from a wet towel and how do you heat it? How the 100% cotton hot towel is used and who it suits.
 
 03  Adres:     /en/blog/how-to-set-up-hot-towel-service/
@@ -43,7 +43,7 @@ Nereye: WordPress sayfa adresi (kalıcı bağlantı) + Yoast SEO başlığı ve 
 
 08  Adres:     /en/blog/choosing-wet-towels-for-hotels-restaurants/
     Dosya:     08-choosing-wet-towels-for-hotels-restaurants.html
-    Başlık:    How to Choose Wet Towels for Hotels & Restaurants | HijyenLab
+    Başlık:    How to Choose Wet Towels for Hotels & Restaurants
     Açıklama:  The right wet towel for your hotel or restaurant: a step-by-step guide to product, size, fragrance, hot or cold service and choosing a warmer.
 
 09  Adres:     /en/blog/scented-wet-towels-vs-cologne-wipes/
@@ -108,5 +108,5 @@ Nereye: WordPress sayfa adresi (kalıcı bağlantı) + Yoast SEO başlığı ve 
 
 21  Adres:     /en/blog/wet-towel-shelf-life-and-storage/
     Dosya:     21-wet-towel-shelf-life-and-storage.html
-    Başlık:    How Long Do Wet Towels Last? Shelf Life and Storage | HijyenLab
+    Başlık:    How Long Do Wet Towels Last? Shelf Life and Storage
     Açıklama:  What is the shelf life of wet towels and wet wipes, why do they dry out and how should you store them? Packed towels stay moist for 2 years. Storage tips.

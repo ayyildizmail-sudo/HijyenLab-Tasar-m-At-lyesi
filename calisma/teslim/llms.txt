@@ -1,25 +1,28 @@
 # HijyenLab
 
-> HijyenLab (İKA Kurumsal Tedarik Hizmetleri Ltd. Şti.), İstanbul merkezli logolu ıslak havlu, ıslak mendil ve Oshibori üreticisidir. Oteller, restoranlar, kafeler, kurumlar ve şirketler için logolu, tek tek paketli ürünler üretir; ürünler sıcak ya da soğuk servis edilebilir.
+> HijyenLab (İKA Kurumsal Tedarik Hizmetleri Ltd. Şti.), İstanbul merkezli logolu ıslak havlu, ıslak mendil ve Oshibori üreticisidir. Oteller, restoranlar, kafeler, kurumlar ve şirketler için logolu, tek tek paketli ürünler üretir; ürünler sıcak ya da soğuk servis edilebilir. Site 11 dildedir: tr, en, de, fr, es, ru, ro, ar, el, bg, it.
 
 ## Ürünler
-- Rulo ıslak havlu (rulo ıslak mendil olarak da bilinir): 25×25, 25×30 (en çok tercih edilen), 30×30, 30×35 cm; 60 gr/m² dokumasız (nonwoven) kumaş. Logolu en az 5.200 adet (25×25 cm'de 5.000).
-- Katlı ıslak havlu: 20×25 cm. Logolu en az 5.000 adet.
-- Islak mendil: paket 7×12 cm, açılınca 16×18 cm. Logolu en az 10.000 adet.
-- Oshibori: %100 pamuk, 22,5×24,5 cm. Logolu en az 3.000 adet.
+- Rulo ıslak havlu (rulo ıslak mendil olarak da bilinir): 25×25, 25×30 (en çok tercih edilen), 30×30, 30×35 cm; 60 gr/m² dokumasız (nonwoven) kumaş.
+- Katlı ıslak havlu: 20×25 cm.
+- Islak mendil: paket 7×12 cm, açılınca 16×18 cm.
+- Oshibori: %100 pamuk, 22,5×24,5 cm.
 - Isıtıcı BM41: paketli ıslak havluları 80°C'de sıcak tutar.
-- Renkli zeminde rulo ve katlı havlu en az 10.000 adet. Baskısız ürünler en az 1 koli.
-- Koku seçenekleri: Flambeau çiçeği, Limon, Bodrum Mandalinası, Yeşil Çay. 20.000 adetten itibaren markaya özel koku.
+- Koku seçenekleri: Flambeau çiçeği, Limon, Bodrum Mandalinası, Yeşil Çay.
+
+## En az sipariş
+- Türkiye: logolu rulo 5.200 adet (25×25 cm'de 5.000), katlı 5.000, ıslak mendil 10.000, Oshibori 3.000; renkli zeminde rulo ve katlı 10.000; baskısız ürünlerde 1 koli. Markaya özel koku 20.000 adetten itibaren. Numune kargosu ücretsiz.
+- Yurt dışı: en az 1 palet (36 koli; ürünler karışık olabilir): rulo 14.400 (25×25 cm'de 18.000), katlı 22.500, ıslak mendil 36.000, Oshibori 9.000 adet. Numune ücretsiz, kargo ücreti müşteriye ait; uluslararası kargo süresi üretim süresine dahil değildir.
 
 ## Sipariş ve fiyat
-- Fiyat, sitedeki Tasarım Atölyesi'nde logo yüklenerek alınır; üyelik gerekmez, bağlayıcı değildir.
-- Logolu ambalaj görseli en geç 2 saatte ücretsiz hazırlanır; onaylanana kadar değişiklik ücretsizdir.
+- Fiyat teklifi için logo WhatsApp'tan (+90 542 569 98 69) ya da e-postayla (info@hijyenlab.com) gönderilir; ürün ve adet yazılır. Üyelik gerekmez, teklif bağlayıcı değildir.
+- Logolu ambalaj tasarımı ve fiyat teklifi en geç 2 saatte ücretsiz hazırlanır; onaylanana kadar değişiklik ücretsizdir.
 - Üretim süresi: tasarım onayından sonra yaklaşık 25 gün, tekrar siparişte yaklaşık 20 gün.
-- Ücretsiz numune: kargo ücretsiz, en geç ertesi gün kargoda.
+- Ücretsiz numune: en geç ertesi iş günü kargoda.
 - Kurumsal fatura (e-fatura) kesilir.
 
 ## Belgeler
-- ISO 9001:2015, ISO 14001:2026, ISO 22000:2018, ISO 45001:2018, GMP, CE, IFRA, MSDS.
+- ISO 9001:2015, ISO 14001:2026, ISO 22000:2018, ISO 45001:2018, GMP, IFRA, MSDS; Türkiye'de CE, yurt dışında AB mevzuatına uygunluk.
 
 ## İletişim
 - Telefon ve WhatsApp: +90 542 569 98 69
@@ -28,6 +31,69 @@
 - Instagram: https://www.instagram.com/hijyenlab/
 - X: https://x.com/hijyenlab
 
-## Sayfalar
+## Sayfalar (Türkçe)
 - [Ana sayfa](https://www.hijyenlab.com/)
-- [KVKK Aydınlatma Metni](https://www.hijyenlab.com/kvkk-aydinlatma-metni/)
+- [Logolu Oshibori · %100 Pamuklu Sıcak Havlu](https://www.hijyenlab.com/oshibori/)
+- [Islak Havlu Isıtıcısı BM41 · Sıcak Havlu Makinesi](https://www.hijyenlab.com/islak-havlu-isiticisi/)
+- [Sıcak Havlu ve Soğuk Havlu Servisi · Restoran ve Oteller](https://www.hijyenlab.com/sicak-soguk-havlu-servisi/)
+- [Logolu Rulo Islak Havlu · Rulo Islak Mendil 25×30](https://www.hijyenlab.com/rulo-islak-havlu/)
+- [Logolu Katlı Islak Havlu 20×25 cm](https://www.hijyenlab.com/katli-islak-havlu/)
+- [Logolu Islak Mendil · Restoran ve Paket Servis İçin](https://www.hijyenlab.com/logolu-islak-mendil/)
+- [Blog](https://www.hijyenlab.com/blog/)
+
+## Blog (Türkçe)
+- [Blog · Islak Havlu, Oshibori ve Sıcak Havlu Rehberi](https://www.hijyenlab.com/blog/)
+- [Rulo Islak Havlu Nedir? Islak Mendilden Farkı](https://www.hijyenlab.com/blog/rulo-islak-havlu-nedir/)
+- [Oshibori Nedir? Pamuklu Sıcak Havlu Rehberi](https://www.hijyenlab.com/blog/oshibori-nedir/)
+- [Restoranda Sıcak Havlu Servisi Nasıl Kurulur?](https://www.hijyenlab.com/blog/sicak-havlu-servisi-nasil-kurulur/)
+- [Islak Mendil ve Islak Havlu Ölçüleri Rehberi](https://www.hijyenlab.com/blog/islak-mendil-islak-havlu-olculeri/)
+- [Logolu Islak Mendil İçin Logo Dosyası Hazırlama](https://www.hijyenlab.com/blog/logolu-islak-mendil-logo-dosyasi/)
+- [Logolu Islak Havlu: En Az Sipariş, Fiyat ve Süre](https://www.hijyenlab.com/blog/logolu-islak-havlu-siparis-fiyat-sure/)
+- [IFRA Nedir? Islak Havlu Kokuları ve Güvenlik](https://www.hijyenlab.com/blog/ifra-nedir-islak-havlu-kokulari/)
+- [Otel ve Restoran İçin Islak Havlu Nasıl Seçilir?](https://www.hijyenlab.com/blog/otel-restoran-islak-havlu-secimi/)
+- [Kokulu Islak Havlu mu, Kolonyalı Mendil mi?](https://www.hijyenlab.com/blog/kolonyali-mendil-mi-kokulu-islak-havlu-mu/)
+- [Sıcak Havlu mu Soğuk Havlu mu? Mevsime Göre Servis](https://www.hijyenlab.com/blog/sicak-havlu-mu-soguk-havlu-mu/)
+- [Islak Havlu Teklifi İçin Kontrol Listesi](https://www.hijyenlab.com/blog/islak-havlu-teklif-kontrol-listesi/)
+- [Restoran İçin Ayda Kaç Islak Havlu Gerekir?](https://www.hijyenlab.com/blog/restoran-aylik-islak-havlu-ihtiyaci/)
+- [Paket Serviste Islak Mendil: Siparişe Kaç Tane?](https://www.hijyenlab.com/blog/paket-serviste-islak-mendil/)
+- [Islak Havlu Kumaşı: Nonwoven, Spunlace ve gr/m² Nedir?](https://www.hijyenlab.com/blog/islak-havlu-kumasi-spunlace-gsm/)
+- [Islak Havlu Isıtıcısı Nasıl Kullanılır ve Temizlenir?](https://www.hijyenlab.com/blog/islak-havlu-isiticisi-kullanimi-temizligi/)
+- [Uçakta ve Yatta Sıcak Havlu Servisi: Ne Zaman, Hangisi?](https://www.hijyenlab.com/blog/ucakta-ve-yatta-sicak-havlu/)
+- [Islak Mendil Paket Tasarımı: 7 İpucu](https://www.hijyenlab.com/blog/islak-mendil-paket-tasarimi-ipuclari/)
+- [Kebapçı ve Balık Restoranı İçin Islak Havlu](https://www.hijyenlab.com/blog/kebapci-ve-balik-restoraninda-islak-havlu/)
+- [Kongre, Fuar ve Etkinlik İçin Logolu Islak Mendil](https://www.hijyenlab.com/blog/etkinlik-ve-kongre-icin-logolu-islak-mendil/)
+- [Havuz Başı, Plaj ve Spa'da Soğuk Havlu Servisi](https://www.hijyenlab.com/blog/havuz-plaj-ve-spada-soguk-havlu/)
+- [Islak Havlu Ne Kadar Dayanır? Raf Ömrü ve Saklama](https://www.hijyenlab.com/blog/islak-havlu-raf-omru-ve-saklama/)
+
+## English
+HijyenLab is a manufacturer of custom-printed wet towels, wet wipes and Oshibori based in Istanbul, Turkey. Minimum order for export: 1 pallet (36 cartons, mixed products allowed). Send your logo on WhatsApp or by e-mail; package design and quote within 2 hours, free of charge.
+- [Home](https://www.hijyenlab.com/en/)
+- [Oshibori Towels with Your Logo · 100% Cotton](https://www.hijyenlab.com/en/oshibori-towels/)
+- [Hot Towel Warmer BM41 · Wet Towel Heater](https://www.hijyenlab.com/en/towel-warmer/)
+- [Hot and Cold Towel Service for Restaurants & Hotels](https://www.hijyenlab.com/en/hot-cold-towel-service/)
+- [Custom Printed Roll Wet Towels · 25×30 cm](https://www.hijyenlab.com/en/roll-wet-towels/)
+- [Custom Printed Folded Wet Towels 20×25 cm](https://www.hijyenlab.com/en/folded-wet-towels/)
+- [Custom Printed Wet Wipes for Restaurants](https://www.hijyenlab.com/en/custom-printed-wet-wipes/)
+- [Blog](https://www.hijyenlab.com/en/blog/)
+- [Blog · Wet Towels, Oshibori & Hot Towel Guide](https://www.hijyenlab.com/en/blog/)
+- [What Is a Roll Wet Towel? Wet Towel vs Wet Wipe](https://www.hijyenlab.com/en/blog/what-is-a-roll-wet-towel/)
+- [What Is Oshibori? A Guide to the Cotton Hot Towel](https://www.hijyenlab.com/en/blog/what-is-oshibori/)
+- [How to Set Up Hot Towel Service in a Restaurant](https://www.hijyenlab.com/en/blog/how-to-set-up-hot-towel-service/)
+- [Wet Wipe and Wet Towel Sizes: A Complete Guide](https://www.hijyenlab.com/en/blog/wet-wipe-and-wet-towel-sizes/)
+- [Logo File for Custom Printed Wet Wipes](https://www.hijyenlab.com/en/blog/logo-file-for-custom-wet-wipes/)
+- [Custom Wet Towels: MOQ, Price & Lead Time](https://www.hijyenlab.com/en/blog/custom-wet-towels-order-price-lead-time/)
+- [What Is IFRA? Wet Towel Fragrances and Safety](https://www.hijyenlab.com/en/blog/what-is-ifra-wet-towel-fragrances/)
+- [How to Choose Wet Towels for Hotels & Restaurants](https://www.hijyenlab.com/en/blog/choosing-wet-towels-for-hotels-restaurants/)
+- [Scented Wet Towels or Cologne Wipes?](https://www.hijyenlab.com/en/blog/scented-wet-towels-vs-cologne-wipes/)
+- [Hot Towel or Cold Towel? Service by Season](https://www.hijyenlab.com/en/blog/hot-towel-or-cold-towel/)
+- [Wet Towel Quote Checklist: What to Send](https://www.hijyenlab.com/en/blog/wet-towel-quote-checklist/)
+- [How Many Wet Towels Does a Restaurant Need?](https://www.hijyenlab.com/en/blog/how-many-wet-towels-per-month/)
+- [Wet Wipes for Takeaway: Why and How Many?](https://www.hijyenlab.com/en/blog/wet-wipes-for-takeaway-orders/)
+- [Wet Towel Fabric: Nonwoven, Spunlace and g/m²](https://www.hijyenlab.com/en/blog/wet-towel-fabric-nonwoven-spunlace-gsm/)
+- [How to Use and Clean a Wet Towel Warmer](https://www.hijyenlab.com/en/blog/wet-towel-warmer-use-and-cleaning/)
+- [Hot Towels on Planes and Yachts: When and Which?](https://www.hijyenlab.com/en/blog/hot-towel-service-aircraft-yachts/)
+- [Wet Wipe Pack Design: 7 Tips](https://www.hijyenlab.com/en/blog/wet-wipe-pack-design-tips/)
+- [Wet Towels for Kebab and Seafood Restaurants](https://www.hijyenlab.com/en/blog/wet-towels-for-kebab-and-seafood-restaurants/)
+- [Custom Wet Wipes for Conferences and Events](https://www.hijyenlab.com/en/blog/custom-wet-wipes-for-events-and-conferences/)
+- [Cold Towel Service: Poolside, Beach and Spa](https://www.hijyenlab.com/en/blog/cold-towel-service-pool-beach-spa/)
+- [How Long Do Wet Towels Last? Shelf Life and Storage](https://www.hijyenlab.com/en/blog/wet-towel-shelf-life-and-storage/)
