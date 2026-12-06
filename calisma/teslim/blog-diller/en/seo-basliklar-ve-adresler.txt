@@ -85,3 +85,28 @@ Nereye: WordPress sayfa adresi (kalıcı bağlantı) + Yoast SEO başlığı ve 
     Dosya:     16-hot-towel-service-aircraft-yachts.html
     Başlık:    Hot Towels on Planes and Yachts: When and Which? | HijyenLab
     Açıklama:  Hot and cold towel service on airlines and yachts: when to serve, which product to choose and how to heat it. Oshibori, roll wet towels and custom printing.
+
+17  Adres:     /en/blog/wet-wipe-pack-design-tips/
+    Dosya:     17-wet-wipe-pack-design-tips.html
+    Başlık:    Wet Wipe Pack Design: 7 Tips | HijyenLab
+    Açıklama:  What makes a good custom-printed wet wipe or wet towel pack? Logo size, white or coloured background, contrast, Pantone colour and checks before you approve.
+
+18  Adres:     /en/blog/wet-towels-for-kebab-and-seafood-restaurants/
+    Dosya:     18-wet-towels-for-kebab-and-seafood-restaurants.html
+    Başlık:    Wet Towels for Kebab and Seafood Restaurants | HijyenLab
+    Açıklama:  Which wet towel, size and fragrance for kebab, grill and seafood restaurants? Tips on hot and cold service, takeaway orders and custom-printed packs.
+
+19  Adres:     /en/blog/custom-wet-wipes-for-events-and-conferences/
+    Dosya:     19-custom-wet-wipes-for-events-and-conferences.html
+    Başlık:    Custom Wet Wipes for Conferences and Events | HijyenLab
+    Açıklama:  Custom-printed wet wipes for conferences, trade fairs, galas and festivals: where to hand them out, how many you need and when to order, with pallet minimums.
+
+20  Adres:     /en/blog/cold-towel-service-pool-beach-spa/
+    Dosya:     20-cold-towel-service-pool-beach-spa.html
+    Başlık:    Cold Towel Service: Poolside, Beach and Spa | HijyenLab
+    Açıklama:  Cold towel service for the pool, beach and spa in hotels and resorts: which product and fragrance to choose, how to chill towels and how to organise service.
+
+21  Adres:     /en/blog/wet-towel-shelf-life-and-storage/
+    Dosya:     21-wet-towel-shelf-life-and-storage.html
+    Başlık:    How Long Do Wet Towels Last? Shelf Life and Storage | HijyenLab
+    Açıklama:  What is the shelf life of wet towels and wet wipes, why do they dry out and how should you store them? Packed towels stay moist for 2 years. Storage tips.
