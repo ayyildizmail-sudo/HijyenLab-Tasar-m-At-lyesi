@@ -63,6 +63,7 @@ Tag Manager ayarı GEREKMEZ.
 
 7) BLOG (10 dil; her dilde 13 yazı + blog ana sayfası) · HijyenLab_Blog.zip
    Türkçe dosyalar blog/ klasöründe, diğer diller blog-diller/<dil>/ klasörlerinde (ör. blog-diller/en/).
+   10 dilin ana sayfa alt menüsünde Blog bağlantısı var; bu yüzden blogu ana sayfayla AYNI GÜN yayına alın.
    a) Görseller: zip içindeki gorseller/ klasöründeki 19 dosyayı (tüm diller ortak kullanır) FTP veya dosya yöneticisiyle
       /wp-content/uploads/hijyenlab-blog/ klasörüne yükleyin. Klasörü siz oluşturun. Ortam Kütüphanesi'ne YÜKLEMEYİN.
       Kontrol: https://www.hijyenlab.com/wp-content/uploads/hijyenlab-blog/logolu-rulo-islak-havlu-beyaz-renkli.webp açılmalı.
