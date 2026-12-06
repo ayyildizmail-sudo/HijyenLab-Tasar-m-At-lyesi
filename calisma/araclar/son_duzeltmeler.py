@@ -187,7 +187,7 @@ YAZAR = {'tr': ('HijyenLab üretim ekibi', '6 Aralık 2026'), 'en': ('HijyenLab 
 
 
 def blog_yazar(t, L):
-    if '<article class="hl-yazi">' not in t or '"@type": "Blog", ' in t:  # blog ana sayfası (liste) hariç
+    if '<article class="hl-yazi">' not in t or '"blogPost"' in t:  # blog ana sayfası (liste) hariç
         return t
     ad, gun = YAZAR[L]
     if 'class="hl-yazar"' not in t:
