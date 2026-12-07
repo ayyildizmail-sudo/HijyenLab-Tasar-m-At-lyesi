@@ -143,7 +143,7 @@ EK A · TASARIM ATÖLYESİ'Nİ KENDİ SUNUCUMUZDA AÇMAK (isteğe bağlı, ayrı
   Şu an atölye GitHub'daki deneme sürümünden gösteriliyor; fiyat hesaplanıyor ama talep kaydı ve e-posta kapalı.
   - Uygulama: Cloudflare Workers (Vite + React 19, "vinext"), veritabanı Cloudflare D1 (Drizzle migration'ları
     drizzle/0000–0003). Node 24 (en az 22.13), npm 11: npm ci → npm run test:server → npm run build.
-  - Önerilen adres: tasarim.hijyenlab.com (önce test-tasarim.hijyenlab.com). Ana WordPress sitesine dokunulmaz.
+  - Önerilen adres: atolye.hijyenlab.com (önce test-atolye.hijyenlab.com). Ana WordPress sitesine dokunulmaz.
   - Gerekenler: Cloudflare hesabı (başlangıçta ücretsiz plan), DNS'te tasarim alt alanı kaydı (şirket sahibi
     onaylar), "hijyenlab-atolye" D1 veritabanı ve migration'lar, ortam değişkenleri LEAD_COLLECTION_ENABLED=true,
     ANALYTICS_ENABLED=true, LEAD_RETENTION_DAYS=365 (şirket karar verir), ANALYTICS_RETENTION_DAYS=90,

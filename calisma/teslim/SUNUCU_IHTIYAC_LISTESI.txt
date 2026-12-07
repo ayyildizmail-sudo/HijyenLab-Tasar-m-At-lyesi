@@ -1,52 +1,43 @@
 HijyenLab · SUNUCU İHTİYAÇ LİSTESİ (webmaster / sunucu yöneticisi için)
 =====================================================================
-İki iş var: A) Tasarım Atölyesi'ni kendi sunucumuzda tam çalışır açmak, B) İletişim formunun e-postaya da gitmesi.
-Şu anki durum: Atölye GitHub'daki deneme sürümünden gösteriliyor. Fiyat hesaplanıyor ama talep kaydı ve e-posta
-kapalı ("Yerel önizleme hazır. Gönderim yapılmadı." yazıyor). İletişim formu yalnızca WhatsApp'ı açıyor.
+İki iş var: A) Tasarım Atölyesi'ni atolye.hijyenlab.com adresinde yayına almak, B) İletişim formunun e-postaya da gitmesi.
 
 
-A) TASARIM ATÖLYESİ
--------------------
-Uygulamanın yapısı
-- Cloudflare Workers üzerinde çalışan bir web uygulaması (Vite + React 19, "vinext" katmanı).
-- Veritabanı: Cloudflare D1 (SQLite). Şema ve migration'lar Drizzle ile (drizzle/0000–0003).
-- Node 24 (en az 22.13) ve npm 11 ile derlenir: npm ci → npm run test:server → npm run build.
-- Kaynak kod: bu GitHub deposunda (main = V89, canli-onyuz-kurtarma dalı = canlıdaki ön yüz).
+A) TASARIM ATÖLYESİ (atolye.hijyenlab.com) — TÜRKÇE SAYFA YAYINA GİRMEDEN ÖNCE ŞART
+-----------------------------------------------------------------------------------
+Durum
+- Atölye, şirket sahibinin hesabındaki ChatGPT Sites platformunda çalışıyor (Cloudflare altyapısı, D1 veritabanı).
+  Ayrı bir Cloudflare hesabı GEREKMEZ.
+- Yayına hazır kod: bu GitHub deposunda "yayin/hazirlik" dalı. DENEME yazısı kaldırıldı, 7 ürünün hepsinde talep
+  kaydı açık, iki sekme sorunu düzeltildi, güvenlik başlıkları eklendi.
+- Türkçe ana sayfadaki atölye kutusu https://atolye.hijyenlab.com/ adresini açar. Bu adres çalışmazsa kutu boş kalır.
+- Atölye güvenlik için YALNIZCA https://www.hijyenlab.com ve https://hijyenlab.com içinde açılır. Deneme sitesinde
+  (staging) kutu boş görünür; bu hata değildir. Deneme adresi bize bildirilirse geçici olarak izin eklenir.
 
-Önerilen kurulum: ALT ALAN ADI
-- Adres: tasarim.hijyenlab.com (önce test için test-tasarim.hijyenlab.com).
-- Neden: Ana WordPress sitesine dokunulmaz, ayrı açılır, ayrı geri alınır. iPhone Safari'de iframe içinde
-  kayıt (taslak) sorunu yaşanmaz.
-- Ana sitedeki atölye bölümü ve düğmeler bu adrese bağlanır (adres hazır olunca biz değiştiririz).
+Şirket sahibinin yapacağı (ChatGPT Sites hesabı ondadır)
+ 1. ChatGPT Sites → atölye sitesi → Ayarlar → "Add domain" → atolye.hijyenlab.com yazılır.
+ 2. Sites'ın verdiği DNS kayıtları (doğrulama TXT kaydı dahil) webmaster'a iletilir.
+ 3. Veritabanı yedeği alınır, sonra 0004 ve 0005 göçleri uygulanır, sonra "yayin/hazirlik" dalı yayına alınır.
+    Ayrıntı: depodaki docs/YEDEK_VE_GOC.md ve docs/WORDPRESS_GOMME.md (yayin/hazirlik dalında).
+ 4. Ortam değişkenleri: LEAD_COLLECTION_ENABLED=true (talepler kaydedilsin), LEAD_RETENTION_DAYS=365
+    (KVKK saklama süresi; şirket karar verir), ANALYTICS_ENABLED (isteğe bağlı), ADMIN_USER_IDS (yönetim paneline
+    girecek kişiler).
 
-Gerekenler
- 1. Cloudflare hesabı (ücretsiz plan başlangıç için yeter; trafik artarsa Workers Paid ~5 $/ay).
- 2. hijyenlab.com DNS'inde tasarim alt alanı için kayıt (Cloudflare'e yönlendirme). DNS değişikliğini
-    şirket sahibi onaylar.
- 3. Bir D1 veritabanı ("hijyenlab-atolye") ve migration'ların çalıştırılması.
- 4. Ortam değişkenleri:
-      LEAD_COLLECTION_ENABLED=true      (talepler kaydedilsin)
-      ANALYTICS_ENABLED=true            (isteğe bağlı)
-      LEAD_RETENTION_DAYS=365           (KVKK: talepleri ne kadar saklayacağımız; şirket karar verir)
-      ANALYTICS_RETENTION_DAYS=90
-      ADMIN_USER_IDS=...                (yönetim paneline girecek kişiler)
-      LOGO_VISION_API_KEY=...           (yalnızca V91 logo tanıma özelliği kullanılacaksa)
- 5. Döviz kuru: Oshibori fiyatı dolar üzerinden TCMB kuruyla hesaplanıyor. Sunucunun
-    https://www.tcmb.gov.tr/kurlar/today.xml adresine erişebilmesi gerekir (günde bir kez okunur, önbelleğe alınır).
- 6. E-posta: Yeni talep geldiğinde info@hijyenlab.com'a bildirim. Cloudflare'de bir e-posta gönderme
-    servisi gerekir (ör. Resend, Postmark veya Mailgun; hepsinin ücretsiz başlangıç kotası var).
-    Gönderen adresi için hijyenlab.com'a SPF ve DKIM kaydı eklenmeli.
+Webmaster'ın yapacağı
+ 1. hijyenlab.com'un DNS yönetiminde, şirket sahibinin ilettiği kayıtları ekler (yalnızca "atolye" alt adresi;
+    ana site etkilenmez). Onay bazen 48 saate kadar sürer: siteyi beklemeden ŞİMDİ yapılmalı.
+ 2. Önbellek/güvenlik eklentileri (WP Rocket, Wordfence vb.) iframe'i engellememeli.
 
-Yayından önce düzeltilmesi gereken bilinen hatalar (yazılım tarafı, bizim işimiz)
- - Veritabanı kısıtı: drizzle/0003 yalnızca 3 ürünü kabul ediyor; 30×30, 30×35, mendil ve Oshibori talepleri
-   reddediliyor. Yeni bir migration ile 7 ürün açılacak.
- - İki sekmede aynı anda tasarım yapılırsa ilk taslak kayboluyor.
- - Testlerin Node 24 ile tekrar çalıştırılması (renk sayısı = klişe bedeli testleri).
+Talepler nereye gelir
+ - Müşterinin atölyeden gönderdiği teklif talebi atölyenin yönetim panelinde görünür (giriş: ChatGPT hesabı).
+ - Müşteri teklifi WhatsApp'tan da gönderebilir (atölyede hazır mesaj var).
+ - E-posta bildirimi şu an YOK. İstenirse ayrı bir iş olarak eklenir (bir e-posta gönderim servisi gerekir).
 
-Kabul kontrolü
- - tasarim.hijyenlab.com açılıyor, logo yükleniyor, fiyat görünüyor.
- - Teklif gönderilince yönetim panelinde talep görünüyor ve info@hijyenlab.com'a e-posta geliyor.
- - 7 ürünün hepsinde talep kaydı başarılı.
+Kabul kontrolü (yayın günü)
+ - https://atolye.hijyenlab.com açılıyor; www.hijyenlab.com Türkçe ana sayfada "Tasarım Atölyesi'ni başlatın"
+   ile atölye açılıyor; DENEME yazısı yok.
+ - Telefon ve bilgisayarda: logo yükle → teklif → WhatsApp → talep formu; talep yönetim panelinde görünüyor.
+ - Yönetim paneli güvenlik testi: node scripts/admin-spoof-check.mjs https://atolye.hijyenlab.com → GEÇTİ.
  - Gerçek iPhone (Safari) ve Android (Chrome) telefonda deneme yapıldı.
 
 

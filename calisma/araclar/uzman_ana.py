@@ -2,7 +2,7 @@
 # son_duzeltmeler.py sonunda çağrılır: uygula(T, yaz, ekler). Birden çok kez çalıştırmak güvenlidir.
 #  1) Görseller kişisel GitHub Pages yerine sitenin kendisinden: /wp-content/uploads/hijyenlab-site/
 #     (kurulum eklentisi teslim/gorseller/ içeriğini oraya kopyalar).
-#  2) Türkçe Tasarım Atölyesi sitede kalır; yayındaki adresi https://tasarim.hijyenlab.com/ (GitHub'daki deneme sürümü değil).
+#  2) Türkçe Tasarım Atölyesi sitede kalır; yayındaki adresi https://atolye.hijyenlab.com/ (GitHub'daki deneme sürümü değil).
 #     Atölyenin o adreste çalışması sunucu işidir (SUNUCU_IHTIYAC_LISTESI.txt, bölüm A). Yabancı dillerde WhatsApp bölümü kalır.
 #  3) Yabancı dillerde "CE" → "AB mevzuatına uygun" (kullanıcı kararı). Türkçe değişmez.
 #  4) Google Analytics yalnızca analiz çerezine izin verilince yüklenir; ürün/blog sayfalarında "Çerez ayarları" bağlantısı.
@@ -20,7 +20,7 @@ def gorsel(t, mutlak=False):
 
 
 ATOLYE_ESKI = 'https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/'
-ATOLYE_YENI = 'https://tasarim.hijyenlab.com/'
+ATOLYE_YENI = 'https://atolye.hijyenlab.com/'
 
 # --- 2) (kullanılmıyor: kullanıcı atölyenin kalmasını istedi, 07.12) Türkçe atölye → WhatsApp -------------------------------------------------------------------
 WA_TR = ('https://wa.me/905425699869?text=Merhaba%2C%20logomu%20g%C3%B6nderiyorum%2C%20ambalaj%20tasar%C4%B1m%C4%B1%20'
@@ -207,7 +207,7 @@ def llms(T):
 - Yurt dışı: en az 1 palet (36 koli; ürünler karışık olabilir): rulo 14.400 (25×25 cm'de 18.000), katlı 22.500, ıslak mendil 36.000, Oshibori 9.000 adet. Numune ücretsiz, kargo ücreti müşteriye ait; uluslararası kargo süresi üretim süresine dahil değildir.
 
 ## Sipariş ve fiyat
-- Türkçe sitede fiyat, Tasarım Atölyesi'nde (https://tasarim.hijyenlab.com/) ürün ve adet seçilip logo yüklenerek alınır. Logo WhatsApp'tan (+90 542 569 98 69) ya da e-postayla (info@hijyenlab.com) da gönderilebilir. Üyelik gerekmez, teklif bağlayıcı değildir.
+- Türkçe sitede fiyat, Tasarım Atölyesi'nde (https://atolye.hijyenlab.com/) ürün ve adet seçilip logo yüklenerek alınır. Logo WhatsApp'tan (+90 542 569 98 69) ya da e-postayla (info@hijyenlab.com) da gönderilebilir. Üyelik gerekmez, teklif bağlayıcı değildir.
 - Logolu ambalaj tasarımı ve fiyat teklifi en geç 2 saatte ücretsiz hazırlanır; onaylanana kadar değişiklik ücretsizdir.
 - Üretim süresi: tasarım onayından sonra yaklaşık 25 gün, tekrar siparişte yaklaşık 20 gün.
 - Ücretsiz numune: en geç ertesi iş günü kargoda.
@@ -254,7 +254,7 @@ def uygula(T, yaz, ekler):
                 continue
             t = o = open(f, encoding='utf-8').read()
             t = gorsel(t)
-            t = t.replace(ATOLYE_ESKI, ATOLYE_YENI)
+            t = t.replace(ATOLYE_ESKI, ATOLYE_YENI).replace('https://tasarim.hijyenlab.com/', ATOLYE_YENI)
             t = ce(t, L)
             t = ana_genel(t)
             assert 'github.io' not in t, f
