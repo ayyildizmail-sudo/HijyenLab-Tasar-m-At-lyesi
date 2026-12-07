@@ -3,21 +3,24 @@ HijyenLab · SUNUCU İHTİYAÇ LİSTESİ (webmaster / sunucu yöneticisi için)
 İki iş var: A) Tasarım Atölyesi'ni atolye.hijyenlab.com adresinde yayına almak, B) İletişim formunun e-postaya da gitmesi.
 
 
-A) TASARIM ATÖLYESİ (atolye.hijyenlab.com) — TÜRKÇE SAYFA YAYINA GİRMEDEN ÖNCE ŞART
+A) TASARIM ATÖLYESİ (atolye.hijyenlab.com) — SİTE YAYINA GİRMEDEN ÖNCE ŞART (11 DİL)
 -----------------------------------------------------------------------------------
 Durum
 - Atölye, şirket sahibinin hesabındaki ChatGPT Sites platformunda çalışıyor (Cloudflare altyapısı, D1 veritabanı).
   Ayrı bir Cloudflare hesabı GEREKMEZ.
 - Yayına hazır kod: bu GitHub deposunda "yayin/hazirlik" dalı. DENEME yazısı kaldırıldı, 7 ürünün hepsinde talep
   kaydı açık, iki sekme sorunu düzeltildi, güvenlik başlıkları eklendi.
-- Türkçe ana sayfadaki atölye kutusu https://atolye.hijyenlab.com/ adresini açar. Bu adres çalışmazsa kutu boş kalır.
+- 11 dilin ana sayfasındaki atölye kutusu https://atolye.hijyenlab.com/?lang=<dil> adresini açar (Türkçe: adres
+  eksiz). Bu adres çalışmazsa kutu boş kalır.
+- Çok dilli sürüm atölye deposunun "ozellik/cok-dil" dalında hazırlanıyor; yayından önce "yayin/hazirlik" ile
+  birleştirilmiş olmalı (yabancı dillerde fiyatsız teklif akışı, 0006 göçü dahil).
 - Atölye güvenlik için YALNIZCA https://www.hijyenlab.com ve https://hijyenlab.com içinde açılır. Deneme sitesinde
   (staging) kutu boş görünür; bu hata değildir. Deneme adresi bize bildirilirse geçici olarak izin eklenir.
 
 Şirket sahibinin yapacağı (ChatGPT Sites hesabı ondadır)
  1. ChatGPT Sites → atölye sitesi → Ayarlar → "Add domain" → atolye.hijyenlab.com yazılır.
  2. Sites'ın verdiği DNS kayıtları (doğrulama TXT kaydı dahil) webmaster'a iletilir.
- 3. Veritabanı yedeği alınır, sonra 0004 ve 0005 göçleri uygulanır, sonra "yayin/hazirlik" dalı yayına alınır.
+ 3. Veritabanı yedeği alınır, sonra 0004, 0005 ve 0006 göçleri uygulanır, sonra "yayin/hazirlik" dalı yayına alınır.
     Ayrıntı: depodaki docs/YEDEK_VE_GOC.md ve docs/WORDPRESS_GOMME.md (yayin/hazirlik dalında).
  4. Ortam değişkenleri: LEAD_COLLECTION_ENABLED=true (talepler kaydedilsin), LEAD_RETENTION_DAYS=365
     (KVKK saklama süresi; şirket karar verir), ANALYTICS_ENABLED (isteğe bağlı), ADMIN_USER_IDS (yönetim paneline
@@ -36,6 +39,8 @@ Talepler nereye gelir
 Kabul kontrolü (yayın günü)
  - https://atolye.hijyenlab.com açılıyor; www.hijyenlab.com Türkçe ana sayfada "Tasarım Atölyesi'ni başlatın"
    ile atölye açılıyor; DENEME yazısı yok.
+ - Yabancı dillerde (ör. www.hijyenlab.com/en/, /ar/) başlat düğmesi atölyeyi o dilde açıyor; Arapça sağdan sola;
+   fiyat yerine teklif isteği formu çıkıyor.
  - Telefon ve bilgisayarda: logo yükle → teklif → WhatsApp → talep formu; talep yönetim panelinde görünüyor.
  - Yönetim paneli güvenlik testi: node scripts/admin-spoof-check.mjs https://atolye.hijyenlab.com → GEÇTİ.
  - Gerçek iPhone (Safari) ve Android (Chrome) telefonda deneme yapıldı.

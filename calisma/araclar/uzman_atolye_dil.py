@@ -4,7 +4,7 @@
 # Birden çok kez çalıştırmak güvenlidir (zaten atölyeli bölüm atlanır).
 import os, re, glob
 
-AKTIF = False
+AKTIF = True  # 07.12.2026 kullanıcı onayı
 ATOLYE = 'https://atolye.hijyenlab.com/'
 
 # etiket, başlık, giriş, 3 adım, başlat, başlat alt, iframe başlığı, yardım soru, yardım bağlantı, tam ekran
@@ -133,6 +133,4 @@ def uygula(T, yaz, ekler):
             if os.path.exists(f):
                 t = o = open(f, encoding='utf-8').read()
                 yaz(f, bolum(t, L, T), o)
-    f = T + '/llms.txt'
-    t = o = open(f, encoding='utf-8').read()
-    yaz(f, t.replace(LLMS_ESKI, LLMS_YENI), o)
+    # llms.txt: uzman_ana.llms() sonrası LLMS_ESKI → LLMS_YENI (uzman_ana içinde)

@@ -270,4 +270,8 @@ def uygula(T, yaz, ekler):
     yaz(f, baslik(t), o)
     f = T + '/llms.txt'
     t = o = open(f, encoding='utf-8').read()
-    yaz(f, llms(T), o)
+    yeni = llms(T)
+    import uzman_atolye_dil as _ad
+    if _ad.aktif():
+        yeni = yeni.replace(_ad.LLMS_ESKI, _ad.LLMS_YENI)
+    yaz(f, yeni, o)

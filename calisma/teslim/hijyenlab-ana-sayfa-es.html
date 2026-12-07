@@ -1048,22 +1048,37 @@ if(g==='Fri'||g==='Sat'||g==='Sun')for(var i=0;i<e.length;i++)e[i].textContent='
 </style>
 <div class="hl-ic">
   <div class="hl-bas">
-    <span class="hl-etiket">Diseño y presupuesto</span>
-    <h2 id="hl-at-b">Envíenos su logotipo<br>y reciba su diseño y presupuesto</h2>
-    <p class="hl-giris">Indíquenos el producto y la cantidad y envíenos su logotipo; le enviaremos el diseño de su envase y un presupuesto.</p>
-    <ol class="hl-adim"><li>Elija su producto</li><li>Envíe su logotipo</li><li>Reciba su diseño y presupuesto</li></ol>
+    <span class="hl-etiket">Estudio de diseño · Presupuesto</span>
+    <h2 id="hl-at-b">Diseñe su envase,<br>reciba su presupuesto</h2>
+    <p class="hl-giris">Elija su producto y la cantidad, suba su logotipo y vea su envase. Le enviamos el presupuesto en un plazo máximo de 2 horas.</p>
+    <ol class="hl-adim"><li>Elija su producto</li><li>Suba su logotipo</li><li>Reciba su presupuesto</li></ol>
     <p class="hl-guv">Preparamos gratis el diseño de su envase con su logotipo en un plazo de 2 horas. Las muestras también son gratuitas y nunca imprimimos sin su aprobación.</p>
     <p class="hl-sure">Plazo de fabricación: unos 25 días tras la aprobación del diseño · unos 20 días en pedidos repetidos · transporte internacional no incluido</p>
   </div>
-  <!-- WEBMASTER (ES): Tasarım Atölyesi bu dilde hazır olana kadar bu bölüm WhatsApp ve e-posta ile logo gönderme yolunu gösterir. -->
+  <!-- WEBMASTER: Atölye aşağıdaki iframe ile gelir (data-src, ?lang=es). Atölye adresi değişirse yalnızca data-src ve "tam ekran" bağlantısındaki adresi değiştirin. -->
   <ul class="hl-tik"><li>Sin registro</li><li>Gratis</li><li>Sin compromiso</li><li>Cambios gratuitos hasta su aprobación</li></ul>
   <p class="hl-onay2">Nuestro diseñador revisa cada logotipo antes de imprimir.</p>
   <div class="hl-uygulama" id="hl-atolye-uygulama">
-    <a class="hl-baslat" href="https://wa.me/905425699869?text=Hola%2C%20les%20env%C3%ADo%20mi%20logotipo%20y%20quisiera%20un%20dise%C3%B1o%20del%20envase%20y%20un%20presupuesto.%20Producto%3A%20%20%7C%20Cantidad%3A%20" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><span class="hl-baslat-i" aria-hidden="true">▶</span><b>Envíe su logotipo por WhatsApp</b><small>Diseño y presupuesto en 2 horas</small></a>
+    <button type="button" class="hl-baslat"><span class="hl-baslat-i" aria-hidden="true">▶</span><b>Abrir el Estudio de diseño</b><small>Su envase en tres pasos</small></button>
+    <iframe class="hl-cerceve" data-src="https://atolye.hijyenlab.com/?lang=es" title="HijyenLab Estudio de diseño" allow="clipboard-write" referrerpolicy="strict-origin-when-cross-origin" hidden></iframe>
   </div>
   <button type="button" class="hl-devam" hidden><span>Seguir en la página</span> <span aria-hidden="true">↓</span></button>
-  <p class="hl-yardim">¿Prefiere el correo electrónico? <a href="mailto:info@hijyenlab.com?subject=Logotipo%20para%20dise%C3%B1o%20y%20presupuesto">Envíe su logotipo a info@hijyenlab.com →</a></p>
+  <p class="hl-yardim">¿No puede subir su logotipo? <a href="https://wa.me/905425699869?text=Hola%2C%20les%20env%C3%ADo%20mi%20logotipo%20y%20quisiera%20un%20dise%C3%B1o%20del%20envase%20y%20un%20presupuesto.%20Producto%3A%20%20%7C%20Cantidad%3A%20" target="_blank" rel="noopener">Envíenoslo por WhatsApp y lo subimos nosotros →</a> · <a href="mailto:info@hijyenlab.com?subject=Logotipo%20para%20dise%C3%B1o%20y%20presupuesto">info@hijyenlab.com</a></p>
+  <p class="hl-ayri"><a href="https://atolye.hijyenlab.com/?lang=es" target="_blank" rel="noopener">Abrir el Estudio de diseño a pantalla completa ↗</a></p>
 </div>
+<script>
+/* HIZ: Atölye sayfa açılışında yüklenmez. Ziyaretçi "başlatın"a ya da sayfadaki herhangi bir "fiyat alın" bağlantısına basınca açılır. */
+(function(){var k=document.getElementById('hl-atolye-uygulama');if(!k)return;var f=k.querySelector('iframe'),b=k.querySelector('.hl-baslat');
+function ac(){if(!f||f.getAttribute('src'))return;f.setAttribute('src',f.getAttribute('data-src'));f.hidden=false;if(b)b.remove();}
+if(b)b.addEventListener('click',ac);
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href="#hl-atolye-uygulama"]');if(a)ac();});
+if(location.hash==='#hl-atolye-uygulama')ac();
+/* Telefonda atölye ekranı kaplayınca parmak atölyenin içinde kalır; altta "Sayfaya devam et" düğmesi çıkar ve sayfanın devamına geçirir */
+var d=document.querySelector('.hl-devam'),y=document.querySelector('.hl-at .hl-yardim');
+if(d&&f&&'IntersectionObserver' in window){document.body.appendChild(d);d.hidden=false;
+new IntersectionObserver(function(e){d.classList.toggle('on',!f.hidden&&e[0].intersectionRatio>.55);},{threshold:[0,.55,1]}).observe(f);
+d.addEventListener('click',function(){var h=(y||k).getBoundingClientRect().top+window.pageYOffset-80;window.scrollTo({top:h,behavior:'smooth'});d.classList.remove('on');});}})();
+</script>
 </section>
 
 <!-- HijyenLab · Plain products section (ES) (görseller: teslim paketindeki gorseller/ klasörü /wp-content/uploads/hijyenlab-site/ adresine yüklenir; küçük olanlar dosyanın içindedir) -->
