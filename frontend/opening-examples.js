@@ -1,6 +1,9 @@
 /* Gallery uses reviewed visible source crops only; it never changes customer/design/quote state. */
 (function(root){'use strict';
 const all=root.PrivatePreviewSamples||[];
+// Yabancı dillerde yalnız uluslararası markalı örnekler (Hilton, Rixos, Swissôtel · 25×30 rulo) her üründe döner (ürün sahibi kararı, 7 Aralık 2026).
+const INTERNATIONAL=['example-01','example-03','example-05'];
+const international=()=>!!(root.HLI18n&&root.HLI18n.foreign);
 let previewCovered=false;
 function coverPreview(next){const previous=previewCovered;previewCovered=next;if(previous&&!next&&root.dispatchEvent&&root.Event)root.dispatchEvent(new root.Event('hijyenlab:opening-preview-visible'));}
 function eligible(s,visible,unprinted){return !!visible&&!unprinted&&!['logo','photoLayout','sourcePhoto','logoDesign','textDesign','designProcessing','designBlocked','screenSelectionRequired'].some(k=>s[k]);}
@@ -15,12 +18,12 @@ function mount(doc){
  panel.innerHTML='<p class="sampleEyebrow">TASARIM ÖRNEKLERİ</p><p id="sampleProduct"></p><div class="sampleFaces"><button type="button" id="sampleFront" aria-pressed="true">Ön yüz</button><button type="button" id="sampleBack" aria-pressed="false">Arka yüz</button></div><canvas width="1" height="1" role="img"></canvas><div class="sampleControls"><button type="button" id="samplePrevious" aria-label="Önceki örnek">←</button><button type="button" id="sampleNext" aria-label="Sonraki örnek">→</button><button type="button" id="samplePause">Durdur</button></div><p id="samplePlaybackStatus" class="sampleVisuallyHidden" role="status" aria-live="polite"></p>';
  const actions=doc.querySelector('.simplePrimary');if(actions)actions.before(preview);preview.before(panel);
  const canvas=panel.querySelector('canvas'),c=canvas.getContext('2d'),pause=doc.getElementById('samplePause'),playback=doc.getElementById('samplePlaybackStatus');
- function list(){return all.filter(s=>s.product===lastId).slice(0,5);}
+ function list(){return international()?all.filter(s=>INTERNATIONAL.includes(s.id)):all.filter(s=>s.product===lastId).slice(0,5);}
  function render(){
   const entries=list(),s=entries[index];
   const missing=!s;canvas.hidden=missing;panel.querySelector('.sampleFaces').hidden=missing;
   for(const f of ['front','back'])doc.getElementById(f==='front'?'sampleFront':'sampleBack').setAttribute('aria-pressed',String(face===f));
-  canvas.setAttribute('aria-label',s?'Tasarım örneği '+(index+1)+' · '+root.ProductCatalog.get(lastId).label+' · '+(face==='front'?'ön yüz':'arka yüz'):'');
+  canvas.setAttribute('aria-label',s?'Tasarım örneği '+(index+1)+' · '+root.ProductCatalog.get(international()?s.product:lastId).label+' · '+(face==='front'?'ön yüz':'arka yüz'):'');
   if(!s||!image){releaseCanvas();return;}const r=s[face],box=canvas.getBoundingClientRect?.()||{width:321,height:321*610/1000},p=root.HijyenLabGalleryRaster?.plan(box.width,box.height,root.devicePixelRatio,r);
   if(!p){releaseCanvas();return;}if(canvas.width!==p.width)canvas.width=p.width;if(canvas.height!==p.height)canvas.height=p.height;
   c.clearRect(0,0,canvas.width,canvas.height);c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';
@@ -42,9 +45,9 @@ function mount(doc){
   if(canAdvance()){const generation=timerGeneration;timer=root.setInterval(()=>{if(generation!==timerGeneration)return;if(!canAdvance()){schedule();return;}if(index>=list().length-1){dismiss();return;}index++;face='front';load();},SAMPLE_DURATION_MS);}}
  function load(){stop();cancelPending();cancelRender();image=null;failed=false;render();const s=list()[index],ticket=++revision;if(!s){schedule();return;}const img=new root.Image();pendingImage=img;img.decoding='async';img.onload=()=>{if(ticket!==revision||!active||dismissed)return;pendingImage=null;img.onload=null;img.onerror=null;image=img;render();schedule();};img.onerror=()=>{if(ticket!==revision)return;pendingImage=null;img.onload=null;img.onerror=null;image=null;failed=true;if(!active||dismissed)return;schedule();};img.src=s.files[face]+'?v='+s.hashes[face].slice(0,12);}
  function dismiss(){if(!active)return;const moveFocus=contains(doc.activeElement);dismissed=true;allowFocusedPlay=false;revision++;image=null;cancelPending();cancelRender();releaseCanvas();stop();active=false;hovered=false;focused=false;if(!panel.hidden)panel.hidden=true;main.classList.remove('showOpeningExamples');coverPreview(false);if(moveFocus)doc.getElementById('focusUpload')?.focus?.();}
- function sync(){const chosen=productId(root.selectedProductId,root.ProductCatalog);if(lastId&&chosen!==lastId)dismissed=false;const s=typeof state==='undefined'?{}:state,next=eligible(s,!doc.getElementById('design').hidden,root.HijyenLabPrintMode?.get()==='unprinted')&&!dismissed&&all.some(sample=>sample.product===chosen);
+ function sync(){const chosen=productId(root.selectedProductId,root.ProductCatalog);if(lastId&&chosen!==lastId)dismissed=false;const s=typeof state==='undefined'?{}:state,next=eligible(s,!doc.getElementById('design').hidden,root.HijyenLabPrintMode?.get()==='unprinted')&&!dismissed&&(international()?all.some(sample=>INTERNATIONAL.includes(sample.id)):all.some(sample=>sample.product===chosen));
   if(!next){if(active){active=false;allowFocusedPlay=false;stop();revision++;image=null;cancelPending();cancelRender();releaseCanvas();hovered=false;focused=false;}if(!panel.hidden)panel.hidden=true;main.classList.remove('showOpeningExamples');coverPreview(false);return;}
-  if(panel.hidden)panel.hidden=false;main.classList.add('showOpeningExamples');coverPreview(true);if(!active||lastId!==chosen){allowFocusedPlay=false;active=true;lastId=chosen;index=0;face='front';stop();doc.getElementById('sampleProduct').textContent=root.ProductCatalog.get(lastId).label;load();}
+  if(panel.hidden)panel.hidden=false;main.classList.add('showOpeningExamples');coverPreview(true);if(!active||lastId!==chosen){allowFocusedPlay=false;active=true;lastId=chosen;index=0;face='front';stop();doc.getElementById('sampleProduct').textContent=root.ProductCatalog.get(international()?(all.find(x=>INTERNATIONAL.includes(x.id))?.product||lastId):lastId).label;load();}
  }
  doc.getElementById('samplePrevious').onclick=()=>{allowFocusedPlay=false;const count=list().length;if(!count)return;index=(index+count-1)%count;face='front';load();};doc.getElementById('sampleNext').onclick=()=>{allowFocusedPlay=false;if(index>=list().length-1){dismiss();return;}index++;face='front';load();};pause.onclick=()=>{if(motion?.matches)return;paused=!paused;allowFocusedPlay=!paused;schedule();};
  function chooseFace(next){allowFocusedPlay=false;if(face===next){render();schedule();return;}face=next;load();}

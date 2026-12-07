@@ -51,7 +51,8 @@ const turkish = lang => (lang === 'de' ? /[çğışÇĞİŞ]/ : lang === 'fr' ? 
 async function check(browser, lang) {
   const page = await browser.newPage({ viewport: { width: 360, height: 780 } });
   const rates = [], errors = [];
-  page.on('request', r => { if (r.url().includes('/api/exchange-rate')) rates.push(r.url()); });
+  const gallery = new Set();
+  page.on('request', r => { if (r.url().includes('/api/exchange-rate')) rates.push(r.url()); const g = /gallery-examples\/(example-\d+)/.exec(r.url()); if (g) gallery.add(g[1]); });
   page.on('pageerror', e => errors.push(e.message));
   const foreign = lang !== 'tr';
   const report = { lang, steps: {} };
@@ -103,6 +104,8 @@ async function check(browser, lang) {
     }
   }
   if (foreign && rates.length) problems.push('kur API çağrıldı');
+  // Yabancı dilde açılış örnekleri yalnız uluslararası markalar (Hilton, Rixos, Swissôtel).
+  if (foreign) for (const id of gallery) if (!['example-01', 'example-03', 'example-05'].includes(id)) problems.push('yerel marka örneği gösterildi: ' + id);
   for (const e of errors) problems.push('sayfa hatası: ' + e);
   if (process.env.I18N_SMOKE_REPORT) await writeFile(path.join(process.env.I18N_SMOKE_REPORT, lang + '.json'), JSON.stringify(problems, null, 1));
   assert.deepEqual(problems, [], lang);
