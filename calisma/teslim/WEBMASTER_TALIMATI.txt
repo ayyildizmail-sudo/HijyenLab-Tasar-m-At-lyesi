@@ -72,15 +72,17 @@ Bitti. Sorunda: Araçlar → HijyenLab Kurulum → "Sonuç" kutusunun ekran gör
   - Eklenti kurulumdan sonra etkin kalmalı (başlık kodu ve küçük düzeltmeler ondan gelir). Silmeyin.
 
 
-EK A · TASARIM ATÖLYESİ: atolye.hijyenlab.com (YAYINDAN ÖNCE ŞART, sizin işiniz yalnızca DNS)
-  Türkçe ana sayfadaki atölye kutusu https://atolye.hijyenlab.com/ adresini açar. Bu adres çalışmadan
-  Türkçe sayfa yayına alınmamalı (kutu boş kalır).
-  - Şirket sahibi size atölyenin yayınlanacağı platformun verdiği DNS kayıtlarını iletecek (platform kararı bekleniyor).
-    Bunları hijyenlab.com'un DNS yönetimine "atolye" alt adresi için ekleyin. Ana site etkilenmez.
-    Onay 48 saate kadar sürebilir: siteyi beklemeden hemen yapın.
+EK A · TASARIM ATÖLYESİ: atolye.hijyenlab.com (YAYINDAN ÖNCE ŞART)
+  11 dilin ana sayfasındaki atölye kutusu https://atolye.hijyenlab.com/?lang=<dil> adresini açar. Bu adres
+  çalışmadan site yayına alınmamalı (kutu boş kalır).
+  - Atölye şirketin KENDİ Cloudflare hesabında çalışır (Workers + D1, ücretsiz plan yeterli).
+  - Adım adım kurulum: ATOLYE_CLOUDFLARE_KURULUM.md (bu pakette). Özetle: hijyenlab.com alanını Cloudflare'e
+    alın (mevcut web sitesi, MX/SPF/DKIM kayıtları AYNEN korunur), D1 veritabanı, API anahtarı, panel girişi
+    (Cloudflare Access), GitHub ayarları ve "Cloudflare yayını" iş akışı.
+  - atolye alt adresi için DNS kaydını elle açmayın; yayın sırasında Cloudflare kendisi oluşturur.
+  - Alan adının ad sunucusu değişikliği 48 saate kadar sürebilir: siteyi beklemeden hemen başlayın.
   - Atölye yalnızca www.hijyenlab.com ve hijyenlab.com içinde açılır; deneme sitesinde (staging) kutu boş
     görünür, bu normaldir. Deneme adresini bize yazarsanız geçici izin ekleriz.
   - Önbellek/güvenlik eklentileri (WP Rocket, Wordfence vb.) iframe'i engellememeli.
-  - Ayrıntı: SUNUCU_IHTIYAC_LISTESI.txt, bölüm A.
 
 Sorunda: hangi adım ve hangi dil olduğunu ekran görüntüsüyle bize yazın.

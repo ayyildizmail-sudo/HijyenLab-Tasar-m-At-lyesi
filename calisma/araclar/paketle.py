@@ -23,6 +23,7 @@ def ekle(src, hedef):
 assert os.path.isfile(T + '/hijyenlab-kurulum.zip'), 'önce araclar/eklenti_paketle.py'
 ekle(T + '/WEBMASTER_TALIMATI.txt', 'WEBMASTER_TALIMATI.txt')
 ekle(T + '/hijyenlab-kurulum.zip', 'hijyenlab-kurulum.zip')
+ekle(T + '/ATOLYE_CLOUDFLARE_KURULUM.md', 'ATOLYE_CLOUDFLARE_KURULUM.md')  # atölye kurulumu (kaynak: atölye deposu ozellik/cloudflare)
 # Yedek yöntem: eklenti kullanılamazsa elle kurulum dosyaları
 Y = 'yedek-elle-kurulum/'
 ekle(T + '/ELLE_KURULUM_TALIMATI.txt', Y + 'ELLE_KURULUM_TALIMATI.txt')

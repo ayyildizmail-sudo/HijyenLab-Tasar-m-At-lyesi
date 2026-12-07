@@ -6,10 +6,9 @@ HijyenLab · SUNUCU İHTİYAÇ LİSTESİ (webmaster / sunucu yöneticisi için)
 A) TASARIM ATÖLYESİ (atolye.hijyenlab.com) — SİTE YAYINA GİRMEDEN ÖNCE ŞART (11 DİL)
 -----------------------------------------------------------------------------------
 Durum
-- YAYIN ALTYAPISI KARARI BEKLİYOR: atölyenin kodu şu an ChatGPT Sites'a göre kurulu (D1 veritabanı, ChatGPT ile
-  yönetici girişi). Seçenekler: (a) ChatGPT Sites'ta yayın, (b) şirketin kendi Cloudflare hesabı (Workers + D1;
-  yönetici girişi ve yayın düzeni yeniden yapılır). DNS kaydı bu karara göre değişir; karar verilmeden webmaster'a
-  kesin kayıt verilmez.
+- KARAR (07.12.2026): atölye şirketin KENDİ Cloudflare hesabında (Workers + D1) çalışır; kurulumu webmaster yapar.
+  Adım adım: ATOLYE_CLOUDFLARE_KURULUM.md (pakette; kaynak: atölye deposu, ozellik/cloudflare dalı,
+  docs/CLOUDFLARE_KURULUM.md). atolye alt adresinin DNS kaydı yayında otomatik oluşur.
 - Yayına hazır kod: bu GitHub deposunda "yayin/hazirlik" dalı. DENEME yazısı kaldırıldı, 7 ürünün hepsinde talep
   kaydı açık, iki sekme sorunu düzeltildi, güvenlik başlıkları eklendi.
 - 11 dilin ana sayfasındaki atölye kutusu https://atolye.hijyenlab.com/?lang=<dil> adresini açar (Türkçe dahil:
@@ -19,22 +18,18 @@ Durum
 - Atölye güvenlik için YALNIZCA https://www.hijyenlab.com ve https://hijyenlab.com içinde açılır. Deneme sitesinde
   (staging) kutu boş görünür; bu hata değildir. Deneme adresi bize bildirilirse geçici olarak izin eklenir.
 
-Şirket sahibinin yapacağı (ChatGPT Sites hesabı ondadır)
- 1. ChatGPT Sites → atölye sitesi → Ayarlar → "Add domain" → atolye.hijyenlab.com yazılır.
- 2. Sites'ın verdiği DNS kayıtları (doğrulama TXT kaydı dahil) webmaster'a iletilir.
- 3. Veritabanı yedeği alınır, sonra 0004, 0005 ve 0006 göçleri uygulanır, sonra "yayin/hazirlik" dalı yayına alınır.
-    Ayrıntı: depodaki docs/YEDEK_VE_GOC.md ve docs/WORDPRESS_GOMME.md (yayin/hazirlik dalında).
- 4. Ortam değişkenleri: LEAD_COLLECTION_ENABLED=true (talepler kaydedilsin), LEAD_RETENTION_DAYS=365
-    (KVKK saklama süresi; şirket karar verir), ANALYTICS_ENABLED (isteğe bağlı), ADMIN_USER_IDS (yönetim paneline
-    girecek kişiler).
+Webmaster'ın yapacağı (ATOLYE_CLOUDFLARE_KURULUM.md'deki sırayla)
+ 1. Cloudflare hesabı (ücretsiz plan) ve hijyenlab.com alanının Cloudflare'e alınması; mevcut web sitesi ve e-posta
+    (MX/SPF/DKIM) kayıtları AYNEN aktarılır. Ad sunucusu değişikliği 48 saate kadar sürebilir: hemen başlanmalı.
+ 2. D1 veritabanı, API anahtarı, panel girişi (Cloudflare Access, yalnız şirket sahibinin e-postası).
+ 3. GitHub'da gizli anahtarlar/değişkenler ve "Cloudflare yayını" iş akışıyla yayın (şirket sahibinin onayıyla).
+ 4. Önbellek/güvenlik eklentileri (WP Rocket, Wordfence vb.) iframe'i engellememeli.
 
-Webmaster'ın yapacağı
- 1. hijyenlab.com'un DNS yönetiminde, şirket sahibinin ilettiği kayıtları ekler (yalnızca "atolye" alt adresi;
-    ana site etkilenmez). Onay bazen 48 saate kadar sürer: siteyi beklemeden ŞİMDİ yapılmalı.
- 2. Önbellek/güvenlik eklentileri (WP Rocket, Wordfence vb.) iframe'i engellememeli.
+Şirket sahibinin yapacağı
+ - Yayın onayı (GitHub "production" onayı) ve panel girişi için e-posta adresini webmaster'a vermek.
 
 Talepler nereye gelir
- - Müşterinin atölyeden gönderdiği teklif talebi atölyenin yönetim panelinde görünür (giriş: ChatGPT hesabı).
+ - Müşterinin atölyeden gönderdiği teklif talebi atölyenin yönetim panelinde görünür (giriş: e-postaya gelen tek kullanımlık kod).
  - Müşteri teklifi WhatsApp'tan da gönderebilir (atölyede hazır mesaj var).
  - E-posta bildirimi şu an YOK. İstenirse ayrı bir iş olarak eklenir (bir e-posta gönderim servisi gerekir).
 
