@@ -28,6 +28,10 @@ const ownDeployConfig = ownCloudflare
         ? { routes: [{ pattern: process.env.HL_DOMAIN, custom_domain: true }] }
         : {}),
       workers_dev: !process.env.HL_DOMAIN,
+      // Yeni talep bildirimi: Cloudflare Email Routing ile yalnız doğrulanmış tek adrese gönderir.
+      ...(process.env.HL_NOTIFY_TO
+        ? { send_email: [{ name: "NOTIFY_EMAIL", destination_address: process.env.HL_NOTIFY_TO }] }
+        : {}),
       vars: {
         HOSTING: "own-cloudflare",
         LEAD_COLLECTION_ENABLED: process.env.HL_LEAD_COLLECTION_ENABLED || "true",
@@ -37,6 +41,9 @@ const ownDeployConfig = ownCloudflare
         ACCESS_TEAM_DOMAIN: process.env.HL_ACCESS_TEAM_DOMAIN || "",
         ACCESS_AUD: process.env.HL_ACCESS_AUD || "",
         ADMIN_USER_IDS: process.env.HL_ADMIN_USER_IDS || "[]",
+        NOTIFY_TO: process.env.HL_NOTIFY_TO || "",
+        NOTIFY_FROM: process.env.HL_NOTIFY_FROM || "",
+        PANEL_URL: process.env.HL_DOMAIN ? "https://" + process.env.HL_DOMAIN + "/admin" : "",
       },
     }
   : {};

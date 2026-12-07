@@ -63,7 +63,7 @@ export const IP_WINDOW_MS=10*60*1000,IP_MAX=5;
 const ipHits=new Map();
 export function ipAllowed(ip,now=Date.now()){if(!ip)return true;for(const [k,v] of ipHits)if(v.every(ts=>now-ts>=IP_WINDOW_MS))ipHits.delete(k);const hits=(ipHits.get(ip)||[]).filter(ts=>now-ts<IP_WINDOW_MS);if(hits.length>=IP_MAX){ipHits.set(ip,hits);return false;}hits.push(now);ipHits.set(ip,hits);return true;}
 export function resetIpLimit(){ipHits.clear();}
-export async function handleLeadIngest(request,env,db,now=Date.now(),moderationOptions={}){
+export async function handleLeadIngest(request,env,db,now=Date.now(),moderationOptions={},hooks={}){
  if(request.method!=='POST')return error('method_not_allowed',405);if(!capabilities(env).leadEnabled)return error('collection_disabled',503);if(!mutationAllowed(request))return error('origin_not_allowed',403);if(!ipAllowed(request.headers.get('cf-connecting-ip'),now))return error('rate_limited',429);if(new URL(request.url).search)return error('invalid_request',400);
  let value;try{value=await body(request);}catch{return error('invalid_request',400);}if(!validateLead(value))return error('invalid_request',400);
  const moderation=await guardTransmission(value,{localOnly:true,...moderationOptions});
@@ -73,7 +73,9 @@ export async function handleLeadIngest(request,env,db,now=Date.now(),moderationO
  try{await purgeExpired(db,now);const hash=await digest({...value,requestId:id}),results=successful(await db.batch([
   db.prepare(`INSERT INTO leads (id,kind,print_mode,created_at,expires_at,status,revision,product_id,quantity,fragrance,contact_json,design_json,phone_key,consent_version,payload_hash,heater_quantity,lang,market_json) SELECT ?,?,?,?,?,'new',0,?,?,?,?,?,?,?,?,?,?,? WHERE (SELECT COUNT(*) FROM leads WHERE created_at>=?)<20 AND (SELECT COUNT(*) FROM leads WHERE phone_key=? AND created_at>=?)<3 ON CONFLICT(id) DO NOTHING`).bind(id,value.kind,value.printMode,now,expires,value.productId,value.quantity,value.fragrance,JSON.stringify(value.contact),value.design===null?null:JSON.stringify(value.design),phone,LEAD_CONSENT_VERSION,hash,value.heaterQuantity??null,market?market.lang:'tr',market?JSON.stringify({country:market.country,cartons:market.cartons,customFragrance:market.customFragrance.trim()}):null,now-60000,phone,now-DAY),
   db.prepare('SELECT id,payload_hash,expires_at FROM leads WHERE id=?').bind(id)
- ]));const row=results[1].results?.[0];if(!row)return error('rate_limited',429);if(row.payload_hash!==hash)return error('idempotency_conflict',409);if(row.expires_at<=now)return error('request_expired',409);return reply({accepted:true,requestId:id},results[0].meta?.changes===0?200:201);
+ ]));const row=results[1].results?.[0];if(!row)return error('rate_limited',429);if(row.payload_hash!==hash)return error('idempotency_conflict',409);if(row.expires_at<=now)return error('request_expired',409);const created=results[0].meta?.changes!==0;
+ if(created&&typeof hooks.onCreated==='function'){try{await hooks.onCreated(value,id,now);}catch{}}
+ return reply({accepted:true,requestId:id},created?201:200);
  }catch{return error('service_unavailable',503);}
 }
 export function validateAnalytics(value){return exact(value,['eventId','sessionId','consent','event','productId'])&&uuid(value.eventId)&&uuid(value.sessionId)&&consent(value.consent,ANALYTICS_CONSENT_VERSION)&&EVENTS.includes(value.event)&&(value.productId===null||PRODUCTS.includes(value.productId));}

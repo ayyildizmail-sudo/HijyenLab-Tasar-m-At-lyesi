@@ -71,6 +71,22 @@ Depo → Settings → Secrets and variables → Actions yoluna gidin.
 
 Settings → Environments → `production` ortamını oluşturun. "Required reviewers" seçeneğine ürün sahibini ekleyin. Böylece her yayın onay ister.
 
+## 5a. Yeni talep bildirimi (e-posta)
+
+Her yeni teklif talebinde ürün sahibine kısa bir e-posta gider. E-postada kişisel veri yoktur: ad, telefon, e-posta ve görsel eklenmez. Yalnız ürün, adet ya da koli, dil ve panel bağlantısı bulunur.
+
+**Dikkat: Şirketin mevcut e-postası (info@hijyenlab.com vb.) bozulmamalı.** Email Routing ana alan adında (hijyenlab.com) AÇILMAZ; açılırsa MX kayıtları değişir ve gelen e-postalar kaybolabilir. Yalnız ayrı bir alt alan adında açılır:
+
+1. Cloudflare → hijyenlab.com → Email → Email Routing → Settings → **Subdomains** → `bildirim.hijyenlab.com` ekleyin. Cloudflare yalnız bu alt alan için kayıt ekler; ana alanın MX kayıtlarına dokunmaz. Eklemeden önce ana alanın MX kayıtlarının değişmeyeceğini ekranda kontrol edin.
+2. Email Routing → Destination addresses bölümüne bildirimin gideceği adresi (ör. `info@hijyenlab.com`) ekleyin; o adrese gelen doğrulama e-postasını onaylayın.
+3. GitHub Variables:
+   - `HL_NOTIFY_TO`: doğrulanan adres (ör. `info@hijyenlab.com`)
+   - `HL_NOTIFY_FROM`: alt alandaki gönderici (ör. `atolye@bildirim.hijyenlab.com`)
+
+Bu adımlardan emin değilseniz atlayın: bildirim kapalı kalır, site ve panel normal çalışır.
+
+İkisi boş bırakılırsa bildirim kapalıdır; talepler yine panelde görünür.
+
 ## 6. Yayın
 
 1. Actions → **Cloudflare yayını** → Run workflow yolunu izleyin.

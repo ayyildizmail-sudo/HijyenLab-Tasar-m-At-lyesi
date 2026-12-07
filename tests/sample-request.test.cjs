@@ -6,6 +6,7 @@ assert.equal(S.validate(ok),null);
 assert.equal(S.validate({...ok,name:'Ayşe'}).field,'sampleName');
 assert.equal(S.validate({...ok,phone:'123'}).field,'samplePhone');
 assert.equal(S.validate({...ok,phone:'abc 1234567890'}).field,'samplePhone');
+assert.equal(S.validate({...ok,phone:'+86 138 0013 8000 12'}),null,'15 haneli uluslararası numara kabul edilir');assert.equal(S.validate({...ok,phone:'+86 138 0013 8000 123'}).field,'samplePhone','16 hane reddedilir');
 assert.equal(S.validate({...ok,address:'Bodrum'}).field,'sampleAddress');
 assert.equal(S.validate({...ok,products:[]}).field,'sampleProducts');
 assert.equal(S.validate({...ok,products:['FAKE']}).field,'sampleProducts');

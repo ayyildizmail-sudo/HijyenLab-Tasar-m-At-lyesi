@@ -180,3 +180,12 @@ Bunlar yapılmadı. Bu ortamda yapılamazlar ya da ürün sahibinin kararını g
 - `.github/workflows/deploy.yml`: Yalnız elle başlatılır; onay kutusuna `YAYINLA` yazılması ve `production` ortam onayı gerekir. Testler → derleme → D1 göçleri → yayın.
 - Web yöneticisi kurulum adımları: `docs/CLOUDFLARE_KURULUM.md`.
 - Bekleyen: Cloudflare hesabı ve DNS bilgisi (web yöneticisinden). Yayın sonrası panel güvenlik betiği (`scripts/admin-spoof-check.mjs`) canlı adreste çalıştırılacak.
+
+## Talep bildirimi ve numune telefonu (7 Aralık 2026, dal `ozellik/talep-bildirimi`)
+
+- Ürün sahibi kararı: Her yeni teklif talebinde e-posta gider (`server/lead-notify.mjs`). Gönderim Cloudflare'in kendi e-posta bağlamasıyla yapılır; dış servis ya da yapay zekâ yok.
+- E-postada kişisel veri yok: ad, telefon, e-posta, adres, marka yazısı ve görsel eklenmez. Yalnız ürün, adet ya da koli, dil/ülke, ısıtıcı adedi ve panel bağlantısı bulunur. Aynı talep tekrar gönderilirse ikinci e-posta gitmez. Gönderim hatası talep kaydını bozmaz.
+- Ayar: `HL_NOTIFY_TO`, `HL_NOTIFY_FROM`. Boşsa bildirim kapalıdır. Email Routing yalnız `bildirim.hijyenlab.com` alt alanında açılır; şirket e-postasına dokunulmaz (`docs/CLOUDFLARE_KURULUM.md` 5a).
+- Yerelde denendi: talep 201 döndü, e-posta oluştu, içerik doğru.
+- Numune formu telefonu en fazla 15 hane (uluslararası üst sınır).
+- İtalyanca: ürün sahibi kararıyla mevcut çeviri kullanılır.
