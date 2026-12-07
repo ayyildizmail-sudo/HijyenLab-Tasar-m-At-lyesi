@@ -74,7 +74,7 @@
     for (const [mine, theirs] of [[company, 'customerName'], [name, 'contactName']]) if ($(theirs)?.value) mine.value = $(theirs).value;
     const consent = el('input', { type: 'checkbox', id: 'fqConsent' });
     const consentLabel = el('label', { className: 'requestConsent', htmlFor: 'fqConsent' }, consent, el('span', { textContent: t('Yukarıdaki bilgilerle talebimin kaydedilmesine ve talebim için benimle iletişime geçilmesine izin veriyorum.') }));
-    const privacy = el('p', { className: 'hint' }, el('a', { href: I.lang === 'tr' ? 'kvkk.html' : 'kvkk-' + I.lang + '.html', target: '_blank', rel: 'noopener', textContent: t('KVKK Aydınlatma Metni') }));
+    const privacy = el('p', { className: 'hint' }, el('a', { href: 'kvkk-' + I.lang + '.html', target: '_blank', rel: 'noopener', textContent: t('KVKK Aydınlatma Metni') }));
     const send = el('button', { type: 'button', id: 'fqSend', className: 'primary full', textContent: t('Teklif isteğimi gönder') });
     const whatsapp = el('a', { id: 'fqWhatsApp', className: 'outline full foreignWhatsApp', target: '_blank', rel: 'noopener', textContent: t('WhatsApp ile sor') });
     const statusLine = el('p', { id: 'fqStatus', role: 'status' });
@@ -169,7 +169,12 @@
     const form = $('sampleName')?.closest('form,section,dialog,div');
     if (form && !$('foreignSampleNote')) { const note = el('p', { id: 'foreignSampleNote', className: 'foreignNote', textContent: t('Numune ücretsizdir; kargo ücreti alıcıya aittir.') }); const first = form.querySelector('p'); if (first) first.after(note); else form.prepend(note); }
   }
-  function tick() { try { welcome(); build(); sync(); sample(); } catch (error) { root.console?.warn?.('[foreign-market]', error); } }
+  // Gizlilik bildirimi bağlantıları dilin kendi sayfasına gider (Türkçe kvkk.html aynen kalır).
+  function links() { for (const a of doc.querySelectorAll('a[href="kvkk.html"]')) a.setAttribute('href', 'kvkk-' + I.lang + '.html'); }
+  // Özel koku seçildiyse Türkiye adet kuralı (20.000 adet) gizli adet alanında karşılanır; yurt dışı kuralı
+  // (en az 72 koli) teklif isteğinde ayrıca uygulanır.
+  function customQuantity() { const q = $('qty'); if (!q || !customFragrance()) return; const min = Number(root.Fragrance?.CUSTOM_MINIMUM) || 20000; if (Number(q.value) < min) { q.value = String(min); q.dispatchEvent(new root.Event('input', { bubbles: true })); q.dispatchEvent(new root.Event('change', { bubbles: true })); } }
+  function tick() { try { links(); customQuantity(); welcome(); build(); sync(); sample(); } catch (error) { root.console?.warn?.('[foreign-market]', error); } }
   function start() { tick(); root.setInterval(tick, 700); doc.addEventListener('change', () => setTimeout(tick, 0)); }
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', start, { once: true }); else start();
 })(typeof window !== 'undefined' ? window : globalThis);

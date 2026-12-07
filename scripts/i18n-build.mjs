@@ -14,7 +14,7 @@ for (const lang of wanted) {
   for (const [k, v] of Object.entries(dict)) {
     if (!Object.hasOwn(source, k)) { problems.push('kaynakta yok: ' + k.slice(0, 60)); continue; }
     if (holes(k) !== holes(v)) problems.push('yer tutucu farklı: ' + k.slice(0, 60));
-    if (/[çğıöşüÇĞİÖŞÜ]/.test(v) && lang !== 'tr' && !/İKA Kurumsal|Talatpaşa|Bodrum|Çeşme|Muğla|Levent/.test(v)) problems.push('Türkçe harf kaldı: ' + v.slice(0, 60));
+    if ((lang === 'de' ? /[çğışÇĞİŞ]/ : lang === 'fr' ? /[ğıöşüĞİÖŞÜ]/ : /[çğıöşüÇĞİÖŞÜ]/).test(v) && lang !== 'tr' && !/İKA Kurumsal|Talatpaşa|Bodrum|Çeşme|Muğla|Levent/.test(v)) problems.push('Türkçe harf kaldı: ' + v.slice(0, 60));
   }
   const out = {};
   for (const k of Object.keys(source)) if (typeof dict[k] === 'string' && dict[k].trim()) out[k] = dict[k];

@@ -41,6 +41,8 @@ jobs:
         run: npm ci --no-fund --no-audit
       - name: Lint
         run: npx eslint frontend server lib app tests scripts --quiet
+      - name: Tarayıcı (çok dil duman testi için Playwright + Chromium)
+        run: npm i --no-save --no-fund --no-audit playwright@1.63.0 && npx playwright install --with-deps chromium
       - name: Test kapısı (ön yüz, ürün kuralları, dosya sürümleri)
         run: node scripts/run-tests.mjs
       - name: Sunucu testleri

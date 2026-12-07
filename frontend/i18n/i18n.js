@@ -8,7 +8,8 @@
   const LOCALES = Object.freeze({ tr: 'tr-TR', en: 'en-GB', de: 'de-DE', fr: 'fr-FR', es: 'es-ES', ru: 'ru-RU', ro: 'ro-RO', ar: 'ar-u-nu-latn', el: 'el-GR', bg: 'bg-BG', it: 'it-IT' });
   const LANGS = Object.freeze(Object.keys(LOCALES));
   const ATTRS = ['placeholder', 'title', 'aria-label', 'alt'];
-  const TURKISH = /[çğıöşüÇĞİÖŞÜ]/;
+  // Türkçeye özgü harfler; Almancada ö/ü, Fransızcada ç doğal harftir.
+  function turkishLetters(lang) { return lang === 'de' ? /[çğışÇĞİŞ]/ : lang === 'fr' ? /[ğıöşüĞİÖŞÜ]/ : /[çğıöşüÇĞİÖŞÜ]/; }
 
   function pick(search, languages) {
     let param = null;
@@ -21,7 +22,7 @@
   function create(lang) {
     const dict = Object.create(null), patterns = [], missing = new Set(), cache = new Map();
     let fragments = [];
-    const foreign = lang !== 'tr';
+    const foreign = lang !== 'tr', TURKISH = turkishLetters(lang);
     function register(code, entries, rules) {
       if (code !== lang) return;
       for (const [k, v] of Object.entries(entries || {})) if (typeof v === 'string' && v) dict[k] = v;
@@ -29,12 +30,38 @@
       fragments = Object.keys(dict).filter(k => k.length >= 8).sort((a, b) => b.length - a.length);
       cache.clear();
     }
+    // Türkçe biçimli sayı (5.200 / 3,5) hedef dilin biçimine çevrilir; tarih/kod gibi belirsizler aynen kalır.
+    function localNumber(m) {
+      if (!/^\d{1,3}(\.\d{3})+(,\d+)?$|^\d+(,\d+)?$/.test(m)) return m;
+      const n = Number(m.replace(/\./g, '').replace(',', '.'));
+      if (!Number.isFinite(n)) return m;
+      const decimals = (m.split(',')[1] || '').length;
+      try { return new Intl.NumberFormat(LOCALES[lang], { minimumFractionDigits: decimals, maximumFractionDigits: decimals, useGrouping: n >= 10000 || /\./.test(m) }).format(n); } catch { return m; }
+    }
     function fill(s, vars) { return vars ? s.replace(/\{(\w+)\}/g, (m, k) => (Object.hasOwn(vars, k) ? String(vars[k]) : m)) : s; }
     function warn(s) { if (!missing.has(s)) { missing.add(s); if (root.console && root.location?.hostname !== '') root.console.warn('[i18n:' + lang + '] eksik çeviri:', s); } }
     const letter = /[\p{L}\p{N}]/u;
     function core(s) {
       if (Object.hasOwn(dict, s)) return dict[s];
       for (const [re, out] of patterns) { const m = re.exec(s); if (m) return out.replace(/\$(\d)/g, (x, i) => translate(m[+i] || '')); }
+      // Sayı içeren metin: sayılar {#} ile şablonlanır ("Otomatik tahmin: {#} klişe."), sayı dile göre biçimlenir.
+      if (/\d/.test(s)) {
+        const nums = [];
+        const tpl = s.replace(/\d+(?:[.,]\d+)*/g, m => { nums.push(m); return '{#}'; });
+        if (Object.hasOwn(dict, tpl)) { let i = 0; return dict[tpl].replace(/\{#\}/g, () => localNumber(nums[i++] ?? '')); }
+      }
+      const whole = fragmentsOf(s);
+      if (!TURKISH.test(whole) || !s.includes(' · ')) return whole;
+      // "A · B · C" gibi birleştirilmiş metinde her parça ayrıca (kısa olsa da) çevrilir; daha az Türkçe kalan seçilir.
+      const parts = s.split(' · ').map(part => {
+        if (!part.trim()) return part;
+        if (Object.hasOwn(dict, part + ' ·')) return dict[part + ' ·'].replace(/\s*·\s*$/, '');
+        return core(part);
+      }).join(' · ');
+      const count = x => (x.match(new RegExp(TURKISH.source, 'g')) || []).length;
+      return count(parts) < count(whole) ? parts : whole;
+    }
+    function fragmentsOf(s) {
       let out = s;
       for (const key of fragments) {
         if (out.length < key.length) continue;
@@ -77,7 +104,7 @@
   const foreign = lang !== 'tr';
   const locale = LOCALES[lang];
   const api = {
-    LANGS, LOCALES, pick, create, lang, locale, foreign, dir: lang === 'ar' ? 'rtl' : 'ltr',
+    LANGS, LOCALES, pick, create, turkishLetters, lang, locale, foreign, dir: lang === 'ar' ? 'rtl' : 'ltr',
     t: engine.t, translate: engine.translate, message: engine.message, register: engine.register, missing: engine.missing,
     number(value, options) { return new Intl.NumberFormat(locale, options).format(value); },
   };
@@ -99,16 +126,43 @@
   const SKIP = new Set(['SCRIPT', 'STYLE', 'TEXTAREA', 'CODE', 'PRE', 'NOSCRIPT']);
   const done = new WeakMap();
   function skip(el) { for (let e = el; e && e.nodeType === 1; e = e.parentElement) { if (SKIP.has(e.tagName) && !(e.tagName === 'PRE' && e.id === 'requestPreview') && e.tagName !== 'NOSCRIPT') return true; if (e.hasAttribute('data-no-i18n') || e.isContentEditable) return true; } return false; }
+  // Uygulama kodu "metin X değilse X yaz" kontrolü yapar. textContent okunurken çevrilmiş düğümün Türkçe
+  // aslı döndürülür; böylece uygulama ile çevirici birbirini sonsuz düzeltmez.
+  const source = new WeakMap();
+  const desc = Object.getOwnPropertyDescriptor(root.Node.prototype, 'textContent');
+  function original(node) { const s = source.get(node), v = node.nodeValue; return s && s.out === v ? s.orig : v; }
+  if (desc && desc.get && desc.set) {
+    Object.defineProperty(root.Node.prototype, 'textContent', {
+      configurable: true, enumerable: desc.enumerable, set: desc.set,
+      get() {
+        if (this.nodeType === 3) return original(this);
+        if (this.nodeType !== 1 && this.nodeType !== 11) return desc.get.call(this);
+        let out = '';
+        const w = doc.createTreeWalker(this, 4);
+        for (let n = w.nextNode(); n; n = w.nextNode()) out += original(n);
+        return out;
+      },
+    });
+  }
+  // Sigorta: bir düğüm kısa sürede çok kez yeniden yazılırsa çeviri o düğümde bırakılır (sayfa donmaz).
+  const churn = new WeakMap();
+  function tooBusy(node) {
+    const now = Date.now(), c = churn.get(node) || { t: now, n: 0 };
+    if (now - c.t > 2000) { c.t = now; c.n = 0; }
+    c.n++; churn.set(node, c);
+    return c.n > 40;
+  }
   function text(node) {
     const v = node.nodeValue;
     if (!v || !v.trim() || done.get(node) === v || skip(node.parentElement)) return;
+    if (tooBusy(node)) return;
     const out = engine.translate(v);
     done.set(node, out);
-    if (out !== v) node.nodeValue = out;
+    if (out !== v) { source.set(node, { out, orig: v }); node.nodeValue = out; }
   }
   function attrs(el) {
     if (skip(el)) return;
-    for (const a of ATTRS) { const v = el.getAttribute(a); if (v && v.trim()) { const out = engine.translate(v); if (out !== v) el.setAttribute(a, out); } }
+    for (const a of ATTRS) { const v = el.getAttribute(a); if (v && v.trim()) { const out = engine.translate(v); if (out !== v && !tooBusy(el)) el.setAttribute(a, out); } }
     if (el.tagName === 'INPUT' && (el.type === 'button' || el.type === 'submit') && el.value) { const out = engine.translate(el.value); if (out !== el.value) el.value = out; }
   }
   function walk(root0) {
