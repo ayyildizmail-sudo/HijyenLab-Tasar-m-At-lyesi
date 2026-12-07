@@ -1,0 +1,18 @@
+/* Yalnız yabancı dillerde (html.hl-foreign). Türkiye'ye özel fiyat, KDV, il/ilçe ve teslim tarihi gizlenir. */
+.hl-foreign #welcomeDelivery,.hl-foreign #personaMinimum,
+.hl-foreign #pricing > :not(h1):not(#foreignQuote):not(#back):not(#fragrancePriceSummary),
+.hl-foreign #heaterOffer .heaterPrice,.hl-foreign #heaterOffer .heaterExcluded,.hl-foreign #heaterOffer small{display:none!important}
+.foreignQuote{margin:16px 0;padding:18px;border:1px solid #dce6f0;border-radius:14px;background:#fff;display:grid;gap:10px}
+.foreignQuote h2{margin:0;font-size:1.15rem}
+.foreignField{display:grid;gap:6px;font-weight:600}
+.foreignField input,.foreignField select{min-height:44px;width:100%;font:inherit;padding:8px 10px;border:1px solid #c5d3e2;border-radius:10px;background:#fff;box-sizing:border-box}
+.foreignField small{font-weight:400;color:#4b5d72}
+.foreignNote{margin:0;color:#24384f;line-height:1.5}
+.foreignUnits{display:block;color:#0b4fa3;font-weight:600}
+.foreignWhatsApp{display:flex;align-items:center;justify-content:center;min-height:44px;text-decoration:none;border-radius:10px}
+#fqStatus:empty{display:none}
+#fqStatus{margin:0;font-weight:600}
+#fqHeater #heaterOffer{margin:6px 0}
+/* Arapça: yön ve rakamlar */
+[dir="rtl"] .foreignField input[type="email"],[dir="rtl"] .foreignField input[type="tel"],[dir="rtl"] .foreignField input[type="number"]{direction:ltr;text-align:end}
+[dir="rtl"] body{font-family:system-ui,-apple-system,"Segoe UI",Tahoma,"Noto Sans Arabic","Geeza Pro",Arial,sans-serif}
