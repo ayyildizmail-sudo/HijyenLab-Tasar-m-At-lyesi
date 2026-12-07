@@ -407,5 +407,29 @@
   "Για να δείτε την προσφορά, συμπληρώστε τα πεδία που επισημαίνονται με κόκκινο παραπάνω.",
   "За да видите офертата, попълнете полетата, отбелязани в червено по-горе.",
   "Per vedere il preventivo, completa i campi evidenziati in rosso qui sopra."
+ ],
+ "Eski taslaktaki zemin seçimi doğrulanamadı; öneri olarak saklandı. İsterseniz ambalaj rengini yeniden seçin.": [
+  "The background chosen in your earlier draft could not be verified; it has been kept as a suggestion. You can choose the pack colour again if you wish.",
+  "Die Hintergrundwahl aus Ihrem früheren Entwurf konnte nicht bestätigt werden; sie wurde als Vorschlag gespeichert. Sie können die Verpackungsfarbe neu wählen.",
+  "Le fond choisi dans votre brouillon précédent n’a pas pu être vérifié ; il est conservé comme suggestion. Vous pouvez choisir à nouveau la teinte de l’emballage.",
+  "No se pudo verificar el fondo elegido en su borrador anterior; se ha guardado como sugerencia. Puede volver a elegir el color del envase.",
+  "Не удалось подтвердить фон из вашего прежнего черновика; он сохранён как рекомендация. При желании выберите цвет упаковки заново.",
+  "Fundalul ales în ciorna anterioară nu a putut fi verificat; a fost păstrat ca sugestie. Puteți alege din nou culoarea ambalajului.",
+  "تعذّر التحقق من الخلفية المختارة في مسودتكم السابقة؛ وحُفظت كاقتراح. يمكنكم إعادة اختيار لون العبوة إن شئتم.",
+  "Το φόντο της προηγούμενης πρόχειρης εργασίας σας δεν επαληθεύτηκε· κρατήθηκε ως πρόταση. Μπορείτε να επιλέξετε ξανά το χρώμα της συσκευασίας.",
+  "Фонът от предишната ви чернова не можа да бъде потвърден; запазен е като предложение. Можете да изберете отново цвета на опаковката.",
+  "Non è stato possibile verificare lo sfondo scelto nella bozza precedente; è stato conservato come suggerimento. Puoi scegliere di nuovo il colore della confezione."
+ ],
+ "Önerilen renk:": [
+  "Suggested colour:",
+  "Vorgeschlagene Farbe:",
+  "Teinte suggérée :",
+  "Color sugerido:",
+  "Рекомендуемый цвет:",
+  "Culoare sugerată:",
+  "اللون المقترح:",
+  "Προτεινόμενο χρώμα:",
+  "Предложен цвят:",
+  "Colore suggerito:"
  ]
 }
