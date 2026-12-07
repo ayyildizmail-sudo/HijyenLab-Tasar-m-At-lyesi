@@ -39,12 +39,7 @@ for L in DILLER[1:]:
 for f in ['llms.txt', 'hijyenlab-logo-kobalt.svg', 'hijyenlab-logo-kobalt.png', 'hijyenlab-form-eposta.php']:
     ekle(f'{T}/{f}', Y + f'5-site-dosyalari/{f}')
 
-# arşiv: eski kurulum yöntemi (bölüm bölüm) ve eski talimatlar
-for f in sorted(glob.glob(T + '/hijyenlab-*-bolumu.html')):
-    ekle(f, 'arsiv/bolum-dosyalari/tr/' + os.path.basename(f))
-for L in DILLER[1:]:
-    if os.path.isdir(f'{T}/{L}'):
-        ekle(f'{T}/{L}', f'arsiv/bolum-dosyalari/{L}')
+# arşiv: eski talimatlar (eski bölüm dosyaları 07.12.2026'da kaldırıldı: eski atölye adresi içeriyordu, kullanılmıyordu)
 for f in ['EK_AYRINTILI_TALIMAT.txt', 'SUNUCU_IHTIYAC_LISTESI.txt', 'hijyenlab-google-sema.html', 'hijyenlab-cerez-head.html',
           'hijyenlab-kvkk-aydinlatma-metni.html', 'onizleme-masaustu.jpg', 'onizleme-telefon.jpg']:
     ekle(f'{T}/{f}', 'arsiv/' + f)
