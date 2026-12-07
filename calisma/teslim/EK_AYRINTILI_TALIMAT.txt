@@ -70,7 +70,7 @@ YENİ BÖLÜM SIRASI (menünün altından itibaren, yukarıdan aşağıya):
       hijyenlab-atolye-bolumu.html içeriğini yapıştırın (Tam genişlik, iç boşluk 0).
       Bölümde kısa bir başlık ve altında Tasarım Atölyesi uygulaması vardır.
    b. Tasarım Atölyesi uygulaması bölümün içinde hazırdır (iframe, adresi data-src içinde):
-      https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/
+      https://atolye.hijyenlab.com/
       Ayrıca bir kod yerleştirmenize gerek yoktur. Altında "tam ekranda açın" bağlantısı vardır.
       Atölye şirket alan adına taşınınca (ör. atolye.hijyenlab.com) yalnızca bu iki adresi değiştirin.
    c. HIZ: Atölye sayfa açılışında hiç yüklenmez. Ziyaretçi "Tasarım Atölyesi'ni başlatın"a ya da sayfadaki
