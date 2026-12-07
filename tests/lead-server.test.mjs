@@ -129,3 +129,29 @@ test('expired leads are purged when a new lead arrives, without opening the admi
  assert.equal(db.sql.prepare('SELECT COUNT(*) AS n FROM leads WHERE id=?').get(old.requestId.toLowerCase()).n,0);
  api.resetIpLimit();
 });
+
+// Yabancı pazar talebi: fiyat yok, koli sayısı, ülke, e-posta zorunlu, telefon isteğe bağlı, il/ilçe yok.
+function foreign(extra={},market={}){return lead({quantity:400*36,contact:{companyName:'Acme GmbH',contactName:'Jane Roe',phone:'',email:'jane@example.com',province:'',district:''},market:{lang:'de',country:'DE',cartons:36,customFragrance:'',...market},...extra});}
+test('foreign lead: cartons × carton size, country, required e-mail, optional phone, no province',()=>{
+ assert.equal(api.validateLead(foreign()),true);
+ assert.equal(api.validateLead(foreign({quantity:400*5},{cartons:5})),true,'tek tasarım 1 koliden başlar; palet karışık olabilir');
+ assert.equal(api.validateLead(foreign({contact:{companyName:'Acme',contactName:'Jane',phone:'+49 30 1234567',email:'j@example.com',province:'',district:''}})),true);
+ for(const bad of [foreign({quantity:5200}),foreign({},{lang:'tr'}),foreign({},{lang:'xx'}),foreign({},{country:'de'}),foreign({},{country:'DEU'}),foreign({},{cartons:0}),foreign({},{cartons:2001}),
+  foreign({contact:{companyName:'Acme',contactName:'Jane',phone:'',email:'',province:'',district:''}}),foreign({contact:{companyName:'Acme',contactName:'Jane',phone:'',email:'jane@example.com',province:'İstanbul',district:''}}),
+  foreign({contact:{companyName:'',contactName:'Jane',phone:'',email:'jane@example.com',province:'',district:''}}),{...foreign(),market:{lang:'de',country:'DE',cartons:36}}])assert.equal(api.validateLead(bad),false,JSON.stringify(bad.market)+JSON.stringify(bad.contact));
+ // Özel koku: en az 2 palet (72 koli), standart koku yerine ad ile, "contact_request" olarak.
+ assert.equal(api.validateLead(foreign({kind:'contact_request',fragrance:null,quantity:400*72},{cartons:72,customFragrance:'Vanilla'})),true);
+ assert.equal(api.validateLead(foreign({kind:'contact_request',fragrance:null,quantity:400*71},{cartons:71,customFragrance:'Vanilla'})),false);
+ // Türkçe talep değişmedi: telefon zorunlu, en az adet geçerli.
+ assert.equal(api.validateLead(lead({contact:{companyName:'A',contactName:'B',phone:'',email:'a@b.co',province:'',district:''}})),false);
+ assert.equal(api.validateLead(lead({quantity:400})),false);
+});
+test('foreign lead is stored with language and market; panel lists them; Turkish leads read as tr',async()=>{
+ api.resetIpLimit?.();const db=database(),f=foreign(),t=lead();await expect(await ingest(db,f),201);await expect(await ingest(db,t),201);
+ const list=await expect(await api.handleAdminLeads(req('/api/admin/leads',undefined,'GET'),env,db,owner,now),200);
+ const fr=list.items.find(x=>x.id===f.requestId),tr=list.items.find(x=>x.id===t.requestId);
+ assert.equal(fr.lang,'de');assert.deepEqual(fr.market,{country:'DE',cartons:36,customFragrance:''});assert.equal(fr.contact.email,'jane@example.com');
+ assert.equal(tr.lang,'tr');assert.equal(tr.market,null);
+ // Telefonsuz yabancı talepler e-postaya göre sınırlanır.
+ for(let i=0;i<2;i++)await expect(await ingest(db,foreign()),201);await expect(await ingest(db,foreign()),429);
+});

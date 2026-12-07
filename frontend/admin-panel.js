@@ -2,6 +2,8 @@
 (function (root) {
   'use strict';
   const STATUS = Object.freeze({ new: 'Yeni', contacted: 'İletişime geçildi', quote_sent: 'Teklif gönderildi', closed: 'Kapatıldı' });
+  const LANGUAGES = { tr: 'Türkçe', en: 'İngilizce', de: 'Almanca', fr: 'Fransızca', es: 'İspanyolca', ru: 'Rusça', ro: 'Rumence', ar: 'Arapça', el: 'Yunanca', bg: 'Bulgarca', it: 'İtalyanca' };
+  const countryName = code => { try { return new Intl.DisplayNames(['tr'], { type: 'region' }).of(code) + ' (' + code + ')'; } catch { return code; } };
   const PRODUCTS = Object.freeze({ BM12: '25 × 30 cm Rulo Islak Havlu', BM11: '30 × 30 cm Rulo Islak Havlu', BM13: '30 × 35 cm Rulo Islak Havlu', BM15: '25 × 25 cm Rulo Islak Havlu', BM545: '20 × 25 cm Katlı Islak Havlu', BM21: '7 × 12 cm Islak Mendil', OSHIBORI: '22,5 × 24,5 cm Oshibori' });
   const FRAGRANCES = Object.freeze({ flambau: 'Flambeau', green_tea: 'Yeşil çay', bodrum_mandarin: 'Bodrum mandalinası', lemon: 'Limon' });
   const STAGES = Object.freeze({ visit: 'Ölçümlü ziyaret', design_started: 'Tasarım başlatıldı', design_ready: 'Tasarım hazır aşamasına ulaşıldı', fragrance_selected: 'Koku seçildi', quote_viewed: 'Teklif görüntülendi' });
@@ -58,9 +60,10 @@
         const article = node('article', undefined, 'adminLead'), heading = node('div', undefined, 'adminLeadHeader');
         heading.append(node('h3', text(lead.contact?.companyName || lead.contact?.contactName)), node('span', STATUS[lead.status] || 'Bilinmeyen durum', 'adminBadge'));
         heading.append(node('span', { printed: 'Baskılı', unprinted: 'Baskısız' }[lead.printMode] || 'Baskı seçimi belirtilmedi', 'adminBadge'));
+        heading.append(node('span', 'Dil: ' + (LANGUAGES[lead.lang] || 'Türkçe'), 'adminBadge'));
         article.append(heading, node('p', (lead.kind === 'contact_request' ? 'İletişim isteği · kısmi bilgi' : lead.kind === 'complete' ? 'Tam talep' : 'Talep') + ' · ' + date(lead.createdAt), 'adminHint'));
         const details = node('dl');
-        const values = [['Baskı seçimi', { printed: 'Baskılı', unprinted: 'Baskısız' }[lead.printMode]], ['Yetkili kişi', lead.contact?.contactName], ['Telefon', lead.contact?.phone], ['İl / ilçe', [lead.contact?.province, lead.contact?.district].filter(Boolean).join(' / ')], ['Ürün', PRODUCTS[lead.productId] || lead.productId], ['Adet', lead.quantity === null ? null : lead.quantity], ['Koku', FRAGRANCES[lead.fragrance] || lead.fragrance], ...(Number.isSafeInteger(lead.heaterQuantity) && lead.heaterQuantity > 0 ? [['Isıtıcı dolap talebi', lead.heaterQuantity + ' adet RTD-23A (teklif toplamına dahil değil)']] : [])];
+        const values = [['Baskı seçimi', { printed: 'Baskılı', unprinted: 'Baskısız' }[lead.printMode]], ['Yetkili kişi', lead.contact?.contactName], ['Telefon', lead.contact?.phone], ['E-posta', lead.contact?.email], ...(lead.market ? [['Ülke', countryName(lead.market.country)], ['Koli', lead.market.cartons + ' koli (yurt dışı: en az 1 palet = 36 koli, ürünler karışık olabilir)'], ...(lead.market.customFragrance ? [['Özel koku', lead.market.customFragrance]] : [])] : []), ['İl / ilçe', [lead.contact?.province, lead.contact?.district].filter(Boolean).join(' / ')], ['Ürün', PRODUCTS[lead.productId] || lead.productId], ['Adet', lead.quantity === null ? null : lead.quantity], ['Koku', FRAGRANCES[lead.fragrance] || lead.fragrance], ...(Number.isSafeInteger(lead.heaterQuantity) && lead.heaterQuantity > 0 ? [['Isıtıcı dolap talebi', lead.heaterQuantity + ' adet RTD-23A (teklif toplamına dahil değil)']] : [])];
         for (const [label, value] of values) details.append(node('dt', label), node('dd', text(value)));
         article.append(details, node('p', 'Talep no: ' + text(lead.id) + ' · Saklama sonu: ' + date(lead.expiresAt), 'adminHint'));
         if (lead.printMode === 'unprinted') article.append(node('p', 'Baskısız; klişe uygulanmaz', 'adminNotice'));

@@ -14,7 +14,14 @@ for (const match of html.matchAll(/\b(?:src|href)=["']([^"']+)["']/g)) {
   if (!url.href.startsWith(frontend.href)) { failures.push(`${reference}: outside frontend`); continue; }
   url.search = ''; url.hash = '';
   try {
-    const hash = createHash('sha256').update(await readFile(url)).digest('hex').slice(0, 12);
+    // i18n.js is versioned by the whole dictionary folder (see version-assets.py).
+    let hash;
+    if (url.pathname.endsWith('/i18n/i18n.js')) {
+      const { readdir } = await import('node:fs/promises');
+      const dir = new URL('i18n/', frontend), h = createHash('sha256');
+      for (const name of (await readdir(dir)).filter(n => n.endsWith('.js')).sort()) { h.update(name); h.update(await readFile(new URL(name, dir))); }
+      hash = h.digest('hex').slice(0, 12);
+    } else hash = createHash('sha256').update(await readFile(url)).digest('hex').slice(0, 12);
     checked++;
     if (version !== hash) failures.push(`${reference}: expected v=${hash}`);
   } catch (error) { failures.push(`${reference}: ${error.code || error.message}`); }

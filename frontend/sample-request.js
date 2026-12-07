@@ -33,7 +33,7 @@
       'Koku tercihim: ' + (scents.length ? scents.join(', ') : 'Fark etmez')].join('\n');
   }
 
-  function link(input) { return 'https://wa.me/' + PHONE + '?text=' + encodeURIComponent(message(input)); }
+  function link(input) { return 'https://wa.me/' + PHONE + '?text=' + encodeURIComponent((globalThis.HLI18n?globalThis.HLI18n.message:String)(message(input))); }
 
   function mount(doc) {
     if (doc.getElementById('sampleRequest')) return;

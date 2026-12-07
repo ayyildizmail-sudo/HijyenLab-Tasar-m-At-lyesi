@@ -50,11 +50,11 @@
     message: 'Merhaba, HijyenLab Tasarım Atölyesi uygulamasında yardım almak istiyorum.'
   });
   const links = Object.freeze({
-    whatsapp: 'https://wa.me/' + CONTACT.international.slice(1) + '?text=' + encodeURIComponent(CONTACT.message),
+    whatsapp: 'https://wa.me/' + CONTACT.international.slice(1) + '?text=' + encodeURIComponent((globalThis.HLI18n?globalThis.HLI18n.message:String)(CONTACT.message)),
     telephone: 'tel:' + CONTACT.international
   });
   function messageLink(message) {
-    return 'https://wa.me/' + CONTACT.international.slice(1) + '?text=' + encodeURIComponent(message);
+    return 'https://wa.me/' + CONTACT.international.slice(1) + '?text=' + encodeURIComponent((globalThis.HLI18n?globalThis.HLI18n.message:String)(message));
   }
   function buildMessage(context = {}) {
     // Allowlist only; never serialize the provider object or read customer fields.

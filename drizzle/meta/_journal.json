@@ -43,6 +43,13 @@
       "when": 1795821457079,
       "tag": "0005_lead_heater_request",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "6",
+      "when": 1796634931149,
+      "tag": "0006_lead_language_market",
+      "breakpoints": true
     }
   ]
 }

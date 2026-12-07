@@ -1,0 +1,4700 @@
+{
+"%100 pamuk": [
+"product-catalog.js"
+],
+"%100 pamuk · Havlu başına 15 g · Denizli üretimi.": [
+"product-ui.js"
+],
+"&& module.exports) { module.exports = pure; return; }\n root.HijyenLabForeignMarket = pure;\n const I = root.HLI18n;\n if (!I || !I.foreign) return;\n const doc = root.document, t = (s, v) => I.t(s, v), $ = id => doc.getElementById(id);\n const fmt = n => I.number(n);\n\n // Türkiye": [
+"foreign-market.js"
+],
+"(isteğe bağlı)": [
+"rear-preview.js"
+],
+"(son yayımlanan kur)": [
+"oshibori-fx.js"
+],
+"(ürün minimumu)": [
+"product-ui.js"
+],
+")+' TL':money((quoted.base+quoted.color)/Number(quoteFields.qty))})": [
+"app.js"
+],
+");\n const pure = { PALLET_CARTONS, CUSTOM_FRAGRANCE_CARTONS, MAX_CARTONS, REGIONS,\n // Koli sayısı kuralı; hata yoksa": [
+"foreign-market.js"
+],
+"+ Logo dosyası ekle": [
+"multi-logo-ui.js"
+],
+", renkli için en az": [
+"app.js",
+"product-ui.js"
+],
+", renkli zeminde": [
+"persona-ux.js"
+],
+".\nLogo ve grafik kontrolü henüz yapılmadı.": [
+"contact-help.js"
+],
+". Harfler düz yazı tipiyle yeniden çizildi, renk fotoğraftan alındı. Kontrol edip onaylayın; uygun değilse görseli değiştirebilirsiniz.": [
+"sign-lettering-ui.js"
+],
+". Klişe bedeli yok. Bodrum teslimatı ücretsiz; diğer adreslerde koli başına": [
+"unprinted-ui.js"
+],
+". Metinler Türkçe kaynak anahtarlarıdır (HLI18n.t ile çevrilir).\n cartonError(cartons, customFragrance) {\n if (!Number.isSafeInteger(cartons) || cartons < 1 || cartons > MAX_CARTONS) return": [
+"foreign-market.js"
+],
+". Yeni klişe renk başına": [
+"product-ui.js"
+],
+". görünüm": [
+"logo-design-ui.js"
+],
+". Üretim uygunluğu ve varsa fark ayrıca teyit edilir.": [
+"app.js"
+],
+"0 — beyaz dışında baskı yok": [
+"index.html"
+],
+"1 Kasım 2026 kullanıcı onayı; TCMB döviz satış kuru": [
+"product-catalog.js"
+],
+"1 · JPG’yi kaydet → 2 · WhatsApp’ı aç → 3 · Görseli ekle. Görsel otomatik eklenmez; Gönder’e siz basarsınız.": [
+"persona-ux.js"
+],
+"180° çevir": [
+"index.html",
+"product-photo-ui.js"
+],
+"20 × 25 cm Katlı Islak Havlu": [
+"product-catalog.js",
+"sample-request.js"
+],
+"20 × 25 cm katlı havlu": [
+"visitor-requests.js"
+],
+"23 Ekim 2026 kullanıcı onaylı renkli zemin +0,50 TL; kayıtlı minimum/koli ve ortak uygulama kuralları": [
+"product-catalog.js"
+],
+"23 Ekim 2026 v4 fiyat listesi; kullanıcı tarafından doğrulanan ürün koşulları": [
+"product-catalog.js"
+],
+"25 × 25 cm Rulo Islak Havlu": [
+"product-catalog.js",
+"sample-request.js"
+],
+"25 × 25 cm rulo havlu": [
+"visitor-requests.js"
+],
+"25 × 30 cm Rulo Islak Havlu": [
+"product-catalog.js",
+"sample-request.js"
+],
+"25 × 30 cm havlu ölçüsüdür. Ekran ve baskı renkleri farklı görünebilir.": [
+"index.html"
+],
+"25 × 30 cm rulo havlu": [
+"visitor-requests.js"
+],
+"25 × 30 cm rulo ıslak havlu": [
+"app.js",
+"index.html"
+],
+"29 Ekim 2026 kullanıcı fiyat onayı; diğer koşullar 23 Ekim 2026 v4 listesi": [
+"product-catalog.js"
+],
+"29 Ekim 2026 kullanıcı fiyat onayı; diğer koşullar 23 Ekim listesi": [
+"app.js"
+],
+"30 × 30 cm Rulo Islak Havlu": [
+"product-catalog.js",
+"sample-request.js"
+],
+"30 × 30 cm rulo havlu": [
+"visitor-requests.js"
+],
+"30 × 30 cm rulo seçeneği.": [
+"product-advisor-config.js"
+],
+"30 × 35 cm Rulo Islak Havlu": [
+"product-catalog.js",
+"sample-request.js"
+],
+"30 × 35 cm rulo havlu": [
+"visitor-requests.js"
+],
+"30 × 35 cm rulo seçeneği.": [
+"product-advisor-config.js"
+],
+"4 veya daha fazla": [
+"persona-ux.js"
+],
+"60–70 ambalajlı ıslak havlu alır, sürekli yaklaşık 80°C’de sıcak tutar": [
+"heater-offer.js"
+],
+"7 × 12 cm Islak Mendil": [
+"product-catalog.js",
+"sample-request.js"
+],
+"7 × 12 cm ambalaj ölçüsüdür. Onaylı boş görsel iki yüzde yaklaşık önizleme olarak kullanılır; baskı payları teknik onay gerektirir.": [
+"product-ui.js"
+],
+"7 × 12 cm arka yüz yaklaşık önizlemesi; onaylı boş görsel kullanılır": [
+"rear-preview.js"
+],
+"7 × 12 cm ıslak mendil": [
+"visitor-requests.js"
+],
+"7 × 12 cm ıslak mendil seçeneği.": [
+"product-advisor-config.js"
+],
+"893 renklik topluluk kaynaklı Coated (C) ekran referansı arasında ΔE76 ile yakın adaylar. Resmî Pantone eşlemesi veya baskı onayı değildir; U serisi desteklenmez. Renk sayısı üretim için otomatik belirlenmez. Metalik/floresan renkler önerilmez.": [
+"index.html"
+],
+"Ad:": [
+"foreign-market.js"
+],
+"Adedi": [
+"fragrance-ui.js"
+],
+"Adedi 20.000 yap": [
+"fragrance-ui.js"
+],
+"Adedi tamamladığınızda tam koliye yuvarlanır.": [
+"app.js"
+],
+"Adet": [
+"heater-offer.js"
+],
+"Adet (isterseniz artırın)": [
+"index.html"
+],
+"Adet / teslimatı değiştir": [
+"app.js"
+],
+"Adet isteğiniz korundu; zemin ve minimum koşulları henüz doğrulanmadı.": [
+"product-ui.js"
+],
+"Adet:": [
+"contact-help.js",
+"reorder.js",
+"visitor-requests.js"
+],
+"Adres": [
+"app.js",
+"sample-request.js"
+],
+"Adres:": [
+"sample-request.js"
+],
+"Adımlar": [
+"index.html"
+],
+"Adınız": [
+"foreign-market.js",
+"visitor-requests.js"
+],
+"Adınızı ve soyadınızı yazın.": [
+"sample-request.js"
+],
+"Adınızı yazın.": [
+"foreign-market.js"
+],
+"Alan": [
+"app.js"
+],
+"Alan düzeltme açık": [
+"app.js"
+],
+"Alan hâlâ fotoğraf veya dolu yüzey gibi görünüyor. Daha sade bir marka alanı seçin.": [
+"brand-region.js"
+],
+"Alan köşeleri çapraz veya çok dar. Alanı düzeltin.": [
+"photo.js"
+],
+"Alan köşeleri üst üste geldi. Alanı yeniden seçin.": [
+"photo.js"
+],
+"Alan seçimi iptal edildi. Aynı görselle yeniden deneyebilir veya logoyu kaldırabilirsiniz.": [
+"rear-preview.js"
+],
+"Alan çok küçük. Logonun çevresinde biraz boşluk bırakın.": [
+"brand-region.js"
+],
+"Alanı düzelt": [
+"app.js",
+"index.html"
+],
+"Alanı düzelt / detaylar": [
+"app.js"
+],
+"Alanı sayısal olarak ayarla (isteğe bağlı)": [
+"rear-preview.js"
+],
+"Alanı siz seçtiniz; uygulama yalnız zemin ayrımını yaptı. Sonucu kaynakla karşılaştırın.": [
+"brand-region-ui.js"
+],
+"Alanı yeniden seç": [
+"index.html"
+],
+"Alt (%)": [
+"rear-preview.js"
+],
+"Alternatif": [
+"product-advisor.js"
+],
+"Alternatif logo kaynakları bulundu; marka eşleşmesi henüz doğrulanmadı.": [
+"processing-lifecycle.js"
+],
+"Altın tonu": [
+"rear-preview.js"
+],
+"Ambalaj beyaz bırakıldı; görsel zemini ambalaj rengi olarak varsayılmadı. Özgün renkler ve logo içi boşluklar korunur.": [
+"app.js"
+],
+"Ambalaj görseli henüz yüklenemedi. Lütfen sayfayı yenileyin.": [
+"app.js"
+],
+"Ambalaj kaplaması:": [
+"app.js"
+],
+"Ambalaj rengi seçiminizle güncellendi:": [
+"app.js"
+],
+"Ambalaj rengini seçin": [
+"app.js"
+],
+"Ambalaj rengini seçin, sonra Ön yüzü onayla düğmesine basın.": [
+"app.js"
+],
+"Ambalaj yazısı": [
+"index.html"
+],
+"Ambalaj zemin rengi bilinmiyor.": [
+"combined-inks.js"
+],
+"Ambalaj zemin rengi geçerli değil.": [
+"rear-layout.js"
+],
+"Ambalaj zemini": [
+"index.html",
+"persona-ux.js"
+],
+"Ambalaj zemini görseldeki ürünle eşleştirildi. İsterseniz rengini değiştirebilirsiniz.": [
+"app.js"
+],
+"Ambalaj zemini:": [
+"contact-help.js"
+],
+"Ambalaj önizlemesi": [
+"index.html"
+],
+"Ambalaj önizlemesi baskıya hazır dosya değildir.": [
+"persona-ux.js"
+],
+"Ambalaj önizlemesi hazırlanıyor": [
+"app.js"
+],
+"Ambalaj: 7 × 12 cm. Onaylı boş görselle yaklaşık önizleme; baskı payları teknik onay gerektirir.": [
+"persona-ux.js"
+],
+"Ambalaja hangi isim yazılsın?": [
+"logo-design-ui.js"
+],
+"Ambalajın veya logonun tüm marka yazılarını içine alan bir kutu çizin. Ekran düğmeleri ve açıklamalar dışarıda kalsın. Yeni dosya gerekmez.": [
+"rear-preview.js"
+],
+"Ambalajın zemin rengi hangisi olsun?": [
+"app.js"
+],
+"Ambalajın zeminini önizlemede kontrol edin; isterseniz rengini değiştirebilirsiniz. PNG, JPG, SVG · En fazla 8 MB.": [
+"index.html"
+],
+"Ambalajın üzerine yazılacak ismi girin.": [
+"logo-design.js"
+],
+"Ambalajınız için üç görünüm": [
+"logo-design-ui.js"
+],
+"Ambalajınız nasıl görünsün?": [
+"index.html"
+],
+"Ambalajınızın rengi": [
+"app.js"
+],
+"Ana amblem kaynak görselden ayrıldı. Amblemin açık alanı kaynak görseldeki tona göre sadeleştirildi; çevredeki sahne ve küçük yazılar aktarılmadı. Logo ve harfleri özgün fotoğrafla karşılaştırın. Bu görünüm baskıya hazır dosya değildir.": [
+"flexo-design-ui.js"
+],
+"Ana logo solda kalır. Ek logolar yan yana dengelenir; bir yüzde en fazla 4. Şeffaf veya düz açık zeminli logo kullanın. Birleşik görsel tek logo grubu sayılır.": [
+"multi-logo-ui.js"
+],
+"Ana marka ve işletme bilgileri ürün üzerinde fikir vermek için uyarlandı. Çerçeve dışındaki küçük öğeler yoruma alınmadı; bunlar markanıza ait de olabilir. Turuncu alanların ayrımı belirsizdir. Özgün fotoğrafla karşılaştırın. Görünüm uygun mu? Bu bir baskı hazırlığı değildir.": [
+"flexo-design-ui.js"
+],
+"Ana yazı grubu güvenle ayrılamadı; küçük yazılar otomatik büyütülmedi.": [
+"experimental-packet-ui.js"
+],
+"Anonim tercih kimliği bu tarayıcıda saklanamıyor.": [
+"fragrance-ui.js"
+],
+"Ara toplam (KDV ve klişe hariç)": [
+"app.js"
+],
+"Aradığım ürün bunlardan farklı": [
+"product-advisor.js"
+],
+"Arka logo baskı renkleri henüz güvenilir biçimde tahmin edilemedi.": [
+"combined-inks.js"
+],
+"Arka yazı için mevcut baskı renkleri veya ambalaj zemini doğrulanamadı.": [
+"combined-inks.js"
+],
+"Arka yazı için mevcut bir baskı rengi bulunmuyor. Yeni renk otomatik eklenmedi.": [
+"combined-inks.js"
+],
+"Arka yazı rengi:": [
+"visitor-requests.js"
+],
+"Arka yazı, seçili zeminde yeterli ekran kontrastı sağlayan mevcut renklerin en koyusunu kullanır; fiziksel baskı okunabilirliği ayrıca kontrol edilir.": [
+"combined-inks.js"
+],
+"Arka yazılar:": [
+"visitor-requests.js"
+],
+"Arka yüz": [
+"app.js",
+"opening-examples.js",
+"rear-preview.js"
+],
+"Arka yüz ambalaj profili geçerli değil.": [
+"rear-layout.js"
+],
+"Arka yüz baskı alanı birleşim yerini aşıyor.": [
+"rear-layout.js"
+],
+"Arka yüz bilgileri üst baskı alanına sığmıyor. Bilgileri kısaltın.": [
+"rear-layout.js"
+],
+"Arka yüz bilgilerini metin olarak girin.": [
+"rear-layout.js"
+],
+"Arka yüz bilgisi çok uzun. Lütfen kısaltın.": [
+"rear-layout.js"
+],
+"Arka yüz dahil renk ayrımı belirsiz. Gösterilen ara toplam klişe bedelini içermez.": [
+"print-inks-ui.js"
+],
+"Arka yüz görseli yüklenemedi.": [
+"rear-preview.js"
+],
+"Arka yüz güvenli alanı geçerli değil.": [
+"rear-layout.js"
+],
+"Arka yüz hazırlanamadı.": [
+"rear-preview.js"
+],
+"Arka yüz henüz hazır değil. Aşağıdaki uyarıyı kontrol edin; önceki önizleme geçerli değildir.": [
+"rear-preview.js"
+],
+"Arka yüz içeriği eklendi. Ön ve arka yüzün toplam baskı renkleri/klişesi teknik incelemede netleşir; gösterilen ara toplam klişe bedelini içermez.": [
+"rear-preview.js"
+],
+"Arka yüz tasarımı": [
+"app.js"
+],
+"Arka yüz yazı rengi": [
+"rear-preview.js"
+],
+"Arka yüz çizim alanı geçerli değil.": [
+"rear-layout.js"
+],
+"Arka yüz önizlemesi hazırlanamadı.": [
+"rear-preview.js"
+],
+"Arka yüz önizlemesini kontrol edip yeniden fiyat adımına geçin.": [
+"app.js"
+],
+"Arka yüze bilgi veya logo ekle": [
+"rear-preview.js"
+],
+"Arka yüze ekleme yapmak isteğe bağlıdır.": [
+"rear-preview.js"
+],
+"Arka yüze ne ekleyelim?": [
+"rear-preview.js"
+],
+"Aynı görselden marka alanını seçin": [
+"rear-preview.js"
+],
+"Aynı görselle yeniden dene": [
+"rear-preview.js"
+],
+"Ayrılan logo": [
+"brand-region-ui.js"
+],
+"Ayrıştırılan logo": [
+"rear-preview.js"
+],
+"Ayrıştırılan sponsor logosunu kontrol edip kullanmayı onaylayın.": [
+"rear-preview.js"
+],
+"Ayrıştırılan sponsorun gerçek pikselleri doğrulanamadı.": [
+"rear-preview.js"
+],
+"Ayrıştırılmış görseldeki renk çekirdeklerinden yaklaşık klişe hesabı; baskı ayrımı garantisi değildir.": [
+"print-inks.js"
+],
+"Açı düzeltmesi tam perspektif veya baskıya hazır vektör garantisi değildir.": [
+"rear-photo.js"
+],
+"Açık gri": [
+"rear-contrast.js"
+],
+"Açık krem": [
+"rear-contrast.js",
+"visibility-guard.js"
+],
+"Açık mavi": [
+"app.js"
+],
+"Açık ve tekdüze taşıyıcı tahmini; marka anlamı otomatik doğrulanmaz.": [
+"rear-logo.js"
+],
+"Açık zeminli ek logo yalnız beyaz ambalajda kullanılabilir. Renkli zemin için şeffaf özgün logo ekleyin.": [
+"multi-logo-ui.js"
+],
+"Açılmış havlu:": [
+"persona-ux.js"
+],
+"Aşağıdaki logo önerisini kontrol edip “Bu logoyu kullan” düğmesine dokunun.": [
+"rear-preview.js"
+],
+"Bakım / güzellik": [
+"logo-design.js"
+],
+"Bana ulaşın": [
+"visitor-requests.js"
+],
+"Baskı kalıbı (klişe) ve kesin fiyat tasarım incelendikten sonra belirlenir. Aşağıdaki tutar, kalıp bedeli bilinmiyorsa onu içermez.": [
+"app.js"
+],
+"Baskı rengi geçerli değil.": [
+"rear-layout.js"
+],
+"Baskı rengi sayısı 0–6 arasında tam sayı olmalı.": [
+"app.js"
+],
+"Baskı rengi sayısı henüz belirlenemedi.": [
+"print-policy.js"
+],
+"Baskı renk sayısı (beyaz hariç) · İsteğe bağlı": [
+"reference-recovery.js"
+],
+"Baskı renkleri teknik incelemede; yalnız ürün ve kargo ara toplamı. Klişe ve KDV hariç; kesin teklif değildir.": [
+"print-inks-ui.js"
+],
+"Baskı seçim kenarına taşıyor. Harfleri kesmemek için alanı biraz genişletin.": [
+"brand-region.js"
+],
+"Baskı seçimi:": [
+"visitor-requests.js"
+],
+"Baskı seçimi: Baskılı": [
+"contact-help.js"
+],
+"Baskı seçimi: Baskısız; klişe uygulanmaz": [
+"contact-help.js"
+],
+"Baskı ve fiyat detayları": [
+"app.js"
+],
+"Baskılı": [
+"visitor-requests.js"
+],
+"Baskılı Oshibori için en az 3.000 adet seçin.": [
+"visitor-requests.js"
+],
+"Baskılı veya baskısız ürün seçimini kontrol edin.": [
+"visitor-requests.js"
+],
+"Baskısız": [
+"foreign-market.js",
+"responsive-journey.js",
+"unprinted-ui.js",
+"visitor-requests.js"
+],
+"Baskısız adedi ürünün tam koli katı olarak seçin.": [
+"visitor-requests.js"
+],
+"Baskısız beyaz ürün:": [
+"unprinted-ui.js"
+],
+"Baskısız beyaz ürün: 1 USD + KDV/adet; TCMB döviz satış kuru ile TL hesaplanır.": [
+"unprinted-ui.js"
+],
+"Baskısız havlular Flambeau, ıslak mendiller Yeşil çay kokuludur. Ürün bilgisini yeniden kontrol edin.": [
+"visitor-requests.js"
+],
+"Baskısız talepte tasarım bilgisi gönderilmez. Seçimi yeniden açın.": [
+"visitor-requests.js"
+],
+"Baskısız taslak adedi tam koli olmalıdır.": [
+"draft-store.js"
+],
+"Baskısız taslak baskı görseli içeremez.": [
+"draft-store.js"
+],
+"Baskısız taslak baskı içeriği taşıyamaz.": [
+"draft-store.js"
+],
+"Baskısız ·": [
+"app.js",
+"reorder.js"
+],
+"Baskısız · Beyaz ambalaj ·": [
+"unprinted-ui.js"
+],
+"Baskısız ürün akışı kullanılamıyor.": [
+"draft-ui.js"
+],
+"Baskısız ürün seçildi. Beyaz ambalaj ve": [
+"product-ui.js"
+],
+"Baskısız ürün talebi: görsel, baskı ve klişe bilgisi gönderilmez.": [
+"visitor-requests.js"
+],
+"Baskısız ürün ve teklif bilgileriniz geri yüklendi.": [
+"draft-ui.js"
+],
+"Baskısız ürün · klişe gerekmez": [
+"app.js"
+],
+"Baskısız ürün: palet bazında, 5 günde hazır. Nakliye süresi teklifinizde bildirilir.": [
+"foreign-market.js"
+],
+"Baskısız üründe klişe bedeli yoktur.": [
+"unprinted-ui.js"
+],
+"Baskısız ürününüz": [
+"reference-recovery.js",
+"unprinted-ui.js"
+],
+"Baskısız, beyaz ambalaj · Klişe bedeli yoktur.": [
+"app.js"
+],
+"Baskısız; klişe uygulanmaz": [
+"visitor-requests.js"
+],
+"Bazı açık renkli sponsor ayrıntıları kaybolabileceği için otomatik uyarlama yapılmadı.": [
+"rear-preview.js"
+],
+"Bazı kenar veya soluk baskı ayrıntıları güvenle ayrılamadı; daha net logo gerekir.": [
+"rear-logo.js"
+],
+"Bağlantıyı kopyala": [
+"reorder.js"
+],
+"Bağlantıyı seçtik; uzun basıp kopyalayabilirsiniz.": [
+"reorder.js"
+],
+"Bağımsız ekran araçları ayrıldı; tüm marka grubu özgün pikselleriyle korundu.": [
+"screenshot-artwork.js"
+],
+"Başa dön · bilgilerim kalsın": [
+"logo-design-ui.js"
+],
+"Başka bir logo veya daha uygun fotoğraf yükleyebilirsiniz.": [
+"white-carrier-ui.js"
+],
+"Başka bir renk seçin": [
+"index.html"
+],
+"Başka bir sekme taslak depolamasını engelliyor.": [
+"draft-store.js"
+],
+"Başka bir yazı rengi": [
+"index.html"
+],
+"Başka fikirler göster": [
+"logo-design-ui.js"
+],
+"Başlat": [
+"opening-examples.js"
+],
+"Bekleyen taslak kaydı iptal edildi.": [
+"draft-store.js"
+],
+"Belirlenecek": [
+"app.js"
+],
+"Belirsiz / dışarıda bırakılan bölgeler": [
+"experimental-packet-ui.js"
+],
+"Belirtilen ön renk:": [
+"visitor-requests.js"
+],
+"Beyaz": [
+"app.js",
+"contact-help.js",
+"index.html",
+"persona-ux.js",
+"print-policy-ui.js",
+"rear-contrast.js",
+"visibility-guard.js"
+],
+"Beyaz ambalaj": [
+"index.html"
+],
+"Beyaz ambalaj · Logonuzla başlayın": [
+"index.html"
+],
+"Beyaz ambalaj üzerinde marka alanı önerildi. Tüm harfleri, simgeleri ve yönünü kontrol edin. Renkli zemine geçiş bu fotoğraf için desteklenmiyor; özgün logo gerekir.": [
+"brand-region-ui.js"
+],
+"Beyaz için en az": [
+"app.js",
+"product-ui.js"
+],
+"Beyaz için en az 5.200, renkli için en az 10.000 adet. Koli başına 400 adet; kalan ürün için bir üst koli hesaplanır. Yeni klişe renk başına 1.000 TL.": [
+"index.html"
+],
+"Beyaz logo ayrıntıları açık taşıyıcıdan kesin ayırt edilemez; önizlemeyi kaynakla karşılaştırın.": [
+"rear-logo.js"
+],
+"Beyaz logo zemini algılandı; ambalaj beyaz.": [
+"app.js"
+],
+"Beyaz ve yazısız başlangıca dönüldü.": [
+"app.js"
+],
+"Beyaz veya size özel bir renk": [
+"index.html"
+],
+"Beyaz yazı beyaz zeminde görünmez. Renkli bir zemin seçin.": [
+"adapted-photo-ui.js"
+],
+"Beyaz zemin": [
+"app.js"
+],
+"Beyaz zemin kullan": [
+"logo-design-ui.js",
+"text-design-ui.js"
+],
+"Beyaz zemin seçildi.": [
+"customer-focus.js"
+],
+"Beyaz zeminde marka alanı önerisi": [
+"white-carrier-ui.js"
+],
+"Beyaz · mürekkepsiz alan": [
+"print-policy-ui.js"
+],
+"Beyaz, baskısız ambalaj ·": [
+"persona-ux.js",
+"unprinted-ui.js"
+],
+"Beyaz, baskısız ambalaj · Baskı kalıbı (klişe) uygulanmaz.": [
+"persona-ux.js"
+],
+"Beyaz, baskısız ambalaj · Flambeau kokulu · Klişe bedeli yok. En az 1 koli.": [
+"unprinted-ui.js"
+],
+"Beyazı saymayın. Renkli zemini ve iki yüzün baskısını toplam renk sayısına dahil edin; aynı rengi bir kez sayın.": [
+"persona-ux.js"
+],
+"Bilgiler değişti. Gönderilecek bilgileri yeniden kontrol edip izin verin.": [
+"visitor-requests.js"
+],
+"Bilgileriniz kaydedilmez; mesaj WhatsApp'ta açılır, siz gönderirsiniz.": [
+"sample-request.js"
+],
+"Bilgileriniz kendiliğinden gönderilmez. Taslak saklamayı açarsanız yalnız bu cihaz ve tarayıcıda saklanır; talep gönderimi ayrıca açık izninizi gerektirir.": [
+"app.js"
+],
+"Bilgileriniz korundu; kaynak görselleri ve yerleşimi yeniden kontrol edin.": [
+"draft-ui.js"
+],
+"Bir veya iki renk seçebilirsiniz.": [
+"logo-design-ui.js"
+],
+"Bir yüzde en fazla dört logo olabilir.": [
+"multi-logo-model.js"
+],
+"Bir yüzde en fazla üç ek logo saklanabilir.": [
+"draft-store.js"
+],
+"Birbirine değen sponsor renklerinin ayrımı mevcut üç renkle korunamadı.": [
+"rear-preview.js"
+],
+"Birden fazla alan bulundu. Kullanacağınız ön yüzü seçin.": [
+"app.js"
+],
+"Birden fazla ayrı grafik alanı bulundu; kullanacağınız logoyu seçin.": [
+"screenshot-artwork.js"
+],
+"Birden fazla olası teknik çerçeve var; korunacak alanı seçin.": [
+"technical-frame.js"
+],
+"Birden fazla ürün alanı bulundu.": [
+"screenshot-artwork.js"
+],
+"Birim fiyat: 1 USD + KDV; TCMB döviz satış kuru ile TL hesaplanır.": [
+"app.js",
+"product-ui.js"
+],
+"Birim fiyatlar: beyaz": [
+"product-ui.js"
+],
+"Birim fiyatlar: beyaz 2,90 TL/adet; renkli 3,30 TL/adet.": [
+"index.html"
+],
+"Birim fiyatlar: beyaz zemin": [
+"app.js"
+],
+"Birim: 1 USD + KDV · TCMB döviz satış:": [
+"oshibori-fx.js"
+],
+"Birleşik renk tahmini desteklenen otomatik sınırı aşıyor.": [
+"combined-inks.js"
+],
+"Bodrum": [
+"app.js",
+"declared-quote.js",
+"unprinted-flow.js"
+],
+"Bodrum mandalinası": [
+"fragrance.js",
+"sample-request.js",
+"visitor-requests.js"
+],
+"Boyut": [
+"index.html"
+],
+"Boş ambalaj referansı · Logo ve zemin tonu uygulanmamıştır": [
+"app.js",
+"unprinted-ui.js"
+],
+"Boş arka ambalaj; ortadaki yapıştırma dikişi görünür": [
+"rear-preview.js"
+],
+"Boş bırak ve": [
+"rear-preview.js"
+],
+"Boş bırak ve koku seçimine geç →": [
+"rear-preview.js"
+],
+"Boş olmayan, en fazla 8 MB bir dosya seçin.": [
+"experience-ui.js"
+],
+"Bu BMP çeşidi desteklenmiyor.": [
+"upload-format.js"
+],
+"Bu alan doğru değil · başka görsel yükle": [
+"white-carrier-ui.js"
+],
+"Bu alan için ürün önerisi henüz hazır değil. İsterseniz birlikte seçelim.": [
+"product-advisor.js"
+],
+"Bu alanda yeterince belirgin logo bulunamadı. Daha net bir kaynak gerekir.": [
+"brand-region.js"
+],
+"Bu bağlantıyı saklayın. Aynı ürünü tekrar istediğinizde bağlantıyı açın, sadece adedi yazın.": [
+"reorder.js"
+],
+"Bu bilgiler yalnız cihazınızda gösterilir; otomatik gönderilmez.": [
+"rear-preview.js"
+],
+"Bu bir görsel önizlemedir; baskı dosyası ayrıca hazırlanır. Gerekirse daha net logo kaynağı aranır.": [
+"app.js"
+],
+"Bu bir logo": [
+"app.js"
+],
+"Bu bir logo: doğrudan yerleştir": [
+"app.js"
+],
+"Bu bir teknik çizim/baskı sayfası. Sayfanın tamamı logo değildir; yalnız marka alanını seçin.": [
+"source-context.js"
+],
+"Bu bir ürün fotoğrafı": [
+"app.js"
+],
+"Bu bir ürün fotoğrafı: yalnız referans olarak kullan": [
+"app.js"
+],
+"Bu cihazda HEIC/HEIF ve TIFF dosyaları açılamıyor. PNG, JPG veya PDF olarak dışa aktarın.": [
+"processing-lifecycle.js"
+],
+"Bu cihazda bir taslak var. Açmak için Taslağı yeniden aç seçeneğini kullanın. Yeni bilgiler izniniz olmadan kaydedilmez.": [
+"draft-ui.js"
+],
+"Bu cihazda taslağımı sakla": [
+"draft-ui.js"
+],
+"Bu denemede logo güvenle ayrıştırılamadı. Dosyanız aşağıda duruyor. Aynı görselle yeniden deneyebilir veya farklı bir görsel seçebilirsiniz.": [
+"rear-preview.js"
+],
+"Bu dosya açılamadı. PNG, JPG veya PDF olarak yeniden seçin.": [
+"experience-ui.js"
+],
+"Bu dosya çözülemedi. PNG, JPG veya PDF olarak dışa aktarın.": [
+"processing-lifecycle.js"
+],
+"Bu dosya ürün fotoğrafı olarak tanındı. Etiketini değiştirerek ambalajın tamamını basamayız; temiz logo dosyasını ayrıca yükleyin.": [
+"app.js"
+],
+"Bu dosyada renk değiştirme kapalıdır. Renkli veya raster logonuzu istediğiniz renkte yükleyin.": [
+"app.js"
+],
+"Bu dosyanın görsel içeriği tanınamadı. PNG, JPG, PDF veya SVG olarak dışa aktarın.": [
+"upload-format.js"
+],
+"Bu doğru değil · kaldır": [
+"rear-preview.js"
+],
+"Bu ekran rengi önizlemesidir; Pantone veya baskı renk garantisi değildir.": [
+"rear-preview.js"
+],
+"Bu fotoğraf referans olarak kullanılır; yeni ambalaj tasarımı oluşturulmaz.": [
+"app.js"
+],
+"Bu fotoğraftaki marka ayrıntılarının tamamı güvenle ayrılamadı. Alan seçerek bu belirsizliği atlayamayız; daha net kaynak yükleyin.": [
+"brand-region-ui.js"
+],
+"Bu fotoğraftan ayrılan logo yalnız beyaz zeminde kontrol edildi. Renkli zeminde beyaz harf içleri ve konturlar değişebilir. Renkli tasarım için özgün logo gerekir; beyaz zeminde devam edebilirsiniz.": [
+"app.js"
+],
+"Bu fotoğrafı referans alalım mı?": [
+"app.js"
+],
+"Bu grafiği kullanalım mı?": [
+"app.js"
+],
+"Bu grup için ek 30 × 30 cm seçeneği.": [
+"product-advisor-config.js"
+],
+"Bu grup için ek 30 × 35 cm seçeneği.": [
+"product-advisor-config.js"
+],
+"Bu görsel fotoğraf veya çok öğeli grafik olabilir. Özgün görsel korundu; marka önizlemesini kontrol edin.": [
+"app.js"
+],
+"Bu görsel yüklenemedi. Oklarla devam edebilirsiniz.": [
+"opening-examples.js"
+],
+"Bu görsel, logonuzun ürün üzerinde nasıl görüneceğini gösterir. Baskıya hazırlık çalışması sipariş onayınızdan sonra ayrıca yapılır.": [
+"index.html"
+],
+"Bu görselde ambalaj zeminini net ayırt edemedik. Beyaz veya renkli seçerek fiyatı görebilirsiniz.": [
+"app.js"
+],
+"Bu görselde baskı renklerini üç renk sınırı içinde güvenle doğrulayamadık. Uygun baskı seçenekleri için WhatsApp’tan yazın veya bizi arayın.": [
+"print-policy.js"
+],
+"Bu görselden ambalaj tasarımı oluşturulamadı.": [
+"reference-recovery.js"
+],
+"Bu görselden sponsor logosu güvenle ayrılamadı. Şeffaf logo veya düz açık zeminli görsel kullanın.": [
+"rear-logo.js"
+],
+"Bu görselden tek bir yaklaşık önizleme oluşturulamadı. Başka bir görsel yükleyebilir veya aşağıdaki iletişim düğmelerinden yardım alabilirsiniz.": [
+"app.js"
+],
+"Bu görselin baskı önizlemesi için renk uyarlaması gerekiyor. Sürekli degrade bu üretimde desteklenmiyor; tram yalnız üreticinin bu işe özel doğruladığı sınırlı uygulamalarda değerlendirilebilir.": [
+"print-inks-ui.js"
+],
+"Bu görselin klişe sayısı teknik inceleme gerektiriyor.": [
+"print-inks-ui.js"
+],
+"Bu görünüm uygun mu?": [
+"flexo-design-ui.js"
+],
+"Bu görünümle devam et": [
+"text-design-ui.js"
+],
+"Bu görünümü onayla · Arka yüze geç →": [
+"app.js"
+],
+"Bu ifade içerik kurallarımıza uygun değil. Lütfen metni düzenleyin; diğer seçimleriniz korunur.": [
+"content-safety.js",
+"foreign-market.js"
+],
+"Bu isim alana sığmıyor. Biraz kısaltabilir misiniz?": [
+"logo-design-ui.js"
+],
+"Bu isim bu alanda küçük kalıyor. İsterseniz daha kısa yazın veya başka görünümü seçin.": [
+"logo-design.js"
+],
+"Bu işlem tamamlanmadı; eski tasarım onaylanmadı. Görseli yeniden seçin.": [
+"processing-lifecycle.js"
+],
+"Bu kod yaklaşık referans listesinde bulunamadı. Kod not olarak korunur.": [
+"app.js"
+],
+"Bu logoyu ambalajda göster": [
+"brand-region-ui.js"
+],
+"Bu logoyu kullan": [
+"rear-preview.js"
+],
+"Bu renk seçili zeminde yeterince okunaklı değil.": [
+"print-policy-ui.js"
+],
+"Bu renkler zeminde yeterince okunmuyor. Rengi veya ambalaj zeminini değiştirebilirsiniz.": [
+"logo-design-ui.js"
+],
+"Bu sayfadaki logoyu otomatik yerleştir": [
+"app.js"
+],
+"Bu tarayıcı yerel taslak saklayamıyor.": [
+"draft-store.js"
+],
+"Bu tarayıcıda güvenli dosya kontrolü kullanılamıyor. Uygulamayı HTTPS üzerinden açın.": [
+"processing-lifecycle.js"
+],
+"Bu tarayıcıdaki taslak okunamadı. Önceki kayıt değiştirilmedi. Yenisiyle değiştirmeyi veya silmeyi seçebilirsiniz.": [
+"draft-ui.js"
+],
+"Bu tasarım 3 renkten fazla baskı rengi içeriyor. Size uygun baskı ve fiyat seçenekleri için WhatsApp’tan yazın veya bizi arayın.": [
+"print-policy.js"
+],
+"Bu tasarımı görüşelim": [
+"experience-ui.js"
+],
+"Bu tasarımı kullan →": [
+"index.html"
+],
+"Bu taslak başka bir sekmede değiştirildi.": [
+"draft-store.js"
+],
+"Bu taslak başka bir sekmede değiştirildi. Diğer sekmedeki çalışmanın üzerine yazılmaması için bu sekmedeki değişiklikler kaydedilmedi. Bu sekmedeki çalışmayı saklamak isterseniz \"Bu çalışmayı taslak olarak sakla\" seçeneğini kullanın; diğer sekmedeki taslağın yerini alır.": [
+"draft-ui.js"
+],
+"Bu yalnız ambalaj önizlemesidir. Logo ve yazıları kontrol edin. Baskıya hazırlık çalışması sipariş onayınızdan sonra ayrıca yapılır.": [
+"app.js"
+],
+"Bu yalnız önizlemedir. Baskıya hazırlık çalışması sipariş onayınızdan sonra ayrıca yapılır.": [
+"brand-region-ui.js"
+],
+"Bu yazı rengi dördüncü baskı rengini ekliyor. Mevcut renklerden birini seçin; seçiminiz kendiliğinden değiştirilmedi.": [
+"print-policy-ui.js"
+],
+"Bu yazı rengi seçili zeminde yeterince okunaklı değil. Aşağıdaki okunaklı renklerden birini seçin veya ön yüzde zemini kontrol edin. Seçiminiz kendiliğinden değiştirilmedi.": [
+"combined-inks.js"
+],
+"Bu yerleşimi onayla ve devam et": [
+"product-ui.js"
+],
+"Bu yükleme tamamlanmadı; dosyayı yeniden seçin.": [
+"multi-logo-model.js"
+],
+"Bu zeminde okunmayan renkler kapalıdır.": [
+"print-policy-ui.js"
+],
+"Bu çalışma görsel önizlemedir. Baskıya hazır grafik dosyası ayrıca hazırlanıp onayınıza sunulur.": [
+"index.html"
+],
+"Bu çalışmayı taslak olarak sakla": [
+"draft-ui.js"
+],
+"Bu ön teklif 15 gün geçerlidir.": [
+"contact-help.js"
+],
+"Bu ön teklif düzenlendiği tarihten itibaren 15 gün geçerlidir; sipariş veya ödeme oluşturmaz.": [
+"app.js"
+],
+"Bu önizleme için PNG/JPG yükleyin. PDF, AI ve CDR teknik grafik incelemesi gerektirir.": [
+"app.js"
+],
+"Bu ürün fotoğrafından logoyu ayırmayı dene": [
+"app.js"
+],
+"Bu ürün için doğrulanmış kural yok.": [
+"app.js"
+],
+"Bu ürün için doğrulanmış ürün ve fiyat kuralı yok.": [
+"product-catalog.js"
+],
+"Bu ürünü mü kullanalım?": [
+"app.js"
+],
+"Bu ürünü seç": [
+"product-advisor.js"
+],
+"Bu ürünün tasarım seçeneği hazırlanıyor. Henüz bu ekranda tasarlanamaz veya fiyatlandırılamaz.": [
+"product-advisor.js"
+],
+"Bu ürünün tercihi havlu istatistiğine gönderilmez.": [
+"fragrance-ui.js"
+],
+"Bugün onaylarsanız tahmini teslim:": [
+"welcome-layout.js"
+],
+"Bulunduğum aşama": [
+"contact-help.js"
+],
+"Bunu beğendim": [
+"logo-design-ui.js"
+],
+"Bunu kullan": [
+"product-photo-ui.js"
+],
+"Cam kapak, iki çıkarılabilir paslanmaz tel sepet": [
+"heater-offer.js"
+],
+"Cihaz zamanı geçersiz.": [
+"draft-store.js"
+],
+"Cihazda yer kalmadı; son değişiklikler kaydedilemedi.": [
+"draft-ui.js"
+],
+"Cihazdaki taslak silindi. Açık tasarımınız değişmedi.": [
+"draft-ui.js"
+],
+"Cihazdaki taslağın silindiği doğrulanamadı. Yeniden silmeyi deneyin.": [
+"draft-ui.js"
+],
+"Daha net bir logo kaynağı bulunamadı.": [
+"processing-lifecycle.js"
+],
+"Daha net logo kaynağı aranıyor; görselin küçük bir kopyası arama hizmetine gönderiliyor.": [
+"processing-lifecycle.js"
+],
+"Daha sonra devam etmek ister misiniz? Taslak saklamayı siz açarsınız; ortak cihazda açmayın.": [
+"persona-ux.js"
+],
+"Deneysel aday gösteriliyor. Onay, teklif ve klişe hesabına aktarılmadı.": [
+"experimental-packet-ui.js"
+],
+"Deneysel aday oluşturulamadı.": [
+"experimental-packet-ui.js"
+],
+"Deneysel modül yüklenemedi.": [
+"experimental-packet-ui.js"
+],
+"Deneysel yerleşim modülü yüklenemedi.": [
+"experimental-packet-ui.js"
+],
+"Deneysel önizleme · doğrulanmadı": [
+"experimental-packet-ui.js"
+],
+"Denizli": [
+"oshibori-spec.js",
+"product-catalog.js"
+],
+"Detaylar": [
+"app.js"
+],
+"Devam etmek için ambalaj rengini seçin.": [
+"app.js"
+],
+"Devam etmek için izin kutusunu işaretleyin.": [
+"foreign-market.js"
+],
+"Değişiklikler henüz kaydedilmedi…": [
+"draft-ui.js"
+],
+"Değiştir": [
+"app.js",
+"multi-logo-ui.js",
+"responsive-journey.js"
+],
+"Diğer": [
+"app.js",
+"fragrance.js"
+],
+"Diğer / Emin değilim": [
+"product-advisor.js"
+],
+"Diğer / kişisel": [
+"logo-design.js"
+],
+"Diğer:": [
+"fragrance-ui.js"
+],
+"Dondurma / tatlı": [
+"logo-design.js"
+],
+"Dosya boş veya 8 MB sınırını aşıyor.": [
+"upload-format.js"
+],
+"Dosya en fazla 8 MB olmalı.": [
+"app.js",
+"processing-lifecycle.js"
+],
+"Dosya okunamadı.": [
+"app.js",
+"multi-logo-ui.js"
+],
+"Dosya türü desteklenmiyor.": [
+"app.js"
+],
+"Dosya çok büyük. En fazla 8 MB bir görsel seçin.": [
+"experience-ui.js"
+],
+"Dosya, fotoğraf, ekran görüntüsü.": [
+"welcome-layout.js"
+],
+"Doğru görünüyorsa kullanın.": [
+"product-photo-ui.js"
+],
+"Doğru tasarım sayfasını seçin. Sayfalar birleştirilmez.": [
+"index.html"
+],
+"Doğrulanabilir teklif önizlemesi": [
+"app.js"
+],
+"Doğrulanmamış deneysel ambalaj görünümü": [
+"experimental-packet-ui.js"
+],
+"Durdur": [
+"opening-examples.js"
+],
+"Döndür": [
+"index.html"
+],
+"Düz logo ayrıştırma": [
+"rear-preview.js"
+],
+"Düz logo zemini ambalajla bütünleşir. Orijinal dosyanız değiştirilmez; bu seçimi kapatarak geri alabilirsiniz.": [
+"index.html"
+],
+"Düz renk öneri aracı bu sayfada yüklenemedi.": [
+"rear-preview.js"
+],
+"Düz renkli SVG önizlemesini indir": [
+"processing-lifecycle.js"
+],
+"Düz ve anlamlı bir logo rengi bulunamadı. Grafik dosyasının teknik incelemesi gerekir.": [
+"app.js"
+],
+"Dış çizgi hariç marka alanı önerildi. Orijinal görselle karşılaştırın: dış çizgi markanızın bir parçasıysa ve eksikse onaylamayın. Çerçeve, logo ve tüm marka yazıları korunmuşsa tasarımı onaylayın.": [
+"brand-region-ui.js"
+],
+"Dış çizgi hariç marka alanı önerildi. Orijinalle karşılaştırın; dış çizgi markanın parçasıysa seçimi düzeltin.": [
+"app.js"
+],
+"Dış çizgiden ayrı marka alanı önerisi": [
+"app.js"
+],
+"Dış ölçü yaklaşık 45,2 × 28,5 × 35 cm (genişlik × derinlik × yükseklik)": [
+"heater-offer.js"
+],
+"E-posta": [
+"foreign-market.js"
+],
+"E-posta:": [
+"foreign-market.js"
+],
+"Ek dosyalarda ürün fotoğrafı yerine temiz logo kullanın.": [
+"multi-logo-ui.js"
+],
+"Ek logo dosya adı geçersiz.": [
+"draft-store.js"
+],
+"Ek logo dosyası desteklenmiyor veya çok büyük.": [
+"draft-store.js"
+],
+"Ek logo en fazla 8 MB olmalı.": [
+"multi-logo-ui.js"
+],
+"Ek logo geri yüklenemedi.": [
+"draft-ui.js"
+],
+"Ek logo işleniyor; lütfen bekleyin.": [
+"multi-logo-ui.js"
+],
+"Ek logo kimliği geçersiz veya yinelenmiş.": [
+"draft-store.js"
+],
+"Ek logo renk paleti eksik veya geçersiz.": [
+"combined-inks.js"
+],
+"Ek logo yerleştirilemedi. İlgili logoyu değiştirin veya kaldırın.": [
+"multi-logo-ui.js"
+],
+"Ek logolardan birinin baskı renkleri henüz güvenilir biçimde tahmin edilemedi.": [
+"combined-inks.js"
+],
+"Ek logoların renk bilgileri eksik veya geçersiz.": [
+"combined-inks.js"
+],
+"Ek logolarınız korunuyor. Bu yüzdeki ana logoyu hazırlayın veya ek logoları kaldırın.": [
+"multi-logo-ui.js"
+],
+"Ek logoyu şeffaf PNG, SVG veya düz açık zeminli JPG/WebP olarak ekleyin.": [
+"multi-logo-ui.js"
+],
+"Ek seçenek": [
+"product-advisor-config.js"
+],
+"Ek yazı": [
+"app.js"
+],
+"Ek yazı / slogan": [
+"rear-preview.js"
+],
+"Ek yazı ve yazı rengi": [
+"rear-preview.js"
+],
+"Ek ürün talebi: Isıtıcı dolap": [
+"heater-offer.js"
+],
+"Ekibimiz sipariş kodunu önceki tasarımınızla eşleştirir. Fiyat ve minimum adet güncel listeye göre teyit edilir.": [
+"reorder.js"
+],
+"Ekran araçları bulundu; marka alanı tek bir güvenli bölge olarak ayrılamadı.": [
+"screenshot-artwork.js"
+],
+"Ekran araçları ile marka arasında ek içerik var; korunacak alanı seçin.": [
+"screenshot-artwork.js"
+],
+"Ekran görüntüsündeki marka alanını seçin.": [
+"screenshot-artwork.js"
+],
+"Ekran görüntüsünden seçilen marka alanı": [
+"app.js"
+],
+"Ekran içeriği tek bir güvenli marka alanı olarak doğrulanamadı.": [
+"screenshot-artwork.js"
+],
+"Ekran içeriğinin sınırları güvenle doğrulanamadı.": [
+"screenshot-artwork.js"
+],
+"Ekran içindeki içerik temiz grafik olarak doğrulanamadı.": [
+"screenshot-artwork.js"
+],
+"Ekran ve baskı renkleri farklı görünebilir.": [
+"product-ui.js"
+],
+"Ekran veya belge üzerinde birden fazla ayrı alan var. Düğme ve açıklamaları almamak için yalnız ambalajın veya marka grubunun bulunduğu alanı seçin.": [
+"source-context.js"
+],
+"Ekran vurguları logonuzun renklerine uyarlandı.": [
+"customer-theme.js"
+],
+"Ekran öğeleri ile marka alanı karışabilir. Aşağıdaki özgün görselden tam marka alanını seçin.": [
+"rear-preview.js"
+],
+"El yazısı": [
+"index.html",
+"visitor-requests.js"
+],
+"Elinizdeki her logo görselinden mendil tasarımı": [
+"welcome-layout.js"
+],
+"Elle seçilen alan kullanılıyor; kaynak fotoğrafın arka planı kalabilir. Ön yüzü kontrol edin.": [
+"app.js"
+],
+"Emin değilim": [
+"contact-help.js",
+"persona-ux.js"
+],
+"En az": [
+"app.js"
+],
+"En az 1 koli seçin; koli sayısı tam sayı olmalıdır.": [
+"unprinted-flow.js"
+],
+"En az 1 koli ve tam koli katları ·": [
+"persona-ux.js",
+"unprinted-ui.js"
+],
+"En az sipariş 1 palettir (36 koli). Farklı ürünler aynı palette birleştirilebilir.": [
+"foreign-market.js"
+],
+"En fazla 3 baskı rengi. Yazı için mevcut renklerden birini seçin. Beyaz yeni mürekkep eklemez.": [
+"print-policy-ui.js"
+],
+"En fazla iki renk seçebilirsiniz. Önce bir rengi kaldırın.": [
+"logo-design-ui.js"
+],
+"Evet, bu logoyu ambalajda göster": [
+"white-carrier-ui.js"
+],
+"Evet, devam et": [
+"app.js"
+],
+"Eylül 2026 müşteri satış tarifesi; kayıtlı ürün minimum/koli koşulları; 31 Ekim ortak uygulama kuralları": [
+"product-catalog.js"
+],
+"Eş aralıklı": [
+"visitor-requests.js"
+],
+"Fabrikamız Bodrum’da olduğu için teslimat tarafımızdan ücretsiz yapılacaktır.": [
+"app.js"
+],
+"Farklı koku en az 20.000 adet üretilebilir. Koku adını yazın ve devam etmeden önce adedi kontrol edin.": [
+"fragrance-ui.js"
+],
+"Farklı koku için en az": [
+"fragrance-ui.js"
+],
+"Firma adı": [
+"foreign-market.js"
+],
+"Firma adını yazın.": [
+"foreign-market.js"
+],
+"Firma:": [
+"foreign-market.js"
+],
+"Fiyat / teklif": [
+"index.html"
+],
+"Fiyat dökümü": [
+"index.html"
+],
+"Fiyat koşulları değişti. Teklifi yeniden hesaplayın.": [
+"app.js"
+],
+"Fiyat notları ve koşullar": [
+"index.html"
+],
+"Fiyat teklifinizi kısa sürede iletiyoruz. Bu form sipariş değildir; ödeme alınmaz.": [
+"foreign-market.js"
+],
+"Fiyat ve iletişim bilgileri": [
+"app.js"
+],
+"Fiyat zemin varsayımı:": [
+"app.js"
+],
+"Fiyat: 350 USD + KDV · Kargo: adet başına 350 TL + KDV": [
+"heater-offer.js"
+],
+"Fiyatlara %": [
+"app.js"
+],
+"Fiyatlara %20 KDV dahil değildir.": [
+"index.html"
+],
+"Fiyatı gör →": [
+"index.html",
+"reference-recovery.js",
+"unprinted-ui.js"
+],
+"Fiyatınız": [
+"index.html"
+],
+"Flambeau": [
+"fragrance-ui.js",
+"persona-ux.js",
+"product-ui.js",
+"unprinted-ui.js"
+],
+"Flambeau çiçeği": [
+"fragrance.js",
+"sample-request.js",
+"visitor-requests.js"
+],
+"Fotoğraf analizi geçerli bir sonuç vermedi.": [
+"rear-photo.js"
+],
+"Fotoğraf ayrıştırmasında ince veya soluk ayrıntılar etkilenebilir. Seçtiğiniz zeminde logonun tamamını kontrol edin.": [
+"rear-photo.js"
+],
+"Fotoğraf açı düzeltme aracı yüklenemedi.": [
+"rear-photo.js"
+],
+"Fotoğraf açı düzeltmesi hazırlanamadı.": [
+"app.js"
+],
+"Fotoğraf boyutu geçerli değil.": [
+"rear-photo.js"
+],
+"Fotoğraf dokusu veya belirsiz baskı ayrıştırmayı engelliyor.": [
+"rear-logo.js"
+],
+"Fotoğraf işlenemedi. Daha küçük ve net bir logo görseli yükleyin.": [
+"rear-photo.js"
+],
+"Fotoğraf işleniyor… Logo ve yazı aranıyor.": [
+"product-photo-ui.js",
+"sign-lettering-ui.js"
+],
+"Fotoğraf okunamadı.": [
+"app.js"
+],
+"Fotoğraf renk/klişe sayısını kesinleştirmez. Aşağıdaki zemin seçimi fiyat varsayımıdır; üretim için teknik inceleme gerekir.": [
+"index.html"
+],
+"Fotoğraf ve arayüzden ayrı grafik alanı önerildi; tüm yazı ve simgeleri kontrol edin.": [
+"screenshot-artwork.js"
+],
+"Fotoğraf ve ton geçişleri baskı rengi sayısını belirsiz bırakabilir; teknik incelemede doğrulanır.": [
+"print-inks-ui.js"
+],
+"Fotoğraf veya ayrıştırılmış önizlemedeki tonların gerçek baskı rengi sayısı henüz doğrulanmadı; klişe bedeli teknik incelemede kesinleşir.": [
+"print-inks-ui.js"
+],
+"Fotoğraf yalnız ürün referansıdır. Ambalaj tasarımı için logoyu ayrıca yükleyebilirsiniz.": [
+"app.js"
+],
+"Fotoğraf/grafik referansından taslak: seçilen alanın özgün renkleri ve içeriği korunur. Zemin önizlemesi seçilen alanın kenar renklerinden yaklaşık alınır; fotoğraf ışığı/gölgesi kalabilir. Renkleri kontrol edin; temiz baskı grafiği için teknik çalışma gerekir. İçindeki logo/yazı ayrı düzenlenemez.": [
+"index.html"
+],
+"Fotoğrafta birden fazla ambalaj alanı var. Kullanacağınız ambalajı seçin.": [
+"rear-photo.js"
+],
+"Fotoğrafta birden fazla ürün varsa doğru ürünü seçin. Parmak, yansıma ve silinmiş baskılar yeniden oluşturulmaz.": [
+"app.js"
+],
+"Fotoğrafta hangi bölgenin logoya ait olduğu net seçilemedi. Logoyu daha yakından gösteren bir görsel yükleyin.": [
+"rear-photo.js"
+],
+"Fotoğrafta logo bölgesi arama": [
+"rear-preview.js"
+],
+"Fotoğraftaki açık nötr yüzey için beyaz zemin önerildi. Işık etkisiyle gerçek beyaz / krem ayrımı kesin değildir; zemin rengini değiştirebilirsiniz. İnce çizgileri ve yazıları kontrol edin.": [
+"brand-region-ui.js"
+],
+"Fotoğraftaki baskı ayrıştırılıyor…": [
+"app.js"
+],
+"Fotoğraftaki baskıyı böyle ayırdık.": [
+"product-photo-ui.js"
+],
+"Fotoğraftaki marka bölgesi geçerli değil.": [
+"rear-photo.js"
+],
+"Fotoğraftaki yazıdan logo oluşturuldu:": [
+"sign-lettering-ui.js"
+],
+"Fotoğraftaki ürünün baskısı ayrıldı, düzleştirildi ve temizlendi. Yazıları ve logoyu kontrol edip onaylayın; uygun değilse görseli değiştirebilirsiniz.": [
+"product-photo-ui.js"
+],
+"Fotoğraftaki ışık ve gölge tonları ayrı baskı rengi olarak doğrulanamaz; gerçek renk ayrımı teknik inceleme gerektirir.": [
+"print-inks.js"
+],
+"Fotoğraftan ayrılan baskı": [
+"product-photo-ui.js"
+],
+"Fotoğraftan ayrılan baskı önizlemesi": [
+"product-photo-ui.js"
+],
+"Fotoğraftan ayrılan logo (önizleme)": [
+"app.js"
+],
+"Fotoğraftan ayrılan marka önizlemesi": [
+"white-carrier-ui.js"
+],
+"Fotoğraftan ayrılan önizleme: ince çizgileri ve tüm yazıları kontrol edin. Renkler yaklaşık; vektörel veya baskıya hazır dosya değildir.": [
+"brand-region-ui.js"
+],
+"Fotoğraftan tahmin edilen ambalaj zemini:": [
+"app.js"
+],
+"Fotoğraftan tek ve yeterince belirgin bir logo ayrılamadı. Daha yakın bir marka görseli veya şeffaf logo yükleyin.": [
+"rear-photo.js"
+],
+"Fotoğraftan yaklaşık marka önizlemesi": [
+"app.js"
+],
+"Fotoğraftan çıkarılmış marka önerisidir; yazı ve simgeleri kaynakla karşılaştırarak onaylayın.": [
+"rear-photo.js"
+],
+"Fotoğraftan önerilen alanı orijinaliyle karşılaştırın.": [
+"white-carrier-ui.js"
+],
+"Fotoğrafı referans olarak kullan": [
+"app.js"
+],
+"Fotoğrafın tamamından otomatik deneysel aday hazırlanıyor…": [
+"experimental-packet-ui.js"
+],
+"Gerekirse daha net logo kaynağı aranır.": [
+"welcome-layout.js"
+],
+"Geri yükleme durduruldu. Mevcut tasarımı kontrol edin.": [
+"draft-ui.js"
+],
+"Geçerli ambalaj rengi bulunamadı.": [
+"rear-preview.js"
+],
+"Geçerli bir Oshibori kokusu seçin.": [
+"visitor-requests.js"
+],
+"Geçerli bir QR bağlantısı yazın; örnek: https://site.com/menu": [
+"qr-preview.js"
+],
+"Geçerli bir SVG seçin.": [
+"app.js"
+],
+"Geçerli bir adet yazın.": [
+"reorder.js"
+],
+"Geçerli bir e-posta adresi yazın.": [
+"foreign-market.js"
+],
+"Geçerli bir telefon numarası yazın.": [
+"app.js",
+"foreign-market.js",
+"sample-request.js",
+"visitor-requests.js"
+],
+"Geçerli yerel görsel bulunamadı.": [
+"app.js"
+],
+"Geçersiz baskı seçimi.": [
+"unprinted-ui.js"
+],
+"Geçersiz klişe hesabı.": [
+"app.js"
+],
+"Geçersiz veya bilinmeyen baskı rengi.": [
+"combined-inks.js"
+],
+"Geçersiz yüz.": [
+"multi-logo-model.js"
+],
+"Grafik önizlemesi baskı dosyası değildir; renkler ve yerleşim teknik olarak kontrol edilir.": [
+"app.js"
+],
+"Grafik önizlemesi hazır; baskı dosyası değildir.": [
+"app.js"
+],
+"Grafiğe yakın ek yazı var; marka alanının tamamını seçin.": [
+"screenshot-artwork.js"
+],
+"Gri tonların ayrı baskı rengi olup olmadığı net değil; klişe bedeli teknik incelemede kesinleşir.": [
+"print-inks-ui.js"
+],
+"GÖRSEL REFERANSI + ÖN TEKLİF": [
+"app.js"
+],
+"Gönderilecek bilgiler": [
+"visitor-requests.js"
+],
+"Gönderilen tasarım provaları": [
+"opening-examples.js"
+],
+"Göndermek istediğiniz mesaj": [
+"contact-help.js"
+],
+"Görsel boyutları bu cihaz önizlemesi için çok büyük veya geçersiz.": [
+"upload-format.js"
+],
+"Görsel boyutu uygun değil. Daha küçük bir görsel seçin.": [
+"experience-ui.js"
+],
+"Görsel boyutu ve konumu": [
+"app.js"
+],
+"Görsel boyutu veya piksel sınırı uygun değil.": [
+"rear-logo.js"
+],
+"Görsel boyutu, konum ve diğer detaylar": [
+"customer-focus.js"
+],
+"Görsel dosyanız ve JPG teklif gönderilmez; yalnız aşağıda listelenen metin bilgileri iletilir. E-posta gönderimi ve ödeme yoktur. Bu form sipariş değildir. Bilgiler yalnız HijyenLab’ın yetkili talep paneline iletilir.": [
+"visitor-requests.js"
+],
+"Görsel dönüştürülemedi.": [
+"processing-lifecycle.js"
+],
+"Görsel düzenleme için açılamadı.": [
+"app.js"
+],
+"Görsel en fazla 4 milyon piksel olmalı.": [
+"rear-logo.js"
+],
+"Görsel farklı yorumlandıysa": [
+"index.html"
+],
+"Görsel fikir vermek içindir. Kesin fiyat sipariş öncesinde netleştirilir; baskıya hazırlık sipariş onayınızdan sonra yapılır.": [
+"app.js"
+],
+"Görsel hazırlanıyor…": [
+"app.js",
+"visibility-guard.js"
+],
+"Görsel için yardım": [
+"experience-ui.js"
+],
+"Görsel okunamadı. Başka bir dosya deneyin.": [
+"app.js"
+],
+"Görsel okunamadı. PNG, JPG, SVG veya PDF seçin.": [
+"app.js"
+],
+"Görsel yanlış yorumlandıysa:": [
+"app.js"
+],
+"Görsel yükle": [
+"index.html"
+],
+"Görsel yükleme": [
+"app.js"
+],
+"Görsel yüklemeden fiyat al": [
+"persona-ux.js"
+],
+"Görsel yüklendi; hareketli dosyalarda yalnız ilk kare kullanılır.": [
+"processing-lifecycle.js"
+],
+"Görsel zemini": [
+"app.js"
+],
+"Görsel önizleme · Baskıya hazır değildir": [
+"index.html"
+],
+"Görsel önizlemesi · Ambalaj zemini net ayırt edilemedi": [
+"app.js"
+],
+"Görsel ürüne yerleştirilemedi.": [
+"app.js",
+"reference-recovery.js"
+],
+"Görselde basılacak bir logo bulunamadı. Lütfen logonuzun olduğu başka bir görsel yükleyin ya da WhatsApp’tan bize gönderin.": [
+"visibility-guard.js"
+],
+"Görselde birden fazla baskı alanı var. Yalnız kullanmak istediğiniz marka görselini yükleyin.": [
+"app.js"
+],
+"Görselde birden fazla tabela alanı var. Özgün görsel inceleme için korundu.": [
+"processing-lifecycle.js"
+],
+"Görselde tek bir zemin rengi belirlenemedi. Nasıl devam edelim?": [
+"index.html"
+],
+"Görseldeki paketler temsilidir. TL tutarı siparişte teyit edilir.": [
+"heater-offer.js"
+],
+"Görselden tasarım seçimi": [
+"app.js"
+],
+"Görselden yaklaşık hesaplandı; gerekirse düzeltebilirsiniz.": [
+"print-inks-ui.js"
+],
+"Görselden yaklaşık hesaplanır. Renkli zemin dahildir; beyaz sayılmaz. Kesin ayrım teknik incelemede doğrulanır.": [
+"index.html"
+],
+"Görseli aç": [
+"index.html"
+],
+"Görseli açma": [
+"rear-preview.js"
+],
+"Görseli değiştir": [
+"app.js",
+"experience-ui.js",
+"rear-preview.js",
+"reference-recovery.js"
+],
+"Görseli kontrol edin: yalnız istediğiniz marka/logo mu var? İstenmeyen kişi adı, telefon veya kart bilgisi varsa onaylamayın; görseli değiştirin.": [
+"app.js"
+],
+"Görseliniz": [
+"app.js"
+],
+"Görseliniz yoksa renk sayısını belirterek ilerleyin.": [
+"welcome-layout.js"
+],
+"Görselinizin renkleri ambalaj önizlemesi için sadeleştirildi. Özgün dosyanız değiştirilmedi. Bu görünüm baskıya hazır dosya veya baskı onayı değildir.": [
+"flexo-design-ui.js"
+],
+"Görselinizle uyumlu zemin önerildi. İsterseniz rengini değiştirebilirsiniz.": [
+"app.js"
+],
+"Görselsiz beyan taslağı tasarım içeriği taşıyamaz.": [
+"draft-store.js"
+],
+"Görünüm hazırlanamadı. Başka bir seçenek deneyin.": [
+"logo-design-ui.js"
+],
+"Gösterilecek sponsor görüntüsü ile hesaplanan renkler doğrulanamadı.": [
+"rear-preview.js"
+],
+"Gösterilen beyaz alan ambalaj boşluğudur; seçili renkli zemin ayrıca ve yalnız bir kez hesaplanır.": [
+"adapted-photo-ui.js"
+],
+"Gösterilen düz renkli tasarımdan otomatik hesaplandı.": [
+"print-inks-ui.js"
+],
+"Güncel TCMB döviz satış kuru doğrulanamadı.": [
+"oshibori-fx.js"
+],
+"Güncel TCMB kuru alınmadan fiyat hesaplanmaz.": [
+"oshibori-fx-ui.js"
+],
+"Güncel TCMB kuru bekleniyor. Fiyat oluşturulmadı; kuru yeniden deneyin.": [
+"app.js"
+],
+"Güncel TCMB kuru doğrulanmadan fiyat oluşturulamaz.": [
+"app.js",
+"unprinted-flow.js"
+],
+"Güncel TCMB kuru gerekli. TCMB kurunu yeniden dene düğmesini kullanın.": [
+"app.js"
+],
+"Güncel tasarımı kontrol edip yeniden deneyin": [
+"visitor-requests.js"
+],
+"Güncel tercih istatistiği doğrulanamadı.": [
+"fragrance.js"
+],
+"Güçlü": [
+"text-design.js",
+"visitor-requests.js"
+],
+"HEIC/HEIF ve TIFF açılamıyor. PNG, JPG veya PDF seçin.": [
+"experience-ui.js"
+],
+"HEIF/AVIF başlığı geçersiz.": [
+"upload-format.js"
+],
+"Hangi PDF sayfası?": [
+"index.html"
+],
+"Hangi alanda kullanacaksınız?": [
+"product-advisor.js"
+],
+"Hangi kokuyu tercih edersiniz?": [
+"fragrance-ui.js"
+],
+"Hangi tasarımı kullanalım?": [
+"index.html"
+],
+"Hangi ürün bana uygun?": [
+"product-advisor.js"
+],
+"Hangi ürünü tasarlayalım?": [
+"product-ui.js"
+],
+"Hangisini beğendiniz?": [
+"logo-design-ui.js"
+],
+"Hareket azaltma açık. Örnekler oklarla değiştirilebilir.": [
+"opening-examples.js"
+],
+"Hastane / diş kliniği / sağlık": [
+"product-advisor-config.js"
+],
+"Hata ayrıntısı": [
+"experience-ui.js"
+],
+"Hazır grafik olarak": [
+"index.html"
+],
+"Hazır grafik oranı ve iç beyaz ayrıntıları korunur; yalnız dışa bağlı beyaz alan kaldırılır.": [
+"rear-logo.js"
+],
+"Hazır şekiller arasından öneririz; her isteğe özel çizim yapılmaz.": [
+"logo-design-ui.js"
+],
+"Hazır şekillerle hazırlanan fikirlerdir; baskıya hazır veya size özel tescilli logo değildir.": [
+"logo-design-ui.js"
+],
+"Hazır şekillerle hazırlanan ön yüz · Görsel önizleme": [
+"logo-design-ui.js"
+],
+"Hazırsanız önerileri görelim.": [
+"logo-design-ui.js"
+],
+"Henüz logo yok": [
+"app.js",
+"index.html"
+],
+"Henüz seçilmedi": [
+"fragrance-ui.js"
+],
+"Henüz yok": [
+"visitor-requests.js"
+],
+"Hepsi isteğe bağlı. İstemediğiniz alanı boş bırakın.": [
+"rear-preview.js"
+],
+"HijyenLab Tasarım Atölyesi": [
+"welcome-layout.js"
+],
+"HijyenLab ile iletişim": [
+"contact-help.js"
+],
+"HijyenLab logosu": [
+"index.html"
+],
+"HijyenLab | Tasarım Atölyesi": [
+"index.html"
+],
+"HijyenLab önerisi": [
+"fragrance-ui.js"
+],
+"HijyenLab’ı telefonla ara:": [
+"contact-help.js"
+],
+"Hizalama": [
+"index.html"
+],
+"Instagram": [
+"app.js"
+],
+"Instagram adresini kullan": [
+"rear-preview.js"
+],
+"Islak havlu ısıtıcı dolap RTD-23A, içinde ambalajlı ıslak havlular": [
+"heater-offer.js"
+],
+"Islak mendil": [
+"persona-ux.js"
+],
+"Islak mendil isterseniz": [
+"product-advisor-config.js"
+],
+"Islak mendil tercihinde 7 × 12 cm seçeneği.": [
+"product-advisor-config.js"
+],
+"Isıtıcı adedini kontrol edin (1–20).": [
+"visitor-requests.js"
+],
+"Isıtıcı dolap RTD-23A:": [
+"foreign-market.js"
+],
+"Isıtıcıyı da teklife ekle": [
+"heater-offer.js"
+],
+"Işığı daha belirgin yansıtır.": [
+"index.html"
+],
+"Işığı yumuşak dağıtır.": [
+"index.html"
+],
+"JPEG başlığı geçersiz.": [
+"upload-format.js"
+],
+"JPEG boyutu eksik.": [
+"upload-format.js"
+],
+"JPEG dosyası eksik.": [
+"upload-format.js"
+],
+"JPG olarak indir": [
+"app.js"
+],
+"JPG önizlemesini aç": [
+"journey-motion.js"
+],
+"KDV HARİÇ": [
+"index.html"
+],
+"KDV dahil değildir.": [
+"app.js"
+],
+"KVKK Aydınlatma Metni": [
+"foreign-market.js",
+"visitor-requests.js"
+],
+"KVKK Aydınlatma Metni’nde": [
+"visitor-requests.js"
+],
+"Kaldır": [
+"heater-offer.js"
+],
+"Kamu kurumları ve resmî kuruluşların talepleri için bizimle iletişime geçebilirsiniz.": [
+"contact-help.js"
+],
+"Kapat": [
+"responsive-journey.js"
+],
+"Kargo": [
+"app.js"
+],
+"Kargo ·": [
+"app.js"
+],
+"Kargo:": [
+"app.js"
+],
+"Karışık saydamlık ve zemin birlikte çözümlenemedi.": [
+"rear-logo.js"
+],
+"Katlı havlu": [
+"persona-ux.js"
+],
+"Katlı havlu isterseniz": [
+"product-advisor-config.js"
+],
+"Kaydedilmiş taslağınız var · Devam et": [
+"welcome-layout.js"
+],
+"Kaydettiğiniz adet tamamlanmamış veya güncel ürün koşullarıyla farklı. Adedi kontrol ederek yeniden hesaplayın.": [
+"draft-ui.js"
+],
+"Kaynak": [
+"index.html"
+],
+"Kaynak alanı kontrol aracı yüklenemedi.": [
+"app.js",
+"rear-logo.js",
+"rear-photo.js"
+],
+"Kaynak görseller yeniden kontrol ediliyor…": [
+"draft-ui.js"
+],
+"Kaynak kimliğini doğrulama": [
+"rear-preview.js"
+],
+"Kaynağa göre yeniden çizim önerisi: yazı ve sembolleri kontrol edin. Fotoğraf ışıkları ve ekran düğmesi çıkarıldı; kapalı çerçeve bölümü yeniden çizildi. Bu bir baskı onayı değildir.": [
+"app.js"
+],
+"Kayıt onayı alınamadı.": [
+"visitor-requests.js"
+],
+"Kayıt onayı doğrulanamadı.": [
+"visitor-requests.js"
+],
+"Kaç renk baskı olacak?": [
+"persona-ux.js"
+],
+"Kenar saydamlığı ve kenar rengi fotoğraftan tahmin edilir; kaynakta kaybolmuş ayrıntı geri üretilmez.": [
+"rear-logo.js"
+],
+"Kesin fiyat, sipariş öncesinde onayınıza sunulur.": [
+"app.js"
+],
+"Kesin renk bilgisi gönderilmiyor": [
+"visitor-requests.js"
+],
+"Kişisel bilgi içermeyen kullanım ölçümüne izin veriyorum.": [
+"visitor-requests.js"
+],
+"Kişisel kullanım / özel etkinlik": [
+"product-advisor-config.js"
+],
+"Klasik": [
+"index.html",
+"text-design.js",
+"visitor-requests.js"
+],
+"Klişe": [
+"app.js"
+],
+"Klişe (müşteri beyanı:": [
+"app.js"
+],
+"Klişe bedeli": [
+"app.js"
+],
+"Klişe bedeli görseldeki tahmini baskı renklerine göre hesaplanır. Kesin ayrım teknik kontrolde doğrulanır.": [
+"app.js"
+],
+"Klişe bedeli:": [
+"app.js"
+],
+"Klişe bedeli: teknik inceleme sonrası eklenir": [
+"app.js"
+],
+"Klişe hesabında renkli zemin dahil, aynı renk bir kez; beyaz hariç tutulur.": [
+"app.js"
+],
+"Klişe sayısını siz düzelttiniz. Renkli zemin dahil, aynı renk bir kez; beyaz hariç. Kesin baskı ayrımı teknik onay gerektirir.": [
+"print-inks-ui.js"
+],
+"Klişe ve kargo ayrıca hesaplanır.": [
+"customer-focus.js"
+],
+"Klişe · Baskısız ürün": [
+"app.js"
+],
+"Klişe: 0 TL · Baskısız ürün": [
+"app.js"
+],
+"Klişe: Yeni klişe •": [
+"app.js"
+],
+"Kod ve ekran rengi yaklaşık referanstır; fiziksel baskı rengi teknik onay gerektirir.": [
+"index.html"
+],
+"Kodun sonuna C veya U serisini ekleyin (ör. 186 C).": [
+"app.js"
+],
+"Kodunuz tasarım notuna eklenir. Kod bulunduğunda yaklaşık topluluk ekran rengi önerilir; siz uygulamadan görsel değişmez. Resmî Pantone eşlemesi değildir. Baskı rengi teknik ekipçe doğrulanır.": [
+"index.html"
+],
+"Koku": [
+"experience-ui.js"
+],
+"Koku seçimi": [
+"app.js"
+],
+"Koku seçimine geç →": [
+"reference-recovery.js",
+"unprinted-ui.js"
+],
+"Koku seçiminiz hazır; istatistik kaydı sürüyor.": [
+"fragrance-ui.js"
+],
+"Koku seçiminiz korunuyor; istatistiğe kaydedildiği doğrulanamadı.": [
+"fragrance-ui.js"
+],
+"Koku tercihi": [
+"fragrance-ui.js"
+],
+"Koku tercihiniz (isteğe bağlı)": [
+"sample-request.js"
+],
+"Koku tercihiniz anonim olarak kaydedildi.": [
+"fragrance-ui.js"
+],
+"Koku tercihiniz korundu.": [
+"product-ui.js"
+],
+"Koku:": [
+"app.js",
+"contact-help.js",
+"foreign-market.js",
+"fragrance-ui.js",
+"reorder.js",
+"unprinted-ui.js",
+"visitor-requests.js"
+],
+"Kokunuzu seçin, teklif bilgilerine geçin.": [
+"fragrance-ui.js"
+],
+"Kokuyu değiştir": [
+"fragrance-ui.js"
+],
+"Kokuyu tasarım kontrolünden sonra seçersiniz. Ambalaj önizlemesi baskıya hazır dosya değildir.": [
+"persona-ux.js"
+],
+"Koli içi:": [
+"app.js"
+],
+"Koli sayısı": [
+"foreign-market.js",
+"unprinted-ui.js"
+],
+"Koli sayısı 1 veya daha büyük bir tam sayı olmalıdır.": [
+"unprinted-ui.js"
+],
+"Koli sayısı boş bırakılamaz": [
+"unprinted-ui.js"
+],
+"Koli sayısı:": [
+"foreign-market.js"
+],
+"Koli sayısını 1 ile 2.000 arasında bir tam sayı olarak yazın.": [
+"foreign-market.js"
+],
+"Konum ve renk ayarları": [
+"index.html"
+],
+"Kopyalandı.": [
+"reorder.js"
+],
+"Koyu gri": [
+"rear-contrast.js",
+"visibility-guard.js"
+],
+"Krem": [
+"app.js"
+],
+"Kullanacağınız ürünü kontrol edip devam edin.": [
+"app.js"
+],
+"Kullanılacak logo bu mu?": [
+"white-carrier-ui.js"
+],
+"Köşeleri sürükleyerek eğik yüzeyi düzeltebilirsiniz. Logonun çevresinde biraz düz zemin bırakın.": [
+"brand-region-ui.js"
+],
+"Küçük görseldeki harf şekilleri korunarak daha belirgin bir önizleme önerildi. Yazı tipi değiştirilmedi. Noktaları ve ince çizgileri özgün görselle karşılaştırın; bu bir baskı dosyası değildir.": [
+"flexo-design-ui.js"
+],
+"Küçük veya soluk yazılar bulundu; kaynak pikselleri korunarak öneriye eklendi. Özellikle alt yazıları büyüterek karşılaştırın; okunamayan harfler yeniden üretilmez.": [
+"rear-photo.js"
+],
+"Kısa isteğiniz korunur; bu yerel öneriler seçtiğiniz sektörün hazır şekillerini kullanır.": [
+"logo-design.js"
+],
+"Kısaca istediğiniz bir şey var mı?": [
+"logo-design-ui.js"
+],
+"Kısmi bilgilerle iletişim talebi": [
+"visitor-requests.js"
+],
+"Logo / grafik olarak kullan": [
+"app.js"
+],
+"Logo alanı önerildi; görüntüler açıldıktan sonra karşılaştırın. Henüz ambalaja uygulanmadı.": [
+"white-carrier-ui.js"
+],
+"Logo alanını seçmek için sürükleyin": [
+"brand-region-ui.js"
+],
+"Logo açılamadı.": [
+"multi-logo-ui.js"
+],
+"Logo bilgileri geçersiz.": [
+"multi-logo-model.js"
+],
+"Logo boyutu geçersiz.": [
+"multi-logo-model.js"
+],
+"Logo boş veya kaynak kenarında kesilmiş görünüyor.": [
+"rear-logo.js"
+],
+"Logo en fazla 8 MB olmalı.": [
+"rear-preview.js"
+],
+"Logo fotoğraftan ayrıldı. İnce çizgileri ve yazıları kontrol edin; renkler yaklaşık, baskı dosyası değildir.": [
+"app.js"
+],
+"Logo geçmişi geçersiz.": [
+"multi-logo-model.js"
+],
+"Logo görünümü boyutu geçersiz.": [
+"logo-design.js"
+],
+"Logo görünümü boş.": [
+"logo-design-ui.js"
+],
+"Logo görünümü doğrulanamadı. Yeniden deneyin.": [
+"logo-design-ui.js"
+],
+"Logo görünümü hazırlanamadı.": [
+"logo-design-ui.js",
+"logo-design.js"
+],
+"Logo güvenli önizleme alanının dışına taşıyor. Boyutunu veya konumunu düzeltin.": [
+"app.js"
+],
+"Logo için güvenilir iç baskı rengi bulunamadı.": [
+"rear-logo.js"
+],
+"Logo işleniyor. Önceki arka yüz önizlemesi gizlendi.": [
+"rear-preview.js"
+],
+"Logo kaynağı araması tamamlanamadı.": [
+"processing-lifecycle.js"
+],
+"Logo net ayrılamadı. Daha net bir görsel veya logo dosyası seçin.": [
+"experience-ui.js"
+],
+"Logo okunamadı.": [
+"rear-preview.js"
+],
+"Logo olarak": [
+"index.html"
+],
+"Logo rengi": [
+"app.js"
+],
+"Logo rengi seçilen zeminde zor görünebilir. Logo rengi değiştirilmedi.": [
+"rear-logo.js"
+],
+"Logo rengini değiştir": [
+"index.html"
+],
+"Logo sayfasında Tam tasarım alanını kullanabilirsiniz. Ölçülü prova ise yalnız ön yüzü seçin; arka bilgi bandını ve ölçü çizgilerini aktarmayın.": [
+"app.js"
+],
+"Logo tasarımı geri yüklenemiyor.": [
+"draft-ui.js"
+],
+"Logo tasarımı yeniden hazırlanamadı.": [
+"draft-ui.js"
+],
+"Logo taslağı kaynak veya ürün seçimiyle uyuşmuyor.": [
+"draft-store.js"
+],
+"Logo ve marka yazılarının çevresine bir kutu çizin. Kişi adı, telefon, menü ve ambalaj kenarları dışarıda kalsın.": [
+"brand-region-ui.js"
+],
+"Logo ve tüm marka yazıları kaldı mı? Fotoğrafın kendisi ambalaja yerleştirilmez.": [
+"rear-preview.js"
+],
+"Logo ve yazıyı önizleme üzerinde sürükleyebilirsiniz.": [
+"app.js",
+"index.html"
+],
+"Logo ve zemin tonu uygulanmamıştır": [
+"app.js"
+],
+"Logo veya görsel yükle": [
+"welcome-layout.js"
+],
+"Logo ya da uygun bir ürün fotoğrafı ekleyin. Ayrıştırılan logoyu kontrol ederek kullanın; karmaşık fotoğraflar işlenemeyebilir.": [
+"rear-preview.js"
+],
+"Logo yerleşimi": [
+"app.js"
+],
+"Logo yerleştirilemedi. Önceki arka yüz geçerli değildir. Aşağıdan yeniden deneyin veya logoyu kaldırın.": [
+"rear-preview.js"
+],
+"Logo yüklendi.": [
+"app.js",
+"visibility-guard.js"
+],
+"Logo yüklenemedi.": [
+"index.html"
+],
+"Logo zemini ambalajla birleştirildi. Logo ayrıntıları etkilenirse bu seçimi kapatın.": [
+"app.js"
+],
+"Logo zeminini ambalajla birleştir": [
+"index.html"
+],
+"Logo önerisi": [
+"logo-design-ui.js"
+],
+"Logo önerisi açılamadı; başka bir görsel yükleyin.": [
+"white-carrier-ui.js"
+],
+"Logo önizlemesi": [
+"print-inks-ui.js"
+],
+"Logo, hazır grafik veya ürün fotoğrafı · PNG, JPG, SVG, PDF · Daha net logo kaynağı için otomatik arama desteklenir.": [
+"index.html"
+],
+"Logolu / Baskılı": [
+"foreign-market.js",
+"responsive-journey.js",
+"unprinted-ui.js"
+],
+"Logonun kendi renkli alanı korunur; bu alan tüm ambalaj zemini sayılmaz. Ambalaj varsayılan olarak beyazdır.": [
+"app.js"
+],
+"Logonun renkli alanı görselin parçasıdır; ambalaj rengi için ayrı seçim gerekir.": [
+"app.js"
+],
+"Logonuz için önerilen:": [
+"app.js"
+],
+"Logonuz seçili ambalaj zemin rengiyle aynı renkte olduğu için ambalajda görünmüyor. Devam etmeden önce zemin rengini ya da logo rengini değiştirin.": [
+"visibility-guard.js"
+],
+"Logonuz temizleniyor ve netleştiriliyor…": [
+"processing-lifecycle.js"
+],
+"Logonuz özgün renkleriyle korunur": [
+"index.html"
+],
+"Logonuzu ekleyin": [
+"index.html"
+],
+"Logosuz düz renk baskı · 1 klişe": [
+"app.js"
+],
+"Logoyu ayrıca yükle": [
+"app.js"
+],
+"Logoyu kaldır": [
+"index.html",
+"rear-preview.js"
+],
+"Logoyu çevreleyen alanı parmağınızla veya fareyle çizin.": [
+"brand-region-ui.js"
+],
+"Lütfen bir koku seçin.": [
+"reference-recovery.js"
+],
+"Lütfen istediğiniz kokunun adını yazın.": [
+"fragrance-ui.js"
+],
+"Lütfen zemin fiyat varsayımını seçin.": [
+"reference-recovery.js"
+],
+"Marka alanı otomatik olarak ayrılamadı.": [
+"app.js"
+],
+"Marka alanı seçimi": [
+"app.js"
+],
+"Marka alanının düz grafik olduğu doğrulanamadı.": [
+"screenshot-artwork.js"
+],
+"Marka ambalaja yerleştirildi. Harfleri ve yönünü kontrol edip tasarımı onaylayın.": [
+"white-carrier-ui.js"
+],
+"Marka ile ekran araçları arasında ek içerik var.": [
+"screenshot-artwork.js"
+],
+"Marka önizlemesi hazırlanamadı.": [
+"app.js"
+],
+"Marka, yazılar ve renkler doğru mu? İstenmeyen kişi adı veya kart bilgisi varsa onaylamayın; görseli değiştirin.": [
+"app.js"
+],
+"Markalar beyaz ambalaja yerleştirildi. Bu yaklaşık bir fikir önizlemesidir; fotoğraftan kalan küçük izler ve renkler baskı dosyası sayılmaz.": [
+"app.js"
+],
+"Mat görünüm": [
+"index.html"
+],
+"Mat selefon": [
+"film-finish.js"
+],
+"Mağaza / kuyumcu / perakende": [
+"product-advisor-config.js"
+],
+"Merhaba, HijyenLab Tasarım Atölyesi uygulamasında yardım almak istiyorum.": [
+"contact-help.js"
+],
+"Merhaba, baskısız ürün teklifini görüşmek istiyorum.\nBaskısız; klişe uygulanmaz.": [
+"contact-help.js"
+],
+"Merhaba, bu tasarımı görüşmek istiyorum.": [
+"contact-help.js"
+],
+"Merhaba, fiyat teklifi almak istiyorum.": [
+"foreign-market.js"
+],
+"Merhaba, görsel yüklemeden fiyat için yardım istiyorum.\nÜrün:": [
+"contact-help.js"
+],
+"Merhaba, kamu kurumu veya resmî kuruluş adına talebimizi görüşmek istiyorum.": [
+"contact-help.js"
+],
+"Merhaba, tekrar sipariş vermek istiyorum.": [
+"reorder.js"
+],
+"Merhaba, önerilen ürünlerden farklı bir ürün arıyorum. İstediğim ürün:": [
+"contact-help.js"
+],
+"Merhaba, ücretsiz numune talep etmek istiyorum.": [
+"sample-request.js"
+],
+"Merhaba, ürün seçimi konusunda yardım almak istiyorum.": [
+"contact-help.js"
+],
+"Merkezdeki alan temiz logo olarak doğrulanamadı; alanı seçin.": [
+"screenshot-artwork.js"
+],
+"Mesaj taslağı açılamadı. Lütfen yeniden deneyin.": [
+"product-advisor.js"
+],
+"Mesaj taslağı şu anda açılamıyor. Lütfen yeniden deneyin.": [
+"product-advisor.js"
+],
+"Mesajı hazırla": [
+"product-advisor.js"
+],
+"Mesajı önce görüp düzenlersiniz. Adınız, telefonunuz ve görseliniz otomatik eklenmez.": [
+"contact-help.js"
+],
+"Mesajı önce görüp düzenlersiniz. Görsel otomatik gönderilmez; isterseniz JPG’yi indirip WhatsApp’ta kendiniz ekleyebilirsiniz.": [
+"experience-ui.js"
+],
+"Metalik/floresan mürekkepler için ekran eşlemesi sunulmuyor.": [
+"app.js"
+],
+"Mevcut baskı rengi": [
+"print-policy-ui.js"
+],
+"Mevcut baskı renkleri": [
+"print-policy-ui.js"
+],
+"Mevcut baskı renkleri QR için beyaz zeminde yeterince koyu değil. Yeni renk otomatik eklenmedi; teknik kontrol gerekli.": [
+"combined-inks.js"
+],
+"Mevcut baskı renkleri henüz net değil. Arka yazı için bir renk seçin; yeni renk klişe tahminini değiştirebilir.": [
+"print-inks-ui.js"
+],
+"Mevcut baskı renkleri seçili zeminde arka yazı için yeterince okunaklı değil. Yeni renk otomatik eklenmedi; yazı rengini seçin veya zemini kontrol edin.": [
+"combined-inks.js"
+],
+"Mevcut renklerle sponsorun ayrı renk alanları, küçük yazıları ve zemin karşıtlığı birlikte korunamadı.": [
+"rear-preview.js"
+],
+"Mevcut ürünümle devam et": [
+"product-advisor.js"
+],
+"Minimum sipariş": [
+"customer-focus.js"
+],
+"Minimum: beyaz zeminde": [
+"persona-ux.js"
+],
+"Muğla": [
+"app.js",
+"declared-quote.js",
+"unprinted-flow.js"
+],
+"Müşteri / işletme adı": [
+"app.js"
+],
+"Müşteri / işletme adını yazın.": [
+"app.js"
+],
+"Müşteri renk beyanı:": [
+"app.js"
+],
+"Müşteri renk beyanı; görsel kontrolü yapılmamıştır. Sayıyı değiştirmek için tasarım adımına dönün.": [
+"print-inks-ui.js"
+],
+"Müşteri renk beyanına göre ön fiyat · Otomatik renk ölçümü değildir.": [
+"app.js"
+],
+"Müşteri renk beyanına göre ön fiyat; otomatik renk ölçümü veya baskı onayı değildir.": [
+"print-inks-ui.js"
+],
+"Müşteri renk beyanına göre ön teklif · Görsel kontrolü yapılmamıştır.": [
+"app.js"
+],
+"Müşteri renk beyanına göre ön teklif; görsel kontrolü yapılmamıştır.": [
+"unprinted-ui.js"
+],
+"Name": [
+"draft-store.js"
+],
+"Nasıl bir ürün arıyorsunuz? (İsteğe bağlı)": [
+"product-advisor.js"
+],
+"Nasıl istersiniz?": [
+"unprinted-ui.js"
+],
+"Ne iş yapıyorsunuz?": [
+"logo-design-ui.js"
+],
+"Numune ücretsizdir; kargo ücreti alıcıya aittir.": [
+"foreign-market.js"
+],
+"Numunenin gönderileceği açık adresi yazın.": [
+"sample-request.js"
+],
+"OSHIBORI-2026-11-01-r1": [
+"product-catalog.js"
+],
+"Okul / eğitim": [
+"product-advisor-config.js"
+],
+"Onayla ve arka yüze geç →": [
+"app.js",
+"reference-recovery.js",
+"unprinted-ui.js"
+],
+"Onayla ve koku seçimine geç →": [
+"rear-preview.js"
+],
+"Onayladığınız öneri:": [
+"print-inks-ui.js"
+],
+"Onaylanan arka yüz önizlemesi": [
+"journey-motion.js"
+],
+"Onaylanan düz renkli fikir tasarımındaki baskı renkleri; beyaz ambalaj rengi hariç.": [
+"print-inks-ui.js"
+],
+"Onaylanan düz renkli tasarım önerisi · Baskıya hazır dosya değildir.": [
+"app.js"
+],
+"Onaylanan düz renkli tasarım önerisi · Özgün görselin baskı ayrımı değildir.": [
+"app.js"
+],
+"Onaylanan koku tercihi anonim tarayıcı kimliğiyle kaydedilir. İsim, telefon ve görsel gönderilmez.": [
+"fragrance-ui.js"
+],
+"Onaylanan renk önerisine dön": [
+"rear-preview.js"
+],
+"Onaylanan önerinin gerçek renk paleti; ön, arka, ek yazı/logo ve zemin birlikte, aynı renk bir kez, beyaz hariç. Fiziksel klişe ayrımı teknik onay gerektirir.": [
+"combined-inks.js"
+],
+"Onaylı görsel doğrulanamadı; önizleme uygulanmadı.": [
+"processing-lifecycle.js"
+],
+"Onaylı tasarım yüklenemedi. Aynı dosyayı yeniden yükleyin.": [
+"processing-lifecycle.js"
+],
+"Onayınızı bekleyen yeni düz renkli tasarım önerisi; özgün görselin baskı ayrımı değildir.": [
+"print-inks-ui.js"
+],
+"Orijinal görsel": [
+"index.html"
+],
+"Orijinal kaynak görsel": [
+"index.html"
+],
+"Orijinal logo zemini geri getirildi.": [
+"app.js"
+],
+"Orijinal referans": [
+"index.html"
+],
+"Orijinal renkler korunur. Tek renkli SVG üzerinde isterseniz paletten yeni bir renk seçebilirsiniz.": [
+"app.js"
+],
+"Orijinal renkleri koru": [
+"index.html"
+],
+"Ortak renkli sponsor önerisini doğrulama": [
+"rear-preview.js"
+],
+"Ortala": [
+"index.html"
+],
+"Oshibori": [
+"oshibori-spec.js"
+],
+"Oshibori Pamuk Havlu": [
+"sample-request.js"
+],
+"Oshibori için teslim tarihi sipariş aşamasında teyit edilir.": [
+"welcome-layout.js"
+],
+"Oshibori · 22,5 × 24,5 cm Pamuk Havlu": [
+"product-catalog.js"
+],
+"Oshibori · Açılmış havlu:": [
+"persona-ux.js"
+],
+"Otomatik": [
+"visitor-requests.js"
+],
+"Otomatik fiyat için toplam 1, 2 veya 3 baskı rengini seçin. 4+ veya emin olmadığınız renkler için bizimle görüşün.": [
+"declared-quote.js"
+],
+"Otomatik fotoğraf ayrıştırma denemesi. Ana marka ve işletme bilgileri, seçilen ürün üzerinde fikir vermek için gösterilir. Küçük çevre yazıları bu yorumun dışında bırakılır; özgün fotoğraf korunur. Baskıya hazırlık çalışması değildir.": [
+"experimental-packet-ui.js"
+],
+"Otomatik gösterim durduruldu.": [
+"opening-examples.js"
+],
+"Otomatik seçim markanın tamamını kapsamıyor. Özgün görsel korundu; eksik tasarım onaylanamaz.": [
+"app.js"
+],
+"Otomatik tahmin:": [
+"print-inks-ui.js"
+],
+"Otomatik yorum kesin değildir. Aynı dosyayı farklı biçimde açabilirsiniz.": [
+"index.html"
+],
+"PDF sayfa": [
+"app.js"
+],
+"PDF sayfaları cihazınızda hazırlanıyor…": [
+"app.js"
+],
+"PDF sayfaları yerel olarak gösterilir. Bir sayfa seçin.": [
+"app.js"
+],
+"PDF sayfası açılamadı. Başka bir sayfa veya dosya seçin.": [
+"experience-ui.js"
+],
+"PDF sayfası açılamadı:": [
+"app.js"
+],
+"PDF sayfası seçimi": [
+"app.js"
+],
+"PNG, JPG, SVG, PDF, WebP, GIF ve BMP; AVIF tarayıcı desteğine bağlıdır. Hareketli görsellerde ilk kare kullanılır. HEIC, TIFF, PSD, AI ve CDR için PNG/JPG/PDF dışa aktarımı gerekir. En fazla 8 MB.": [
+"app.js"
+],
+"Paletten veya renk seçiciden ambalaj renginizi seçin.": [
+"app.js"
+],
+"Pantone": [
+"customer-focus.js"
+],
+"Pantone kodu / baskı renk referansı (isteğe bağlı)": [
+"customer-focus.js"
+],
+"Pantone kodunuz var mı?": [
+"index.html"
+],
+"Pantone zemin kodu girildiğinde renkli zemin fiyatı baz alınır; kodun renk eşlemesi ve teknik uygunluğu ayrıca kontrol edilir.": [
+"index.html"
+],
+"Parlak görünüm": [
+"index.html"
+],
+"Parlak selefon": [
+"film-finish.js"
+],
+"Provadan alınan marka alanı": [
+"app.js"
+],
+"Provanızdaki marka ambalaja yerleştirildi. Görünümü kontrol edip onaylayın.": [
+"app.js"
+],
+"QR baskı durumu geçersiz.": [
+"combined-inks.js"
+],
+"QR bağlantısı": [
+"rear-preview.js"
+],
+"QR bağlantısı bu önizleme alanı için çok uzun. Daha kısa bir bağlantı kullanın.": [
+"rear-layout.js"
+],
+"QR bağlantısı çok uzun. Daha kısa bir bağlantı kullanın.": [
+"qr-preview.js"
+],
+"QR bağlantısı:": [
+"visitor-requests.js"
+],
+"QR bağlantısını yazın.": [
+"qr-preview.js"
+],
+"QR bu alana okunabilir büyüklükte sığmıyor. Bağlantıyı kısaltın.": [
+"qr-preview.js"
+],
+"QR için boşluksuz, en fazla 512 karakterlik bir bağlantı yazın.": [
+"qr-preview.js"
+],
+"QR için mevcut baskı renkleri doğrulanamadı.": [
+"combined-inks.js"
+],
+"QR için mevcut baskı renklerinden okunabilir bir renk belirlenemedi. Tasarım rengini kontrol edin veya QR seçimini kaldırın.": [
+"rear-preview.js"
+],
+"QR için mevcut tasarımda uygun bir baskı rengi bulunmuyor. Yeni renk otomatik eklenmedi.": [
+"combined-inks.js"
+],
+"QR için yalnız http veya https bağlantısı kullanın; kullanıcı adı/şifre eklemeyin.": [
+"qr-preview.js"
+],
+"QR kod ekle": [
+"rear-preview.js"
+],
+"QR kod için menü veya bağlantı adresini yazın.": [
+"rear-preview.js"
+],
+"QR kod verisi geçerli değil. Bağlantıyı yeniden kontrol edin.": [
+"rear-layout.js"
+],
+"QR mevcut en koyu baskı rengini kullanır; ekran kontrastı fiziksel baskı okunabilirliği garantisi değildir.": [
+"combined-inks.js"
+],
+"QR oluşturucu yüklenemedi. Sayfayı yenileyin.": [
+"qr-preview.js"
+],
+"QR rengi beyaz üzerinde yeterince okunaklı değil. Mevcut koyu baskı rengini seçin.": [
+"qr-preview.js",
+"rear-layout.js"
+],
+"QR renk belirlenemedi. Mevcut baskı renklerinden koyu bir renk seçin.": [
+"qr-preview.js",
+"rear-layout.js"
+],
+"QR ve sponsor logosu (isteğe bağlı)": [
+"customer-focus.js"
+],
+"QR önizleme verisi geçersiz.": [
+"qr-preview.js"
+],
+"QR, tasarımdaki mevcut renklerin en koyusuyla oluşturulur; ayrı siyah renk eklenmez. Baskıdan önce boyut ve telefonla okunurluk kontrol edilir.": [
+"rear-preview.js"
+],
+"RENK BEYANINA GÖRE ÖN TEKLİF": [
+"app.js"
+],
+"RTD-23A": [
+"heater-offer.js"
+],
+"Referans açılamadı. Görseli yeniden seçin.": [
+"reference-recovery.js"
+],
+"Referansa dayalı ön fiyat · Tasarım oluşturulmadı": [
+"reference-recovery.js"
+],
+"Rengi ben seçeyim": [
+"index.html"
+],
+"Rengi değiştir": [
+"app.js"
+],
+"Renk": [
+"print-policy-ui.js"
+],
+"Renk alanları çakıştı. Başka bir görünüm seçin.": [
+"logo-design.js"
+],
+"Renk ayrımı belirsiz — toplama dahil değil": [
+"app.js"
+],
+"Renk ayrımı bu görselde güvenilir değil; teknik kontrol gerekli.": [
+"print-inks.js"
+],
+"Renk tercihiniz var mı?": [
+"logo-design-ui.js"
+],
+"Renk uyarlaması öncesindeki görsel": [
+"flexo-design-ui.js"
+],
+"Renkleri ve ismi kontrol edin.": [
+"logo-design-ui.js"
+],
+"Renkli": [
+"app.js",
+"contact-help.js",
+"persona-ux.js"
+],
+"Renkli / Pantone zemin seçildi.": [
+"customer-focus.js"
+],
+"Renkli / bölgesel renkli": [
+"index.html"
+],
+"Renkli ayrıntı kaybı var; bu çıktı kullanılamaz.": [
+"brand-region.js"
+],
+"Renkli baskının üzerine ince, şeffaf bir film kaplanır. Bu kaplamaya selefon denir.": [
+"index.html"
+],
+"Renkli zemin": [
+"app.js"
+],
+"Renkli zemin dahil, aynı renk bir kez; beyaz hariç. Kesin baskı ayrımı teknik onay gerektirir.": [
+"print-inks-ui.js"
+],
+"Renkli zemin en az bir baskı rengi içerir; klişe sayısı sıfır olamaz.": [
+"app.js"
+],
+"Rulo biçiminde sunulur; açılmış havlu ölçüsü 25 × 30 cm, koli içeriği 400 adettir.": [
+"product-advisor-config.js"
+],
+"Rulo biçiminde sunulur; koli içeriği 400 adettir.": [
+"product-advisor-config.js"
+],
+"Rulo biçiminde sunulur; koli içeriği 500 adettir.": [
+"product-advisor-config.js"
+],
+"Rulo havlu": [
+"persona-ux.js"
+],
+"Rulo yerine katlı biçimde sunulur; koli içeriği 625 adettir.": [
+"product-advisor-config.js"
+],
+"SPA / bakım merkezi": [
+"product-advisor-config.js"
+],
+"SVG belge tanımları desteklenmiyor.": [
+"app.js"
+],
+"SVG etkin içerik veya desteklenmeyen öğe içeriyor. PNG olarak yükleyin.": [
+"app.js"
+],
+"SVG harici bağlantı veya desteklenmeyen özellik içeriyor. PNG olarak yükleyin.": [
+"app.js"
+],
+"SVG, mevcut düz renkli piksellerin sınırlarını korur. Yeni ayrıntı üretmez; baskı onayı değildir.": [
+"processing-lifecycle.js"
+],
+"Sabit ürün kokusu tercih istatistiğine kaydedilmez.": [
+"fragrance-ui.js"
+],
+"Sade": [
+"index.html",
+"text-design.js",
+"visitor-requests.js"
+],
+"Sadece yazı yaz": [
+"text-design-ui.js"
+],
+"Saklama bilgisi": [
+"draft-ui.js"
+],
+"Saklama seçeneğini göster": [
+"persona-ux.js"
+],
+"Sayfa": [
+"app.js"
+],
+"Sağ (%)": [
+"rear-preview.js"
+],
+"Sağa hizala": [
+"index.html"
+],
+"Selefonun üretim uygunluğu ve varsa fiyat farkı siparişte teyit edilir.": [
+"app.js"
+],
+"Seçenek": [
+"product-advisor-config.js",
+"product-advisor.js"
+],
+"Seçilen alan geçerli değil veya 4 milyon piksel sınırını aşıyor.": [
+"rear-preview.js"
+],
+"Seçilen alanın boyutu uygun değil; en fazla 4 milyon piksel olmalı.": [
+"rear-photo.js"
+],
+"Seçilen alanın tüm baskısı güvenle ayrılamadı. Harfleri kesmeden, çevresinde boşluk kalacak şekilde alanı düzeltin.": [
+"rear-photo.js"
+],
+"Seçilen fotoğraf bölgesi çok büyük.": [
+"rear-photo.js"
+],
+"Seçilen fotoğraf bölgesi çok büyük. Daha yakın veya daha küçük bir görsel yükleyin.": [
+"rear-photo.js"
+],
+"Seçilen görünür tasarım": [
+"index.html"
+],
+"Seçilen kaynak alanı": [
+"brand-region-ui.js"
+],
+"Seçilen marka alanı (önizleme)": [
+"brand-region-ui.js"
+],
+"Seçilen tam marka grubunu ayrıştırma": [
+"rear-preview.js"
+],
+"Seçilen ön yüz": [
+"index.html"
+],
+"Seçilen ürün üzerinde deneysel yorum": [
+"experimental-packet-ui.js"
+],
+"Seçilen ürünün ambalaj görseli yüklenemedi. Ürünü yeniden seçip deneyin.": [
+"product-ui.js"
+],
+"Seçili ambalaj renginin güncel önizlemesi": [
+"journey-motion.js"
+],
+"Seçili renk": [
+"app.js",
+"print-policy-ui.js"
+],
+"Seçili renkler bu zeminde yeterince okunmuyor.": [
+"logo-design-ui.js"
+],
+"Seçili zeminde logo zor okunabilir.": [
+"app.js"
+],
+"Seçili ürün": [
+"responsive-journey.js"
+],
+"Seçili ürün ve baskı tercihi": [
+"responsive-journey.js"
+],
+"Seçim değişti. Önizlemeyi yeniden kontrol edin.": [
+"brand-region-ui.js"
+],
+"Seçim kenarlarında yeterli zemin bulunamadı.": [
+"brand-region.js"
+],
+"Seçimi iptal et": [
+"rear-preview.js"
+],
+"Seçimin çevresi tek renk değil. Yalnız logo ve marka yazılarını, çevresinde boşluk kalacak şekilde seçin.": [
+"brand-region.js"
+],
+"Seçiminize göre ön fiyat · Müşteri renk beyanı; otomatik ölçüm değildir.": [
+"app.js"
+],
+"Seçiminize göre ön fiyat:": [
+"print-inks-ui.js"
+],
+"Seçimler, görseller, iletişim ve teklif için yazdığınız bilgiler · yalnız bu cihaz ve tarayıcıda, 7 gün.": [
+"draft-ui.js"
+],
+"Seçimleriniz ve teklif bilgileriniz geri yüklendi.": [
+"draft-ui.js"
+],
+"Seçin": [
+"app.js",
+"product-advisor.js"
+],
+"Seçtiğim adet:": [
+"contact-help.js"
+],
+"Seçtiğim alanı ayrıştır": [
+"rear-preview.js"
+],
+"Seçtiğim koku": [
+"contact-help.js"
+],
+"Seçtiğim logoyu göster": [
+"brand-region-ui.js"
+],
+"Seçtiğiniz": [
+"product-ui.js"
+],
+"Seçtiğiniz alandaki zemin ayrılıyor…": [
+"brand-region-ui.js"
+],
+"Seçtiğiniz alanı ayrıştırıp tüm marka ayrıntılarını kontrol edin.": [
+"rear-preview.js"
+],
+"Seçtiğiniz alanın tamamı işlendi. Küçük yazılar ve ince çizgiler dahil tüm baskıyı kaynakla karşılaştırın.": [
+"rear-photo.js"
+],
+"Seçtiğiniz kaynak": [
+"brand-region-ui.js"
+],
+"Seçtiğiniz logo ambalajda. Tüm marka ayrıntılarını kontrol edin; seçilen alanın zemini tüm ambalaja yayılmadı.": [
+"brand-region-ui.js"
+],
+"Seçtiğiniz sponsor görseli": [
+"rear-preview.js"
+],
+"Sipariş kodu:": [
+"contact-help.js",
+"reorder.js"
+],
+"Siyah": [
+"app.js",
+"logo-design.js"
+],
+"Siz önerin": [
+"logo-design-ui.js",
+"logo-design.js"
+],
+"Size ulaşacak kişinin adını yazın.": [
+"visitor-requests.js"
+],
+"Size uygun görünümü seçin.": [
+"text-design-ui.js"
+],
+"Size özel ambalaj": [
+"index.html",
+"reference-recovery.js"
+],
+"Sol (%)": [
+"rear-preview.js"
+],
+"Sola hizala": [
+"index.html"
+],
+"Son düzenleme geri alındı.": [
+"app.js"
+],
+"Son kaydedilen taslak bu cihazda hazır. Ani kapanmada bu noktadan devam edilir.": [
+"draft-ui.js"
+],
+"Son tasarım önizlemesi": [
+"index.html"
+],
+"Sonraki örnek": [
+"opening-examples.js"
+],
+"Sponsor fotoğrafının baskı rengi ayrımı teknik inceleme gerektiriyor.": [
+"combined-inks.js"
+],
+"Sponsor görseli seç": [
+"rear-preview.js"
+],
+"Sponsor için ön yüz, yazılar ve zeminle ortak en fazla üç renkten oluşan bir fikir önerisi hazırlandı. Özgün görsel değişmedi. Küçük yazıları ve tüm marka ayrıntılarını karşılaştırıp onaylayın.": [
+"rear-preview.js"
+],
+"Sponsor logo önerisi": [
+"rear-preview.js"
+],
+"Sponsor logosu ayrıştırılıyor; lütfen bekleyin.": [
+"rear-preview.js"
+],
+"Sponsor logosu ekle": [
+"rear-preview.js"
+],
+"Sponsor logosu yüklenemedi.": [
+"rear-layout.js"
+],
+"Sponsor logosunu PNG, JPG, WebP veya SVG olarak yükleyin.": [
+"rear-preview.js"
+],
+"Sponsor logosunun renk örnekleri eksik veya geçersiz.": [
+"combined-inks.js"
+],
+"Sponsor logosunun çok renkli veya tonlu ayrımı henüz doğrulanmadı.": [
+"combined-inks.js"
+],
+"Sponsorun dolu dikdörtgen alanı logo ile fotoğraf/taşıyıcı olarak güvenle ayrılamadı.": [
+"rear-preview.js"
+],
+"Sponsorun fotoğraf dokusu veya bulanıklığı küçük ayrıntıları koruyan renk önerisini engelliyor.": [
+"rear-preview.js"
+],
+"Sponsorun iç saydamlık geçişleri güvenle düz renge çevrilemedi.": [
+"rear-preview.js"
+],
+"Sponsorun kaynak kimliği doğrulanamadı.": [
+"rear-preview.js"
+],
+"Sponsorun renk dokusu düz logo renklerinden güvenle ayrılamadı.": [
+"rear-preview.js"
+],
+"Sponsorun tüm marka ayrıntıları mevcut renklerle güvenle korunamadı.": [
+"rear-preview.js"
+],
+"TASARIM + ÖN TEKLİF": [
+"app.js"
+],
+"TASARIM ÖRNEKLERİ": [
+"opening-examples.js"
+],
+"TCMB döviz satış kuru alınıyor…": [
+"oshibori-fx-ui.js"
+],
+"TCMB kuru alınamadı. Fiyat oluşturulmadı; yeniden deneyin.": [
+"oshibori-fx.js"
+],
+"TCMB kurunu yeniden dene": [
+"oshibori-fx-ui.js"
+],
+"TL (KDV hariç).": [
+"customer-focus.js"
+],
+"TL · Kur tarihi:": [
+"oshibori-fx.js"
+],
+"Tabela yazısı yerleştirildi. Yazının tamamını ve önerilen zemini kontrol edin.": [
+"processing-lifecycle.js"
+],
+"Tabela önizlemesi hazırlanamadı.": [
+"processing-lifecycle.js"
+],
+"Tahmini baskı rengi sayısı (isterseniz düzeltin)": [
+"index.html",
+"reference-recovery.js"
+],
+"Tahmini klişe (": [
+"app.js"
+],
+"Tahmini teslim: 25 takvim günü. Başlangıç tarihi siparişte teyit edilir.": [
+"app.js"
+],
+"Talebimi HijyenLab’a ilet": [
+"visitor-requests.js"
+],
+"Talebimi gönder": [
+"visitor-requests.js"
+],
+"Talebiniz gönderilemedi. Lütfen yeniden deneyin veya WhatsApp ile bize yazın.": [
+"foreign-market.js"
+],
+"Talebiniz gönderiliyor…": [
+"foreign-market.js"
+],
+"Talebiniz kaydedildi. Talep numarası:": [
+"visitor-requests.js"
+],
+"Talebinizi kontrol edin": [
+"visitor-requests.js"
+],
+"Talebinizin kaydedildiği doğrulanamadı. Aynı bilgilerle yeniden deneyebilirsiniz.": [
+"visitor-requests.js"
+],
+"Talep formu şu anda kullanılamıyor. Lütfen WhatsApp ile bize yazın.": [
+"foreign-market.js"
+],
+"Talep hazırlanamadı. Lütfen WhatsApp ile bize yazın.": [
+"foreign-market.js"
+],
+"Talep türü:": [
+"visitor-requests.js"
+],
+"Tam marka alanını seçmek için sürükleyin": [
+"rear-preview.js"
+],
+"Tam talep için ürün ve teklif adımlarını tamamlayın.": [
+"visitor-requests.js"
+],
+"Tam tasarım alanı": [
+"app.js"
+],
+"Tamam": [
+"app.js"
+],
+"Tanı PNG indir": [
+"white-carrier-ui.js"
+],
+"Tanı verisini indir": [
+"white-carrier-ui.js"
+],
+"Tasarladığınız temsili ambalaj": [
+"index.html"
+],
+"Tasarım": [
+"experience-ui.js"
+],
+"Tasarım Atölyesi en fazla 12 sayfalık PDF açar. İlgili sayfayı ayrı PDF olarak yükleyin.": [
+"app.js"
+],
+"Tasarım Atölyesi için JavaScript etkin olmalıdır.": [
+"index.html"
+],
+"Tasarım alanı kullanılamıyor.": [
+"logo-design.js"
+],
+"Tasarım bilgileri:": [
+"visitor-requests.js"
+],
+"Tasarım bilgisi geçersiz.": [
+"logo-design.js"
+],
+"Tasarım değişmiş olabilir. Teklif önizlemesini yeniden oluşturun.": [
+"experience-ui.js"
+],
+"Tasarım seçeneği hazırlanıyor": [
+"product-advisor.js"
+],
+"Tasarım ve koku seçiminiz hazır.": [
+"customer-theme.js"
+],
+"Tasarım ve teklif önizlemesi": [
+"index.html",
+"reference-recovery.js"
+],
+"Tasarım önizlemenizi onayladınız.": [
+"customer-theme.js"
+],
+"Tasarım örneği": [
+"opening-examples.js"
+],
+"Tasarımım": [
+"contact-help.js"
+],
+"Tasarımımın baskı renkleri üç renk sınırı içinde doğrulanamadı. Uygun baskı seçeneklerini görüşmek istiyorum.": [
+"contact-help.js"
+],
+"Tasarımını gör": [
+"index.html"
+],
+"Tasarımınız bitmemiş olabilir. Bilinen bilgilerle size ulaşmamızı isteyebilirsiniz.": [
+"visitor-requests.js"
+],
+"Tasarımınız ve adet bilgisi": [
+"index.html"
+],
+"Tasarımınızı görüşmek için bilgilerinizi iletin.": [
+"visitor-requests.js"
+],
+"Taslak adedi geçersiz.": [
+"draft-store.js"
+],
+"Taslak adet girişi geçersiz.": [
+"draft-store.js"
+],
+"Taslak alanları geçersiz.": [
+"draft-store.js"
+],
+"Taslak alanları çok büyük.": [
+"draft-store.js"
+],
+"Taslak arka logo tonu geçersiz.": [
+"draft-store.js"
+],
+"Taslak baskı seçimi geçersiz.": [
+"draft-store.js"
+],
+"Taslak bu cihazda kaydedilemedi. Açık sayfadaki çalışmanız duruyor; sayfayı kapatırsanız korunmayabilir.": [
+"draft-ui.js"
+],
+"Taslak cihaz zamanıyla uyuşmuyor.": [
+"draft-store.js"
+],
+"Taslak devam alanları geçersiz.": [
+"draft-store.js"
+],
+"Taslak dosya adı geçersiz.": [
+"draft-store.js"
+],
+"Taslak görseli desteklenmiyor veya çok büyük.": [
+"draft-store.js"
+],
+"Taslak hazırlanamadı; son değişiklikler kaydedilmedi.": [
+"draft-ui.js"
+],
+"Taslak kaydı doğrulanamadı.": [
+"draft-store.js"
+],
+"Taslak kokusu geçersiz.": [
+"draft-store.js"
+],
+"Taslak logo kaynağı geçersiz.": [
+"draft-store.js"
+],
+"Taslak logo tasarımı geçersiz.": [
+"draft-store.js"
+],
+"Taslak metni sınırı aşıldı.": [
+"draft-store.js"
+],
+"Taslak rengi geçersiz.": [
+"draft-store.js"
+],
+"Taslak renk beyanı akışı geçersiz.": [
+"draft-store.js"
+],
+"Taslak renk beyanı geçersiz.": [
+"draft-store.js"
+],
+"Taslak saklama açık · Bu cihazda": [
+"welcome-layout.js"
+],
+"Taslak saklama açık. Değişiklikler yalnız bu cihazda kaydedilir.": [
+"draft-ui.js"
+],
+"Taslak saklama kapalı. Sayfadan ayrılırsanız yeni bilgiler korunmaz.": [
+"draft-ui.js"
+],
+"Taslak saklama süresi geçersiz.": [
+"draft-store.js"
+],
+"Taslak saklama ve devam etme": [
+"welcome-layout.js"
+],
+"Taslak sayısal alanı geçersiz.": [
+"draft-store.js"
+],
+"Taslak seçimi geçersiz.": [
+"draft-store.js"
+],
+"Taslak sürümü veya ürünü desteklenmiyor.": [
+"draft-store.js"
+],
+"Taslak toplam boyut sınırını aşıyor.": [
+"draft-store.js"
+],
+"Taslak yazı kaynağı geçersiz.": [
+"draft-store.js"
+],
+"Taslak yazı tasarımı geçersiz.": [
+"draft-store.js"
+],
+"Taslak yazı tipi geçersiz.": [
+"draft-store.js"
+],
+"Taslak zemin niyeti geçersiz.": [
+"draft-store.js"
+],
+"Taslağı sil": [
+"draft-ui.js"
+],
+"Taslağı yeniden aç ve kontrol et": [
+"draft-ui.js"
+],
+"Taslağın silindiği doğrulanamadı.": [
+"draft-store.js"
+],
+"Taslağın tamamı geri yüklenemedi. Kaynakları yeniden seçebilir veya tekrar deneyebilirsiniz. Eski teklif/onay kullanılmadı.": [
+"draft-ui.js"
+],
+"Taslağınıza kaldığınız yerden devam edebilirsiniz.": [
+"draft-ui.js"
+],
+"Tek renk iddiası ön yüz renkleriyle uyuşmuyor.": [
+"combined-inks.js"
+],
+"Tek sayfalık ön teklif JPG görseli": [
+"index.html"
+],
+"Teklif": [
+"experience-ui.js"
+],
+"Teklif aşamasında işletme adı, ilgili kişi ve telefon gerekir.": [
+"persona-ux.js"
+],
+"Teklif değişti. Önizlemeyi yeniden oluşturun.": [
+"app.js"
+],
+"Teklif görsel yerleşimi geçerli değil.": [
+"quote-layout.js"
+],
+"Teklif görseli hazırlanamadı. Lütfen yeniden deneyin.": [
+"app.js"
+],
+"Teklif görseli oluşturulamadı. Yeniden deneyebilirsiniz.": [
+"app.js"
+],
+"Teklif görselini indir (JPG)": [
+"index.html"
+],
+"Teklif görselini yeniden oluştur": [
+"app.js"
+],
+"Teklif görselinin piksel verisi geçerli değil.": [
+"quote-layout.js"
+],
+"Teklif görselinin saydamlık verisi geçerli değil.": [
+"quote-layout.js"
+],
+"Teklif görselleri bu alana yerleştirilemiyor.": [
+"quote-layout.js"
+],
+"Teklif görselleri yüklenemedi. Lütfen yeniden deneyin.": [
+"app.js"
+],
+"Teklif görsellerine ayrılan alan yetersiz.": [
+"quote-layout.js"
+],
+"Teklif güncel kurallarla yeniden hesaplanır.": [
+"draft-ui.js"
+],
+"Teklif isteğimi gönder": [
+"foreign-market.js"
+],
+"Teklif için görünür ambalaj bulunamadı.": [
+"quote-layout.js"
+],
+"Teklif ön ve arka yüz ölçüleri geçerli değil.": [
+"quote-layout.js"
+],
+"Teklif önizlemeniz hazır.": [
+"customer-theme.js"
+],
+"Teklif önizlemeniz hazır. İsterseniz JPG olarak indirebilirsiniz.": [
+"app.js"
+],
+"Teklif önizlemeniz hazırlanıyor… Gönderim yapılmadı.": [
+"app.js"
+],
+"Teklif önizlemeniz. İsterseniz aşağıdaki düğmeyle indirebilir veya görsele basılı tutarak kaydedebilirsiniz.": [
+"app.js"
+],
+"Teklif önizlemesi": [
+"app.js"
+],
+"Teklif önizlemesi henüz oluşturulmadı. Gönderim yapılmadı.": [
+"app.js"
+],
+"Teklif önizlemesi için görüşme": [
+"visitor-requests.js"
+],
+"Teklif önizlemesini oluştur →": [
+"index.html"
+],
+"Teklif, belirttiğiniz renk sayısına göre hazırlanır; görsel kontrolü yapılmış sayılmaz.": [
+"persona-ux.js"
+],
+"Teklifi gör": [
+"app.js"
+],
+"Teklifiniz hazırlanıyor…": [
+"app.js"
+],
+"Teklifinizi kimin adına hazırlayalım?": [
+"app.js"
+],
+"Teknik alan düzenleyici": [
+"brand-region-ui.js"
+],
+"Teknik ayrıntı": [
+"flexo-design-ui.js"
+],
+"Teknik inceleme sonrası eklenir; bu ara toplam klişeyi içermez, kesin toplam veya peşinat değildir": [
+"app.js"
+],
+"Teknik incelemede": [
+"index.html"
+],
+"Teknik incelemede belirlenecek": [
+"index.html"
+],
+"Tekrar sipariş bağlantısı": [
+"reorder.js"
+],
+"Tekrar sipariş kodunuz": [
+"reorder.js"
+],
+"Tekrar sipariş ·": [
+"reorder.js"
+],
+"Telefon": [
+"app.js",
+"sample-request.js"
+],
+"Telefon / WhatsApp (isteğe bağlı)": [
+"foreign-market.js"
+],
+"Telefon arayüzü görselden güvenle ayrılamadı.": [
+"source-context.js"
+],
+"Telefon ekranı araçları dışarıda bırakıldı; logoyu ve tüm yazıları kontrol edin.": [
+"screenshot-artwork.js"
+],
+"Telefon ekranı kontrolleri ayrılarak marka alanı önerildi. Logo, çerçeve ve tüm marka yazıları korunmuş mu kontrol edin. Kesilmiş veya eksik parçalar tamamlanmaz; eksikse tasarımı onaylamayın.": [
+"brand-region-ui.js"
+],
+"Telefon ekranı marka değildir; marka alanı ayrılmadan tasarıma uygulanamaz.": [
+"source-context.js"
+],
+"Telefon:": [
+"sample-request.js",
+"visitor-requests.js"
+],
+"Telefonla ara": [
+"contact-help.js",
+"print-inks-ui.js"
+],
+"Telefonun ekran kontrolleri ayrıldı. Logo, çerçeve ve tüm marka yazılarının kaldığını kontrol edip onaylayın.": [
+"app.js"
+],
+"Tercih güncel kayıt olarak onaylanmadı.": [
+"fragrance-ui.js"
+],
+"Tercih kayıt sürümü oluşturulamadı.": [
+"fragrance-ui.js"
+],
+"Tercih servisine ulaşılamadı.": [
+"fragrance-ui.js"
+],
+"Tercih yüzdeleri tutarlı değil.": [
+"fragrance.js"
+],
+"Tercihimi onayla ve fiyatı gör": [
+"fragrance-ui.js"
+],
+"Teslim süresi 25 takvim günü (başlangıç ve teslim tarihi teyit edilir); onay/faturalama sonrası %50, kalan %50 üretim bitiminde ve sevkten önce. Bu ekran sipariş veya ödeme almaz. Tüm tutarlar kesin teklif öncesi doğrulanır.": [
+"index.html"
+],
+"Teslim süresi: sipariş aşamasında teyit edilir.": [
+"app.js"
+],
+"Teslim süresi: sipariş onayından itibaren 25 takvim günü; teslim tarihi teyit edilir.": [
+"app.js"
+],
+"Teslim tarihi sipariş aşamasında teyit edilir.": [
+"app.js"
+],
+"Teslim: havlu siparişinizle birlikte, tamamı aynı sevkiyatta gönderilir.": [
+"heater-offer.js"
+],
+"Teslimat ili": [
+"index.html"
+],
+"Teslimat:": [
+"visitor-requests.js"
+],
+"Teşekkürler. Talebiniz alındı; fiyat teklifinizi kısa sürede iletiyoruz.": [
+"foreign-market.js"
+],
+"Toplam (KDV hariç)": [
+"app.js"
+],
+"Toplam baskı rengi (beyanım):": [
+"contact-help.js"
+],
+"Turizm / ulaşım": [
+"product-advisor-config.js"
+],
+"Turkuaz kutu seçilen ana marka ve işletme grubunu gösterir; dışarıdaki küçük çevre yazıları yoruma alınmadı.": [
+"flexo-design-ui.js"
+],
+"Turkuaz kutudaki ana satır grubu büyütülerek yerleştirildi. Dışarıdaki küçük çevre yazıları gösterime alınmadı; otomatik gruplama üretici yazısını anlamsal olarak tanımaz.": [
+"experimental-packet-ui.js"
+],
+"Turuncu kutular belirsiz veya dışarıda bırakılan bölgeleri gösterir": [
+"experimental-packet-ui.js"
+],
+"Tüm fikirleri gördünüz": [
+"logo-design-ui.js"
+],
+"Tüm harfler, semboller ve renkli ayrıntılar duruyor mu? Eksik parçalar tamamlanmaz. Seçilen alanın kendi renkli zemini logo içinde korunur; masa, kumaş veya görsel zemini tüm ambalaja yayılmaz. Ambalaj varsayılan olarak beyazdır. Bu raster önizlemedir, vektör veya baskı dosyası değildir.": [
+"brand-region-ui.js"
+],
+"Türkiye": [
+"oshibori-spec.js"
+],
+"Tıbbi işlem dışında müşteriye sunulan rulo havlu; koli içeriği 400 adettir.": [
+"product-advisor-config.js"
+],
+"U serisi bu referans kümesinde desteklenmiyor. C karşılığı varsayılmadı.": [
+"app.js"
+],
+"Uygulama: V37": [
+"rear-preview.js"
+],
+"Uygulamaya dönmek için bu sekmeyi açık tutun. Sayfa yenilenirse taslağınız kaybolabilir.": [
+"contact-help.js"
+],
+"Vazgeç": [
+"app.js",
+"contact-help.js",
+"text-design-ui.js",
+"visitor-requests.js"
+],
+"Verilerinizin nasıl işlendiğini": [
+"visitor-requests.js"
+],
+"Web": [
+"app.js"
+],
+"Web sitesi": [
+"rear-preview.js"
+],
+"Web sitesini kullan": [
+"rear-preview.js"
+],
+"WebP dosyası eksik.": [
+"upload-format.js"
+],
+"WhatsApp ile gönder": [
+"sample-request.js"
+],
+"WhatsApp ile sor": [
+"foreign-market.js"
+],
+"WhatsApp ile tekrar sipariş ver": [
+"reorder.js"
+],
+"WhatsApp mesajınız": [
+"contact-help.js"
+],
+"WhatsApp yardım mesajını hazırla": [
+"contact-help.js"
+],
+"WhatsApp’a geç (yeni sekme veya uygulama)": [
+"contact-help.js"
+],
+"WhatsApp’a geç ↗": [
+"contact-help.js"
+],
+"WhatsApp’tan görüşelim": [
+"print-inks-ui.js"
+],
+"WhatsApp’tan sor": [
+"contact-help.js",
+"product-advisor.js"
+],
+"Yaklaşık Pantone adayları": [
+"index.html"
+],
+"Yaklaşık baskı rengi sayısı; teknik kontrolde kesinleşir.": [
+"print-inks.js"
+],
+"Yaklaşık renk referansları yüklenemedi.": [
+"app.js"
+],
+"Yalnız arka logoyu": [
+"rear-preview.js"
+],
+"Yalnız ayrıca eklediğiniz yazıyı sürükleyebilirsiniz; fotoğraftaki yazılar ayrı katman değildir.": [
+"app.js"
+],
+"Yalnız basılmasını istediğiniz logo ve marka yazıları kaldı mı?": [
+"app.js"
+],
+"Yalnız bu sayfadaki izinli oturum, uygulama aşamaları ve iletişim bağlantısı tıklamaları ölçülür. Tıklama, mesaj gönderildiği veya arama yapıldığı anlamına gelmez. İzni kaldırınca yeni ölçüm durur; daha önce gönderilen kayıtlar silinmiş sayılmaz.": [
+"visitor-requests.js"
+],
+"Yalnız isminizi yazmanız yeterli.": [
+"logo-design-ui.js"
+],
+"Yalnız marka ve gerekli yazılar kalmalı. İsim, telefon, ilgisiz yazı veya istemediğiniz başka bir marka varsa bu öneriyi kullanmayın. Tüm harfleri, simgeleri ve yönünü kontrol edin. Bu yöntem beyaz ambalaj önizlemesi içindir; baskı dosyası değildir.": [
+"white-carrier-ui.js"
+],
+"Yalnız markanızı seçin": [
+"brand-region-ui.js"
+],
+"Yalnız seçtiğiniz görünür baskı alanı aktarılır; otomatik temiz grafik yeniden oluşturulmaz. Okunmayan yazılar, gizli alanlar ve hasarlı baskılar tamamlanmaz. Logo/yazı ayrı vektörlere dönüştürülmez.": [
+"index.html"
+],
+"Yalnızca PNG, JPG veya SVG yükleyin.": [
+"app.js"
+],
+"Yalnızca bu ekranda önizleme oluşturulur; hiçbir yere gönderilmez.": [
+"index.html"
+],
+"Yan": [
+"app.js"
+],
+"Yansıma veya gölge nedeniyle bazı çizgiler eksik kalmış olabilir; eksik ayrıntılar tamamlanmadı. Logoyu ve yazıları kontrol edin.": [
+"app.js"
+],
+"Yardım iste": [
+"experience-ui.js"
+],
+"Yardım ister misiniz?": [
+"contact-help.js"
+],
+"Yaz": [
+"index.html"
+],
+"Yazdıklarımı önizle": [
+"rear-preview.js"
+],
+"Yazı Pantone talebi:": [
+"app.js"
+],
+"Yazı alanı kullanılamıyor.": [
+"text-design.js"
+],
+"Yazı boyutu": [
+"index.html"
+],
+"Yazı bu alana sığmıyor. Daha kısa bir bilgi girin.": [
+"rear-layout.js"
+],
+"Yazı ekle": [
+"app.js"
+],
+"Yazı ekleyin": [
+"index.html"
+],
+"Yazı görünümü boş.": [
+"text-design-ui.js"
+],
+"Yazı görünümü doğrulanamadı. Yeniden deneyin.": [
+"text-design-ui.js"
+],
+"Yazı görünümü geçersiz.": [
+"text-design.js"
+],
+"Yazı görünümü hazırlanamadı.": [
+"text-design-ui.js"
+],
+"Yazı için Pantone kodu": [
+"index.html"
+],
+"Yazı rengi": [
+"index.html"
+],
+"Yazı rengini seç": [
+"rear-preview.js"
+],
+"Yazı tasarımı": [
+"text-design-ui.js"
+],
+"Yazı tasarımı bilgisi geçersiz.": [
+"text-design.js"
+],
+"Yazı tasarımı geri yüklenemiyor.": [
+"draft-ui.js"
+],
+"Yazı tasarımı yeniden hazırlanamadı.": [
+"draft-ui.js"
+],
+"Yazı taslağı kaynak veya ürün seçimiyle uyuşmuyor.": [
+"draft-store.js"
+],
+"Yazı tipi": [
+"index.html"
+],
+"Yazı ve görünüm doğru mu?": [
+"text-design-ui.js"
+],
+"Yazı veya ambalaj zemin rengi doğrulanamadı. Renk seçimini kontrol edin.": [
+"combined-inks.js"
+],
+"Yazıda mevcut baskı renklerini kullanabilirsiniz. Beyaz yeni mürekkep eklemez.": [
+"print-policy-ui.js"
+],
+"Yazının okunması için beyaz veya açık bir ambalaj rengi seçin.": [
+"text-design-ui.js"
+],
+"Yazınızla hazırlanan ön yüz · Görsel önizleme": [
+"text-design-ui.js"
+],
+"Yazınızla üç ürün görünümü": [
+"text-design-ui.js"
+],
+"Yazınızı ön yüzde kontrol edin; onayınızdan sonra arka yüze geçebilirsiniz.": [
+"text-design-ui.js"
+],
+"Yazıya yer açmak için logoyu biraz küçültün veya yukarı taşıyın. Yazınız korunuyor.": [
+"app.js"
+],
+"Yazıya yer açmak için logoyu küçültün veya konumunu değiştirin; ardından yazıyı yeniden yerleştirin.": [
+"app.js"
+],
+"Yazıyı biraz kısaltın.": [
+"text-design-ui.js",
+"text-design.js"
+],
+"Yazıyı girin.": [
+"text-design-ui.js",
+"text-design.js"
+],
+"Yazıyı kontrol edin.": [
+"text-design-ui.js"
+],
+"Yazıyı veya görünümü değiştir": [
+"text-design-ui.js"
+],
+"Yazıyı yerleştirmeden önizleme hazırlanamaz.": [
+"app.js"
+],
+"Yeni adet": [
+"reorder.js"
+],
+"Yeni değişiklikler henüz kaydedilmedi…": [
+"draft-ui.js"
+],
+"Yeni tasarım yapmak istiyorum": [
+"reorder.js"
+],
+"Yeni ürün yerleşimi onaylandı.": [
+"product-ui.js"
+],
+"Yeni ürün üzerindeki yerleşimi kontrol edip onaylayın.": [
+"app.js"
+],
+"Yeniden dene": [
+"index.html",
+"rear-preview.js"
+],
+"Yerel deney tanısı": [
+"experimental-packet-ui.js"
+],
+"Yerel taslak depolaması kullanılamadı.": [
+"draft-store.js"
+],
+"Yetkili kişi": [
+"app.js"
+],
+"Yetkili kişinin adını yazın.": [
+"app.js"
+],
+"Yeşil": [
+"logo-design.js",
+"rear-preview.js"
+],
+"Yeşil çay": [
+"fragrance-ui.js",
+"fragrance.js",
+"persona-ux.js",
+"product-ui.js",
+"sample-request.js",
+"unprinted-ui.js",
+"visitor-requests.js"
+],
+"Yeşil çay ilk öneridir; dört kokunun tamamı seçilebilir.": [
+"persona-ux.js"
+],
+"Yeşil çay önerilir; kokuyu değiştirebilirsiniz.": [
+"product-ui.js"
+],
+"Yok": [
+"visitor-requests.js"
+],
+"Yukarıdaki bilgilerle talebimin kaydedilmesine ve talebim için benimle iletişime geçilmesine izin veriyorum.": [
+"foreign-market.js",
+"visitor-requests.js"
+],
+"Yukarıdaki toplam tutara dahil değildir.": [
+"heater-offer.js"
+],
+"Yükle": [
+"index.html"
+],
+"Yüklediğiniz fotoğraf": [
+"white-carrier-ui.js"
+],
+"Yüklediğiniz görsel": [
+"rear-preview.js",
+"reference-recovery.js"
+],
+"Yüklediğiniz görsel çok küçük (": [
+"visibility-guard.js"
+],
+"Yüklediğiniz orijinal": [
+"brand-region-ui.js"
+],
+"Yüklediğiniz özgün görsel · bu sayfada korunur": [
+"rear-preview.js"
+],
+"Yükleme durduruldu; dosyanızı yeniden seçebilirsiniz.": [
+"multi-logo-model.js"
+],
+"Yüklenen kaynak fotoğraf": [
+"white-carrier-ui.js"
+],
+"Yüklenen özgün fotoğraf": [
+"experimental-packet-ui.js"
+],
+"Zemin Pantone talebi:": [
+"app.js"
+],
+"Zemin birden fazla renk içeriyor; otomatik renk seçilmedi.": [
+"app.js"
+],
+"Zemin fiyat varsayımı": [
+"index.html"
+],
+"Zemin rengini seç →": [
+"index.html"
+],
+"Zemin:": [
+"visitor-requests.js"
+],
+"Zemini": [
+"visibility-guard.js"
+],
+"Zemini ayrılan marka önizlemesi": [
+"brand-region-ui.js"
+],
+"adet": [
+"foreign-market.js"
+],
+"adet (350 USD + KDV / adet, kargo adet başına 350 TL + KDV; teklif toplamına dahil değil; havlularla aynı sevkiyatta)": [
+"heater-offer.js"
+],
+"adet / koli": [
+"app.js"
+],
+"adet / koli ·": [
+"unprinted-ui.js"
+],
+"adet / koli.": [
+"persona-ux.js"
+],
+"adet korundu.": [
+"product-ui.js"
+],
+"adet seçmelisiniz.": [
+"fragrance-ui.js"
+],
+"adet ·": [
+"app.js",
+"persona-ux.js"
+],
+"adet · Baskılı Oshibori": [
+"app.js"
+],
+"adet ısıtıcı dolap (toplama dahil değil)": [
+"heater-offer.js"
+],
+"adet ısıtıcı talebiniz WhatsApp mesajınıza ve teklif görseline eklendi. Toplam tutara dahil değildir.": [
+"heater-offer.js"
+],
+"adet •": [
+"app.js"
+],
+"adet. Koli başına": [
+"app.js"
+],
+"adet; kalan ürün için bir üst koli hesaplanır. Yeni klişe renk başına": [
+"app.js"
+],
+"ambalaj önizlemesi": [
+"logo-design-ui.js"
+],
+"arasında tam sayı olmalı.": [
+"app.js"
+],
+"arka yüz": [
+"opening-examples.js"
+],
+"baskı rengi / tahmini klişe.": [
+"print-inks-ui.js"
+],
+"baskı rengi içeriyor. Uygun baskı seçeneklerini görüşmek istiyorum.": [
+"contact-help.js"
+],
+"baskı rengiyle hazır; tasarımınızı onaylayarak devam edin.": [
+"print-inks-ui.js"
+],
+"belirsiz bölge turuncu kutuyla işaretlendi. Bu bölgelerde gerçek ince baskı da bulunabilir; eksiksiz koruma doğrulanmadı. Beyaz alanlar kâğıt/ambalaj boşluğu yorumudur; özgün mürekkep ayrımı doğrulanmış değildir.": [
+"experimental-packet-ui.js"
+],
+"cm havlu ölçüsüdür.": [
+"product-ui.js"
+],
+"cm. Bu ölçü ambalaj ölçüsü değildir.": [
+"persona-ux.js"
+],
+"değiştir": [
+"multi-logo-ui.js"
+],
+"ek logo önizlemesi": [
+"multi-logo-ui.js"
+],
+"fiyatı gör": [
+"rear-preview.js"
+],
+"görsel boyutu": [
+"multi-logo-ui.js"
+],
+"gösteriliyor.": [
+"product-ui.js"
+],
+"henüz seçilmedi": [
+"app.js"
+],
+"https://… menü, site veya sosyal medya bağlantısı": [
+"rear-preview.js"
+],
+"info@hijyenlab.com": [
+"index.html"
+],
+"info@hijyenlab.com · www.hijyenlab.com": [
+"app.js"
+],
+"için kargo bedeli teklif toplamına dahil edilmiştir.": [
+"app.js"
+],
+"kaldır": [
+"multi-logo-ui.js"
+],
+"katlı": [
+"product-catalog.js"
+],
+"klişe.": [
+"print-inks-ui.js"
+],
+"koku sabit · Baskı kalıbı (klişe) uygulanmaz.": [
+"persona-ux.js"
+],
+"koku seçimine geç": [
+"rear-preview.js"
+],
+"koli geçerli değil": [
+"unprinted-ui.js"
+],
+"koli olarak düzeltildi.": [
+"unprinted-ui.js"
+],
+"koli seçilebilir.": [
+"unprinted-flow.js",
+"unprinted-ui.js"
+],
+"orospu çocuğu": [
+"content-safety.js"
+],
+"piksel). Baskıda bulanık çıkabilir; mümkünse logonuzun daha büyük bir dosyasını yükleyin. Devam ederseniz tasarımı ekibimiz kontrol eder.": [
+"visibility-guard.js"
+],
+"renk ·": [
+"app.js"
+],
+"renk · Logo ve zemin tonu uygulanmamıştır": [
+"app.js"
+],
+"renk · Müşteri renk beyanı; otomatik ölçüm veya baskı onayı değildir. Beyaz hariç, renkli zemin ve iki yüz dahil.": [
+"print-inks-ui.js"
+],
+"renk ×": [
+"app.js"
+],
+"si çağrılmaz. */\n(function (root) {": [
+"foreign-market.js"
+],
+"sonraki sıraya": [
+"multi-logo-ui.js"
+],
+"tahmini klişe fiyat hesabına dahil edilir. Aynı renk bir kez, beyaz hariç.": [
+"print-inks-ui.js"
+],
+"tahmini klişe. Aynı renk ve zemin bir kez; beyaz hariç. Kesin baskı ayrımı sipariş öncesinde onaylanır.": [
+"print-inks-ui.js"
+],
+"takvim günü).": [
+"welcome-layout.js"
+],
+"www.hijyenlab.com": [
+"index.html"
+],
+"zemin için adet": [
+"app.js"
+],
+"zemin seçimi doğrulanamadı; öneri olarak saklandı. İsterseniz ambalaj rengini yeniden seçin.": [
+"app.js"
+],
+"zemin · Toplam": [
+"app.js"
+],
+"zemin. Görsel kontrolü yapılmamıştır.": [
+"app.js"
+],
+"{cartons} koli × {carton} adet = {units} adet ({pallets} palet)": [
+"foreign-market.js"
+],
+"{product}: koli içi {carton} adet · 1 palet = {pallet} adet.": [
+"foreign-market.js"
+],
+"· Baskı renkleri ve klişe teknik incelemede.": [
+"reference-recovery.js"
+],
+"· Baskısız üründe sabit": [
+"fragrance-ui.js"
+],
+"· Baskısız ürünlerde sabit": [
+"unprinted-ui.js"
+],
+"· Deneysel yorum": [
+"experimental-packet-ui.js"
+],
+"· Dört kokudan birini seçebilirsiniz": [
+"unprinted-ui.js"
+],
+"· Görsel önizleme": [
+"app.js"
+],
+"· Havlu başına": [
+"persona-ux.js"
+],
+"· Kaynak görselin zemini değiştirilmedi": [
+"app.js"
+],
+"· Kaynak renkleri korunarak sade fikir önizlemesi": [
+"native-flat-preview-ui.js"
+],
+"· Klişe bedeli yok. En az 1 koli.": [
+"unprinted-ui.js"
+],
+"· Koku:": [
+"app.js",
+"reorder.js"
+],
+"· Kullanılıyor": [
+"customer-focus.js"
+],
+"· Logonuz için önerilen": [
+"app.js"
+],
+"· Logonuzla başlayın": [
+"app.js"
+],
+"· Renk yaklaşık.": [
+"app.js"
+],
+"· Seçili zeminde zor görünebilir": [
+"multi-logo-ui.js"
+],
+"· kenarı kesik": [
+"app.js"
+],
+"· yaklaşık ekran rengi": [
+"app.js"
+],
+"· Ön teklif · 15 gün geçerlidir": [
+"app.js"
+],
+"· Önceki adet:": [
+"reorder.js"
+],
+"· Ürün satırı toplamı kuruşa yuvarlanır.": [
+"oshibori-fx-ui.js"
+],
+"· İşleniyor": [
+"multi-logo-ui.js"
+],
+"Çerçeve ve tüm logo ayrıntıları korundu; zemin yaklaşık önizleme için seçildi.": [
+"app.js"
+],
+"Çerçeveli görünüm": [
+"logo-design.js"
+],
+"Çerçeveye yakın veya dışında ek içerik var; korunacak alanı seçin.": [
+"technical-frame.js"
+],
+"Çok logolu taslak yalnız baskılı tasarımı destekler.": [
+"draft-store.js"
+],
+"Çok sık deneme yapıldı. Biraz sonra yeniden deneyin.": [
+"foreign-market.js",
+"visitor-requests.js"
+],
+"Çoklu logo taslağı açılamıyor.": [
+"draft-ui.js"
+],
+"ÖN TEKLİF": [
+"app.js"
+],
+"Ödeme: onay/faturalama sonrası %50, kalan %50 üretim bitiminde sevkten önce.": [
+"app.js"
+],
+"Ölçekler arasında zemin ayrımı değişti; logo ayrıntılarını korumak için orijinal görsel kullanıldı.": [
+"app.js"
+],
+"Ön teklif aracı · Sipariş ve ödeme bu ekranda alınmaz.": [
+"index.html"
+],
+"Ön ve arka yüz": [
+"print-inks-ui.js"
+],
+"Ön ve arka yüz birlikte yaklaşık hesaplandı; ortak renk bir kez, beyaz hariç. Fiziksel klişe ayrımı teknik onay gerektirir.": [
+"combined-inks.js"
+],
+"Ön ve arka yüz birlikte:": [
+"print-inks-ui.js"
+],
+"Ön ve arka yüz için": [
+"print-inks-ui.js"
+],
+"Ön ve arka yüz: bu kaynaktaki baskı renkleri güvenle ayrılmadı; klişe bedeli henüz toplama dahil değil. Bilinmeyen renk sıfır sayılmaz.": [
+"print-inks-ui.js"
+],
+"Ön ve arka yüzün ortak renk/klişe hesabı teknik incelemede; bu ara toplam klişeyi içermez": [
+"app.js"
+],
+"Ön yazı tipi:": [
+"visitor-requests.js"
+],
+"Ön yazı:": [
+"visitor-requests.js"
+],
+"Ön yüz": [
+"app.js",
+"opening-examples.js"
+],
+"Ön yüz baskı renkleri henüz güvenilir biçimde tahmin edilemedi.": [
+"combined-inks.js"
+],
+"Ön yüz değişti. Yeniden kontrol edip onaylayın.": [
+"rear-preview.js"
+],
+"Ön yüz renk durumu tutarsız.": [
+"combined-inks.js"
+],
+"Ön yüz renk paleti eksik veya geçersiz.": [
+"combined-inks.js"
+],
+"Ön yüz tasarımı": [
+"app.js"
+],
+"Ön yüz, zemin ve ek yazıların ortak renkleri üç renk içinde doğrulanamadı.": [
+"rear-preview.js"
+],
+"Ön yüzde adınız ve hazır şekillerden oluşturulan doğrulanmış düz renkli önizleme; fiziksel baskı ayrımı değildir.": [
+"logo-design-ui.js"
+],
+"Ön yüzde yazınızdan oluşturulan doğrulanmış düz renkli önizleme; fiziksel baskı ayrımı değildir.": [
+"text-design-ui.js"
+],
+"Ön yüzle uyumlu / otomatik": [
+"rear-preview.js"
+],
+"Ön yüzü kontrol edip onaylayın.": [
+"app.js",
+"visibility-guard.js"
+],
+"Ön yüzün renkleri değişti; sponsor önerisini aynı görselle yeniden hazırlayın.": [
+"rear-preview.js"
+],
+"Önce Instagram adresini yazın.": [
+"rear-preview.js"
+],
+"Önce PDF içinden bir sayfa seçin.": [
+"brand-region-ui.js"
+],
+"Önce bir görsel yükleyin.": [
+"brand-region-ui.js"
+],
+"Önce bu yüzdeki ana logoyu hazırlayın.": [
+"multi-logo-ui.js"
+],
+"Önce teklif önizlemesini oluşturun.": [
+"app.js"
+],
+"Önce web sitesi alanını doldurun.": [
+"rear-preview.js"
+],
+"Önce yalnız arka logo rengini değiştirmeyi deneyebilirsiniz. Zemin önerileri yalnız arka logo için hesaplanır; ön yüzdeki baskıyla uyumu ayrıca kontrol edin. Zemin seçimi iki yüzü değiştirir ve ön yüz yeniden onaylanır.": [
+"rear-preview.js"
+],
+"Önce ürünü görmek ister misiniz? Ücretsiz numune isteyin": [
+"sample-request.js"
+],
+"Önce ürününüzü seçin, sonra logonuzu yükleyin.": [
+"product-ui.js"
+],
+"Önceki adet yeni ürüne uygun değil; zemin seçilince geçerli minimum gösterilecek.": [
+"product-ui.js"
+],
+"Önceki adet yeni ürünün koşullarına uymuyor;": [
+"product-ui.js"
+],
+"Önceki adet:": [
+"reorder.js"
+],
+"Önceki fikirler": [
+"logo-design-ui.js"
+],
+"Önceki tasarımınız": [
+"reorder.js"
+],
+"Önceki zemin geri geldi. Ön yüzü kontrol edip yeniden onaylayın.": [
+"rear-preview.js"
+],
+"Önceki zemin rengine dön": [
+"rear-preview.js"
+],
+"Önceki örnek": [
+"opening-examples.js"
+],
+"Önerilen alan dışında korunması gereken soluk veya küçük içerik var.": [
+"screenshot-artwork.js"
+],
+"Önerilen alanı kontrol edin. Gerekirse köşeleri sürükleyin veya yeni bir alan çizin.": [
+"index.html"
+],
+"Önerilen logo": [
+"white-carrier-ui.js"
+],
+"Önerilen marka alanı": [
+"brand-region-ui.js"
+],
+"Önerilen ürün": [
+"product-advisor.js"
+],
+"Önerileri göster": [
+"logo-design-ui.js"
+],
+"Önizleme": [
+"app.js"
+],
+"Önizleme okunamadı.": [
+"white-carrier-ui.js"
+],
+"Önizleme oluşturulamadı.": [
+"brand-region-ui.js"
+],
+"Önizlemeye uygula": [
+"app.js"
+],
+"Örn. PANTONE 186 C": [
+"index.html"
+],
+"Örnek logo": [
+"app.js"
+],
+"Örnek tasarım 1": [
+"preview-sources.js"
+],
+"Örnek tasarım 10": [
+"preview-sources.js"
+],
+"Örnek tasarım 11": [
+"preview-sources.js"
+],
+"Örnek tasarım 12": [
+"preview-sources.js"
+],
+"Örnek tasarım 2": [
+"preview-sources.js"
+],
+"Örnek tasarım 3": [
+"preview-sources.js"
+],
+"Örnek tasarım 4": [
+"preview-sources.js"
+],
+"Örnek tasarım 5": [
+"preview-sources.js"
+],
+"Örnek tasarım 6": [
+"preview-sources.js"
+],
+"Örnek tasarım 7": [
+"preview-sources.js"
+],
+"Örnek tasarım 8": [
+"preview-sources.js"
+],
+"Örnek tasarım 9": [
+"preview-sources.js"
+],
+"Örneklerin otomatik gösterimini başlat": [
+"opening-examples.js"
+],
+"Örneklerin otomatik gösterimini durdur": [
+"opening-examples.js"
+],
+"Örneğin: dondurma, çiçek veya sade": [
+"logo-design-ui.js"
+],
+"Örneğin: farklı ölçü veya ambalaj biçimi": [
+"product-advisor.js"
+],
+"Özel koku anonim tercih istatistiğine gönderilmez.": [
+"fragrance-ui.js"
+],
+"Özel koku için en az 2 palet (72 koli) gerekir.": [
+"foreign-market.js"
+],
+"Özel koku için en az 20.000 adet": [
+"app.js"
+],
+"Özel koku:": [
+"foreign-market.js"
+],
+"Özel koku: {name}. Özel koku en az 2 palettir (72 koli).": [
+"foreign-market.js"
+],
+"Özel yazı rengi": [
+"index.html"
+],
+"Özel zemin rengi": [
+"index.html"
+],
+"Özgün fotoğraf · değiştirilmedi": [
+"experimental-packet-ui.js"
+],
+"Özgün fotoğraf; ambalaja uygulanan tasarım değildir": [
+"app.js"
+],
+"Özgün fotoğrafla karşılaştır": [
+"app.js"
+],
+"Özgün fotoğrafla karşılaştırın. Görünüm uygun mu?": [
+"adapted-photo-ui.js"
+],
+"Özgün görsel gösteriliyor. Baskı renkleri ve klişe teknik incelemede.": [
+"reference-recovery.js"
+],
+"Özgün görsel korunuyor; bu denemede ortak palete uyarlanmış bir öneri sunulmadı.": [
+"rear-preview.js"
+],
+"Özgün görsel referansı · Seçilen ürüne uygulanmadı": [
+"app.js"
+],
+"Özgün görsel referansı · Seçilen ürüne yeniden uygulanmadı": [
+"app.js"
+],
+"Özgün görsel; ürüne uygulanmadı": [
+"reference-recovery.js"
+],
+"Özgün görseliniz korundu.": [
+"reference-recovery.js"
+],
+"Özgün görselle karşılaştır": [
+"flexo-design-ui.js"
+],
+"Özgün kaynak gösterilir; logo veya zemin değiştirilmedi.": [
+"reference-recovery.js"
+],
+"Özgün logo rengine dön": [
+"rear-preview.js"
+],
+"Özgün sponsor görseli": [
+"rear-preview.js"
+],
+"Ücretsiz numune isteyin": [
+"sample-request.js"
+],
+"Ülke": [
+"foreign-market.js"
+],
+"Ülke seçin": [
+"foreign-market.js"
+],
+"Ülke:": [
+"foreign-market.js"
+],
+"Ülkenizi seçin.": [
+"foreign-market.js"
+],
+"Üretim süresi 25 gün. Nakliye süresi teklifinizde bildirilir.": [
+"foreign-market.js"
+],
+"Ürün": [
+"contact-help.js",
+"experience-ui.js"
+],
+"Ürün alanı seçimi": [
+"index.html"
+],
+"Ürün bedeli": [
+"app.js"
+],
+"Ürün bedeli (": [
+"app.js"
+],
+"Ürün bilgileri": [
+"persona-ux.js"
+],
+"Ürün birim bedeli": [
+"customer-focus.js"
+],
+"Ürün değişti. Görseliniz korunuyor; yeni ambalajdaki yerleşimi kontrol edin.": [
+"product-ui.js"
+],
+"Ürün değişti. Korunan görselinizin yeni ambalajdaki boyut ve yerleşimini kontrol edin.": [
+"product-ui.js"
+],
+"Ürün değişti. Renk beyanınız korunuyor; koku ve teklif koşullarını yeniden kontrol edin.": [
+"product-ui.js"
+],
+"Ürün değişti. Özgün görsel referansı korundu; fiyat koşullarını yeniden kontrol edin.": [
+"product-ui.js"
+],
+"Ürün dış hat profili bulunamadı.": [
+"product-geometry.js"
+],
+"Ürün fotoğrafı olarak": [
+"index.html"
+],
+"Ürün fotoğrafı yalnız referanstır; yeni grafik değildir. Ambalaj tasarımı için logo veya temiz grafik yükleyin.": [
+"app.js"
+],
+"Ürün geometrisi bulunamadı.": [
+"product-geometry.js"
+],
+"Ürün grubu değişti; bu ürün için kokuyu yeniden seçin.": [
+"product-ui.js"
+],
+"Ürün görseli en fazla 8 MB olmalı.": [
+"app.js"
+],
+"Ürün görseli hazırlanıyor…": [
+"logo-design-ui.js",
+"text-design-ui.js"
+],
+"Ürün görseli yüklenemedi. Yeniden yükleyin.": [
+"unprinted-ui.js"
+],
+"Ürün görseli yüklenemedi; aynı ürünü yeniden deneyin.": [
+"app.js"
+],
+"Ürün görseli yükleniyor.": [
+"app.js"
+],
+"Ürün görselini yeniden yükle": [
+"product-ui.js"
+],
+"Ürün referansı — yeni grafik değildir": [
+"app.js"
+],
+"Ürün seçimi": [
+"product-ui.js"
+],
+"Ürün seçimi değişti.": [
+"customer-focus.js"
+],
+"Ürün ve teklif önizlemesi": [
+"reference-recovery.js"
+],
+"Ürün veya tasarım bilgileri değişti. Bu pencereyi kapatıp ilgili mesajı yeniden açın.": [
+"contact-help.js"
+],
+"Ürün veya tasarım bilgileri değişti. Talep penceresini kapatıp güncel bilgilerle yeniden açın.": [
+"visitor-requests.js"
+],
+"Ürün:": [
+"contact-help.js",
+"foreign-market.js",
+"reorder.js",
+"visitor-requests.js"
+],
+"Ürünlerimizi önce elinizde görmek isterseniz bilgilerinizi bırakın. Hangi ürün ve kokulardan numune gönderileceğini ekibimiz belirler.": [
+"sample-request.js"
+],
+"Ürünü kısaca anlatabilirsiniz. Mesajı önce görüp düzenlersiniz; WhatsApp’ta Gönder’e siz basarsınız.": [
+"product-advisor.js"
+],
+"Ürünün üzerine ne yazalım?": [
+"text-design-ui.js"
+],
+"Üst (%)": [
+"rear-preview.js"
+],
+"ön yüz": [
+"opening-examples.js"
+],
+"önceki sıraya": [
+"multi-logo-ui.js"
+],
+"üretimi ·": [
+"persona-ux.js"
+],
+"ürün önizlemesi": [
+"text-design-ui.js"
+],
+"İKA Kurumsal Tedarik Hizmetleri Ltd. Şti.": [
+"app.js",
+"index.html"
+],
+"İfadenin bağlamı yerel kontrolde belirlenemedi. Bu bir ret kararı değildir; tasarımınızı düzenlemeye devam edebilirsiniz. Henüz gönderim yapılmadı.": [
+"content-safety.js"
+],
+"İki yüzü": [
+"rear-preview.js"
+],
+"İki yüzün zemini değişti; logo rengi korunuyor. Ön yüzü kontrol edip yeniden onaylayın.": [
+"rear-preview.js"
+],
+"İl seçin": [
+"app.js"
+],
+"İletişim bilgileri dahil yeni değişiklikleri saklamak için yukarıdaki seçimi açın.": [
+"draft-ui.js"
+],
+"İlgilendiğim ürünler:": [
+"sample-request.js"
+],
+"İlgilendiğiniz en az bir ürünü işaretleyin.": [
+"sample-request.js"
+],
+"İlgilendiğiniz ürünler": [
+"sample-request.js"
+],
+"İlçe": [
+"index.html"
+],
+"İlçe seçin": [
+"app.js"
+],
+"İnce dış çizgi teknik çerçeve olabilir. Kaldırılan çizginin markanın parçası olmadığını ve tüm yazıların korunduğunu kontrol edin.": [
+"technical-frame.js"
+],
+"İndirme başlamazsa görsele basılı tutup kaydedin. Cihazınıza kaydedildiği buradan doğrulanamaz.": [
+"index.html"
+],
+"İndirme başlatılamadı. Aşağıdaki görseli açabilir veya basılı tutup kaydedebilirsiniz.": [
+"app.js"
+],
+"İndirme başlatılamadı. Tarayıcınızın indirme iznini kontrol edip yeniden deneyin.": [
+"app.js"
+],
+"İndirme isteği tarayıcıya iletildi; kaydedildiğini doğrulayamıyoruz. Baskıya hazır dosya değildir.": [
+"app.js"
+],
+"İndirme isteği tarayıcıya iletildi; kaydedildiğini doğrulayamıyoruz. Başlamazsa aşağıdaki görseli açıp kaydedin.": [
+"app.js"
+],
+"İsim doğru mu, bu görünümü beğendiniz mi?": [
+"logo-design-ui.js"
+],
+"İsim ön planda": [
+"logo-design.js"
+],
+"İsmi ve görünümü ön yüzde kontrol edin; onayınızdan sonra arka yüze geçebilirsiniz.": [
+"logo-design-ui.js"
+],
+"İsmi ve kısa isteğinizi düz metinle yazın.": [
+"logo-design-ui.js"
+],
+"İsmi ve kısa isteğinizi kontrol edin.": [
+"logo-design-ui.js"
+],
+"İsmi veya görünümü değiştir": [
+"logo-design-ui.js"
+],
+"İsminizle başlayalım": [
+"logo-design-ui.js"
+],
+"İstediğiniz kokunun adı": [
+"fragrance-ui.js"
+],
+"İsterseniz mesajı değiştirin. Adınız, telefonunuz ve görseliniz otomatik eklenmez. WhatsApp açıldığında Gönder’e siz basarsınız. Bu, otomatik bir işletme yanıtı değildir.": [
+"contact-help.js"
+],
+"İsterseniz toplam 1–3 baskı rengini seçin; beyaz hariç, renkli zemin ve iki yüz dahil. Seçmezseniz klişe hariç ara toplam gösterilir.": [
+"print-inks-ui.js"
+],
+"İsterseniz yazı ekleyin →": [
+"index.html"
+],
+"İsterseniz yön verin": [
+"logo-design-ui.js"
+],
+"İsteğe bağlı": [
+"index.html"
+],
+"İsteğe bağlı adres": [
+"rear-preview.js"
+],
+"İsteğe bağlı işletme adı veya kısa slogan": [
+"rear-preview.js"
+],
+"İsteğe bağlı taslak saklama": [
+"persona-ux.js"
+],
+"İsteğe bağlı · İsterseniz boş bırakın": [
+"index.html"
+],
+"İsteğe bağlı: Islak havlu ısıtıcı dolap RTD-23A": [
+"heater-offer.js"
+],
+"İsteğe bağlıdır. Öneriyi inceleyebilir veya mevcut ürününüzle devam edebilirsiniz.": [
+"product-advisor.js"
+],
+"İsteğiniz korunur; her isteği yorumlayan yapay zekâ değildir. Aşağıda hazır düzenlerden öneriler gösterilir.": [
+"logo-design.js"
+],
+"İsteğinizdeki sözcükle eşleşen hazır simge kullanılıyor.": [
+"logo-design.js"
+],
+"İçerik kontrolü henüz tamamlanmadı. Tasarımınızı düzenlemeye devam edebilirsiniz; şu anda gönderim yapılmadı.": [
+"content-safety.js"
+],
+"İçerik kontrolü tamamlanmadı; talebiniz gönderilmedi. Metni düzenleyebilir veya destek isteyebilirsiniz.": [
+"visitor-requests.js"
+],
+"İşlem ayrıntıları": [
+"rear-preview.js"
+],
+"İşlem aşamaları": [
+"experience-ui.js"
+],
+"İşlem tamamlanamadı.": [
+"rear-preview.js"
+],
+"İşletme adı": [
+"visitor-requests.js"
+],
+"İşletme adı, adınız veya birkaç harf": [
+"logo-design-ui.js"
+],
+"İşletme adı, yetkili kişi, telefon, il/ilçe, adet, klişe, koku, ürün/baskı seçimi, renk beyanı ve tasarım kaynakları bu tarayıcıda saklanır; taslak dışarı gönderilmez. Ortak cihazda açmayın. Taslağı sil ile saklamayı kapatabilirsiniz. Son başarılı kayıttan itibaren 7 gün sonra taslak sonraki açılışta silinir. Ani kapanmada yalnız son başarılı kayıt döner. Başka cihazda açılmaz; tarayıcı verileri silinirse veya özel gezinme kapanırsa kaybolabilir. Eski teklif tutarı, JPG ve görsel onayları saklanmaz.": [
+"draft-ui.js"
+],
+"İşletme adınız veya kısa mesajınız": [
+"index.html"
+],
+"İşletme:": [
+"visitor-requests.js"
+],
+"İşletmenize uygun ürünü birlikte seçelim": [
+"product-advisor.js"
+],
+"Şeffaf logo algılandı; seçili ambalaj zemini:": [
+"app.js"
+],
+"Şeftali tonu": [
+"rear-preview.js"
+],
+"Şimdi değil": [
+"persona-ux.js"
+],
+"Şirket / ofis / kurumsal": [
+"product-advisor-config.js"
+],
+"— henüz doğrulanmadı": [
+"app.js"
+],
+"— kesin teklif değildir": [
+"app.js"
+],
+"— yakınlık zayıf; elle doğrulama gerekir": [
+"app.js"
+],
+"“Yalnız yazı” isteğine uygun, simgesiz hazır düzenler gösteriliyor.": [
+"logo-design.js"
+],
+"← Arka yüze dön": [
+"fragrance-ui.js"
+],
+"← Baskısız ürüne dön": [
+"fragrance-ui.js"
+],
+"← Başka dosya seç": [
+"index.html"
+],
+"← Görsele dön": [
+"fragrance-ui.js"
+],
+"← HijyenLab’a dön": [
+"site-return.js"
+],
+"← Renk seçimine dön": [
+"fragrance-ui.js"
+],
+"← Tasarıma dön": [
+"brand-region-ui.js",
+"index.html"
+],
+"← Tasarımı düzenlemeye dön": [
+"index.html"
+],
+"← Ön yüze dön": [
+"rear-preview.js"
+],
+"↓ Görsel indir": [
+"index.html"
+],
+"↶ Geri al": [
+"index.html"
+],
+"ⓘ   Seçtiğiniz adet ve güncel birim fiyatlarla hesaplanır. Klişe bedeli renk sayısına göre hesaplanır; kesin renk ayrımı teknik incelemede doğrulanır. Kesin teklif ve baskı onayı değildir.": [
+"index.html"
+],
+"✓ Müşteri talebi:": [
+"heater-offer.js"
+],
+"✓ Teklif önizlemesi hazır. Gönderim yapılmadı.": [
+"app.js"
+],
+"✓ Yerel önizleme hazır. Gönderim yapılmadı.": [
+"index.html"
+],
+"⟳ Sıfırla": [
+"index.html"
+]
+}
