@@ -105,12 +105,12 @@ Bunlar yapılmadı. Bu ortamda yapılamazlar ya da ürün sahibinin kararını g
 1. Gerçek iPhone Safari ve Android Chrome üzerinde uçtan uca kabul testi. Şimdiye kadar yalnızca Playwright cihaz emülasyonu kullanıldı.
 2. Cloudflare Sites Dispatch arkasında yönetim paneli giriş güvenliğinin ve başlık taklidine karşı korumanın canlı ortamda denenmesi (`app/chatgpt-auth.ts`, `server/README.md`).
 3. D1 tablo değişikliklerinin önce deneme veritabanında uygulanması ve geri dönüş planı.
-4. KVKK aydınlatma metni, saklama süresi ve veri işleyen sözleşmeleri. Hukuki onay gerekir.
+4. KVKK aydınlatma metni, saklama süresi ve veri işleyen sözleşmeleri. — TAMAM (ürün sahibi, 7 Aralık 2026).
 5. Numune ve tekrar sipariş taleplerinin açık izinle sunucuda kaydedilmesi. Veritabanı değişikliği gerekir.
 6. Eğik veya kavisli tabela yazısı için kullanıcının köşe işaretleyerek onayladığı bir "düzleştirme önerisi".
 7. Gizli görsel testleri için erişimi kısıtlı ayrı bir test ortamı.
 8. Ön yüzde global değişkenlere bağımlılığın envanteri ve kademeli olarak modüllere ayrılması.
-9. **Açılış mockupları değişecek (ürün sahibi isteği, 1 Aralık 2026):** Uygulama açılınca otomatik dönen tasarım örnekleri farklı firmalarla değiştirilecek. Hem renkli zemin hem beyaz zemin örnekleri olacak. Firma listesi ve logo kullanım izinleri ürün sahibinden alınacak (`frontend/preview-sources.js`, `frontend/gallery-examples/`). — YAPILDI: Hilton, Yakamengen, Rixos, Uluova (müşterinin açık tasarımından ön + arka yüz), Swissotel.
+9. **Açılış mockupları değişecek (ürün sahibi isteği, 1 Aralık 2026):** Uygulama açılınca otomatik dönen tasarım örnekleri farklı firmalarla değiştirilecek. Hem renkli zemin hem beyaz zemin örnekleri olacak. Firma listesi ürün sahibinden (`frontend/preview-sources.js`, `frontend/gallery-examples/`). — YAPILDI: Hilton, Yakamengen, Rixos, Uluova (müşterinin açık tasarımından ön + arka yüz), Swissotel.
 
 
 ## 6a. Canlıya alırken dikkat
@@ -158,9 +158,6 @@ Bunlar yapılmadı. Bu ortamda yapılamazlar ya da ürün sahibinin kararını g
 - Açılış örnekleri: yabancı dillerde yalnız Hilton, Rixos, Swissôtel (25×30 rulo) her üründe döner; Türkçede değişiklik yok.
 - Gizlilik bildirimi çevirileri: `frontend/kvkk-<dil>.html` (aynı veri sorumlusu, GDPR bölümü eklendi). Türkçe `kvkk.html` değişmedi.
 - Testler: `tests/i18n-core.test.cjs` (dil seçimi, çeviri, sayı biçimi, sözlük kapsamı, gizlilik sayfaları), `tests/i18n-smoke.test.mjs` (11 dil, 360 px telefon: lang/dir, görünür Türkçe yok, TL/KDV/il yok, yatay kaydırma yok, logo yükleyip teklif sayfasına kadar akış, kur servisi çağrılmıyor). CI'ya Playwright kurulumu eklendi.
-
-**Hukuki onay bekleyen çeviriler**
-- `frontend/kvkk-{en,de,fr,es,ru,ro,ar,el,bg,it}.html`: içlerinde `<meta name="legal-review" content="pending">` var. Ürün sahibi "avukat onaylamış say" dedi; yine de canlıya almadan önce bu işaret kaldırılacaksa son bir göz atılması önerilir.
 
 **Açık / bilinen sınırlar**
 1. İtalyanca ana site metni yok; terimler İngilizce ana siteye göre seçildi ("Design Studio"). İtalyan sitesi hazır olunca terimler gözden geçirilmeli.

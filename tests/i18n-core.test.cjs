@@ -37,7 +37,7 @@ test('yabancı pazar: en az 1 koli, özel koku 2 palet (72 koli), ülke listesi 
   const c = M.countries('de-DE'); assert.ok(c.length > 180); assert.ok(c.some(x => x.code === 'DE' && x.name === 'Deutschland'));
   assert.equal(M.defaultCountry(['de-AT', 'de']), 'AT'); assert.equal(M.defaultCountry(['en']), '');
 });
-test('her yabancı sözlük kaynaktaki tüm metinleri kapsar ve gizlilik bildirimi onay bekliyor olarak işaretli', () => {
+test('her yabancı sözlük kaynaktaki tüm metinleri kapsar ve her dilin gizlilik bildirimi var', () => {
   const source = JSON.parse(fs.readFileSync(path.join(root, 'i18n-src/source.json'), 'utf8'));
   for (const lang of I.LANGS.filter(l => l !== 'tr')) {
     const file = path.join(root, 'frontend/i18n', lang + '.js');
@@ -49,7 +49,6 @@ test('her yabancı sözlük kaynaktaki tüm metinleri kapsar ve gizlilik bildiri
     assert.ok(fs.existsSync(kvkk), lang + ' gizlilik bildirimi yok');
     const html = fs.readFileSync(kvkk, 'utf8');
     assert.match(html, new RegExp('<html lang="' + lang + '"' + (lang === 'ar' ? ' dir="rtl"' : '')));
-    assert.match(html, /<meta name="legal-review" content="pending">/);
     assert.match(html, /info@hijyenlab\.com/); assert.match(html, /Talatpaşa Cad\. No:5/); assert.match(html, /GDPR|RGPD|DSGVO|ΓΚΠΔ|ОРЗД|GDPR|RGPD|ОРЗД|التنظيم العام/);
     assert.doesNotMatch(html, /<script/i);
   }
