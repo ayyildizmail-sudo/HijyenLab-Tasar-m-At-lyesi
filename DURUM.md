@@ -146,3 +146,28 @@ Bunlar yapılmadı. Bu ortamda yapılamazlar ya da ürün sahibinin kararını g
 - 0004/0005 göçü, içinde kayıt olan bir kopyada denendi: veri kaybı yok (`tests/migration-data-preservation.test.mjs`). Yedek ve sıra: `docs/YEDEK_VE_GOC.md`.
 - Yönetim paneli başlık taklidi betiği: `node scripts/admin-spoof-check.mjs https://<canlı-adres>`. Yerelde (platform yokken) sahte başlığı doğru yakaladı. **Canlıda henüz çalıştırılmadı.**
 - `yayin/hazirlik` dalı: DENEME rozeti ve demo/prototip yazıları kaldırıldı. Birleştirilmedi. Sayfada arama motoru engeli (noindex) zaten yok.
+
+## Çok dil (7 Aralık 2026, dal `ozellik/cok-dil`)
+
+**Yapıldı**
+- 11 dil: tr, en, de, fr, es, ru, ro, ar, el, bg, it. Dil seçimi: `?lang=xx` → tarayıcı dili → tr; geçersiz değer → tr. `<html lang/dir>` dinamik; ar sağdan sola, Latin rakam (`ar-u-nu-latn`), sistem yazı tipi.
+- Katman: `frontend/i18n/i18n.js` (Türkçe metin anahtar; sayfa metinleri, öznitelikler, uyarı pencereleri, WhatsApp mesajları ve çizim etiketleri çevrilir). Türkçede hiçbir şey yapmaz. Eksik anahtar Türkçe kalır, konsola bir kez uyarı yazar.
+- Sözlükler: `i18n-src/<dil>.json` → `node scripts/i18n-build.mjs` → `frontend/i18n/<dil>.js`. İkinci tur ekleri `i18n-src/extra.json` (`node scripts/i18n-merge-extra.mjs`). Kaynak liste: `scripts/i18n-extract.py` → `i18n-src/source.json` (1.566 metin, 10 dilde tam).
+- Yabancı pazar (`frontend/foreign-market.js`, `.css`): TL/KDV/il-ilçe/kargo yok, kur servisi çağrılmaz. Koli bazlı teklif isteği (en az 1 palet = 36 koli, ürünler karıştırılabilir), özel koku en az 2 palet (72 koli), tüm ülkeler listesi, e-posta zorunlu / telefon isteğe bağlı, "Üretim 25 gün + nakliye ayrı", numune ücretsiz + kargo alıcıya, baskısız ürün palet bazında 5 günde hazır, ısıtıcı fiyatsız gösterilir, WhatsApp mesajı müşterinin dilinde.
+- Sunucu: talep kaydına `lang` ve `market_json` (ülke, koli, özel koku). Göç `drizzle/0006_lead_language_market.sql` (yalnız sütun ekler). Yönetim paneli Türkçe kalır, müşterinin dilini ve ülkesini gösterir.
+- Gizlilik bildirimi çevirileri: `frontend/kvkk-<dil>.html` (aynı veri sorumlusu, GDPR bölümü eklendi). Türkçe `kvkk.html` değişmedi.
+- Testler: `tests/i18n-core.test.cjs` (dil seçimi, çeviri, sayı biçimi, sözlük kapsamı, gizlilik sayfaları), `tests/i18n-smoke.test.mjs` (11 dil, 360 px telefon: lang/dir, görünür Türkçe yok, TL/KDV/il yok, yatay kaydırma yok, logo yükleyip teklif sayfasına kadar akış, kur servisi çağrılmıyor). CI'ya Playwright kurulumu eklendi.
+
+**Hukuki onay bekleyen çeviriler**
+- `frontend/kvkk-{en,de,fr,es,ru,ro,ar,el,bg,it}.html`: içlerinde `<meta name="legal-review" content="pending">` var. Ürün sahibi "avukat onaylamış say" dedi; yine de canlıya almadan önce bu işaret kaldırılacaksa son bir göz atılması önerilir.
+
+**Açık / bilinen sınırlar**
+1. İtalyanca ana site metni yok; terimler İngilizce ana siteye göre seçildi ("Design Studio"). İtalyan sitesi hazır olunca terimler gözden geçirilmeli.
+2. Fransızca sözlükte `ç` harfi kullanılmadı (eski kontrol Türkçe harf sayıyordu); bazı kelimeler eş anlamlıyla yazıldı. Kontrol artık dile göre; istenirse "aperçu" gibi doğal kelimelere dönülebilir.
+3. Metin parçalarından birleşen bazı nadir uyarılarda (eski taslak geri yükleme, iç teşhis yazıları) Türkçe kalabilir. Ana akış, baskısız ürün, özel koku, numune ve teklif ekranları tarandı.
+4. Gerçek telefonda (iPhone Safari, Android Chrome) ve sağdan sola Arapçada elle kabul testi yapılmadı; yalnız Playwright.
+
+**Canlıya alırken**
+- Önce `0006` göçü (yedekten sonra), sonra kod.
+- Türkçe sitedeki iframe adresine `?lang=tr` eklenmesi önerilir (tarayıcı dili İngilizce olan Türk ziyaretçi yanlışlıkla yabancı akışa düşmesin).
+- `?lang` parametresi ve iframe davranışı değişmedi; CSP `frame-ancestors` aynı.

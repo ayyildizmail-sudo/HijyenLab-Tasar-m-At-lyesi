@@ -37,7 +37,7 @@ function visibleProblems() {
     if (!n.nodeValue.trim() || !shown(n.parentElement)) continue;
     const text = n.nodeValue.replace(allow, '');
     if (tr.test(text)) turkish.add(n.nodeValue.trim().slice(0, 90));
-    if (/\d\s?TL\b|\bTL\b\s?\/|₺|\bKDV\b/.test(text)) commercial.add(n.nodeValue.trim().slice(0, 90));
+    if (/\d\s?TL\b|\bTL\b\s?\/|₺|\bKDV\b|\bVAT\b|\bMwSt\b|\bTVA\b|\bIVA\b|\bIVA\b|НДС|ΦΠΑ|ДДС|ضريبة القيمة المضافة|€|\$\s?\d|\d\s?(EUR|USD)\b/.test(text)) commercial.add(n.nodeValue.trim().slice(0, 90));
   }
   for (const e of document.querySelectorAll('[placeholder],[aria-label],[title],img[alt]')) {
     if (!shown(e)) continue;
@@ -98,7 +98,7 @@ async function check(browser, lang) {
     if (r.overflow > 1) problems.push(step + ': yatay kaydırma ' + r.overflow + ' px');
     if (foreign) {
       for (const s of r.turkish) problems.push(step + ': Türkçe kaldı: ' + s);
-      for (const s of r.commercial) problems.push(step + ': TL/KDV görünüyor: ' + s);
+      for (const s of r.commercial) problems.push(step + ': fiyat/vergi görünüyor: ' + s);
       if (r.province) problems.push(step + ': il seçimi görünüyor');
     }
   }

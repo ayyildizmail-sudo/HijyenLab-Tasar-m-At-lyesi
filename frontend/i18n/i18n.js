@@ -80,7 +80,9 @@
       if (!foreign || typeof text !== 'string' || !text.trim()) return text;
       if (cache.has(text)) return cache.get(text);
       const lead = text.match(/^\s*/)[0], tail = text.match(/\s*$/)[0], body = text.trim();
-      const out = lead + core(body) + tail;
+      const done = core(body);
+      // Çeviri yalnız noktalama ise ("okuyabilirsiniz." → ".") öndeki boşluk atılır.
+      const out = (/^[.,;:!?。]$/.test(done) ? '' : lead) + done + tail;
       if (TURKISH.test(out)) warn(body);
       cache.set(text, out);
       return out;
