@@ -12,7 +12,7 @@ GÖREV: Tasarım Atölyesi'ni 11 dile çıkar (tr, en, de, fr, es, ru, ro, ar, e
 - `<html lang>` ve `dir` dinamik; `ar` için `dir="rtl"`, CSS'te mantıksal özellikler (margin-inline-start vb.), sayıları `<bdi dir="ltr">` içinde göster. Arapça için sistem font yığını (Google Fonts kullanma).
 - Sayı biçimi `Intl.NumberFormat(locale)`; locale eşlemesi: tr-TR, en-GB, de-DE, fr-FR, es-ES, ru-RU, ro-RO, ar (rakamlar Latin: `ar-u-nu-latn`), el-GR, bg-BG, it-IT.
 - Yönetim paneli (`/admin`, admin-panel.js) Türkçe kalabilir; talep kaydına müşterinin dilini (`lang`) ekle ve panelde göster. Gerekirse yeni Drizzle migration (0006) yaz; mevcut 0000–0005'i değiştirme.
-- KVKK metni: tr'de kvkk.html aynen; diğer dillerde aydınlatma metninin çevirisi (GDPR uyumlu dil, aynı veri sorumlusu bilgisi). Hukuki onay kullanıcıda — çeviriyi "onay bekliyor" olarak işaretle.
+- KVKK metni: tr'de kvkk.html aynen; diğer dillerde aydınlatma metninin çevirisi (GDPR uyumlu dil, aynı veri sorumlusu bilgisi).
 
 ## 2. Pazar kuralları (iş kararları, değiştirme)
 TR (lang=tr) — mevcut davranış aynen kalır:
@@ -38,7 +38,7 @@ Bu kurallardan biri koda uymuyorsa veya belirsizse (ör. yabancıda renkli zemin
 ## 4. Test ve teslim
 - Her dil için Playwright duman testi: `?lang=xx` açılıyor, `<html lang/dir>` doğru, Türkçe karakterli dize kalmamış (tr hariç; sözlük dışı metin taraması ekle), yabancıda TL/KDV/il-ilçe görünmüyor, ar'da RTL taşma yok, 360px telefon genişliğinde yatay kaydırma yok.
 - Mevcut test kapısı ve server testleri yeşil; yeni i18n testleri `scripts/run-tests.mjs`'e eklensin.
-- `DURUM.md`'yi güncelle (yapılanlar, açık işler, hukuki onay bekleyen çeviriler).
+- `DURUM.md`'yi güncelle (yapılanlar, açık işler).
 - Yayına almadan önce kullanıcıya önizleme göster ve onay al ("önce onayıma sun"). Kullanıcıyla Türkçe konuş. Commit/push yalnız kendi dalına; deploy kullanıcı onayıyla.
 
 ## 5. Ana site tarafı (bilgi — bu oturumda yapılmayacak)

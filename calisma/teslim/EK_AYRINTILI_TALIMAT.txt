@@ -280,7 +280,7 @@ YENİ BÖLÜM SIRASI (menünün altından itibaren, yukarıdan aşağıya):
       .hl-form-yeri içine konur.
    f. Gizlilik metni: KVKK sayfasının İngilizce çevirisini açın, kalıcı bağlantı: privacy-notice
       (adres https://www.hijyenlab.com/en/privacy-notice/). İçine en/hijyenlab-privacy-notice.html içeriğini
-      HTML bileşeni olarak yapıştırın. Hukukçu kontrolü önerilir.
+      HTML bileşeni olarak yapıştırın.
    g. Yoast (İngilizce sayfa):
         SEO başlığı:  Custom-Printed Wet Towels, Hot & Cold Towels | HijyenLab
         Meta açıklama: Custom-printed roll wet towels, wet wipes and Oshibori for hotels and restaurants. Hot or cold service. Free samples, design within 2 hours. Worldwide export.
@@ -300,7 +300,7 @@ YENİ BÖLÜM SIRASI (menünün altından itibaren, yukarıdan aşağıya):
         RU, RO: Türkçe kimlikler (urunler, referanslar, sertifikalar, iletisim)
    c. Gizlilik metni: her dilde KVKK sayfasının çevirisini açın, kalıcı bağlantı privacy-notice
       (ör. https://www.hijyenlab.com/de/privacy-notice/). İçine o klasördeki hijyenlab-privacy-notice.html
-      içeriğini yapıştırın. Formdaki onay kutusu bu adrese bağlanıyor. Hukukçu kontrolü önerilir.
+      içeriğini yapıştırın. Formdaki onay kutusu bu adrese bağlanıyor.
    d. Form: WPForms formunun her dile çevirisini WPML ile yapın; alan adları o dilin
       hijyenlab-iletisim-bolumu.html dosyasındaki önizleme formuyla aynı olsun.
    e. YENİ DİLLER (Yunanca, Bulgarca): WPML > Diller bölümünden Yunanca (el) ve Bulgarca (bg) dillerini
