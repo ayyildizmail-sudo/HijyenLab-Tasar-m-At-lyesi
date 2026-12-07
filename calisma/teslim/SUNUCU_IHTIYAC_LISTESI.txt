@@ -6,12 +6,14 @@ HijyenLab · SUNUCU İHTİYAÇ LİSTESİ (webmaster / sunucu yöneticisi için)
 A) TASARIM ATÖLYESİ (atolye.hijyenlab.com) — SİTE YAYINA GİRMEDEN ÖNCE ŞART (11 DİL)
 -----------------------------------------------------------------------------------
 Durum
-- Atölye, şirket sahibinin hesabındaki ChatGPT Sites platformunda çalışıyor (Cloudflare altyapısı, D1 veritabanı).
-  Ayrı bir Cloudflare hesabı GEREKMEZ.
+- YAYIN ALTYAPISI KARARI BEKLİYOR: atölyenin kodu şu an ChatGPT Sites'a göre kurulu (D1 veritabanı, ChatGPT ile
+  yönetici girişi). Seçenekler: (a) ChatGPT Sites'ta yayın, (b) şirketin kendi Cloudflare hesabı (Workers + D1;
+  yönetici girişi ve yayın düzeni yeniden yapılır). DNS kaydı bu karara göre değişir; karar verilmeden webmaster'a
+  kesin kayıt verilmez.
 - Yayına hazır kod: bu GitHub deposunda "yayin/hazirlik" dalı. DENEME yazısı kaldırıldı, 7 ürünün hepsinde talep
   kaydı açık, iki sekme sorunu düzeltildi, güvenlik başlıkları eklendi.
-- 11 dilin ana sayfasındaki atölye kutusu https://atolye.hijyenlab.com/?lang=<dil> adresini açar (Türkçe: adres
-  eksiz). Bu adres çalışmazsa kutu boş kalır.
+- 11 dilin ana sayfasındaki atölye kutusu https://atolye.hijyenlab.com/?lang=<dil> adresini açar (Türkçe dahil:
+  ?lang=tr). Bu adres çalışmazsa kutu boş kalır.
 - Çok dilli sürüm atölye deposunun "ozellik/cok-dil" dalında hazırlanıyor; yayından önce "yayin/hazirlik" ile
   birleştirilmiş olmalı (yabancı dillerde fiyatsız teklif akışı, 0006 göçü dahil).
 - Atölye güvenlik için YALNIZCA https://www.hijyenlab.com ve https://hijyenlab.com içinde açılır. Deneme sitesinde

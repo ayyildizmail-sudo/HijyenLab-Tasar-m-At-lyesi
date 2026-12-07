@@ -133,4 +133,11 @@ def uygula(T, yaz, ekler):
             if os.path.exists(f):
                 t = o = open(f, encoding='utf-8').read()
                 yaz(f, bolum(t, L, T), o)
+    # Türkçe de açıkça ?lang=tr ile gömülür (tarayıcısı İngilizce olan Türk ziyaretçi yabancı akışı görmesin; atölye oturumu notu)
+    tr = [f'{T}/hijyenlab-ana-sayfa-tr.html'] + [g for ek in ekler for g in glob.glob(f'{ek}/ana-sayfa/tr/index.html') + glob.glob(f'{ek}/ana-sayfa/index.html')]
+    for f in tr:
+        if os.path.exists(f):
+            t = o = open(f, encoding='utf-8').read()
+            t = t.replace('data-src="' + ATOLYE + '"', 'data-src="' + ATOLYE + '?lang=tr"').replace('href="' + ATOLYE + '"', 'href="' + ATOLYE + '?lang=tr"')
+            yaz(f, t, o)
     # llms.txt: uzman_ana.llms() sonrası LLMS_ESKI → LLMS_YENI (uzman_ana içinde)

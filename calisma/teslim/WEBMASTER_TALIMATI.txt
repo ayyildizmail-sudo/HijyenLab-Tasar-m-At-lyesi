@@ -75,7 +75,7 @@ Bitti. Sorunda: Araçlar → HijyenLab Kurulum → "Sonuç" kutusunun ekran gör
 EK A · TASARIM ATÖLYESİ: atolye.hijyenlab.com (YAYINDAN ÖNCE ŞART, sizin işiniz yalnızca DNS)
   Türkçe ana sayfadaki atölye kutusu https://atolye.hijyenlab.com/ adresini açar. Bu adres çalışmadan
   Türkçe sayfa yayına alınmamalı (kutu boş kalır).
-  - Şirket sahibi size atölye platformunun (ChatGPT Sites) verdiği DNS kayıtlarını iletecek (doğrulama TXT dahil).
+  - Şirket sahibi size atölyenin yayınlanacağı platformun verdiği DNS kayıtlarını iletecek (platform kararı bekleniyor).
     Bunları hijyenlab.com'un DNS yönetimine "atolye" alt adresi için ekleyin. Ana site etkilenmez.
     Onay 48 saate kadar sürebilir: siteyi beklemeden hemen yapın.
   - Atölye yalnızca www.hijyenlab.com ve hijyenlab.com içinde açılır; deneme sitesinde (staging) kutu boş
