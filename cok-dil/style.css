@@ -127,3 +127,8 @@ header.companyHeader{align-items:flex-start;gap:12px}header .companyIdentity{dis
 .filmFinishOptions input{width:auto;margin:.2em 0 0;accent-color:#075dc9}
 .filmFinishOptions small{display:block;margin-top:.2rem;color:#475c72}
 .filmFinishChoice[hidden]{display:none}
+
+/* Teklifi gör: eksik alan işareti ve düğme altı uyarısı */
+#pricing [aria-invalid="true"] { border-color: #c62828 !important; box-shadow: 0 0 0 2px rgba(198, 40, 40, .18); }
+.reviewHint { margin: 8px 0 0; padding: 10px 12px; border: 1px solid #f0c36d; border-radius: 8px; background: #fff8e1; color: #5d4037; font-size: .95rem; }
+.reviewHint[hidden] { display: none; }
