@@ -68,6 +68,7 @@ CI makinesine geliştirme ortamıyla aynı yazı tipleri (sans-serif = Inter) ve
 
 ## 3a. Kalıcı ürün sahibi kararları
 
+- **Yapay zekâ yok (7 Aralık 2026):** Yayındaki site hiçbir işi yapay zekâ ya da görüntü tanıma servisine yaptırmaz. Tüm görsel işleme kendi kodumuzla, müşterinin tarayıcısında yapılır. Yalnız panelde, anahtar girilirse açılan Google Vision logo araması (`/api/logo-source-search`) tamamen kaldırıldı. `tests/no-external-ai.test.mjs` testi, koda bir yapay zekâ servisi adresi ya da anahtarı girerse kırılır.
 - **Isıtıcı dolap bilgisi:** 7 × 12 ıslak mendil (BM21) dışındaki bütün fiyat tekliflerinin altında, isteğe bağlı ısıtıcı dolap RTD-23A kutusu gösterilir. Kutu hem teklif ekranında hem indirilen teklif JPG'sinde yer alır. Toplam tutara dahil edilmez, müşteriye seçim olarak sunulmaz, her teklifte otomatik çıkar. Baskısız teklifler de buna dahildir.
   - Bilgilerin tek kaynağı `frontend/heater-offer.js`.
   - `tests/heater-offer.test.cjs` testi şu durumlarda kırılır: kutu bir üründe kaybolursa, 7 × 12'de görünürse ya da toplam tutara girerse.
@@ -169,3 +170,13 @@ Bunlar yapılmadı. Bu ortamda yapılamazlar ya da ürün sahibinin kararını g
 - Önce `0006` göçü (yedekten sonra), sonra kod.
 - Türkçe sitedeki iframe adresine `?lang=tr` eklenmesi önerilir (tarayıcı dili İngilizce olan Türk ziyaretçi yanlışlıkla yabancı akışa düşmesin).
 - `?lang` parametresi ve iframe davranışı değişmedi; CSP `frame-ancestors` aynı.
+
+## Kendi Cloudflare hesabı (7 Aralık 2026, dal `ozellik/cloudflare`)
+
+- Barındırma kararı: ChatGPT Sites yerine şirketin kendi Cloudflare hesabı (Workers + D1). Panel yalnız ürün sahibine açık; giriş Cloudflare Access ile, e-postaya gelen kodla yapılır. Taşınacak eski kayıt yok.
+- `server/access-auth.mjs`: Access imzasını (RS256, aud, iss, süre) doğrular. Sahte başlık kabul edilmez. Test: `tests/access-auth.test.mjs`.
+- `app/admin-auth.ts`: Kendi hesapta Access ayarı eksikse panel tamamen kapalı kalır, eski kimliğe geri dönülmez.
+- `vite.config.ts`: `HL_DEPLOY=cloudflare` ile gerçek D1, Worker adı, özel alan adı ve ortam değişkenleri devreye girer. Saklama süreleri KVKK metnine göre: talep 365 gün, ölçüm kapalı (30 gün).
+- `.github/workflows/deploy.yml`: Yalnız elle başlatılır; onay kutusuna `YAYINLA` yazılması ve `production` ortam onayı gerekir. Testler → derleme → D1 göçleri → yayın.
+- Web yöneticisi kurulum adımları: `docs/CLOUDFLARE_KURULUM.md`.
+- Bekleyen: Cloudflare hesabı ve DNS bilgisi (web yöneticisinden). Yayın sonrası panel güvenlik betiği (`scripts/admin-spoof-check.mjs`) canlı adreste çalıştırılacak.

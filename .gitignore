@@ -48,3 +48,4 @@ yarn-error.log*
 
 /public/
 node_modules
+wrangler.migrations.json

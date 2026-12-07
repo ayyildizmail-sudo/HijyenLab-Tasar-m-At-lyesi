@@ -15,7 +15,34 @@ const { d1, r2 } = hostingConfig;
 const isCodexSeatbeltSandbox = process.env.CODEX_SANDBOX === "seatbelt";
 const managedLinux = readExecutionProfile() === "managed-linux";
 
+// Şirketin kendi Cloudflare hesabına yayın (HL_DEPLOY=cloudflare): gerçek D1 kimliği, Worker adı ve
+// atolye alt alan adı ortam değişkenlerinden gelir (.github/workflows/deploy.yml). Gizli değer yoktur.
+const ownCloudflare = process.env.HL_DEPLOY === "cloudflare";
+if (ownCloudflare && !/^[0-9a-f-]{36}$/.test(process.env.HL_D1_DATABASE_ID || "")) {
+  throw new Error("HL_DEPLOY=cloudflare: HL_D1_DATABASE_ID (D1 veritabanı kimliği) eksik veya hatalı.");
+}
+const ownDeployConfig = ownCloudflare
+  ? {
+      name: process.env.HL_WORKER_NAME || "hijyenlab-atolye",
+      ...(process.env.HL_DOMAIN
+        ? { routes: [{ pattern: process.env.HL_DOMAIN, custom_domain: true }] }
+        : {}),
+      workers_dev: !process.env.HL_DOMAIN,
+      vars: {
+        HOSTING: "own-cloudflare",
+        LEAD_COLLECTION_ENABLED: process.env.HL_LEAD_COLLECTION_ENABLED || "true",
+        LEAD_RETENTION_DAYS: process.env.HL_LEAD_RETENTION_DAYS || "365",
+        ANALYTICS_ENABLED: process.env.HL_ANALYTICS_ENABLED || "false",
+        ANALYTICS_RETENTION_DAYS: process.env.HL_ANALYTICS_RETENTION_DAYS || "30",
+        ACCESS_TEAM_DOMAIN: process.env.HL_ACCESS_TEAM_DOMAIN || "",
+        ACCESS_AUD: process.env.HL_ACCESS_AUD || "",
+        ADMIN_USER_IDS: process.env.HL_ADMIN_USER_IDS || "[]",
+      },
+    }
+  : {};
+
 const localBindingConfig = {
+  ...ownDeployConfig,
   main: "./worker/index.ts",
   // This app collects preferences, not request telemetry.
   observability: { enabled: false },
@@ -24,8 +51,9 @@ const localBindingConfig = {
     ? [
         {
           binding: d1,
-          database_name: "site-creator-d1",
-          database_id: SITE_CREATOR_PLACEHOLDER_DATABASE_ID,
+          database_name: ownCloudflare ? process.env.HL_D1_DATABASE_NAME || "hijyenlab-atolye" : "site-creator-d1",
+          database_id: ownCloudflare ? process.env.HL_D1_DATABASE_ID : SITE_CREATOR_PLACEHOLDER_DATABASE_ID,
+          migrations_dir: "drizzle",
         },
       ]
     : [],

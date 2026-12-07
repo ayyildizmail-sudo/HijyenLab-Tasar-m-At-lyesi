@@ -1,6 +1,6 @@
 import { env } from 'cloudflare:workers';
 import { handleAdminStatus } from '../../../../../../server/lead-service.mjs';
-import { getChatGPTUser } from '../../../../../chatgpt-auth';
+import { getAdminUser as getChatGPTUser } from '../../../../../admin-auth';
 export const dynamic = 'force-dynamic';
 async function handle(request: Request, context: {params: Promise<{id:string}>}) {
   return handleAdminStatus(request, env, env.DB, await getChatGPTUser(), (await context.params).id);
