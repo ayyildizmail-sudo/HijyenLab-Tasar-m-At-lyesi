@@ -6,3 +6,9 @@ Bu dal yalnızca **deneme** içindir; canlı site değildir.
 - İçerdiği düzeltmeler: iki sekmede kayıt kaybı, iki logolu teklif görseli fotoğraftaki tabela yazısından yapay zekâsız otomatik logo (tamamen tarayıcıda çalışır) ve Grup 1 düzeltmeleri (kenar şeridi/çerçeve, yuvarlak rozet zemini, teknik çizim tedbiri, renk ailesi koruma, tam renkli resim) ve ürün/tabela fotoğrafından yerel baskı ayırma (yerel yön modeli dahil). Ayrıca: yerel yazı tanıma (PP-OCRv3, tarayıcıda) ile temiz yazı tipiyle yeniden çizme, Türkçe harfler, neon/ışıklı tabela temizliği, beyaz filmde gerçek renkler, müşterinin kırmızı kalem işaretlerinin yorumlanması, vektörel HijyenLab logosu ve Şerefe onaylı çizimi. Talep veritabanı düzeltmesi sunucu tarafında olduğu için bu statik önizlemede etkisizdir.
 - Statik sayfadır: sunucu API'leri (talep kaydı, koku istatistiği, logo arama) yoktur; uygulama bunu kendisi belirtir. Hiçbir müşteri bilgisi dışarı gönderilmez.
 - Taslaklar yalnızca açan cihazın tarayıcısında saklanır.
+
+## Çok dil önizlemesi (`cok-dil/`)
+
+- Adres: `.../cok-dil/?lang=en` (tr, en, de, fr, es, ru, ro, ar, el, bg, it).
+- Kaynak: `ozellik/cok-dil` dalı, commit `cbc035e`, klasör `frontend/` (değiştirilmeden kopyalandı).
+- Statik sayfa: yabancı dildeki "Teklif isteğimi gönder" sunucu olmadığı için kaydedilmez; WhatsApp bağlantısı çalışır.
