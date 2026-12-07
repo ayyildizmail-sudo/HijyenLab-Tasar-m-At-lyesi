@@ -15,7 +15,7 @@
     const name = clean(input.name, 80), phone = clean(input.phone, 25), address = clean(input.address, 300);
     if (name.length < 3 || !/\s/.test(name)) return { field: 'sampleName', message: 'Adınızı ve soyadınızı yazın.' };
     const digits = phone.replace(/\D/g, '');
-    if (!/^\+?[0-9 ()-]+$/.test(phone) || digits.length < 10 || digits.length > 13) return { field: 'samplePhone', message: 'Geçerli bir telefon numarası yazın.' };
+    if (!/^\+?[0-9 ()-]+$/.test(phone) || digits.length < 10 || digits.length > 15) return { field: 'samplePhone', message: 'Geçerli bir telefon numarası yazın.' };
     if (address.length < 10) return { field: 'sampleAddress', message: 'Numunenin gönderileceği açık adresi yazın.' };
     const products = (input.products || []).filter(id => PRODUCTS.some(p => p[0] === id));
     if (!products.length) return { field: 'sampleProducts', message: 'İlgilendiğiniz en az bir ürünü işaretleyin.' };
