@@ -4,13 +4,13 @@
 # numune/WhatsApp düğmeleri ekrandayken gizlenir. Birden çok kez çalıştırmak güvenlidir.
 import os, re, glob
 
-AKTIF = False  # kullanıcı onayından sonra True yapılır
+AKTIF = True  # 07.12.2026 kullanıcı onayı
 
 CSS_BAS = '.hl-serit{display:none}'
 CSS_SON = '@media(prefers-reduced-motion:reduce){.hl-serit{transition:none}}'
 EK_CSS = ('@media(max-width:760px){body.hl-serit-acik .hl-yeni .hl-yukari{bottom:calc(84px + env(safe-area-inset-bottom,0px))}}')
 JS = ("<script>/* Telefonda sabit alt şerit (ürün sayfası) */(function(){function kur(){var b=document.querySelector('.hl-serit');"
-      "if(!b)return;document.body.appendChild(b);var ilt=document.querySelector('.hl-yeni .kahraman .btn.f'),"
+      "if(!b)return;document.body.appendChild(b);var ilt=document.querySelector('.hl-yeni .kahraman .btn'),"
       "son=document.querySelector('.hl-yeni .btn.w'),gec=false,gizle=false,g=function(){var a=gec&&!gizle;"
       "b.classList.toggle('on',a);document.body.classList.toggle('hl-serit-acik',a);};"
       "var bk=false,bak=function(){bk=false;var x=ilt?ilt.getBoundingClientRect().bottom<0:window.scrollY>400;"
@@ -37,9 +37,14 @@ def isle(s, serit, css):
     if 'class="hl-serit"' in s:
         return s
     m = re.search(r'<a class="btn f" href="([^"]*)"', s)
-    if not m:
-        return s
-    serit = serit.replace('href="#hl-atolye-uygulama"', 'href="' + m.group(1) + '"')
+    if m:
+        hedef = m.group(1)
+    else:  # ısıtıcı sayfası: "fiyat al" düğmesi yok; numune bağlantısının dil önekiyle atölyeye git
+        m = re.search(r'href="(/(?:[a-z]{2}/)?)#ucretsiz-numune"', s)
+        if not m:
+            return s
+        hedef = m.group(1) + '#hl-atolye-uygulama'
+    serit = serit.replace('href="#hl-atolye-uygulama"', 'href="' + hedef + '"')
     k = s.find('<button type="button" class="hl-yukari"')
     if k < 0:
         return s

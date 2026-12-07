@@ -387,3 +387,4 @@ Kullanıcı onayladı; çevirilerde bu farklar bilerek korunur:
 - Blog 14 (11 dil): rulo/katlı 60 gr/m² ve mendil 50 gr/m² kumaşa "spunlace" eklendi (liste, görsel altı, SSS). Kaynak: blog-taslak-*.html yazi14 + italyanca/blog-it.json.
 - Yabancı 10 dil ana sayfa: slogan "otel ve restoranlar" (ör. en "Trusted by leading hotels and restaurants"); SSS'ye 14. soru teslim şekli: EXW, FCA, FOB, CIF, DAP + Euro palet 120×80 cm, ~350 kg; para/fiyat yok. Kod: araclar/uzman_son.py (SLOGAN, TESLIM). TR'ye eklenmez.
 - Dikkat: blog_teslim.py yalnız tr çalıştırılırsa teslim/blog/gorseller temizlenir; her zaman tüm dillerle çalıştır.
+- Ürün sayfaları (6 sayfa × 11 dil): telefonda ana sayfadaki sabit alt şerit eklendi (araclar/uzman_urun_serit.py, kullanıcı onayı 07.12). Isıtıcıda "fiyat al" → ana sayfa atölyesi. Masaüstünde görünmez; sayfa sonundaki numune/WhatsApp düğmeleri ekrandayken gizlenir. Test: 66 sayfa sorunlu 0.
