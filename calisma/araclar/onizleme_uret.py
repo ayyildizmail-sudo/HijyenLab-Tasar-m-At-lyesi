@@ -10,7 +10,7 @@ from urllib.parse import urljoin
 T = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'teslim')
 W = sys.argv[1]
 P = 'https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/'
-DILLER = 'tr en de fr es ru ro ar el bg'.split()
+DILLER = 'tr en de fr es ru ro ar el bg it'.split()
 
 
 def ana_yol(L):
@@ -26,6 +26,15 @@ for f in glob.glob(f'{T}/yeni-sayfalar/*/hijyenlab-*.html'):
     m = re.search(r'adres: (/\S*/)', open(f, encoding='utf-8').read(600))
     if m:
         ADRES[m.group(1)] = (L, f)
+
+
+# blog adresleri: dosya adı NN-slug → /<dil>/blog/slug/ (00 = blog ana sayfası)
+for L in DILLER:
+    d = T + ('/blog' if L == 'tr' else '/blog-diller/' + L)
+    for f in glob.glob(d + '/[0-9][0-9]-*.html'):
+        n = os.path.basename(f)[:-5]
+        yol = ('' if L == 'tr' else '/' + L) + '/blog/' + ('' if n.startswith('00-') else n[3:] + '/')
+        ADRES[yol] = (L, f)
 
 
 def baglantilar(t):
@@ -47,23 +56,40 @@ def baglantilar(t):
 def ortak(t):
     t = t.replace('/wp-content/uploads/hijyenlab-site/', P + 'site-gorsel/')
     t = t.replace('/wp-content/uploads/hijyenlab-yeni-sayfalar/', P + 'sayfa-gorsel/')
+    t = t.replace('/wp-content/uploads/hijyenlab-blog/', P + 'blog-gorsel/')
     t = t.replace('https://atolye.hijyenlab.com/', P + 'cok-dil/')
     return baglantilar(t)
 
 
 def kabuk(L):
     """Mevcut önizleme ana sayfasından doctype…üst menü stili; göreli adresler mutlak yapılır."""
-    b = open(W + '/' + ana_yol(L) + 'index.html', encoding='utf-8').read()
+    yol = W + '/' + ana_yol(L) + 'index.html'
+    b = open(yol, encoding='utf-8').read() if os.path.exists(yol) else ''
+    if L == 'it' and '</header>' not in b:
+        b = open(W + '/ana-sayfa/en/index.html', encoding='utf-8').read()
+        b = b.replace('<html lang="en"', '<html lang="it"').replace('English ▾', 'Italiano ▾').replace(' aria-current="page" lang="en"', ' lang="en"')
+        b = b.replace('href="../en/"><img', 'href="../it/"><img')
+        for e, y in [('>Products<', '>Prodotti<'), ('>References<', '>Referenze<'), ('>Certificates<', '>Certificazioni<'), ('>Contact<', '>Contatti<')]:
+            b = b.replace(e, y)
+    if 'lang="it">Italiano</a>' not in b[:b.find('</header>')]:
+        h = b.find('</header>')
+        b = re.sub(r'(<a href="([^"]*)bg/"[^>]*lang="bg">Български</a>)', lambda m: m.group(1) + '<a href="' + m.group(2) + 'it/"' + (' aria-current="page"' if L == 'it' else '') + ' lang="it">Italiano</a>', b[:h]) + b[h:]
     d = b.find('<!doctype')
     h = b.find('</header>')
     e = b.find('</style>', h) + len('</style>')
     assert 0 <= d < h < e, L
     dil = re.search(r"data-diller='([^']*)'", b)
-    return b[d:e], (dil.group(1) if dil else None)
+    dil = dil.group(1) if dil else None
+    if dil and '"it"' not in dil:
+        dil = dil.rstrip('}') + ',"it":"' + ('it/' if L == 'tr' else '../it/') + '"}'
+    return b[d:e], dil
 
 
 os.makedirs(W + '/site-gorsel', exist_ok=True)
 os.makedirs(W + '/sayfa-gorsel', exist_ok=True)
+os.makedirs(W + '/blog-gorsel', exist_ok=True)
+for f in glob.glob(T + '/blog/gorseller/*'):
+    shutil.copy2(f, W + '/blog-gorsel/')
 for f in glob.glob(T + '/gorseller/*'):
     shutil.copy2(f, W + '/site-gorsel/')
 for f in glob.glob(T + '/yeni-sayfalar/gorseller/*'):
@@ -76,6 +102,7 @@ for L in DILLER:
     t = ortak(t)
     if dil:
         t = re.sub(r"data-diller='[^']*'", "data-diller='" + dil + "'", t)
+    os.makedirs(W + '/' + ana_yol(L), exist_ok=True)
     open(W + '/' + ana_yol(L) + 'index.html', 'w', encoding='utf-8').write(k + '\n' + t + '\n</body></html>\n')
     say += 1
     # ürün sayfaları için kabuk: göreli bağlantıları ana sayfa adresine göre mutlak yap
