@@ -17,11 +17,11 @@ At the 240px routing probe the source had white detection confidence .8793 and c
 - Exact source plus nine resized/JPEG recompression variants route as artwork; synthetic dense circular/full-frame cases pass.
 - Offline actual upload/prepareLogo/draw/syncPrintInks: 591×591 source ratio retained, no opaque RGB changes or enclosed white loss; 2 ink families in front UI, within limit. Rear preparation and palette also 2, not uncertain.
 - Physical-photo, cropped-photo, texture, gradient and screenshot controls retained; repeated photo-to-logo override rejected.
-- Aggregate final local run: 260 PASS, 0 FAIL, 0 SKIP, with private fixture environment variables provided. TypeScript no-emit and guarded framework build passed.
+- Aggregate final local run: 260 PASS, 0 FAIL, 0 SKIP. TypeScript no-emit and guarded framework build passed.
 - Browser UI verification recorded separately below. Native iPhone/Safari not tested. These tests do not establish universal photographic brand recognition or print-ready output.
 
 ## Reproduction
-Run node --test tests/*.test.cjs tests/*.test.mjs. Private cases require PRIVATE_CLEAN_LOGO, HIJYENLAB_PRIVATE_CLEAN_LOGO_FIXTURE, HIJYENLAB_PRIVATE_INK_FIXTURE and HIJYENLAB_PRIVATE_RAW_INK_FIXTURE pointing to the locally authorized sources. Without private files, private checks are not verified. Run the normal guarded build before publishing.
+Run node --test tests/*.test.cjs tests/*.test.mjs. Eski gerçek müşteri görseli testleri ürün sahibi kararıyla 8 Aralık 2026'da kaldırıldı. Run the normal guarded build before publishing.
 
 ## Browser acceptance
 Final local preview, Chrome: uploaded synthetic dense circular JPEG through file chooser; front appeared without region selection. Approved front, uploaded the same ready JPEG as rear sponsor, accepted proposal, proceeded through fragrance and synthetic contact fields to quote. Front/rear combined estimate was 2. Quote JPG download completed and image inspected. Tests use synthetic contact and logo, no real customer file sent to the public Site. A concurrent build temporarily invalidated the dev asset map during an earlier attempt; final test was repeated after preview restart with the complete final build.

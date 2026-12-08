@@ -1,5 +1,5 @@
 'use strict';
-const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const assert=require('node:assert/strict'),path=require('node:path');
 const {createCanvas,loadImage}=require('@napi-rs/canvas'),B=require('../frontend/background.js');
 function pixels(c){return c.getContext('2d').getImageData(0,0,c.width,c.height).data;}
 function canvas(w,h,bg){const c=createCanvas(w,h),x=c.getContext('2d');x.fillStyle=bg;x.fillRect(0,0,w,h);return c;}
@@ -32,10 +32,5 @@ const c=canvas(80,80,'#fff'),r=analyze(c);assert.equal(B.assessMaskAgreement(pix
 (async()=>{
  const photo=await loadImage(path.join(__dirname,'fixtures/photo-frame-geometry/source.jpeg'));
  for(const box of [[0,0,photo.width,photo.height],[350,300,670,550]]){const c=canvas(176,56,'#fff');c.getContext('2d').drawImage(photo,...box,0,0,176,56);assert(!flat(c).flatGraphic,'bounded thin-stroke path must reject tiny real physical photo');}
- // Customer fixtures remain outside the repository/public payload.
- if(process.env.PRIVATE_CUSTOMER_BATCH){for(const id of ['U20','U25','U28']){
-  const rec=JSON.parse(fs.readFileSync(path.join(process.env.PRIVATE_CUSTOMER_BATCH,id,'record.json'))),im=await loadImage(rec.input);
-  for(const max of [240,320]){const scale=Math.min(1,max/Math.max(im.width,im.height)),c=canvas(Math.round(im.width*scale),Math.round(im.height*scale),'#fff');c.getContext('2d').drawImage(im,0,0,c.width,c.height);const d=pixels(c),before=Buffer.from(d),r=analyze(c);assert(flat(c).flatGraphic,id+' flat at '+max);if(id==='U25'){const native=canvas(im.width,im.height,'#fff');native.getContext('2d').drawImage(im,0,0);const nativeData=pixels(native),copy=Buffer.from(nativeData);assert.equal(B.assessMaskAgreement(nativeData,native.width,native.height,r).allowed,false);assert.deepEqual(Buffer.from(nativeData),copy);assert.equal(r.reason,'preserved-frame-ground');assert.equal(r.color,'#ffffff');assert.equal(r.kind,'white');assert.equal(r.sourceGroundColor,'#f7f7f7');assert.equal(r.maskAllowed,false);}if(id==='U20'){assert.equal(r.reason,'coherent-small-flat-ground');assert.equal(r.color,'#231f20');}assert.deepEqual(Buffer.from(d),before);}
- }}
- console.log('PASS flat-ground routing: framed planes, native thin strokes, wide inverse, gradients, textures, scale disagreement'+(process.env.PRIVATE_CUSTOMER_BATCH?', private U20/U25/U28':''));
+ console.log('PASS flat-ground routing: framed planes, native thin strokes, wide inverse, gradients, textures, scale disagreement');
 })().catch(e=>{console.error(e);process.exitCode=1;});

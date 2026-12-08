@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-require-imports -- Node CommonJS regression harness. */
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict');
-const {createCanvas,loadImage}=require('@napi-rs/canvas');
+const {createCanvas}=require('@napi-rs/canvas');
 const Q=require('../frontend/photo-candidate-quality.js'),S=require('../frontend/standard-photo.js');
 function layer(color='#fff',fraction=1){const c=createCanvas(200,100),x=c.getContext('2d');x.fillStyle=color;x.fillRect(30,20,140*fraction,60);return c;}
 function px(c){return c.getContext('2d').getImageData(0,0,c.width,c.height);}
@@ -24,7 +24,4 @@ test('white-carrier and native layers do not invent direct crop correspondence',
 });
 test('complete colored carrier extraction remains eligible',async()=>{
  const image=createCanvas(600,900),x=image.getContext('2d');x.fillStyle='#eeeeee';x.fillRect(0,0,600,900);x.fillStyle='#77343d';x.fillRect(60,100,480,680);x.fillStyle='#eeeeee';x.fillRect(130,200,35,130);x.fillRect(130,200,130,12);x.fillRect(370,480,22,110);x.fillStyle='#464646';x.fillRect(240,650,100,2);const result=await S.prepareColoredApprox(image,createCanvas);assert(result);const verdict=Q.assess(image,result,{createCanvas});assert(verdict.accepted,JSON.stringify(verdict));
-});
-test('mandatory hash-verified Giritli original rejects partial extraction',async()=>{
- const fixture=require('./private-photo-fixtures.cjs').fixture('giritli');const image=await loadImage(fixture.bytes),result=await S.prepare(image,{createCanvas}),before=Buffer.from(result.canvas.getContext('2d').getImageData(0,0,result.canvas.width,result.canvas.height).data),verdict=Q.assess(image,result,{createCanvas,sourceIdentity:{sha256:fixture.sha256,libraryFileId:fixture.libraryFileId}});assert.equal(verdict.accepted,false);assert.equal(verdict.reason,'source-light-content-lost');assert(verdict.evidence.lightRetention<.45);assert.deepEqual(Buffer.from(result.canvas.getContext('2d').getImageData(0,0,result.canvas.width,result.canvas.height).data),before,'inspection cannot edit the candidate');console.log(JSON.stringify({method:result.processing.method,verdict}));
 });

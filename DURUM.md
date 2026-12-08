@@ -22,17 +22,17 @@ Tek komut:
 node scripts/run-tests.mjs
 ```
 
-Sonuç (1 Aralık 2026): **243 dosya (`.test.cjs` ve `.test.mjs`), 231 geçti, 12 gizli görsel bekliyor, 0 başarısız.** Ürün kuralları kontrolü ve dosya sürüm kontrolü de geçti. Sunucu testleri (`npm run test:server`) 35/35.
+Sonuç (8 Aralık 2026): **249 dosya (`.test.cjs` ve `.test.mjs`), 249 geçti, 0 başarısız.** Ürün kuralları kontrolü ve dosya sürüm kontrolü de geçti. Sunucu testleri (`npm run test:server`) 54/54.
 
 Komut ayrıca şunları kontrol eder:
 - `scripts/sync-commercial-rules.mjs --check`: sunucudaki kural kopyası katalogla aynı mı?
 - `scripts/check-version-assets.mjs`: `index.html` içindeki `?v=` değerleri dosyalarla uyuşuyor mu?
 
-**Gizli görsel bekleyen 12 test** `tests/private-fixture-tests.json` dosyasında listeli. Bunlar gerçek müşteri fotoğraflarıyla çalışır. Fotoğraflar gizlilik nedeniyle repoda yok. Ortam değişkeniyle verilirse testler tam çalışır. Test kapısı bunları atlamaz, ayrı bir satırda listeler. Listede olmayan bir test bu yüzden başarısız olursa "başarısız" sayılır.
+**Gerçek müşteri görselleri (8 Aralık 2026, ürün sahibi kararı):** 12 müşterinin görselleri silindi ve hiçbir yerde kullanılmaz. Bu görselleri ortam değişkeniyle arayan testler, alt testler, fikstür çözücüsü ve "gizli görsel bekliyor" kategorisi kaldırıldı; testler yalnız repodaki sentetik/onaylı fikstürleri kullanır. Test kapısı artık atlanan alt testi veya eksik fikstürü de başarısız sayar. `tests/no-private-customer-fixtures.test.mjs`, bu kullanım yolları ya da müşteri adları repoya geri girerse kırılır.
 
 Kurulum: `npm install`. Görsel testleri `@napi-rs/canvas` paketine ihtiyaç duyar, bu paket `npm install` ile gelir.
 
-**Derleme notu:** `npm run build`, derlemeden önce logo regresyon kapısını (`scripts/check-logo-regressions.mjs`) çalıştırır. Bu kapı gizli müşteri fotoğraflarını istediği için, fotoğraflar olmayan makinede derleme baştan durur. Yalnızca derlemeyi denemek için:
+**Derleme notu:** `npm run build`, derlemeden önce logo regresyon kapısını (`scripts/check-logo-regressions.mjs`) çalıştırır. 8 Aralık 2026'dan beri bu kapı gerçek müşteri görseli istemez; `node scripts/check-logo-regressions.mjs` (155 test dosyası) görseller olmadan geçti. Logo kapısını atlayıp yalnızca derlemeyi denemek için:
 
 ```
 node scripts/prepare-legacy-frontend.mjs --preview-only && node scripts/run-framework.mjs build
@@ -94,7 +94,7 @@ CI makinesine geliştirme ortamıyla aynı yazı tipleri (sans-serif = Inter) ve
 - 24 başarısız test kapatıldı:
   - 12 test eskimişti ve güncel davranışa uyarlandı.
   - 2 test gerçek hatayı gösteriyordu ve hatalar düzeltildi: JPEG halkalanması ile kenar yumuşatması ayrı mürekkep sayılıyor, bu da klişe sayısını şişiriyordu. 23 müşteri görselinde sonuç ve renk sayısı birebir aynı kaldı.
-  - Geriye kalan 12 test gizli görsel bekliyor.
+  - Geriye kalan 12 test gizli görsel bekliyordu (8 Aralık 2026'da kaldırıldı, bkz. bölüm 2).
 - Ürün kuralları tek kaynakta toplandı.
 - Müşteri adları uygulama dosyalarından çıkarıldı.
 - Eski sürüm belgeleri `docs/arsiv/` klasörüne taşındı.
@@ -109,7 +109,7 @@ Bunlar yapılmadı. Bu ortamda yapılamazlar ya da ürün sahibinin kararını g
 4. KVKK aydınlatma metni, saklama süresi ve veri işleyen sözleşmeleri. — TAMAM (ürün sahibi, 7 Aralık 2026).
 5. Numune ve tekrar sipariş taleplerinin açık izinle sunucuda kaydedilmesi. Veritabanı değişikliği gerekir.
 6. Eğik veya kavisli tabela yazısı için kullanıcının köşe işaretleyerek onayladığı bir "düzleştirme önerisi".
-7. Gizli görsel testleri için erişimi kısıtlı ayrı bir test ortamı.
+7. ~~Gizli görsel testleri için erişimi kısıtlı ayrı bir test ortamı.~~ Gereksiz: gerçek müşteri görseli testleri 8 Aralık 2026'da kaldırıldı.
 8. Ön yüzde global değişkenlere bağımlılığın envanteri ve kademeli olarak modüllere ayrılması.
 9. **Açılış mockupları değişecek (ürün sahibi isteği, 1 Aralık 2026):** Uygulama açılınca otomatik dönen tasarım örnekleri farklı firmalarla değiştirilecek. Hem renkli zemin hem beyaz zemin örnekleri olacak. Firma listesi ürün sahibinden (`frontend/preview-sources.js`, `frontend/gallery-examples/`). — YAPILDI: Hilton, Yakamengen, Rixos, Uluova (müşterinin açık tasarımından ön + arka yüz), Swissotel.
 
@@ -125,7 +125,7 @@ Bunlar yapılmadı. Bu ortamda yapılamazlar ya da ürün sahibinin kararını g
 |---|---|
 | `frontend/` | Uygulamanın kendisi (düz JavaScript). Görsel işleme dosyaları: `product-photo.js`, `text-redraw.js`, `sign-lettering.js`, `print-inks.js`, `flexo-design-proposal.js`. |
 | `app/`, `server/`, `worker/`, `db/`, `drizzle/` | Cloudflare sunucu tarafı, API uçları ve veritabanı şeması. |
-| `tests/` | `*.test.cjs` testleri, `private-fixture-tests.json`. |
+| `tests/` | `*.test.cjs` ve `*.test.mjs` testleri, `fixtures/` (sentetik/onaylı girdiler). |
 | `scripts/` | Test kapısı, kural eşitleme, dosya sürümleme, derleme yardımcıları. |
 | `docs/` | Güncel teknik notlar (TCMB servisi, flekso üretim, kaynak zemin kapsamı vb.). |
 | `docs/arsiv/` | Eski sürüm notları ve kanıt belgeleri. Yalnızca tarihsel kayıt. |

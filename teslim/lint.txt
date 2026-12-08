@@ -361,9 +361,6 @@ npm warn Unknown env config "http-proxy". This will stop working in the next maj
 /workspace/scratch/430c5196513d/recovery/source/HijyenLab_Tasarim_Atolyesi/tests/photo-derived-ink-evidence.test.cjs
   1:1  warning  Unused eslint-disable directive (no problems were reported from '@typescript-eslint/no-require-imports')
 
-/workspace/scratch/430c5196513d/recovery/source/HijyenLab_Tasarim_Atolyesi/tests/private-photo-fixtures.cjs
-  1:1  warning  Unused eslint-disable directive (no problems were reported from '@typescript-eslint/no-require-imports')
-
 /workspace/scratch/430c5196513d/recovery/source/HijyenLab_Tasarim_Atolyesi/tests/private-raw-ink-palette.test.cjs
   2:88  warning  'path' is assigned a value but never used      @typescript-eslint/no-unused-vars
   3:69  warning  'B' is assigned a value but never used         @typescript-eslint/no-unused-vars

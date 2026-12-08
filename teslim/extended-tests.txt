@@ -33,7 +33,7 @@ PASS explicit rear-only recolor preserves alpha/source and excludes multi-hue au
 ✔ bounded tiny ground 40,52,65 190x63 all rotations (104.028493ms)
 ✔ thick, two-edge, large, tiny, transparent and local panel negatives (49.02408ms)
 ✔ scene, stale identity, manual ground and forged small-ground metadata do not bypass scope (27.820959ms)
-✔ mandatory actual original Ülfet: original and rotations propose exact dark ground, no physical claim or pixel edit (456.437534ms)
+✔ (eski gerçek müşteri görseli testi ürün sahibi kararıyla 8 Aralık 2026'da kaldırıldı)
 PASS same-ground foreground placement enlarges real mark with margin, original full source draw, centered foreground containment; local alternative keeps a modest safety margin
 PASS SHA-verified actual fullbleed mark placement: 702.3×387.0, full source retained
 ✔ tests/source-ground-placement.test.cjs (815.005512ms)

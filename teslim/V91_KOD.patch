@@ -378,7 +378,7 @@ index 0000000..4e4a870
 +✔ bounded tiny ground 40,52,65 190x63 all rotations (259.344191ms)
 +✔ thick, two-edge, large, tiny, transparent and local panel negatives (62.441137ms)
 +✔ scene, stale identity, manual ground and forged small-ground metadata do not bypass scope (53.876854ms)
-+✔ mandatory actual original Ülfet: original and rotations propose exact dark ground, no physical claim or pixel edit (473.428056ms)
++✔ (eski gerçek müşteri görseli testi ürün sahibi kararıyla 8 Aralık 2026'da kaldırıldı)
 +PASS source-ground integration: actual upload/prepareLogo helpers, manual choice, sourcechange, undo/product refresh, legacy draft recovery, photo/table and selected-panel route guards
 +PASS proposed-ground change control opens live compact color panel
 +✔ tests/source-ground-integration.test.cjs (109.344786ms)

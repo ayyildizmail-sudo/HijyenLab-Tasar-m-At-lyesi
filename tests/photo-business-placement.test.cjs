@@ -11,7 +11,7 @@ for(const id of ['BM12','BM11','BM13','BM15','BM545','BM21','OSHIBORI']){
  assert.equal(inset.center.x,(area.left+area.right)/2);assert.equal(inset.center.y,(area.top+area.bottom)/2);assert(Math.abs(inset.drawRect.x+inset.width/2)<1e-10);assert(Math.abs(inset.drawRect.y+inset.height/2)<1e-10);
  assert(inset.width<=(area.right-area.left)*.84+1e-8);assert(inset.height<=(area.bottom-area.top)*.84+1e-8);
  assert.equal(c.visibleLogoPlan({}).width,inset.width,'Repeated render does not progressively shrink');
- c.state.photoPlacementProfile=null;assert.equal(c.visibleLogoPlan({}).width,normal.width,'Native/SETTAR paths retain prior fit');
+ c.state.photoPlacementProfile=null;assert.equal(c.visibleLogoPlan({}).width,normal.width,'Native paths retain prior fit');
 }
 assert(app.includes('state.photoPlacementProfile=null;state.sourceGroundPlacement=null;state.logoName=f.name'),'Replacement clears prior business-block fit');
 console.log('PASS photo multi-row business-block: 16% proportional inset, centered safe margins across product areas, stable refresh and unchanged native/other photo fit');

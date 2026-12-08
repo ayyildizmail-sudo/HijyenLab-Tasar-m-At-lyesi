@@ -129,22 +129,3 @@ test('user work or newer navigation while awaiting section settlement prevents d
  for(const type of ['pointerdown','input','keydown','wheel','touchstart']){const h=navigationHarness();h.apply();h.frame();h.input(type);h.scroll(438);h.end();h.settle();assert.equal(h.animations.length,0,type);assert.equal(h.canvas.style.opacity,'');}
  const h=navigationHarness();h.apply();h.frame();h.doc.getElementById('design').hidden=true;h.doc.getElementById('pricing').hidden=false;h.browser.step=2;h.browser.HijyenLabResponsiveJourney.enter('pricing');h.scroll(438);h.end();h.settle();assert.equal(h.animations.length,0);assert.equal(h.canvas.style.opacity,'');
 });
-
-test('real photographed independent-emblem upload triggers the short animation while normal approval remains pending',async()=>{
- // Reuse the actual public-upload fixture harness, not a stub logo or a static SVG.
- // Its image decoding, local-emblem algorithm, adapter, PNG verification and
- // source-bound processing commit all run unchanged; DOM timing is modeled here.
- const source=fs.readFileSync('tests/customer-ground-upload-independent.test.cjs','utf8'),boundary=source.indexOf("test('normal upload gives");assert(boundary>0);
- const fixture={require,__dirname:__dirname,File,Blob,Buffer,console,process};vm.runInNewContext(source.slice(0,boundary)+'\nglobalThis.fixtureSetup=setup;globalThis.fixtureUpload=upload;',fixture);
- const file=process.env.HIJYENLAB_PRIVATE_BIRTAT||require('node:path').resolve(__dirname,'../../new_failure_1139/original/cc25b83c-fa4b-41c0-8467-0bd3990faa63.jpeg');assert(fs.existsSync(file),'Actual independent-emblem source fixture is required');
- const bytes=fs.readFileSync(file),hash=require('node:crypto').createHash;assert.equal(hash('sha256').update(bytes).digest('hex'),'90036dd9686bac49827a66501def598f160664b7e71f99c55f1b8b191ba1c26b');
- const c=fixture.fixtureSetup(),h=harness(true),requests=[];c.step=1;c.isUnprinted=()=>false;c.isReferencePreview=()=>false;c.isDeclaredQuote=()=>false;
- c.HijyenLabJourneyMotion={logo(event){requests.push(event);h.api.request(event);},reset:()=>h.api.reset()};
- c.draw=()=>{h.api.beforeDraw();h.api.capture(h.data);};
- await fixture.fixtureUpload(c,new File([bytes],'customer-package-photo.jpg',{type:'image/jpeg'}));
- const live=c.processingSession.getState();assert.equal(live.status,'ready',c.lastStatus);assert.equal(live.result.method,'source-independent-emblem-proposal-v2');assert(c.state.extractionApprovalRequired);assert(c.state.nativeContentReviewRequired);assert.equal(c.processingSession.isApproved(c.designFingerprint()),false);assert.equal(requests.length,1);assert(requests[0].current(),'pending ordinary appearance approval must not suppress presentation of an applied logo');assert.equal(h.animations.length,1,'native microtask runs after route finally clears processing, without manually delaying the response');
- const stateBefore=JSON.stringify(c.state),recordBefore=JSON.stringify(live),pixelsBefore=c.state.logo;
- h.flush();assert.equal(h.animations.length,1);assert.equal(h.animations[0].options.duration,1400);assert.deepEqual(h.animations[0].frames.map(f=>f.transform),['scale(1)','scale(.97)','scale(1.035)','scale(1)']);h.animations[0].onfinish();
- assert.equal(c.state.logo,pixelsBefore);assert.equal(JSON.stringify(c.state),stateBefore);assert.equal(JSON.stringify(c.processingSession.getState()),recordBefore);assert.equal(c.processingSession.isApproved(c.designFingerprint()),false);
- c.draw();c.presentAppliedLogo(c.state.processingResult);h.flush();assert.equal(h.animations.length,1,'neither redraw nor a repeated committed record replays the sequence');
-});

@@ -21,6 +21,5 @@ const rules={minimum:{white:5200,colored:10000},maxQuantity:100000,unitsPerBox:4
  // Verified screenshot/technical callers historically lack connected: reacquire
  // evidence rather than dropping their successful white masks.
  const c=createCanvas(200,160),x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,200,160);x.fillStyle='#222';x.fillRect(60,40,80,80);await upload(c);delete ctx.state.bgDetection.connected;assert.notEqual(ctx.prepareLogo(),ctx.logoImg);
- if(process.env.PRIVATE_CUSTOMER_BATCH){const r=JSON.parse(fs.readFileSync(path.join(process.env.PRIVATE_CUSTOMER_BATCH,'U25/record.json'))),im=await loadImage(r.input),c=createCanvas(im.width,im.height);c.getContext('2d').drawImage(im,0,0);await upload(c);assert.equal(ctx.state.bgDetection.maskAllowed,false);assert.equal(ctx.prepareLogo(),ctx.logoImg);assert.equal(ctx.state.bg,'#ffffff');}
  console.log('PASS actual logo handler/prepareLogo/feedback, preserved frame, stale flag, metadata cache, scale failure, missing evidence fallback, white exterior masks, preserved inverse/local ground and explicit-only colored package pricing');
 })().catch(e=>{console.error(e);process.exitCode=1;});

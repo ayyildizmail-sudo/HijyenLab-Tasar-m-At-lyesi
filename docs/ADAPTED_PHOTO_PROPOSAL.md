@@ -29,21 +29,12 @@ Dependencies are `experimental-colored-packet.js` and `experimental-packet-group
 
 ## Validation scope
 
-Two materialized real positives were inspected: the original red packet and the independent low-chroma purple packet. Main business content is retained; this is not universal photo coverage. Exact original quarter-turn variants, red/blue/green/low-chroma synthetic controls, small genuine colored/dark marks, competing carriers, clipped/empty sources, symmetric orientation and inside-row uncertainty are tested. Three other real photo families remain declined by this restricted adapter and retain their existing routes.
+Exact quarter-turn variants, red/blue/green/low-chroma synthetic controls, small genuine colored/dark marks, competing carriers, clipped/empty sources, symmetric orientation and inside-row uncertainty are tested synthetically; this is not universal photo coverage. Eski gerçek müşteri görseli testleri ürün sahibi kararıyla 8 Aralık 2026'da kaldırıldı.
 
 The prototype's source-ground, source identity, front approval and palette/pricing guards must be tested at full UI level separately. No production publish is authorized by a module test result.
 
-## Mandatory private fixture setup
+## Test kapsamı
 
-Never copy these customer inputs into `frontend`, `public`, generated bundles or public CI artifacts. Materialize through the supported Library flow into a private local directory.
+Eski gerçek müşteri görseli testleri ürün sahibi kararıyla 8 Aralık 2026'da kaldırıldı. Bu modül artık yalnız sentetik görsellerle test edilir; gizli fikstür çözücüsü ve ilgili ortam değişkenleri yoktur.
 
-| Key | Original filename | Library ID | SHA256 |
-|---|---|---|---|
-| `settar` | `0041493a-01fc-4582-8995-abd7a0979e4d.jpeg` | `libfile_5530d59b0db08191ad3ecbef0e9b7c22` | `a2c1ec3eb154727b4748ff8f9584103951289b823103c5b04686e86ebc45d073` |
-| `giritli` | `21cb00f1-cd37-4faf-8d6f-970400493484.jpeg` | `libfile_542f9dfb4bd88191a53a07f9171c92fc` | `02db71e0f4f7c861a34595c27a2fc76e36609ce99b513bf38d5108ae6a60664b` |
-
-Set `HIJYENLAB_PRIVATE_PHOTO_ROOT` to a directory containing those original filenames (or `settar.jpeg` and `giritli.jpeg`). Alternatively set `HIJYENLAB_PRIVATE_SETTAR` and `HIJYENLAB_PRIVATE_GIRITLI` to explicit files. If neither is configured, the helper checks the known materialized local workspace. Explicit configuration never silently falls back elsewhere.
-
-`tests/private-photo-fixtures.cjs` exports `fixture(name)` → `{path, bytes, sha256, filename, libraryFileId}` and `manifest`. Missing files or a mismatched digest fail loudly, not skip or substitute synthetic images.
-
-Run `node --test tests/adapted-photo-proposal.test.cjs tests/experiments/packet-grouping.test.cjs` for the mandatory core acceptance checks. `tests/experiments/colored-packet-diagnostic.test.cjs` retains the historical lower-level diagnostic tests; those are not a substitute for the mandatory full adapted proposal gate.
+Run `node --test tests/adapted-photo-proposal.test.cjs tests/experiments/packet-grouping.test.cjs` for the core synthetic checks. `tests/experiments/colored-packet-diagnostic.test.cjs` retains the historical lower-level synthetic diagnostic tests.

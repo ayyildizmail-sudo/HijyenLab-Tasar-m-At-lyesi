@@ -397,14 +397,14 @@ PASS Unmodelled isolated faint line rejects rather than silently deleting it
 [logo release gate] tests/ground-case-consistency.test.cjs
 PASS ground hex casing: real resolver, pricing, minimum copy and front canvas; grey/pastel and explicit Pantone intent preserved.
 [logo release gate] tests/accepted-artwork-palette.test.cjs
-﹣ real accepted artwork: unsupported matte and dark edge do not create extra plates (0.714965ms) # NOT_RUN: private accepted artwork fixture not supplied via HIJYENLAB_PRIVATE_INK_FIXTURE
-﹣ real palette union counts explicit rear black, but auto existing ink adds no plate (0.090616ms) # NOT_RUN: private accepted artwork fixture not supplied via HIJYENLAB_PRIVATE_INK_FIXTURE
+﹣ real accepted artwork: unsupported matte and dark edge do not create extra plates (0.714965ms) # NOT_RUN: private accepted artwork fixture not supplied (gizli fikstür testi 8 Aralık 2026'da kaldırıldı)
+﹣ real palette union counts explicit rear black, but auto existing ink adds no plate (0.090616ms) # NOT_RUN: private accepted artwork fixture not supplied (gizli fikstür testi 8 Aralık 2026'da kaldırıldı)
 ✔ two real blue/navy solid inks retained rather than hue merged (66.542657ms)
 ✔ genuine pale blue, neutral gray, black and white holes retain intended inks (85.066073ms)
 ✔ explicit near-white nonwhite ground remains paid ink (89.085718ms)
 ✔ gradient is not turned into a certain count by accepted-artwork flag (73.624547ms)
 ✔ more than six true flat inks remain outside automatic count support (65.353078ms)
-﹣ source pixels remain byte identical during inference (0.15254ms) # NOT_RUN: private accepted artwork fixture not supplied via HIJYENLAB_PRIVATE_INK_FIXTURE
+﹣ source pixels remain byte identical during inference (0.15254ms) # NOT_RUN: private accepted artwork fixture not supplied (gizli fikstür testi 8 Aralık 2026'da kaldırıldı)
 ℹ tests 8
 ℹ suites 0
 ℹ pass 5
@@ -451,7 +451,7 @@ PASS ground hex casing: real resolver, pricing, minimum copy and front canvas; g
 ℹ todo 0
 ℹ duration_ms 1193.960044
 [logo release gate] tests/private-raw-ink-palette.test.cjs
-﹣ private raw photo through current extraction, prepareLogo, and front/rear quote palette (0.590448ms) # NOT_RUN: private raw photograph not supplied via HIJYENLAB_PRIVATE_RAW_INK_FIXTURE
+﹣ private raw photo through current extraction, prepareLogo, and front/rear quote palette (0.590448ms) # NOT_RUN: private raw photograph not supplied (gizli fikstür testi 8 Aralık 2026'da kaldırıldı)
 ℹ tests 1
 ℹ suites 0
 ℹ pass 0

@@ -1,5 +1,4 @@
 /* eslint-disable @typescript-eslint/no-require-imports -- Node CommonJS regression harness. */
-// Optional private source: VIEWER_SOURCE=/absolute/path node tests/viewer-chrome-family.test.cjs
 // Resizes/JPEG derivatives belong to ONE source family, not independent examples.
 const assert=require('node:assert/strict'),{createCanvas,loadImage}=require('@napi-rs/canvas'),D=require('../frontend/screenshot-artwork.js');
 const results=[];function test(name,fn){try{fn();results.push({name,status:'PASS'});}catch(e){results.push({name,status:'FAIL',error:e.message});}}
@@ -27,6 +26,5 @@ test('Detection does not mutate any source bytes',()=>{const f=fixture(),p=f.x.g
 test('Photographic texture within viewer stops',()=>{const f=fixture();const p=f.x.createImageData(360,200);let seed=13;for(let i=0;i<p.data.length;i+=4){seed=(seed*1664525+1013904223)>>>0;p.data.set([seed&255,(seed>>>8)&255,(seed>>>16)&255,255],i);}f.x.putImageData(p,50,470);const r=detect(f);assert.ok(r?.needsSelection&&!r.box);});
 (async()=>{
  for(const file of ['tests/fixtures/sponsor-source/packet.jpeg','tests/fixtures/photo-frame-geometry/source.jpeg']){const i=await loadImage(file),c=createCanvas(i.width,i.height),x=c.getContext('2d');x.drawImage(i,0,0);test(`Physical source not corner-viewer crop: ${file}`,()=>assert.notEqual(D.detect(x.getImageData(0,0,i.width,i.height).data,i.width,i.height)?.confidence,'joint-viewer-chrome'));}
- if(process.env.VIEWER_SOURCE){const original=await loadImage(process.env.VIEWER_SOURCE);for(const [h,q]of [[original.height,null],[1600,null],[1200,85],[800,70],[1600,55]]){const w=Math.round(original.width*h/original.height),c=createCanvas(w,h),x=c.getContext('2d');x.drawImage(original,0,0,w,h);if(q){const jpeg=await loadImage(c.toBuffer('image/jpeg',q));x.drawImage(jpeg,0,0);}test(`Private same-source family h=${h} jpeg=${q??'original-decoded'}`,()=>{const r=D.detect(x.getImageData(0,0,w,h).data,w,h);assert.equal(r?.confidence,'joint-viewer-chrome');assert.equal(r.box[0],0);assert.equal(r.box[2],w);assert.ok(r.box[1]/h<.537&&r.box[1]/h>.45);assert.ok(r.box[3]/h>.683&&r.box[3]/h<.75);});}}
- console.log(JSON.stringify({privateFamilyRun:Boolean(process.env.VIEWER_SOURCE),results},null,2));if(results.some(r=>r.status==='FAIL'))process.exitCode=1;
+ console.log(JSON.stringify({results},null,2));if(results.some(r=>r.status==='FAIL'))process.exitCode=1;
 })().catch(e=>{console.error(e);process.exitCode=1;});

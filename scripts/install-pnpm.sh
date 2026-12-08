@@ -45,8 +45,8 @@ else
 fi
 
 runtime_root="${SITES_RUNTIME_ROOT:-${SITES_PROJECT_ROOT}/.sites-runtime}"
-private_store="${runtime_root}/pnpm-store"
-if [[ "${HOME}" != "${runtime_root}/home" || -L "${private_store}" ]]; then
+runtime_store="${runtime_root}/pnpm-store"
+if [[ "${HOME}" != "${runtime_root}/home" || -L "${runtime_store}" ]]; then
   echo "Dependency setup requires a project-owned writable home and pnpm store." >&2
   exit 78
 fi
@@ -110,7 +110,7 @@ acquire_shared_lock() {
   return 1
 }
 
-writable_store="${private_store}"
+writable_store="${runtime_store}"
 shared_store="${SITES_PNPM_SHARED_STORE:-}"
 if [[ "${shared_store}" == "/workspace/.sites-runtime/pnpm-store" &&
       ! -L "${shared_store}" && ! -L "${shared_store%/*}" &&

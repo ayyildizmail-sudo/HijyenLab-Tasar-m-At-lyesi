@@ -1,4 +1,4 @@
-// Release gate: test source files and private test fixtures, never generated/public assets.
+// Release gate: repo içindeki test kaynakları ve fikstürleri; üretilmiş/public varlıklar ve gerçek müşteri görselleri kullanılmaz.
 import { access, stat } from 'node:fs/promises';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
@@ -75,12 +75,10 @@ const suites = [
   'tests/flexo-single-family-gradient.test.cjs',
   'tests/proposal-palette-pricing.test.cjs',
   'tests/flexo-jpeg-boundary.test.cjs',
-  'tests/flexo-jpeg-boundary-handler.test.cjs',
   'tests/adapted-photo-proposal.test.cjs',
   'tests/experiments/packet-grouping.test.cjs',
   'tests/front-approval-boundary.test.cjs',
   'tests/flexo-design-ui.test.cjs',
-  'tests/interpretation-proposal-parity.test.cjs',
   'tests/customer-theme.test.cjs',
   'tests/native-flat-preview.test.cjs',
   'tests/photo-derived-ink-evidence.test.cjs',
@@ -127,7 +125,6 @@ const suites = [
   'tests/accepted-artwork-palette.test.cjs',
   'tests/accepted-rear-ink-palette.test.cjs',
   'tests/flat-jpeg-ink-palette.test.cjs',
-  'tests/private-raw-ink-palette.test.cjs',
   'tests/photo-matte-edge-color.test.cjs',
   'tests/carrier-printed-planes.test.cjs',
   'tests/print-policy.test.cjs',

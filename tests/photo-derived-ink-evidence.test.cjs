@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-require-imports */
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),{test}=require('node:test');
-const {createCanvas,loadImage}=require('@napi-rs/canvas'),PrintInks=require('../frontend/print-inks'),CombinedInks=require('../frontend/combined-inks'),PrintPolicy=require('../frontend/print-policy'),ProcessingSession=require('../frontend/processing-session');
+const {createCanvas}=require('@napi-rs/canvas'),PrintInks=require('../frontend/print-inks'),CombinedInks=require('../frontend/combined-inks'),PrintPolicy=require('../frontend/print-policy'),ProcessingSession=require('../frontend/processing-session');
 const pixels=c=>c.getContext('2d').getImageData(0,0,c.width,c.height).data;
 function harness(c,{photo=true,method='white-carrier-chromatic-and-dark-components',proposal=null,approved=true,sourceSHA='a'.repeat(64)}={}){
  const nodes={},session=ProcessingSession.create(),token=session.begin({sha256:sourceSHA});session.decoded(token,{width:c.width,height:c.height,coordinateFrame:'browser-decoded'});
@@ -23,12 +23,6 @@ test('native three and four, screen four and pale gray remain honest',()=>{
  const screen=harness(blocks(['#dfdfdf','#a0a0a0','#606060','#101010']),{photo:true,method:'screen-chrome-region'});assert.equal(screen.estimate().count,4);assert.equal(screen.estimate().uncertain,false);assert(screen.ctx.visualPreviewPolicyError());
  const pale=harness(blocks(['#101010','#f5f5f5']),{photo:false,method:'native-logo'});assert.equal(pale.nodes.inks.value,'');assert.equal(pale.ctx.printPolicyError(),'');assert.equal(pale.ctx.currentPrintPolicy().status,'partial-excludes-plate');
 });
-const source=process.env.HIJYENLAB_PRIVATE_PHOTO_INK_SOURCE;
-test('actual extracted photograph ordinary ink UI permits a current idea preview with partial price, never a guessed ink count',{skip:!source},async()=>{
- const im=await loadImage(source),c=createCanvas(im.width,im.height);c.getContext('2d').drawImage(im,0,0);const before=Buffer.from(pixels(c)),raw=PrintInks.estimate(pixels(c),c.width,c.height,{acceptedArtwork:true}),h=harness(c);
- assert(raw.colors.length>3,'fixture exposes photographed RGB overcount');assert.equal(h.estimate().uncertain,true);assert.equal(h.estimate().physicalInkCount,null);assert(h.estimate().count>3,'diagnostic clusters preserved, not clamped');assert.equal(h.nodes.inks.value,'');assert.equal(h.ctx.currentPrintPolicy().count,null);assert.equal(h.ctx.visualPreviewPolicyError(),'');assert.equal(h.ctx.printPolicyError(),'');assert.equal(h.ctx.currentPrintPolicy().status,'partial-excludes-plate');assert.deepEqual(Buffer.from(pixels(c)),before);
- h.session.begin({sha256:'b'.repeat(64)});assert(h.ctx.visualPreviewPolicyError(),'old pixels cannot approve a replacement');
-});
 
 const PhotoFlatProposal=require('../frontend/photo-flat-proposal');
 const rowAudit={passed:true,basis:'independent-header-subtitle-component-regions',componentRetention:[{pixels:100,retained:100}],neutralRetention:[{pixels:100,retained:100}]};
@@ -49,20 +43,9 @@ test('only currently approved actually rendered flat proposal contributes its pa
  for(const patch of [{sourceSHA256:'b'.repeat(64)},{renderedPixelsVerified:false},{originalKnownActualInkCount:4},{actualProposedPalette:['#ff0000','#000000']}]){const h=harness(out,{proposal:{...metadata,...patch}});assert.equal(h.nodes.inks.value,'');if(patch.originalKnownActualInkCount){assert(h.ctx.printPolicyError());assert(h.ctx.visualPreviewPolicyError(),'known original four still requires contact');}else {assert.equal(h.ctx.printPolicyError(),'');assert.equal(h.ctx.currentPrintPolicy().status,'partial-excludes-plate');}}
  approved.ctx.state.logo='replacement';approved.ctx.syncPrintInks();assert.equal(approved.nodes.inks.value,'');
 });
-test('actual audited extracted photograph becomes explicit two-ink rendered proposal only after normal approval',{skip:!source},async()=>{
- const im=await loadImage(source),c=createCanvas(im.width,im.height);c.getContext('2d').drawImage(im,0,0);
- const evidence=JSON.parse(fs.readFileSync(require('node:path').join(require('node:path').dirname(source),'route-replay.json'),'utf8'));const findAudit=o=>{if(o?.rowRefinement)return o.rowRefinement;for(const v of Object.values(o||{}))if(v&&typeof v==='object'){const found=findAudit(v);if(found)return found;}};
- const r=await PhotoFlatProposal.propose(pixels(c),c.width,c.height,{rowRefinement:findAudit(evidence),sourceSHA256:'a'.repeat(64)});assert.equal(r.applied,true,r.reason);assert.equal(r.metadata.proposedInkCount,2);const out=createCanvas(c.width,c.height),g=out.getContext('2d'),image=g.createImageData(c.width,c.height);image.data.set(r.data);g.putImageData(image,0,0);const metadata={...r.metadata,renderedPixelsVerified:true};
- const h=harness(out,{proposal:metadata});assert.equal(h.nodes.inks.value,'2');assert.equal(h.ctx.currentPrintPolicy().blocked,false);assert.equal(h.estimate().method,'approved-rendered-flat-photo-proposal');const pending=harness(out,{proposal:metadata,approved:false});assert.equal(pending.nodes.inks.value,'');assert(pending.ctx.printPolicyError());
-});
 
 test('only tiny translucent alpha-connected neutral fringe can borrow a nearby real dark core',async()=>{
  for(const kind of ['connected','detached','opaque','long-line']){const c=blocks(['#cc681d','#292929']),g=c.getContext('2d');if(kind!=='detached'){g.fillStyle='rgba(140,140,140,0.2)';g.fillRect(228,40,3,2);}g.fillStyle=kind==='opaque'?'#aaaaaa':'rgba(170,170,170,0.5)';g.fillRect(231,40,kind==='long-line'?1:2,kind==='long-line'?5:2);const r=await propose(c);assert.equal(r.applied,kind==='connected',kind);if(r.applied)assert.equal(r.metadata.explainedEdgeIslands,1);}
-});
-const browserAudit=process.env.HIJYENLAB_PRIVATE_BROWSER_PHOTO_AUDIT;
-test('exact downloaded browser RGBA explains only three tiny AA islands and yields approved two-ink proposal',{skip:!browserAudit},async()=>{
- const a=JSON.parse(fs.readFileSync(browserAudit,'utf8')),data=new Uint8ClampedArray(a.rgba),before=Buffer.from(data),r=await PhotoFlatProposal.propose(data,a.width,a.height,a);assert.equal(r.applied,true,r.reason);assert.equal(r.metadata.proposedInkCount,2);assert.equal(r.metadata.explainedEdgeIslands,3);assert.deepEqual(Buffer.from(data),before);for(let i=3;i<data.length;i+=4)assert.equal(r.data[i],data[i]);
- const out=createCanvas(a.width,a.height),g=out.getContext('2d'),image=g.createImageData(a.width,a.height);image.data.set(r.data);g.putImageData(image,0,0);const h=harness(out,{proposal:{...r.metadata,renderedPixelsVerified:true},sourceSHA:a.sourceSHA256});assert.equal(h.nodes.inks.value,'2');assert.equal(h.ctx.currentPrintPolicy().blocked,false);
 });
 test('verified awaiting-approval flat logo gets neutral preview wording, never commercial permission',async()=>{
  const c=blocks(['#cc681d','#292929']),r=await propose(c),h=harness(c,{proposal:{...r.metadata,renderedPixelsVerified:true},approved:false});h.ctx.state.extractionApprovalRequired=true;
