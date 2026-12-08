@@ -17,14 +17,14 @@ const actions = rule('#contactHelp .contactHelpActions');
 assert.equal(controls.width, '48px'); assert.equal(controls.height, '48px');
 assert.equal(controls['min-width'], '48px'); assert.equal(controls['min-height'], '44px');
 assert.equal(controls['border-radius'], '12px');
-assert.equal(controls.color, '#fff'); assert.equal(controls.background, '#1877f2');
+assert.equal(controls.color, '#fff'); assert.equal(controls.background, '#1638c4');
 const whatsapp = rule('#contactHelp #contactWhatsApp');
 assert.equal(whatsapp.color, '#fff'); assert.equal(whatsapp.background, '#25d366');
 assert.equal(actions.gap, '32px');
 assert.equal((css.match(/#contactHelp \.contactHelpActions\s*\{/g) || []).length, 1,
   'No compact media rule may override the approved 32px edge gap');
 assert.equal(controls.flex, '0 0 48px');
-assert.equal(rule('#contactHelp :is(a, button):focus-visible').outline, '3px solid #075dc9');
+assert.equal(rule('#contactHelp :is(a, button):focus-visible').outline, '3px solid #1638c4');
 assert.equal(rule('#contactHelp :is(a, button):focus-visible')['outline-offset'], '3px');
 assert(css.includes('env(safe-area-inset-bottom)'));
 assert(css.includes('env(safe-area-inset-left)') && css.includes('env(safe-area-inset-right)'));

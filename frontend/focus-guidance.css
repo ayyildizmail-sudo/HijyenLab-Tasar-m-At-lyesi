@@ -10,7 +10,7 @@
   /* Existing neutral card surfaces and fragrance semantics are untouched. A
      pale source hue still has a visible neutral edge without inventing an ink. */
   main[data-focus-guidance] [data-focus-active] {
-    box-shadow: 0 0 0 5px #ffffff, 0 0 0 6px #153b671f;
+    box-shadow: 0 0 0 5px #ffffff, 0 0 0 6px #0b22861f;
   }
   /* Only explicitly checked noninteractive context leaves may soften. Never main,
      a section, a form, a dialog, a canvas or a group containing controls. */
@@ -45,7 +45,7 @@
   main[data-focus-guidance] [data-focus-active], dialog[data-focus-group][data-focus-active][open] { outline-color: Highlight; }
 }
 @media (prefers-contrast: more) and (forced-colors: none) {
-  main[data-focus-guidance] [data-focus-active], dialog[data-focus-group][data-focus-active][open] { outline-color: var(--customer-accent, #142d49); outline-width: 3px; }
+  main[data-focus-guidance] [data-focus-active], dialog[data-focus-group][data-focus-active][open] { outline-color: var(--customer-accent, #0b2286); outline-width: 3px; }
 }
 /* Export generation uses the untouched canvas pixels. Browser printing also
    removes all screen-only attention treatment, including passive softening. */

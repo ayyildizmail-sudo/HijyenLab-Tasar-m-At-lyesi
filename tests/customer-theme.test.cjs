@@ -126,7 +126,7 @@ test('working frames are visible source-colored screen decoration, never canvas 
  const rule=css.match(/\.atelierLayout\[data-customer-theme\] :is\(#design \.preview,#rearPreview \.rearFlipScene\)\{([^}]+)\}/)?.[1];
  assert.ok(rule,'frame is limited to the front and rear working containers');
  assert.match(rule,/outline:3px solid var\(--customer-decoration\)/);
- assert.match(rule,/box-shadow:0 0 0 4px #142d4929/,'pale source hues keep a visible neutral outer hairline');
+ assert.match(rule,/box-shadow:0 0 0 4px #0b228629/,'pale source hues keep a visible neutral outer hairline');
  assert.ok(!/background|padding|margin|width|height|position|transform|filter/.test(rule),'white working ground, artwork geometry and coordinates are untouched');
  assert.ok(!css.includes('52px'),'the rejected tiny heading marker is gone');
  const screen=css.indexOf('@media screen{');
@@ -138,9 +138,9 @@ test('logo tint follows selected product, completed progress, lead and quote-sum
  const tinted=rules.filter(line=>line.includes('background:var(--customer-tint)'));
  assert.equal(tinted.length,4,'not every panel gets a colored fill');
  for(const selector of ['#journeyProductSummary','#journeyProgress li:is([aria-current=step],[data-complete=true])','#leadFields{','#summary #journeyQuoteDescription'])assert.ok(tinted.some(rule=>rule.includes(selector)),selector);
- assert.match(css,/#journeyProductMode\{color:#34485f\}/);
- assert.match(css,/#leadFields>\.hint\{color:#34485f\}/);
- assert.match(css,/#summary #journeyQuoteDescription\{[^}]*color:#34485f/);
+ assert.match(css,/#journeyProductMode\{color:#4a5560\}/);
+ assert.match(css,/#leadFields>\.hint\{color:#4a5560\}/);
+ assert.match(css,/#summary #journeyQuoteDescription\{[^}]*color:#4a5560/);
  assert.match(css,/#summary>article\{border-color:var\(--customer-decoration\);box-shadow:inset 0 3px 0 var\(--customer-decoration\)\}/);
  assert.ok(rules.every(line=>!/(?:canvas|contact|notice|actionHelp|priceRow|journeyQuoteCosts|quoteImage|finalImage|fragranceCard|company|::after|filter:)/.test(line)),'company, artwork, costs, semantic messages, fragrance cards, contacts and rear completion remain untouched');
  assert.ok(rules.every(line=>!/(?:padding|margin|width|height|position|transform):/.test(line)),'no layout, input or navigation geometry changes');
@@ -161,22 +161,22 @@ test('fragrance cards keep fixed flower-pink, leaf-green, mandarin and lemon pal
   const paletteRule=rule(`#fragranceCards .fragranceCard:has(input[value=${id}])`);
   ['tint','border','active','selected'].forEach((key,index)=>assert.ok(paletteRule.includes(`--fragrance-${key}:${colors[index]}`),`${id} ${key}`));
   for(const bg of [colors[0],colors[3]]){
-   assert.ok(ratio('#182e4e',bg)>=4.5,`${id}: readable dark label`);
+   assert.ok(ratio('#18234e',bg)>=4.5,`${id}: readable dark label`);
    assert.ok(ratio(colors[2],bg)>=3,`${id}: visible selected outline/radio`);
-   assert.ok(ratio('#183153',bg)>=3,`${id}: visible keyboard focus`);
+   assert.ok(ratio('#101f5b',bg)>=3,`${id}: visible keyboard focus`);
   }
  }
  const cardRules=css.split('\n').filter(line=>line.includes('.fragranceCard'));
  assert.ok(cardRules.every(line=>!line.includes('--customer-')),'logo-derived hue cannot recolor cards');
  assert.ok(!theme.replace(/\/\*[\s\S]*?\*\//g,'').includes('.fragranceCard'),'customer theme leaves semantic cards alone');
- assert.match(rule('#fragranceCards .fragranceCard'),/background:var\(--fragrance-tint\);color:#182e4e/);
+ assert.match(rule('#fragranceCards .fragranceCard'),/background:var\(--fragrance-tint\);color:#18234e/);
  assert.match(rule('.fragranceRecommendation'),/color:var\(--fragrance-active\);background:var\(--fragrance-selected\)/,'recommendation badge follows its semantic palette');
 });
 
 test('fragrance selection and keyboard focus remain visible without relying on card hue alone',()=>{
  const fs=require('node:fs'),css=fs.readFileSync('frontend/style.css','utf8'),ui=fs.readFileSync('frontend/fragrance-ui.js','utf8');
  assert.match(css,/#fragranceCards \.fragranceCard:has\(input:checked\)\{[^}]*box-shadow:0 0 0 1px var\(--fragrance-active\)/);
- assert.match(css,/#fragranceCards \.fragranceCard:focus-within\{outline:3px solid #183153;outline-offset:3px\}/);
+ assert.match(css,/#fragranceCards \.fragranceCard:focus-within\{outline:3px solid #101f5b;outline-offset:3px\}/);
  assert.match(css,/\.fragranceCard input\{[^}]*accent-color:var\(--fragrance-active\)/);
  assert.ok(!css.split('\n').filter(line=>line.includes('.fragranceCard')).some(line=>/appearance:none|outline:none|display:none/.test(line)),'native checked dot and focus remain available');
  assert.ok(ui.includes("radio.type='radio';radio.name='fragrance';radio.value=item.id"),'native grouped radio controls remain the selection mechanism');

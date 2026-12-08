@@ -63,6 +63,6 @@ mode='printed';opening('return printed');
 state.text='typed';settle('text only');assert.equal(noLogo.hidden,true);state.text='';opening('text reset');
 assert.equal(upload.attrs.for,'unifiedUpload');assert.equal(next.parentElement,action);
 const css=fs.readFileSync('frontend/persona-ux.css','utf8');
-assert.match(css,/\.atelierLayout\.welcomeEmpty #personaNoLogo > summary \{[\s\S]*?min-height: 56px;[\s\S]*?background: #e7f1fc; color: #153b67;/);
+assert.match(css,/\.atelierLayout\.welcomeEmpty #personaNoLogo > summary \{[\s\S]*?min-height: 56px;[\s\S]*?background: #e7ebfc; color: #0b2286;/);
 assert.match(css,/\.atelierLayout\.welcomeEmpty \.simplePrimary \{\s*width: 100%; max-width: none; margin: 8px 0 12px;/);
 console.log('PASS paired CTA integrated observer convergence: cold/open/close, declared restore, six products, uploaded artwork, reset, unprinted, text and repeated sync; native summary + guarded expanded state.');
