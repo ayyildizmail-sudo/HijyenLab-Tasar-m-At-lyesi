@@ -1,0 +1,137 @@
+[
+ {
+  "eski": "Карманная упаковка доносит ваш бренд",
+  "yeni": "Карманная упаковка доносит Ваш бренд",
+  "neden": "Müşteriye hitap: sitede 'Ваш' büyük harfle yazılıyor, burada küçük kalmış"
+ },
+ {
+  "eski": "Цвета года — на вашей упаковке",
+  "yeni": "Цвета года — на Вашей упаковке",
+  "neden": "Müşteriye hitap 'Вашей' büyük harfle olmalı (site geneliyle tutarlılık)"
+ },
+ {
+  "eski": "или в вашем фирменном цвете",
+  "yeni": "или в Вашем фирменном цвете",
+  "neden": "Müşteriye hitap 'Вашем' büyük harfle olmalı"
+ },
+ {
+  "eski": "70–80°C",
+  "yeni": "70–80 °C",
+  "neden": "Sayı ile °C arasında (bölünmez) boşluk olmalı; tüm geçtiği yerlerde (genel değiştirme)"
+ },
+ {
+  "eski": "+4°C",
+  "yeni": "+4 °C",
+  "neden": "Sayı ile °C arasında (bölünmez) boşluk olmalı; tüm geçtiği yerlerde (genel değiştirme)"
+ },
+ {
+  "eski": "в подогревателе, или как холодные",
+  "yeni": "в подогревателе или как холодные",
+  "neden": "Tek 'или' ile bağlanan eş öğeler arasında virgül konmaz"
+ },
+ {
+  "eski": "очень популярна как промо-продукция",
+  "yeni": "очень популярна как промопродукция",
+  "neden": "'промо-' öneki bitişik yazılır: промопродукция"
+ },
+ {
+  "eski": "раздают как промо-продукцию",
+  "yeni": "раздают как промопродукцию",
+  "neden": "'промо-' öneki bitişik yazılır: промопродукцию"
+ },
+ {
+  "eski": "Запоминающийся промо-подарок",
+  "yeni": "Запоминающийся промоподарок",
+  "neden": "'промо-' öneki bitişik yazılır: промоподарок"
+ },
+ {
+  "eski": "на гала-ужине, это промо-продукт",
+  "yeni": "на гала-ужине, — это промопродукт",
+  "neden": "Özne ile 'это' arasında tire gerekir (sıfat-fiil yan cümlesinden sonra virgül + tire); 'промопродукт' bitişik"
+ },
+ {
+  "eski": "25×30 см: самый популярный размер: удобно",
+  "yeni": "25×30 см: самый популярный размер — удобно",
+  "neden": "Bir cümlede iki iki nokta üst üste; ikincisi tire olmalı"
+ },
+ {
+  "eski": "Для горячей подачи подходят: Рулонное влажное полотенце",
+  "yeni": "Для горячей подачи подходят: рулонное влажное полотенце",
+  "neden": "İki noktadan sonra küçük harf (özel ad değil)"
+ },
+ {
+  "eski": "Продукция по теме: Рулонные",
+  "yeni": "Продукция по теме: рулонные",
+  "neden": "İki noktadan sonra küçük harf (özel ad değil); birkaç sayfada tekrarlanıyor"
+ },
+ {
+  "eski": "Продукция по теме: Подача горячих",
+  "yeni": "Продукция по теме: подача горячих",
+  "neden": "İki noktadan sonra küçük harf (özel ad değil)"
+ },
+ {
+  "eski": "Продукция по теме: Влажные салфетки",
+  "yeni": "Продукция по теме: влажные салфетки",
+  "neden": "İki noktadan sonra küçük harf (özel ad değil)"
+ },
+ {
+  "eski": "Паназиатский ресторан, fine dining",
+  "yeni": "Паназиатский ресторан, ресторан высокой кухни",
+  "neden": "Çevrilmemiş İngilizce ifade (fine dining)"
+ },
+ {
+  "eski": "а влажные салфетки из материала спанлейс",
+  "yeni": "а влажные салфетки — из материала спанлейс",
+  "neden": "Yüklemi düşmüş paralel yapıda (eksiltili cümle) tire konur"
+ },
+ {
+  "eski": "для морских прогулок рулонное влажное полотенце",
+  "yeni": "для морских прогулок — рулонное влажное полотенце",
+  "neden": "Eksiltili paralel yapıda tire konur"
+ },
+ {
+  "eski": "на светлом фоне тёмный",
+  "yeni": "на светлом фоне — тёмный",
+  "neden": "Eksiltili paralel yapıda tire konur (önceki kısımla tutarlı)"
+ },
+ {
+  "eski": "макет упаковки и предложение не позднее чем через 2 часа",
+  "yeni": "макет упаковки и предложение — не позднее чем через 2 часа",
+  "neden": "Yüklemsiz (eksiltili) cümlede tire gerekir; diğer sayfalarla tutarlı"
+ },
+ {
+  "eski": "макет упаковки и коммерческое предложение не позднее чем через 2 часа",
+  "yeni": "макет упаковки и коммерческое предложение — не позднее чем через 2 часа",
+  "neden": "Yüklemsiz (eksiltili) cümlede tire gerekir"
+ },
+ {
+  "eski": "Минимальный заказ, как и с цветным фоном, 1 паллета",
+  "yeni": "Минимальный заказ, как и с цветным фоном, — 1 паллета",
+  "neden": "Özne ile yüklem (isim) arasında tire; ara sözden sonra virgül + tire"
+ },
+ {
+  "eski": "для размера 25×25 см 18 000 шт.",
+  "yeni": "для размера 25×25 см — 18 000 шт.",
+  "neden": "Eksiltili yapıda tire gerekir (diğer sayfadaki aynı cümleyle tutarlı)"
+ },
+ {
+  "eski": "новые коробки ставьте назад, старые вперёд",
+  "yeni": "новые коробки ставьте назад, старые — вперёд",
+  "neden": "Eksiltili paralel yapıda tire konur"
+ },
+ {
+  "eski": "в статье ароматизированное полотенце или салфетка с одеколоном",
+  "yeni": "в статье «Ароматизированное полотенце или салфетка с одеколоном»",
+  "neden": "Makale başlığı «ёлочки» tırnak içinde ve büyük harfle yazılmalı"
+ },
+ {
+  "eski": "на странице горячая и холодная подача полотенец",
+  "yeni": "на странице «Горячая и холодная подача полотенец»",
+  "neden": "Sayfa adı «ёлочки» tırnak içinde ve büyük harfle yazılmalı"
+ },
+ {
+  "eski": "в статье горячее или холодное полотенце",
+  "yeni": "в статье «Горячее или холодное полотенце»",
+  "neden": "Makale başlığı «ёлочки» tırnak içinde ve büyük harfle yazılmalı"
+ }
+]

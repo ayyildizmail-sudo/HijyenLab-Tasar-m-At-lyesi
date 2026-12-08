@@ -1,0 +1,14 @@
+[
+ {"eski": "The custom printed wet towel and wet wipe manufacturer", "yeni": "The custom-printed wet towel and wet wipe manufacturer", "neden": "Sıfat öbeği isimden önce tireli yazılır; sitenin geri kalanıyla tutarlı (custom-printed)"},
+ {"eski": "Colors of the year, on your packaging", "yeni": "Colours of the year, on your packaging", "neden": "Amerikan yazımı; site İngiliz İngilizcesi (colour)"},
+ {"eski": "Every year Pantone picks a color that sets the tone", "yeni": "Every year Pantone picks a colour that sets the tone", "neden": "Amerikan yazımı; İngiliz yazımı colour olmalı"},
+ {"eski": "Your colored-background pack can be printed in the color of the year or in your own corporate color:", "yeni": "Your coloured-background pack can be printed in the colour of the year or in your own corporate colour:", "neden": "Amerikan yazımı (colored/color); İngiliz yazımı coloured/colour olmalı"},
+ {"eski": "The colors of the year are Pantone textile (TCX) codes", "yeni": "The colours of the year are Pantone textile (TCX) codes", "neden": "Amerikan yazımı; İngiliz yazımı colours olmalı"},
+ {"eski": "On-screen colors are approximate.", "yeni": "On-screen colours are approximate.", "neden": "Amerikan yazımı; İngiliz yazımı colours olmalı"},
+ {"eski": "Send it on WhatsApp, we'll upload it", "yeni": "Send it on WhatsApp; we'll upload it", "neden": "Virgülle birleştirilmiş iki bağımsız cümle (comma splice); noktalı virgül gerekir"},
+ {"eski": "Send your logo, we will do the design", "yeni": "Send your logo; we will do the design", "neden": "Virgülle birleştirilmiş iki bağımsız cümle (comma splice); noktalı virgül gerekir"},
+ {"eski": "Custom-Printed Oshibori", "yeni": "Custom-printed Oshibori", "neden": "Büyük harf tutarsızlığı; diğer başlık ve bağlantılarda 'Custom-printed ...' biçimi kullanılıyor"},
+ {"eski": "For business and first class passengers", "yeni": "For business- and first-class passengers", "neden": "İsimden önce gelen birleşik sıfat tireli yazılır (askıda tire ile)"},
+ {"eski": "three questions come up: What is the minimum order", "yeni": "three questions come up: what is the minimum order", "neden": "İki nokta sonrası tek cümle ve özel isim değil; İngiliz kuralına göre küçük harf"},
+ {"eski": "example tables for single and multi-branch businesses", "yeni": "example tables for single- and multi-branch businesses", "neden": "Ortak ikinci öğeli birleşik sıfatta askıda tire gerekir (single- and multi-branch)"}
+]

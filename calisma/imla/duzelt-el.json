@@ -1,0 +1,7 @@
+[
+  {"eski": "+Έχετε δικό σας άρωμα; Για τις Oshibori δημιουργούμε", "yeni": "+Έχετε δικό σας άρωμα; Για τα Oshibori δημιουργούμε", "neden": "Cinsiyet uyumu: sitede Oshibori her yerde nötr (το/τα Oshibori); 'τις' yanlış"},
+  {"eski": "στους 70–80°C περίπου μέσα στη συσκευασία της. Χωρίς θερμαντήρα", "yeni": "στους 70–80°C περίπου μέσα στη συσκευασία του. Χωρίς θερμαντήρα", "neden": "Uyum: özne 'το Oshibori' (nötr), iyelik zamiri 'του' olmalı"},
+  {"eski": "τρεις ερωτήσεις έρχονται πρώτες: Ποια είναι η ελάχιστη παραγγελία", "yeni": "τρεις ερωτήσεις έρχονται πρώτες: ποια είναι η ελάχιστη παραγγελία", "neden": "İki noktadan sonra küçük harf (özel ad veya doğrudan alıntı değil)"},
+  {"eski": "Για ζεστό σερβίρισμα προτείνουμε: Υγρή πετσέτα ρολό · Διπλωμένη υγρή πετσέτα · Oshibori", "yeni": "Για ζεστό σερβίρισμα προτείνουμε: υγρή πετσέτα ρολό · διπλωμένη υγρή πετσέτα · Oshibori", "neden": "İki noktadan sonra küçük harf; ürün türü adları özel ad değil (aynı cümle 533. satırda küçük harfle)"},
+  {"eski": "Σας παρακαλούμε να μην συμπεριλαμβάνετε τέτοιες πληροφορίες", "yeni": "Σας παρακαλούμε να μη συμπεριλαμβάνετε τέτοιες πληροφορίες", "neden": "Son -ν kuralı: σ önünde 'μη' (sitenin geri kalanında kural tutarlı uygulanıyor: μη γεμίζετε, μη βάζετε)"}
+]

@@ -1,0 +1,492 @@
+[
+ {
+  "eski": "soğuk havlu: aynı ürünü misafirinize mevsimine göre sunun",
+  "yeni": "soğuk havlu: Aynı ürünü misafirinize mevsimine göre sunun",
+  "neden": "İki nokta üst üsteden sonra tam cümle geldiği için büyük harfle başlamalı."
+ },
+ {
+  "eski": "Bize yazın: işletmenizi ve ilgilendiğiniz",
+  "yeni": "Bize yazın: İşletmenizi ve ilgilendiğiniz",
+  "neden": "İki nokta üst üsteden sonra tam cümle geldiği için büyük harfle başlamalı."
+ },
+ {
+  "eski": "Isıtıcı şart değil: ısıtıcınız yoksa paketler",
+  "yeni": "Isıtıcı şart değil: Isıtıcınız yoksa paketler",
+  "neden": "İki nokta üst üsteden sonra tam cümle geldiği için büyük harfle başlamalı."
+ },
+ {
+  "eski": "sürekli ve zahmetsiz hale getirir",
+  "yeni": "sürekli ve zahmetsiz hâle getirir",
+  "neden": "TDK: 'durum' anlamındaki hâl düzeltme işaretiyle yazılır (hâle)."
+ },
+ {
+  "eski": "kumaştan üretilir: yumuşak ve dayanıklıdır",
+  "yeni": "kumaştan üretilir: Yumuşak ve dayanıklıdır",
+  "neden": "İki nokta üst üsteden sonra tam cümle geldiği için büyük harfle başlamalı."
+ },
+ {
+  "eski": "Kurmak sanıldığı kadar zor değil: üç adımda",
+  "yeni": "Kurmak sanıldığı kadar zor değil: Üç adımda",
+  "neden": "İki nokta üst üsteden sonra tam cümle geldiği için büyük harfle başlamalı."
+ },
+ {
+  "eski": "kokulu ıslak havlu: misafir ellerini ve yüzünü tazeler",
+  "yeni": "kokulu ıslak havlu: Misafir ellerini ve yüzünü tazeler",
+  "neden": "İki nokta üst üsteden sonra tam cümle geldiği için büyük harfle başlamalı."
+ },
+ {
+  "eski": "ayrı ürün almanız gerekmez: aynı havluyu mevsime göre",
+  "yeni": "ayrı ürün almanız gerekmez: Aynı havluyu mevsime göre",
+  "neden": "İki nokta üst üsteden sonra tam cümle geldiği için büyük harfle başlamalı."
+ },
+ {
+  "eski": "pahalı bir ekipman gerekmez: buzdolabı ve doğru ürün yeterlidir",
+  "yeni": "pahalı bir ekipman gerekmez: Buzdolabı ve doğru ürün yeterlidir",
+  "neden": "İki nokta üst üsteden sonra tam cümle geldiği için büyük harfle başlamalı."
+ },
+ {
+  "eski": "Kısa cevap: paketi kapalı ve sağlam kaldıkça",
+  "yeni": "Kısa cevap: Paketi kapalı ve sağlam kaldıkça",
+  "neden": "İki nokta üst üsteden sonra tam cümle geldiği için büyük harfle başlamalı."
+ },
+ {
+  "eski": "Edo dönemine (1603–1868) uzanır: yolcuların konakladığı",
+  "yeni": "Edo dönemine (1603–1868) uzanır: Yolcuların konakladığı",
+  "neden": "İki nokta üst üsteden sonra tam cümle geldiği için büyük harfle başlamalı."
+ },
+ {
+  "eski": "Bilmekte fayda var: katlı havluda piyasada",
+  "yeni": "Bilmekte fayda var: Katlı havluda piyasada",
+  "neden": "İki nokta üst üsteden sonra tam cümle geldiği için büyük harfle başlamalı."
+ },
+ {
+  "eski": "dokusu farklıdır: elde daha kalın ve yumuşak",
+  "yeni": "dokusu farklıdır: Elde daha kalın ve yumuşak",
+  "neden": "İki nokta üst üsteden sonra tam cümle geldiği için büyük harfle başlamalı."
+ },
+ {
+  "eski": "Rulo ıslak havluda değişir: logolu siparişte",
+  "yeni": "Rulo ıslak havluda değişir: Logolu siparişte",
+  "neden": "İki nokta üst üsteden sonra tam cümle geldiği için büyük harfle başlamalı."
+ },
+ {
+  "eski": "ölçüsündedir: katlı havlu 14 cm'lik paketten",
+  "yeni": "ölçüsündedir: Katlı havlu 14 cm'lik paketten",
+  "neden": "İki nokta üst üsteden sonra tam cümle geldiği için büyük harfle başlamalı."
+ },
+ {
+  "eski": "Şunu da bilmekte fayda var: size gönderdiğimiz",
+  "yeni": "Şunu da bilmekte fayda var: Size gönderdiğimiz",
+  "neden": "İki nokta üst üsteden sonra tam cümle geldiği için büyük harfle başlamalı."
+ },
+ {
+  "eski": "aksi halde bir kısmı kesilebilir ya da okunmaz hale gelebilir",
+  "yeni": "aksi hâlde bir kısmı kesilebilir ya da okunmaz hâle gelebilir",
+  "neden": "TDK: 'durum' anlamındaki hâl düzeltme işaretiyle yazılır (hâlde, hâle)."
+ },
+ {
+  "eski": "Klişe: tasarımınız için baskı kalıbı hazırlanır",
+  "yeni": "Klişe: Tasarımınız için baskı kalıbı hazırlanır",
+  "neden": "İki nokta üst üsteden sonra tam cümle geldiği için büyük harfle başlamalı."
+ },
+ {
+  "eski": "Flekso baskı: ambalajınız kendi baskı hattımızda",
+  "yeni": "Flekso baskı: Ambalajınız kendi baskı hattımızda",
+  "neden": "İki nokta üst üsteden sonra tam cümle geldiği için büyük harfle başlamalı."
+ },
+ {
+  "eski": "Selefon: renkli zeminli ambalajlara mat ya da parlak koruyucu film uygulanır",
+  "yeni": "Selefon: Renkli zeminli ambalajlara mat ya da parlak koruyucu film uygulanır",
+  "neden": "İki nokta üst üsteden sonra tam cümle geldiği için büyük harfle başlamalı."
+ },
+ {
+  "eski": "ekibimiz logoyu baskıya uygun hale getirir",
+  "yeni": "ekibimiz logoyu baskıya uygun hâle getirir",
+  "neden": "TDK: 'durum' anlamındaki hâl düzeltme işaretiyle yazılır (hâle)."
+ },
+ {
+  "eski": "Stok yapmak da kolaydır: paketli havlularımız",
+  "yeni": "Stok yapmak da kolaydır: Paketli havlularımız",
+  "neden": "İki nokta üst üsteden sonra tam cümle geldiği için büyük harfle başlamalı."
+ },
+ {
+  "eski": "Ürün türü: rulo ıslak havlu, katlı havlu, ıslak mendil ve Oshibori farklı",
+  "yeni": "Ürün türü: Rulo ıslak havlu, katlı havlu, ıslak mendil ve Oshibori farklı",
+  "neden": "İki nokta üst üsteden sonra tam cümle geldiği için büyük harfle başlamalı."
+ },
+ {
+  "eski": "Ölçü: rulo havluda 25×25'ten 30×35 cm'ye kadar",
+  "yeni": "Ölçü: Rulo havluda 25×25'ten 30×35 cm'ye kadar",
+  "neden": "İki nokta üst üsteden sonra tam cümle geldiği için büyük harfle başlamalı."
+ },
+ {
+  "eski": "Adet: birim fiyatımız adede göre değişmez",
+  "yeni": "Adet: Birim fiyatımız adede göre değişmez",
+  "neden": "İki nokta üst üsteden sonra tam cümle geldiği için büyük harfle başlamalı."
+ },
+ {
+  "eski": "Klişe: baskı kalıbı ilk siparişte bir kez hazırlanır",
+  "yeni": "Klişe: Baskı kalıbı ilk siparişte bir kez hazırlanır",
+  "neden": "İki nokta üst üsteden sonra tam cümle geldiği için büyük harfle başlamalı."
+ },
+ {
+  "eski": "Koku: dört standart koku arasından seçim yapılır",
+  "yeni": "Koku: Dört standart koku arasından seçim yapılır",
+  "neden": "İki nokta üst üsteden sonra tam cümle geldiği için büyük harfle başlamalı."
+ },
+ {
+  "eski": "Kumaş yoğunluğu (gr/m²): rulo ve katlı havlularımız",
+  "yeni": "Kumaş yoğunluğu (gr/m²): Rulo ve katlı havlularımız",
+  "neden": "İki nokta üst üsteden sonra tam cümle geldiği için büyük harfle başlamalı."
+ },
+ {
+  "eski": "İç ve dış ölçü: teklifte yazan ölçü",
+  "yeni": "İç ve dış ölçü: Teklifte yazan ölçü",
+  "neden": "İki nokta üst üsteden sonra tam (soru) cümlesi geldiği için büyük harfle başlamalı."
+ },
+ {
+  "eski": "Klişe: klişe bedeli fiyata dahil mi",
+  "yeni": "Klişe: Klişe bedeli fiyata dâhil mi",
+  "neden": "İki nokta üst üsteden sonra tam cümle, büyük harf; TDK'ye göre 'dâhil' düzeltme işaretiyle yazılır."
+ },
+ {
+  "eski": "Kargo ve KDV: fiyata dahil mi, ayrıca mı ekleniyor?",
+  "yeni": "Kargo ve KDV: Fiyata dâhil mi, ayrıca mı ekleniyor?",
+  "neden": "İki nokta üst üsteden sonra tam cümle, büyük harf; TDK'ye göre 'dâhil' düzeltme işaretiyle yazılır."
+ },
+ {
+  "eski": "Koku ve özellikler: fotoğraftan anlaşılamayan",
+  "yeni": "Koku ve özellikler: Fotoğraftan anlaşılamayan",
+  "neden": "İki nokta üst üsteden sonra tam cümle geldiği için büyük harfle başlamalı."
+ },
+ {
+  "eski": "2. Logo: logonuzu yükleyin ya da",
+  "yeni": "2. Logo: Logonuzu yükleyin ya da",
+  "neden": "İki nokta üst üsteden sonra tam cümle geldiği için büyük harfle başlamalı."
+ },
+ {
+  "eski": "3. Tasarım: ambalaj görseliniz en geç",
+  "yeni": "3. Tasarım: Ambalaj görseliniz en geç",
+  "neden": "İki nokta üst üsteden sonra tam cümle geldiği için büyük harfle başlamalı."
+ },
+ {
+  "eski": "4. Onay: görseli siz onaylayınca üretim başlar",
+  "yeni": "4. Onay: Görseli siz onaylayınca üretim başlar",
+  "neden": "İki nokta üst üsteden sonra tam cümle geldiği için büyük harfle başlamalı."
+ },
+ {
+  "eski": "5. Üretim: klişe, flekso baskı ve gerekiyorsa",
+  "yeni": "5. Üretim: Klişe, flekso baskı ve gerekiyorsa",
+  "neden": "İki nokta üst üsteden sonra tam cümle geldiği için büyük harfle başlamalı."
+ },
+ {
+  "eski": "6. Teslim: onaydan yaklaşık 25 gün sonra",
+  "yeni": "6. Teslim: Onaydan yaklaşık 25 gün sonra",
+  "neden": "İki nokta üst üsteden sonra tam cümle geldiği için büyük harfle başlamalı."
+ },
+ {
+  "eski": "Uluslararası Koku Derneği'nin",
+  "yeni": "Uluslararası Koku Derneğinin",
+  "neden": "TDK: Kurum, kuruluş ve dernek adlarına gelen ekler kesme işaretiyle ayrılmaz."
+ },
+ {
+  "eski": "Yasaklanır: madde kokularda hiç kullanılmaz",
+  "yeni": "Yasaklanır: Madde kokularda hiç kullanılmaz",
+  "neden": "İki nokta üst üsteden sonra tam cümle geldiği için büyük harfle başlamalı."
+ },
+ {
+  "eski": "Sınırlanır: madde ancak belirli bir miktara",
+  "yeni": "Sınırlanır: Madde ancak belirli bir miktara",
+  "neden": "İki nokta üst üsteden sonra tam cümle geldiği için büyük harfle başlamalı."
+ },
+ {
+  "eski": "Şarta bağlanır: madde yalnızca belirli koşullar",
+  "yeni": "Şarta bağlanır: Madde yalnızca belirli koşullar",
+  "neden": "İki nokta üst üsteden sonra tam cümle geldiği için büyük harfle başlamalı."
+ },
+ {
+  "eski": "Mekânın havasını düşünün: deniz kenarındaki",
+  "yeni": "Mekânın havasını düşünün: Deniz kenarındaki",
+  "neden": "İki nokta üst üsteden sonra tam cümle geldiği için büyük harfle başlamalı."
+ },
+ {
+  "eski": "Yemekle yarışmasın: havlu genellikle",
+  "yeni": "Yemekle yarışmasın: Havlu genellikle",
+  "neden": "İki nokta üst üsteden sonra tam cümle geldiği için büyük harfle başlamalı."
+ },
+ {
+  "eski": "Hassas misafirleri unutmayın: bir dermatoloğa göre",
+  "yeni": "Hassas misafirleri unutmayın: Bir dermatoloğa göre",
+  "neden": "İki nokta üst üsteden sonra tam cümle geldiği için büyük harfle başlamalı."
+ },
+ {
+  "eski": "Yazılı teyit isteyin: koku ve içerik bilgileri",
+  "yeni": "Yazılı teyit isteyin: Koku ve içerik bilgileri",
+  "neden": "İki nokta üst üsteden sonra tam cümle geldiği için büyük harfle başlamalı."
+ },
+ {
+  "eski": "sunulabilir: ısıtıcıda yaklaşık 70–80°C'de, buzdolabında +4°C'de bekler",
+  "yeni": "sunulabilir: Isıtıcıda yaklaşık 70–80°C'de, buzdolabında +4°C'de bekler",
+  "neden": "İki nokta üst üsteden sonra tam cümle geldiği için büyük harfle başlamalı."
+ },
+ {
+  "eski": "Ama şart değil: ısıtıcınız yoksa paketler",
+  "yeni": "Ama şart değil: Isıtıcınız yoksa paketler",
+  "neden": "İki nokta üst üsteden sonra tam cümle geldiği için büyük harfle başlamalı."
+ },
+ {
+  "eski": "Hassas ciltleri de düşünün: bir dermatoloğa göre",
+  "yeni": "Hassas ciltleri de düşünün: Bir dermatoloğa göre",
+  "neden": "İki nokta üst üsteden sonra tam cümle geldiği için büyük harfle başlamalı."
+ },
+ {
+  "eski": "Bir not: soğukta bekletmek ürünün raf ömrünü uzatmaz",
+  "yeni": "Bir not: Soğukta bekletmek ürünün raf ömrünü uzatmaz",
+  "neden": "İki nokta üst üsteden sonra tam cümle geldiği için büyük harfle başlamalı."
+ },
+ {
+  "eski": "Islak mendil: sıcak servis önerilmez; oda sıcaklığında kullanılır.",
+  "yeni": "Islak mendil: Sıcak servis önerilmez; oda sıcaklığında kullanılır.",
+  "neden": "İki nokta üst üsteden sonra tam cümle geldiği için büyük harfle başlamalı."
+ },
+ {
+  "eski": "Paketi kapalı sunun: garson paketi doğrudan",
+  "yeni": "Paketi kapalı sunun: Garson paketi doğrudan",
+  "neden": "İki nokta üst üsteden sonra tam cümle geldiği için büyük harfle başlamalı."
+ },
+ {
+  "eski": "Maşa ve tepsi kullanın: sıcak paketleri",
+  "yeni": "Maşa ve tepsi kullanın: Sıcak paketleri",
+  "neden": "İki nokta üst üsteden sonra tam cümle geldiği için büyük harfle başlamalı."
+ },
+ {
+  "eski": "Kapağı dikkatli açın: ısıtıcının kapağını",
+  "yeni": "Kapağı dikkatli açın: Isıtıcının kapağını",
+  "neden": "İki nokta üst üsteden sonra tam cümle geldiği için büyük harfle başlamalı."
+ },
+ {
+  "eski": "Sepetleri aşırı doldurmayın: paketleri doğrudan tabana koymayın",
+  "yeni": "Sepetleri aşırı doldurmayın: Paketleri doğrudan tabana koymayın",
+  "neden": "İki nokta üst üsteden sonra tam cümle geldiği için büyük harfle başlamalı."
+ },
+ {
+  "eski": "Kullanılmış havlular için yer ayırın: masada ya da tepside",
+  "yeni": "Kullanılmış havlular için yer ayırın: Masada ya da tepside",
+  "neden": "İki nokta üst üsteden sonra tam cümle geldiği için büyük harfle başlamalı."
+ },
+ {
+  "eski": "stok planlaması kolaylaşır: kışın paketleri ısıtıcıya",
+  "yeni": "stok planlaması kolaylaşır: Kışın paketleri ısıtıcıya",
+  "neden": "İki nokta üst üsteden sonra tam cümle geldiği için büyük harfle başlamalı."
+ },
+ {
+  "eski": "Elinizdeki her logo görseli işe yarar: vektörel dosya",
+  "yeni": "Elinizdeki her logo görseli işe yarar: Vektörel dosya",
+  "neden": "İki nokta üst üsteden sonra tam cümle geldiği için büyük harfle başlamalı."
+ },
+ {
+  "eski": "Numune: karar vermeden önce ürünü elinizde",
+  "yeni": "Numune: Karar vermeden önce ürünü elinizde",
+  "neden": "İki nokta üst üsteden sonra tam cümle geldiği için büyük harfle başlamalı."
+ },
+ {
+  "eski": "Mutfak türü: elle yenen yemeklerin",
+  "yeni": "Mutfak türü: Elle yenen yemeklerin",
+  "neden": "İki nokta üst üsteden sonra tam cümle geldiği için büyük harfle başlamalı."
+ },
+ {
+  "eski": "Sezon: sahil ve turistik bölgelerde",
+  "yeni": "Sezon: Sahil ve turistik bölgelerde",
+  "neden": "İki nokta üst üsteden sonra tam cümle geldiği için büyük harfle başlamalı."
+ },
+ {
+  "eski": "Sıcak havlu servisi: karşılamada Oshibori",
+  "yeni": "Sıcak havlu servisi: Karşılamada Oshibori",
+  "neden": "İki nokta üst üsteden sonra tam cümle geldiği için büyük harfle başlamalı."
+ },
+ {
+  "eski": "Müşteri için kolaylık: evde, ofiste ya da arabada",
+  "yeni": "Müşteri için kolaylık: Evde, ofiste ya da arabada",
+  "neden": "İki nokta üst üsteden sonra tam cümle geldiği için büyük harfle başlamalı."
+ },
+ {
+  "eski": "Markanız masada: logolu ıslak mendil, paketi açan",
+  "yeni": "Markanız masada: Logolu ıslak mendil, paketi açan",
+  "neden": "İki nokta üst üsteden sonra tam cümle geldiği için büyük harfle başlamalı."
+ },
+ {
+  "eski": "Özen hissi: siparişin yanında düşünülmüş",
+  "yeni": "Özen hissi: Siparişin yanında düşünülmüş",
+  "neden": "İki nokta üst üsteden sonra tam cümle geldiği için büyük harfle başlamalı."
+ },
+ {
+  "eski": "Yorum ve tekrar sipariş: paketi açtığında",
+  "yeni": "Yorum ve tekrar sipariş: Paketi açtığında",
+  "neden": "İki nokta üst üsteden sonra tam cümle geldiği için büyük harfle başlamalı."
+ },
+ {
+  "eski": "Oda sıcaklığı: ıslak mendil oda sıcaklığında kullanılır",
+  "yeni": "Oda sıcaklığı: Islak mendil oda sıcaklığında kullanılır",
+  "neden": "İki nokta üst üsteden sonra tam cümle geldiği için büyük harfle başlamalı."
+ },
+ {
+  "eski": "Koku: yemeğin kokusunu bastırmayan hafif",
+  "yeni": "Koku: Yemeğin kokusunu bastırmayan hafif",
+  "neden": "İki nokta üst üsteden sonra tam cümle geldiği için büyük harfle başlamalı."
+ },
+ {
+  "eski": "Görünürlük: mendili poşetin dibine değil",
+  "yeni": "Görünürlük: Mendili poşetin dibine değil",
+  "neden": "İki nokta üst üsteden sonra tam cümle geldiği için büyük harfle başlamalı."
+ },
+ {
+  "eski": "üretilen kumaştır: lifler birbirine dokuma yerine",
+  "yeni": "üretilen kumaştır: Lifler birbirine dokuma yerine",
+  "neden": "İki nokta üst üsteden sonra tam cümle geldiği için büyük harfle başlamalı."
+ },
+ {
+  "eski": "Yer: ısıtıcıyı kapalı alanda, düz ve sağlam",
+  "yeni": "Yer: Isıtıcıyı kapalı alanda, düz ve sağlam",
+  "neden": "İki nokta üst üsteden sonra tam cümle geldiği için büyük harfle başlamalı."
+ },
+ {
+  "eski": "Sepetler: iki paslanmaz sepeti yerine takın",
+  "yeni": "Sepetler: İki paslanmaz sepeti yerine takın",
+  "neden": "İki nokta üst üsteden sonra tam cümle geldiği için büyük harfle başlamalı."
+ },
+ {
+  "eski": "Sepetleri aşırı doldurmayın: sıcak havanın paketlerin",
+  "yeni": "Sepetleri aşırı doldurmayın: Sıcak havanın paketlerin",
+  "neden": "İki nokta üst üsteden sonra tam cümle geldiği için büyük harfle başlamalı."
+ },
+ {
+  "eski": "Isıtıcı şart değildir: paketli havlular mikrodalgada",
+  "yeni": "Isıtıcı şart değildir: Paketli havlular mikrodalgada",
+  "neden": "İki nokta üst üsteden sonra tam cümle geldiği için büyük harfle başlamalı."
+ },
+ {
+  "eski": "Biniş ve karşılama: misafir tekneye adım attığında",
+  "yeni": "Biniş ve karşılama: Misafir tekneye adım attığında",
+  "neden": "İki nokta üst üsteden sonra tam cümle geldiği için büyük harfle başlamalı."
+ },
+ {
+  "eski": "Yüzme ve güneşten sonra: sıcak günlerde",
+  "yeni": "Yüzme ve güneşten sonra: Sıcak günlerde",
+  "neden": "İki nokta üst üsteden sonra tam cümle geldiği için büyük harfle başlamalı."
+ },
+ {
+  "eski": "Sıcak: karada ve yatta BM41 ısıtıcımız",
+  "yeni": "Sıcak: Karada ve yatta BM41 ısıtıcımız",
+  "neden": "İki nokta üst üsteden sonra tam cümle geldiği için büyük harfle başlamalı."
+ },
+ {
+  "eski": "Soğuk: paketleri buzdolabında +4°C'de bekletin.",
+  "yeni": "Soğuk: Paketleri buzdolabında +4°C'de bekletin.",
+  "neden": "İki nokta üst üsteden sonra tam cümle geldiği için büyük harfle başlamalı."
+ },
+ {
+  "eski": "Beyaz zemin: temiz ve sade görünür; logonuz",
+  "yeni": "Beyaz zemin: Temiz ve sade görünür; logonuz",
+  "neden": "İki nokta üst üsteden sonra tam cümle geldiği için büyük harfle başlamalı."
+ },
+ {
+  "eski": "Renkli zemin: paketin tamamı kurumsal renginizle",
+  "yeni": "Renkli zemin: Paketin tamamı kurumsal renginizle",
+  "neden": "İki nokta üst üsteden sonra tam cümle geldiği için büyük harfle başlamalı."
+ },
+ {
+  "eski": "Yemekten sonra sıcak havlu: elde kalan yağı ve kokuyu alır.",
+  "yeni": "Yemekten sonra sıcak havlu: Elde kalan yağı ve kokuyu alır.",
+  "neden": "İki nokta üst üsteden sonra tam cümle geldiği için büyük harfle başlamalı."
+ },
+ {
+  "eski": "Elde kalan yağ ve koku: peçete yağı tam almaz",
+  "yeni": "Elde kalan yağ ve koku: Peçete yağı tam almaz",
+  "neden": "İki nokta üst üsteden sonra tam cümle geldiği için büyük harfle başlamalı."
+ },
+ {
+  "eski": "Lavaboya gitmeden temizlik: özellikle kalabalık",
+  "yeni": "Lavaboya gitmeden temizlik: Özellikle kalabalık",
+  "neden": "İki nokta üst üsteden sonra tam cümle geldiği için büyük harfle başlamalı."
+ },
+ {
+  "eski": "Markanız masada: logolu paket, hesapla birlikte",
+  "yeni": "Markanız masada: Logolu paket, hesapla birlikte",
+  "neden": "İki nokta üst üsteden sonra tam cümle geldiği için büyük harfle başlamalı."
+ },
+ {
+  "eski": "önce verin: tasarım onayı, yaklaşık 25 günlük üretim",
+  "yeni": "önce verin: Tasarım onayı, yaklaşık 25 günlük üretim",
+  "neden": "İki nokta üst üsteden sonra tam cümle geldiği için büyük harfle başlamalı."
+ },
+ {
+  "eski": "Limon: ferahlık hissini artırır; havuz ve plaj için.",
+  "yeni": "Limon: Ferahlık hissini artırır; havuz ve plaj için.",
+  "neden": "İki nokta üst üsteden sonra tam cümle geldiği için büyük harfle başlamalı."
+ },
+ {
+  "eski": "göre hesaplayın: örneğin 200 misafirin yarısı",
+  "yeni": "göre hesaplayın: Örneğin 200 misafirin yarısı",
+  "neden": "İki nokta üst üsteden sonra tam cümle geldiği için büyük harfle başlamalı."
+ },
+ {
+  "eski": "Tek tek paket: her havlu kendi ambalajında nemini korur.",
+  "yeni": "Tek tek paket: Her havlu kendi ambalajında nemini korur.",
+  "neden": "İki nokta üst üsteden sonra tam cümle geldiği için büyük harfle başlamalı."
+ },
+ {
+  "eski": "Serin ve kuru bir yer: kolileri doğrudan güneş",
+  "yeni": "Serin ve kuru bir yer: Kolileri doğrudan güneş",
+  "neden": "İki nokta üst üsteden sonra tam cümle geldiği için büyük harfle başlamalı."
+ },
+ {
+  "eski": "Yerden yüksekte: kolileri ıslak zemine değil",
+  "yeni": "Yerden yüksekte: Kolileri ıslak zemine değil",
+  "neden": "İki nokta üst üsteden sonra tam cümle geldiği için büyük harfle başlamalı."
+ },
+ {
+  "eski": "Üst üste aşırı yük koymayın: ağır yük paketlerin",
+  "yeni": "Üst üste aşırı yük koymayın: Ağır yük paketlerin",
+  "neden": "İki nokta üst üsteden sonra tam cümle geldiği için büyük harfle başlamalı."
+ },
+ {
+  "eski": "Önce gelen önce çıkar: yeni gelen kolileri arkaya",
+  "yeni": "Önce gelen önce çıkar: Yeni gelen kolileri arkaya",
+  "neden": "İki nokta üst üsteden sonra tam cümle geldiği için büyük harfle başlamalı."
+ },
+ {
+  "eski": "Kişisel Verileri Koruma Kurulu'nca",
+  "yeni": "Kişisel Verileri Koruma Kurulunca",
+  "neden": "TDK: Kurum ve kurul adlarına gelen ekler kesme işaretiyle ayrılmaz."
+ },
+ {
+  "eski": "Kişisel Verileri Koruma Kurulu'na",
+  "yeni": "Kişisel Verileri Koruma Kuruluna",
+  "neden": "TDK: Kurum ve kurul adlarına gelen ekler kesme işaretiyle ayrılmaz."
+ },
+ {
+  "eski": "Havuz başı, plaj ve spa'da soğuk havlu servisi",
+  "yeni": "Havuz başı, plaj ve spada soğuk havlu servisi",
+  "neden": "'spa' özel ad değil; cins isme gelen ek kesme işaretiyle ayrılmaz."
+ },
+ {
+  "eski": "havuz başında ve spa'da gerçek pamuk havlu",
+  "yeni": "havuz başında ve spada gerçek pamuk havlu",
+  "neden": "'spa' özel ad değil; cins isme gelen ek kesme işaretiyle ayrılmaz."
+ },
+ {
+  "eski": "bakımdan sonra; spa'da sıcak havlu",
+  "yeni": "bakımdan sonra; spada sıcak havlu",
+  "neden": "'spa' özel ad değil; cins isme gelen ek kesme işaretiyle ayrılmaz."
+ },
+ {
+  "eski": "Cafe ve restoranlarda",
+  "yeni": "Kafe ve restoranlarda",
+  "neden": "TDK yazımı 'kafe'dir (sitede de 'Restoran / kafe' kullanılıyor)."
+ },
+ {
+  "eski": "Resmi kurum",
+  "yeni": "Resmî kurum",
+  "neden": "TDK: Nispet i'si alan 'resmî' düzeltme işaretiyle yazılır (sitede 'resmî standart' da böyle)."
+ }
+]

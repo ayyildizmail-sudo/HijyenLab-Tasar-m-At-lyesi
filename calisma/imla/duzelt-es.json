@@ -1,0 +1,107 @@
+[
+ {
+  "eski": "Nuestras fragancias cuentan conformes con IFRA",
+  "yeni": "Nuestras fragancias son conformes con IFRA",
+  "neden": "Dilbilgisi hatası: 'cuentan conformes' anlamsız; 'son conformes' olmalı"
+ },
+ {
+  "eski": "es: \"¿Cuánto tiempo puede esperar este producto en el almacén? ¿Se seca?\" La respuesta",
+  "yeni": "es: «¿Cuánto tiempo puede esperar este producto en el almacén? ¿Se seca?». La respuesta",
+  "neden": "İspanyolca tırnak «» olmalı; kapanış tırnağından sonra nokta gerekir"
+ },
+ {
+  "eski": "nuestro artículo ¿toalla caliente o toalla fría?, donde",
+  "yeni": "nuestro artículo «¿Toalla caliente o toalla fría?», donde",
+  "neden": "Makale başlığı «» içinde ve büyük harfle başlamalı"
+ },
+ {
+  "eski": "servicio caliente y frío en nuestro artículo ¿toalla caliente o toalla fría?",
+  "yeni": "servicio caliente y frío en nuestro artículo «¿Toalla caliente o toalla fría?».",
+  "neden": "Makale başlığı «» içinde ve büyük harfle başlamalı; cümle sonu noktası"
+ },
+ {
+  "eski": "nuestro artículo ¿toallita de colonia o toalla húmeda perfumada?",
+  "yeni": "nuestro artículo «¿Toallita de colonia o toalla húmeda perfumada?».",
+  "neden": "Makale başlığı «» içinde ve büyük harfle başlamalı; cümle sonu noktası"
+ },
+ {
+  "eski": "aptos para servir calientes: Toalla húmeda en rollo · Toalla húmeda plegada · Oshibori",
+  "yeni": "aptos para servir calientes: toalla húmeda en rollo · toalla húmeda plegada · Oshibori",
+  "neden": "RAE: iki noktadan sonra küçük harf (cins isimler, özel ad değil)"
+ },
+ {
+  "eski": "Spa y wellness",
+  "yeni": "Spa y bienestar",
+  "neden": "Çevrilmemiş İngilizce 'wellness'; sitede başka yerlerde 'bienestar' (2 geçiş: oshibori blog ve otel/restoran blog tablosu)"
+ },
+ {
+  "eski": "70–80°CSe mantiene caliente",
+  "yeni": "70–80 °CSe mantiene caliente",
+  "neden": "RAE: sayı ile °C arasında boşluk olmalı (sitede diğer yerlerde '70–80 °C' kullanılıyor)"
+ },
+ {
+  "eski": "+4°CSe mantiene fresca",
+  "yeni": "+4 °CSe mantiene fresca",
+  "neden": "RAE: sayı ile °C arasında boşluk olmalı (sitede diğer yerlerde '70–80 °C' kullanılıyor)"
+ },
+ {
+  "eski": "70–80°C · con termostato · con lámpara UV",
+  "yeni": "70–80 °C · con termostato · con lámpara UV",
+  "neden": "RAE: sayı ile °C arasında boşluk olmalı (sitede diğer yerlerde '70–80 °C' kullanılıyor)"
+ },
+ {
+  "eski": "los Oshibori a unos 70–80°C con termostato",
+  "yeni": "los Oshibori a unos 70–80 °C con termostato",
+  "neden": "RAE: sayı ile °C arasında boşluk olmalı (sitede diğer yerlerde '70–80 °C' kullanılıyor)"
+ },
+ {
+  "eski": "70–80°CCaliente durante todo el servicio",
+  "yeni": "70–80 °CCaliente durante todo el servicio",
+  "neden": "RAE: sayı ile °C arasında boşluk olmalı (sitede diğer yerlerde '70–80 °C' kullanılıyor)"
+ },
+ {
+  "eski": "Aprox. 70–80°C, con termostato",
+  "yeni": "Aprox. 70–80 °C, con termostato",
+  "neden": "RAE: sayı ile °C arasında boşluk olmalı (sitede diğer yerlerde '70–80 °C' kullanılıyor)"
+ },
+ {
+  "eski": "A unos 70–80°C, gracias al termostato",
+  "yeni": "A unos 70–80 °C, gracias al termostato",
+  "neden": "RAE: sayı ile °C arasında boşluk olmalı (sitede diğer yerlerde '70–80 °C' kullanılıyor)"
+ },
+ {
+  "eski": "Se conserva en el frigorífico a +4°C y ofrece",
+  "yeni": "Se conserva en el frigorífico a +4 °C y ofrece",
+  "neden": "RAE: sayı ile °C arasında boşluk olmalı (sitede diğer yerlerde '70–80 °C' kullanılıyor)"
+ },
+ {
+  "eski": "caliente a unos 70–80°C en el calentador o fresco a +4°C en el frigorífico",
+  "yeni": "caliente a unos 70–80 °C en el calentador o fresco a +4 °C en el frigorífico",
+  "neden": "RAE: sayı ile °C arasında boşluk olmalı (sitede diğer yerlerde '70–80 °C' kullanılıyor)"
+ },
+ {
+  "eski": "Lista a 70–80°C",
+  "yeni": "Lista a 70–80 °C",
+  "neden": "RAE: sayı ile °C arasında boşluk olmalı (sitede diğer yerlerde '70–80 °C' kullanılıyor)"
+ },
+ {
+  "eski": "Se mantiene fresca a +4°C",
+  "yeni": "Se mantiene fresca a +4 °C",
+  "neden": "RAE: sayı ile °C arasında boşluk olmalı (sitede diğer yerlerde '70–80 °C' kullanılıyor)"
+ },
+ {
+  "eski": "se conservan cerrados en el frigorífico a +4°C.",
+  "yeni": "se conservan cerrados en el frigorífico a +4 °C.",
+  "neden": "RAE: sayı ile °C arasında boşluk olmalı (sitede diğer yerlerde '70–80 °C' kullanılıyor)"
+ },
+ {
+  "eski": "se fabrica en 100% algodón, con auténtica",
+  "yeni": "se fabrica en 100 % algodón, con auténtica",
+  "neden": "RAE: % işareti sayıdan boşlukla ayrılır (sitede '60–80 %' de var); tüm '100%' geçişlerinde aynı düzeltme"
+ },
+ {
+  "eski": "tiene aproximadamente un 44% más de tejido",
+  "yeni": "tiene aproximadamente un 44 % más de tejido",
+  "neden": "RAE: % işareti sayıdan boşlukla ayrılır"
+ }
+]

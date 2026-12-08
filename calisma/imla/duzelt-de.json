@@ -1,0 +1,14 @@
+[
+ {"eski": "70–80°C", "yeni": "70–80 °C", "neden": "Sayı ile °C arasında boşluk olmalı (3 yerde: ana sayfa, ısıtıcı, katlı sayfası; diğer tüm yerlerde '70–80 °C' kullanılıyor)"},
+ {"eski": "+4°CBleibt im Kühlschrank", "yeni": "+4 °CBleibt im Kühlschrank", "neden": "Sayı ile °C arasında boşluk olmalı (+4 °C)"},
+ {"eski": "Lagern Sie sie, so lange Sie möchten", "yeni": "Lagern Sie sie, solange Sie möchten", "neden": "Bağlaç 'solange' bitişik yazılır (Duden)"},
+ {"eski": "Pantone Farbe des Jahres", "yeni": "Pantone-Farbe des Jahres", "neden": "Özel ad + isim bileşiği tire ile bağlanır (Durchkopplung)"},
+ {"eski": "ca. 20 Tage bei Nachbestellungen · zzgl. internationalem Versand", "yeni": "ca. 20 Tage bei Nachbestellungen · zzgl. internationalen Versands", "neden": "'zuzüglich' genitif ister; sıfatlı tekil isimde genitif kullanılmalı (ana sayfa ve katlı sayfası)"},
+ {"eski": "Für Passagiere der Business und First Class", "yeni": "Für Passagiere der Business- und First Class", "neden": "Ortak öğe atlandığında Ergänzungsstrich (tire) gerekir"},
+ {"eski": "auf Langstreckenflügen sowie in der Business und First Class", "yeni": "auf Langstreckenflügen sowie in der Business- und First Class", "neden": "Ortak öğe atlandığında Ergänzungsstrich (tire) gerekir"},
+ {"eski": "Welches Produkt? In der Business und First Class", "yeni": "Welches Produkt? In der Business- und First Class", "neden": "Ortak öğe atlandığında Ergänzungsstrich (tire) gerekir"},
+ {"eski": "Business und First Class, VIP-Yacht", "yeni": "Business- und First Class, VIP-Yacht", "neden": "Ortak öğe atlandığında Ergänzungsstrich (tire) gerekir"},
+ {"eski": "auf Langstreckenflügen in der First und Business Class", "yeni": "auf Langstreckenflügen in der First- und Business Class", "neden": "Ortak öğe atlandığında Ergänzungsstrich (tire) gerekir"},
+ {"eski": "keine teure Ausstattung: ein Kühlschrank und das richtige Produkt genügen.", "yeni": "keine teure Ausstattung: Ein Kühlschrank und das richtige Produkt genügen.", "neden": "İki noktadan sonra tam cümle geliyor; büyük harfle başlamalı (Duden)"},
+ {"eski": "geht zuerst raus: Neue Kartons nach hinten, ältere nach vorn.", "yeni": "geht zuerst raus: neue Kartons nach hinten, ältere nach vorn.", "neden": "İki noktadan sonra tam cümle değil (fiilsiz eksiltili ifade); sıfat küçük harfle yazılır"}
+]

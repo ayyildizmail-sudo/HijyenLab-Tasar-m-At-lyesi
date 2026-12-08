@@ -1,0 +1,82 @@
+[
+ {
+  "eski": "عبوته بحجم الجيب تحمل علامتك التجارية إلى عميلك",
+  "yeni": "عبوته بحجم الجيب تحمل علامتكم التجارية إلى عميلكم",
+  "neden": "Tekil hitap (علامتك/عميلك); sitenin geri kalanı resmi çoğul hitap kullanıyor"
+ },
+ {
+  "eski": "ألوان العام على عبوتك",
+  "yeni": "ألوان العام على عبوتكم",
+  "neden": "Tekil hitap (عبوتك); resmi çoğul hitap olmalı"
+ },
+ {
+  "eski": "يمكنك طباعة عبوتك ذات الخلفية الملونة بلون العام أو بلون شركتك الخاص: أرسل لنا رمز Pantone C أو شعارك",
+  "yeni": "يمكنكم طباعة عبوتكم ذات الخلفية الملونة بلون العام أو بلون شركتكم الخاص: أرسلوا لنا رمز Pantone C أو شعاركم",
+  "neden": "Tekil hitap/emir (يمكنك، أرسل، شعارك); resmi çoğul hitap olmalı"
+ },
+ {
+  "eski": "إنتاج نسخة بماء الكولونيا أيضاً",
+  "yeni": "إنتاج نسخة بماء الكولونيا أيضًا",
+  "neden": "Tenvin elif üzerine yazılmış (أيضاً); sitenin kalanında olduğu gibi أيضًا olmalı (tekrar eden cümle)"
+ },
+ {
+  "eski": "كم عبوة يتّسع في المرة الواحدة؟",
+  "yeni": "كم عبوة يتّسع لها في المرة الواحدة؟",
+  "neden": "يتّسع fiili لـ ile kullanılır; dönüş zamiri (لها) eksik"
+ },
+ {
+  "eski": "كم عبوة يتّسع جهاز التسخين في المرة الواحدة؟",
+  "yeni": "كم عبوة يتّسع لها جهاز التسخين في المرة الواحدة؟",
+  "neden": "يتّسع fiili لـ ile kullanılır; dönüş zamiri (لها) eksik"
+ },
+ {
+  "eski": "كم عبوة يجب أن يتّسع جهاز التسخين؟",
+  "yeni": "كم عبوة يجب أن يتّسع لها جهاز التسخين؟",
+  "neden": "يتّسع fiili لـ ile kullanılır; dönüş zamiri (لها) eksik"
+ },
+ {
+  "eski": "كم عبوة يتّسع جهاز التسخين BM41؟",
+  "yeni": "كم عبوة يتّسع لها جهاز التسخين BM41؟",
+  "neden": "يتّسع fiili لـ ile kullanılır; dönüş zamiri (لها) eksik"
+ },
+ {
+  "eski": "بعلامتكم التجارية بحدّ أدنى باليت واحدة",
+  "yeni": "بعلامتكم التجارية بحدّ أدنى باليت واحد",
+  "neden": "Cinsiyet uyumu: باليت sitede eril (باليت واحد); واحدة yanlış"
+ },
+ {
+  "eski": "تخرج من عبوة بمقاس 7×12 سم منديل بمقاس 16×18 سم",
+  "yeni": "يخرج من عبوة بمقاس 7×12 سم منديل بمقاس 16×18 سم",
+  "neden": "Fiil-özne uyumu: özne منديل eril, fiil يخرج olmalı"
+ },
+ {
+  "eski": "ما خيارات العطور المتاحة؛ وهل يمكن",
+  "yeni": "ما خيارات العطور المتاحة؟ وهل يمكن",
+  "neden": "Soru cümlesi noktalı virgülle bitmiş; soru işareti (؟) olmalı"
+ },
+ {
+  "eski": "ساخنة (70–80 درجة مئوية تقريبًا) أو باردة (+4 درجات)",
+  "yeni": "ساخنة (70–80 درجة مئوية تقريبًا) أو باردة (⁦+4⁩ درجات)",
+  "neden": "Yön sorunu: RTL metinde '+4' ekranda '4+' görünür; ana sayfadaki gibi yön izolasyonu (⁦…⁩) gerekli"
+ },
+ {
+  "eski": "وباردة عند +4 درجات في الثلاجة",
+  "yeni": "وباردة عند ⁦+4⁩ درجات في الثلاجة",
+  "neden": "Yön sorunu: RTL metinde '+4' ekranda '4+' görünür; yön izolasyonu gerekli"
+ },
+ {
+  "eski": "منشفةٌ باردة محفوظة في الثلاجة (+4°C)",
+  "yeni": "منشفةٌ باردة محفوظة في الثلاجة (⁦+4°C⁩)",
+  "neden": "Yön sorunu: RTL metinde '+4°C' ekranda '4°C+' görünür; yön izolasyonu gerekli"
+ },
+ {
+  "eski": "فتبقى باردة عند +4°C وجاهزة للتقديم",
+  "yeni": "فتبقى باردة عند ⁦+4°C⁩ وجاهزة للتقديم",
+  "neden": "Yön sorunu: RTL metinde '+4°C' ekranda '4°C+' görünür; yön izolasyonu gerekli"
+ },
+ {
+  "eski": "المناشف المغلّفة في الثلاجة عند +4°C",
+  "yeni": "المناشف المغلّفة في الثلاجة عند ⁦+4°C⁩",
+  "neden": "Yön sorunu: RTL metinde '+4°C' ekranda '4°C+' görünür; yön izolasyonu gerekli"
+ }
+]

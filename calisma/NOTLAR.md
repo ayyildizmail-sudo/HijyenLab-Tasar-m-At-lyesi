@@ -392,3 +392,11 @@ Kullanıcı onayladı; çevirilerde bu farklar bilerek korunur:
 - Önizleme (onizleme dalı) ana sayfalarında atölye iframe adresi geçici olarak .../cok-dil/?lang=xx (atölye oturumunun Pages önizlemesi) yapıldı; teslim paketinde atolye.hijyenlab.com kalır. son_duzeltmeler sonrası önizlemeyi yayınlarken bu değişimi tekrar uygula (sed atolye.hijyenlab.com → github.io/.../cok-dil/).
 - 08.12: Önizleme ana sayfaları eski kopyaydı (Pantone yoktu). Artık teslim/hijyenlab-ana-sayfa-<dil>.html + eski önizlemenin üst menüsü ile yeniden üretiliyor; görseller onizleme dalında site-gorsel/, atölye cok-dil/. Paketi her güncellediğinde önizlemeyi de böyle yeniden üret.
 - 08.12: araclar/onizleme_uret.py <onizleme-klasörü> → 11 ana sayfa + 66 ürün sayfası + 242 blog sayfası (319) (sayfa/<adres>/) önizlemeye; bağlantılar önizleme adreslerine çevrilir. Paket güncellenince bunu çalıştırıp onizleme dalına gönder (kullanıcı izniyle).
+
+## 08.12.2026 · Yazım (imla) denetimi — 11 dil
+- 240 düzeltme `imla/duzelt-<dil>.json` içinde; `araclar/uzman_imla.py` (son_duzeltmeler kancası) uygular.
+- Kurallar: iki nokta sonrası (TR: tam cümle büyük harf; diğer diller küçük harf), de/fr/es/it/ru'da "70–80 °C" (bölünmez boşluk),
+  RO logoul/logoului, BG ошибори.
+- Oshibori: cins isim. Cümle/başlık/menü/liste başında ve "HijyenLab Oshibori", "… sayfası/pagina/page", "Ημέρα του / Día del / Ziua" adlarında büyük;
+  cümle içinde küçük. Almanca hep büyük, Arapçaya dokunulmaz. TR'de kesme işareti yok (oshiboride). FR/IT elizyon: l’oshibori.
+- Not: son_duzeltmeler ikinci çalıştırmada "60 dosya değişti" der; bir modül eski büyük harfi geri yazıp imla yeniden küçültüyor, son içerik aynıdır.

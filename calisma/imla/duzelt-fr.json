@@ -1,0 +1,37 @@
+[
+  {
+    "eski": "70–80°CReste chaude dans notre",
+    "yeni": "70–80 °CReste chaude dans notre",
+    "neden": "Sayı ile °C arasında boşluk olmalı (70–80 °C)"
+  },
+  {
+    "eski": "+4°CReste fraîche au réfrigérateur",
+    "yeni": "+4 °CReste fraîche au réfrigérateur",
+    "neden": "Sayı ile °C arasında boşluk olmalı (+4 °C)"
+  },
+  {
+    "eski": "70–80°CAu chaud grâce au thermostat",
+    "yeni": "70–80 °CAu chaud grâce au thermostat",
+    "neden": "Sayı ile °C arasında boşluk olmalı (70–80 °C)"
+  },
+  {
+    "eski": "25×25cm25×30le plus demandé30×30cm30×35cm",
+    "yeni": "25×25 cm25×30le plus demandé30×30 cm30×35 cm",
+    "neden": "Sayı ile birim (cm) arasında boşluk olmalı"
+  },
+  {
+    "eski": "Environ 10 secondes au micro-ondes suffit.",
+    "yeni": "Environ 10 secondes au micro-ondes suffisent.",
+    "neden": "Özne-yüklem uyumu: çoğul özne (10 secondes) → suffisent"
+  },
+  {
+    "eski": "Serviettes humides, lingettes et Oshibori personnalisées.",
+    "yeni": "Serviettes humides, lingettes et Oshibori personnalisés.",
+    "neden": "Cins uyumu: dişil + eril (Oshibori) karışık çoğulda sıfat eril çoğul olur"
+  },
+  {
+    "eski": "les Oshibori se servent chaudes ou froides",
+    "yeni": "les Oshibori se servent chauds ou froids",
+    "neden": "Cins uyumu: eril Oshibori içeren karışık özne → chauds ou froids (sitenin geri kalanıyla tutarlı)"
+  }
+]

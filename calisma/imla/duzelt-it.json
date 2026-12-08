@@ -1,0 +1,87 @@
+[
+ {
+  "eski": "Yacht e imbarcazioni: calde o fredde sul ponte",
+  "yeni": "Yacht e imbarcazioni: caldi o freddi sul ponte",
+  "neden": "Uyum hatası: özne Oshibori (eril çoğul); ana sayfada da 'Caldi o freddi'"
+ },
+ {
+  "eski": "Per il servizio caldo vi proponiamo: Salvietta rinfrescante in rotolo · Salvietta rinfrescante piegata · Oshibori",
+  "yeni": "Per il servizio caldo vi proponiamo: salvietta rinfrescante in rotolo · salvietta rinfrescante piegata · Oshibori",
+  "neden": "İki noktadan sonra cümle içinde büyük harf (özel ad değil)"
+ },
+ {
+  "eski": "Potete anche scegliere uno dei Colori Pantone dell’anno.",
+  "yeni": "Potete anche scegliere uno dei colori Pantone dell’anno.",
+  "neden": "Cümle ortasında gereksiz büyük harf ('colori'); sitenin geri kalanında küçük"
+ },
+ {
+  "eski": "fiore di Flambeau, Limone, Mandarino di Bodrum e Tè verde",
+  "yeni": "Fiore di Flambeau, Limone, Mandarino di Bodrum e Tè verde",
+  "neden": "Büyük harf tutarsızlığı: koku adları listede büyük harfle (Limone, Tè verde); tüm geçişlerde düzeltin"
+ },
+ {
+  "eski": "Il fiore di Flambeau dona una freschezza",
+  "yeni": "Il Fiore di Flambeau dona una freschezza",
+  "neden": "Büyük harf tutarsızlığı: koku adı (aynı paragrafta 'il Limone', 'il Mandarino di Bodrum', 'Il Tè verde')"
+ },
+ {
+  "eski": "il nostro più richiesto fiore di Flambeau",
+  "yeni": "il nostro più richiesto Fiore di Flambeau",
+  "neden": "Büyük harf tutarsızlığı: koku adı (aynı cümlede 'il Mandarino di Bodrum', 'il Tè verde')"
+ },
+ {
+  "eski": "Metti in pausa lo scorrimento",
+  "yeni": "Mettete in pausa lo scorrimento",
+  "neden": "Hitap tutarsızlığı: 'tu' emir kipi; site genelinde 'voi' kullanılıyor"
+ },
+ {
+  "eski": "22,500",
+  "yeni": "22.500",
+  "neden": "İtalyancada binlik ayırıcı nokta olmalı (tablo hücresi)"
+ },
+ {
+  "eski": "3,600",
+  "yeni": "3.600",
+  "neden": "İtalyancada binlik ayırıcı nokta olmalı (tablo hücresi)"
+ },
+ {
+  "eski": "13,500",
+  "yeni": "13.500",
+  "neden": "İtalyancada binlik ayırıcı nokta olmalı (tablo hücresi)"
+ },
+ {
+  "eski": "1,200",
+  "yeni": "1.200",
+  "neden": "İtalyancada binlik ayırıcı nokta olmalı (tablo hücresi)"
+ },
+ {
+  "eski": "9,000",
+  "yeni": "9.000",
+  "neden": "İtalyancada binlik ayırıcı nokta olmalı (tablo hücresi)"
+ },
+ {
+  "eski": "2,400",
+  "yeni": "2.400",
+  "neden": "İtalyancada binlik ayırıcı nokta olmalı (tablo hücresi)"
+ },
+ {
+  "eski": "45,000",
+  "yeni": "45.000",
+  "neden": "İtalyancada binlik ayırıcı nokta olmalı (tablo hücresi)"
+ },
+ {
+  "eski": "7,200",
+  "yeni": "7.200",
+  "neden": "İtalyancada binlik ayırıcı nokta olmalı (tablo hücresi)"
+ },
+ {
+  "eski": "70–80°C",
+  "yeni": "70–80 °C",
+  "neden": "Birim yazımı: sayı ile °C arasında boşluk (blog sayfalarında '70–80 °C' kullanılmış); tüm geçişlerde düzeltin"
+ },
+ {
+  "eski": "+4°C",
+  "yeni": "+4 °C",
+  "neden": "Birim yazımı: sayı ile °C arasında boşluk (blog sayfalarında '+4 °C'); tüm geçişlerde düzeltin"
+ }
+]

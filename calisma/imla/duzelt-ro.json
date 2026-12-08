@@ -1,0 +1,22 @@
+[
+ {
+  "eski": "apar trei întrebări: Care este comanda minimă",
+  "yeni": "apar trei întrebări: care este comanda minimă",
+  "neden": "İki noktadan sonra (tırnaksız, özel ad olmayan) küçük harf gelmeli"
+ },
+ {
+  "eski": "servirea caldă: Șervețel umed rulou · Șervețel umed pliat · Oshibori",
+  "yeni": "servirea caldă: șervețel umed rulou · șervețel umed pliat · Oshibori",
+  "neden": "İki noktadan sonra cins isimler küçük harfle yazılmalı"
+ },
+ {
+  "eski": "Cereți o ofertă cu logo-ul dumneavoastră",
+  "yeni": "Cereți o ofertă cu logoul dumneavoastră",
+  "neden": "DOOM3: logo → logoul (tiresiz); sitedeki tüm 'logo-ul' biçimleri (63 adet) 'logoul' olmalı"
+ },
+ {
+  "eski": "Orice imagine a logo-ului este",
+  "yeni": "Orice imagine a logoului este",
+  "neden": "DOOM3: logo → logoului (tiresiz); sitedeki tüm 'logo-ului' biçimleri (6 adet) düzeltilmeli"
+ }
+]
