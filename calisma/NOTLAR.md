@@ -400,3 +400,6 @@ Kullanıcı onayladı; çevirilerde bu farklar bilerek korunur:
 - Oshibori: cins isim. Cümle/başlık/menü/liste başında ve "HijyenLab Oshibori", "… sayfası/pagina/page", "Ημέρα του / Día del / Ziua" adlarında büyük;
   cümle içinde küçük. Almanca hep büyük, Arapçaya dokunulmaz. TR'de kesme işareti yok (oshiboride). FR/IT elizyon: l’oshibori.
 - Not: son_duzeltmeler ikinci çalıştırmada "60 dosya değişti" der; bir modül eski büyük harfi geri yazıp imla yeniden küçültüyor, son içerik aynıdır.
+
+## 08.12.2026 · İletişim formu sadeleşti
+- `araclar/uzman_form.py`: "İşletme tipi" ve "İlgilendiğiniz ürün" alanları çıkarıldı (11 dil); alt cümle "Bilgilerinizi bırakın, sizi arayalım." WhatsApp mesajı Ad + Telefon (+ isteğe bağlı alanlar) ile gidiyor.
