@@ -132,7 +132,7 @@
       if (active) attr(active, ACTIVE, false);
       active = node; attr(active, ACTIVE, true);
       if (active.tagName === 'DIALOG') {
-        const hue = main.style.getPropertyValue('--customer-decoration') || '#800d2a';
+        const hue = main.style.getPropertyValue('--customer-decoration') || '#85ced1';
         if (active.style.getPropertyValue('--focus-guidance-accent') !== hue) active.style.setProperty('--focus-guidance-accent', hue);
       }
       context();

@@ -6,13 +6,13 @@ const {palette,sample,contrast,eligible,completion}=require('../frontend/custome
 test('palette is accessible and does not make pale gold text on white',()=>{
  for(const input of [[],['#ffffff'],['#fff200'],['#ff0000'],['#123456'],['url(bad)']])assert.ok(contrast(palette(input).accent)>=4.5);
  assert.equal(palette(['#fff200','#123456']).accent,'#123456');
- assert.equal(palette(['#fff200']).accent,'#800d2a');
+ assert.equal(palette(['#fff200']).accent,'#28686b');
  assert.equal(palette(['#123456']).tint.length,7);
 });
 test('dominant pale brand colors remain visible as decoration, not text or invented ink',()=>{
  const colors=['#fff200','#123456'],before=colors.slice(),theme=palette(colors);
  assert.equal(theme.decoration,'#fff200');assert.equal(theme.accent,'#123456');assert.equal(theme.personalized,true);
- assert.equal(palette(['#fff200']).decoration,'#fff200');assert.equal(palette(['#fff200']).accent,'#800d2a');
+ assert.equal(palette(['#fff200']).decoration,'#fff200');assert.equal(palette(['#fff200']).accent,'#28686b');
  for(const input of [[],['#ffffff'],['url(bad)']])assert.equal(palette(input).personalized,false);
  assert.deepEqual(colors,before,'does not mutate the source palette');
 });
@@ -62,20 +62,20 @@ test('mounted theme follows current source, approval, cancel and reset without s
  assert.equal(styles['--customer-accent'],'#183078');assert.equal(pixels,1);assert.equal(steps[0].hasAttribute('data-complete'),false);
  assert.equal(styles['--customer-decoration'],'#183078');assert.equal(styles['--customer-tint'],'#dfe2ec');assert.equal(main.hasAttribute('data-customer-theme'),true);
  approved=true;context.HijyenLabCustomerTheme.sync();assert.equal(steps[0].hasAttribute('data-complete'),true);assert.equal(nodes.get('customerJourneyNote').textContent,'Tasarım ve koku seçiminiz hazır.');
- context.state.designProcessing=true;session.operationId++;session.status='loading';approved=false;observer();assert.equal(styles['--customer-accent'],'#800d2a');assert.equal(styles['--customer-tint'],palette([]).tint);assert.equal(steps[0].hasAttribute('data-complete'),false);
+ context.state.designProcessing=true;session.operationId++;session.status='loading';approved=false;observer();assert.equal(styles['--customer-accent'],'#28686b');assert.equal(styles['--customer-tint'],palette([]).tint);assert.equal(steps[0].hasAttribute('data-complete'),false);
  assert.equal(main.hasAttribute('data-customer-theme'),false,'new loading source clears personalized decoration');
- const previous=pixels;session.status='cancelled';context.state.designProcessing=false;context.HijyenLabCustomerTheme.sync();assert.equal(pixels,previous);assert.equal(styles['--customer-accent'],'#800d2a');
+ const previous=pixels;session.status='cancelled';context.state.designProcessing=false;context.HijyenLabCustomerTheme.sync();assert.equal(pixels,previous);assert.equal(styles['--customer-accent'],'#28686b');
  session.status='ready';session.result.method='photo-region';context.HijyenLabCustomerTheme.sync();assert.equal(pixels,previous,'never sample photos');
  session.result.flatPrintProposal={method:'source-flat-flexo-proposal-v1'};session.designRevision++;approved=true;
  context.approvedFlatPhotoPalette=()=>({colors:['#b01830','#183078']});
  context.HijyenLabCustomerTheme.sync();assert.equal(styles['--customer-accent'],'#183078','uses actual approved pixels, not palette ordering');
  session.result.method='source-independent-emblem-proposal-v2';session.designRevision++;context.HijyenLabCustomerTheme.sync();assert.equal(styles['--customer-decoration'],'#183078','independent emblem uses verified approved palette');
  const sampled=pixels;context.HijyenLabCustomerTheme.sync();assert.equal(pixels,sampled,'unchanged source/revision is cached');
- session.status='cancelled';approved=false;context.HijyenLabCustomerTheme.sync();assert.equal(styles['--customer-accent'],'#800d2a');assert.equal(pixels,sampled,'canceled proposal is never sampled');
+ session.status='cancelled';approved=false;context.HijyenLabCustomerTheme.sync();assert.equal(styles['--customer-accent'],'#28686b');assert.equal(pixels,sampled,'canceled proposal is never sampled');
  context.HijyenLabCustomerTheme.reset();assert.equal(nodes.get('customerJourneyNote').hidden,true);
  assert.equal(main.hasAttribute('data-customer-theme'),false);
  session.status='ready';session.result.method='native-logo';delete session.result.flatPrintProposal;context.state.bgDetection.kind='color';pixelData=[240,216,24,255];session.operationId++;
- context.HijyenLabCustomerTheme.sync();assert.equal(styles['--customer-decoration'],'#f0d818','bounded colored native artwork also decorates the UI');assert.equal(styles['--customer-accent'],'#800d2a','pale source is never used for text');assert.equal(main.hasAttribute('data-customer-theme'),true);
+ context.HijyenLabCustomerTheme.sync();assert.equal(styles['--customer-decoration'],'#f0d818','bounded colored native artwork also decorates the UI');assert.equal(styles['--customer-accent'],'#28686b','pale source is never used for text');assert.equal(main.hasAttribute('data-customer-theme'),true);
  printMode='unprinted';context.HijyenLabCustomerTheme.sync();assert.equal(main.hasAttribute('data-customer-theme'),false);
  printMode='printed';context.HijyenLabCustomerTheme.sync();assert.equal(main.hasAttribute('data-customer-theme'),true);
  context.state.quoteSource='customer-declared';context.HijyenLabCustomerTheme.sync();assert.equal(main.hasAttribute('data-customer-theme'),false);
@@ -119,7 +119,7 @@ test('approved proposal chooses dominant readable exact ink, never bright gold o
  assert.equal(palette(rankProposal(colors,pixels)).accent,'#b01830');
  assert.ok(rankProposal(colors,pixels).every(c=>colors.includes(c)));
  assert.deepEqual(colors,['#183078','#b01830','#f0d818'],'does not reorder commercial/source palette');
- assert.equal(palette(rankProposal(['#f0d818'],pixels)).accent,'#800d2a');
+ assert.equal(palette(rankProposal(['#f0d818'],pixels)).accent,'#28686b');
 });
 test('working frames are visible source-colored screen decoration, never canvas or layout changes',()=>{
  const css=require('node:fs').readFileSync('frontend/customer-theme.css','utf8').replace(/\/\*[\s\S]*?\*\//g,'');

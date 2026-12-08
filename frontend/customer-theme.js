@@ -1,6 +1,7 @@
 /* Local presentation only. Never writes artwork, pricing, source records or customer fields. */
 (function(root){'use strict';
-const FALLBACK='#800d2a';
+// Varsayılan tema (logo rengi yokken): Pantone 2027 Aqua Splash zemin/çerçeve, aynı tonun okunur koyusu yazı.
+const FALLBACK='#28686b',FALLBACK_DECORATION='#85ced1';
 function rgb(hex){return /^#[\da-f]{6}$/i.test(hex||'')?[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)):null;}
 function luminance(c){return c.map(v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4;}).reduce((s,v,i)=>s+v*[.2126,.7152,.0722][i],0);}
 function contrast(hex,background='#ffffff'){const c=rgb(hex),b=rgb(background);if(!c||!b)return 0;const a=luminance(c),z=luminance(b);return (Math.max(a,z)+.05)/(Math.min(a,z)+.05);}
@@ -8,7 +9,7 @@ function palette(colors){
  const candidates=(colors||[]).filter(c=>rgb(c)).map(c=>c.toLowerCase());
  // Pale brand colors can decorate the journey, but never become unreadable text.
  // Keep the sampled/verified hue; this presentation palette never changes artwork inks.
- const source=candidates.find(c=>contrast(c)>=1.05),decoration=source||FALLBACK;
+ const source=candidates.find(c=>contrast(c)>=1.05),decoration=source||FALLBACK_DECORATION;
  // A visible but restrained card wash; UI-only, not a generated printing ink.
  const c=rgb(decoration),tint='#'+c.map(v=>Math.round(v*.14+255*.86).toString(16).padStart(2,'0')).join('');
  const accent=candidates.find(c=>['#ffffff','#f5f7fa',tint].every(bg=>contrast(c,bg)>=4.5))||FALLBACK;
