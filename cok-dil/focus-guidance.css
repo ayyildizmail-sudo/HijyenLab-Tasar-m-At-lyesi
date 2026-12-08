@@ -4,7 +4,7 @@
   main[data-focus-guidance] [data-focus-group] { border-radius: 14px; }
   main[data-focus-guidance] [data-focus-active],
   dialog[data-focus-group][data-focus-active][open] {
-    outline: 2px solid var(--focus-guidance-accent, var(--customer-decoration, #800d2a));
+    outline: 2px solid var(--focus-guidance-accent, var(--customer-decoration, #85ced1));
     outline-offset: 4px;
   }
   /* Existing neutral card surfaces and fragrance semantics are untouched. A

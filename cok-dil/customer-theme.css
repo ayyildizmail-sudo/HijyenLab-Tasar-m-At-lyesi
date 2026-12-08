@@ -1,5 +1,5 @@
 /* Scoped presentation only: never company identity, working canvas, ink swatches or exports. */
-main{--customer-accent:#800d2a;--customer-tint:#eddde1;--customer-decoration:#800d2a;--customer-on-decoration:#ffffff}
+main{--customer-accent:#28686b;--customer-tint:#eef8f9;--customer-decoration:#85ced1;--customer-on-decoration:#142d49}
 .atelierLayout #journeyProgress li[aria-current=step]{color:var(--customer-accent)}
 .atelierLayout #journeyProgress li[aria-current=step]::before{background:var(--customer-accent)}
 #journeyProgress li[data-complete=true]{color:var(--customer-accent)}
