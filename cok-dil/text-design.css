@@ -1,12 +1,12 @@
 /* Text-only front source; no changes to rear typography or product rendering. */
 #textDesignStart{flex:1;min-height:44px}
-#textDesignPanel{max-width:1180px;margin:18px auto 24px;padding:24px;border:1px solid #d9e0e8;border-radius:20px;background:#fff}
+#textDesignPanel{max-width:1180px;margin:18px auto 24px;padding:24px;border:1px solid #dee5f9;border-radius:20px;background:#fff}
 #textDesignPanel h2{font-size:clamp(23px,3vw,30px);margin:0 0 20px}
 #textDesignInputGroup label{display:block;font-size:18px;font-weight:650;margin-bottom:10px}
 #textDesignInput{display:block;width:100%;min-height:52px;font-size:19px;box-sizing:border-box}
 #textDesignMessage{min-height:24px;margin:10px 0 18px;color:#6b3042;font-size:15px}
 #textDesignChoices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.textDesignCard{min-width:0;overflow:hidden;padding:14px;border:1px solid #d9e0e8;border-radius:16px;background:#fafbfc}
+.textDesignCard{min-width:0;overflow:hidden;padding:14px;border:1px solid #dee5f9;border-radius:16px;background:#fafbfc}
 .textDesignCard h3{margin:0 0 8px;font-size:18px;color:#26364c}
 .textDesignCard canvas{display:block;width:100%;height:auto;aspect-ratio:1600/850;background:#fff;border-radius:10px}
 .textDesignCard p{min-height:22px;margin:10px 0;font-size:13px;color:#526178}
