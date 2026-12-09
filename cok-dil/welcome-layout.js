@@ -20,7 +20,7 @@
     main.classList.add('atelierLayout');
     const intro = doc.createElement('section'); intro.id = 'welcomeIntro'; intro.setAttribute('aria-labelledby', 'welcomeTitle');
     const eyebrow = doc.createElement('p'); eyebrow.className = 'welcomeEyebrow'; eyebrow.textContent = 'HijyenLab Tasarım Atölyesi';
-    const title = doc.createElement('h1'); title.id = 'welcomeTitle'; title.textContent = 'Elinizdeki her logo görselinden mendil tasarımı';
+    const title = doc.createElement('h1'); title.id = 'welcomeTitle'; title.textContent = 'Elinizdeki her logo görselinden ıslak havlu ve mendil tasarımı';
     const description = doc.createElement('p'); description.className = 'welcomeDescription'; description.textContent = 'Dosya, fotoğraf, ekran görüntüsü.';
     const delivery = doc.createElement('p'); delivery.id = 'welcomeDelivery';
     intro.append(eyebrow, title, description, delivery); picker.before(intro);
