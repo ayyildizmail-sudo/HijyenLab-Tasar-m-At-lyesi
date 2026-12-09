@@ -15,11 +15,6 @@
     "neden": "Sayı ile °C arasında boşluk olmalı (70–80 °C)"
   },
   {
-    "eski": "25×25cm25×30le plus demandé30×30cm30×35cm",
-    "yeni": "25×25 cm25×30le plus demandé30×30 cm30×35 cm",
-    "neden": "Sayı ile birim (cm) arasında boşluk olmalı"
-  },
-  {
     "eski": "Environ 10 secondes au micro-ondes suffit.",
     "yeni": "Environ 10 secondes au micro-ondes suffisent.",
     "neden": "Özne-yüklem uyumu: çoğul özne (10 secondes) → suffisent"

@@ -73,12 +73,18 @@ def uygula_metin(t, eski, yeni):
             continue
         sade_konum.append((k, k + 1))
         k += 1
-    if len(sade_konum) != len(eski) or i + j > len(eski):
+    if len(sade_konum) != len(eski):
         return t, False
-    bas = sade_konum[i][0] if i < len(eski) else len(bolum)
-    son = sade_konum[len(eski) - j - 1][1] if len(eski) - j - 1 >= i else bas
-    orta = html.escape(yeni[i:len(yeni) - j], quote=False)
-    bolum = bolum[:bas] + orta + bolum[son:]
+    # 09.12.2026: her değişen parça ayrı uygulanır; aradaki etiketler (bağlantı, kalın yazı) korunur
+    import difflib
+    ops = [o for o in difflib.SequenceMatcher(None, eski, yeni, autojunk=False).get_opcodes() if o[0] != 'equal']
+    for op, a1, a2, b1, b2 in reversed(ops):
+        orta = html.escape(yeni[b1:b2], quote=False)
+        if a1 == a2:  # ekleme
+            k = sade_konum[a1][0] if a1 < len(eski) else sade_konum[-1][1]
+            bolum = bolum[:k] + orta + bolum[k:]
+        else:
+            bolum = bolum[:sade_konum[a1][0]] + orta + bolum[sade_konum[a2 - 1][1]:]
     return t[:m.start()] + bolum + t[m.end():], True
 
 

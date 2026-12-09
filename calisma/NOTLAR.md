@@ -403,3 +403,12 @@ Kullanıcı onayladı; çevirilerde bu farklar bilerek korunur:
 
 ## 08.12.2026 · İletişim formu sadeleşti
 - `araclar/uzman_form.py`: "İşletme tipi" ve "İlgilendiğiniz ürün" alanları çıkarıldı (11 dil); alt cümle "Bilgilerinizi bırakın, sizi arayalım." WhatsApp mesajı Ad + Telefon (+ isteğe bağlı alanlar) ile gidiyor.
+
+## 09.12.2026 · Denetim düzeltmeleri (kullanıcı onaylı)
+- `araclar/uzman_denetim.py` (kanca): AR ana sayfa ölçüleri `<bdi dir="ltr">`; özel koku Oshibori istisnası (TR 10.000 / yurt dışı 1 palet, diğerleri 20.000 / 2 palet);
+  ürün sayfası WhatsApp mesajı ürün adıyla; bloglara alt şerit + yazı sonu WhatsApp düğmesi; ölçüm: hl_yazili_teklif, #ucretsiz-numune → hl_numune;
+  360 px şerit (ro/el/bg/ru kısa metin, WhatsApp bölünmez); "70–80 °C" bölünmez.
+- `uzman_imla.uygula_metin`: etiketler arası düzeltme artık her değişen parçayı ayrı uygular. Eski hâli FR rulo ölçü kutusunu ve 5 dilde mendil sayfası bağlantısını bozmuştu;
+  ürün sayfaları 20191bf'den geri alınıp kancalar yeniden uygulandı (teslim/yeni-sayfalar kaynağın kendisidir, derlemede yeniden üretilmez!).
+- Paylaşım: `araclar/paylasim_uret.py` → teslim/paylasim (9 dil ana sayfa kartı + 66 ürün kartı); bloglar ilk görselini kullanır. Eklenti Yoast yoksa başlık/açıklama/og basar.
+- "Dilediğiniz kadar saklayın" cümlesi kullanıcı kararıyla kaldı.

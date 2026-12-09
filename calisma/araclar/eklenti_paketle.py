@@ -27,6 +27,11 @@ def bol(adres):
     return 'tr', p
 
 
+def ilk_gorsel(dosya):
+    m = re.search(r'<img [^>]*src="/wp-content/uploads/(hijyenlab-blog/[^"]+)"', open(dosya, encoding='utf-8').read())
+    return m.group(1) if m else 'hijyenlab-paylasim-1200x630.jpg'
+
+
 sayfalar = []  # her biri: grup, dil, tur, adres, slug, ebeveyn, baslik, seo_baslik, seo_aciklama, dosya
 
 # 1) Ürün sayfaları
@@ -39,7 +44,8 @@ for i in range(1, len(bloklar), 2):
         dl, yol = bol(adres); assert dl == L and len(yol) == 1, adres
         dosya = f'yeni-sayfalar/{L}/hijyenlab-{anahtar}-{L}.html'
         sayfalar.append(dict(grup='urun-' + anahtar, dil=L, tur='urun', adres=adres, slug=yol[0], ebeveyn='',
-                             baslik=h1(f'{T}/{dosya}'), seo_baslik=m.group(3).strip(), seo_aciklama=m.group(4).strip(), dosya=dosya))
+                             baslik=h1(f'{T}/{dosya}'), seo_baslik=m.group(3).strip(), seo_aciklama=m.group(4).strip(), dosya=dosya,
+                             paylasim=f'paylasim-{anahtar}-{L}.jpg'))  # 09.12.2026: ürün paylaşım kartı (paylasim_uret.py)
 
 # 2) Blog (00 = blog ana sayfası, üst sayfa; 01–21 yazılar, üst sayfa = o dilin blogu)
 for L in DILLER:
@@ -52,11 +58,13 @@ for L in DILLER:
         if n == '00':
             assert len(yol) == 1, adres
             sayfalar.append(dict(grup='blog-00', dil=L, tur='blog', adres=adres, slug=yol[0], ebeveyn='',
-                                 baslik='Blog', seo_baslik=m.group(4).strip(), seo_aciklama=m.group(5).strip(), dosya=rel))
+                                 baslik='Blog', seo_baslik=m.group(4).strip(), seo_aciklama=m.group(5).strip(), dosya=rel,
+                                 paylasim='hijyenlab-paylasim-1200x630.jpg' if L == 'tr' else f'hijyenlab-paylasim-1200x630-{L}.jpg'))
         else:
             assert len(yol) == 2, adres
             sayfalar.append(dict(grup='blog-' + n, dil=L, tur='yazi', adres=adres, slug=yol[1], ebeveyn='blog-00',
-                                 baslik=h1(f'{T}/{rel}'), seo_baslik=m.group(4).strip(), seo_aciklama=m.group(5).strip(), dosya=rel))
+                                 baslik=h1(f'{T}/{rel}'), seo_baslik=m.group(4).strip(), seo_aciklama=m.group(5).strip(), dosya=rel,
+                                 paylasim=ilk_gorsel(f'{T}/{rel}')))  # 09.12.2026: yazının kendi ilk görseli
 
 # 3) Ana sayfalar (mevcut ana sayfanın içeriği değiştirilir; el/bg/it yoksa çevirisi oluşturulur)
 t = open(T + '/hijyenlab-seo-basliklar.txt', encoding='utf-8').read()
@@ -64,7 +72,7 @@ for m in re.finditer(r'^([A-Z]{2})\s+(/\S*)\n\s+[^:\n]+:\s+(.+)\n\s+[^:\n]+:\s+(
     L = m.group(1).lower()
     sayfalar.append(dict(grup='ana', dil=L, tur='ana', adres=m.group(2), slug='', ebeveyn='', baslik='HijyenLab',
                          seo_baslik=m.group(3).strip(), seo_aciklama=m.group(4).strip(), dosya=f'hijyenlab-ana-sayfa-{L}.html',
-                         paylasim='hijyenlab-paylasim-1200x630.jpg' if L == 'tr' else 'hijyenlab-paylasim-1200x630-en.jpg'))
+                         paylasim='hijyenlab-paylasim-1200x630.jpg' if L in ('tr',) else f'hijyenlab-paylasim-1200x630-{L}.jpg'))
 
 # WordPress/Yoast başlık ve açıklamada "%10" gibi dizileri kodlanmış karakter sanıp siler ("%100" → "0").
 # Bu yüzden Google başlığı ve açıklamasında "%100" → "yüzde 100" (sayfa içeriği değişmez).
@@ -98,6 +106,11 @@ with zipfile.ZipFile(OUT, 'w', zipfile.ZIP_DEFLATED) as z:
             z.write(f, f'hijyenlab-kurulum/veri/gorseller/{hedef}/' + os.path.basename(f))
     for f in ['hijyenlab-paylasim-1200x630.jpg', 'hijyenlab-paylasim-1200x630-en.jpg', 'hijyenlab-logo-kobalt.svg', 'hijyenlab-logo-kobalt.png']:
         z.write(f'{T}/{f}', 'hijyenlab-kurulum/veri/gorseller/hijyenlab-site/' + f)
+    for f in sorted(glob.glob(T + '/paylasim/*.jpg')):  # 09.12.2026: dil ve ürün paylaşım kartları
+        z.write(f, 'hijyenlab-kurulum/veri/gorseller/hijyenlab-site/' + os.path.basename(f))
+    for s_ in sayfalar:
+        p_ = s_.get('paylasim', '')
+        assert not p_ or '/' in p_ or os.path.isfile(f'{T}/{p_}') or os.path.isfile(f'{T}/paylasim/{p_}'), p_
     # ana sayfa görselleri: eklenti Hazırlıkta /wp-content/uploads/hijyenlab-site/ klasörüne kopyalar
     ana_gorsel = sorted(f for f in glob.glob(f'{T}/gorseller/*') if os.path.isfile(f))
     assert ana_gorsel, 'teslim/gorseller boş'

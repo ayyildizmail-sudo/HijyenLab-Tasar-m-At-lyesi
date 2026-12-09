@@ -55,7 +55,8 @@ yedek-elle-kurulum/ klasörü yalnızca eklenti kullanılamazsa içindir; arsiv/
    4.2 Göz kontrolü: gizli pencerede hijyenlab.com, hijyenlab.com/en/ ve hijyenlab.com/blog/ açın. Altta çerez
        şeridi çıkmalı, "Kabul et" deyince kaybolmalı. Aynısını telefonda da yapın.
    4.3 Search Console → Site haritaları → sitemap_index.xml → Gönder.
-   4.4 GA4 → Yönetici → Etkinlikler: hl_numune ve hl_whatsapp → "Önemli etkinlik" olarak işaretleyin
+   4.4 GA4 → Yönetici → Etkinlikler: hl_form, hl_numune, hl_whatsapp, hl_telefon, hl_eposta, hl_atolye ve
+       hl_yazili_teklif → "Önemli etkinlik" olarak işaretleyin
        (etkinlikler ilk tıklamadan sonra listede görünür; ertesi gün de yapılabilir).
 
 Bitti. Sorunda: Araçlar → HijyenLab Kurulum → "Sonuç" kutusunun ekran görüntüsünü bize gönderin.

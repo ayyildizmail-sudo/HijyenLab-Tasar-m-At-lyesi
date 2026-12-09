@@ -33,6 +33,7 @@ for L in DILLER:
 for f in ['hijyenlab-seo-basliklar.txt', 'hijyenlab-paylasim-1200x630.jpg', 'hijyenlab-paylasim-1200x630-en.jpg']:
     ekle(f'{T}/{f}', Y + f'2-ana-sayfalar/{f}')
 ekle(T + '/yeni-sayfalar', Y + '3-yeni-sayfalar')
+ekle(T + '/paylasim', Y + '6-paylasim-gorselleri')  # 09.12.2026
 for f in glob.glob(T + '/blog/*'):
     ekle(f, Y + '4-blog/' + ('gorseller' if os.path.basename(f) == 'gorseller' else 'tr/' + os.path.basename(f)))
 for L in DILLER[1:]:

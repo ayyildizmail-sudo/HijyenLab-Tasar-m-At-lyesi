@@ -80,7 +80,8 @@ AŞAMA 2 · TÜRKÇE (≈ 6–8 saat, 2. gün)
 AŞAMA 3 · İNGİLİZCE (≈ 4–6 saat, 3. gün)
   Türkçedeki 2.1–2.5 adımlarının aynısı, en/ dosyalarıyla. Her sayfayı WPML'de Türkçesinin çevirisi olarak
   bağlayın (dil değiştirici doğru sayfaya gitsin; blog yazı numaraları aynı: 01 ↔ 01).
-  Paylaşım görseli yabancı dillerde: hijyenlab-paylasim-1200x630-en.jpg.
+  Paylaşım görseli: her dilin kendi kartı (6-paylasim-gorselleri/hijyenlab-paylasim-1200x630-<dil>.jpg; İngilizce
+  hijyenlab-paylasim-1200x630-en.jpg). Ürün sayfalarında paylasim-<ürün>-<dil>.jpg, blog yazılarında yazının ilk görseli.
 
 
 AŞAMA 4 · DİĞER 9 DİL (dil başına ≈ 3–4 saat; 4.–10. gün, günde 1–2 dil)
@@ -133,10 +134,10 @@ AŞAMA 6 · SON KONTROL (≈ 2 saat) VE 4 HAFTA SONRA
 
 ÖLÇÜM (bilgi; ayar gerekmez)
   Tıklamalar Google Analytics'e (G-YTYTTW115Q) kendiliğinden gider; ziyaretçi izin vermeden çerez yazılmaz.
-  Olaylar: hl_whatsapp, hl_eposta, hl_telefon, hl_atolye, hl_baskisiz, hl_numune, hl_tekrar_siparis,
+  Olaylar: hl_whatsapp, hl_eposta, hl_telefon, hl_atolye, hl_baskisiz, hl_numune, hl_tekrar_siparis, hl_yazili_teklif, hl_form,
   hl_dil_secimi, hl_cerez_secimi (ana sayfa, ürün sayfaları), hl_ic_baglanti (ürün ve blog sayfalarından site içi
-  geçişler; "hedef" parametresi tıklanan adres). GA4 → Yönetici → Etkinlikler'de hl_numune ve hl_whatsapp'ı
-  "Önemli etkinlik" olarak işaretleyin.
+  geçişler; "hedef" parametresi tıklanan adres). GA4 → Yönetici → Etkinlikler'de hl_form, hl_numune, hl_whatsapp, hl_telefon,
+  hl_eposta, hl_atolye ve hl_yazili_teklif'i "Önemli etkinlik" olarak işaretleyin.
 
 
 EK A · TASARIM ATÖLYESİ'Nİ KENDİ SUNUCUMUZDA AÇMAK (isteğe bağlı, ayrı iş)

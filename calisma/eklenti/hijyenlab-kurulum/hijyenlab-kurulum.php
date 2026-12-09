@@ -41,6 +41,21 @@ add_action('wp_head', function () {
     if (is_readable($f)) echo "\n" . file_get_contents($f) . "\n";
 }, 1);
 
+// 09.12.2026: Yoast SEO etkin değilse sayfa başlığı, açıklama ve paylaşım kartı eklentiden yazılır (elle giriş gerekmez)
+function hlk_seo_yedek() {
+    if (defined('WPSEO_VERSION') || !is_singular('page')) return null;
+    $v = get_post_meta(get_queried_object_id(), '_hlk_seo', true);
+    return (is_array($v) && !empty($v['t'])) ? $v : null;
+}
+add_filter('pre_get_document_title', function ($t) { $v = hlk_seo_yedek(); return $v ? $v['t'] : $t; }, 99);
+add_action('wp_head', function () {
+    $v = hlk_seo_yedek();
+    if (!$v) return;
+    echo '<meta name="description" content="' . esc_attr($v['d']) . "\">\n";
+    echo '<meta property="og:type" content="website"><meta property="og:title" content="' . esc_attr($v['t']) . '"><meta property="og:description" content="' . esc_attr($v['d']) . '"><meta property="og:url" content="' . esc_url(get_permalink()) . "\">\n";
+    if (!empty($v['i'])) echo '<meta property="og:image" content="' . esc_url($v['i']) . '"><meta name="twitter:card" content="summary_large_image">' . "\n";
+}, 2);
+
 // Tema düzeltmeleri: yakınlaştırma serbest, telefon bağlantısı, yükleme ekranı ve "yukarı çık" düğmesi gizli
 add_action('template_redirect', function () {
     if (!hlk_ayar('site_duzeltmeleri') || is_admin() || wp_doing_ajax() || is_feed() || (defined('REST_REQUEST') && REST_REQUEST)) return;
@@ -275,11 +290,13 @@ function hlk_yoast_yaz($id, $s) {
     $m = array('_yoast_wpseo_title' => $s['seo_baslik'], '_yoast_wpseo_metadesc' => $s['seo_aciklama'],
         '_yoast_wpseo_opengraph-title' => $s['seo_baslik'], '_yoast_wpseo_opengraph-description' => $s['seo_aciklama']);
     if (!empty($s['paylasim'])) {
-        $u = content_url('uploads/hijyenlab-site/' . $s['paylasim']);
+        $u = content_url('uploads/' . (strpos($s['paylasim'], '/') !== false ? $s['paylasim'] : 'hijyenlab-site/' . $s['paylasim']));
         $m['_yoast_wpseo_opengraph-image'] = $u;
         $m['_yoast_wpseo_twitter-image'] = $u;
     }
     foreach ($m as $k => $v) update_post_meta($id, $k, wp_slash($v));
+    // 09.12.2026: Yoast kapalı ya da yoksa da başlık/açıklama/paylaşım görseli eklentiden basılır (bkz. hlk_seo_yedek)
+    update_post_meta($id, '_hlk_seo', wp_slash(array('t' => $s['seo_baslik'], 'd' => $s['seo_aciklama'], 'i' => isset($u) ? $u : '')));
     delete_post_meta($id, '_yoast_wpseo_canonical');
     delete_post_meta($id, '_yoast_wpseo_meta-robots-noindex');
 }
