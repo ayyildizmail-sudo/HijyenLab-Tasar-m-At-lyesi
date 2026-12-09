@@ -1,22 +1,27 @@
 /* Atölye tam ekranda (iframe dışında) açıldığında üstte "← HijyenLab'a dön" şeridi gösterir.
-   Sitenin içine gömülüyken (iframe) görünmez. */
-(function(){
-  if (window.top !== window) return;
-  var hedef = 'https://www.hijyenlab.com/#tasarim-atolyesi';
-  try {
-    var r = document.referrer ? new URL(document.referrer) : null;
-    if (r && (/(^|\.)hijyenlab\.com$/.test(r.hostname) || (r.hostname === location.hostname && r.pathname.indexOf('/ana-sayfa/') > -1))) hedef = r.href.split('#')[0] + '#tasarim-atolyesi';
-  } catch (e) {}
+   Sitenin içine gömülüyken (iframe) görünmez. Bağlantı seçili dile gider:
+   tr → https://www.hijyenlab.com/ , diğer diller → https://www.hijyenlab.com/<dil>/ */
+(function(root){
+  var SITE = 'https://www.hijyenlab.com/';
+  var LANGS = ['en', 'de', 'fr', 'es', 'ru', 'ro', 'ar', 'el', 'bg', 'it'];
+  function target(lang){
+    var code = String(lang || '').toLowerCase();
+    return LANGS.indexOf(code) > -1 ? SITE + code + '/' : SITE;
+  }
+  if (typeof module !== 'undefined' && module.exports) { module.exports = { target: target, SITE: SITE, LANGS: LANGS }; return; }
+  root.HijyenLabSiteReturn = { target: target };
+  if (root.top !== root) return;
+  var doc = root.document;
   function kur(){
-    if (document.querySelector('.hlDonus')) return;
-    var st = document.createElement('style');
+    if (doc.querySelector('.hlDonus')) return;
+    var st = doc.createElement('style');
     st.textContent = '.hlDonus{display:flex;align-items:center;justify-content:center;background:#0b2286;padding:0 12px}' +
       '.hlDonus a{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:#fff;font:700 15px Blinker,Helvetica,Arial,sans-serif;text-decoration:none}' +
       '.hlDonus a:hover{text-decoration:underline}.hlDonus a:focus-visible{outline:3px solid #9fe2ff;outline-offset:2px}';
-    document.head.appendChild(st);
-    var d = document.createElement('div'); d.className = 'hlDonus';
-    var a = document.createElement('a'); a.href = hedef; a.textContent = '← HijyenLab’a dön';
-    d.appendChild(a); document.body.insertBefore(d, document.body.firstChild);
+    doc.head.appendChild(st);
+    var d = doc.createElement('div'); d.className = 'hlDonus';
+    var a = doc.createElement('a'); a.href = target(root.HLI18n && root.HLI18n.lang); a.textContent = '← HijyenLab’a dön';
+    d.appendChild(a); doc.body.insertBefore(d, doc.body.firstChild);
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', kur); else kur();
-})();
+  if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', kur); else kur();
+})(typeof window !== 'undefined' ? window : globalThis);
