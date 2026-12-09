@@ -1609,5 +1609,15 @@
  "Özgün logo renk sayısı": "Nombre de couleurs du logo d'origine",
  "(önizleme için uyarlandı)": "(adapté pour l'aperçu)",
  "Özgün logo {#} renk; önizleme {#} renkle hazırlandı.": "Logo d'origine : {#} couleurs ; l'aperçu a été préparé avec {#} couleurs.",
- "Önizleme bu renklerle hazırlandı. Özgün renkler korunmalıysa onaylamadan önce bizimle görüşün.": "L'aperçu a été préparé avec ces couleurs. Si les couleurs d'origine doivent être conservées, parlez-nous avant de valider."
+ "Önizleme bu renklerle hazırlandı. Özgün renkler korunmalıysa onaylamadan önce bizimle görüşün.": "L'aperçu a été préparé avec ces couleurs. Si les couleurs d'origine doivent être conservées, parlez-nous avant de valider.",
+ "Fotoğraftaki yazıları okumak için ek dosya gerekiyor": "Un fichier supplémentaire est nécessaire pour lire le texte de la photo",
+ "Yaklaşık 25 MB’lık görsel işleme modeli bu cihaza indirilecek ve yalnız tarayıcınızda çalışacak. Fotoğrafınız hiçbir yere gönderilmez.": "Un modèle de traitement d’image d’environ 25 Mo sera téléchargé sur cet appareil et fonctionnera uniquement dans votre navigateur. Votre photo n’est envoyée nulle part.",
+ "Mobil veri veya veri tasarrufu açık görünüyor; atlamanızı öneririz.": "Vous semblez utiliser des données mobiles ou l’économiseur de données ; nous vous conseillons de passer cette étape.",
+ "Atlarsanız fotoğraf modelsiz, daha basit yöntemle işlenir.": "Si vous passez, la photo est traitée avec une méthode plus simple, sans le modèle.",
+ "İndir ve devam et": "Télécharger et continuer",
+ "Atla": "Passer",
+ "Bu fotoğraftan ambalaj tasarımı hazırlanamadı.": "Impossible de préparer un design d’emballage à partir de cette photo.",
+ "Görsel yüklemeden fiyat alabilir ya da WhatsApp’tan bize yazabilirsiniz.": "Vous pouvez demander un devis sans image ou nous écrire sur WhatsApp.",
+ "WhatsApp’tan yazın": "Nous écrire sur WhatsApp",
+ "Merhaba, fotoğrafımdan ambalaj tasarımı hazırlanamadı. Yardım almak istiyorum.": "Bonjour, aucun design d’emballage n’a pu être préparé à partir de ma photo. J’aimerais de l’aide."
 }

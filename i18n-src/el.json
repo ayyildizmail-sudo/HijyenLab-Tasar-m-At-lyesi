@@ -1609,5 +1609,15 @@
  "Özgün logo renk sayısı": "Αριθμός χρωμάτων αρχικού λογότυπου",
  "(önizleme için uyarlandı)": "(προσαρμόστηκε για την προεπισκόπηση)",
  "Özgün logo {#} renk; önizleme {#} renkle hazırlandı.": "Αρχικό λογότυπο: {#} χρώματα· η προεπισκόπηση ετοιμάστηκε με {#} χρώματα.",
- "Önizleme bu renklerle hazırlandı. Özgün renkler korunmalıysa onaylamadan önce bizimle görüşün.": "Η προεπισκόπηση ετοιμάστηκε με αυτά τα χρώματα. Αν πρέπει να διατηρηθούν τα αρχικά χρώματα, μιλήστε μαζί μας πριν την έγκριση."
+ "Önizleme bu renklerle hazırlandı. Özgün renkler korunmalıysa onaylamadan önce bizimle görüşün.": "Η προεπισκόπηση ετοιμάστηκε με αυτά τα χρώματα. Αν πρέπει να διατηρηθούν τα αρχικά χρώματα, μιλήστε μαζί μας πριν την έγκριση.",
+ "Fotoğraftaki yazıları okumak için ek dosya gerekiyor": "Χρειάζεται ένα επιπλέον αρχείο για την ανάγνωση του κειμένου της φωτογραφίας",
+ "Yaklaşık 25 MB’lık görsel işleme modeli bu cihaza indirilecek ve yalnız tarayıcınızda çalışacak. Fotoğrafınız hiçbir yere gönderilmez.": "Ένα μοντέλο επεξεργασίας εικόνας περίπου 25 MB θα ληφθεί σε αυτή τη συσκευή και θα λειτουργεί μόνο στο πρόγραμμα περιήγησής σας. Η φωτογραφία σας δεν αποστέλλεται πουθενά.",
+ "Mobil veri veya veri tasarrufu açık görünüyor; atlamanızı öneririz.": "Φαίνεται ότι χρησιμοποιείτε δεδομένα κινητής ή εξοικονόμηση δεδομένων· προτείνουμε παράλειψη.",
+ "Atlarsanız fotoğraf modelsiz, daha basit yöntemle işlenir.": "Αν παραλείψετε, η φωτογραφία επεξεργάζεται με απλούστερη μέθοδο χωρίς το μοντέλο.",
+ "İndir ve devam et": "Λήψη και συνέχεια",
+ "Atla": "Παράλειψη",
+ "Bu fotoğraftan ambalaj tasarımı hazırlanamadı.": "Δεν ήταν δυνατή η προετοιμασία σχεδίου συσκευασίας από αυτή τη φωτογραφία.",
+ "Görsel yüklemeden fiyat alabilir ya da WhatsApp’tan bize yazabilirsiniz.": "Μπορείτε να ζητήσετε προσφορά χωρίς εικόνα ή να μας γράψετε στο WhatsApp.",
+ "WhatsApp’tan yazın": "Γράψτε μας στο WhatsApp",
+ "Merhaba, fotoğrafımdan ambalaj tasarımı hazırlanamadı. Yardım almak istiyorum.": "Γεια σας, δεν ήταν δυνατή η προετοιμασία σχεδίου συσκευασίας από τη φωτογραφία μου. Θα ήθελα βοήθεια."
 }

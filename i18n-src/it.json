@@ -1609,5 +1609,15 @@
  "Özgün logo renk sayısı": "Numero di colori del logo originale",
  "(önizleme için uyarlandı)": "(adattato per l'anteprima)",
  "Özgün logo {#} renk; önizleme {#} renkle hazırlandı.": "Logo originale: {#} colori; l'anteprima è stata preparata con {#} colori.",
- "Önizleme bu renklerle hazırlandı. Özgün renkler korunmalıysa onaylamadan önce bizimle görüşün.": "L'anteprima è stata preparata con questi colori. Se i colori originali devono essere mantenuti, parlane con noi prima di approvare."
+ "Önizleme bu renklerle hazırlandı. Özgün renkler korunmalıysa onaylamadan önce bizimle görüşün.": "L'anteprima è stata preparata con questi colori. Se i colori originali devono essere mantenuti, parlane con noi prima di approvare.",
+ "Fotoğraftaki yazıları okumak için ek dosya gerekiyor": "Serve un file aggiuntivo per leggere il testo nella foto",
+ "Yaklaşık 25 MB’lık görsel işleme modeli bu cihaza indirilecek ve yalnız tarayıcınızda çalışacak. Fotoğrafınız hiçbir yere gönderilmez.": "Un modello di elaborazione delle immagini di circa 25 MB verrà scaricato su questo dispositivo e funzionerà solo nel browser. La foto non viene inviata da nessuna parte.",
+ "Mobil veri veya veri tasarrufu açık görünüyor; atlamanızı öneririz.": "Sembra che tu stia usando dati mobili o il risparmio dati; ti consigliamo di saltare.",
+ "Atlarsanız fotoğraf modelsiz, daha basit yöntemle işlenir.": "Se salti, la foto viene elaborata con un metodo più semplice, senza il modello.",
+ "İndir ve devam et": "Scarica e continua",
+ "Atla": "Salta",
+ "Bu fotoğraftan ambalaj tasarımı hazırlanamadı.": "Non è stato possibile preparare un design della confezione da questa foto.",
+ "Görsel yüklemeden fiyat alabilir ya da WhatsApp’tan bize yazabilirsiniz.": "Puoi richiedere un preventivo senza immagine o scriverci su WhatsApp.",
+ "WhatsApp’tan yazın": "Scrivici su WhatsApp",
+ "Merhaba, fotoğrafımdan ambalaj tasarımı hazırlanamadı. Yardım almak istiyorum.": "Buongiorno, non è stato possibile preparare un design della confezione dalla mia foto. Vorrei un aiuto."
 }

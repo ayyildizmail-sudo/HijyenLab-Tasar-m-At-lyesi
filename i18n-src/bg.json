@@ -1609,5 +1609,15 @@
  "Özgün logo renk sayısı": "Брой цветове на оригиналното лого",
  "(önizleme için uyarlandı)": "(адаптирано за прегледа)",
  "Özgün logo {#} renk; önizleme {#} renkle hazırlandı.": "Оригинално лого: {#} цвята; прегледът е изготвен с {#} цвята.",
- "Önizleme bu renklerle hazırlandı. Özgün renkler korunmalıysa onaylamadan önce bizimle görüşün.": "Прегледът е изготвен с тези цветове. Ако оригиналните цветове трябва да се запазят, свържете се с нас преди одобрение."
+ "Önizleme bu renklerle hazırlandı. Özgün renkler korunmalıysa onaylamadan önce bizimle görüşün.": "Прегледът е изготвен с тези цветове. Ако оригиналните цветове трябва да се запазят, свържете се с нас преди одобрение.",
+ "Fotoğraftaki yazıları okumak için ek dosya gerekiyor": "За разчитане на текста в снимката е нужен допълнителен файл",
+ "Yaklaşık 25 MB’lık görsel işleme modeli bu cihaza indirilecek ve yalnız tarayıcınızda çalışacak. Fotoğrafınız hiçbir yere gönderilmez.": "На това устройство ще бъде изтеглен модел за обработка на изображения от около 25 MB, който работи само в браузъра ви. Снимката ви не се изпраща никъде.",
+ "Mobil veri veya veri tasarrufu açık görünüyor; atlamanızı öneririz.": "Изглежда използвате мобилни данни или пестене на данни; препоръчваме да пропуснете.",
+ "Atlarsanız fotoğraf modelsiz, daha basit yöntemle işlenir.": "Ако пропуснете, снимката се обработва с по-прост метод без модела.",
+ "İndir ve devam et": "Изтегли и продължи",
+ "Atla": "Пропусни",
+ "Bu fotoğraftan ambalaj tasarımı hazırlanamadı.": "От тази снимка не можа да се подготви дизайн на опаковка.",
+ "Görsel yüklemeden fiyat alabilir ya da WhatsApp’tan bize yazabilirsiniz.": "Можете да поискате оферта без изображение или да ни пишете в WhatsApp.",
+ "WhatsApp’tan yazın": "Пишете ни в WhatsApp",
+ "Merhaba, fotoğrafımdan ambalaj tasarımı hazırlanamadı. Yardım almak istiyorum.": "Здравейте, от моята снимка не можа да се подготви дизайн на опаковка. Бих искал помощ."
 }

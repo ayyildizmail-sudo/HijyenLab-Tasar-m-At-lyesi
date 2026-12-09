@@ -1609,5 +1609,15 @@
  "Özgün logo renk sayısı": "Número de colores del logotipo original",
  "(önizleme için uyarlandı)": "(adaptado para la vista previa)",
  "Özgün logo {#} renk; önizleme {#} renkle hazırlandı.": "Logotipo original: {#} colores; la vista previa se preparó con {#} colores.",
- "Önizleme bu renklerle hazırlandı. Özgün renkler korunmalıysa onaylamadan önce bizimle görüşün.": "La vista previa se preparó con estos colores. Si deben conservarse los colores originales, hable con nosotros antes de aprobar."
+ "Önizleme bu renklerle hazırlandı. Özgün renkler korunmalıysa onaylamadan önce bizimle görüşün.": "La vista previa se preparó con estos colores. Si deben conservarse los colores originales, hable con nosotros antes de aprobar.",
+ "Fotoğraftaki yazıları okumak için ek dosya gerekiyor": "Se necesita un archivo adicional para leer el texto de la foto",
+ "Yaklaşık 25 MB’lık görsel işleme modeli bu cihaza indirilecek ve yalnız tarayıcınızda çalışacak. Fotoğrafınız hiçbir yere gönderilmez.": "Se descargará en este dispositivo un modelo de procesamiento de imágenes de unos 25 MB que solo funcionará en su navegador. Su foto no se envía a ningún sitio.",
+ "Mobil veri veya veri tasarrufu açık görünüyor; atlamanızı öneririz.": "Parece que usa datos móviles o el ahorro de datos; le recomendamos omitirlo.",
+ "Atlarsanız fotoğraf modelsiz, daha basit yöntemle işlenir.": "Si lo omite, la foto se procesa con un método más sencillo, sin el modelo.",
+ "İndir ve devam et": "Descargar y continuar",
+ "Atla": "Omitir",
+ "Bu fotoğraftan ambalaj tasarımı hazırlanamadı.": "No se pudo preparar un diseño de envase a partir de esta foto.",
+ "Görsel yüklemeden fiyat alabilir ya da WhatsApp’tan bize yazabilirsiniz.": "Puede solicitar un presupuesto sin imagen o escribirnos por WhatsApp.",
+ "WhatsApp’tan yazın": "Escríbanos por WhatsApp",
+ "Merhaba, fotoğrafımdan ambalaj tasarımı hazırlanamadı. Yardım almak istiyorum.": "Hola, no se pudo preparar un diseño de envase a partir de mi foto. Me gustaría recibir ayuda."
 }

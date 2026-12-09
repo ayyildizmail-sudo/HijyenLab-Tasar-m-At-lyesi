@@ -1609,5 +1609,15 @@
  "Özgün logo renk sayısı": "عدد ألوان الشعار الأصلي",
  "(önizleme için uyarlandı)": "(مُكيَّف للمعاينة)",
  "Özgün logo {#} renk; önizleme {#} renkle hazırlandı.": "الشعار الأصلي: {#} ألوان؛ أُعدّت المعاينة بـ {#} ألوان.",
- "Önizleme bu renklerle hazırlandı. Özgün renkler korunmalıysa onaylamadan önce bizimle görüşün.": "أُعدّت المعاينة بهذه الألوان. إذا كان يجب الحفاظ على الألوان الأصلية فتواصل معنا قبل الموافقة."
+ "Önizleme bu renklerle hazırlandı. Özgün renkler korunmalıysa onaylamadan önce bizimle görüşün.": "أُعدّت المعاينة بهذه الألوان. إذا كان يجب الحفاظ على الألوان الأصلية فتواصل معنا قبل الموافقة.",
+ "Fotoğraftaki yazıları okumak için ek dosya gerekiyor": "يلزم ملف إضافي لقراءة النص في الصورة",
+ "Yaklaşık 25 MB’lık görsel işleme modeli bu cihaza indirilecek ve yalnız tarayıcınızda çalışacak. Fotoğrafınız hiçbir yere gönderilmez.": "سيتم تنزيل نموذج لمعالجة الصور بحجم 25 ميغابايت تقريبًا على هذا الجهاز، ويعمل داخل متصفحك فقط. لا تُرسل صورتك إلى أي مكان.",
+ "Mobil veri veya veri tasarrufu açık görünüyor; atlamanızı öneririz.": "يبدو أنك تستخدم بيانات الجوال أو وضع توفير البيانات؛ ننصحك بالتخطي.",
+ "Atlarsanız fotoğraf modelsiz, daha basit yöntemle işlenir.": "إذا تخطيت، تُعالج الصورة بطريقة أبسط دون النموذج.",
+ "İndir ve devam et": "تنزيل ومتابعة",
+ "Atla": "تخطي",
+ "Bu fotoğraftan ambalaj tasarımı hazırlanamadı.": "تعذّر إعداد تصميم العبوة من هذه الصورة.",
+ "Görsel yüklemeden fiyat alabilir ya da WhatsApp’tan bize yazabilirsiniz.": "يمكنك طلب عرض سعر دون صورة أو مراسلتنا عبر واتساب.",
+ "WhatsApp’tan yazın": "راسلونا عبر واتساب",
+ "Merhaba, fotoğrafımdan ambalaj tasarımı hazırlanamadı. Yardım almak istiyorum.": "مرحبًا، تعذّر إعداد تصميم العبوة من صورتي. أرغب في المساعدة."
 }

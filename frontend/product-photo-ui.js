@@ -17,6 +17,7 @@ if(!root.HijyenLabPhotoBusy){let count=0;const bar=document.createElement('div')
  root.HijyenLabPhotoBusy=Object.freeze({on(){count++;bar.hidden=false;document.body.classList.add('photoBusy');},off(){count=Math.max(0,count-1);if(!count){bar.hidden=true;document.body.classList.remove('photoBusy');}},active:()=>count>0});}
 const busy=root.HijyenLabPhotoBusy;
 const currentFile=()=>typeof lastUploadedFile==='undefined'?null:lastUploadedFile;
+function syncFailure(){const gate=root.HijyenLabModelGate;if(!gate?.failureVisible())return;const c=currentFile();if(state.logo||state.photoLayout||!c||c!==gate.failureFor())gate.clearFailure();}
 function syncNote(){if(!noteFor)return;const c=currentFile();if((c&&c.name!==noteFor)||state.removed){note.hidden=true;note.textContent='';noteFor=null;}}
 function placementFailed(){
  if(state.designProcessing||state.textDesign||state.logoDesign)return false;
@@ -35,8 +36,9 @@ function orientationModel(){
  return modelPromise;
 }
 // ONNX çalışma ortamı (yerel, WebAssembly): yön ve yazı tanıma modelleri ortak kullanır
+// Y8: indirmeden (~25 MB) önce müşteriye sorulur (HijyenLabModelGate); "Atla" seçilirse model yüklenmez, geometrik kanıt kullanılır.
 function runtime(){
- if(!ortPromise)ortPromise=(async()=>{if(typeof WebAssembly==='undefined')return null;const base='vendor/onnxruntime-web-1.20.1/';if(!root.ort)await loadScript(base+'ort.wasm.min.js');
+ if(!ortPromise)ortPromise=(async()=>{if(typeof WebAssembly==='undefined')return null;const gate=root.HijyenLabModelGate;if(gate&&!(await gate.consent()))return null;const base='vendor/onnxruntime-web-1.20.1/';if(!root.ort)await loadScript(base+'ort.wasm.min.js');
   const ort=root.ort;if(!ort)return null;ort.env.wasm.wasmPaths=new URL(base,document.baseURI).href;ort.env.wasm.numThreads=1;ort.env.wasm.proxy=false;return ort;})().catch(()=>null);
  return ortPromise;
 }
@@ -93,7 +95,7 @@ async function attempt(){
   if((st==='running'||(st===undefined&&SL.wants(file)))&&n<150){waits.set(file,n+1);setTimeout(attempt,100);return;}
   if(st==='placed')return;}
  const stillValid=()=>failed?placementFailed():photoTakenAsLogo(currentFile());
- tried.add(file);claimed.add(file);running=true;let placed=false;busy.on();
+ tried.add(file);claimed.add(file);running=true;let placed=false,declined=false;busy.on();
  try{
   const image=await decode(file),max=2048,s=Math.min(1,max/Math.max(image.width,image.height)),c=document.createElement('canvas');c.width=Math.round(image.width*s);c.height=Math.round(image.height*s);
   const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(image,0,0,c.width,c.height);if(typeof image.close==='function')image.close();
@@ -111,7 +113,7 @@ async function attempt(){
   if(sheet?(confidence<.9||raw<.1):(confidence<AUTO_MIN_ASK||raw<GLYPH_MIN_ASK))return;
   const auto=!sheet&&confidence>=AUTO_MIN_PLACE&&glyph>=GLYPH_MIN_PLACE;
   if(!auto&&!askable(result,sheet))return;
-  if(!auto){const choice=await ask(out);if(!same()||!stillValid())return;if(!choice)return;out=choice;}
+  if(!auto){const choice=await ask(out);if(!same()||!stillValid())return;if(!choice){declined=true;return;}out=choice;}
   const blob=await new Promise(resolve=>out.toBlob(resolve,'image/png'));if(!blob||!same())return;
   const generated=new File([blob],PREFIX+Date.now().toString(36)+'.png',{type:'image/png'});tried.add(generated);
   root.HijyenLabProductPhoto={source:'local-product-photo-v1',palette:result.palette,surface:result.surface,quarterTurns:result.quarterTurns,orientationSource:result.orientationSource};
@@ -122,10 +124,12 @@ async function attempt(){
  }catch(error){lastError=String(error?.message||error);}
  finally{running=false;busy.off();if(!placed){
    // yerleştirilemedi: tabela yolu yedek olarak denenir (şablon sonucu ya da yerel metin tanıma)
-   if(SL)SL.fallback(file).catch(()=>{});}}
+   // Y8: o da yerleştiremezse (indirme ya da işleme hatası dahil) tek mesaj + "Görsel yüklemeden fiyat al" + WhatsApp
+   const report=ok=>{if(ok||declined||!failed)return;const c=currentFile();if(c===file&&placementFailed()&&!state.logo)root.HijyenLabModelGate?.showFailure(file);};
+   if(SL)SL.fallback(file).then(report,()=>report(false));else report(false);}}
 }
 const previous=showDesignIssue;showDesignIssue=function(...args){const out=previous.apply(this,args);setTimeout(attempt,0);return out;};
-if(typeof refresh==='function'){const previousRefresh=refresh;refresh=function(...args){const out=previousRefresh.apply(this,args);syncNote();const f=currentFile();if(!running&&f&&!tried.has(f)&&!isGenerated(f)&&(placementFailed()||photoTakenAsLogo(f)))setTimeout(attempt,0);return out;};}
+if(typeof refresh==='function'){const previousRefresh=refresh;refresh=function(...args){const out=previousRefresh.apply(this,args);syncNote();syncFailure();const f=currentFile();if(!running&&f&&!tried.has(f)&&!isGenerated(f)&&(placementFailed()||photoTakenAsLogo(f)))setTimeout(attempt,0);return out;};}
 const ppWants=f=>!!f&&!tried.has(f)&&!isGenerated(f)&&/^image\/(jpeg|png|webp|heic|heif|bmp|avif)$/i.test(f.type||'')&&(placementFailed()||photoTakenAsLogo(f));
 root.HijyenLabProductPhotoUI=Object.freeze({asking:()=>!card.hidden,attempt,recognizer,wants:ppWants,placementFailed,claims:f=>!!f&&claimed.has(f),busy:()=>running,lastError:()=>lastError,lastResult:()=>lastResult&&{ok:lastResult.ok,reason:lastResult.reason,diagnostics:lastResult.diagnostics}});
 })(globalThis);

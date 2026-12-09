@@ -1609,5 +1609,15 @@
  "Özgün logo renk sayısı": "Numărul de culori al logoului original",
  "(önizleme için uyarlandı)": "(adaptat pentru previzualizare)",
  "Özgün logo {#} renk; önizleme {#} renkle hazırlandı.": "Logo original: {#} culori; previzualizarea a fost pregătită cu {#} culori.",
- "Önizleme bu renklerle hazırlandı. Özgün renkler korunmalıysa onaylamadan önce bizimle görüşün.": "Previzualizarea a fost pregătită cu aceste culori. Dacă trebuie păstrate culorile originale, discutați cu noi înainte de aprobare."
+ "Önizleme bu renklerle hazırlandı. Özgün renkler korunmalıysa onaylamadan önce bizimle görüşün.": "Previzualizarea a fost pregătită cu aceste culori. Dacă trebuie păstrate culorile originale, discutați cu noi înainte de aprobare.",
+ "Fotoğraftaki yazıları okumak için ek dosya gerekiyor": "Este necesar un fișier suplimentar pentru a citi textul din fotografie",
+ "Yaklaşık 25 MB’lık görsel işleme modeli bu cihaza indirilecek ve yalnız tarayıcınızda çalışacak. Fotoğrafınız hiçbir yere gönderilmez.": "Un model de procesare a imaginii de aproximativ 25 MB va fi descărcat pe acest dispozitiv și va rula doar în browserul dvs. Fotografia nu este trimisă nicăieri.",
+ "Mobil veri veya veri tasarrufu açık görünüyor; atlamanızı öneririz.": "Se pare că folosiți date mobile sau economizorul de date; vă recomandăm să omiteți.",
+ "Atlarsanız fotoğraf modelsiz, daha basit yöntemle işlenir.": "Dacă omiteți, fotografia este procesată printr-o metodă mai simplă, fără model.",
+ "İndir ve devam et": "Descărcați și continuați",
+ "Atla": "Omiteți",
+ "Bu fotoğraftan ambalaj tasarımı hazırlanamadı.": "Nu s-a putut pregăti un design de ambalaj din această fotografie.",
+ "Görsel yüklemeden fiyat alabilir ya da WhatsApp’tan bize yazabilirsiniz.": "Puteți solicita o ofertă fără imagine sau ne puteți scrie pe WhatsApp.",
+ "WhatsApp’tan yazın": "Scrieți-ne pe WhatsApp",
+ "Merhaba, fotoğrafımdan ambalaj tasarımı hazırlanamadı. Yardım almak istiyorum.": "Bună ziua, nu s-a putut pregăti un design de ambalaj din fotografia mea. Aș dori ajutor."
 }

@@ -1609,5 +1609,15 @@
  "Özgün logo renk sayısı": "Number of colours in the original logo",
  "(önizleme için uyarlandı)": "(adapted for the preview)",
  "Özgün logo {#} renk; önizleme {#} renkle hazırlandı.": "Original logo: {#} colours; the preview was prepared with {#} colours.",
- "Önizleme bu renklerle hazırlandı. Özgün renkler korunmalıysa onaylamadan önce bizimle görüşün.": "The preview was prepared with these colours. If the original colours must be kept, talk to us before approving."
+ "Önizleme bu renklerle hazırlandı. Özgün renkler korunmalıysa onaylamadan önce bizimle görüşün.": "The preview was prepared with these colours. If the original colours must be kept, talk to us before approving.",
+ "Fotoğraftaki yazıları okumak için ek dosya gerekiyor": "An extra file is needed to read the text in your photo",
+ "Yaklaşık 25 MB’lık görsel işleme modeli bu cihaza indirilecek ve yalnız tarayıcınızda çalışacak. Fotoğrafınız hiçbir yere gönderilmez.": "An image-processing model of about 25 MB will be downloaded to this device and run only in your browser. Your photo is not sent anywhere.",
+ "Mobil veri veya veri tasarrufu açık görünüyor; atlamanızı öneririz.": "You seem to be on mobile data or data saver; we recommend skipping.",
+ "Atlarsanız fotoğraf modelsiz, daha basit yöntemle işlenir.": "If you skip, the photo is processed with a simpler method without the model.",
+ "İndir ve devam et": "Download and continue",
+ "Atla": "Skip",
+ "Bu fotoğraftan ambalaj tasarımı hazırlanamadı.": "We could not prepare a pack design from this photo.",
+ "Görsel yüklemeden fiyat alabilir ya da WhatsApp’tan bize yazabilirsiniz.": "You can request a quote without an image or message us on WhatsApp.",
+ "WhatsApp’tan yazın": "Message us on WhatsApp",
+ "Merhaba, fotoğrafımdan ambalaj tasarımı hazırlanamadı. Yardım almak istiyorum.": "Hello, a pack design could not be prepared from my photo. I would like some help."
 }

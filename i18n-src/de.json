@@ -1609,5 +1609,15 @@
  "Özgün logo renk sayısı": "Farbanzahl des Originallogos",
  "(önizleme için uyarlandı)": "(für die Vorschau angepasst)",
  "Özgün logo {#} renk; önizleme {#} renkle hazırlandı.": "Originallogo: {#} Farben; die Vorschau wurde mit {#} Farben erstellt.",
- "Önizleme bu renklerle hazırlandı. Özgün renkler korunmalıysa onaylamadan önce bizimle görüşün.": "Die Vorschau wurde mit diesen Farben erstellt. Wenn die Originalfarben erhalten bleiben sollen, sprechen Sie vor der Bestätigung mit uns."
+ "Önizleme bu renklerle hazırlandı. Özgün renkler korunmalıysa onaylamadan önce bizimle görüşün.": "Die Vorschau wurde mit diesen Farben erstellt. Wenn die Originalfarben erhalten bleiben sollen, sprechen Sie vor der Bestätigung mit uns.",
+ "Fotoğraftaki yazıları okumak için ek dosya gerekiyor": "Zum Lesen der Schrift im Foto wird eine zusätzliche Datei benötigt",
+ "Yaklaşık 25 MB’lık görsel işleme modeli bu cihaza indirilecek ve yalnız tarayıcınızda çalışacak. Fotoğrafınız hiçbir yere gönderilmez.": "Ein Bildverarbeitungsmodell von etwa 25 MB wird auf dieses Gerät geladen und läuft nur in Ihrem Browser. Ihr Foto wird nirgendwohin gesendet.",
+ "Mobil veri veya veri tasarrufu açık görünüyor; atlamanızı öneririz.": "Sie scheinen mobile Daten oder den Datensparmodus zu nutzen; wir empfehlen, dies zu überspringen.",
+ "Atlarsanız fotoğraf modelsiz, daha basit yöntemle işlenir.": "Wenn Sie überspringen, wird das Foto ohne Modell mit einer einfacheren Methode verarbeitet.",
+ "İndir ve devam et": "Herunterladen und fortfahren",
+ "Atla": "Überspringen",
+ "Bu fotoğraftan ambalaj tasarımı hazırlanamadı.": "Aus diesem Foto konnte kein Verpackungsdesign erstellt werden.",
+ "Görsel yüklemeden fiyat alabilir ya da WhatsApp’tan bize yazabilirsiniz.": "Sie können ein Angebot ohne Bild anfordern oder uns über WhatsApp schreiben.",
+ "WhatsApp’tan yazın": "Über WhatsApp schreiben",
+ "Merhaba, fotoğrafımdan ambalaj tasarımı hazırlanamadı. Yardım almak istiyorum.": "Hallo, aus meinem Foto konnte kein Verpackungsdesign erstellt werden. Ich hätte gern Hilfe."
 }
