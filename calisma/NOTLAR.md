@@ -421,3 +421,4 @@ Kullanıcı onayladı; çevirilerde bu farklar bilerek korunur:
 - uzman_denetim: İtalyanca telefon şeridi "Preventivo con logo".
 - uzman_atolye_olcum: "Bu ürünle fiyat alın" → atölye ?urun=<kod> (açıkken önce yeniden yüklemeden geçiş: hl_site komutu → hl_atolye_urun_hazir yanıtı; 800 ms yanıt yoksa yeniden yükleme, logo yüklendiyse 11 dilde onay); atolye.hijyenlab.com postMessage (type hl_atolye) → gtag + dataLayer; talep için ayrıca hl_atolye_talep. Atölye tarafı dalı: ozellik/denetim-duzeltmeleri (yayına alınınca çalışır; önce ?urun yok sayılır, zarar vermez).
 - paketle: MENU_LISTESI.txt eklendi, google-sema arşivden çıkarıldı.
+- 09.12 (atölye ekibinin bildirdiği hata): ürün sayfalarındaki fiyat al bağlantıları …/?urun=KOD#hl-atolye-uygulama (rulo BM12, katlı BM545, mendil BM21, oshibori OSHIBORI); ana sayfa hash ile açılırken ?urun okunur; 'gecersiz' yanıtında da yeniden yükleme yedeğine dönülür. onizleme_uret bağlantılarda sorguyu korur.

@@ -31,7 +31,7 @@ V2_AC = ("function ac(u){if(!f)return;var s=f.getAttribute('data-src');if(u&&/^[
            "window.hl_atolye_logo_var=0;f.setAttribute('src',s);f.hidden=false;if(b)b.remove();}")
 # v3 (09.12): atölye açıkken önce yeniden yüklemeden geçiş denenir: {type:'hl_site',komut:'urun',urun} → atölye
 # 'hl_atolye_urun_hazir' (hl_sonuc tamam|gecersiz) ile yanıtlar. 800 ms içinde yanıt yoksa (eski atölye) yeniden yükleme + onay.
-YENI_AC = ("var su='',bek=null;window.addEventListener('message',function(e){if(!f||!bek||e.source!==f.contentWindow)return;var m=e.data;"
+V3_AC = ("var su='',bek=null;window.addEventListener('message',function(e){if(!f||!bek||e.source!==f.contentWindow)return;var m=e.data;"
            "if(m&&m.type==='hl_atolye'&&m.event==='hl_atolye_urun_hazir'){var x=bek;bek=null;x(m.params||{});}});"
            "function ac(u){if(!f)return;var k=(u&&/^[A-Za-z0-9]+$/.test(u))?u.toUpperCase():'',s=f.getAttribute('data-src')+(k?'&urun='+k:''),o=f.getAttribute('src');"
            "if(!o){su=k;f.setAttribute('src',s);f.hidden=false;if(b)b.remove();return;}"
@@ -40,6 +40,17 @@ YENI_AC = ("var su='',bek=null;window.addEventListener('message',function(e){if(
            "if(window.hl_atolye_logo_var&&!window.confirm(document.documentElement.getAttribute('data-hl-onay')||'OK?'))return;"
            "window.hl_atolye_logo_var=0;su=k;f.setAttribute('src',s);}"
            "bek=function(p){if(bitti)return;bitti=1;if(p.hl_sonuc==='tamam')su=k;};"
+           "try{f.contentWindow.postMessage({type:'hl_site',komut:'urun',urun:k},new URL(o,location.href).origin);}catch(x){}"
+           "setTimeout(eski,800);}")
+YENI_AC = ("var su='',bek=null;window.addEventListener('message',function(e){if(!f||!bek||e.source!==f.contentWindow)return;var m=e.data;"
+           "if(m&&m.type==='hl_atolye'&&m.event==='hl_atolye_urun_hazir'){var x=bek;bek=null;x(m.params||{});}});"
+           "function ac(u){if(!f)return;var k=(u&&/^[A-Za-z0-9]+$/.test(u))?u.toUpperCase():'',s=f.getAttribute('data-src')+(k?'&urun='+k:''),o=f.getAttribute('src');"
+           "if(!o){su=k;f.setAttribute('src',s);f.hidden=false;if(b)b.remove();return;}"
+           "if(!k||k===su)return;var bitti=0;"
+           "function eski(){if(bitti)return;bitti=1;bek=null;"
+           "if(window.hl_atolye_logo_var&&!window.confirm(document.documentElement.getAttribute('data-hl-onay')||'OK?'))return;"
+           "window.hl_atolye_logo_var=0;su=k;f.setAttribute('src',s);}"
+           "bek=function(p){if(bitti)return;if(p.hl_sonuc==='tamam'){bitti=1;su=k;}else eski();};"
            "try{f.contentWindow.postMessage({type:'hl_site',komut:'urun',urun:k},new URL(o,location.href).origin);}catch(x){}"
            "setTimeout(eski,800);}")
 ARA_AC = ("function ac(u){if(!f||f.getAttribute('src'))return;var s=f.getAttribute('data-src');if(u&&/^[A-Za-z0-9]+$/.test(u))s+='&urun='+encodeURIComponent(u);"
@@ -51,6 +62,8 @@ YENI_TIK = ("document.addEventListener('click',function(e){var a=e.target.closes
             "if(a)ac(a.getAttribute('data-urun'));});")
 ESKI_BAS = "if(b)b.addEventListener('click',ac);"
 YENI_BAS = "if(b)b.addEventListener('click',function(){ac();});"
+ESKI_HASH = "if(location.hash==='#hl-atolye-uygulama')ac();"
+YENI_HASH = "if(location.hash==='#hl-atolye-uygulama'){var q=null;try{q=new URLSearchParams(location.search).get('urun');}catch(x){}ac(q);}"
 
 DINLE = ("<script>/* ATÖLYE ÖLÇÜM (09.12.2026): atölye iframe'inden gelen olaylar; yalnız atolye.hijyenlab.com kabul edilir, kişisel veri yok. "
          "Olaylar: hl_atolye_logo, hl_atolye_urun, hl_atolye_teklif, hl_atolye_talep */\n"
@@ -75,7 +88,7 @@ def isle(t, L):
     if 'window.hl_atolye_olcum' in t and 'hl_atolye_logo_var=1' not in t:
         # eski dinleyici: yenisiyle değiştir
         t = re.sub(r'<script>/\* ATÖLYE ÖLÇÜM \(09\.12\.2026\).*?</script>\n?', '', t, count=1, flags=re.S)
-    t = t.replace(V2_AC, YENI_AC).replace(ESKI_YENI_AC, YENI_AC).replace(ARA_AC, YENI_AC).replace(ESKI_AC, YENI_AC).replace(ESKI_TIK, YENI_TIK).replace(ESKI_BAS, YENI_BAS)
+    t = t.replace(V3_AC, YENI_AC).replace(V2_AC, YENI_AC).replace(ESKI_YENI_AC, YENI_AC).replace(ARA_AC, YENI_AC).replace(ESKI_AC, YENI_AC).replace(ESKI_TIK, YENI_TIK).replace(ESKI_BAS, YENI_BAS).replace(ESKI_HASH, YENI_HASH)
     if 'window.hl_atolye_olcum' not in t:
         i = t.find('<div class="hl-uygulama" id="hl-atolye-uygulama">')
         if i >= 0:
@@ -91,9 +104,28 @@ def isle(t, L):
     return t
 
 
+URUN_SAYFA = {'rulo': 'BM12', 'katli': 'BM545', 'mendil': 'BM21', 'oshibori': 'OSHIBORI'}
+
+
+def urun_baglanti(t, kod):
+    """Ürün sayfasındaki "fiyat al" bağlantıları atölyeyi o ürünle açsın: …/?urun=KOD#hl-atolye-uygulama"""
+    def f(m):
+        yol, q = m.group(1), m.group(2) or ''
+        if 'urun=' in q:
+            return m.group(0)
+        q = (q + '&' if q else '?') + 'urun=' + kod
+        return f'href="{yol}{q}#hl-atolye-uygulama"'
+    return re.sub(r'href="([^"?#]*)(\?[^"#]*)?#hl-atolye-uygulama"', f, t)
+
+
 def uygula(T, yaz, ekler):
     if not AKTIF:
         return
+    for f in glob.glob(f'{T}/yeni-sayfalar/*/hijyenlab-*.html'):
+        m = re.search(r'hijyenlab-(rulo|katli|mendil|oshibori)-[a-z]{2}\.html$', f)
+        if m:
+            o = open(f, encoding='utf-8').read()
+            yaz(f, urun_baglanti(o, URUN_SAYFA[m.group(1)]), o)
     fs = glob.glob(f'{T}/*.html') + glob.glob(f'{T}/*/*.html')
     for ek in ekler:
         fs += glob.glob(f'{ek}/**/*.html', recursive=True)

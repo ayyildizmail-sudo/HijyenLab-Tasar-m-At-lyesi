@@ -41,7 +41,8 @@ def baglantilar(t):
     def f(m):
         u = m.group(1)
         yol, _, kar = u.partition('#')
-        kar = ('#' + kar) if kar else ''
+        yol, _, q = yol.partition('?')
+        kar = (('?' + q) if q else '') + (('#' + kar) if kar else '')  # ?urun= gibi sorgu korunur (09.12)
         if yol in ADRES:
             return 'href="' + P + 'sayfa' + yol + kar + '"'
         if yol == '/':
