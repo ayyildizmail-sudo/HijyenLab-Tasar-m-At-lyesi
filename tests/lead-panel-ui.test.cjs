@@ -178,3 +178,11 @@ test('declared quote: provider sends declared ground and ink count, dialog previ
  assert(badges(dec).includes('Görsel yok · müşteri renk beyanı'));assert(!badges(plain).includes('Görsel yok · müşteri renk beyanı'));
  const details=dec.children.find(n=>n.tagName==='details');const dl=details.children.find(n=>n.tagName==='dl').children.map(n=>n.textContent);assert.deepEqual(dl,['Ambalaj zemini','Renkli','Beyan edilen baskı rengi','2 renk']);
 });
+// Denetim Y5/Y6: zemin Pantone kodu ve uyarlanan logonun özgün renk sayısı panelin tasarım ayrıntısında görünür.
+test('owner panel shows ground Pantone code and original ink count of an adapted logo',async()=>{
+ const g=fixture(true),design={background:'#0032a0',frontInkColors:[],frontText:'',frontFont:'sans-serif',rearText:'',rearInkColor:'',qrEnabled:false,qrUrl:'',groundPantone:'286 C',originalInkCount:4};
+ const panel=load('admin-panel.js',{fetch:async(path)=>ok(path.includes('/stats')?stats:{items:[{...lead(),kind:'complete',productId:'BM12',quantity:10000,fragrance:'lemon',design}],nextOffset:null})}).api;
+ panel.mount(g.doc);await tick();const [row]=g.get('adminLeads').children;
+ const dl=row.children.find(n=>n.tagName==='details').children.find(n=>n.tagName==='dl').children.map(n=>n.textContent);
+ assert.equal(dl[dl.indexOf('Zemin Pantone kodu')+1],'286 C');assert.equal(dl[dl.indexOf('Özgün logo renk sayısı')+1],'4 renk (önizleme için uyarlandı)');
+});

@@ -27,7 +27,9 @@ test('valid proposal shows one plain appearance question, not a color-count lect
  const{c,nodes}=copyContext(),before=JSON.stringify(c.state.processingResult);c.sync();assert.equal(c.panel.hidden,false);assert(nodes.visibleInterpretation.hidden);assert(nodes.inputOverride.hidden);assert.equal(nodes.flexoProposalOriginal.src,'original');assert.equal(c.approvalQuestion.textContent,'Bu görünüm uygun mu?');assert.equal(JSON.stringify(c.state.processingResult),before,'canonical palette/count metadata remains intact');
  assert(!source.includes('renkli öneriniz hazır'));assert(!source.includes('Renk öneriniz'));assert(!source.includes('flexoProposalDescription'));
 });
-test('original comparison and adaptation truth are collapsed details, not a second notice card',()=>{
+// Denetim Y6 kararı: renk birleştirme/uyarlama varsa ayrı ve açık bir bildirim (inkAdaptationNotice) gösterilir;
+// özgün görselle karşılaştırma yine kapalı ayrıntı olarak kalır.
+test('original comparison stays collapsed details; adaptation mapping has its own visible notice',()=>{
  const approval={after(node){this.following=node;}},c={document:{createElement:tag=>({tag,open:false})},extractionApproval:approval};vm.createContext(c);vm.runInContext(source.slice(source.indexOf('const panel='),source.indexOf('// Local-only failure')),c);const panel=approval.following;
  assert.equal(panel.tag,'details');assert.equal(panel.id,'flexoProposalNote');assert.equal(panel.className,'simpleDetails');assert.equal(panel.open,false);assert.equal(panel.hidden,true);assert.match(panel.innerHTML,/^<summary>Özgün görselle karşılaştır<\/summary>/);assert.match(panel.innerHTML,/renkleri ambalaj önizlemesi için sadeleştirildi/);assert.match(panel.innerHTML,/Özgün dosyanız değiştirilmedi/);assert.match(panel.innerHTML,/baskıya hazır dosya veya baskı onayı değildir/);assert.match(panel.innerHTML,/id="flexoProposalOriginal"/);assert(!panel.innerHTML.includes('<strong>'));
 });

@@ -196,7 +196,7 @@ function visualPreviewPolicyError(){
 function pendingFlatPhotoNotice(){
  if(state.extractionApprovalRequired!==true)return '';
  const palette=approvedFlatPhotoPalette(null,0,0,true);
- const count=palette?CombinedInks.estimate({front:{status:'estimated',colors:palette.colors,inkIdentity:palette.inkIdentity},background:inkGroundColor()}).count:null;
+ const count=palette?CombinedInks.estimate({front:{status:'estimated',colors:palette.colors,inkIdentity:palette.inkIdentity},background:typeof inkGroundColor==='function'?inkGroundColor():state.bg}).count:null;
  return Number.isInteger(count)?`Logo önizlemesi ${count} baskı rengiyle hazır; tasarımınızı onaylayarak devam edin.`:'';
 }
 function deferUncertainPrintNotice(policy){return policy?.blocked===true&&policy.count===null&&state.extractionApprovalRequired===true&&!!state.logo&&!state.removed&&!state.designBlocked&&!state.designProcessing&&!state.extractionSourceLimited;}
