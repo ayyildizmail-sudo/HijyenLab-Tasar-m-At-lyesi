@@ -55,9 +55,11 @@ yedek-elle-kurulum/ klasörü yalnızca eklenti kullanılamazsa içindir; arsiv/
    4.2 Göz kontrolü: gizli pencerede hijyenlab.com, hijyenlab.com/en/ ve hijyenlab.com/blog/ açın. Altta çerez
        şeridi çıkmalı, "Kabul et" deyince kaybolmalı. Aynısını telefonda da yapın.
    4.3 Search Console → Site haritaları → sitemap_index.xml → Gönder.
-   4.4 GA4 → Yönetici → Etkinlikler: hl_form, hl_numune, hl_whatsapp, hl_telefon, hl_eposta, hl_atolye ve
-       hl_yazili_teklif → "Önemli etkinlik" olarak işaretleyin
+   4.4 GA4 → Yönetici → Etkinlikler: hl_form, hl_numune, hl_whatsapp, hl_telefon, hl_eposta, hl_atolye,
+       hl_yazili_teklif ve hl_atolye_talep → "Önemli etkinlik" olarak işaretleyin
        (etkinlikler ilk tıklamadan sonra listede görünür; ertesi gün de yapılabilir).
+       hl_atolye_talep, atölyeden gelen gerçek taleptir. Atölye içindeki diğer adımlar (hl_atolye_logo,
+       hl_atolye_urun, hl_atolye_teklif) kendiliğinden gelir; işaretlemeyin.
    4.5 Menü (11 dil, ≈ 15 dk): Görünüm → Menüler → üst menüde (WPML'de her dil ayrı menü):
        "Ürünler" üst öğesinin altına 6 ürün sayfası (rulo, katlı, ıslak mendil, oshibori, ısıtıcı,
        sıcak/soğuk servis), ayrı bir "Blog" öğesi ve en sağda "Fiyat alın" öğesi ekleyin. Her dilin adları

@@ -412,3 +412,12 @@ Kullanıcı onayladı; çevirilerde bu farklar bilerek korunur:
   ürün sayfaları 20191bf'den geri alınıp kancalar yeniden uygulandı (teslim/yeni-sayfalar kaynağın kendisidir, derlemede yeniden üretilmez!).
 - Paylaşım: `araclar/paylasim_uret.py` → teslim/paylasim (9 dil ana sayfa kartı + 66 ürün kartı); bloglar ilk görselini kullanır. Eklenti Yoast yoksa başlık/açıklama/og basar.
 - "Dilediğiniz kadar saklayın" cümlesi kullanıcı kararıyla kaldı.
+
+## 09.12.2026 · Denetim 2 (orta/düşük bulgular) ve atölye entegrasyonu
+- Kanca sırası: … uzman_denetim, uzman_d2_metin, uzman_d2_icerik, uzman_d2_gorunum, uzman_atolye_olcum.
+- uzman_d2_metin: güven cümlesi uluslararası, form WhatsApp düğmesi + telefon örneği, sayfa dilinde form uyarıları, BG см/г/м², AR blog <bdi>, gizlilik H3, içeriğe atla (RTL'de taşmasın diye translateY ile gizli), şema 10 dilde, SEO uzunlukları.
+- uzman_d2_icerik: ürün üst görseli sahne fotoğrafı (600/800/1200, telefonda sizes 58vw), blog kapakları ve 3 sütun liste, SVG ikonlar, 480 px kart görselleri (gorsel_kucuk.py → teslim/gorseller), dil şeridi çerezden sonra.
+- uzman_d2_gorunum: tek <style id="hl-d2-gorunum">; en çok tercih edilen rozeti kart köşesinde (kart overflow visible).
+- uzman_denetim: İtalyanca telefon şeridi "Preventivo con logo".
+- uzman_atolye_olcum: "Bu ürünle fiyat alın" → atölye ?urun=<kod>; atolye.hijyenlab.com postMessage (type hl_atolye) → gtag + dataLayer; talep için ayrıca hl_atolye_talep. Atölye tarafı dalı: ozellik/denetim-duzeltmeleri (yayına alınınca çalışır; önce ?urun yok sayılır, zarar vermez).
+- paketle: MENU_LISTESI.txt eklendi, google-sema arşivden çıkarıldı.

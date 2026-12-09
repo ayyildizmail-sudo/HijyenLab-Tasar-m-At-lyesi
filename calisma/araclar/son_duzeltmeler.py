@@ -327,7 +327,7 @@ for L in sorted(DILLER):
 #     uzman_urun_blog.py → ürün ve blog sayfaları (iç bağlantılar, Product şeması, Arapça sayı yönü, yazı tipi, başlıklar)
 #     uzman_atolye_dil.py → yabancı ana sayfalarda çok dilli atölye (AKTIF=False iken kapalı)
 #     Her modülün uygula(T, yaz, ekler) işlevi vardır; birden çok kez çalıştırmak güvenlidir.
-for _m in ('uzman_ana', 'uzman_urun_blog', 'uzman_atolye_dil', 'uzman_son', 'uzman_urun_serit', 'uzman_imla', 'uzman_form', 'uzman_denetim', 'uzman_d2_metin', 'uzman_d2_icerik', 'uzman_d2_gorunum'):
+for _m in ('uzman_ana', 'uzman_urun_blog', 'uzman_atolye_dil', 'uzman_son', 'uzman_urun_serit', 'uzman_imla', 'uzman_form', 'uzman_denetim', 'uzman_d2_metin', 'uzman_d2_icerik', 'uzman_d2_gorunum', 'uzman_atolye_olcum'):
     if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), _m + '.py')):
         __import__(_m).uygula(T, yaz, sys.argv[1:])
 

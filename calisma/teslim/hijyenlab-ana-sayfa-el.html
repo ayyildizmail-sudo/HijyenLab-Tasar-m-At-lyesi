@@ -380,7 +380,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </script>
 <script>
 /* ÖLÇÜM: tıklamaları sitedeki Google Analytics'e (gtag, G-YTYTTW115Q) doğrudan gönderir ve Tag Manager için dataLayer'a da yazar; GTM'de ek ayar gerekmez. Çerez yazmaz; ölçümün açılıp açılmayacağına çerez izni + GTM karar verir.
-   Olay adları: hl_whatsapp, hl_eposta, hl_telefon, hl_atolye, hl_numune, hl_baskisiz, hl_tekrar_siparis, hl_yazili_teklif, hl_dil_secimi */
+   Olay adları: hl_whatsapp, hl_eposta, hl_telefon, hl_atolye, hl_numune, hl_baskisiz, hl_tekrar_siparis, hl_yazili_teklif, hl_dil_secimi; atölye içi: hl_atolye_logo, hl_atolye_urun, hl_atolye_teklif, hl_atolye_talep */
 (function(){if(window.hl_olcum)return;window.hl_olcum=1;window.dataLayer=window.dataLayer||[];
 function g(){window.dataLayer.push(arguments);}
 function gonder(ad,el){var b=el&&el.closest?el.closest('section'):null;var bo=b?(b.id||(b.className||'').split(' ')[0]):'',dl=document.documentElement.lang||'',mt=((el&&el.textContent)||'').trim().slice(0,60);g('event',ad,{bolum:bo,dil:dl,metin:mt});window.dataLayer.push({event:ad,hl_bolum:b?(b.id||(b.className||'').split(' ')[0]):'',hl_dil:document.documentElement.lang||'',hl_metin:((el&&el.textContent)||'').trim().slice(0,60)});}
@@ -1059,7 +1059,10 @@ if(g==='Fri'||g==='Sat'||g==='Sun')for(var i=0;i<e.length;i++)e[i].textContent='
   <!-- WEBMASTER: Atölye aşağıdaki iframe ile gelir (data-src, ?lang=el). Atölye adresi değişirse yalnızca data-src ve "tam ekran" bağlantısındaki adresi değiştirin. -->
   <ul class="hl-tik"><li>Χωρίς εγγραφή</li><li>Δωρεάν</li><li>Χωρίς δέσμευση</li><li>Δωρεάν αλλαγές μέχρι την έγκρισή σας</li></ul>
   <p class="hl-onay2">Κάθε λογότυπο ελέγχεται από τον γραφίστα μας πριν από την εκτύπωση.</p>
-  <div class="hl-uygulama" id="hl-atolye-uygulama">
+  <script>/* ATÖLYE ÖLÇÜM (09.12.2026): atölye iframe'inden gelen olaylar; yalnız atolye.hijyenlab.com kabul edilir, kişisel veri yok. Olaylar: hl_atolye_logo, hl_atolye_urun, hl_atolye_teklif, hl_atolye_talep */
+(function(){if(window.hl_atolye_olcum)return;window.hl_atolye_olcum=1;window.dataLayer=window.dataLayer||[];var IZIN={hl_atolye_logo:1,hl_atolye_urun:1,hl_atolye_teklif:1},ALAN={hl_dil:1,hl_urun:1,hl_adim:1};function g(){window.dataLayer.push(arguments);}function yaz(ad,p){var q={},d={event:ad};for(var k in p){q[k.replace(/^hl_/,'')]=p[k];d[k]=p[k];}g('event',ad,q);window.dataLayer.push(d);}window.addEventListener('message',function(e){if(e.origin!=='https://atolye.hijyenlab.com')return;var m=e.data;if(!m||m.type!=='hl_atolye'||!IZIN[m.event])return;var p={},s=m.params||{};for(var k in s){if(ALAN[k]&&(typeof s[k]==='string'||typeof s[k]==='number'))p[k]=String(s[k]).slice(0,40);}yaz(m.event,p);if(m.event==='hl_atolye_teklif'&&p.hl_adim==='talep')yaz('hl_atolye_talep',p);});})();
+</script>
+<div class="hl-uygulama" id="hl-atolye-uygulama">
     <button type="button" class="hl-baslat"><span class="hl-baslat-i" aria-hidden="true">▶</span><b>Ανοίξτε το Στούντιο σχεδιασμού</b><small>Η συσκευασία σας σε τρία βήματα</small></button>
     <iframe class="hl-cerceve" data-src="https://atolye.hijyenlab.com/?lang=el" title="HijyenLab Στούντιο σχεδιασμού" allow="clipboard-write" referrerpolicy="strict-origin-when-cross-origin" hidden></iframe>
   </div>
@@ -1070,9 +1073,9 @@ if(g==='Fri'||g==='Sat'||g==='Sun')for(var i=0;i<e.length;i++)e[i].textContent='
 <script>
 /* HIZ: Atölye sayfa açılışında yüklenmez. Ziyaretçi "başlatın"a ya da sayfadaki herhangi bir "fiyat alın" bağlantısına basınca açılır. */
 (function(){var k=document.getElementById('hl-atolye-uygulama');if(!k)return;var f=k.querySelector('iframe'),b=k.querySelector('.hl-baslat');
-function ac(){if(!f||f.getAttribute('src'))return;f.setAttribute('src',f.getAttribute('data-src'));f.hidden=false;if(b)b.remove();}
-if(b)b.addEventListener('click',ac);
-document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href="#hl-atolye-uygulama"]');if(a)ac();});
+function ac(u){if(!f)return;var s=f.getAttribute('data-src');if(u&&/^[A-Za-z0-9]+$/.test(u))s+='&urun='+encodeURIComponent(u);var o=f.getAttribute('src');if(o&&(!u||o===s))return;f.setAttribute('src',s);f.hidden=false;if(b)b.remove();}
+if(b)b.addEventListener('click',function(){ac();});
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href="#hl-atolye-uygulama"]');if(a)ac(a.getAttribute('data-urun'));});
 if(location.hash==='#hl-atolye-uygulama')ac();
 /* Telefonda atölye ekranı kaplayınca parmak atölyenin içinde kalır; altta "Sayfaya devam et" düğmesi çıkar ve sayfanın devamına geçirir */
 var d=document.querySelector('.hl-devam'),y=document.querySelector('.hl-at .hl-yardim');
