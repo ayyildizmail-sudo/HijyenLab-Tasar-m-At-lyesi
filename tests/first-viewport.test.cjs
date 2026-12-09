@@ -34,3 +34,23 @@ test('static help spends no height; no source, price, focus, storage or control 
  const h=harness({height:568,top:350,footer:0});h.flush();assert.equal(h.stats().limit,133);
  const css=fs.readFileSync('frontend/first-viewport.css','utf8'),source=fs.readFileSync('frontend/first-viewport.js','utf8');assert(css.includes('object-fit:contain'));assert(!/#package|#pricing|#rear/.test(css));assert(!/fetch\(|\.focus\(|\.scrollIntoView\(|state\.|\.value\s*=|\.checked\s*=|localStorage|sessionStorage/.test(source));
 });
+test('Y7: narrow opening puts upload first; product choice and gallery follow; desktop and working views keep order',()=>{
+ assert.equal(api.NARROW_QUERY,'(max-width: 650px)');
+ assert.equal(api.compactOpening(true,true,false),true);
+ for(const args of [[false,true,false],[true,false,false],[true,true,true]])assert.equal(api.compactOpening(...args),false);
+ // Minimal sibling list: intro, panel(gallery), context(picker), anchor, design, rest
+ const list=[];const node=name=>({name,get nextElementSibling(){return list[list.indexOf(this)+1]||null;},get previousElementSibling(){return list[list.indexOf(this)-1]||null;},before(n){list.splice(list.indexOf(n),1);list.splice(list.indexOf(this),0,n);},after(n){list.splice(list.indexOf(n),1);list.splice(list.indexOf(this)+1,0,n);}});
+ const intro=node('intro'),panel=node('panel'),context=node('context'),anchor=node('anchor'),design=node('design'),rest=node('rest');list.push(intro,panel,context,anchor,design,rest);
+ panel.hidden=false;panel.dataset={};panel.style={setProperty(){}};const canvas={getBoundingClientRect:()=>({width:300,height:200,top:900,bottom:1100})};panel.querySelector=()=>canvas;panel.getBoundingClientRect=()=>({height:400,bottom:1200});design.hidden=false;
+ let opening=true,listener=null;const mq={matches:true,addEventListener:(e,f)=>{listener=f;}};const frames=[];
+ const main={classList:{contains:()=>opening}},nodes={openingExamples:panel,journeyProductContext:context,design};
+ const doc={readyState:'complete',getElementById:id=>nodes[id]||null,querySelector:s=>s==='main'?main:null,addEventListener(){}};
+ const root={document:doc,innerHeight:844,scrollY:0,matchMedia:q=>{assert.equal(q,'(max-width: 650px)');return mq;},getComputedStyle:()=>({position:'static'}),requestAnimationFrame:f=>{frames.push(f);return frames.length;},addEventListener(){}};
+ vm.runInNewContext(fs.readFileSync('frontend/first-viewport.js','utf8'),{window:root});
+ const flush=()=>{while(frames.length)frames.shift()();};flush();
+ assert.deepEqual(list.map(n=>n.name),['intro','anchor','design','context','panel','rest']);
+ opening=false;listener();flush();
+ assert.deepEqual(list.map(n=>n.name),['intro','panel','context','anchor','design','rest']);
+ opening=true;mq.matches=false;listener();flush();
+ assert.deepEqual(list.map(n=>n.name),['intro','panel','context','anchor','design','rest'],'masaüstü sırası değişmez');
+});

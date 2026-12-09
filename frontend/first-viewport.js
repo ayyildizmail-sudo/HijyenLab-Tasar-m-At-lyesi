@@ -1,7 +1,9 @@
 /* Opening composition only: keep original controls, rendering, values and event handlers. */
 (function(root){
  'use strict';
- const MIN_CANVAS_HEIGHT=100,MAX_CANVAS_HEIGHT=320,CLEARANCE=12;
+ const MIN_CANVAS_HEIGHT=100,MAX_CANVAS_HEIGHT=320,CLEARANCE=12,NARROW_QUERY='(max-width: 650px)';
+ // Yalnız dar ekran + açılış (henüz tasarım yok) + tasarım bölümü görünür iken sıralama değişir.
+ function compactOpening(narrow,opening,designHidden){return !!narrow&&!!opening&&!designHidden;}
  function canvasLimit(viewportHeight,canvasTop,afterCanvas,fixedFooterHeight=0){
   if(![viewportHeight,canvasTop,afterCanvas,fixedFooterHeight].every(Number.isFinite)||viewportHeight<=0)return MAX_CANVAS_HEIGHT;
   return Math.max(MIN_CANVAS_HEIGHT,Math.min(MAX_CANVAS_HEIGHT,Math.floor(viewportHeight-canvasTop-afterCanvas-fixedFooterHeight-CLEARANCE)));
@@ -12,10 +14,24 @@
   const canvas=panel.querySelector('canvas');if(!canvas)return null;
   panel.dataset.firstViewportMounted='true';
   // Move once, not on every sample/change. DOM, visual and keyboard order agree.
+  const anchor=context.nextElementSibling||null;
   context.before(panel);
+  // Dar ekranda (Y7) açılışta yükleme düğmesi başlığın hemen altında olur: ürün seçimi ve örnek galerisi
+  // tasarım bölümünün arkasına taşınır (DOM, görsel ve klavye sırası yine aynı). Masaüstü ve çalışma adımları değişmez.
+  const narrow=typeof root.matchMedia==='function'?root.matchMedia(NARROW_QUERY):null;let compacted=false;
+  function arrange(){
+   if(!narrow||!anchor||typeof design.after!=='function')return false;
+   const compact=compactOpening(narrow.matches,main.classList.contains('welcomeEmpty'),design.hidden);
+   if(compact){if(design.nextElementSibling!==context)design.after(context);if(context.nextElementSibling!==panel)context.after(panel);compacted=true;}
+   else if(compacted){if(context.nextElementSibling!==anchor)anchor.before(context);if(context.previousElementSibling!==panel)context.before(panel);compacted=false;}
+   return compact;
+  }
+  narrow?.addEventListener?.('change',()=>schedule());
+  arrange();
   let frame=null,previousLimit=null;
   function update(){
-   frame=null;if(panel.hidden||design.hidden||!main.classList.contains('welcomeEmpty'))return;
+   frame=null;const compact=arrange();if(panel.hidden||design.hidden||!main.classList.contains('welcomeEmpty'))return;
+   if(compact){if(previousLimit!==MAX_CANVAS_HEIGHT){previousLimit=MAX_CANVAS_HEIGHT;panel.style.setProperty('--first-viewport-canvas-height',MAX_CANVAS_HEIGHT+'px');}return;}
    const box=canvas.getBoundingClientRect(),card=panel.getBoundingClientRect();
    if(box.width<=0||card.height<=0)return;
    const help=doc.getElementById('contactHelp'),helpBox=help?.getBoundingClientRect(),helpStyle=help&&root.getComputedStyle(help);
@@ -34,7 +50,7 @@
   doc.addEventListener('change',schedule);root.addEventListener('resize',schedule,{passive:true});root.visualViewport?.addEventListener('resize',schedule,{passive:true});
   schedule();return {update,schedule};
  }
- const api={canvasLimit,mount,MIN_CANVAS_HEIGHT,MAX_CANVAS_HEIGHT,CLEARANCE};
+ const api={canvasLimit,compactOpening,NARROW_QUERY,mount,MIN_CANVAS_HEIGHT,MAX_CANVAS_HEIGHT,CLEARANCE};
  if(typeof module!=='undefined'&&module.exports)module.exports=api;
  else{root.HijyenLabFirstViewport=api;if(root.document.readyState==='loading')root.document.addEventListener('DOMContentLoaded',()=>mount(root.document),{once:true});else mount(root.document);}
 })(typeof window!=='undefined'?window:globalThis);
