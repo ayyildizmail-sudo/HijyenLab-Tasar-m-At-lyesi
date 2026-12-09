@@ -123,7 +123,7 @@ $('cancelRearRegion').onclick=()=>{rearSponsorOperation++;rearSponsorRegion=null
 function rearCanonicalPaletteContext(){
  if(typeof approvedFlatPhotoPalette!=='function')return null;
  const front=approvedFlatPhotoPalette(null,0,0);if(front?.inkIdentity!=='verified-rendered-flat-palette')return null;
- const input={front:{...front,status:'estimated'},background:state.bg,frontTextColor:state.text&&!state.textPending?state.textColor:null,additional:globalThis.MultiLogo?.palettes()||[],rear:{sponsor:{status:'none'},textColor:['instagram','website','phone','address','extra'].some(k=>rearContent[k].trim())?rearContent.inkColor||null:null}};
+ const input={front:{...front,status:'estimated'},background:typeof inkGroundColor==='function'?inkGroundColor():state.bg,frontTextColor:state.text&&!state.textPending?state.textColor:null,additional:globalThis.MultiLogo?.palettes()||[],rear:{sponsor:{status:'none'},textColor:['instagram','website','phone','address','extra'].some(k=>rearContent[k].trim())?rearContent.inkColor||null:null}};
  const combined=typeof CombinedInks!=='undefined'?CombinedInks.estimate(input):{status:'unknown'};
  if(combined.status!=='estimated'||combined.count<1||combined.count>3)return {ok:false,reason:'existing-palette-over-limit-or-unverified'};
  const colors=combined.colors.map(c=>c.toLowerCase());

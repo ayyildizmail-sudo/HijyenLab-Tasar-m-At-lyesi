@@ -1578,5 +1578,15 @@
  "Özel koku bilgisini kontrol edin (en çok 60 karakter).": "Please check the custom fragrance (up to 60 characters).",
  "Özel koku için en az 20.000 adet seçin.": "For a custom fragrance, choose at least 20,000 units.",
  "Görsel yok · müşteri renk beyanı": "No image · customer colour declaration",
- "Toplam baskı rengi (beyanınız):": "Total print colours (your declaration):"
+ "Toplam baskı rengi (beyanınız):": "Total print colours (your declaration):",
+ "Zemin Pantone rengi klişe hesabına dahil edildi.": "The Pantone background colour is included in the plate count.",
+ "Zemin Pantone rengi klişe hesabına dahil edildi (aynı renk bir kez).": "The Pantone background colour is included in the plate count (each colour counted once).",
+ "Zemin Pantone kodu yaklaşık renk listesinde eşleşmedi; zemin klişesi belirlenecek ve fiyata henüz dahil değil.": "The background Pantone code did not match our approximate colour list; the background plate will be determined and is not yet included in the price.",
+ "Zemin Pantone kodu yaklaşık renk listesinde eşleşmedi; zemin klişesi belirlenecek ve fiyata henüz dahil değil. Klişe sayısını biliyorsanız seçebilirsiniz.": "The background Pantone code did not match our approximate colour list; the background plate will be determined and is not yet included in the price. If you know the number of plates, you can select it.",
+ "Logo ve yazı: {#} renk. Zemin Pantone kodu yaklaşık renk listesinde eşleşmedi; zemin klişesi belirlenecek ve fiyata henüz dahil değil. Klişe sayısını biliyorsanız seçebilirsiniz.": "Logo and text: {#} colours. The background Pantone code did not match our approximate colour list; the background plate will be determined and is not yet included in the price. If you know the number of plates, you can select it.",
+ "Zemin Pantone kodu eşleşmedi; zemin klişesi belirlenecek. Bu ara toplam klişeyi içermez, kesin toplam değildir": "Background Pantone code not matched; the background plate will be determined. This subtotal excludes plates and is not a final total",
+ "Klişe sayısı belirlenecek (zemin Pantone kodu eşleşmedi)": "Number of plates to be determined (background Pantone code not matched)",
+ "Zemin Pantone kodu": "Background Pantone code",
+ "Ön ve arka yüz: zemin Pantone kodu eşleşmediği için zemin klişesi belirlenecek; klişe bedeli henüz toplama dahil değil.": "Front and back: because the background Pantone code did not match, the background plate will be determined; plate costs are not yet included in the total.",
+ "Zemin Pantone kodu eşleşmedi; zemin klişesi belirlenecek. Gösterilen ara toplam klişe bedelini içermez.": "Background Pantone code not matched; the background plate will be determined. The subtotal shown excludes plate costs."
 }
