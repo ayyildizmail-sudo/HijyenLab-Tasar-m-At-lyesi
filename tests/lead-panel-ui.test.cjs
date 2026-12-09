@@ -158,7 +158,9 @@ test('custom fragrance: provider sends a bounded customFragrance with 20,000+ un
  f.get('requestConsent').checked=true;await f.get('requestSend').onclick();assert.equal(sent[0].customFragrance,'Lavanta');assert.equal(sent[0].fragrance,null);assert.match(f.get('requestStatus').textContent,/kaydedildi/);
  const g=fixture(true);const panel=load('admin-panel.js',{fetch:async(path)=>ok(path.includes('/stats')?stats:{items:[{...lead(),kind:'complete',productId:'BM12',quantity:20000,customFragrance:'Lavanta'},{...lead(),id:'plain'}],nextOffset:null})}).api;
  panel.mount(g.doc);await tick();const [withCustom,plain]=g.get('adminLeads').children;const rows=a=>{const dl=a.children.find(n=>n.tagName==='dl');return dl.children.map(n=>n.textContent);};
- const r=rows(withCustom);assert.equal(r[r.indexOf('Özel koku')+1],'Lavanta (en az 20.000 adet)');assert(!rows(plain).includes('Özel koku'));
+ const r=rows(withCustom);assert.equal(r[r.indexOf('Koku')+1],'Özel koku: Lavanta (en az 20.000 adet)','özel kokuda "Belirtilmedi" yazmaz');assert(!rows(plain).some(v=>/Özel koku/.test(v)));assert.equal(rows(plain)[rows(plain).indexOf('Koku')+1],'Belirtilmedi');
+ const m=fixture(true);load('admin-panel.js',{fetch:async(path)=>ok(path.includes('/stats')?stats:{items:[{...lead(),kind:'contact_request',productId:'BM12',quantity:72000,lang:'de',market:{lang:'de',country:'DE',cartons:72,customFragrance:'Vanille'}}],nextOffset:null})}).api.mount(m.doc);await tick();
+ const mr=rows(m.get('adminLeads').children[0]);assert.equal(mr[mr.indexOf('Koku')+1],'Özel koku: Vanille');assert.equal(mr[mr.indexOf('Özel koku')+1],'Vanille');
 });
 // Denetim Y4: görselsiz fiyat (müşteri renk beyanı) akışından tam talep; panelde "Görsel yok · müşteri renk beyanı" rozeti.
 test('declared quote: provider sends declared ground and ink count, dialog previews it, owner sees the badge',async()=>{
