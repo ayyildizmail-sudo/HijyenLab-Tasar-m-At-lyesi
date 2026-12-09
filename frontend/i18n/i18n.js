@@ -162,8 +162,10 @@
     done.set(node, out);
     if (out !== v) { source.set(node, { out, orig: v }); node.nodeValue = out; }
   }
+  // TEXTAREA içeriği (müşteri metni, WhatsApp taslağı) çevrilmez; yalnız placeholder/title/aria-label öznitelikleri çevrilir.
+  function skipAttrs(el) { return el.tagName === 'TEXTAREA' ? el.hasAttribute('data-no-i18n') || skip(el.parentElement) : skip(el); }
   function attrs(el) {
-    if (skip(el)) return;
+    if (skipAttrs(el)) return;
     for (const a of ATTRS) { const v = el.getAttribute(a); if (v && v.trim()) { const out = engine.translate(v); if (out !== v && !tooBusy(el)) el.setAttribute(a, out); } }
     if (el.tagName === 'INPUT' && (el.type === 'button' || el.type === 'submit') && el.value) { const out = engine.translate(el.value); if (out !== el.value) el.value = out; }
   }
