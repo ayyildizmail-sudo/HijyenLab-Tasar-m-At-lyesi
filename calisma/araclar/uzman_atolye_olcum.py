@@ -1,20 +1,36 @@
 # -*- coding: utf-8 -*-
 # 09.12.2026 Atölye entegrasyonu (atölye dalı: ozellik/denetim-duzeltmeleri):
 #  1) Ana sayfa ürün kartındaki "Bu ürünle fiyat alın" atölyeyi o ürün seçili açar (?urun=<kod>).
-#     Atölye henüz açılmamışsa o ürünle açılır; açıldıktan sonra değiştirilmez (tasarım kaybolmasın).
+#     Atölye kapalıysa o ürünle açılır; açıkken başka ürüne geçer (logo yüklenmişse önce onay sorulur).
 #  2) Atölyenin iframe içinden gönderdiği ölçüm olayları (postMessage, type 'hl_atolye') GA'ya ve dataLayer'a yazılır.
 #     Yalnız https://atolye.hijyenlab.com kaynağı kabul edilir; izin kararını mevcut ölçüm gibi GTM/consent verir.
 #     Olaylar: hl_atolye_logo, hl_atolye_urun, hl_atolye_teklif (hl_adim: teklif_gorseli | talep);
 #     hl_adim 'talep' olduğunda ayrıca hl_atolye_talep gönderilir (gerçek talep, anahtar olay olarak işaretlenir).
-import re, glob, os
+import re, glob, os, json
 
 AKTIF = True
 KODLAR = ('BM12', 'BM11', 'BM13', 'BM15', 'BM21', 'BM545', 'OSHIBORI')
 
 ESKI_AC = "function ac(){if(!f||f.getAttribute('src'))return;f.setAttribute('src',f.getAttribute('data-src'));f.hidden=false;if(b)b.remove();}"
-# atölye açıldıktan sonra src değiştirilmez: yeniden yükleme müşterinin o ana kadarki tasarımını siler (atölye ekibinin uyarısı)
-YENI_AC = ("function ac(u){if(!f||f.getAttribute('src'))return;var s=f.getAttribute('data-src');if(u&&/^[A-Za-z0-9]+$/.test(u))s+='&urun='+encodeURIComponent(u);"
-           "f.setAttribute('src',s);f.hidden=false;if(b)b.remove();}")
+# Atölye kapalıysa basılan ürünle açılır. Açıkken başka ürüne basılırsa o ürünle yeniden yüklenir; müşteri atölyeye logo
+# yüklemişse (hl_atolye_logo olayı geldiyse) tasarımı silineceği için önce sayfa dilinde onay sorulur (kullanıcı kararı 09.12).
+ONAY = {'tr': 'Atölyedeki tasarımınız silinecek. Bu ürünle yeniden başlamak istiyor musunuz?',
+        'en': 'Your design in the studio will be cleared. Start again with this product?',
+        'de': 'Ihr Entwurf im Atelier wird gelöscht. Mit diesem Produkt neu beginnen?',
+        'fr': 'Votre création dans l’atelier sera effacée. Recommencer avec ce produit ?',
+        'es': 'Se borrará su diseño en el taller. ¿Empezar de nuevo con este producto?',
+        'ru': 'Ваш дизайн в студии будет удалён. Начать заново с этим товаром?',
+        'ro': 'Designul dumneavoastră din atelier va fi șters. Începeți din nou cu acest produs?',
+        'ar': 'سيتم حذف تصميمكم في الاستوديو. هل تريدون البدء من جديد بهذا المنتج؟',
+        'el': 'Το σχέδιό σας στο εργαστήριο θα διαγραφεί. Να ξεκινήσετε ξανά με αυτό το προϊόν;',
+        'bg': 'Дизайнът Ви в ателието ще бъде изтрит. Да започнете отначало с този продукт?',
+        'it': 'Il vostro progetto nel laboratorio verrà cancellato. Ricominciare con questo prodotto?'}
+YENI_AC = ("function ac(u){if(!f)return;var s=f.getAttribute('data-src');if(u&&/^[A-Za-z0-9]+$/.test(u))s+='&urun='+encodeURIComponent(u);"
+           "var o=f.getAttribute('src');if(o&&(!u||o===s))return;"
+           "if(o&&window.hl_atolye_logo_var&&!window.confirm(document.documentElement.getAttribute('data-hl-onay')||'OK?'))return;"
+           "window.hl_atolye_logo_var=0;f.setAttribute('src',s);f.hidden=false;if(b)b.remove();}")
+ARA_AC = ("function ac(u){if(!f||f.getAttribute('src'))return;var s=f.getAttribute('data-src');if(u&&/^[A-Za-z0-9]+$/.test(u))s+='&urun='+encodeURIComponent(u);"
+          "f.setAttribute('src',s);f.hidden=false;if(b)b.remove();}")
 ESKI_YENI_AC = ("function ac(u){if(!f)return;var s=f.getAttribute('data-src');if(u&&/^[A-Za-z0-9]+$/.test(u))s+='&urun='+encodeURIComponent(u);"
                 "var o=f.getAttribute('src');if(o&&(!u||o===s))return;f.setAttribute('src',s);f.hidden=false;if(b)b.remove();}")
 ESKI_TIK = "document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href=\"#hl-atolye-uygulama\"]');if(a)ac();});"
@@ -32,6 +48,7 @@ DINLE = ("<script>/* ATÖLYE ÖLÇÜM (09.12.2026): atölye iframe'inden gelen o
          "window.addEventListener('message',function(e){if(e.origin!=='https://atolye.hijyenlab.com')return;var m=e.data;"
          "if(!m||m.type!=='hl_atolye'||!IZIN[m.event])return;var p={},s=m.params||{};"
          "for(var k in s){if(ALAN[k]&&(typeof s[k]==='string'||typeof s[k]==='number'))p[k]=String(s[k]).slice(0,40);}"
+         "if(m.event==='hl_atolye_logo')window.hl_atolye_logo_var=1;"
          "yaz(m.event,p);if(m.event==='hl_atolye_teklif'&&p.hl_adim==='talep')yaz('hl_atolye_talep',p);});})();\n</script>")
 
 
@@ -39,14 +56,23 @@ def aktif():
     return AKTIF
 
 
-def isle(t):
+def isle(t, L):
     if 'hl-cerceve' not in t:
         return t
-    t = t.replace(ESKI_YENI_AC, YENI_AC).replace(ESKI_AC, YENI_AC).replace(ESKI_TIK, YENI_TIK).replace(ESKI_BAS, YENI_BAS)
+    if 'window.hl_atolye_olcum' in t and 'hl_atolye_logo_var=1' not in t:
+        # eski dinleyici: yenisiyle değiştir
+        t = re.sub(r'<script>/\* ATÖLYE ÖLÇÜM \(09\.12\.2026\).*?</script>\n?', '', t, count=1, flags=re.S)
+    t = t.replace(ESKI_YENI_AC, YENI_AC).replace(ARA_AC, YENI_AC).replace(ESKI_AC, YENI_AC).replace(ESKI_TIK, YENI_TIK).replace(ESKI_BAS, YENI_BAS)
     if 'window.hl_atolye_olcum' not in t:
         i = t.find('<div class="hl-uygulama" id="hl-atolye-uygulama">')
         if i >= 0:
             t = t[:i] + DINLE + '\n' + t[i:]
+    if "setAttribute('data-hl-onay'," not in t and L in ONAY:
+        i = t.find('<div class="hl-uygulama" id="hl-atolye-uygulama">')
+        if i >= 0:
+            j = ('<script>document.documentElement.setAttribute(\'data-hl-onay\',' + json.dumps(ONAY[L], ensure_ascii=False)
+                 + ');</script>\n')
+            t = t[:i] + j + t[i:]
     t = t.replace('hl_tekrar_siparis, hl_yazili_teklif, hl_dil_secimi */',
                   'hl_tekrar_siparis, hl_yazili_teklif, hl_dil_secimi; atölye içi: hl_atolye_logo, hl_atolye_urun, hl_atolye_teklif, hl_atolye_talep */')
     return t
@@ -63,4 +89,5 @@ def uygula(T, yaz, ekler):
             continue
         o = open(f, encoding='utf-8').read()
         if 'hl-cerceve' in o:
-            yaz(f, isle(o), o)
+            m = re.search(r'<html[^>]*\blang="([a-z]{2})', o) or re.search(r'atolye[^"]*[?&]lang=([a-z]{2})', o) or re.search(r'cok-dil/\?lang=([a-z]{2})', o)
+            yaz(f, isle(o, m.group(1) if m else 'tr'), o)
