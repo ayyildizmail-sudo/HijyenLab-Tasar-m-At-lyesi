@@ -26,6 +26,9 @@ function syncProductReview(){productReview.hidden=!(state.productReviewRequired|
 $('approveProductLayout').onclick=()=>{if(state.productAssetPending||state.productAssetFailure)return;state.productReviewRequired=false;if(approveCurrentDesign()){state.extractionApprovalRequired=false;syncProductReview();refresh();status('Yeni ürün yerleşimi onaylandı.');go(2);}else{state.productReviewRequired=true;syncProductReview();}};
 $('retryProductAsset').onclick=()=>selectProduct(globalThis.selectedProductId);
 
+// ?urun=BM21 gibi bağlantıdan gelen geçerli ürün önceden seçilir (büyük/küçük harf duyarsız); geçersizse yok sayılır.
+{const wanted=ProductCatalog.idFromQuery(globalThis.location?.search);if(wanted&&wanted!==globalThis.selectedProductId)selectProduct(wanted);}
+
 // Optional public advisor: only explicitly approved category mappings, no automatic selection.
 if (globalThis.HijyenLabProductAdvisor && globalThis.HijyenLabProductAdvisorConfig) {
   globalThis.HijyenLabProductAdvisor.mount(globalThis.HijyenLabProductAdvisorConfig, { selectProduct });
