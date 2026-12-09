@@ -110,7 +110,7 @@
      Görseller ayrıca yüklenmez (GitHub Pages'ten gelir). KVKK/gizlilik metni bu sayfanın içinde açılır. -->
 <!-- HijyenLab · Hero section (ES) (görseller: teslim paketindeki gorseller/ klasörü /wp-content/uploads/hijyenlab-site/ adresine yüklenir; küçük olanlar dosyanın içindedir) -->
 <!-- Dil önerisi şeridi: ziyaretçinin tarayıcı dili bu sayfanın dilinden farklıysa ve o dilde sayfamız varsa, üstte engellemeyen bir öneri gösterir (otomatik yönlendirme YOK). Seçim tarayıcıda hatırlanır. Adresler data-diller içinde. -->
-<div class="hl-dil" hidden data-diller='{"tr":"/","en":"/en/","de":"/de/","fr":"/fr/","es":"/es/","ru":"/ru/","ro":"/ro/","ar":"/ar/","el":"/el/","bg":"/bg/","it":"/it/"}'><span class="hl-dil-m"></span><a class="hl-dil-a" href="/"></a><button type="button" class="hl-dil-x">&#10005;</button></div>
+<style id="hl-atla-css">.hl-atla{position:absolute;left:0;top:0;transform:translateY(-120%);z-index:100000;background:#0f2a9e;color:#fff!important;padding:12px 18px;border-radius:0 0 12px 0;font:600 16px/1.2 Blinker,Commissioner,Helvetica,Arial,sans-serif;text-decoration:none}.hl-atla:focus{transform:none;outline:3px solid #c9f0ff;outline-offset:-3px}#hl-icerik:focus{outline:none}</style><a class="hl-atla" href="#hl-icerik">Saltar al contenido</a><span id="hl-icerik" tabindex="-1"></span><script>/* D3 içeriğe atla: bağlantı sayfanın en başına alınır; tema main bölgesi vermiyorsa içerik kabı main olur */(function(){var a=document.querySelector('a.hl-atla'),h=document.getElementById('hl-icerik');if(!a||!h)return;if(document.body&&document.body.firstElementChild!==a)document.body.insertBefore(a,document.body.firstChild);var p=h.parentElement;if(!document.querySelector('main,[role=main]')&&p&&p!==document.body)p.setAttribute('role','main');})();</script><div class="hl-dil" hidden data-diller='{"tr":"/","en":"/en/","de":"/de/","fr":"/fr/","es":"/es/","ru":"/ru/","ro":"/ro/","ar":"/ar/","el":"/el/","bg":"/bg/","it":"/it/"}'><span class="hl-dil-m"></span><a class="hl-dil-a" href="/"></a><button type="button" class="hl-dil-x">&#10005;</button></div>
 <style>
 .hl-dil{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 14px;background:#f4f8ff;color:#0b2286;font:500 15.5px/1.35 Blinker,Helvetica,Arial,sans-serif;padding:9px 48px 9px 16px;position:relative;text-align:center}
 .hl-dil[hidden]{display:none!important}
@@ -129,7 +129,7 @@ if(s)return;
 var su=(document.documentElement.lang||'tr').slice(0,2).toLowerCase();
 var L=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language||''];
 var o=null;for(var i=0;i<L.length;i++){var c=String(L[i]).slice(0,2).toLowerCase();if(U[c]&&M[c]){o=c;break;}}
-if(!o||o===su)return;
+for(var j=0;j<L.length;j++){if(String(L[j]).slice(0,2).toLowerCase()===su)return;}if(!o||o===su)return;
 function kaydet(v){try{localStorage.setItem(k,v);}catch(e){}}
 b.querySelector('.hl-dil-m').textContent=M[o][0];
 var a=b.querySelector('.hl-dil-a');a.textContent=M[o][1];a.href=U[o];a.setAttribute('hreflang',o);a.setAttribute('lang',o);
@@ -137,7 +137,7 @@ var x=b.querySelector('.hl-dil-x');x.setAttribute('aria-label',M[o][2]);x.title=
 b.setAttribute('lang',o);b.setAttribute('dir',o==='ar'?'rtl':'ltr');
 a.addEventListener('click',function(){kaydet(o);});
 x.addEventListener('click',function(){kaydet(su);b.hidden=true;});
-b.hidden=false;})();
+function cs(){try{return !!localStorage.getItem('hl-cerez');}catch(e){return true;}}function goster(){b.hidden=false;}function bekle(){if(!document.querySelector('.hl-cerez')||cs()){goster();return;}document.addEventListener('click',function z(e){var q=e.target.closest&&e.target.closest('.hl-c-kabul,.hl-c-red,.hl-c-kaydet');if(q){document.removeEventListener('click',z);setTimeout(function(){if(cs())goster();},250);}});}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bekle);else bekle();})();
 </script>
 <style id="hl-ilk-ekran">/* Masaüstünde ana düğme ilk ekranda; çerez kutusu düğmeleri örtmez (05.12) */
 @media(min-width:961px) and (max-height:940px){
@@ -251,7 +251,7 @@ b.hidden=false;})();
   <div class="hl-sol">
     <div class="hl-ust">Toallas calientes y frías, toallitas, oshibori</div>
     <h1>La elección de los mejores<br>hoteles y restaurantes<span class="hl-h1-alt">Toallas húmedas en rollo con su logotipo</span></h1>
-    <p class="hl-alt">Soluciones sanas e higiénicas. El fabricante de toallas y toallitas húmedas personalizadas con logo elegido por los principales hoteles e instituciones de Turquía.</p>
+    <p class="hl-alt">Soluciones sanas e higiénicas. El fabricante de toallas y toallitas húmedas personalizadas con logo elegido por hoteles y restaurantes, con producción en nuestras propias instalaciones.</p>
     <div class="hl-liste" role="tablist" aria-label="Sectores"><button type="button" role="tab" data-s="0"><i></i><span>Para hoteles</span></button><button type="button" role="tab" data-s="1"><i></i><span>Para cafeterías y restaurantes</span></button><button type="button" role="tab" data-s="2"><i></i><span>Para instituciones públicas</span></button><button type="button" role="tab" data-s="3"><i></i><span>Para empresas</span></button></div>
     <div class="hl-ilt">
       <a class="wa" href="https://wa.me/905425699869?text=Hola%2C%20quisiera%20recibir%20informaci%C3%B3n." target="_blank" rel="noopener"><span class="hl-i"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2a8.2 8.2 0 01-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.2-.4.2-.4.7-1.3a.4.4 0 000-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2 5.2 5.2 0 001.1 2.8 11.9 11.9 0 004.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 001.8-1.3 2.3 2.3 0 00.2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg></span><span><small>Escríbanos</small>WhatsApp</span></a>
@@ -264,7 +264,7 @@ b.hidden=false;})();
   <div class="hl-sag">
     <button type="button" class="hl-dur" aria-pressed="false" aria-label="Pausar la presentación"><span class="hl-dur-i" aria-hidden="true"></span></button>
     <div class="hl-cerceve"><img class="hl-f on" data-s="0" src="/wp-content/uploads/hijyenlab-site/es-otel-logolu-islak-havlu-800.webp" srcset="/wp-content/uploads/hijyenlab-site/es-otel-logolu-islak-havlu-800.webp 800w, /wp-content/uploads/hijyenlab-site/es-otel-logolu-islak-havlu-1200.webp 1200w" sizes="(max-width:960px) 100vw, 60vw" alt="Toallita húmeda con logo ofrecida a un huésped de hotel" width="1440" height="810" fetchpriority="high"><img class="hl-f" data-s="1" data-src="/wp-content/uploads/hijyenlab-site/restoran-logolu-islak-mendil-1200.webp" data-srcset="/wp-content/uploads/hijyenlab-site/restoran-logolu-islak-mendil-800.webp 800w, /wp-content/uploads/hijyenlab-site/restoran-logolu-islak-mendil-1200.webp 1200w" sizes="(max-width:960px) 100vw, 60vw" alt="Toallita con logo en una mesa de restaurante" width="1440" height="810"><img class="hl-f" data-s="2" data-src="/wp-content/uploads/hijyenlab-site/resmi-kurum-logolu-islak-havlu-1200.webp" data-srcset="/wp-content/uploads/hijyenlab-site/resmi-kurum-logolu-islak-havlu-800.webp 800w, /wp-content/uploads/hijyenlab-site/resmi-kurum-logolu-islak-havlu-1200.webp 1200w" sizes="(max-width:960px) 100vw, 60vw" alt="Toallita húmeda con logo en una institución pública" width="1440" height="810"><img class="hl-f" data-s="3" data-src="/wp-content/uploads/hijyenlab-site/sirket-logolu-islak-mendil-1200.webp" data-srcset="/wp-content/uploads/hijyenlab-site/sirket-logolu-islak-mendil-800.webp 800w, /wp-content/uploads/hijyenlab-site/sirket-logolu-islak-mendil-1200.webp 1200w" sizes="(max-width:960px) 100vw, 60vw" alt="Toallita con logo en una oficina de empresa" width="1440" height="810"><div class="hl-etk" aria-hidden="true"><span data-s="0">Para hoteles</span><span data-s="1">Para cafeterías y restaurantes</span><span data-s="2">Para instituciones públicas</span><span data-s="3">Para empresas</span></div></div>
-    <div class="hl-pk" aria-hidden="true"><div class="hl-grup" data-s="0"><img src="/wp-content/uploads/hijyenlab-site/logolu-islak-havlu-paketi-sheraton.webp" alt="Sobre de toallita húmeda personalizada con logo" width="420" height="154" loading="eager" decoding="async"><img src="/wp-content/uploads/hijyenlab-site/logolu-islak-havlu-paketi-swiss.webp" alt="Sobre de toallita húmeda personalizada con logo" width="420" height="154" loading="eager" decoding="async"><img src="/wp-content/uploads/hijyenlab-site/es-logolu-islak-havlu-paketi-hilton.webp" alt="Sobre de toallita húmeda personalizada con logo" width="420" height="154" loading="eager" decoding="async"><img src="/wp-content/uploads/hijyenlab-site/logolu-islak-havlu-paketi-moven.webp" alt="Sobre de toallita húmeda personalizada con logo" width="420" height="154" loading="eager" decoding="async"></div><div class="hl-grup" data-s="1"><img src="/wp-content/uploads/hijyenlab-site/logolu-islak-havlu-paketi-lacivert.webp" alt="Sobre de toallita húmeda personalizada con logo" width="420" height="154" loading="lazy" decoding="async"><img src="/wp-content/uploads/hijyenlab-site/logolu-islak-havlu-paketi-divan.webp" alt="Sobre de toallita húmeda personalizada con logo" width="420" height="154" loading="lazy" decoding="async"><img src="/wp-content/uploads/hijyenlab-site/logolu-islak-havlu-paketi-sahan.webp" alt="Sobre de toallita húmeda personalizada con logo" width="420" height="154" loading="lazy" decoding="async"><img src="/wp-content/uploads/hijyenlab-site/logolu-islak-havlu-paketi-garson.webp" alt="Sobre de toallita húmeda personalizada con logo" width="420" height="154" loading="lazy" decoding="async"></div><div class="hl-grup" data-s="2"><img src="/wp-content/uploads/hijyenlab-site/es-logolu-islak-havlu-paketi-ep.webp" alt="Sobre de toallita húmeda personalizada con logo" width="420" height="154" loading="lazy" decoding="async"><img src="/wp-content/uploads/hijyenlab-site/es-logolu-islak-havlu-paketi-ibb.webp" alt="Sobre de toallita húmeda personalizada con logo" width="420" height="154" loading="lazy" decoding="async"><img src="/wp-content/uploads/hijyenlab-site/es-logolu-islak-havlu-paketi-valilik.webp" alt="Sobre de toallita húmeda personalizada con logo" width="420" height="154" loading="lazy" decoding="async"><img src="/wp-content/uploads/hijyenlab-site/logolu-islak-havlu-paketi-botas.webp" alt="Sobre de toallita húmeda personalizada con logo" width="420" height="154" loading="lazy" decoding="async"></div><div class="hl-grup" data-s="3"><img src="/wp-content/uploads/hijyenlab-site/logolu-islak-havlu-paketi-vestel.webp" alt="Sobre de toallita húmeda personalizada con logo" width="420" height="154" loading="lazy" decoding="async"><img src="/wp-content/uploads/hijyenlab-site/logolu-islak-havlu-paketi-tubitak.webp" alt="Sobre de toallita húmeda personalizada con logo" width="420" height="154" loading="lazy" decoding="async"><img src="/wp-content/uploads/hijyenlab-site/logolu-islak-havlu-paketi-total.webp" alt="Sobre de toallita húmeda personalizada con logo" width="420" height="154" loading="lazy" decoding="async"><img src="/wp-content/uploads/hijyenlab-site/logolu-islak-havlu-paketi-akbank.webp" alt="Sobre de toallita húmeda personalizada con logo" width="420" height="154" loading="lazy" decoding="async"></div></div>
+    <div class="hl-pk" aria-hidden="true"><div class="hl-grup" data-s="0"><img src="/wp-content/uploads/hijyenlab-site/logolu-islak-havlu-paketi-sheraton.webp" alt="Sobre de toallita húmeda personalizada con logo – Sheraton" width="420" height="154" loading="eager" decoding="async"><img src="/wp-content/uploads/hijyenlab-site/logolu-islak-havlu-paketi-swiss.webp" alt="Sobre de toallita húmeda personalizada con logo – Swissôtel" width="420" height="154" loading="eager" decoding="async"><img src="/wp-content/uploads/hijyenlab-site/es-logolu-islak-havlu-paketi-hilton.webp" alt="Sobre de toallita húmeda personalizada con logo – Hilton" width="420" height="154" loading="eager" decoding="async"><img src="/wp-content/uploads/hijyenlab-site/logolu-islak-havlu-paketi-moven.webp" alt="Sobre de toallita húmeda personalizada con logo – Mövenpick" width="420" height="154" loading="eager" decoding="async"></div><div class="hl-grup" data-s="1"><img src="/wp-content/uploads/hijyenlab-site/logolu-islak-havlu-paketi-lacivert.webp" alt="Sobre de toallita húmeda personalizada con logo – Lacivert" width="420" height="154" loading="lazy" decoding="async"><img src="/wp-content/uploads/hijyenlab-site/logolu-islak-havlu-paketi-divan.webp" alt="Sobre de toallita húmeda personalizada con logo – Divan" width="420" height="154" loading="lazy" decoding="async"><img src="/wp-content/uploads/hijyenlab-site/logolu-islak-havlu-paketi-sahan.webp" alt="Sobre de toallita húmeda personalizada con logo – Sahan" width="420" height="154" loading="lazy" decoding="async"><img src="/wp-content/uploads/hijyenlab-site/logolu-islak-havlu-paketi-garson.webp" alt="Sobre de toallita húmeda personalizada con logo – Garson Şükrü" width="420" height="154" loading="lazy" decoding="async"></div><div class="hl-grup" data-s="2"><img src="/wp-content/uploads/hijyenlab-site/es-logolu-islak-havlu-paketi-ep.webp" alt="Sobre de toallita húmeda personalizada con logo – Parlamento Europeo" width="420" height="154" loading="lazy" decoding="async"><img src="/wp-content/uploads/hijyenlab-site/es-logolu-islak-havlu-paketi-ibb.webp" alt="Sobre de toallita húmeda personalizada con logo – Ayuntamiento Metropolitano de Estambul" width="420" height="154" loading="lazy" decoding="async"><img src="/wp-content/uploads/hijyenlab-site/es-logolu-islak-havlu-paketi-valilik.webp" alt="Sobre de toallita húmeda personalizada con logo – Gobernación de Estambul" width="420" height="154" loading="lazy" decoding="async"><img src="/wp-content/uploads/hijyenlab-site/logolu-islak-havlu-paketi-botas.webp" alt="Sobre de toallita húmeda personalizada con logo – BOTAŞ" width="420" height="154" loading="lazy" decoding="async"></div><div class="hl-grup" data-s="3"><img src="/wp-content/uploads/hijyenlab-site/logolu-islak-havlu-paketi-vestel.webp" alt="Sobre de toallita húmeda personalizada con logo – Vestel" width="420" height="154" loading="lazy" decoding="async"><img src="/wp-content/uploads/hijyenlab-site/logolu-islak-havlu-paketi-tubitak.webp" alt="Sobre de toallita húmeda personalizada con logo" width="420" height="154" loading="lazy" decoding="async"><img src="/wp-content/uploads/hijyenlab-site/logolu-islak-havlu-paketi-total.webp" alt="Sobre de toallita húmeda personalizada con logo – TotalEnergies" width="420" height="154" loading="lazy" decoding="async"><img src="/wp-content/uploads/hijyenlab-site/logolu-islak-havlu-paketi-akbank.webp" alt="Sobre de toallita húmeda personalizada con logo – Akbank" width="420" height="154" loading="lazy" decoding="async"></div></div>
   </div>
 </div>
 <nav class="hl-kisa" aria-label="Ir a la sección"><a href="#product">Productos</a><a href="#hl-atolye-uygulama">Pedir presupuesto</a><a href="#ucretsiz-numune">Muestras</a><a href="#baskisiz">Sin impresión</a><a href="#contact">Contacto</a></nav>
@@ -506,63 +506,63 @@ if(a.classList.contains('hl-baslat')||h.indexOf('#hl-atolye-uygulama')>-1||h.ind
 
   <div class="hl-izgara hl-kisa">
     <article class="hl-kart hl-genis">
-      <div class="hl-gorsel"><span class="hl-rozet" aria-label="El más solicitado: 25×30 cm"><span>El más<br>solicitado<b>25×30</b></span></span><img src="/wp-content/uploads/hijyenlab-site/es-logolu-rulo-islak-havlu-25x30.webp" alt="Paquete de toalla húmeda en rollo con logotipo, 25×30 cm: envase blanco y envase de color, uno junto a otro" loading="lazy" width="924" height="380"></div>
+      <div class="hl-gorsel"><span class="hl-rozet" aria-label="El más solicitado: 25×30 cm"><span>El más<br>solicitado<b>25×30</b></span></span><img src="/wp-content/uploads/hijyenlab-site/es-logolu-rulo-islak-havlu-25x30.webp" srcset="/wp-content/uploads/hijyenlab-site/es-logolu-rulo-islak-havlu-25x30-480.webp 480w, /wp-content/uploads/hijyenlab-site/es-logolu-rulo-islak-havlu-25x30.webp 800w" sizes="(max-width:600px) 88vw, (max-width:960px) 44vw, 360px" alt="Paquete de toalla húmeda en rollo con logotipo, 25×30 cm: envase blanco y envase de color, uno junto a otro" loading="lazy" width="924" height="380"></div>
       <div class="hl-govde">
         <span class="hl-etiket">60 g/m² · tejido no tejido (nonwoven)</span>
         <h3>Toalla húmeda en rollo</h3>
         <p>Un tejido resistente que no se rompe ni suelta pelusa, refresca las manos de sus clientes y deja su logotipo sobre la mesa.</p>
         <p class="hl-olcu">Medidas: 25×25 · <b>25×30</b> · 30×30 · 30×35 cm</p>
         <p class="hl-adet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5l9-4 9 4v9l-9 4-9-4z"/><path d="M3 7.5l9 4 9-4M12 11.5v9"/></svg>Mín. 1 palé (36 cajas) · 400 por caja · 14.400 por palé</p>
-      <a class="hl-detay" data-hl-urun="rulo" href="/es/toallas-humedas-rollo/">Página del producto →</a>
+      <a class="hl-detay" data-hl-urun="rulo" href="/es/toallas-humedas-rollo/" aria-label="Página del producto – Toalla húmeda en rollo">Página del producto →</a>
         <a class="hl-kart-buton" href="#hl-atolye-uygulama" data-urun="BM12">Pedir presupuesto de este producto</a>
       </div>
     </article>
 
     <article class="hl-kart">
-      <div class="hl-gorsel"><img src="/wp-content/uploads/hijyenlab-site/es-logolu-katli-islak-havlu-20x25.webp" alt="Paquete de toalla húmeda plegada con logotipo, 20×25 cm: envase blanco y envase de color, uno junto a otro" loading="lazy" width="924" height="380"></div>
+      <div class="hl-gorsel"><img src="/wp-content/uploads/hijyenlab-site/es-logolu-katli-islak-havlu-20x25.webp" srcset="/wp-content/uploads/hijyenlab-site/es-logolu-katli-islak-havlu-20x25-480.webp 480w, /wp-content/uploads/hijyenlab-site/es-logolu-katli-islak-havlu-20x25.webp 800w" sizes="(max-width:600px) 88vw, (max-width:960px) 44vw, 360px" alt="Paquete de toalla húmeda plegada con logotipo, 20×25 cm: envase blanco y envase de color, uno junto a otro" loading="lazy" width="924" height="380"></div>
       <div class="hl-govde">
         <span class="hl-etiket">60 g/m² · tejido no tejido (nonwoven)</span>
         <h3>Toalla húmeda plegada</h3>
         <p class="hl-olcu">Medida: <b>20×25 cm</b></p>
         <p>Una toalla plegada de 20×25 cm, del mismo tejido que la toalla en rollo, en un práctico paquete de 14 cm.</p>
         <p class="hl-adet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5l9-4 9 4v9l-9 4-9-4z"/><path d="M3 7.5l9 4 9-4M12 11.5v9"/></svg>Mín. 1 palé (36 cajas) · 625 por caja · 22.500 por palé</p>
-      <a class="hl-detay" data-hl-urun="katli" href="/es/toallas-humedas-plegadas/">Página del producto →</a>
+      <a class="hl-detay" data-hl-urun="katli" href="/es/toallas-humedas-plegadas/" aria-label="Página del producto – Toalla húmeda plegada">Página del producto →</a>
         <a class="hl-kart-buton" href="#hl-atolye-uygulama" data-urun="BM545">Pedir presupuesto de este producto</a>
       </div>
     </article>
 
     <article class="hl-kart">
-      <div class="hl-gorsel"><img src="/wp-content/uploads/hijyenlab-site/es-logolu-islak-mendil-7x12.webp" alt="Paquete de toallita húmeda con logotipo, 7×12 cm: paquete blanco y paquete de color, uno junto a otro" loading="lazy" width="924" height="380"></div>
+      <div class="hl-gorsel"><img src="/wp-content/uploads/hijyenlab-site/es-logolu-islak-mendil-7x12.webp" srcset="/wp-content/uploads/hijyenlab-site/es-logolu-islak-mendil-7x12-480.webp 480w, /wp-content/uploads/hijyenlab-site/es-logolu-islak-mendil-7x12.webp 800w" sizes="(max-width:600px) 88vw, (max-width:960px) 44vw, 360px" alt="Paquete de toallita húmeda con logotipo, 7×12 cm: paquete blanco y paquete de color, uno junto a otro" loading="lazy" width="924" height="380"></div>
       <div class="hl-govde">
         <span class="hl-etiket">50 g/m² · tejido no tejido (nonwoven)</span>
         <h3>Toallita húmeda</h3>
         <p class="hl-olcu">Paquete: <b>7×12 cm</b> · 16×18 cm desplegada</p>
         <p>Su paquete de bolsillo lleva su marca hasta el cliente; también muy solicitado como artículo promocional.</p>
         <p class="hl-adet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5l9-4 9 4v9l-9 4-9-4z"/><path d="M3 7.5l9 4 9-4M12 11.5v9"/></svg>Mín. 1 palé (36 cajas) · 1.000 por caja · 36.000 por palé</p>
-      <a class="hl-detay" data-hl-urun="mendil" href="/es/toallitas-humedas-personalizadas/">Página del producto →</a>
+      <a class="hl-detay" data-hl-urun="mendil" href="/es/toallitas-humedas-personalizadas/" aria-label="Página del producto – Toallita húmeda">Página del producto →</a>
         <a class="hl-kart-buton" href="#hl-atolye-uygulama" data-urun="BM21">Pedir presupuesto de este producto</a>
       </div>
     </article>
 
 <article class="hl-kart">
-        <div class="hl-gorsel"><img src="/wp-content/uploads/hijyenlab-site/es-logolu-oshibori-pamuklu-islak-havlu.webp" alt="Toalla caliente Oshibori con logotipo: paquete blanco y paquete de color, con la toalla de algodón enrollada debajo" loading="lazy" width="900" height="460"></div>
+        <div class="hl-gorsel"><img src="/wp-content/uploads/hijyenlab-site/es-logolu-oshibori-pamuklu-islak-havlu.webp" srcset="/wp-content/uploads/hijyenlab-site/es-logolu-oshibori-pamuklu-islak-havlu-480.webp 480w, /wp-content/uploads/hijyenlab-site/es-logolu-oshibori-pamuklu-islak-havlu.webp 800w" sizes="(max-width:600px) 88vw, (max-width:960px) 44vw, 360px" alt="Toalla caliente Oshibori con logotipo: paquete blanco y paquete de color, con la toalla de algodón enrollada debajo" loading="lazy" width="900" height="460"></div>
         <div class="hl-govde">
           <span class="hl-etiket">100% algodón · 15 g por unidad</span>
           <h3>Oshibori</h3>
           <p class="hl-olcu">Medida: <b>22,5×24,5 cm</b></p>
           <p>100% algodón con auténtica textura de rizo, para una bienvenida realmente especial.</p>
           <p class="hl-adet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5l9-4 9 4v9l-9 4-9-4z"/><path d="M3 7.5l9 4 9-4M12 11.5v9"/></svg>Mín. 1 palé (36 cajas) · 250 por caja · 9.000 por palé</p>
-        <a class="hl-detay" href="/es/oshibori/">Página del producto →</a>
+        <a class="hl-detay" href="/es/oshibori/" aria-label="Página del producto – Oshibori">Página del producto →</a>
         <a class="hl-kart-buton" href="#hl-atolye-uygulama" data-urun="OSHIBORI">Pedir presupuesto de este producto</a>
         </div>
       </article>
       <article class="hl-kart" id="hl-isitici">
-        <div class="hl-gorsel"><img src="/wp-content/uploads/hijyenlab-site/es-islak-havlu-isiticisi-bm41.webp" alt="Calentador de toallas húmedas BM41, con un paquete de Oshibori HijyenLab a escala real delante" loading="lazy" width="924" height="665"></div>
+        <div class="hl-gorsel"><img src="/wp-content/uploads/hijyenlab-site/es-islak-havlu-isiticisi-bm41.webp" srcset="/wp-content/uploads/hijyenlab-site/es-islak-havlu-isiticisi-bm41-480.webp 480w, /wp-content/uploads/hijyenlab-site/es-islak-havlu-isiticisi-bm41.webp 800w" sizes="(max-width:600px) 88vw, (max-width:960px) 44vw, 360px" alt="Calentador de toallas húmedas BM41, con un paquete de Oshibori HijyenLab a escala real delante" loading="lazy" width="924" height="665"></div>
         <div class="hl-govde">
           <span class="hl-etiket">Calentador · se vende por separado</span>
           <h3>Calentador de toallas BM41</h3>
           <p>Mantiene las toallas húmedas calientes a 70–80 °C con termostato.</p>
-          <a class="hl-detay" href="/es/calentador-toallas-humedas/">Página del producto →</a>
+          <a class="hl-detay" href="/es/calentador-toallas-humedas/" aria-label="Página del producto – Calentador de toallas BM41">Página del producto →</a>
           <a class="hl-kart-buton hl-ikincil" href="https://wa.me/905425699869?text=Hola%2C%20quisiera%20informaci%C3%B3n%20sobre%20el%20calentador%20de%20toallas%20BM41." target="_blank" rel="noopener">Consultar por el calentador</a>
         </div>
       </article>
@@ -582,8 +582,8 @@ if(a.classList.contains('hl-baslat')||h.indexOf('#hl-atolye-uygulama')>-1||h.ind
 </div>
 <div class="altsira"><div class="ifra"><span class="muhur"><img src="/wp-content/uploads/hijyenlab-site/urunler-ifra-logo.webp" alt="Logotipo de IFRA" width="240" height="240" loading="lazy" decoding="async"></span><p><b>Nuestras fragancias cumplen las normas IFRA.</b> IFRA (Asociación Internacional de Fragancias) establece normas de seguridad de alcance mundial para los ingredientes de las fragancias. Bajo pedido, también es posible una versión con agua de colonia.</p></div><div class="oz"><span class="p">+</span><span><b>¿Tiene su propia fragancia?</b> Creamos una fragancia exclusiva para su marca, en todos los productos, a partir de 2 palés (oshibori: 1 palé).</span></div></div>
 </div>
-  <div class="hl-osk"><h3 class="hl-osk-b">¿Para quién es el oshibori?</h3>
-    <div class="hl-osk-kl" tabindex="0">
+  <div class="hl-osk"><h3 class="hl-osk-b" id="hl-osk-b">¿Para quién es el oshibori?</h3>
+    <div class="hl-osk-kl" tabindex="0" role="region" aria-labelledby="hl-osk-b">
     <div class="k"><img src="/wp-content/uploads/hijyenlab-site/oshibori-restoran.webp" alt="Mesa puesta en un restaurante" width="640" height="480" loading="lazy" decoding="async"><b>Restaurantes</b><span>Antes y después de la comida</span></div>
     <div class="k"><img src="/wp-content/uploads/hijyenlab-site/oshibori-otel.webp" alt="Vestíbulo de hotel" width="640" height="480" loading="lazy" decoding="async"><b>Hoteles</b><span>En la bienvenida, el vestíbulo y junto a la piscina</span></div>
     <div class="k"><img src="/wp-content/uploads/hijyenlab-site/oshibori-yat-tekne.webp" alt="Velero en el mar" width="640" height="480" loading="lazy" decoding="async"><b>Yates y barcos</b><span>Caliente o frío en cubierta</span></div>
@@ -1119,7 +1119,7 @@ d.addEventListener('click',function(){var h=(y||k).getBoundingClientRect().top+w
     </div>
     <p class="hl-giris">Si no necesita un logotipo impreso, enviamos todos nuestros productos en envase blanco neutro, por palés, listos en solo 5 días.</p>
   </div>
-  <ul class="hl-raf" tabindex="0">
+  <ul class="hl-raf" tabindex="0" aria-labelledby="hl-bz-baslik">
     <li><div class="hl-p"><img src="/wp-content/uploads/hijyenlab-site/baskisiz-rulo-islak-havlu.webp" alt="Paquete de toalla húmeda en rollo sin impresión" width="580" height="306" loading="lazy" style="width:92%"></div><div class="hl-yazi"><b>Toalla húmeda en rollo</b><small>25×30 · 30×30 · 30×35 cm</small><span class="hl-koli"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 7.5l9-4 9 4v9l-9 4-9-4z"/><path d="M3 7.5l9 4 9-4M12 11.5v9"/></svg>Caja: 400 uds.</span></div></li>
     <li><div class="hl-p"><img src="data:image/webp;base64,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" alt="Paquete de toalla húmeda en rollo 25×25 sin impresión" width="580" height="240" loading="lazy" style="width:92%"></div><div class="hl-yazi"><b>Toalla húmeda en rollo</b><small>25×25 cm</small><span class="hl-koli"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 7.5l9-4 9 4v9l-9 4-9-4z"/><path d="M3 7.5l9 4 9-4M12 11.5v9"/></svg>Caja: 500 uds.</span></div></li>
     <li><div class="hl-p"><img src="data:image/webp;base64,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" alt="Paquete de toalla húmeda plegada sin impresión" width="484" height="329" loading="lazy" style="width:77%"></div><div class="hl-yazi"><b>Toalla húmeda plegada</b><small>20×25 cm</small><span class="hl-koli"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 7.5l9-4 9 4v9l-9 4-9-4z"/><path d="M3 7.5l9 4 9-4M12 11.5v9"/></svg>Caja: 625 uds.</span></div></li>
@@ -1270,20 +1270,20 @@ d.addEventListener('click',function(){var h=(y||k).getBoundingClientRect().top+w
   <p class="hl-tekrar">¿Ya es cliente nuestro? <a href="https://wa.me/905425699869?text=Hola%2C%20ya%20les%20hemos%20hecho%20pedidos%20y%20queremos%20repetir%20con%20el%20mismo%20dise%C3%B1o.%20Empresa%3A%20" target="_blank" rel="noopener">Escríbanos por WhatsApp para repetir su pedido →</a></p>
   <p class="hl-tekrar hl-kurumsal">¿Necesita una oferta formal? <a href="https://wa.me/905425699869?text=Hola%2C%20quisiera%20un%20presupuesto%20por%20escrito.%20Empresa%3A%20%20%7C%20Pa%C3%ADs%3A%20" target="_blank" rel="noopener">Solicite un presupuesto por escrito en WhatsApp →</a></p>
   <p class="hl-sosyal"><span>Síganos</span><a class="ig" href="https://www.instagram.com/hijyenlab/" target="_blank" rel="noopener" aria-label="HijyenLab en Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3" fill="currentColor"/></svg><b>@hijyenlab</b></a><a class="x" href="https://x.com/hijyenlab" target="_blank" rel="noopener" aria-label="HijyenLab en X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.8 3h3.1l-6.8 7.8L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg><b>@hijyenlab</b></a></p>
-  <div class="hl-alt2"><div><h3>O rellene el formulario</h3><p>Déjenos sus datos y le llamaremos.</p><div class="hl-kanal"><span class="hl-i"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span><small>Dirección</small><b>Esentepe Mah. Talatpaşa Cad. No:5/6, Şişli, Estambul, Turquía</b></span></div></div><div class="hl-form-yeri">
+  <div class="hl-alt2"><div><h3>O rellene el formulario</h3><p>Déjenos sus datos y le responderemos por WhatsApp o por teléfono.</p><div class="hl-kanal"><span class="hl-i"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span><small>Dirección</small><b>Esentepe Mah. Talatpaşa Cad. No:5/6, Şişli, Estambul, Turquía</b></span></div></div><div class="hl-form-yeri">
       <div class="hl-form-yeri">
       <!-- Form: gönderilince ziyaretçinin WhatsApp'ı dolu mesajla açılır (sunucu/eklenti gerekmez). -->
       <form class="hl-form" novalidate>
-        <div class="hl-iki"><label>Nombre y apellidos *<input type="text" autocomplete="name" required></label><label>Teléfono *<input type="tel" autocomplete="tel" required></label></div>
+        <div class="hl-iki"><label>Nombre y apellidos *<input type="text" autocomplete="name" required></label><label>Teléfono *<input type="tel" autocomplete="tel" required placeholder="+34 6xx xxx xxx" inputmode="tel"></label></div>
         <details class="hl-daha"><summary>Añadir más información (opcional)</summary><div class="hl-iki"><label>Nombre del negocio<input type="text" autocomplete="organization"></label><label>Correo electrónico<input type="email" autocomplete="email"></label></div><label>Su mensaje<textarea rows="3"></textarea></label></details>
         <label class="hl-onay"><input type="checkbox" required> <span>He leído el <a href="#gizlilik" data-hl-gizlilik>aviso de privacidad</a>. *</span></label>
-        <input type="text" name="hl-web" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;inset-inline-start:0;top:0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);opacity:0;pointer-events:none"><button type="submit">Enviar</button>
+        <input type="text" name="hl-web" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;inset-inline-start:0;top:0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);opacity:0;pointer-events:none"><button type="submit">Enviar por WhatsApp</button>
         <span class="hl-wa-bas" hidden>Hola, ¿podrían llamarme?</span>
         <p class="hl-form-not" role="status" hidden>Se está abriendo WhatsApp; solo tiene que enviar el mensaje.</p>
       </form>
       <script>
       /* İletişim formu → WhatsApp: alan adları görünen etiketlerden alınır (her dilde çalışır) */
-      (function(){var f=document.currentScript&&document.currentScript.previousElementSibling;if(!f||!f.classList.contains('hl-form'))f=document.querySelector('.hl-il .hl-form');if(!f)return;var t0=Date.now();
+      (function(){var f=document.currentScript&&document.currentScript.previousElementSibling;if(!f||!f.classList.contains('hl-form'))f=document.querySelector('.hl-il .hl-form');if(!f)return;var t0=Date.now();/* D15 form uyarıları sayfa dilinde */var hlUyari=["Rellene este campo.", "Confirme que ha leído el aviso de privacidad.", "Introduzca una dirección de correo electrónico válida."];f.querySelectorAll('input[required],textarea[required],input[type=email]').forEach(function(el){el.addEventListener('invalid',function(){el.setCustomValidity(el.type==='checkbox'?hlUyari[1]:(el.validity.valueMissing?hlUyari[0]:(el.type==='email'?hlUyari[2]:'')));});['input','change'].forEach(function(ev){el.addEventListener(ev,function(){el.setCustomValidity('');});});});
       function ad(el){var l=el.closest('label');if(!l)return '';for(var i=0;i<l.childNodes.length;i++){var n=l.childNodes[i];if(n.nodeType===3&&n.textContent.trim())return n.textContent.replace('*','').trim();}return '';}
       f.addEventListener('submit',function(e){e.preventDefault();if(!f.reportValidity())return;var sat=[f.querySelector('.hl-wa-bas').textContent.trim()];
       f.querySelectorAll('input[type=text],input[type=tel],input[type=email],select,textarea').forEach(function(el){var v=el.value.trim();if(el.name==='hl-web')return;if(el.tagName==='SELECT'&&el.selectedIndex===0)v='';if(v)sat.push((el.tagName==='TEXTAREA'?ad(el)||'':ad(el))+': '+v);});
@@ -1309,7 +1309,7 @@ d.addEventListener('click',function(){var h=(y||k).getBoundingClientRect().top+w
 .hl-kvkk .cip{display:inline-block;background:#c9f0ff;color:#0b2286;font-weight:700;font-size:14px;border-radius:999px;padding:4px 12px}
 .hl-kvkk h1{font-size:36px;line-height:1.15;color:var(--lac);margin:12px 0 8px;font-weight:700}
 .hl-kvkk .tarih{font-size:15px;color:var(--gri);margin:0}
-.hl-kvkk h2{font-size:22px;line-height:1.25;color:var(--koyu);margin:34px 0 10px;font-weight:700}
+.hl-kvkk h2,.hl-kvkk h3{font-size:22px;line-height:1.25;color:var(--koyu);margin:34px 0 10px;font-weight:700}
 .hl-kvkk p{margin:0 0 12px}
 .hl-kvkk ul{margin:0 0 14px;padding-left:22px}
 .hl-kvkk li{margin:0 0 6px}
@@ -1321,7 +1321,7 @@ d.addEventListener('click',function(){var h=(y||k).getBoundingClientRect().top+w
 .hl-kvkk th,.hl-kvkk td{text-align:left;vertical-align:top;border-bottom:1px solid var(--cizgi);padding:10px 12px 10px 0}
 .hl-kvkk th{color:var(--koyu);font-weight:700;width:34%}
 .hl-kvkk .geri{display:inline-block;margin-top:28px;text-decoration:none}
-@media(max-width:560px){.hl-kvkk{padding:32px 16px 48px;font-size:16px}.hl-kvkk h1{font-size:28px}.hl-kvkk h2{font-size:19px;margin-top:28px}.hl-kvkk table,.hl-kvkk tbody,.hl-kvkk tr,.hl-kvkk th,.hl-kvkk td{display:block;width:100%}.hl-kvkk th{border:0;padding:12px 0 2px}.hl-kvkk td{padding:0 0 12px}.hl-kvkk .kutu{padding:16px}}
+@media(max-width:560px){.hl-kvkk{padding:32px 16px 48px;font-size:16px}.hl-kvkk h1{font-size:28px}.hl-kvkk h2,.hl-kvkk h3{font-size:19px;margin-top:28px}.hl-kvkk table,.hl-kvkk tbody,.hl-kvkk tr,.hl-kvkk th,.hl-kvkk td{display:block;width:100%}.hl-kvkk th{border:0;padding:12px 0 2px}.hl-kvkk td{padding:0 0 12px}.hl-kvkk .kutu{padding:16px}}
 </style>
 <article class="hl-kvkk" lang="es">
 <div class="ust">
@@ -1332,14 +1332,14 @@ d.addEventListener('click',function(){var h=(y||k).getBoundingClientRect().top+w
 
 <p>Este aviso explica cómo tratamos los datos personales de las personas que utilizan el sitio web hijyenlab.com, nos solicitan un presupuesto, muestras o información, o se ponen en contacto con nosotros. Se ha elaborado conforme al artículo 10 de la Ley turca n.º 6698 de Protección de Datos Personales («KVKK»).</p>
 
-<h2>1. Responsable del tratamiento</h2>
+<h3>1. Responsable del tratamiento</h3>
 <div class="kutu">
 <p><b>İKA Kurumsal Tedarik Hizmetleri Ltd. Şti.</b> (HijyenLab)<br>
 Dirección: Esentepe Mah. Talatpaşa Cad. No:5/6, 34394 Şişli, Estambul, Turquía<br>
 Correo electrónico: <a href="mailto:info@hijyenlab.com">info@hijyenlab.com</a></p>
 </div>
 
-<h2>2. ¿Qué datos personales tratamos?</h2>
+<h3>2. ¿Qué datos personales tratamos?</h3>
 <table>
 <tr><th>Identidad</th><td>Nombre y apellidos</td></tr>
 <tr><th>Contacto</th><td>Número de teléfono, dirección de correo electrónico, nombre del negocio, dirección de entrega y de facturación</td></tr>
@@ -1350,7 +1350,7 @@ Correo electrónico: <a href="mailto:info@hijyenlab.com">info@hijyenlab.com</a><
 </table>
 <p>No solicitamos categorías especiales de datos personales, como datos de salud. Le rogamos que no incluya este tipo de información en sus mensajes.</p>
 
-<h2>3. ¿Para qué tratamos sus datos?</h2>
+<h3>3. ¿Para qué tratamos sus datos?</h3>
 <ul>
 <li>Para responder a sus solicitudes de presupuesto, muestras e información, ponernos en contacto con usted y preparar presupuestos</li>
 <li>Para preparar el diseño de su producto personalizado y enviárselo para su aprobación</li>
@@ -1361,7 +1361,7 @@ Correo electrónico: <a href="mailto:info@hijyenlab.com">info@hijyenlab.com</a><
 <li>Para proteger nuestros derechos en caso de litigio</li>
 </ul>
 
-<h2>4. ¿Cómo y con qué base jurídica recogemos sus datos?</h2>
+<h3>4. ¿Cómo y con qué base jurídica recogemos sus datos?</h3>
 <p>Recogemos sus datos directamente de usted, en parte por medios automatizados y en parte por medios no automatizados, a través del formulario de contacto de nuestro sitio web, WhatsApp, teléfono, correo electrónico y nuestras cuentas en redes sociales.</p>
 <p>Tratamos estos datos sobre las siguientes bases jurídicas previstas en el artículo 5, apartado 2, de la KVKK:</p>
 <ul>
@@ -1372,7 +1372,7 @@ Correo electrónico: <a href="mailto:info@hijyenlab.com">info@hijyenlab.com</a><
 </ul>
 <p>Solo le enviamos mensajes de campañas y promociones si nos da su consentimiento por separado. Puede retirar su consentimiento en cualquier momento.</p>
 
-<h2>5. ¿Con quién compartimos sus datos?</h2>
+<h3>5. ¿Con quién compartimos sus datos?</h3>
 <p>Podemos compartir sus datos, únicamente en la medida necesaria para los fines indicados y conforme a los artículos 8 y 9 de la KVKK, con:</p>
 <ul>
 <li>Empresas de mensajería y transporte que entregan las muestras y los pedidos</li>
@@ -1382,10 +1382,10 @@ Correo electrónico: <a href="mailto:info@hijyenlab.com">info@hijyenlab.com</a><
 </ul>
 <p>Los servidores de WhatsApp y de algunos servicios de correo electrónico, nube y alojamiento pueden estar situados fuera de Turquía. Cuando utilizamos estos servicios, transferimos sus datos al extranjero conforme a las condiciones establecidas en el artículo 9 de la KVKK.</p>
 
-<h2>6. ¿Cuánto tiempo conservamos sus datos?</h2>
+<h3>6. ¿Cuánto tiempo conservamos sus datos?</h3>
 <p>Conservamos sus datos durante el tiempo necesario para la finalidad para la que se tratan y durante los plazos exigidos por la legislación aplicable. Las facturas y los registros contables se conservan durante los plazos que exige la legislación fiscal y mercantil. La información relativa a solicitudes que no se convierten en pedido se suprime, se destruye o se anonimiza, a más tardar, 2 años después de concluida la solicitud.</p>
 
-<h2>7. Sus derechos según el artículo 11 de la KVKK</h2>
+<h3>7. Sus derechos según el artículo 11 de la KVKK</h3>
 <p>Poniéndose en contacto con nosotros, usted tiene derecho a:</p>
 <ul>
 <li>saber si se están tratando sus datos personales,</li>
@@ -1399,7 +1399,7 @@ Correo electrónico: <a href="mailto:info@hijyenlab.com">info@hijyenlab.com</a><
 <li>reclamar una indemnización si sufre daños a causa de un tratamiento ilícito.</li>
 </ul>
 
-<h2>8. ¿Cómo puede presentar una solicitud?</h2>
+<h3>8. ¿Cómo puede presentar una solicitud?</h3>
 <p>Puede enviar su solicitud, junto con información que nos permita verificar su identidad:</p>
 <ul>
 <li>por escrito (con firma manuscrita) a Esentepe Mah. Talatpaşa Cad. No:5/6, 34394 Şişli, Estambul, Turquía, o</li>
@@ -1407,17 +1407,17 @@ Correo electrónico: <a href="mailto:info@hijyenlab.com">info@hijyenlab.com</a><
 </ul>
 <p>Responderemos a su solicitud de forma gratuita en un plazo máximo de 30 días, según su naturaleza. Si la solicitud implica un coste adicional, podrá cobrarse una tasa conforme a la tarifa fijada por la Autoridad turca de Protección de Datos Personales. Si su solicitud es rechazada, si considera insuficiente nuestra respuesta o si no respondemos a tiempo, puede presentar una reclamación ante la Autoridad de Protección de Datos Personales.</p>
 
-<h2>9. Cookies</h2>
+<h3>9. Cookies</h3>
 <p>Nuestro sitio utiliza cookies y almacenamiento del navegador necesarios para su funcionamiento (por ejemplo, su preferencia de idioma y su elección de cookies: «hl-dil-secim», «hl-cerez»). No le identifican personalmente.</p>
 <p>Las cookies de Google Analytics para estadísticas de visitas (_ga, _ga_*; 2 años) y de Google Ads para medir nuestros anuncios (_gcl_*; 90 días) solo se activan si da su consentimiento en el aviso de cookies. Sin consentimiento, estas cookies no se instalan; Google solo recibe señales anónimas sin cookies.</p>
 <p>Puede cambiar su elección en cualquier momento con el enlace «Configuración de cookies» al pie de la página.</p>
 
-<section id="hl-gdpr"><h2>10. Información adicional para personas en la Unión Europea (RGPD)</h2>
+<section id="hl-gdpr"><h3>10. Información adicional para personas en la Unión Europea (RGPD)</h3>
 <p>Cuando el Reglamento General de Protección de Datos de la UE (RGPD) sea aplicable al tratamiento de sus datos, se aplica además lo siguiente.</p>
 <ul><li><b>Bases jurídicas:</b> art. 6.1.b RGPD para responder a sus solicitudes y para presupuestos, muestras, pedidos y entregas; art. 6.1.c RGPD para la facturación y la conservación legal; art. 6.1.f RGPD para la seguridad de nuestro sitio web, la relación con clientes y la defensa de reclamaciones (nuestro interés legítimo es gestionar nuestra actividad de forma segura y eficiente); art. 6.1.a RGPD para las cookies de análisis y publicidad y los mensajes promocionales, solo con su consentimiento.</li><li><b>Retirada del consentimiento:</b> puede retirar su consentimiento en cualquier momento con efectos para el futuro (art. 7.3 RGPD); para las cookies, en «Configuración de cookies», al pie de la página.</li><li><b>Tratamiento en Turquía:</b> nuestra empresa tiene su sede en Turquía, por lo que sus datos se tratan en Turquía. La Comisión Europea no ha adoptado una decisión de adecuación para Turquía. Cuando utilizamos proveedores fuera de la UE, nos basamos, cuando es posible, en cláusulas contractuales tipo (art. 46.2.c RGPD) o en el art. 49.1.b RGPD cuando la transferencia es necesaria para atender su solicitud o pedido.</li><li><b>Google Analytics y Google Ads:</b> prestados por Google Ireland Limited y Google LLC (EE. UU.), solo con su consentimiento. Google LLC está certificada en el Marco de Privacidad de Datos UE-EE. UU.</li><li><b>Sus derechos:</b> acceso (art. 15), rectificación (art. 16), supresión (art. 17), limitación del tratamiento (art. 18), portabilidad (art. 20) y oposición al tratamiento basado en intereses legítimos (art. 21 RGPD). Escriba a <a href="mailto:info@hijyenlab.com">info@hijyenlab.com</a>; respondemos en el plazo de un mes.</li><li><b>Reclamación:</b> tiene derecho a presentar una reclamación ante una autoridad de control, en particular en el Estado miembro de la UE donde resida o trabaje (art. 77 RGPD).</li><li>No tomamos decisiones automatizadas, incluida la elaboración de perfiles (art. 22 RGPD). La comunicación de sus datos no es obligatoria por ley; sin ellos, sin embargo, no podemos responder a su solicitud ni tramitar su pedido.</li></ul>
 </section>
 <p style="font-size:14px;color:#5f6b76;margin-top:22px">Este texto en español es una traducción de nuestro aviso de privacidad en turco (KVKK Aydınlatma Metni). En caso de discrepancia, prevalece la versión turca.</p>
-<section id="hl-impressum"><h2>Aviso legal</h2><div class="kutu"><p><b>İKA Kurumsal Tedarik Hizmetleri Ltd. Şti.</b><br>
+<section id="hl-impressum"><h3>Aviso legal</h3><div class="kutu"><p><b>İKA Kurumsal Tedarik Hizmetleri Ltd. Şti.</b><br>
 Marca: HijyenLab · sociedad de responsabilidad limitada de derecho turco (Limited Şirketi)<br>
 Esentepe Mah. Talatpaşa Cad. No:5/6, 34394 Şişli, Estambul, Turquía<br>
 Teléfono: +90 542 569 98 69 · Correo electrónico: <a href="mailto:info@hijyenlab.com">info@hijyenlab.com</a><br>
@@ -1445,3 +1445,31 @@ d.querySelector('.hl-gz-kapat').addEventListener('click',function(){d.close?d.cl
 d.addEventListener('click',function(e){if(e.target===d)d.close();});
 if(location.hash==='#gizlilik')ac();if(location.hash==='#impressum'){ac();var x=document.getElementById('hl-impressum');if(x)setTimeout(function(){x.scrollIntoView();},30);}})();
 </script>
+<style id="hl-d2-gorunum">
+/* d2-gorunum */
+.hl-rozet>div>b{hyphens:none!important;-webkit-hyphens:none!important;overflow-wrap:normal!important;word-break:keep-all!important;white-space:nowrap}
+@media(min-width:1001px){.hl-bz .hl-raf b{min-height:2.4em}.hl-bz .hl-raf::after{bottom:141px}}
+.hl-ac .hl-liste button{color:rgba(255,255,255,.8)}.hl-ac .hl-liste button:hover{color:#fff}
+.hl-ac .hl-liste button.on span{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px;text-decoration-color:#c9f0ff}
+.u-ara{background:#108043!important}.u-ara:hover{background:#0b6a35!important}
+.hl-serit-w{background:#108043!important}.hl-blog .cta-b .bt3{background:#108043}
+.hl-urunler .hl-rozet>span,.hl-sr .hl-muhur b,.hl-sr .hl-belgeler li>span:last-child{font-size:13px!important}
+:is(#urunler,#product) .hl-kisa .hl-rozet,.hl-urunler .hl-kisa .hl-rozet{transform:none;width:96px;height:96px;top:8px;right:8px}.hl-urunler .hl-rozet>span{line-height:1.05;letter-spacing:0}.hl-urunler .hl-rozet b{font-size:15px}
+:is(#urunler,#product) .hl-koku2 .k .hl-kmrozet{font-size:13px;padding:1px 6px}
+.hl-mrozet,.hl-sr .hl-no,#baski .hl-yr .yr-not,.hl-yr .yr-not,.hl-ac .hl-ilt small,:is(#urunler,#product) .hl-kisa .hl-etiket,.hl-kisa .hl-adet small,.hl-koku2 .aile,.hl-yr .yr-m small,.olcu span em,.hl-yeni .olcu span em,.hl-yeni .kk .rz,.hl-yeni .ch{font-size:13px}
+.hl-yr .yr-m b,#baski .hl-yr .yr-m b,.hl-yr .yr-not,#baski .hl-yr .yr-not{color:#5f6b76}
+.hl-detay{padding:4px 0;margin:0 0 10px}
+.hl-onay input{width:24px;height:24px;flex:none}
+.yol a{display:inline-block;padding:5px 0;margin:-5px 0}
+:is(h1,h2,h3,h4,th,td,button,.hl-b,.hl-buton,.hl-kart-buton,.hl-fiyat,.hl-detay,.hl-serit a,.hl-koku2 .k b,.hl-sr .hl-belgeler li>span:last-child){hyphens:manual!important;-webkit-hyphens:manual!important}
+.hl-bka h3{overflow-wrap:break-word}
+@media(max-width:760px){body.hl-serit-acik .hl-yukari{opacity:0!important;visibility:hidden!important;pointer-events:none}}
+@media(min-width:761px) and (max-width:960px){.hl-ac .hl-tkr{order:6;text-align:center;margin:14px 0 0}.hl-ac .hl-guv{max-width:none;font-size:14.5px}html body .hl-ac .hl-alt{max-width:none}}
+.hl-yeni .olcu span{border:0;border-inline-start:3px solid #c9d6f2;border-radius:6px;background:#f3f6fc;cursor:default;padding:7px 12px}
+.hl-yeni .olcu span.on{background:#e8eeff;color:var(--lac);border-inline-start-color:var(--lac)}.hl-yeni .olcu span.on em{color:var(--lac)}
+@media(max-width:600px){.hl-yeni .olcu{display:grid;grid-template-columns:1fr 1fr;gap:8px}}
+body.hl-cerez-acik{padding-bottom:220px}html:has(body.hl-cerez-acik){scroll-padding-bottom:220px}
+@media(max-width:700px){body.hl-cerez-acik{padding-bottom:180px}html:has(body.hl-cerez-acik){scroll-padding-bottom:180px}}
+@media(max-width:760px){.tablo{padding-right:28px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}}
+@media(max-width:960px){.hl-ac .hl-liste{padding-right:40px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent)}}
+</style>

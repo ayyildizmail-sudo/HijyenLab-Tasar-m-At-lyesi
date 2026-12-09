@@ -22,6 +22,7 @@ def ekle(src, hedef):
 # Webmasterın kullandığı: talimat + kurulum eklentisi (eklenti_paketle.py üretir)
 assert os.path.isfile(T + '/hijyenlab-kurulum.zip'), 'önce araclar/eklenti_paketle.py'
 ekle(T + '/WEBMASTER_TALIMATI.txt', 'WEBMASTER_TALIMATI.txt')
+ekle(T + '/MENU_LISTESI.txt', 'MENU_LISTESI.txt')  # 09.12.2026 menü kurulumu
 ekle(T + '/hijyenlab-kurulum.zip', 'hijyenlab-kurulum.zip')
 ekle(T + '/ATOLYE_CLOUDFLARE_KURULUM.md', 'ATOLYE_CLOUDFLARE_KURULUM.md')  # atölye kurulumu (kaynak: atölye deposu ozellik/cloudflare)
 # Yedek yöntem: eklenti kullanılamazsa elle kurulum dosyaları
@@ -42,7 +43,7 @@ for f in ['llms.txt', 'hijyenlab-logo-kobalt.svg', 'hijyenlab-logo-kobalt.png', 
     ekle(f'{T}/{f}', Y + f'5-site-dosyalari/{f}')
 
 # arşiv: eski talimatlar (eski bölüm dosyaları 07.12.2026'da kaldırıldı: eski atölye adresi içeriyordu, kullanılmıyordu)
-for f in ['EK_AYRINTILI_TALIMAT.txt', 'SUNUCU_IHTIYAC_LISTESI.txt', 'hijyenlab-google-sema.html', 'hijyenlab-cerez-head.html',
+for f in ['EK_AYRINTILI_TALIMAT.txt', 'SUNUCU_IHTIYAC_LISTESI.txt', 'hijyenlab-cerez-head.html',
           'hijyenlab-kvkk-aydinlatma-metni.html', 'onizleme-masaustu.jpg', 'onizleme-telefon.jpg']:
     ekle(f'{T}/{f}', 'arsiv/' + f)
 ekle(T + '/gorseller', 'arsiv/ana-sayfa-gorselleri-yedek')

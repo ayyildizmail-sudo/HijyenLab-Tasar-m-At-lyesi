@@ -14,7 +14,7 @@ EN  Adres:     /en/oshibori-towels/
 
 DE  Adres:     /de/oshibori-tuecher/
     Başlık:    Oshibori-Tücher mit Logo · 100 % Baumwolle | HijyenLab
-    Açıklama:  Oshibori aus 100 % Baumwolle mit Ihrem Logo, einzeln verpackt, für Hotels und Restaurants. Heiß aus dem Wärmer oder kalt aus dem Kühlschrank. Gratis Muster.
+    Açıklama:  Oshibori aus 100 % Baumwolle mit Logo, einzeln verpackt, für Hotels und Restaurants. Heiß aus dem Wärmer oder kalt aus dem Kühlschrank. Gratis Muster.
 
 FR  Adres:     /fr/serviettes-oshibori/
     Başlık:    Serviettes Oshibori personnalisées · 100 % coton | HijyenLab
@@ -30,7 +30,7 @@ RU  Adres:     /ru/oshibori/
 
 RO  Adres:     /ro/oshibori/
     Başlık:    Oshibori cu logo · Prosop cald din bumbac 100% | HijyenLab
-    Açıklama:  Oshibori din bumbac 100% cu logo-ul dumneavoastră, ambalat individual, pentru hoteluri și restaurante. Servire caldă cu încălzitor sau rece. Mostre gratuite.
+    Açıklama:  Oshibori din bumbac 100% cu logo, ambalat individual, pentru hoteluri și restaurante. Servire caldă cu încălzitor sau rece. Mostre gratuite.
 
 AR  Adres:     /ar/oshibori/
     Başlık:    مناشف Oshibori بشعاركم · قطن 100% | HijyenLab
@@ -38,7 +38,7 @@ AR  Adres:     /ar/oshibori/
 
 EL  Adres:     /el/oshibori/
     Başlık:    Oshibori με λογότυπο · Ζεστή πετσέτα 100% βαμβάκι
-    Açıklama:  Oshibori από 100% βαμβάκι, ατομικά συσκευασμένο, με το λογότυπό σας για ξενοδοχεία και εστιατόρια. Ζεστό με θερμαντήρα, κρύο από το ψυγείο. Δωρεάν δείγματα.
+    Açıklama:  Oshibori από 100% βαμβάκι, ατομικά συσκευασμένο, με λογότυπο για ξενοδοχεία και εστιατόρια. Ζεστό με θερμαντήρα, κρύο από το ψυγείο. Δωρεάν δείγματα.
 
 BG  Adres:     /bg/oshibori/
     Başlık:    Oshibori с лого · Топла кърпа от 100% памук | HijyenLab
@@ -69,15 +69,15 @@ FR  Adres:     /fr/chauffe-serviettes/
 
 ES  Adres:     /es/calentador-toallas-humedas/
     Başlık:    Calentador de toallas húmedas BM41 con termostato
-    Açıklama:  Calentador BM41 que mantiene toallas húmedas envasadas y Oshibori a unos 70–80°C con termostato. Capacidad para 60–70 paquetes, dos cestas inox y lámpara UV.
+    Açıklama:  Calentador BM41 con termostato que mantiene toallas húmedas envasadas y Oshibori a 70–80°C. Capacidad para 60–70 paquetes, dos cestas inox y lámpara UV.
 
 RU  Adres:     /ru/podogrevatel-vlazhnyh-polotenec/
     Başlık:    Подогреватель влажных полотенец BM41 | HijyenLab
-    Açıklama:  Подогреватель BM41 с термостатом держит упакованные влажные полотенца и Oshibori при 70–80°C. Вместимость 60–70 упаковок, две корзины из нержавейки, УФ-лампа.
+    Açıklama:  Подогреватель BM41 с термостатом держит упакованные влажные полотенца и Oshibori при 70–80°C. 60–70 упаковок, две корзины из нержавейки, УФ-лампа.
 
 RO  Adres:     /ro/incalzitor-servetele-umede/
     Başlık:    Încălzitor de șervețele umede BM41 | HijyenLab
-    Açıklama:  Încălzitorul BM41 menține șervețelele umede ambalate și Oshibori la circa 70–80°C, cu termostat. Capacitate de 60–70 de pachete, două coșuri inox, lampă UV.
+    Açıklama:  Încălzitorul BM41 menține șervețelele umede ambalate și Oshibori la 70–80°C, cu termostat. Capacitate de 60–70 de pachete, două coșuri inox, lampă UV.
 
 AR  Adres:     /ar/towel-warmer/
     Başlık:    جهاز تسخين المناشف المبللة BM41 | HijyenLab
@@ -159,7 +159,7 @@ DE  Adres:     /de/feuchte-rolltuecher/
 
 FR  Adres:     /fr/serviettes-humides-rouleau/
     Başlık:    Serviettes humides en rouleau personnalisées | HijyenLab
-    Açıklama:  Serviettes humides en rouleau avec votre logo pour hôtels, restaurants et cafés. De 25×25 à 30×35 cm, non-tissé 60 g/m², quatre parfums. Échantillons gratuits.
+    Açıklama:  Serviettes humides en rouleau avec votre logo pour hôtels et restaurants. De 25×25 à 30×35 cm, non-tissé 60 g/m², quatre parfums. Échantillons gratuits.
 
 ES  Adres:     /es/toallas-humedas-rollo/
     Başlık:    Toallas húmedas en rollo con logo · 25×30 cm | HijyenLab
@@ -167,11 +167,11 @@ ES  Adres:     /es/toallas-humedas-rollo/
 
 RU  Adres:     /ru/rulonnye-vlazhnye-polotenca/
     Başlık:    Рулонные влажные полотенца с логотипом 25×30 | HijyenLab
-    Açıklama:  Рулонные влажные полотенца с логотипом для отелей, ресторанов и кафе. 25×25, 25×30, 30×30, 30×35 см; прочный материал 60 г/м², 4 аромата. Бесплатные образцы.
+    Açıklama:  Рулонные влажные полотенца с логотипом для отелей, ресторанов и кафе. 25×25, 25×30, 30×30, 30×35 см; материал 60 г/м², 4 аромата. Бесплатные образцы.
 
 RO  Adres:     /ro/servetele-umede-rulou/
     Başlık:    Șervețele umede rulou cu logo · 25×30 cm | HijyenLab
-    Açıklama:  Șervețele umede rulou cu logo pentru hoteluri și restaurante. De la 25×25 la 30×35 cm, material de 60 g/m² care nu se rupe, patru parfumuri. Mostre gratuite.
+    Açıklama:  Șervețele umede rulou cu logo pentru hoteluri și restaurante. De la 25×25 la 30×35 cm, material rezistent de 60 g/m², patru parfumuri. Mostre gratuite.
 
 AR  Adres:     /ar/roll-wet-towels/
     Başlık:    مناشف مبللة ملفوفة مطبوعة بشعاركم · 25×30 سم | HijyenLab
@@ -182,8 +182,8 @@ EL  Adres:     /el/ygres-petsetes-rolo/
     Açıklama:  Υγρές πετσέτες ρολό με λογότυπο για ξενοδοχεία, εστιατόρια και καφέ. 25×25, 25×30, 30×30, 30×35 cm· ύφασμα 60 g/m², τέσσερα αρώματα. Δωρεάν δείγματα.
 
 BG  Adres:     /bg/naviti-mokri-karpi/
-    Başlık:    Навити мокри кърпи с лого 25×30 cm | HijyenLab
-    Açıklama:  Навити мокри кърпи с Вашето лого за хотели, ресторанти и кафенета. 25×25, 25×30, 30×30, 30×35 cm; здрав плат 60 g/m², четири аромата. Безплатни мостри.
+    Başlık:    Навити мокри кърпи с лого 25×30 см | HijyenLab
+    Açıklama:  Навити мокри кърпи с Вашето лого за хотели, ресторанти и кафенета. 25×25, 25×30, 30×30, 30×35 см; здрав плат 60 г/м², четири аромата. Безплатни мостри.
 
 IT  Adres:     /it/salviette-rinfrescanti-in-rotolo/
     Başlık:    Salviette rinfrescanti in rotolo con logo | HijyenLab
@@ -214,7 +214,7 @@ ES  Adres:     /es/toallas-humedas-plegadas/
 
 RU  Adres:     /ru/slozhennye-vlazhnye-polotenca/
     Başlık:    Сложенные влажные полотенца с логотипом 20×25 | HijyenLab
-    Açıklama:  Сложенное влажное полотенце 20×25 см в упаковке 14 см. Материал 60 г/м², как у рулонного, логотип на упаковке, горячая или холодная подача. Бесплатные образцы.
+    Açıklama:  Сложенное влажное полотенце 20×25 см в упаковке 14 см. Материал 60 г/м², логотип на упаковке, горячая или холодная подача. Бесплатные образцы.
 
 RO  Adres:     /ro/servetele-umede-pliate/
     Başlık:    Șervețele umede pliate cu logo 20×25 cm | HijyenLab
@@ -229,8 +229,8 @@ EL  Adres:     /el/diplomenes-ygres-petsetes/
     Açıklama:  Διπλωμένη υγρή πετσέτα 20×25 cm σε πακέτο 14 cm. Ίδιο ύφασμα 60 g/m² με την πετσέτα ρολό, με λογότυπο, ζεστή ή κρύα. Δωρεάν δείγματα.
 
 BG  Adres:     /bg/sganati-mokri-karpi/
-    Başlık:    Сгънати мокри кърпи с лого 20×25 cm | HijyenLab
-    Açıklama:  Сгъната мокра кърпа 20×25 cm в пакетче 14 cm. Същият плат 60 g/m² като навитата кърпа, опаковка с лого, топло или студено сервиране. Безплатни мостри.
+    Başlık:    Сгънати мокри кърпи с лого 20×25 см | HijyenLab
+    Açıklama:  Сгъната мокра кърпа 20×25 см в пакетче 14 см. Същият плат 60 г/м² като навитата кърпа, опаковка с лого, топло или студено сервиране. Безплатни мостри.
 
 IT  Adres:     /it/salviette-rinfrescanti-piegate/
     Başlık:    Salviette rinfrescanti piegate 20×25 cm | HijyenLab
@@ -253,7 +253,7 @@ DE  Adres:     /de/erfrischungstuecher-mit-logo/
 
 FR  Adres:     /fr/lingettes-personnalisees/
     Başlık:    Lingettes personnalisées pour restaurants | HijyenLab
-    Açıklama:  Lingettes humides avec votre logo en sachet de poche 7×12 cm. Pour restaurants, vente à emporter et promotion ; 50 g/m², quatre parfums. Échantillons gratuits.
+    Açıklama:  Lingettes humides avec votre logo en sachet de 7×12 cm. Pour restaurants, vente à emporter et promotion ; 50 g/m², quatre parfums. Échantillons gratuits.
 
 ES  Adres:     /es/toallitas-humedas-personalizadas/
     Başlık:    Toallitas húmedas personalizadas con logo | HijyenLab
@@ -277,7 +277,7 @@ EL  Adres:     /el/ygra-mantilakia-me-logotypo/
 
 BG  Adres:     /bg/mokri-karpichki-s-logo/
     Başlık:    Мокри кърпички с лого за ресторанти | HijyenLab
-    Açıklama:  Мокри кърпички с лого в джобно пакетче 7×12 cm за ресторанти, храна за вкъщи и реклама. 50 g/m², четири аромата. Безплатни мостри.
+    Açıklama:  Мокри кърпички с лого в джобно пакетче 7×12 см за ресторанти, храна за вкъщи и реклама. 50 г/м², четири аромата. Безплатни мостри.
 
 IT  Adres:     /it/salviettine-umidificate-personalizzate/
     Başlık:    Salviettine umidificate con logo per ristoranti | HijyenLab

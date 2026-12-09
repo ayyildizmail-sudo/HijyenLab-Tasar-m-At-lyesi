@@ -4,7 +4,7 @@ Nereye: Yoast SEO / Rank Math → ana sayfa düzenleme → "SEO başlığı" ve 
 WPML ile her dilin ana sayfasına kendi satırları girilir. Başlık ~60, açıklama ~155 karakteri geçmez.
 
 TR  /
-  Başlık:    Logolu Islak Mendil ve Rulo Islak Havlu Üreticisi | HijyenLab
+  Başlık:    Logolu Islak Mendil, Rulo Islak Havlu Üreticisi | HijyenLab
   Açıklama:  Otel, restoran ve kurumlara logolu rulo ıslak havlu, sıcak/soğuk havlu, ıslak mendil ve Oshibori. Ücretsiz numune, 2 saatte ücretsiz tasarım.
 
 EN  /en/
@@ -16,8 +16,8 @@ DE  /de/
   Beschreibung: Hersteller von Feuchttüchern auf der Rolle, heißen und kalten Tüchern, Erfrischungstüchern und Oshibori mit Ihrem Logo. Kostenlose Muster.
 
 FR  /fr/
-  Titre:        Lingettes rafraîchissantes personnalisées avec logo | HijyenLab
-  Description:  Fabricant de serviettes humides en rouleau, serviettes chaudes et froides, lingettes et Oshibori avec votre logo pour hôtels et restaurants. Échantillons gratuits.
+  Titre:        Lingettes rafraîchissantes avec logo – fabricant | HijyenLab
+  Description:  Fabricant de serviettes en rouleau, chaudes et froides, lingettes et Oshibori avec votre logo pour hôtels et restaurants. Échantillons gratuits.
 
 ES  /es/
   Título:       Fabricante de toallitas húmedas con logo | HijyenLab

@@ -89,7 +89,7 @@ Nereye: WordPress sayfa adresi (kalıcı bağlantı) + Yoast SEO başlığı ve 
 17  Adres:     /it/blog/design-confezione-salviettine-7-consigli/
     Dosya:     17-design-confezione-salviettine-7-consigli.html
     Başlık:    Design della confezione di salviettine: 7 consigli
-    Açıklama:  Come creare una buona confezione di salviettine con logo? Misura del logo, fondo bianco o colorato, contrasto, colore Pantone e controlli prima di approvare.
+    Açıklama:  Come creare una buona confezione di salviettine con logo? Misura del logo, fondo bianco o colorato, contrasto, Pantone e controlli prima di approvare.
 
 18  Adres:     /it/blog/salviette-per-ristoranti-di-kebab-e-pesce/
     Dosya:     18-salviette-per-ristoranti-di-kebab-e-pesce.html

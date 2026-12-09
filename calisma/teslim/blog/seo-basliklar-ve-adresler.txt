@@ -64,7 +64,7 @@ Nereye: WordPress sayfa adresi (kalıcı bağlantı) + Yoast SEO başlığı ve 
 12  Adres:     /blog/restoran-aylik-islak-havlu-ihtiyaci/
     Dosya:     12-restoran-aylik-islak-havlu-ihtiyaci.html
     Başlık:    Restoran İçin Ayda Kaç Islak Havlu Gerekir? | HijyenLab
-    Açıklama:  Restoranınızın aylık ıslak havlu ihtiyacını hesaplayın: misafir başına 3 adet, paket serviste sipariş başına 2 mendil. Tek ve çok şubeli örnek tablolar, stok önerisi.
+    Açıklama:  Restoranınızın aylık ıslak havlu ihtiyacını hesaplayın: misafir başına 3 adet, paket serviste sipariş başına 2 mendil. Örnek tablolar ve stok önerisi.
 
 13  Adres:     /blog/paket-serviste-islak-mendil/
     Dosya:     13-paket-serviste-islak-mendil.html
@@ -84,12 +84,12 @@ Nereye: WordPress sayfa adresi (kalıcı bağlantı) + Yoast SEO başlığı ve 
 16  Adres:     /blog/ucakta-ve-yatta-sicak-havlu/
     Dosya:     16-ucakta-ve-yatta-sicak-havlu.html
     Başlık:    Uçakta ve Yatta Sıcak Havlu Servisi: Ne Zaman, Hangisi?
-    Açıklama:  Havayollarında ve yatlarda sıcak ve soğuk havlu servisi: ne zaman sunulur, hangi ürün seçilir, nasıl ısıtılır? Oshibori, rulo ıslak havlu ve logolu sipariş.
+    Açıklama:  Havayolu ve yatlarda sıcak ve soğuk havlu servisi: ne zaman sunulur, hangi ürün seçilir, nasıl ısıtılır? Oshibori, rulo ıslak havlu ve logolu sipariş.
 
 17  Adres:     /blog/islak-mendil-paket-tasarimi-ipuclari/
     Dosya:     17-islak-mendil-paket-tasarimi-ipuclari.html
     Başlık:    Islak Mendil Paket Tasarımı: 7 İpucu | HijyenLab
-    Açıklama:  Logolu ıslak mendil ve ıslak havlu paketi tasarlarken nelere dikkat edilir? Logo boyutu, beyaz ya da renkli zemin, kontrast, Pantone rengi ve onay öncesi kontrol.
+    Açıklama:  Logolu ıslak mendil ve havlu paketi tasarlarken nelere dikkat edilir? Logo boyutu, beyaz ya da renkli zemin, kontrast, Pantone ve onay öncesi kontrol.
 
 18  Adres:     /blog/kebapci-ve-balik-restoraninda-islak-havlu/
     Dosya:     18-kebapci-ve-balik-restoraninda-islak-havlu.html
@@ -99,7 +99,7 @@ Nereye: WordPress sayfa adresi (kalıcı bağlantı) + Yoast SEO başlığı ve 
 19  Adres:     /blog/etkinlik-ve-kongre-icin-logolu-islak-mendil/
     Dosya:     19-etkinlik-ve-kongre-icin-logolu-islak-mendil.html
     Başlık:    Kongre, Fuar ve Etkinlik İçin Logolu Islak Mendil
-    Açıklama:  Kongre, fuar, gala ve festivallerde logolu ıslak mendil: nerede dağıtılır, kaç adet gerekir, ne zaman sipariş verilir? Küçük etkinlikler için baskısız seçenek.
+    Açıklama:  Kongre, fuar, gala ve festivalde logolu ıslak mendil: nerede dağıtılır, kaç adet gerekir, ne zaman sipariş verilir? Küçük etkinliğe baskısız seçenek.
 
 20  Adres:     /blog/havuz-plaj-ve-spada-soguk-havlu/
     Dosya:     20-havuz-plaj-ve-spada-soguk-havlu.html

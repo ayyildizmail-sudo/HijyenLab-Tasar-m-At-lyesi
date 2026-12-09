@@ -79,17 +79,17 @@ Nereye: WordPress sayfa adresi (kalıcı bağlantı) + Yoast SEO başlığı ve 
 15  Adres:     /ro/blog/utilizare-curatare-incalzitor-servetele-umede/
     Dosya:     15-utilizare-curatare-incalzitor-servetele-umede.html
     Başlık:    Încălzitor de șervețele umede: utilizare și curățare
-    Açıklama:  Instalarea, utilizarea și curățarea încălzitorului de șervețele umede. BM41: 70–80°C, 60–70 de pachete, 23 de litri. Fără încălzitor: 10 secunde la microunde.
+    Açıklama:  Instalarea, utilizarea și curățarea încălzitorului de șervețele umede. BM41: 70–80°C, 60–70 pachete, 23 litri. Fără încălzitor: 10 secunde la microunde.
 
 16  Adres:     /ro/blog/prosoape-calde-in-avion-si-pe-iaht/
     Dosya:     16-prosoape-calde-in-avion-si-pe-iaht.html
     Başlık:    Prosoape calde în avion și pe iaht: când și care | HijyenLab
-    Açıklama:  Servirea prosoapelor calde și reci în avion și pe iaht: când se oferă, ce produs alegeți și cum îl încălziți. Oshibori, șervețel umed rulou și comenzi cu logo.
+    Açıklama:  Servirea prosoapelor calde și reci în avion și pe iaht: când se oferă, ce produs alegeți și cum îl încălziți. Oshibori, șervețel umed rulou și logo.
 
 17  Adres:     /ro/blog/sfaturi-design-ambalaj-servetele-umede/
     Dosya:     17-sfaturi-design-ambalaj-servetele-umede.html
     Başlık:    Design de ambalaj pentru șervețele umede: 7 sfaturi
-    Açıklama:  La ce să fiți atenți când creați ambalajul șervețelelor umede cu logo: mărimea logo-ului, fond alb sau colorat, contrast, culoare Pantone și verificarea finală.
+    Açıklama:  La ce să fiți atenți când creați ambalajul șervețelelor umede cu logo: mărimea logo-ului, fond alb sau colorat, contrast, Pantone și verificarea finală.
 
 18  Adres:     /ro/blog/servetele-umede-restaurant-kebab-gratar-peste/
     Dosya:     18-servetele-umede-restaurant-kebab-gratar-peste.html
@@ -99,12 +99,12 @@ Nereye: WordPress sayfa adresi (kalıcı bağlantı) + Yoast SEO başlığı ve 
 19  Adres:     /ro/blog/servetele-umede-cu-logo-pentru-evenimente/
     Dosya:     19-servetele-umede-cu-logo-pentru-evenimente.html
     Başlık:    Șervețele umede cu logo pentru evenimente | HijyenLab
-    Açıklama:  Șervețele umede cu logo la congrese, târguri, gale și festivaluri: unde le oferiți, câte vă trebuie și când comandați. Comanda minimă și termenele de producție.
+    Açıklama:  Șervețele umede cu logo la congrese, târguri, gale și festivaluri: unde le oferiți, câte vă trebuie și când comandați. Comanda minimă și termenele.
 
 20  Adres:     /ro/blog/prosoape-reci-la-piscina-plaja-si-spa/
     Dosya:     20-prosoape-reci-la-piscina-plaja-si-spa.html
     Başlık:    Prosoape reci la piscină, pe plajă și la spa | HijyenLab
-    Açıklama:  Servirea prosoapelor reci la piscină, pe plajă și la spa în hoteluri și stațiuni: ce produs, ce parfum, cum se răcesc și cum organizați servirea oaspeților.
+    Açıklama:  Servirea prosoapelor reci la piscină, pe plajă și la spa în hoteluri și stațiuni: ce produs, ce parfum, cum se răcesc și cum organizați servirea.
 
 21  Adres:     /ro/blog/termen-valabilitate-pastrare-servetele-umede/
     Dosya:     21-termen-valabilitate-pastrare-servetele-umede.html

@@ -122,9 +122,9 @@ UYARI = {
 ATLA = {'tr': 'İçeriğe atla', 'en': 'Skip to content', 'de': 'Zum Inhalt springen', 'fr': 'Aller au contenu',
         'es': 'Saltar al contenido', 'ru': 'Перейти к содержимому', 'ro': 'Salt la conținut', 'ar': 'انتقل إلى المحتوى',
         'el': 'Μετάβαση στο περιεχόμενο', 'bg': 'Към съдържанието', 'it': 'Vai al contenuto'}
-ATLA_CSS = ('<style id="hl-atla-css">.hl-atla{position:absolute;left:-9999px;top:0;z-index:100000;background:#0f2a9e;color:#fff!important;'
+ATLA_CSS = ('<style id="hl-atla-css">.hl-atla{position:absolute;left:0;top:0;transform:translateY(-120%);z-index:100000;background:#0f2a9e;color:#fff!important;'
             'padding:12px 18px;border-radius:0 0 12px 0;font:600 16px/1.2 Blinker,Commissioner,Helvetica,Arial,sans-serif;text-decoration:none}'
-            '.hl-atla:focus{left:0;outline:3px solid #c9f0ff;outline-offset:-3px}#hl-icerik:focus{outline:none}</style>')
+            '.hl-atla:focus{transform:none;outline:3px solid #c9f0ff;outline-offset:-3px}#hl-icerik:focus{outline:none}</style>')
 ATLA_JS = ("<script>/* D3 içeriğe atla: bağlantı sayfanın en başına alınır; tema main bölgesi vermiyorsa içerik kabı main olur */"
            "(function(){var a=document.querySelector('a.hl-atla'),h=document.getElementById('hl-icerik');if(!a||!h)return;"
            "if(document.body&&document.body.firstElementChild!==a)document.body.insertBefore(a,document.body.firstChild);"
@@ -134,7 +134,8 @@ ATLA_JS = ("<script>/* D3 içeriğe atla: bağlantı sayfanın en başına alın
 def atla_ekle(t, L, once):
     """once: bağlantının konacağı yerin önündeki etiket (ilk eşleşme)."""
     if 'class="hl-atla"' in t:
-        return t
+        # eski CSS (left:-9999px RTL'de yatay kaydırma yapıyordu) yenisiyle değiştirilir
+        return re.sub(r'<style id="hl-atla-css">.*?</style>', lambda m: ATLA_CSS, t, count=1, flags=re.S)
     i = t.find(once)
     if i < 0:
         return t

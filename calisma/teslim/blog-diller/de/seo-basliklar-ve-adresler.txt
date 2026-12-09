@@ -89,7 +89,7 @@ Nereye: WordPress sayfa adresi (kalıcı bağlantı) + Yoast SEO başlığı ve 
 17  Adres:     /de/blog/verpackungsdesign-erfrischungstuecher-tipps/
     Dosya:     17-verpackungsdesign-erfrischungstuecher-tipps.html
     Başlık:    Verpackungsdesign für Erfrischungstücher: 7 Tipps
-    Açıklama:  Worauf kommt es beim Päckchen für Erfrischungstücher mit Logo an? Logogröße, weißer oder farbiger Grund, Kontrast, Pantone-Farbe und Prüfung vor der Freigabe.
+    Açıklama:  Worauf kommt es beim Päckchen für Erfrischungstücher mit Logo an? Logogröße, weißer oder farbiger Grund, Kontrast, Pantone und Prüfung vor der Freigabe.
 
 18  Adres:     /de/blog/feuchttuecher-fuer-kebab-und-fischrestaurants/
     Dosya:     18-feuchttuecher-fuer-kebab-und-fischrestaurants.html
@@ -109,4 +109,4 @@ Nereye: WordPress sayfa adresi (kalıcı bağlantı) + Yoast SEO başlığı ve 
 21  Adres:     /de/blog/feuchttuecher-haltbarkeit-und-lagerung/
     Dosya:     21-feuchttuecher-haltbarkeit-und-lagerung.html
     Başlık:    Wie lange halten Feuchttücher? Haltbarkeit | HijyenLab
-    Açıklama:  Wie lange sind Feucht- und Erfrischungstücher haltbar, warum trocknen sie aus und wie lagert man sie? Verpackt bleiben sie 2 Jahre feucht. Tipps zur Lagerung.
+    Açıklama:  Wie lange sind Feucht- und Erfrischungstücher haltbar, warum trocknen sie aus und wie lagert man sie? Verpackt bleiben sie 2 Jahre feucht. Lagertipps.

@@ -73,33 +73,33 @@ Nereye: WordPress sayfa adresi (kalıcı bağlantı) + Yoast SEO başlığı ve 
 
 14  Adres:     /bg/blog/plat-za-mokri-karpi-spunlace-gsm/
     Dosya:     14-plat-za-mokri-karpi-spunlace-gsm.html
-    Başlık:    Плат за мокри кърпи: nonwoven, spunlace и g/m² | HijyenLab
-    Açıklama:  Какво означават nonwoven, spunlace и g/m² (gsm) в офертата за мокри кърпи? Таблица с грамажи, платът на продуктите HijyenLab и как да сравнявате оферти.
+    Başlık:    Плат за мокри кърпи: nonwoven, spunlace и г/м² | HijyenLab
+    Açıklama:  Какво означават nonwoven, spunlace и г/м² (gsm) в офертата за мокри кърпи? Таблица с грамажи, платът на продуктите HijyenLab и как да сравнявате оферти.
 
 15  Adres:     /bg/blog/upotreba-i-pochistvane-na-nagrevatel-za-mokri-karpi/
     Dosya:     15-upotreba-i-pochistvane-na-nagrevatel-za-mokri-karpi.html
     Başlık:    Нагревател за мокри кърпи: употреба и почистване | HijyenLab
-    Açıklama:  Поставяне, ежедневна употреба и почистване на нагревателя за мокри кърпи. BM41: 70–80°C, 60–70 пакетчета, 23 литра. Без нагревател: 10 секунди в микровълнова.
+    Açıklama:  Поставяне, употреба и почистване на нагревателя за мокри кърпи. BM41: 70–80°C, 60–70 пакетчета, 23 литра. Без нагревател: 10 секунди в микровълнова.
 
 16  Adres:     /bg/blog/topli-karpi-v-samoleta-i-na-yahtata/
     Dosya:     16-topli-karpi-v-samoleta-i-na-yahtata.html
     Başlık:    Топли кърпи в самолета и на яхтата: кога и каква?
-    Açıklama:  Топли и студени кърпи в авиокомпаниите и на яхти: кога се поднасят, кой продукт да изберете и как да ги затоплите? Oshibori, навита мокра кърпа и поръчка с лого.
+    Açıklama:  Топли и студени кърпи в самолети и яхти: кога се поднасят, кой продукт да изберете и как се затоплят? Oshibori, навита мокра кърпа и поръчка с лого.
 
 17  Adres:     /bg/blog/dizayn-na-paketche-mokri-karpichki-saveti/
     Dosya:     17-dizayn-na-paketche-mokri-karpichki-saveti.html
     Başlık:    Дизайн на пакетче мокри кърпички: 7 съвета | HijyenLab
-    Açıklama:  На какво да обърнете внимание при дизайна на пакетче мокри кърпички и мокри кърпи с лого? Размер на логото, бял или цветен фон, контраст, Pantone и проверка.
+    Açıklama:  На какво да обърнете внимание при дизайна на пакетче мокри кърпички и кърпи с лого? Размер на логото, бял или цветен фон, контраст, Pantone и проверка.
 
 18  Adres:     /bg/blog/mokri-karpi-za-restoranti-za-kebap-i-riba/
     Dosya:     18-mokri-karpi-za-restoranti-za-kebap-i-riba.html
     Başlık:    Мокри кърпи за ресторанти за кебап и риба | HijyenLab
-    Açıklama:  Каква мокра кърпа, какъв размер и какъв аромат за ресторанти за кебап, скара и риба? Топло и студено сервиране, поръчки за вкъщи и съвети за поръчка с лого.
+    Açıklama:  Каква мокра кърпа, размер и аромат за ресторанти за кебап, скара и риба? Топло и студено сервиране, поръчки за вкъщи и съвети за поръчка с лого.
 
 19  Adres:     /bg/blog/mokri-karpichki-s-logo-za-sabitiya-i-kongresi/
     Dosya:     19-mokri-karpichki-s-logo-za-sabitiya-i-kongresi.html
     Başlık:    Мокри кърпички с лого за конгреси и изложения | HijyenLab
-    Açıklama:  Мокри кърпички с лого за конгреси, изложения, гала вечери и фестивали: къде се раздават, колко са нужни и кога да поръчате? Вариант без печат за малки събития.
+    Açıklama:  Мокри кърпички с лого за конгреси, изложения, гала вечери и фестивали: къде се раздават, колко са нужни и кога да поръчате? Без печат за малки събития.
 
 20  Adres:     /bg/blog/studeni-karpi-za-baseyn-plazh-i-spa/
     Dosya:     20-studeni-karpi-za-baseyn-plazh-i-spa.html

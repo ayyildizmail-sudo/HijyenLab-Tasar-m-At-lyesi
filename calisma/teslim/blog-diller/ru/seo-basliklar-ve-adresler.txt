@@ -79,7 +79,7 @@ Nereye: WordPress sayfa adresi (kalıcı bağlantı) + Yoast SEO başlığı ve 
 15  Adres:     /ru/blog/podogrevatel-vlazhnyh-polotenec-ispolzovanie-i-chistka/
     Dosya:     15-podogrevatel-vlazhnyh-polotenec-ispolzovanie-i-chistka.html
     Başlık:    Подогреватель влажных полотенец: работа и чистка | HijyenLab
-    Açıklama:  Установка, ежедневное использование и чистка подогревателя влажных полотенец. BM41: 70–80 °C, 60–70 упаковок, 23 литра. Без него: 10 секунд в микроволновке.
+    Açıklama:  Установка, использование и чистка подогревателя влажных полотенец. BM41: 70–80 °C, 60–70 упаковок, 23 литра. Без него: 10 секунд в микроволновке.
 
 16  Adres:     /ru/blog/goryachie-polotenca-v-samolete-i-na-yahte/
     Dosya:     16-goryachie-polotenca-v-samolete-i-na-yahte.html
@@ -94,12 +94,12 @@ Nereye: WordPress sayfa adresi (kalıcı bağlantı) + Yoast SEO başlığı ve 
 18  Adres:     /ru/blog/vlazhnye-polotenca-dlya-kebabnoy-i-rybnogo-restorana/
     Dosya:     18-vlazhnye-polotenca-dlya-kebabnoy-i-rybnogo-restorana.html
     Başlık:    Влажные полотенца для кебабной и рыбного ресторана
-    Açıklama:  Какое влажное полотенце, размер и аромат выбрать для кебабной, гриль-ресторана и рыбного ресторана? Горячая и холодная подача, доставка и заказ с логотипом.
+    Açıklama:  Какое влажное полотенце, размер и аромат выбрать для кебабной, гриль- и рыбного ресторана? Горячая и холодная подача, доставка и заказ с логотипом.
 
 19  Adres:     /ru/blog/vlazhnye-salfetki-s-logotipom-dlya-meropriyatiy/
     Dosya:     19-vlazhnye-salfetki-s-logotipom-dlya-meropriyatiy.html
     Başlık:    Влажные салфетки с логотипом для мероприятий | HijyenLab
-    Açıklama:  Влажные салфетки с логотипом на конгрессах, выставках, гала-ужинах и фестивалях: где раздавать, сколько нужно и когда заказывать. Минимальный заказ и сроки.
+    Açıklama:  Влажные салфетки с логотипом на конгрессах, выставках, гала-ужинах и фестивалях: где раздавать, сколько нужно и когда заказывать. Мин. заказ и сроки.
 
 20  Adres:     /ru/blog/holodnye-polotenca-u-basseyna-na-plyazhe-i-v-spa/
     Dosya:     20-holodnye-polotenca-u-basseyna-na-plyazhe-i-v-spa.html
