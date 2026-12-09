@@ -45,3 +45,29 @@ test('wiring: logo/product/quote hooks exist; no GA/gtag or third-party script; 
   assert(html.includes("connect-src 'self'")); assert(headers.includes("frame-ancestors 'self' https://www.hijyenlab.com https://hijyenlab.com"));
   assert(html.indexOf('atolye-events.js') > 0 && html.indexOf('atolye-events.js') < html.indexOf('product-ui.js'));
 });
+test('site → atölye: product command accepted only from parent frame and hijyenlab.com (preview origin only on preview); reply to sender', async () => {
+  assert.equal(ev.siteCommand({ type: 'hl_site', komut: 'urun', urun: ' bm545 ' }), 'BM545');
+  assert.equal(ev.siteCommand({ type: 'hl_site', komut: 'urun', urun: 'XX' }), '');
+  assert.equal(ev.siteCommand({ type: 'hl_site', komut: 'sil' }), null);
+  assert.equal(ev.siteCommand('hl_site'), null);
+  assert.deepEqual(ev.commandOrigins('https://atolye.hijyenlab.com'), ['https://www.hijyenlab.com', 'https://hijyenlab.com']);
+  assert(ev.commandOrigins(ev.PREVIEW_ORIGIN).includes(ev.PREVIEW_ORIGIN));
+  function setup(selfOrigin = 'https://atolye.hijyenlab.com') {
+    const replies = [], selected = [], parent = { postMessage: (m, o) => replies.push([m, o]) };
+    let handler; const w = { parent, location: { origin: selfOrigin }, HLI18n: { lang: 'en' }, addEventListener: (n, f) => { handler = f; } };
+    ev.listen(w, id => { selected.push(id); });
+    return { replies, selected, parent, fire: e => handler(e) };
+  }
+  const flush = () => new Promise(r => setTimeout(r, 0));
+  let s = setup(); s.fire({ source: s.parent, origin: 'https://www.hijyenlab.com', data: { type: 'hl_site', komut: 'urun', urun: 'BM545' } }); await flush();
+  assert.deepEqual(s.selected, ['BM545']);
+  assert.deepEqual(s.replies, [[{ type: 'hl_atolye', event: 'hl_atolye_urun_hazir', params: { hl_dil: 'en', hl_urun: 'BM545', hl_sonuc: 'tamam' } }, 'https://www.hijyenlab.com']]);
+  s = setup(); s.fire({ source: s.parent, origin: 'https://hijyenlab.com', data: { type: 'hl_site', komut: 'urun', urun: 'NOPE' } }); await flush();
+  assert.deepEqual(s.selected, []); assert.equal(s.replies[0][0].params.hl_sonuc, 'gecersiz');
+  for (const bad of [{ origin: 'https://evil.example' }, { origin: ev.PREVIEW_ORIGIN }, { origin: 'https://www.hijyenlab.com', source: {} }]) {
+    s = setup(); s.fire({ source: bad.source || s.parent, origin: bad.origin, data: { type: 'hl_site', komut: 'urun', urun: 'BM21' } }); await flush();
+    assert.deepEqual([s.selected, s.replies], [[], []], JSON.stringify(bad.origin));
+  }
+  s = setup(ev.PREVIEW_ORIGIN); s.fire({ source: s.parent, origin: ev.PREVIEW_ORIGIN, data: { type: 'hl_site', komut: 'urun', urun: 'oshibori' } }); await flush();
+  assert.deepEqual(s.selected, ['OSHIBORI']); assert.equal(s.replies[0][1], ev.PREVIEW_ORIGIN);
+});
