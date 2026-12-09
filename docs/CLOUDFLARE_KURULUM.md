@@ -30,6 +30,8 @@ My Profile → API Tokens → Create Token → Custom token yolunu izleyin. Gere
 - Zone · Zone · Read (yalnız hijyenlab.com)
 - Zone · DNS · Edit (yalnız hijyenlab.com; özel alan adının kaydı için)
 
+**İlk yayından sonra:** Atölye adresi (`atolye.hijyenlab.com`) bir kez oluştuktan sonra anahtarı düzenleyip **Zone · DNS · Edit** iznini kaldırın. Sonraki yayınlar bu izne ihtiyaç duymaz; anahtar sızsa bile alan adı yönlendirilemez.
+
 Ayrıca hesap kimliğini (**Account ID**) not edin. Sağ menüde görünür.
 
 ## 4. Panel girişi (Cloudflare Access)
@@ -47,6 +49,18 @@ Ayrıca hesap kimliğini (**Account ID**) not edin. Sağ menüde görünür.
    - **Team domain**: Zero Trust → Settings → Custom pages bölümünde görünür, örneğin `hijyenlab.cloudflareaccess.com`.
 
 Not: Uygulama Access imzasını kendisi de doğrular. Biri Access'i atlayıp sahte başlık gönderse bile panel açılmaz. Ayrıca e-posta, `HL_ADMIN_USER_IDS` listesinde olmalıdır.
+
+## 4a. Talep formunu sahte trafiğe karşı koruma (zorunlu)
+
+Uygulamanın kendi sınırı var (aynı IP'den 10 dakikada en çok 5 talep, genel olarak dakikada en çok 20 talep). Çok sayıda farklı IP'den gelen sahte trafik genel sınırı doldurursa gerçek müşteriler bir süre talep gönderemez; ekranda WhatsApp seçeneği gösterilir. Bunu önlemek için Cloudflare'de bir hız kuralı açın:
+
+1. Cloudflare → hijyenlab.com → Security → WAF → **Rate limiting rules** → Create rule.
+2. Eşleşme: **URI Path** equals `/api/leads` **ve** **Request Method** equals `POST`. (Alan adı kısıtlamak için ayrıca Hostname equals `atolye.hijyenlab.com`.)
+3. Sayım: **IP** başına. Planınızın izin verdiği en uzun süreyi seçin; ücretsiz planda 10 saniyede 2 istek uygundur. Ücretli planda 10 dakikada 5 istek önerilir.
+4. Eylem: **Block**; süre: planın izin verdiği en uzun süre.
+5. Kaydedin. Ardından Security → Events ekranında kuralın göründüğünü kontrol edin.
+
+Bu kural yalnız talep gönderimini sınırlar; sayfaların açılmasını etkilemez.
 
 ## 5. GitHub ayarları
 

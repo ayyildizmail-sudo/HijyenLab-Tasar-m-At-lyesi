@@ -5,6 +5,9 @@
 #   Variables: HL_D1_DATABASE_ID, HL_ACCESS_TEAM_DOMAIN, HL_ACCESS_AUD, HL_ADMIN_USER_IDS
 #   İsteğe bağlı Variables: HL_DOMAIN, HL_WORKER_NAME, HL_D1_DATABASE_NAME, HL_NOTIFY_TO, HL_NOTIFY_FROM (talep bildirimi)
 # Ayrıntı: docs/CLOUDFLARE_KURULUM.md
+#
+# Güvenlik: Cloudflare anahtarı YALNIZ "Veritabanı göçleri" ve "Yayın" adımlarında görünür.
+# Paket kurulumu, testler ve derleme anahtarı göremez. Hazır eylemler commit kimliğine sabitlenmiştir.
 name: Cloudflare yayını
 
 on:
@@ -26,12 +29,10 @@ jobs:
   deploy:
     if: ${{ inputs.onay == 'YAYINLA' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 40
     environment: production
     env:
       WRANGLER_SEND_METRICS: 'false'
-      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
       HL_DEPLOY: cloudflare
       HL_D1_DATABASE_ID: ${{ vars.HL_D1_DATABASE_ID }}
       HL_D1_DATABASE_NAME: ${{ vars.HL_D1_DATABASE_NAME }}
@@ -43,27 +44,45 @@ jobs:
       HL_NOTIFY_TO: ${{ vars.HL_NOTIFY_TO }}
       HL_NOTIFY_FROM: ${{ vars.HL_NOTIFY_FROM }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: '22.13'
           cache: npm
       - name: Ayarları denetle
+        env:
+          HAS_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
+          HAS_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID != '' }}
         run: |
-          test -n "$CLOUDFLARE_API_TOKEN" || { echo "CLOUDFLARE_API_TOKEN gizli değeri yok"; exit 1; }
-          test -n "$CLOUDFLARE_ACCOUNT_ID" || { echo "CLOUDFLARE_ACCOUNT_ID gizli değeri yok"; exit 1; }
+          test "$HAS_TOKEN" = "true" || { echo "CLOUDFLARE_API_TOKEN gizli değeri yok"; exit 1; }
+          test "$HAS_ACCOUNT" = "true" || { echo "CLOUDFLARE_ACCOUNT_ID gizli değeri yok"; exit 1; }
           test -n "$HL_ACCESS_TEAM_DOMAIN" -a -n "$HL_ACCESS_AUD" || { echo "Panel girişi (Cloudflare Access) ayarları eksik; panel korumasız yayına alınmaz."; exit 1; }
           echo "$HL_ADMIN_USER_IDS" | grep -q '@' || { echo "HL_ADMIN_USER_IDS içinde yönetici e-postası yok"; exit 1; }
+      # Test kapısıyla (test.yml) aynı ortam: yazı tipleri, Python görsel kütüphanesi, Playwright.
+      - name: Yazı tipleri ve Python görsel kütüphanesi
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q --no-install-recommends fontconfig fonts-crosextra-caladea fonts-crosextra-carlito fonts-dejavu-core fonts-dejavu-mono fonts-freefont-ttf fonts-inter fonts-ipafont-gothic fonts-jetbrains-mono fonts-liberation fonts-liberation2 fonts-noto-color-emoji fonts-opensymbol fonts-tlwg-loma-otf fonts-unifont fonts-wqy-zenhei python3-pil python3-numpy
+          printf '%s\n' '<?xml version="1.0"?>' '<!DOCTYPE fontconfig SYSTEM "urn:fontconfig:fonts.dtd">' '<fontconfig><alias><family>sans-serif</family><prefer><family>Inter</family></prefer></alias><alias><family>system-ui</family><prefer><family>Inter</family></prefer></alias></fontconfig>' | sudo tee /etc/fonts/conf.d/56-prefer-inter.conf >/dev/null
+          fc-cache -f >/dev/null
       - name: Bağımlılıklar
         run: npm ci --no-fund --no-audit
-      - name: Testler (test kapısıyla aynı; gizli müşteri görseli gerektirenler ayrı raporlanır)
+      - name: Tarayıcı (çok dil duman testi için Playwright + Chromium)
+        run: npm i --no-save --no-fund --no-audit playwright@1.63.0 && npx playwright install --with-deps chromium
+      - name: Testler (test kapısıyla aynı)
         run: npm run test:server && npm run lint && node scripts/run-tests.mjs
       - name: Derleme
         # Logo kapısı bir üst adımda koştu; burada yalnız dosyalar hazırlanıp derlenir.
         run: node scripts/prepare-legacy-frontend.mjs --preview-only && node scripts/run-framework.mjs build
       - name: Veritabanı göçleri (uzak D1)
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
           node scripts/cloudflare-config.mjs
           npx wrangler d1 migrations apply "${HL_D1_DATABASE_NAME:-hijyenlab-atolye}" --remote --config wrangler.migrations.json
       - name: Yayın
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: npx wrangler deploy --config dist/server/wrangler.json
