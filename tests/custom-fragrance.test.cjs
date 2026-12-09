@@ -23,7 +23,7 @@ assert.throws(()=>c.fragranceSubmission('other'),/Özel koku/);await assert.reje
 $('qty').value='19999';$('qty').dispatchEvent(new Event('change'));assert.equal(c.fragranceReady(),false);assert.equal($('fragranceContinue').disabled,true);
 $('qty').value='20000';$('qty').dispatchEvent(new Event('change'));assert.equal(c.fragranceReady(),false,'lowering quantity revokes confirmation');await $('fragranceContinue').onclick();assert(c.fragranceReady());
 name('<img src=x onerror=alert(1)>');assert.equal(c.fragranceReady(),false);assert.equal($('fragrancePriceValue').textContent,'Koku: Diğer: <img src=x onerror=alert(1)>','untrusted name is text, not HTML');
-name('x'.repeat(100));assert.equal(c.fragranceSnapshot().customName.length,80);
+name('x'.repeat(100));assert.equal(c.fragranceSnapshot().customName.length,60,'özel koku adı sunucu sınırı gibi 60 karakter');
 name('Lavanta');await $('fragranceContinue').onclick();const snapshot=c.fragranceSnapshot();c.resetFragrance();assert.equal($('customFragranceName').value,'');c.restoreFragrance(snapshot,true);assert(c.fragranceReady());assert.equal(c.fragranceSnapshot().customName,'Lavanta');
 select('lemon');$('qty').value='10000';assert.equal(c.fragranceMinimumQuantity(),0);assert.equal(c.fragranceError(),'');assert.equal($('customFragranceFields').hidden,true);assert.equal($('customFragranceName').required,false);
 c.selectedPrintMode='unprinted';c.syncFragrance();assert.equal(c.fragranceSnapshot().id,'flambau');assert(c.fragranceReady());assert.equal(vm.runInContext("fragranceButtons.get('other').label.hidden",c),true);

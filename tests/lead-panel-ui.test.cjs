@@ -142,3 +142,21 @@ test('contact-me button is hidden in a foreign market and kept in Turkish',()=>{
   assert.equal(!!f.get('requestContact'),expected,JSON.stringify(extras));assert.ok(f.get('requestComplete'),'tam talep düğmesi etkilenmez');
  }
 });
+// Denetim Y3: özel kokulu Türkiye talebi tam talep olarak gönderilebilir; panelde "Özel koku" satırı görünür.
+test('custom fragrance: provider sends a bounded customFragrance with 20,000+ units; dialog previews it; owner sees the row',async()=>{
+ const source=fs.readFileSync('frontend/app.js','utf8'),start=source.indexOf('globalThis.getHijyenLabLeadRequestContext=function'),end=source.indexOf('// Measurement context',start);
+ const sandbox={isUnprinted:()=>false,UnprintedFlow:{validQuantity:()=>false},productRules:()=>({}),state:{requestedQuantity:20000,text:'Marka',logo:'x',photoLayout:null,bg:'#ffffff',font:'sans-serif'},rearContent:{},leadValues:()=>({customer:'İşletme',contact:'Yetkili',phone:'05001234567',province:'',district:''}),fragranceSnapshot:()=>({id:'other',label:'Diğer: Lavanta',customName:'Lavanta'}),currentProduct:()=>({id:'BM12'}),Fragrance:{CUSTOM_MINIMUM:20000},getHijyenLabSummaryHelpContext:()=>({quantity:20000})};
+ vm.runInNewContext(source.slice(start,end),sandbox);let p=sandbox.getHijyenLabLeadRequestContext('complete');
+ assert.equal(p.kind,'complete');assert.equal(p.fragrance,null);assert.equal(p.customFragrance,'Lavanta');assert.equal(p.quantity,20000);
+ sandbox.getHijyenLabSummaryHelpContext=()=>({quantity:19999});assert.equal(sandbox.getHijyenLabLeadRequestContext('complete'),null,'20.000 altı tam talep olmaz');
+ sandbox.state.requestedQuantity=5200;p=sandbox.getHijyenLabLeadRequestContext('contact_request');assert.equal(p.customFragrance,'Lavanta');assert.equal(p.quantity,null,'kural dışı adet uydurulmaz');
+ sandbox.fragranceSnapshot=()=>({id:'lemon'});sandbox.getHijyenLabSummaryHelpContext=()=>({quantity:5200});p=sandbox.getHijyenLabLeadRequestContext('complete');assert(!('customFragrance' in p),'standart kokuda alan yok');
+ const f=fixture(),sent=[];const context={...partial(),kind:'complete',productId:'BM12',quantity:20000,fragrance:null,customFragrance:'Lavanta',design:{background:'#ffffff',frontInkColors:[],frontText:'Marka',frontFont:'sans-serif',rearText:'',rearInkColor:'',qrEnabled:false,qrUrl:''},contact:{...partial().contact,companyName:'Test işletme'}};
+ const {api}=load('visitor-requests.js',{getHijyenLabLeadRequestContext:()=>context,fetch:async(path,opts)=>{const b=JSON.parse(opts.body);sent.push(b);return ok({accepted:true,requestId:b.requestId});}});
+ assert.equal(api.requestError(context),'');assert.match(api.requestError({...context,quantity:19999}),/20\.000/);assert.match(api.requestError({...context,fragrance:'lemon'}),/Özel koku/);assert.match(api.requestError({...context,customFragrance:'x'.repeat(61)}),/60/);
+ api.mount(f.doc,{leadEnabled:true});assert.equal(f.get('requestComplete').disabled,false);f.get('requestComplete').onclick();assert.match(f.get('requestPreview').textContent,/Koku: Özel koku: Lavanta/);
+ f.get('requestConsent').checked=true;await f.get('requestSend').onclick();assert.equal(sent[0].customFragrance,'Lavanta');assert.equal(sent[0].fragrance,null);assert.match(f.get('requestStatus').textContent,/kaydedildi/);
+ const g=fixture(true);const panel=load('admin-panel.js',{fetch:async(path)=>ok(path.includes('/stats')?stats:{items:[{...lead(),kind:'complete',productId:'BM12',quantity:20000,customFragrance:'Lavanta'},{...lead(),id:'plain'}],nextOffset:null})}).api;
+ panel.mount(g.doc);await tick();const [withCustom,plain]=g.get('adminLeads').children;const rows=a=>{const dl=a.children.find(n=>n.tagName==='dl');return dl.children.map(n=>n.textContent);};
+ const r=rows(withCustom);assert.equal(r[r.indexOf('Özel koku')+1],'Lavanta (en az 20.000 adet)');assert(!rows(plain).includes('Özel koku'));
+});

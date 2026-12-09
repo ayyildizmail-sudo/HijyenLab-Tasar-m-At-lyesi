@@ -104,3 +104,15 @@ test('route tekrar işaretini bildirime iletir', () => {
   const route = readFileSync(new URL('../app/api/leads/route.ts', import.meta.url), 'utf8');
   assert.match(route, /repeat: meta\?\.repeat === true/);
 });
+
+// Denetim Y3: Türkiye özel koku talebinde e-postada yalnız "Özel koku istendi" yazar, koku adı yazmaz.
+test('Türkiye özel koku talebi e-postada adı olmadan özetlenir', async () => {
+  const sent = [], e = mailEnv(async m => { sent.push(m); }), db = database();
+  const body = lead({ quantity: 20000, fragrance: null, customFragrance: 'Gizli Lavanta Kokusu' });
+  const hooks = { onCreated: (v, id, t, meta) => notifyNewLead(e, v, id, t, { EmailMessage: FakeEmailMessage, repeat: meta?.repeat === true }) };
+  assert.equal((await handleLeadIngest(req(body), e, db, now, moderation, hooks)).status, 201);
+  const { subject, body: text } = decode(sent[0].raw);
+  assert.match(text, /Özel koku istendi/); assert.match(text, /Adet: 20\.000/);
+  assert.ok(!(subject + text).includes('Lavanta'), 'koku adı e-postaya yazılmamalı');
+  assert.ok(!summarize(lead(), 'x', now).lines.includes('Özel koku istendi'));
+});

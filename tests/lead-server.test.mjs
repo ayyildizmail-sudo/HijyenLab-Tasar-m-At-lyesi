@@ -4,6 +4,9 @@ import { DatabaseSync } from 'node:sqlite';
 import { randomUUID } from 'node:crypto';
 import { readFileSync,readdirSync } from 'node:fs';
 import * as productionApi from '../server/lead-service.mjs';
+import { COMMERCIAL_RULES } from '../server/commercial-rules.generated.mjs';
+import { createRequire } from 'node:module';
+const require=createRequire(import.meta.url);
 // Explicit trusted SERVER fixture only: preserve DB/idempotency tests without enabling a provider.
 // Default production denial/bypass/outage/revision tests live in content-safety.test.mjs.
 const testModeration={adapter:{async assess({revision,policyVersion}){return {state:'approved',revision,policyVersion};}}};
@@ -175,4 +178,24 @@ test('same phone over 3 per day is stored as repeat, other phones and later days
  const cap=database();for(let i=0;i<20;i++)await expect(await api.handleLeadIngest(req('/api/leads',lead({contact:{...lead().contact,phone:'+90 555 300 00 '+String(10+i)}})),env,cap,now),201);
  await expect(await api.handleLeadIngest(req('/api/leads',lead({contact:{...lead().contact,phone:'+90 555 399 99 99'}})),env,cap,now),429);
  assert.equal(api.GLOBAL_PER_MINUTE,20);assert.equal(api.PHONE_REPEAT_AFTER,3);assert.equal(api.IP_MAX,5);
+});
+
+// Denetim Y3: Türkiye talebinde özel koku ("Diğer") için isteğe bağlı customFragrance (en çok 60 karakter).
+// Kural tek kaynaktan: en az 20.000 adet (frontend/fragrance.js → commercial-rules.generated.mjs).
+test('Turkish custom fragrance: bounded, needs 20,000 units, no standard fragrance, printed only; stored and listed',async()=>{
+ api.resetIpLimit?.();const custom=(extra={})=>lead({quantity:20000,fragrance:null,customFragrance:'Lavanta',...extra});
+ assert.equal(api.validateLead(custom()),true);assert.equal(api.validateLead(custom({customFragrance:'x'.repeat(60)})),true);
+ assert.equal(api.validateLead(lead({customFragrance:''})),true,'boş dize = özel koku yok');
+ assert.equal(api.validateLead(custom({kind:'contact_request',quantity:null,productId:null,design:null})),true);
+ for(const bad of [custom({quantity:19999}),custom({fragrance:'lemon'}),custom({customFragrance:'x'.repeat(61)}),custom({customFragrance:'Lav\u0001anta'}),custom({customFragrance:42}),custom({customFragrance:null}),lead({fragrance:null,customFragrance:''}),lead({fragrance:null,customFragrance:'   '}),custom({printMode:'unprinted',design:null,quantity:20000}),custom({kind:'contact_request',quantity:5200})])assert.equal(api.validateLead(bad),false,JSON.stringify({q:bad.quantity,f:bad.fragrance,c:bad.customFragrance,m:bad.printMode}));
+ assert.equal(api.validateLead({...foreign(),customFragrance:'Lavanta'}),false,'yurt dışında market.customFragrance kullanılır');
+ assert.equal(COMMERCIAL_RULES.customFragranceMinimum,require('../frontend/fragrance.js').CUSTOM_MINIMUM);assert.equal(COMMERCIAL_RULES.customFragranceMinimum,20000);
+ const db=database(),p=custom({customFragrance:'  Lavanta  '});await expect(await ingest(db,p),201);
+ assert.equal(db.sql.prepare('SELECT custom_fragrance FROM leads WHERE id=?').get(p.requestId).custom_fragrance,'Lavanta');
+ const t=lead();await expect(await ingest(db,t),201);
+ const list=await expect(await api.handleAdminLeads(req('/api/admin/leads',undefined,'GET'),env,db,owner,now),200);
+ assert.equal(list.items.find(x=>x.id===p.requestId).customFragrance,'Lavanta');assert.equal(list.items.find(x=>x.id===p.requestId).fragrance,null);assert.equal(list.items.find(x=>x.id===t.requestId).customFragrance,null);
+ // Veritabanı kısıtı da aynı kuralı korur.
+ assert.throws(()=>db.sql.prepare("UPDATE leads SET custom_fragrance=? WHERE id=?").run('x'.repeat(61),p.requestId),/CHECK/);
+ assert.throws(()=>db.sql.prepare("UPDATE leads SET custom_fragrance=NULL WHERE id=?").run(p.requestId),/CHECK/,'tam talepte koku ya da özel koku zorunlu');
 });

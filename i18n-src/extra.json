@@ -467,5 +467,29 @@
   "Γεια σας, δεν μπόρεσα να στείλω το αίτημα προσφοράς μέσω της φόρμας. Θα ήθελα να το στείλω μέσω WhatsApp.",
   "Здравейте, не успях да изпратя запитването си за оферта през формуляра. Бих искал да го изпратя през WhatsApp.",
   "Salve, non sono riuscito a inviare la richiesta di preventivo tramite il modulo. Vorrei inviarla tramite WhatsApp."
+ ],
+ "Özel koku bilgisini kontrol edin (en çok 60 karakter).": [
+  "Please check the custom fragrance (up to 60 characters).",
+  "Bitte prüfen Sie den Wunschduft (höchstens 60 Zeichen).",
+  "Vérifiez le parfum personnalisé (60 caractères maximum).",
+  "Revise la fragancia personalizada (máximo 60 caracteres).",
+  "Проверьте название особого аромата (не более 60 символов).",
+  "Verificați parfumul personalizat (maximum 60 de caractere).",
+  "يرجى التحقق من العطر الخاص (60 حرفًا كحد أقصى).",
+  "Ελέγξτε το ειδικό άρωμα (έως 60 χαρακτήρες).",
+  "Проверете специалния аромат (до 60 знака).",
+  "Controlli la fragranza personalizzata (massimo 60 caratteri)."
+ ],
+ "Özel koku için en az 20.000 adet seçin.": [
+  "For a custom fragrance, choose at least 20,000 units.",
+  "Für einen Wunschduft wählen Sie mindestens 20.000 Stück.",
+  "Pour un parfum personnalisé, choisissez au moins 20 000 unités.",
+  "Para una fragancia personalizada, elija al menos 20.000 unidades.",
+  "Для особого аромата выберите не менее 20 000 штук.",
+  "Pentru un parfum personalizat, alegeți cel puțin 20.000 de bucăți.",
+  "للعطر الخاص، اختاروا 20.000 قطعة على الأقل.",
+  "Για ειδικό άρωμα, επιλέξτε τουλάχιστον 20.000 τεμάχια.",
+  "За специален аромат изберете поне 20 000 броя.",
+  "Per una fragranza personalizzata, scelga almeno 20.000 pezzi."
  ]
 }

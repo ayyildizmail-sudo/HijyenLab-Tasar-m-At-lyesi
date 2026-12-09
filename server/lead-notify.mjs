@@ -46,6 +46,8 @@ export function summarize(lead, id, now) {
   } else if (Number.isFinite(lead.quantity)) {
     lines.push('Adet: ' + n(lead.quantity));
   }
+  // Türkiye özel koku: koku adı müşterinin yazdığı serbest metindir, e-postaya yazılmaz (yurt dışıyla aynı).
+  if (!market && typeof lead.customFragrance === 'string' && lead.customFragrance.trim()) lines.push('Özel koku istendi');
   if (Number.isFinite(lead.heaterQuantity) && lead.heaterQuantity > 0) lines.push('Isıtıcı dolap: ' + n(lead.heaterQuantity) + ' adet');
   const subject = 'Yeni teklif talebi · ' + (lead.productId || 'ürün') + (market && Number.isFinite(market.cartons) ? ' · ' + n(market.cartons) + ' koli' : Number.isFinite(lead.quantity) ? ' · ' + n(lead.quantity) + ' adet' : '');
   return { subject, lines };

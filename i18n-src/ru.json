@@ -1574,5 +1574,7 @@
  "Önerilen renk:": "Рекомендуемый цвет:",
  "Şu anda çok sayıda talep geliyor; talebiniz kaydedilemedi. Bilgilerinizi WhatsApp ile hemen iletebilirsiniz.": "Сейчас поступает очень много запросов, ваш запрос не удалось сохранить. Вы можете сразу отправить свои данные через WhatsApp.",
  "WhatsApp ile devam et": "Продолжить в WhatsApp",
- "Merhaba, teklif talebimi formdan gönderemedim. Talebimi WhatsApp üzerinden iletmek istiyorum.": "Здравствуйте, мне не удалось отправить запрос на предложение через форму. Хочу отправить его через WhatsApp."
+ "Merhaba, teklif talebimi formdan gönderemedim. Talebimi WhatsApp üzerinden iletmek istiyorum.": "Здравствуйте, мне не удалось отправить запрос на предложение через форму. Хочу отправить его через WhatsApp.",
+ "Özel koku bilgisini kontrol edin (en çok 60 karakter).": "Проверьте название особого аромата (не более 60 символов).",
+ "Özel koku için en az 20.000 adet seçin.": "Для особого аромата выберите не менее 20 000 штук."
 }

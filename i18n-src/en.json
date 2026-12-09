@@ -1574,5 +1574,7 @@
  "Önerilen renk:": "Suggested colour:",
  "Şu anda çok sayıda talep geliyor; talebiniz kaydedilemedi. Bilgilerinizi WhatsApp ile hemen iletebilirsiniz.": "We are receiving a lot of requests right now, so your request could not be saved. You can send your details straight away via WhatsApp.",
  "WhatsApp ile devam et": "Continue on WhatsApp",
- "Merhaba, teklif talebimi formdan gönderemedim. Talebimi WhatsApp üzerinden iletmek istiyorum.": "Hello, I could not send my quote request through the form. I would like to send it via WhatsApp."
+ "Merhaba, teklif talebimi formdan gönderemedim. Talebimi WhatsApp üzerinden iletmek istiyorum.": "Hello, I could not send my quote request through the form. I would like to send it via WhatsApp.",
+ "Özel koku bilgisini kontrol edin (en çok 60 karakter).": "Please check the custom fragrance (up to 60 characters).",
+ "Özel koku için en az 20.000 adet seçin.": "For a custom fragrance, choose at least 20,000 units."
 }

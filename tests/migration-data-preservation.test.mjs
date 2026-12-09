@@ -26,7 +26,7 @@ test('0004 ve sonraki göçler mevcut talepleri, durum geçmişini ve analitiği
   db.exec('PRAGMA foreign_keys=ON');
   const before = files.filter(f => f < '0004');
   const after = files.filter(f => f >= '0004');
-  assert.deepEqual(after.slice(0, 4), ['0004_lead_product_catalog.sql', '0005_lead_heater_request.sql', '0006_lead_language_market.sql', '0007_lead_repeat.sql']);
+  assert.deepEqual(after.slice(0, 5), ['0004_lead_product_catalog.sql', '0005_lead_heater_request.sql', '0006_lead_language_market.sql', '0007_lead_repeat.sql', '0008_lead_custom_fragrance.sql']);
   before.forEach(f => apply(db, f));
 
   const now = Date.UTC(2026, 10, 1), later = now + 90 * 864e5;
@@ -61,4 +61,35 @@ test('0004 ve sonraki göçler mevcut talepleri, durum geçmişini ve analitiği
   // Talep silinince geçmişi de silinir (yabancı anahtar yeni tabloya bağlı).
   db.prepare('DELETE FROM leads WHERE id=?').run('a3');
   assert.equal(db.prepare("SELECT COUNT(*) n FROM lead_status_audit WHERE lead_id='a3'").get().n, 0);
+});
+
+// 0008 tabloyu yeniden kurar: 0005–0007 sütunları (ısıtıcı, dil, pazar, tekrar) ve durum geçmişi birebir korunmalı.
+test('0008 özel koku göçü sonraki sütunları ve durum geçmişini korur; kısıtlar çalışır', () => {
+  const db = new DatabaseSync(':memory:');
+  db.exec('PRAGMA foreign_keys=ON');
+  files.filter(f => f < '0008').forEach(f => apply(db, f));
+  const ins = db.prepare('INSERT INTO leads (id,kind,print_mode,created_at,expires_at,status,revision,product_id,quantity,fragrance,contact_json,design_json,phone_key,consent_version,payload_hash,heater_quantity,lang,market_json,is_repeat) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)');
+  ins.run('b1', 'complete', 'printed', 1, 100, 'contacted', 1, 'BM12', 5200, 'lemon', '{}', '{}', 'k1', 'lead-v1', 'h1', 2, 'tr', null, 0);
+  ins.run('b2', 'contact_request', 'printed', 2, 100, 'new', 0, 'BM12', 14400, null, '{}', null, 'e:x', 'lead-v1', 'h2', null, 'de', '{"country":"DE","cartons":36,"customFragrance":"Vanille"}', 1);
+  db.prepare('INSERT INTO lead_status_audit (lead_id,actor_id,changed_at,from_status,to_status,from_revision) VALUES (?,?,?,?,?,?)').run('b1', 'owner', 5, 'new', 'contacted', 0);
+  const rows = () => db.prepare('SELECT id,kind,print_mode,status,revision,product_id,quantity,fragrance,heater_quantity,lang,market_json,is_repeat FROM leads ORDER BY id').all();
+  const before = { leads: rows(), audit: db.prepare('SELECT * FROM lead_status_audit').all() };
+  apply(db, '0008_lead_custom_fragrance.sql');
+  assert.deepEqual({ leads: rows(), audit: db.prepare('SELECT * FROM lead_status_audit').all() }, before);
+  assert.deepEqual(db.prepare('PRAGMA foreign_key_check').all(), []);
+  assert.equal(db.prepare('PRAGMA integrity_check').get().integrity_check, 'ok');
+  assert.equal(db.prepare("SELECT COUNT(*) n FROM sqlite_master WHERE name LIKE '\\_\\_%' ESCAPE '\\'").get().n, 0, 'geçici tablo kalmamalı');
+  assert.deepEqual(db.prepare("SELECT name FROM sqlite_master WHERE type='index' AND tbl_name='leads' AND name NOT LIKE 'sqlite_%' ORDER BY name").all().map(r => r.name), ['leads_created_idx', 'leads_expiry_idx', 'leads_phone_created_idx']);
+  // Özel kokulu tam talep artık yazılabilir; eski kısıtlar korunur.
+  const cf = db.prepare("INSERT INTO leads (id,kind,print_mode,created_at,expires_at,product_id,quantity,fragrance,contact_json,design_json,phone_key,consent_version,payload_hash,custom_fragrance) VALUES (?,'complete',?,1,2,'BM12',20000,?,'{}',?,'k','v','h',?)");
+  cf.run('c1', 'printed', null, '{}', 'Lavanta');
+  assert.throws(() => cf.run('c2', 'printed', null, '{}', null), /CHECK/, 'koku da özel koku da yoksa tam talep olmaz');
+  assert.throws(() => cf.run('c3', 'printed', 'lemon', '{}', 'Lavanta'), /CHECK/);
+  assert.throws(() => cf.run('c4', 'unprinted', null, null, 'Lavanta'), /CHECK/);
+  assert.throws(() => cf.run('c5', 'printed', null, '{}', 'x'.repeat(61)), /CHECK/);
+  assert.throws(() => db.prepare("UPDATE leads SET heater_quantity=1, product_id='BM21' WHERE id='b1'").run(), /CHECK/);
+  assert.throws(() => db.prepare("UPDATE leads SET lang='xx' WHERE id='b1'").run(), /CHECK/);
+  assert.throws(() => db.prepare("UPDATE leads SET is_repeat=5 WHERE id='b1'").run(), /CHECK/);
+  db.prepare("DELETE FROM leads WHERE id='b1'").run();
+  assert.equal(db.prepare("SELECT COUNT(*) n FROM lead_status_audit WHERE lead_id='b1'").get().n, 0, 'yabancı anahtar yeni tabloya bağlı');
 });
