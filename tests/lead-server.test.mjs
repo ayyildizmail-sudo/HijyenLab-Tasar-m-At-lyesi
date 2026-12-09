@@ -199,3 +199,15 @@ test('Turkish custom fragrance: bounded, needs 20,000 units, no standard fragran
  assert.throws(()=>db.sql.prepare("UPDATE leads SET custom_fragrance=? WHERE id=?").run('x'.repeat(61),p.requestId),/CHECK/);
  assert.throws(()=>db.sql.prepare("UPDATE leads SET custom_fragrance=NULL WHERE id=?").run(p.requestId),/CHECK/,'tam talepte koku ya da özel koku zorunlu');
 });
+
+// Denetim Y4: "Görsel yüklemeden fiyat al" (müşteri renk beyanı) akışından tam talep. Görsel/yazı yok;
+// design yalnız {source:'declared', ground, inkCount 1–3}. Sahte değer ya da ek alan kabul edilmez.
+test('declared (no image) design: exact shape, 1–3 inks, colored ground minimum; stored and listed as declared',async()=>{
+ api.resetIpLimit?.();const declared=(design={},extra={})=>lead({design:{source:'declared',ground:'white',inkCount:2,...design},...extra});
+ assert.equal(api.validateLead(declared()),true);assert.equal(api.validateLead(declared({ground:'colored'},{quantity:10000})),true);
+ assert.equal(api.validateLead(declared({},{kind:'contact_request',quantity:null})),true);
+ for(const bad of [declared({inkCount:0}),declared({inkCount:4}),declared({inkCount:'2'}),declared({inkCount:2.5}),declared({ground:'pantone'}),declared({source:'uploaded'}),declared({background:'#ffffff'}),declared({ground:'colored'},{quantity:9999}),declared({},{printMode:'unprinted',quantity:400}),lead({design:{source:'declared'}}),lead({design:{...lead().design,source:'declared'}})])assert.equal(api.validateLead(bad),false,JSON.stringify(bad.design)+' '+bad.quantity);
+ const db=database(),p=declared({ground:'colored',inkCount:3},{quantity:10000});await expect(await ingest(db,p),201);
+ const list=await expect(await api.handleAdminLeads(req('/api/admin/leads',undefined,'GET'),env,db,owner,now),200);
+ assert.deepEqual(list.items.find(x=>x.id===p.requestId).design,{source:'declared',ground:'colored',inkCount:3});
+});

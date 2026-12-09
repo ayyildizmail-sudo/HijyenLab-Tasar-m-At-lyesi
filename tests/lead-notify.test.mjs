@@ -116,3 +116,11 @@ test('Türkiye özel koku talebi e-postada adı olmadan özetlenir', async () =>
   assert.ok(!(subject + text).includes('Lavanta'), 'koku adı e-postaya yazılmamalı');
   assert.ok(!summarize(lead(), 'x', now).lines.includes('Özel koku istendi'));
 });
+
+// Denetim Y4: görselsiz (renk beyanı) talep e-postada beyan türüyle özetlenir; kişisel veri yine yok.
+test('görselsiz renk beyanı talebi özetlenir', () => {
+  const { lines } = summarize(lead({ design: { source: 'declared', ground: 'colored', inkCount: 2 } }), 'abcdef12', now);
+  assert.ok(lines.includes('Tasarım: Görsel yok · müşteri renk beyanı (renkli zemin, 2 renk)'));
+  assert.ok(!summarize(lead(), 'x', now).lines.some(l => l.includes('renk beyanı')));
+  for (const v of Object.values(SECRET).filter(Boolean)) assert.ok(!lines.join('\n').includes(v));
+});

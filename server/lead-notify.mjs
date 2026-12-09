@@ -39,6 +39,9 @@ export function summarize(lead, id, now) {
     'Ürün: ' + product + (lead.productId ? ' (' + lead.productId + ')' : ''),
     'Baskı: ' + (lead.printMode === 'unprinted' ? 'Baskısız' : 'Logolu / baskılı'),
   ];
+  // Görselsiz fiyat akışı: yalnız beyan türü, zemin ve renk sayısı (kişisel veri değil).
+  const d = lead.design;
+  if (d && d.source === 'declared') lines.push('Tasarım: Görsel yok · müşteri renk beyanı (' + (d.ground === 'colored' ? 'renkli' : 'beyaz') + ' zemin, ' + Number(d.inkCount) + ' renk)');
   if (market) {
     lines.push('Pazar: Yurt dışı · dil ' + String(market.lang || '').toUpperCase() + (market.country ? ' · ülke ' + market.country : ''));
     if (Number.isFinite(market.cartons)) lines.push('Koli: ' + n(market.cartons));

@@ -160,3 +160,21 @@ test('custom fragrance: provider sends a bounded customFragrance with 20,000+ un
  panel.mount(g.doc);await tick();const [withCustom,plain]=g.get('adminLeads').children;const rows=a=>{const dl=a.children.find(n=>n.tagName==='dl');return dl.children.map(n=>n.textContent);};
  const r=rows(withCustom);assert.equal(r[r.indexOf('Özel koku')+1],'Lavanta (en az 20.000 adet)');assert(!rows(plain).includes('Özel koku'));
 });
+// Denetim Y4: görselsiz fiyat (müşteri renk beyanı) akışından tam talep; panelde "Görsel yok · müşteri renk beyanı" rozeti.
+test('declared quote: provider sends declared ground and ink count, dialog previews it, owner sees the badge',async()=>{
+ const source=fs.readFileSync('frontend/app.js','utf8'),start=source.indexOf('globalThis.getHijyenLabLeadRequestContext=function'),end=source.indexOf('// Measurement context',start);
+ const sandbox={isUnprinted:()=>false,isDeclaredQuote:()=>true,declarationIssue:()=>false,UnprintedFlow:{validQuantity:()=>false},productRules:()=>({}),state:{requestedQuantity:10000,text:'',logo:null,photoLayout:null,bg:'#ffffff',font:'sans-serif',declaration:{version:'declared-inks-v1',ground:'colored',count:2}},rearContent:{},leadValues:()=>({customer:'İşletme',contact:'Yetkili',phone:'05001234567',province:'İstanbul',district:''}),fragranceSnapshot:()=>({id:'lemon'}),currentProduct:()=>({id:'BM12'}),getHijyenLabSummaryHelpContext:()=>({quantity:10000})};
+ vm.runInNewContext(source.slice(start,end),sandbox);let p=sandbox.getHijyenLabLeadRequestContext('complete');
+ assert.deepEqual(JSON.parse(JSON.stringify(p.design)),{source:'declared',ground:'colored',inkCount:2});assert.equal(p.kind,'complete');assert.equal(p.quantity,10000);assert.equal(p.fragrance,'lemon');
+ sandbox.declarationIssue=()=>true;assert.equal(sandbox.getHijyenLabLeadRequestContext('complete'),null,'geçersiz beyanla tam talep yok');
+ sandbox.declarationIssue=()=>false;sandbox.isDeclaredQuote=()=>false;assert.equal(sandbox.getHijyenLabLeadRequestContext('complete'),null,'beyan yoksa ve görsel yoksa eskisi gibi pasif');
+ const f=fixture(),sent=[];const context={...partial(),kind:'complete',productId:'BM12',quantity:10000,fragrance:'lemon',design:{source:'declared',ground:'colored',inkCount:2},contact:{...partial().contact,companyName:'Test işletme'}};
+ const {api}=load('visitor-requests.js',{getHijyenLabLeadRequestContext:()=>context,fetch:async(path,opts)=>{const b=JSON.parse(opts.body);sent.push(b);return ok({accepted:true,requestId:b.requestId});}});
+ assert.equal(api.requestError(context),'');api.mount(f.doc,{leadEnabled:true});assert.equal(f.get('requestComplete').disabled,false);f.get('requestComplete').onclick();
+ const preview=f.get('requestPreview').textContent;assert.match(preview,/Görsel yok · müşteri renk beyanı/);assert.match(preview,/Ambalaj zemini: Renkli/);assert.match(preview,/Toplam baskı rengi \(beyanınız\): 2/);
+ f.get('requestConsent').checked=true;await f.get('requestSend').onclick();assert.deepEqual(sent[0].design,{source:'declared',ground:'colored',inkCount:2});
+ const g=fixture(true);const panel=load('admin-panel.js',{fetch:async(path)=>ok(path.includes('/stats')?stats:{items:[{...lead(),kind:'complete',productId:'BM12',quantity:10000,fragrance:'lemon',design:{source:'declared',ground:'colored',inkCount:2}},{...lead(),id:'other'}],nextOffset:null})}).api;
+ panel.mount(g.doc);await tick();const [dec,plain]=g.get('adminLeads').children;const badges=a=>a.children[0].children.map(n=>n.textContent);
+ assert(badges(dec).includes('Görsel yok · müşteri renk beyanı'));assert(!badges(plain).includes('Görsel yok · müşteri renk beyanı'));
+ const details=dec.children.find(n=>n.tagName==='details');const dl=details.children.find(n=>n.tagName==='dl').children.map(n=>n.textContent);assert.deepEqual(dl,['Ambalaj zemini','Renkli','Beyan edilen baskı rengi','2 renk']);
+});

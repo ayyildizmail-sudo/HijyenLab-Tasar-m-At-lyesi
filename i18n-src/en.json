@@ -1576,5 +1576,7 @@
  "WhatsApp ile devam et": "Continue on WhatsApp",
  "Merhaba, teklif talebimi formdan gönderemedim. Talebimi WhatsApp üzerinden iletmek istiyorum.": "Hello, I could not send my quote request through the form. I would like to send it via WhatsApp.",
  "Özel koku bilgisini kontrol edin (en çok 60 karakter).": "Please check the custom fragrance (up to 60 characters).",
- "Özel koku için en az 20.000 adet seçin.": "For a custom fragrance, choose at least 20,000 units."
+ "Özel koku için en az 20.000 adet seçin.": "For a custom fragrance, choose at least 20,000 units.",
+ "Görsel yok · müşteri renk beyanı": "No image · customer colour declaration",
+ "Toplam baskı rengi (beyanınız):": "Total print colours (your declaration):"
 }

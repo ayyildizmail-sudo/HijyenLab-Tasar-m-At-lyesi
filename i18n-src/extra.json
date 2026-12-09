@@ -491,5 +491,29 @@
   "Για ειδικό άρωμα, επιλέξτε τουλάχιστον 20.000 τεμάχια.",
   "За специален аромат изберете поне 20 000 броя.",
   "Per una fragranza personalizzata, scelga almeno 20.000 pezzi."
+ ],
+ "Görsel yok · müşteri renk beyanı": [
+  "No image · customer colour declaration",
+  "Kein Bild · Farbangabe des Kunden",
+  "Pas d’image · couleurs déclarées par le client",
+  "Sin imagen · colores declarados por el cliente",
+  "Без изображения · цвета указаны клиентом",
+  "Fără imagine · culori declarate de client",
+  "بدون صورة · ألوان صرّح بها العميل",
+  "Χωρίς εικόνα · δήλωση χρωμάτων από τον πελάτη",
+  "Без изображение · цветове, посочени от клиента",
+  "Nessuna immagine · colori dichiarati dal cliente"
+ ],
+ "Toplam baskı rengi (beyanınız):": [
+  "Total print colours (your declaration):",
+  "Druckfarben insgesamt (Ihre Angabe):",
+  "Total des couleurs d’impression (votre déclaration) :",
+  "Total de colores de impresión (su declaración):",
+  "Всего цветов печати (по вашим данным):",
+  "Total culori de tipar (declarația dvs.):",
+  "إجمالي ألوان الطباعة (حسب تصريحكم):",
+  "Σύνολο χρωμάτων εκτύπωσης (δήλωσή σας):",
+  "Общо печатни цветове (по ваши данни):",
+  "Totale colori di stampa (sua dichiarazione):"
  ]
 }

@@ -70,7 +70,14 @@
         article.append(details, node('p', 'Talep no: ' + text(lead.id) + ' · Saklama sonu: ' + date(lead.expiresAt), 'adminHint'));
         if (lead.printMode === 'unprinted') article.append(node('p', 'Baskısız; klişe uygulanmaz', 'adminNotice'));
         article.append(node('p', 'İçerik denetimi: yalnız yerel küfür/hakaret listesi. Otomatik bağlam denetimi yapılmadı; yazıları gözle kontrol edin.', 'adminHint'));
-        if (lead.printMode !== 'unprinted' && lead.design) {
+        const declared = lead.printMode !== 'unprinted' && lead.design?.source === 'declared';
+        if (declared) {
+          // Görselsiz fiyat akışı: görsel ya da yazı yok; yalnız müşterinin beyan ettiği zemin ve renk sayısı.
+          heading.append(node('span', 'Görsel yok · müşteri renk beyanı', 'adminBadge adminBadgeDeclared'));
+          const designDetails = node('details'), designTitle = node('summary', 'Müşteri renk beyanı'), designList = node('dl');
+          for (const [label, value] of [['Ambalaj zemini', { white: 'Beyaz', colored: 'Renkli' }[lead.design.ground]], ['Beyan edilen baskı rengi', Number.isInteger(lead.design.inkCount) ? lead.design.inkCount + ' renk' : null]]) designList.append(node('dt', label), node('dd', text(value)));
+          designDetails.append(designTitle, designList, node('p', 'Görsel yüklenmedi; renk sayısı müşteri beyanıdır, teknik inceleme gerekir.', 'adminHint')); article.append(designDetails);
+        } else if (lead.printMode !== 'unprinted' && lead.design) {
           const designDetails = node('details'), designTitle = node('summary', 'Gönderilen tasarım bilgileri'), designList = node('dl');
           for (const [label, value] of [['Zemin', lead.design.background], ['Ön yüz yazısı', lead.design.frontText], ['Ön yüz yazı tipi', {simple:'Sade',classic:'Klasik',bold:'Güçlü'}[lead.design.frontTextStyle] || lead.design.frontFont], ['Ön baskı renkleri', Array.isArray(lead.design.frontInkColors) ? lead.design.frontInkColors.join(', ') : null], ['Arka yüz yazısı', lead.design.rearText], ['Arka baskı rengi', lead.design.rearInkColor], ['QR bağlantısı', lead.design.qrEnabled === true ? lead.design.qrUrl : null]]) designList.append(node('dt', label), node('dd', text(value)));
           designDetails.append(designTitle, designList); article.append(designDetails);
