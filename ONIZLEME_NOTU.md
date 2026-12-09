@@ -10,5 +10,5 @@ Bu dal yalnızca **deneme** içindir; canlı site değildir.
 ## Çok dil önizlemesi (`cok-dil/`)
 
 - Adres: `.../cok-dil/?lang=en` (tr, en, de, fr, es, ru, ro, ar, el, bg, it).
-- Kaynak: `yayin/hazirlik` dalı, commit `3f234c7`, klasör `frontend/` (KVKK sayfalarındaki güncel adres düzeltmesi korunarak kopyalandı).
+- Kaynak: `yayin/hazirlik` dalı, commit `d302c02`, klasör `frontend/` (KVKK sayfalarındaki güncel adres düzeltmesi korunarak kopyalandı).
 - Statik sayfa: yabancı dildeki "Teklif isteğimi gönder" sunucu olmadığı için kaydedilmez; WhatsApp bağlantısı çalışır.
