@@ -70,4 +70,9 @@ test('site → atölye: product command accepted only from parent frame and hijy
   }
   s = setup(ev.PREVIEW_ORIGIN); s.fire({ source: s.parent, origin: ev.PREVIEW_ORIGIN, data: { type: 'hl_site', komut: 'urun', urun: 'oshibori' } }); await flush();
   assert.deepEqual(s.selected, ['OSHIBORI']); assert.equal(s.replies[0][1], ev.PREVIEW_ORIGIN);
+  // Seçim başarısız olursa (atölye hazır değil) 'gecersiz' denmez; yanıt verilmez ki ana site yeniden yüklemeye dönsün.
+  { const replies = [], parent = { postMessage: (m, o) => replies.push([m, o]) }; let handler;
+    ev.listen({ parent, location: { origin: 'https://atolye.hijyenlab.com' }, HLI18n: { lang: 'tr' }, addEventListener: (n, f) => { handler = f; } }, () => Promise.reject(Error('hazır değil')));
+    handler({ source: parent, origin: 'https://www.hijyenlab.com', data: { type: 'hl_site', komut: 'urun', urun: 'BM21' } }); await flush(); await flush();
+    assert.deepEqual(replies, []); }
 });
