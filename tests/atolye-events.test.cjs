@@ -1,0 +1,47 @@
+'use strict';
+// GA olayları üst sayfaya postMessage ile: yalnız iframe içinde, yalnız hijyenlab.com origin'ine, kişisel veri olmadan.
+const test = require('node:test'), assert = require('node:assert/strict'), fs = require('node:fs');
+const ev = require('../frontend/atolye-events.js');
+test('target origin: only www.hijyenlab.com or hijyenlab.com; ancestorOrigins[0] wins over referrer', () => {
+  assert.equal(ev.targetOrigin('https://www.hijyenlab.com/en/urunler/?x=1#a', null), 'https://www.hijyenlab.com');
+  assert.equal(ev.targetOrigin('https://hijyenlab.com/', []), 'https://hijyenlab.com');
+  assert.equal(ev.targetOrigin('', ['https://www.hijyenlab.com']), 'https://www.hijyenlab.com');
+  assert.equal(ev.targetOrigin('https://www.hijyenlab.com/', ['https://evil.example']), null, 'gerçek üst çerçeve farklıysa gönderilmez');
+  for (const ref of ['http://www.hijyenlab.com/', 'https://atolye.hijyenlab.com/', 'https://www.hijyenlab.com.evil.example/', 'https://evilhijyenlab.com/', '', 'not a url', null]) assert.equal(ev.targetOrigin(ref, null), null, String(ref));
+});
+test('payload is an allowlist: hl_dil always; hl_urun only for known products; PII and unknown events dropped', () => {
+  assert.deepEqual(ev.payload('hl_atolye_logo', { name: 'Ayşe', phone: '0500', file: 'logo.png' }, 'de'), { type: 'hl_atolye', event: 'hl_atolye_logo', params: { hl_dil: 'de' } });
+  assert.deepEqual(ev.payload('hl_atolye_urun', { hl_urun: 'bm21', email: 'a@b.c' }, 'tr'), { type: 'hl_atolye', event: 'hl_atolye_urun', params: { hl_dil: 'tr', hl_urun: 'BM21' } });
+  assert.equal(ev.payload('hl_atolye_urun', { hl_urun: 'XX' }, 'tr'), null);
+  assert.deepEqual(ev.payload('hl_atolye_teklif', { hl_adim: 'talep', contact: 'x' }, 'zz'), { type: 'hl_atolye', event: 'hl_atolye_teklif', params: { hl_dil: 'tr', hl_adim: 'talep' } });
+  assert.deepEqual(ev.payload('hl_atolye_teklif', { hl_adim: '05001234567' }, 'en').params, { hl_dil: 'en' });
+  assert.equal(ev.payload('page_view', {}, 'tr'), null);
+  assert.deepEqual([...ev.EVENTS], ['hl_atolye_logo', 'hl_atolye_urun', 'hl_atolye_teklif']);
+});
+function win({ framed = true, referrer = 'https://www.hijyenlab.com/de/', ancestors, lang = 'de' } = {}) {
+  const sent = [], w = { document: { referrer }, location: { ancestorOrigins: ancestors }, HLI18n: { lang } };
+  w.parent = framed ? { postMessage: (m, o) => sent.push([m, o]) } : w;
+  return { w, sent };
+}
+test('send posts exactly {type,event,params} to the matched origin, only when framed', () => {
+  let h = win(); assert.equal(ev.create(h.w).send('hl_atolye_urun', { hl_urun: 'OSHIBORI' }), true);
+  assert.deepEqual(h.sent, [[{ type: 'hl_atolye', event: 'hl_atolye_urun', params: { hl_dil: 'de', hl_urun: 'OSHIBORI' } }, 'https://www.hijyenlab.com']]);
+  h = win({ framed: false }); assert.equal(ev.create(h.w).send('hl_atolye_logo'), false); assert.equal(h.sent.length, 0);
+  h = win({ referrer: 'https://example.com/' }); assert.equal(ev.create(h.w).send('hl_atolye_logo'), false); assert.equal(h.sent.length, 0);
+  h = win({ referrer: '', ancestors: ['https://hijyenlab.com'], lang: 'ar' }); ev.create(h.w).send('hl_atolye_teklif', { hl_adim: 'teklif_gorseli' });
+  assert.deepEqual(h.sent, [[{ type: 'hl_atolye', event: 'hl_atolye_teklif', params: { hl_dil: 'ar', hl_adim: 'teklif_gorseli' } }, 'https://hijyenlab.com']]);
+  h = win(); h.w.parent.postMessage = () => { throw Error('x'); }; assert.equal(ev.create(h.w).send('hl_atolye_logo'), false, 'hata akışı bozmaz');
+});
+test('wiring: logo/product/quote hooks exist; no GA/gtag or third-party script; CSP unchanged', () => {
+  const src = fs.readFileSync('frontend/atolye-events.js', 'utf8');
+  assert(!/['"]\*['"]/.test(src.replace(/\/\*[\s\S]*?\*\//g, '')), 'joker hedef origin yok');
+  assert(!/files\[0\]|\.name\b|\.value\b|fetch\(|localStorage|cookie/.test(src), 'dosya adı/form/depolama okunmaz');
+  assert(fs.readFileSync('frontend/product-ui.js', 'utf8').includes("HijyenLabAtolyeEvents?.send('hl_atolye_urun',{hl_urun:id})"));
+  assert(fs.readFileSync('frontend/app.js', 'utf8').includes("HijyenLabAtolyeEvents?.send('hl_atolye_teklif',{hl_adim:'teklif_gorseli'})"));
+  assert(fs.readFileSync('frontend/visitor-requests.js', 'utf8').includes("HijyenLabAtolyeEvents?.send('hl_atolye_teklif',{hl_adim:'talep'})"));
+  assert(fs.readFileSync('frontend/foreign-market.js', 'utf8').includes("HijyenLabAtolyeEvents?.send('hl_atolye_teklif', { hl_adim: 'talep' })"));
+  for (const f of fs.readdirSync('frontend').filter(f => /\.(js|html)$/.test(f))) assert(!/googletagmanager|google-analytics|gtag\(|dataLayer/.test(fs.readFileSync('frontend/' + f, 'utf8')), f);
+  const html = fs.readFileSync('frontend/index.html', 'utf8'), headers = fs.readFileSync('frontend/_headers', 'utf8');
+  assert(html.includes("connect-src 'self'")); assert(headers.includes("frame-ancestors 'self' https://www.hijyenlab.com https://hijyenlab.com"));
+  assert(html.indexOf('atolye-events.js') > 0 && html.indexOf('atolye-events.js') < html.indexOf('product-ui.js'));
+});
