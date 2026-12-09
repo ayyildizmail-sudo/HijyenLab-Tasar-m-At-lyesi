@@ -67,7 +67,8 @@
         if (id === null) return;
         const reply = ok => { try { e.source.postMessage({ type: TYPE, event: 'hl_atolye_urun_hazir', params: { hl_dil: LANGS.includes(win.HLI18n && win.HLI18n.lang) ? win.HLI18n.lang : 'tr', hl_urun: ok ? id : '', hl_sonuc: ok ? 'tamam' : 'gecersiz' } }, e.origin); } catch { /* yanıt gönderilemezse ana site eski yönteme döner */ } };
         if (!id) { reply(false); return; }
-        Promise.resolve().then(() => select(id)).then(() => reply(true), () => reply(false));
+        // Seçim başarısızsa (ör. atölye hazır olamadı) yanıt verilmez; ana site süre dolunca eski yönteme (yeniden yükleme) döner.
+        Promise.resolve().then(() => select(id)).then(() => reply(true), () => {});
       } catch { /* yok say */ }
     }
     win.addEventListener('message', onMessage);
@@ -80,10 +81,17 @@
   const doc = root.document;
   if (!doc) return;
   // Ürün seçimi product-ui.js'teki selectProduct ile yapılır (tasarım korunur, yeni ambalajda yerleşim onayı istenir).
-  listen(root, id => {
+  // Atölye henüz yükleniyorsa (ürün betikleri çalışmadan) gelen komut, sayfa hazır olunca uygulanır; böylece erken tıklama kaybolmaz.
+  let ready = doc.readyState === 'complete' || (doc.readyState === 'interactive' && typeof root.selectProduct === 'function');
+  const waiting = [];
+  function markReady() { if (ready) return; ready = true; for (const go of waiting.splice(0)) go(); }
+  doc.addEventListener('DOMContentLoaded', markReady, { once: true });
+  root.addEventListener('load', markReady, { once: true });
+  function whenReady() { return ready ? Promise.resolve() : new Promise((resolve, reject) => { waiting.push(resolve); root.setTimeout(() => reject(Error('zaman aşımı')), 20000); }); }
+  listen(root, id => whenReady().then(() => {
     if (typeof root.selectProduct !== 'function') throw Error('hazır değil');
     return root.selectProduct(id);
-  });
+  }));
   // Logo/görsel yüklendi: dosya seçildiğinde (dosya adı ya da içerik gönderilmez).
   doc.addEventListener('change', e => {
     const input = e.target;
