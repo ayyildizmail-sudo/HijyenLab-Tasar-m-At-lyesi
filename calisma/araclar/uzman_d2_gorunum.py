@@ -59,7 +59,10 @@ def css(dil, rozet=None):
     k = kucuk
     a('.hl-urunler .hl-rozet>span,.hl-sr .hl-muhur b,.hl-sr .hl-belgeler li>span:last-child{font-size:%s!important}' % k)
     # ürün kartı yıldız rozeti küçültülerek (scale .7) gösteriliyordu: gerçek boyutta, yazı 13 px
-    a(':is(#urunler,#product) .hl-kisa .hl-rozet,.hl-urunler .hl-kisa .hl-rozet{transform:none;width:96px;height:96px;top:8px;right:8px}'
+    a(':is(#urunler,#product) .hl-kisa .hl-rozet,.hl-urunler .hl-kisa .hl-rozet{transform:none;width:96px;height:96px;top:-30px;right:-14px;left:auto;z-index:3}'
+      # rozet kartın sağ üst köşesine taşar (görseldeki yazıyı kapatmasın): kart kesmesi kaldırılır, köşeler iç bloklarda yuvarlanır
+      '.hl-urunler .hl-kart:has(.hl-rozet){overflow:visible}.hl-urunler .hl-kart:has(.hl-rozet)>.hl-gorsel{border-radius:18px 18px 0 0}'
+      '.hl-urunler .hl-kart:has(.hl-rozet)>:last-child{border-radius:0 0 18px 18px}'
       '.hl-urunler .hl-rozet>span{line-height:1.05;letter-spacing:0}.hl-urunler .hl-rozet b{font-size:15px}')
     a(':is(#urunler,#product) .hl-koku2 .k .hl-kmrozet{font-size:%s;padding:1px 6px}' % k)
     a('.hl-mrozet,.hl-sr .hl-no,#baski .hl-yr .yr-not,.hl-yr .yr-not,.hl-ac .hl-ilt small,:is(#urunler,#product) .hl-kisa .hl-etiket,'

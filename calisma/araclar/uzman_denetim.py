@@ -172,7 +172,8 @@ def olcum(t):
 
 # ---- Y5 + O1: telefon görünümü ----
 SERIT_KISA = {'ro': ('Cereți o ofertă cu logoul dumneavoastră', 'Ofertă cu logo'), 'el': ('Ζητήστε προσφορά με το λογότυπό σας', 'Προσφορά με λογότυπο'),
-              'bg': ('Получете оферта с Вашето лого', 'Оферта с лого'), 'ru': ('Узнайте цену с Вашим логотипом', 'Цена с логотипом')}
+              'bg': ('Получете оферта с Вашето лого', 'Оферта с лого'), 'ru': ('Узнайте цену с Вашим логотипом', 'Цена с логотипом'),
+              'it': ('Richiedete un preventivo con il vostro logo', 'Preventivo con logo')}  # 09.12: telefonda üç satıra iniyordu
 EK_CSS = ('/* 09.12.2026 */.hl-serit-w{white-space:nowrap;overflow-wrap:normal!important;hyphens:none!important}'
           '@media(max-width:380px){.hl-serit{gap:6px;padding-left:8px;padding-right:8px}.hl-serit a{font-size:15px;padding:4px 10px}}'
           '.hl-derece b{white-space:nowrap}@media(max-width:400px){.hl-derece b{font-size:40px}}')

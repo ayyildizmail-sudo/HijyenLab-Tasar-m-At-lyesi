@@ -33,15 +33,21 @@ SAHNE_CSS = ('/*d2-sahne*/.hl-yeni .gorsel.foto.sahne{position:relative;aspect-r
              '@media(max-width:760px){.hl-yeni .kahraman .gorsel.foto.sahne img.paket{height:auto;width:40%;inset-inline-end:10px;bottom:10px}}')
 
 
+def SRCSET(s):
+    return (f'srcset="{SITE}{s}-600.webp 600w, {SITE}{s}-800.webp 800w, {SITE}{s}-1200.webp 1200w" '
+            'sizes="(max-width:760px) 58vw, 560px"')
+
+
 def urun_sahne(t, tur):
-    if 'gorsel foto sahne' in t:
-        return t
     s = SAHNE[tur]
+    if 'gorsel foto sahne' in t:
+        # telefon için 600 px sürüm (yüksek çözünürlüklü telefonlar 1200'ü seçiyordu)
+        return t.replace(f'srcset="{SITE}{s}-800.webp 800w, {SITE}{s}-1200.webp 1200w" sizes="(max-width:760px) 100vw, 560px"', SRCSET(s))
     m = re.search(r'<div class="gorsel"><img src="([^"]*-paketi\.webp)" alt="([^"]*)" width="(\d+)" height="(\d+)" fetchpriority="high" decoding="async"></div>', t)
     if not m:
         return t
-    yeni = (f'<div class="gorsel foto sahne"><img src="{SITE}{s}-800.webp" srcset="{SITE}{s}-800.webp 800w, {SITE}{s}-1200.webp 1200w" '
-            f'sizes="(max-width:760px) 100vw, 560px" alt="" width="1200" height="675" fetchpriority="high" decoding="async">'
+    yeni = (f'<div class="gorsel foto sahne"><img src="{SITE}{s}-800.webp" ' + SRCSET(s) + ' '
+            f'alt="" width="1200" height="675" fetchpriority="high" decoding="async">'
             f'<img class="paket" src="{m.group(1)}" alt="{m.group(2)}" width="{m.group(3)}" height="{m.group(4)}" decoding="async"></div>')
     t = t[:m.start()] + yeni + t[m.end():]
     if '/*d2-sahne*/' not in t:
