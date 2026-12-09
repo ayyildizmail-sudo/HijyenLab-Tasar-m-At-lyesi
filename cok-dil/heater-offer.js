@@ -37,14 +37,14 @@
     const imgW = 380, imgH = Math.min(h - 40, imgW * image.height / image.width);
     c.drawImage(image, x + 10, y + (h - imgH) / 2, imgW, imgH);
     const tx = x + imgW + 40, tw = width - imgW - 50;
-    c.textAlign = 'left'; c.fillStyle = '#071e49'; c.font = 'bold 27px Arial'; c.fillText(OFFER.title, tx, y + 50, tw);
-    c.fillStyle = '#075dc9'; c.font = 'bold 23px Arial'; c.fillText(OFFER.priceLine, tx, y + 92, tw);
-    c.fillStyle = '#9a3412'; c.font = 'bold 21px Arial'; c.fillText(OFFER.excluded, tx, y + 126, tw);
-    c.fillStyle = '#334a66'; c.font = '21px Arial';
+    c.textAlign = 'left'; c.fillStyle = '#071e49'; c.font = 'bold 27px Blinker, Arial, sans-serif'; c.fillText(OFFER.title, tx, y + 50, tw);
+    c.fillStyle = '#075dc9'; c.font = 'bold 23px Blinker, Arial, sans-serif'; c.fillText(OFFER.priceLine, tx, y + 92, tw);
+    c.fillStyle = '#9a3412'; c.font = 'bold 21px Blinker, Arial, sans-serif'; c.fillText(OFFER.excluded, tx, y + 126, tw);
+    c.fillStyle = '#334a66'; c.font = '21px Blinker, Arial, sans-serif';
     let ly = y + 172; for (const line of OFFER.specs) { c.fillText('• ' + line, tx, ly, tw); ly += 36; }
     c.fillStyle = '#334a66'; c.fillText('• ' + OFFER.delivery, tx, ly, tw); ly += 36;
-    c.fillStyle = '#647796'; c.font = '18px Arial'; c.fillText(OFFER.note, tx, ly + 4, tw);
-    if (requested) { c.fillStyle = '#127a46'; c.font = 'bold 22px Arial'; c.fillText('✓ Müşteri talebi: ' + requested + ' adet ısıtıcı dolap (toplama dahil değil)', tx, ly + 40, tw); }
+    c.fillStyle = '#647796'; c.font = '18px Blinker, Arial, sans-serif'; c.fillText(OFFER.note, tx, ly + 4, tw);
+    if (requested) { c.fillStyle = '#127a46'; c.font = 'bold 22px Blinker, Arial, sans-serif'; c.fillText('✓ Müşteri talebi: ' + requested + ' adet ısıtıcı dolap (toplama dahil değil)', tx, ly + 40, tw); }
     c.restore();
     return QUOTE_HEIGHT;
   }

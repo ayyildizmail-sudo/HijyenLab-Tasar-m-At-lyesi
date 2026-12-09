@@ -30,7 +30,7 @@ body.contactHelpEditing #contactHelp { position: static; }
 #contactHelpDialog h2 { margin: 0 0 12px; font-size: 22px; }
 #contactHelpDialog p { font-size: 14px; line-height: 1.5; }
 #contactHelpDialog label { display: block; margin: 16px 0 8px; font-weight: 700; }
-#contactHelpDialog textarea { box-sizing: border-box; display: block; width: 100%; min-height: 140px; max-height: 40dvh; resize: vertical; padding: 12px; font: 16px/1.5 Arial, sans-serif; color: #0b2286; border: 1px solid #8298ae; border-radius: 8px; }
+#contactHelpDialog textarea { box-sizing: border-box; display: block; width: 100%; min-height: 140px; max-height: 40dvh; resize: vertical; padding: 12px; font: 16px/1.5 Blinker, Arial, sans-serif; color: #0b2286; border: 1px solid #8298ae; border-radius: 8px; }
 #contactHelpDialog .contactDraftActions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
 #contactHelpDialog :is(button, a) { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; box-sizing: border-box; padding: 10px 14px; border: 1px solid #8298ae; border-radius: 8px; font-size: 15px; color: #0b2286; background: white; text-decoration: none; }
 #contactHelpDialog #contactProceed { color: white; background: #075b38; border-color: #075b38; }

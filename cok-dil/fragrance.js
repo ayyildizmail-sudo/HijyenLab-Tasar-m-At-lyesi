@@ -8,7 +8,8 @@ const OPTIONS=Object.freeze([
 ].map(Object.freeze));
 const CUSTOM_MINIMUM=20000;
 const CHOICES=Object.freeze([...OPTIONS,Object.freeze({id:'other',label:'Diğer'})]);
-function customName(value){return typeof value==='string'?value.replace(/[\u0000-\u001f\u007f]/g,' ').replace(/\s+/g,' ').trim().slice(0,80):'';}
+// Özel koku adı en çok 60 karakter (sunucu talep doğrulamasıyla aynı sınır).
+function customName(value){return typeof value==='string'?value.replace(/[\u0000-\u001f\u007f]/g,' ').replace(/\s+/g,' ').trim().slice(0,60):'';}
 function validChoice(id){return id==='other'||validId(id);}
 function validId(id){return OPTIONS.some(item=>item.id===id);}
 function seedStats(){return {productFamily:'towels',seedVersion:'500-v1',source:'seed',percentages:Object.fromEntries(OPTIONS.map(item=>[item.id,item.seed/5]))};}

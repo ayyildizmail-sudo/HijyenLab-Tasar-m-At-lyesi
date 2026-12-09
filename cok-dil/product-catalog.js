@@ -28,5 +28,7 @@ function validRules(value){try{if(value?.product==='OSHIBORI'&&(!fx?.valid(value
 // Unprinted (blank) towels ship with a fixed scent: wet wipes Yeşil çay, towels Flambeau; Oshibori is chosen by the customer.
 const UNPRINTED_FRAGRANCE=freeze({BM12:'flambau',BM11:'flambau',BM13:'flambau',BM15:'flambau',BM545:'flambau',BM21:'green_tea',OSHIBORI:null});
 function commercialSummary(){const ids=items.map(i=>i.id),pick=f=>freeze(Object.fromEntries(ids.map(id=>[id,f(rules(id))])));return freeze({products:freeze(ids.slice()),minimumWhite:pick(r=>r.minimum.white),minimumColored:pick(r=>r.minimum.colored),cartons:pick(r=>r.unitsPerBox),unprintedFragrance:UNPRINTED_FRAGRANCE});}
-const api=freeze({items,get,rules,validRules,commercialSummary,defaultId:'BM12'});if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.ProductCatalog=api;
+// ?urun=<kod>: geçerli ürün kodu (büyük/küçük harf duyarsız) önceden seçilir; geçersiz değer yok sayılır.
+function idFromQuery(search){let value=null;try{value=new URLSearchParams(String(search||'')).get('urun');}catch{return null;}if(typeof value!=='string')return null;const id=value.trim().toUpperCase();return items.some(item=>item.id===id)?id:null;}
+const api=freeze({items,get,rules,validRules,commercialSummary,idFromQuery,defaultId:'BM12'});if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.ProductCatalog=api;
 })(typeof globalThis!=='undefined'?globalThis:this);

@@ -11,7 +11,7 @@ main.atelierLayout { max-width: 1080px; padding: 28px 36px 36px; }
 .atelierLayout #journeyProgress li[aria-current=step]::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #1638c4; }
 #welcomeIntro { text-align: center; max-width: 740px; margin: 32px auto 28px; }
 #welcomeIntro .welcomeEyebrow { margin: 0 0 13px; color: #5f6b76; text-transform: uppercase; letter-spacing: .15em; font-size: 11px; font-weight: 700; }
-#welcomeTitle { margin: 0; font-size: clamp(29px, 4vw, 44px); letter-spacing: -.045em; line-height: 1.12; font-weight: 700; color: #0b2286; }
+#welcomeTitle { margin: 0; font-size: clamp(29px, 4vw, 44px); letter-spacing: -.01em; line-height: 1.12; font-weight: 700; color: #0b2286; }
 #welcomeDelivery { margin: 8px auto 0; color: #0b2286; font-size: 14px; font-weight: 600; }
 #welcomeIntro .welcomeDescription { max-width: 570px; margin: 16px auto 0; color: #5f6b76; font-size: 16px; line-height: 1.6; }
 .atelierLayout .productPicker { max-width: 780px; margin: 22px auto; padding: 18px 22px; border: 1px solid #dbe3ec; border-radius: 14px; background: #fff; display: grid; grid-template-columns: 1fr auto; column-gap: 18px; align-items: center; }
@@ -19,7 +19,7 @@ main.atelierLayout { max-width: 1080px; padding: 28px 36px 36px; }
 .atelierLayout .productPicker select { grid-column: 1; border: 0; background-color: #f4f8ff; min-height: 48px; border-radius: 8px; font-size: 16px; color: #0b2286; padding: 10px 14px; }
 .atelierLayout .productPicker > .hint { display: none; }
 .atelierLayout #productAdvisorButton { grid-column: 2; grid-row: 2; margin: 0; padding: 10px 4px; border: 0; background: none; color: #1638c4; font-size: 13px; text-decoration: underline; text-underline-offset: 4px; }
-.atelierLayout #design > h1, .atelierLayout #rearPreview > h1, .atelierLayout #fragrancePanel > h1, .atelierLayout #pricing > h1, .atelierLayout #summary > h1 { font-size: clamp(25px, 3vw, 34px); letter-spacing: -.035em; line-height: 1.2; margin: 28px 0 12px; color: #0b2286; }
+.atelierLayout #design > h1, .atelierLayout #rearPreview > h1, .atelierLayout #fragrancePanel > h1, .atelierLayout #pricing > h1, .atelierLayout #summary > h1 { font-size: clamp(25px, 3vw, 34px); letter-spacing: -.005em; line-height: 1.2; margin: 28px 0 12px; color: #0b2286; }
 .atelierLayout .subtitle { color: #5f6b76; font-size: 15px; line-height: 1.6; }
 .atelierLayout .workspace { max-width: 840px; }
 .atelierLayout .preview { border: 1px solid #e0e7ee; border-radius: 20px; padding: 24px 24px 12px; background: #fff; }

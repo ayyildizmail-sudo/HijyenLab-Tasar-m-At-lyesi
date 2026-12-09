@@ -53,8 +53,11 @@
     whatsapp: 'https://wa.me/' + CONTACT.international.slice(1) + '?text=' + encodeURIComponent((globalThis.HLI18n?globalThis.HLI18n.message:String)(CONTACT.message)),
     telephone: 'tel:' + CONTACT.international
   });
-  function messageLink(message) {
-    return 'https://wa.me/' + CONTACT.international.slice(1) + '?text=' + encodeURIComponent((globalThis.HLI18n?globalThis.HLI18n.message:String)(message));
+  function translateMessage(message) { return (globalThis.HLI18n ? globalThis.HLI18n.message : String)(message); }
+  // translated:true → metin zaten seçili dilde (ör. müşteriye gösterilen taslak); ikinci kez çevrilmez.
+  function messageLink(message, options) {
+    const text = options && options.translated === true ? String(message) : translateMessage(message);
+    return 'https://wa.me/' + CONTACT.international.slice(1) + '?text=' + encodeURIComponent(text);
   }
   function buildMessage(context = {}) {
     // Allowlist only; never serialize the provider object or read customer fields.
@@ -157,7 +160,7 @@
     doc.body.append(dialog);
     const syncDraft = () => {
       const text = draft.value.trim();
-      if (text) proceed.href = messageLink(text);
+      if (text) proceed.href = messageLink(text, { translated: true });
       else proceed.removeAttribute('href');
       proceed.setAttribute('aria-disabled', String(!text));
     };
@@ -182,7 +185,8 @@
       if (dialog.open || doc.querySelector?.('dialog[open]')) return false;
       returnFocus = doc.activeElement?.focus ? doc.activeElement : wa;
       activeDraftGuard = null; freshnessError.hidden = true;
-      draft.value = message;
+      // Taslak seçili dilde gösterilir (TEXTAREA içeriğine DOM çevirici dokunmaz); gönderimde yeniden çevrilmez.
+      draft.value = translateMessage(message);
       syncDraft();
       dialog.showModal();
       // Read the summary first; do not immediately summon the phone keyboard.
