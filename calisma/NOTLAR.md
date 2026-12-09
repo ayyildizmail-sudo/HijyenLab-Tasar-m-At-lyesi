@@ -419,5 +419,5 @@ Kullanıcı onayladı; çevirilerde bu farklar bilerek korunur:
 - uzman_d2_icerik: ürün üst görseli sahne fotoğrafı (600/800/1200, telefonda sizes 58vw), blog kapakları ve 3 sütun liste, SVG ikonlar, 480 px kart görselleri (gorsel_kucuk.py → teslim/gorseller), dil şeridi çerezden sonra.
 - uzman_d2_gorunum: tek <style id="hl-d2-gorunum">; en çok tercih edilen rozeti kart köşesinde (kart overflow visible).
 - uzman_denetim: İtalyanca telefon şeridi "Preventivo con logo".
-- uzman_atolye_olcum: "Bu ürünle fiyat alın" → atölye ?urun=<kod>; atolye.hijyenlab.com postMessage (type hl_atolye) → gtag + dataLayer; talep için ayrıca hl_atolye_talep. Atölye tarafı dalı: ozellik/denetim-duzeltmeleri (yayına alınınca çalışır; önce ?urun yok sayılır, zarar vermez).
+- uzman_atolye_olcum: "Bu ürünle fiyat alın" → atölye ?urun=<kod> (yalnız ilk açılışta; açık atölye yeniden yüklenmez, tasarım kaybolmasın); atolye.hijyenlab.com postMessage (type hl_atolye) → gtag + dataLayer; talep için ayrıca hl_atolye_talep. Atölye tarafı dalı: ozellik/denetim-duzeltmeleri (yayına alınınca çalışır; önce ?urun yok sayılır, zarar vermez).
 - paketle: MENU_LISTESI.txt eklendi, google-sema arşivden çıkarıldı.

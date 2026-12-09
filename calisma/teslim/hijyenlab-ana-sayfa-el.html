@@ -1073,7 +1073,7 @@ if(g==='Fri'||g==='Sat'||g==='Sun')for(var i=0;i<e.length;i++)e[i].textContent='
 <script>
 /* HIZ: Atölye sayfa açılışında yüklenmez. Ziyaretçi "başlatın"a ya da sayfadaki herhangi bir "fiyat alın" bağlantısına basınca açılır. */
 (function(){var k=document.getElementById('hl-atolye-uygulama');if(!k)return;var f=k.querySelector('iframe'),b=k.querySelector('.hl-baslat');
-function ac(u){if(!f)return;var s=f.getAttribute('data-src');if(u&&/^[A-Za-z0-9]+$/.test(u))s+='&urun='+encodeURIComponent(u);var o=f.getAttribute('src');if(o&&(!u||o===s))return;f.setAttribute('src',s);f.hidden=false;if(b)b.remove();}
+function ac(u){if(!f||f.getAttribute('src'))return;var s=f.getAttribute('data-src');if(u&&/^[A-Za-z0-9]+$/.test(u))s+='&urun='+encodeURIComponent(u);f.setAttribute('src',s);f.hidden=false;if(b)b.remove();}
 if(b)b.addEventListener('click',function(){ac();});
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href="#hl-atolye-uygulama"]');if(a)ac(a.getAttribute('data-urun'));});
 if(location.hash==='#hl-atolye-uygulama')ac();
