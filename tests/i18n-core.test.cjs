@@ -49,7 +49,7 @@ test('her yabancı sözlük kaynaktaki tüm metinleri kapsar ve her dilin gizlil
     assert.ok(fs.existsSync(kvkk), lang + ' gizlilik bildirimi yok');
     const html = fs.readFileSync(kvkk, 'utf8');
     assert.match(html, new RegExp('<html lang="' + lang + '"' + (lang === 'ar' ? ' dir="rtl"' : '')));
-    assert.match(html, /info@hijyenlab\.com/); assert.match(html, /Talatpaşa Cad\. No:5/); assert.match(html, /GDPR|RGPD|DSGVO|ΓΚΠΔ|ОРЗД|GDPR|RGPD|ОРЗД|التنظيم العام/);
+    assert.match(html, /info@hijyenlab\.com/); assert.match(html, /Esentepe Mah\. Talatpaşa Cad\. No:5\/6, Şişli, İstanbul/); assert.match(html, /GDPR|RGPD|DSGVO|ΓΚΠΔ|ОРЗД|GDPR|RGPD|ОРЗД|التنظيم العام/);
     assert.doesNotMatch(html, /<script/i);
   }
 });
