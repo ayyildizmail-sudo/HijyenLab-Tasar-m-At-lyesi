@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 # 09.12.2026 Atölye entegrasyonu (atölye dalı: ozellik/denetim-duzeltmeleri):
 #  1) Ana sayfa ürün kartındaki "Bu ürünle fiyat alın" atölyeyi o ürün seçili açar (?urun=<kod>).
-#     Atölye kapalıysa o ürünle açılır; açıkken başka ürüne geçer (logo yüklenmişse önce onay sorulur).
+#     Atölye kapalıysa o ürünle açılır; açıkken önce yeniden yüklemeden geçer (atölye mesajı), eski atölyede yeniden yükler (logo varsa onay).
 #  2) Atölyenin iframe içinden gönderdiği ölçüm olayları (postMessage, type 'hl_atolye') GA'ya ve dataLayer'a yazılır.
 #     Yalnız https://atolye.hijyenlab.com kaynağı kabul edilir; izin kararını mevcut ölçüm gibi GTM/consent verir.
 #     Olaylar: hl_atolye_logo, hl_atolye_urun, hl_atolye_teklif (hl_adim: teklif_gorseli | talep);
@@ -25,10 +25,23 @@ ONAY = {'tr': 'Atölyedeki tasarımınız silinecek. Bu ürünle yeniden başlam
         'el': 'Το σχέδιό σας στο εργαστήριο θα διαγραφεί. Να ξεκινήσετε ξανά με αυτό το προϊόν;',
         'bg': 'Дизайнът Ви в ателието ще бъде изтрит. Да започнете отначало с този продукт?',
         'it': 'Il vostro progetto nel laboratorio verrà cancellato. Ricominciare con questo prodotto?'}
-YENI_AC = ("function ac(u){if(!f)return;var s=f.getAttribute('data-src');if(u&&/^[A-Za-z0-9]+$/.test(u))s+='&urun='+encodeURIComponent(u);"
+V2_AC = ("function ac(u){if(!f)return;var s=f.getAttribute('data-src');if(u&&/^[A-Za-z0-9]+$/.test(u))s+='&urun='+encodeURIComponent(u);"
            "var o=f.getAttribute('src');if(o&&(!u||o===s))return;"
            "if(o&&window.hl_atolye_logo_var&&!window.confirm(document.documentElement.getAttribute('data-hl-onay')||'OK?'))return;"
            "window.hl_atolye_logo_var=0;f.setAttribute('src',s);f.hidden=false;if(b)b.remove();}")
+# v3 (09.12): atölye açıkken önce yeniden yüklemeden geçiş denenir: {type:'hl_site',komut:'urun',urun} → atölye
+# 'hl_atolye_urun_hazir' (hl_sonuc tamam|gecersiz) ile yanıtlar. 800 ms içinde yanıt yoksa (eski atölye) yeniden yükleme + onay.
+YENI_AC = ("var su='',bek=null;window.addEventListener('message',function(e){if(!f||!bek||e.source!==f.contentWindow)return;var m=e.data;"
+           "if(m&&m.type==='hl_atolye'&&m.event==='hl_atolye_urun_hazir'){var x=bek;bek=null;x(m.params||{});}});"
+           "function ac(u){if(!f)return;var k=(u&&/^[A-Za-z0-9]+$/.test(u))?u.toUpperCase():'',s=f.getAttribute('data-src')+(k?'&urun='+k:''),o=f.getAttribute('src');"
+           "if(!o){su=k;f.setAttribute('src',s);f.hidden=false;if(b)b.remove();return;}"
+           "if(!k||k===su)return;var bitti=0;"
+           "function eski(){if(bitti)return;bitti=1;bek=null;"
+           "if(window.hl_atolye_logo_var&&!window.confirm(document.documentElement.getAttribute('data-hl-onay')||'OK?'))return;"
+           "window.hl_atolye_logo_var=0;su=k;f.setAttribute('src',s);}"
+           "bek=function(p){if(bitti)return;bitti=1;if(p.hl_sonuc==='tamam')su=k;};"
+           "try{f.contentWindow.postMessage({type:'hl_site',komut:'urun',urun:k},new URL(o,location.href).origin);}catch(x){}"
+           "setTimeout(eski,800);}")
 ARA_AC = ("function ac(u){if(!f||f.getAttribute('src'))return;var s=f.getAttribute('data-src');if(u&&/^[A-Za-z0-9]+$/.test(u))s+='&urun='+encodeURIComponent(u);"
           "f.setAttribute('src',s);f.hidden=false;if(b)b.remove();}")
 ESKI_YENI_AC = ("function ac(u){if(!f)return;var s=f.getAttribute('data-src');if(u&&/^[A-Za-z0-9]+$/.test(u))s+='&urun='+encodeURIComponent(u);"
@@ -62,7 +75,7 @@ def isle(t, L):
     if 'window.hl_atolye_olcum' in t and 'hl_atolye_logo_var=1' not in t:
         # eski dinleyici: yenisiyle değiştir
         t = re.sub(r'<script>/\* ATÖLYE ÖLÇÜM \(09\.12\.2026\).*?</script>\n?', '', t, count=1, flags=re.S)
-    t = t.replace(ESKI_YENI_AC, YENI_AC).replace(ARA_AC, YENI_AC).replace(ESKI_AC, YENI_AC).replace(ESKI_TIK, YENI_TIK).replace(ESKI_BAS, YENI_BAS)
+    t = t.replace(V2_AC, YENI_AC).replace(ESKI_YENI_AC, YENI_AC).replace(ARA_AC, YENI_AC).replace(ESKI_AC, YENI_AC).replace(ESKI_TIK, YENI_TIK).replace(ESKI_BAS, YENI_BAS)
     if 'window.hl_atolye_olcum' not in t:
         i = t.find('<div class="hl-uygulama" id="hl-atolye-uygulama">')
         if i >= 0:
