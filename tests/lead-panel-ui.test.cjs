@@ -117,3 +117,20 @@ test('owner unprinted enquiry is labeled explicitly, not as absent design, and l
  const f=fixture(true),row={...lead(),printMode:'unprinted',productId:'BM15',quantity:500,design:null};const {api}=load('admin-panel.js',{fetch:async(path)=>ok(path.includes('/stats')?stats:{items:[row,{...lead(),id:'legacy',printMode:undefined}],nextOffset:null})});
  api.mount(f.doc);await tick();const [article,legacy]=f.get('adminLeads').children;assert.equal(article.children[0].children[2].textContent,'Baskısız');assert(article.children.some(n=>n.textContent==='Baskısız; klişe uygulanmaz'));assert.equal(legacy.children[0].children[2].textContent,'Baskı seçimi belirtilmedi');
 });
+// Denetim Y1: aynı telefondan 24 saatte 3'ten fazla gelen talep panelde "Tekrar" rozetiyle görünür.
+test('owner panel marks repeat leads with a Tekrar badge only when the server says so',async()=>{
+ const f=fixture(true);const {api}=load('admin-panel.js',{fetch:async(path)=>ok(path.includes('/stats')?stats:{items:[{...lead(),isRepeat:true},{...lead(),id:'normal',isRepeat:false},{...lead(),id:'legacy'}],nextOffset:null})});
+ api.mount(f.doc);await tick();const [repeat,normal,legacy]=f.get('adminLeads').children;const badges=a=>a.children[0].children.map(n=>n.textContent);
+ assert(badges(repeat).includes('Tekrar'));assert(!badges(normal).includes('Tekrar'));assert(!badges(legacy).includes('Tekrar'));
+});
+// Denetim Y1: sunucu yoğunluk freni (429) dönerse müşteri açık bir mesaj ve WhatsApp ile devam bağlantısı görür.
+test('rate-limited lead shows a clear busy message and a WhatsApp continue link built by the contact helper',async()=>{
+ const f=fixture(),messages=[];let status=429;const context={...partial(),kind:'complete',printMode:'unprinted',productId:'BM545',quantity:625,fragrance:'flambau',contact:{...partial().contact,companyName:'Test işletme'}};
+ const {api}=load('visitor-requests.js',{getHijyenLabLeadRequestContext:()=>context,HijyenLabContactHelp:{messageLink:m=>{messages.push(m);return 'https://wa.me/905425699869?text='+encodeURIComponent(m);}},fetch:async(path,opts)=>{const p=JSON.parse(opts.body);return status===200?ok({accepted:true,requestId:p.requestId}):bad(status);}});
+ api.mount(f.doc,{leadEnabled:true});f.get('requestComplete').onclick();assert.equal(f.get('requestWhatsApp').hidden,true);
+ f.get('requestConsent').checked=true;await f.get('requestSend').onclick();
+ assert.equal(f.get('requestStatus').textContent,api.BUSY_MESSAGE);assert.match(api.BUSY_MESSAGE,/WhatsApp/);assert.equal(f.get('requestWhatsApp').hidden,false);assert.match(f.get('requestWhatsApp').href,/^https:\/\/wa\.me\/905425699869\?text=/);
+ assert.match(messages[0],/formdan gönderemedim/);assert.match(messages[0],/Adet: 625/);assert(!messages[0].includes('Test kişi'),'mesaja ad eklenmez');
+ // Başka hata türünde WhatsApp bağlantısı çıkmaz; pencere yeniden açılınca gizlenir.
+ status=503;f.get('requestCancel').onclick();f.get('requestComplete').onclick();assert.equal(f.get('requestWhatsApp').hidden,true);f.get('requestConsent').checked=true;await f.get('requestSend').onclick();assert.equal(f.get('requestWhatsApp').hidden,true);assert.match(f.get('requestStatus').textContent,/doğrulanamadı/);
+});

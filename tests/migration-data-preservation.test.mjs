@@ -21,12 +21,12 @@ const snapshot = db => ({
   prefs: db.prepare('SELECT * FROM fragrance_preferences ORDER BY anonymous_id').all(),
 });
 
-test('0004, 0005 ve 0006 mevcut talepleri, durum geçmişini ve analitiği korur', () => {
+test('0004 ve sonraki göçler mevcut talepleri, durum geçmişini ve analitiği korur', () => {
   const db = new DatabaseSync(':memory:');
   db.exec('PRAGMA foreign_keys=ON');
   const before = files.filter(f => f < '0004');
   const after = files.filter(f => f >= '0004');
-  assert.deepEqual(after.slice(0, 3), ['0004_lead_product_catalog.sql', '0005_lead_heater_request.sql', '0006_lead_language_market.sql']);
+  assert.deepEqual(after.slice(0, 4), ['0004_lead_product_catalog.sql', '0005_lead_heater_request.sql', '0006_lead_language_market.sql', '0007_lead_repeat.sql']);
   before.forEach(f => apply(db, f));
 
   const now = Date.UTC(2026, 10, 1), later = now + 90 * 864e5;
@@ -48,6 +48,9 @@ test('0004, 0005 ve 0006 mevcut talepleri, durum geçmişini ve analitiği korur
   assert.equal(db.prepare('PRAGMA integrity_check').get().integrity_check, 'ok');
   assert.equal(db.prepare('SELECT COUNT(*) n FROM leads WHERE heater_quantity IS NOT NULL OR lang IS NOT NULL OR market_json IS NOT NULL').get().n, 0);
   assert.throws(() => db.prepare("UPDATE leads SET lang='xx' WHERE id='a1'").run(), /CHECK/);
+  // 0007: eski kayıtlar tekrar sayılmaz; sütun yalnız 0/1 alır.
+  assert.equal(db.prepare('SELECT COUNT(*) n FROM leads WHERE is_repeat != 0').get().n, 0);
+  assert.throws(() => db.prepare("UPDATE leads SET is_repeat=2 WHERE id='a1'").run(), /CHECK/);
   db.prepare("UPDATE leads SET lang='en', market_json='{}' WHERE id='a2'").run();
   assert.equal(db.prepare("SELECT COUNT(*) n FROM sqlite_master WHERE name LIKE '\\_\\_%' ESCAPE '\\'").get().n, 0, 'geçici tablo kalmamalı');
 

@@ -160,7 +160,7 @@
       sent = true;
       say(t('Teşekkürler. Talebiniz alındı; fiyat teklifinizi kısa sürede iletiyoruz.'));
     } catch (error) {
-      say(error && error.status === 429 ? t('Çok sık deneme yapıldı. Biraz sonra yeniden deneyin.') : error && error.status === 422 ? t('Bu ifade içerik kurallarımıza uygun değil. Lütfen metni düzenleyin; diğer seçimleriniz korunur.') : t('Talebiniz gönderilemedi. Lütfen yeniden deneyin veya WhatsApp ile bize yazın.'));
+      say(error && error.status === 429 ? t('Şu anda çok sayıda talep geliyor; talebiniz kaydedilemedi. Bilgilerinizi WhatsApp ile hemen iletebilirsiniz.') : error && error.status === 422 ? t('Bu ifade içerik kurallarımıza uygun değil. Lütfen metni düzenleyin; diğer seçimleriniz korunur.') : t('Talebiniz gönderilemedi. Lütfen yeniden deneyin veya WhatsApp ile bize yazın.'));
     } finally { sync(); }
   }
 

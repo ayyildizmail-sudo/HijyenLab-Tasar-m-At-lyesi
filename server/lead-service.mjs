@@ -60,6 +60,9 @@ export function handleCapabilities(request,env){if(request.method!=='GET')return
 // a Cloudflare WAF rate-limit rule (and optionally Turnstile) is the durable control at go-live.
 // The address is kept only in memory for the window and is never stored in the database.
 export const IP_WINDOW_MS=10*60*1000,IP_MAX=5;
+// Genel tavan: dakikada en çok 20 yeni talep (aşılırsa 429). Aynı telefon/e-posta 24 saatte 3'ten fazla gelirse
+// talep reddedilmez, "tekrar" (is_repeat=1) olarak kaydedilir; panelde rozetle görünür, bildirim e-postası gitmez.
+export const GLOBAL_PER_MINUTE=20,PHONE_REPEAT_AFTER=3;
 const ipHits=new Map();
 export function ipAllowed(ip,now=Date.now()){if(!ip)return true;for(const [k,v] of ipHits)if(v.every(ts=>now-ts>=IP_WINDOW_MS))ipHits.delete(k);const hits=(ipHits.get(ip)||[]).filter(ts=>now-ts<IP_WINDOW_MS);if(hits.length>=IP_MAX){ipHits.set(ip,hits);return false;}hits.push(now);ipHits.set(ip,hits);return true;}
 export function resetIpLimit(){ipHits.clear();}
@@ -71,10 +74,11 @@ export async function handleLeadIngest(request,env,db,now=Date.now(),moderationO
  const id=value.requestId.toLowerCase(),phone=value.contact.phone.replace(/\D/g,'')||'e:'+value.contact.email.trim().toLowerCase(),market=value.market||null,expires=now+days(env.LEAD_RETENTION_DAYS,365)*DAY;
  // Expired requests are deleted whenever a new one arrives, not only when the admin panel is opened.
  try{await purgeExpired(db,now);const hash=await digest({...value,requestId:id}),results=successful(await db.batch([
-  db.prepare(`INSERT INTO leads (id,kind,print_mode,created_at,expires_at,status,revision,product_id,quantity,fragrance,contact_json,design_json,phone_key,consent_version,payload_hash,heater_quantity,lang,market_json) SELECT ?,?,?,?,?,'new',0,?,?,?,?,?,?,?,?,?,?,? WHERE (SELECT COUNT(*) FROM leads WHERE created_at>=?)<20 AND (SELECT COUNT(*) FROM leads WHERE phone_key=? AND created_at>=?)<3 ON CONFLICT(id) DO NOTHING`).bind(id,value.kind,value.printMode,now,expires,value.productId,value.quantity,value.fragrance,JSON.stringify(value.contact),value.design===null?null:JSON.stringify(value.design),phone,LEAD_CONSENT_VERSION,hash,value.heaterQuantity??null,market?market.lang:'tr',market?JSON.stringify({country:market.country,cartons:market.cartons,customFragrance:market.customFragrance.trim()}):null,now-60000,phone,now-DAY),
-  db.prepare('SELECT id,payload_hash,expires_at FROM leads WHERE id=?').bind(id)
+  db.prepare(`INSERT INTO leads (id,kind,print_mode,created_at,expires_at,status,revision,product_id,quantity,fragrance,contact_json,design_json,phone_key,consent_version,payload_hash,heater_quantity,lang,market_json,is_repeat) SELECT ?,?,?,?,?,'new',0,?,?,?,?,?,?,?,?,?,?,?,(SELECT COUNT(*) FROM leads WHERE phone_key=? AND created_at>=?)>=${PHONE_REPEAT_AFTER} WHERE (SELECT COUNT(*) FROM leads WHERE created_at>=?)<${GLOBAL_PER_MINUTE} ON CONFLICT(id) DO NOTHING`).bind(id,value.kind,value.printMode,now,expires,value.productId,value.quantity,value.fragrance,JSON.stringify(value.contact),value.design===null?null:JSON.stringify(value.design),phone,LEAD_CONSENT_VERSION,hash,value.heaterQuantity??null,market?market.lang:'tr',market?JSON.stringify({country:market.country,cartons:market.cartons,customFragrance:market.customFragrance.trim()}):null,phone,now-DAY,now-60000),
+  db.prepare('SELECT id,payload_hash,expires_at,is_repeat FROM leads WHERE id=?').bind(id)
  ]));const row=results[1].results?.[0];if(!row)return error('rate_limited',429);if(row.payload_hash!==hash)return error('idempotency_conflict',409);if(row.expires_at<=now)return error('request_expired',409);const created=results[0].meta?.changes!==0;
- if(created&&typeof hooks.onCreated==='function'){try{await hooks.onCreated(value,id,now);}catch{}}
+ // Tekrar talep (aynı telefon/e-posta, 24 saatte 3'ten fazla) bildirime 'repeat' işaretiyle iletilir; e-posta gitmez.
+ if(created&&typeof hooks.onCreated==='function'){try{await hooks.onCreated(value,id,now,{repeat:row.is_repeat===1});}catch{}}
  return reply({accepted:true,requestId:id},created?201:200);
  }catch{return error('service_unavailable',503);}
 }
@@ -90,7 +94,7 @@ export async function handleAnalytics(request,env,db,now=Date.now()){
  }catch{return error('service_unavailable',503);}
 }
 export async function purgeExpired(db,now=Date.now()){return successful(await db.batch([db.prepare('DELETE FROM lead_status_audit WHERE lead_id IN (SELECT id FROM leads WHERE expires_at<=?)').bind(now),db.prepare('DELETE FROM leads WHERE expires_at<=?').bind(now),db.prepare('DELETE FROM lead_analytics_events WHERE expires_at<=?').bind(now)]));}
-function leadRow(row){return {id:row.id,kind:row.kind,printMode:row.print_mode,createdAt:row.created_at,expiresAt:row.expires_at,status:row.status,revision:row.revision,productId:row.product_id,quantity:row.quantity,fragrance:row.fragrance,contact:JSON.parse(row.contact_json),design:row.design_json===null?null:JSON.parse(row.design_json),heaterQuantity:row.heater_quantity??null,lang:row.lang??'tr',market:row.market_json?JSON.parse(row.market_json):null};}
+function leadRow(row){return {id:row.id,kind:row.kind,printMode:row.print_mode,createdAt:row.created_at,expiresAt:row.expires_at,status:row.status,revision:row.revision,productId:row.product_id,quantity:row.quantity,fragrance:row.fragrance,contact:JSON.parse(row.contact_json),design:row.design_json===null?null:JSON.parse(row.design_json),heaterQuantity:row.heater_quantity??null,lang:row.lang??'tr',market:row.market_json?JSON.parse(row.market_json):null,isRepeat:row.is_repeat===1};}
 export async function handleAdminLeads(request,env,db,identity,now=Date.now()){
  const denied=ownerError(identity,env);if(denied)return denied;if(request.method!=='GET')return error('method_not_allowed',405);
  const q=new URL(request.url).searchParams;if([...q.keys()].some(k=>!['offset','limit','status'].includes(k))||[...q.keys()].length!==new Set(q.keys()).size)return error('invalid_request',400);const offset=q.get('offset')||'0',limit=q.get('limit')||'25',status=q.get('status');if(!/^\d+$/.test(offset)||+offset>10000||!/^\d+$/.test(limit)||+limit<1||+limit>50||(status&&!STATUSES.includes(status)))return error('invalid_request',400);

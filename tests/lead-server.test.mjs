@@ -24,7 +24,7 @@ test('disabled intake, origin, oversized/malformed and extra field rejection nev
 test('status CAS revision and audit are atomic; rejected edits do not create audit rows',async()=>{const db=database(),p=lead();await ingest(db,p);const patch=v=>api.handleAdminStatus(req('/api/admin/leads/'+p.requestId+'/status',v,'PATCH'),env,db,owner,p.requestId,now);const out=await expect(await patch({status:'contacted',revision:0}),200);assert.equal(out.revision,1);await expect(await patch({status:'closed',revision:0}),409);await expect(await patch({status:'sent_email',revision:1}),400);assert.equal(db.sql.prepare('SELECT COUNT(*) AS n FROM lead_status_audit').get().n,1);assert.equal(db.sql.prepare('SELECT status FROM leads').get().status,'contacted');});
 test('analytics exact consent-only schema, stage dedup and unique session counts',async()=>{const db=database(),p=event();const send=x=>api.handleAnalytics(req('/api/analytics',x),env,db,now);await expect(await send(p),200);await expect(await send({...p,eventId:randomUUID()}),200);await expect(await send({...p,event:'design_started'}),409);await expect(await send({...p,eventId:randomUUID(),event:'design_started'}),200);await expect(await send({...p,eventId:randomUUID(),email:'private@example.test'}),400);await expect(await send({...p,eventId:randomUUID(),consent:{accepted:false,version:'analytics-v1'}}),400);const stats=await expect(await api.handleAdminStats(req('/api/admin/stats',undefined,'GET'),env,db,owner,now),200);assert.equal(stats.sessionCount,1);assert.equal(stats.counts.visit,1);assert.equal(stats.counts.design_started,1);assert.equal(JSON.stringify(stats).includes(p.sessionId),false);assert.equal(db.sql.prepare('SELECT COUNT(*) AS n FROM lead_analytics_events').get().n,2);});
 test('expired private data is excluded and purge removes leads, audit and analytics without touching fragrance',async()=>{const db=database(),p=lead();await ingest(db,p);await api.handleAdminStatus(req('/api/admin/leads/x/status',{status:'closed',revision:0},'PATCH'),env,db,owner,p.requestId,now);await api.handleAnalytics(req('/api/analytics',event()),env,db,now);db.sql.prepare('INSERT INTO fragrance_preferences VALUES (?,?,?,?)').run('towels',randomUUID(),'lemon',1);await api.purgeExpired(db,now+31*86400000);for(const table of ['leads','lead_status_audit','lead_analytics_events'])assert.equal(db.sql.prepare('SELECT COUNT(*) AS n FROM '+table).get().n,0);assert.equal(db.sql.prepare('SELECT COUNT(*) AS n FROM fragrance_preferences').get().n,1);});
-test('rate limits are bounded and failures never expose request or database data',async()=>{const db=database();for(let i=0;i<3;i++)await expect(await ingest(db,lead()),201);await expect(await ingest(db,lead()),429);const out=await expect(await ingest(undefined,lead()),503);assert.deepEqual(out,{error:'service_unavailable'});});
+test('rate limits are bounded and failures never expose request or database data',async()=>{const db=database();for(let i=0;i<3;i++)await expect(await ingest(db,lead()),201);await expect(await ingest(db,lead()),201);const out=await expect(await ingest(undefined,lead()),503);assert.deepEqual(out,{error:'service_unavailable'});});
 test('admin shells never embed records and safely escape caller identity',()=>{assert.ok(!renderAdminPage().includes('Fixture contact'));const html=renderOwnerSetupPage({subject:'<script>alert(1)</script>',email:'"&'});assert.ok(!html.includes('<script>alert'));assert.ok(html.includes('&lt;script&gt;'));});
 
 test('flags never confer admin access and public methods cannot list leads',async()=>{
@@ -153,5 +153,26 @@ test('foreign lead is stored with language and market; panel lists them; Turkish
  assert.equal(fr.lang,'de');assert.deepEqual(fr.market,{country:'DE',cartons:36,customFragrance:''});assert.equal(fr.contact.email,'jane@example.com');
  assert.equal(tr.lang,'tr');assert.equal(tr.market,null);
  // Telefonsuz yabancı talepler e-postaya göre sınırlanır.
- for(let i=0;i<2;i++)await expect(await ingest(db,foreign()),201);await expect(await ingest(db,foreign()),429);
+ // Telefonsuz yabancı talepler e-postaya göre sayılır; sınırı aşan talep reddedilmez, "tekrar" olarak işaretlenir.
+ for(let i=0;i<2;i++)await expect(await ingest(db,foreign()),201);const extra=foreign();await expect(await ingest(db,extra),201);
+ const again=await expect(await api.handleAdminLeads(req('/api/admin/leads',undefined,'GET'),env,db,owner,now),200);assert.equal(again.items.find(x=>x.id===extra.requestId).isRepeat,true);assert.equal(again.items.find(x=>x.id===f.requestId).isRepeat,false);
+});
+
+// Denetim Y1: aynı telefonla 24 saatte 3'ten fazla talep reddedilmez; "tekrar" olarak kaydedilir.
+// Genel tavan (dakikada 20) ve adres freni (10 dakikada 5) yerinde kalır.
+test('same phone over 3 per day is stored as repeat, other phones and later days are not; global cap still 429',async()=>{
+ api.resetIpLimit?.();const db=database(),phone='+90 555 222 33 44',ids=[];
+ for(let i=0;i<5;i++){const p=lead({contact:{...lead().contact,phone}});ids.push(p.requestId);await expect(await api.handleLeadIngest(req('/api/leads',p),env,db,now+i),201);}
+ const other=lead({contact:{...lead().contact,phone:'+90 555 222 33 45'}});await expect(await api.handleLeadIngest(req('/api/leads',other),env,db,now+5),201);
+ const later=lead({contact:{...lead().contact,phone}});await expect(await api.handleLeadIngest(req('/api/leads',later),env,db,now+86400000+10),201);
+ const rows=Object.fromEntries(db.sql.prepare('SELECT id,is_repeat FROM leads').all().map(r=>[r.id,r.is_repeat]));
+ assert.deepEqual(ids.map(id=>rows[id]),[0,0,0,1,1]);assert.equal(rows[other.requestId],0);assert.equal(rows[later.requestId],0,'24 saat sonra yeniden normal');
+ const list=await expect(await api.handleAdminLeads(req('/api/admin/leads',undefined,'GET'),env,db,owner,now+20),200);assert.equal(list.items.find(x=>x.id===ids[4]).isRepeat,true);assert.equal(list.items.find(x=>x.id===ids[0]).isRepeat,false);
+ // Aynı talebin yeniden gönderimi yeni kayıt açmaz ve hâlâ 200 döner.
+ const replay=db.sql.prepare('SELECT COUNT(*) n FROM leads').get().n;
+ const hooks=[];const r=await productionApi.handleLeadIngest(req('/api/leads',lead({contact:{...lead().contact,phone}})),env,db,now+30,testModeration,{onCreated:(v,id,t,meta)=>hooks.push(meta)});assert.equal(r.status,201);assert.deepEqual(hooks,[{repeat:true}]);assert.equal(db.sql.prepare('SELECT COUNT(*) n FROM leads').get().n,replay+1);
+ // Genel tavan: aynı dakikada 20 kayıt varken 21. talep 429.
+ const cap=database();for(let i=0;i<20;i++)await expect(await api.handleLeadIngest(req('/api/leads',lead({contact:{...lead().contact,phone:'+90 555 300 00 '+String(10+i)}})),env,cap,now),201);
+ await expect(await api.handleLeadIngest(req('/api/leads',lead({contact:{...lead().contact,phone:'+90 555 399 99 99'}})),env,cap,now),429);
+ assert.equal(api.GLOBAL_PER_MINUTE,20);assert.equal(api.PHONE_REPEAT_AFTER,3);assert.equal(api.IP_MAX,5);
 });

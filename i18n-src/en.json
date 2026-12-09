@@ -1571,5 +1571,8 @@
  "Logo, hazır grafik veya ürün fotoğrafı · PNG, JPG, SVG, PDF.": "Logo, ready-made artwork or product photo · PNG, JPG, SVG, PDF.",
  "Teklifi görmek için yukarıda kırmızıyla işaretlenen bilgileri tamamlayın.": "To see the quote, please complete the fields marked in red above.",
  "Eski taslaktaki zemin seçimi doğrulanamadı; öneri olarak saklandı. İsterseniz ambalaj rengini yeniden seçin.": "The background chosen in your earlier draft could not be verified; it has been kept as a suggestion. You can choose the pack colour again if you wish.",
- "Önerilen renk:": "Suggested colour:"
+ "Önerilen renk:": "Suggested colour:",
+ "Şu anda çok sayıda talep geliyor; talebiniz kaydedilemedi. Bilgilerinizi WhatsApp ile hemen iletebilirsiniz.": "We are receiving a lot of requests right now, so your request could not be saved. You can send your details straight away via WhatsApp.",
+ "WhatsApp ile devam et": "Continue on WhatsApp",
+ "Merhaba, teklif talebimi formdan gönderemedim. Talebimi WhatsApp üzerinden iletmek istiyorum.": "Hello, I could not send my quote request through the form. I would like to send it via WhatsApp."
 }

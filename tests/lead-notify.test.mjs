@@ -88,3 +88,19 @@ test('MIME başlıkları satır sonu enjeksiyonuna kapalı (adresler doğrulanm�
   const raw = buildRaw({ from: 'atolye@hijyenlab.com', to: 'sahip@ornek.com', subject: 'Konu\r\nBcc: x@y.com', lines: ['a'], panelUrl: '', id: 'i', now });
   assert.ok(!/^Bcc:/m.test(raw));
 });
+
+// Denetim Y1: aynı telefondan 24 saatte 3'ten fazla gelen talep reddedilmez, "tekrar" olarak kaydedilir
+// ve bildirim e-postası göndermez (spam'i önler). Gerçek route ile aynı hook kurgusu kullanılır.
+test('tekrar talep kaydedilir ama e-posta göndermez', async () => {
+  const sent = [], e = mailEnv(async m => { sent.push(m); }), db = database();
+  const hooks = { onCreated: (v, id, t, meta) => notifyNewLead(e, v, id, t, { EmailMessage: FakeEmailMessage, repeat: meta?.repeat === true }) };
+  for (let i = 0; i < 5; i++) assert.equal((await handleLeadIngest(req(lead()), e, db, now + i, moderation, hooks)).status, 201, (i + 1) + '. talep kaydedilmeli');
+  assert.equal(sent.length, 3, 'yalnız ilk üç talep için e-posta');
+  assert.equal(await notifyNewLead(e, lead(), 'x', now, { EmailMessage: FakeEmailMessage, repeat: true }), 'repeat');
+  assert.equal(sent.length, 3);
+});
+
+test('route tekrar işaretini bildirime iletir', () => {
+  const route = readFileSync(new URL('../app/api/leads/route.ts', import.meta.url), 'utf8');
+  assert.match(route, /repeat: meta\?\.repeat === true/);
+});

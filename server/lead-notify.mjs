@@ -69,7 +69,9 @@ export function buildRaw({ from, to, subject, lines, panelUrl, id, now }) {
 }
 
 // Talep kaydını hiçbir koşulda bozmaz: hata ya da yavaşlık yutulur, en fazla timeoutMs beklenir.
-export async function notifyNewLead(env, lead, id, now, { EmailMessage, timeoutMs = 4000 } = {}) {
+// repeat: aynı telefon/e-postadan 24 saatte 3'ten fazla gelen "tekrar" talep; spam'i önlemek için e-posta gitmez.
+export async function notifyNewLead(env, lead, id, now, { EmailMessage, timeoutMs = 4000, repeat = false } = {}) {
+  if (repeat === true) return 'repeat';
   if (!notifyConfigured(env) || typeof EmailMessage !== 'function') return 'off';
   try {
     const { subject, lines } = summarize(lead, id, now);

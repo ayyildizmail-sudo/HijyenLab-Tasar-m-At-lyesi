@@ -1571,5 +1571,8 @@
  "Logo, hazır grafik veya ürün fotoğrafı · PNG, JPG, SVG, PDF.": "Logotipo, gráfico terminado o foto de producto · PNG, JPG, SVG, PDF.",
  "Teklifi görmek için yukarıda kırmızıyla işaretlenen bilgileri tamamlayın.": "Para ver la oferta, complete los campos marcados en rojo arriba.",
  "Eski taslaktaki zemin seçimi doğrulanamadı; öneri olarak saklandı. İsterseniz ambalaj rengini yeniden seçin.": "No se pudo verificar el fondo elegido en su borrador anterior; se ha guardado como sugerencia. Puede volver a elegir el color del envase.",
- "Önerilen renk:": "Color sugerido:"
+ "Önerilen renk:": "Color sugerido:",
+ "Şu anda çok sayıda talep geliyor; talebiniz kaydedilemedi. Bilgilerinizi WhatsApp ile hemen iletebilirsiniz.": "En este momento recibimos muchas solicitudes; no se pudo guardar su solicitud. Puede enviarnos sus datos ahora mismo por WhatsApp.",
+ "WhatsApp ile devam et": "Continuar por WhatsApp",
+ "Merhaba, teklif talebimi formdan gönderemedim. Talebimi WhatsApp üzerinden iletmek istiyorum.": "Hola, no pude enviar mi solicitud de presupuesto por el formulario. Quiero enviarla por WhatsApp."
 }
