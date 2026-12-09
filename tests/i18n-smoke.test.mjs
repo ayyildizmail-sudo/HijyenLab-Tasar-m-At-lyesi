@@ -104,8 +104,8 @@ async function check(browser, lang) {
     }
   }
   if (foreign && rates.length) problems.push('kur API çağrıldı');
-  // Yabancı dilde açılış örnekleri yalnız uluslararası markalar (Hilton, Rixos, Swissôtel).
-  if (foreign) for (const id of gallery) if (!['example-01', 'example-03', 'example-05'].includes(id)) problems.push('yerel marka örneği gösterildi: ' + id);
+  // Yabancı dilde 25×30 (BM12) örnekleri yalnız uluslararası markalar (Hilton, Rixos, Swissôtel); diğer ürünler kendi örneklerini gösterir (9 Aralık 2026 kararı).
+  if (foreign) for (const id of gallery) if (['example-02', 'example-04'].includes(id)) problems.push('25×30 için yerel marka örneği gösterildi: ' + id);
   for (const e of errors) problems.push('sayfa hatası: ' + e);
   if (process.env.I18N_SMOKE_REPORT) await writeFile(path.join(process.env.I18N_SMOKE_REPORT, lang + '.json'), JSON.stringify(problems, null, 1));
   assert.deepEqual(problems, [], lang);
