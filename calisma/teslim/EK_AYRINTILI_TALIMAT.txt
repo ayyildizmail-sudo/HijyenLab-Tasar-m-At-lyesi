@@ -212,9 +212,9 @@ YENİ BÖLÜM SIRASI (menünün altından itibaren, yukarıdan aşağıya):
 
    Ana sayfayı Elementor'da değil WordPress düzenleyicisinde açın, alttaki Yoast SEO kutusuna girin.
    a. SEO başlığı (Google'daki mavi satır):
-        Rulo Islak Havlu, Sıcak ve Soğuk Havlu · Logolu | HijyenLab
+        Logolu Islak Mendil, Rulo Islak Havlu Üreticisi | HijyenLab   (hijyenlab-seo-basliklar.txt ile aynı)
    b. Meta açıklama (Google'daki gri metin; şu an boş):
-        Logolu rulo ıslak havlu ve ıslak mendil üreticisi. Sıcak havlu ya da soğuk havlu olarak sunun. Ücretsiz numune, 2 saatte ücretsiz tasarım.
+        Otel, restoran ve kurumlara logolu rulo ıslak havlu, sıcak/soğuk havlu, ıslak mendil ve Oshibori. Ücretsiz numune, 2 saatte ücretsiz tasarım.
    c. Yoast → "Sosyal" sekmesi: Facebook/sosyal başlık ve açıklamaya yukarıdaki a ve b metinlerini yazın.
       (Şu anki paylaşım açıklaması "KISA BİR SÜRE İÇİN KARGO ÜCRETSİZ… ekonomik fiyatıyla" diyor; bu kaldırılmalı.)
    d. Yoast → Ayarlar → Site temsili: "Kuruluş" seçin. Ad: HijyenLab, logo: HijyenLab logosu.
@@ -241,20 +241,9 @@ YENİ BÖLÜM SIRASI (menünün altından itibaren, yukarıdan aşağıya):
         User-agent: *
         Disallow: /wp-content/uploads/wpo/wpo-plugins-tables-list.json
         Sitemap: https://www.hijyenlab.com/sitemap_index.xml
-   f. Yerel işletme bilgisi (Google için): aşağıdaki kodu yalnızca ana sayfanın <head> bölümüne ekleyin
-      (ör. "WPCode" eklentisiyle ya da Yoast Local SEO ile aynı bilgileri girerek). Çalışma saatlerini
-      biliyorsanız "openingHours" satırı eklenebilir. Ekledikten sonra Google'ın "Zengin Sonuç Testi"
-      aracında ana sayfayı test edin.
-        <script type="application/ld+json">
-        {"@context":"https://schema.org","@type":"LocalBusiness","name":"HijyenLab",
-         "legalName":"İKA Kurumsal Tedarik Hizmetleri Ltd. Şti.","url":"https://www.hijyenlab.com/",
-         "logo":"https://www.hijyenlab.com/wp-content/uploads/hijyenlab-ana-sayfa/logo.png",
-         "telephone":"+905425699869","email":"info@hijyenlab.com",
-         "address":{"@type":"PostalAddress","streetAddress":"Esentepe Mah. Talatpaşa Cad. No:5/6","addressLocality":"Şişli",
-          "addressRegion":"İstanbul","postalCode":"34394","addressCountry":"TR"},
-         "sameAs":["https://www.instagram.com/hijyenlab/","https://x.com/hijyenlab"]}
-        </script>
-      (Logo adresini sitedeki gerçek logo dosyasının adresiyle değiştirin.)
+   f. Şirket bilgisi (Google için, schema.org): başlık kodunda (hijyenlab-baslik-kodu.html) her dilde kendi
+      açıklamasıyla zaten var. Ayrıca şema kodu EKLEMEYİN (iki kayıt çelişir). Kontrol: Google'ın "Zengin Sonuç
+      Testi" aracında ana sayfada tek "Organization" kaydı görünmeli.
    g. Yapay zekâ özet dosyası: paketteki llms.txt dosyasını sitenin kök dizinine yükleyin;
       adres https://www.hijyenlab.com/llms.txt olmalı. Bilgiler değişirse (adet, süre, iletişim) bu dosyayı
       da güncelleyin.
@@ -392,10 +381,9 @@ YENİ BÖLÜM SIRASI (menünün altından itibaren, yukarıdan aşağıya):
       (site-return.js) ve baskısız düzeltmeleri de birlikte taşınmalıdır.
 
 25) GOOGLE İÇİN ŞİRKET BİLGİSİ (schema.org)
-   hijyenlab-google-sema.html dosyasındaki blokları sayfaların <head> bölümüne ekleyin (WPCode / Header Footer
-   Code eklentisi ya da Yoast / Rank Math'in şema alanı). Türkçe ana sayfaya A bloğu, her dilin ana sayfasına
-   kendi B bloğu. Dosyadaki "LOGO-ADRESI" kısmını logonun sitedeki gerçek adresiyle değiştirin. Ekledikten
-   sonra Google'ın "Zengin Sonuçlar Testi" (search.google.com/test/rich-results) ile kontrol edin.
+   Başlık kodu (hijyenlab-baslik-kodu.html) şirket bilgisini her dilde kendi açıklaması ve ürün adlarıyla ekler.
+   Eski hijyenlab-google-sema.html dosyası KULLANILMAZ; kurmayın, kuruluysa kaldırın (iki kayıt çelişir).
+   Ekledikten sonra Google'ın "Zengin Sonuçlar Testi" (search.google.com/test/rich-results) ile kontrol edin.
 
 26) GOOGLE BAŞLIK / AÇIKLAMA VE DİL BAĞLANTILARI
    hijyenlab-seo-basliklar.txt: her dilin ana sayfası için Google'da görünecek başlık ve açıklama (Yoast/Rank Math)
