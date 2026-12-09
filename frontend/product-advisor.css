@@ -15,6 +15,6 @@
 @media print { #productAdvisorButton, #productAdvisorDialog { display: none; } }
 
 #productAdvisorDifferent { display: block; margin-top: 20px; }
-#productAdvisorDialog textarea { box-sizing: border-box; width: 100%; min-height: 100px; resize: vertical; border: 1px solid #8298ae; border-radius: 8px; padding: 12px; font: 16px/1.5 Arial, sans-serif; color: #0b2286; }
+#productAdvisorDialog textarea { box-sizing: border-box; width: 100%; min-height: 100px; resize: vertical; border: 1px solid #8298ae; border-radius: 8px; padding: 12px; font: 16px/1.5 Blinker, Arial, sans-serif; color: #0b2286; }
 #productAdvisorDifferentFields[hidden] { display: none; }
 #productAdvisorDialog textarea:focus-visible { outline: 3px solid #1638c4; outline-offset: 3px; }

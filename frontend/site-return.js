@@ -16,7 +16,7 @@
     if (doc.querySelector('.hlDonus')) return;
     var st = doc.createElement('style');
     st.textContent = '.hlDonus{display:flex;align-items:center;justify-content:center;background:#0b2286;padding:0 12px}' +
-      '.hlDonus a{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:#fff;font:700 15px Blinker,Helvetica,Arial,sans-serif;text-decoration:none}' +
+      '.hlDonus a{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:#fff;font:700 15px Blinker,Arial,sans-serif;text-decoration:none}' +
       '.hlDonus a:hover{text-decoration:underline}.hlDonus a:focus-visible{outline:3px solid #9fe2ff;outline-offset:2px}';
     doc.head.appendChild(st);
     var d = doc.createElement('div'); d.className = 'hlDonus';
