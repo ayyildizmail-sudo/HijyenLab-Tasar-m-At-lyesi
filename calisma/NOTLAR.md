@@ -441,3 +441,13 @@ Kullanıcı onayladı; çevirilerde bu farklar bilerek korunur:
 - Açılış düğmeleri `position:relative;z-index:2`: görsel çerçevesinin büyük gölgesi (0 40px 80px) telefonda düğmeyi karartıyordu.
 - Teknik: H1 `.hl-h1-alt` önüne boşluk; Blinker 600/700 latin preload (başlık kodu + önizleme, adres @font-face'ten); 4 gömülü WebP → teslim/gorseller/ana-gomulu-*.webp (ölçüler aynı, LCP'ye lazy eklenmedi). SVG logo gömülü kaldı.
 - Sıra taslağı (UYGULANMADI): `araclar/taslak_sira.py` → `taslak/ana-sayfa-yeni-sira-{tr,en}.html` (metin aynı, yeni satır 0). Görüntü ve ölçüm: `reports/denetim-4/sira/` (olcum.json). Düğme görüntüleri: `reports/denetim-4/dugme/`.
+
+## 10.12.2026 · Denetim 4 kullanıcı kararları (2. tur)
+- Kart görselleri ESKİ: `kart_zemin` kancadan çıktı; yerine `araclar/uzman_d4_kart_geri.py` her derlemede `*-kart-800/480.webp` adreslerini eski `X.webp` / `X-480.webp` biçimine çevirir (teslim, wt-pages, it_on2). `teslim/gorseller/*-kart-*` (88 dosya) silindi; gerekirse `kart_zemin_uret.py` yeniden üretir.
+- Düğmeler: açılıştaki telefon/WhatsApp kutuları (`hl-ilt`) geri geldi; kaynak `araclar/veri/d4_ilt.json` (08ecd43'teki 11 dil bloğu, GA aynı). Turuncu "Logonuzla fiyat alın", çerçeveli numune, tek kart metni, yüzen iletişim düğmesi, numunede WhatsApp metin bağlantısı kaldı.
+  Telefonda (≤560 px) görsel alanı 330→272 px, paketler %86, kutular 40 px ikon: 390×844'te turuncu düğme 11 dilde çerez bandının da üstünde.
+- Sıra: `araclar/uzman_d4_sira.py` (kanca, `uzman_d4_dugme`dan sonra; idempotent). açılış → referanslar → Tasarımdan pakete → Atölye → ürünler → baskısız → belgeler/ihracat → numune → SSS → koku + Oshibori kimler için (`#urunler-devam`) → sıcak/soğuk → Pantone (`#pantone`) → iletişim.
+  Taşınan bloklar sarmalayıcıya alındı, stillerde `#urunler/.hl-urunler/#baski/.hl-bk(a)` seçicileri sarmalayıcıları da kapsayacak biçimde genişletildi. "Daha az mı lazım?" (`hl-kisa-alt`) kalktı. Hiçbir bölüm silinmedi.
+  Üst üste beyaz düşen referanslar, baskısız, koku ve Pantone bölümleri #f4f8ff zemine alındı (`<style id="hl-d4-sira">`).
+- IT: "Chiedete informazioni sul riscaldatore per salviette" → "Informazioni sul riscaldatore" (`uzman_d3_adlar`, it_on2 dahil).
+- Görüntüler: `reports/denetim-4/dugme2/` ve `reports/denetim-4/sira2/` (önce/sonra, olcum.json).

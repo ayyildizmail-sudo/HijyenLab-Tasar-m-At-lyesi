@@ -6,7 +6,8 @@
 #      ürün sayfası "btn f"). Ürün kartlarındaki "Bu ürünle fiyat alın" metni şeritteki birincil metne iner;
 #      data-urun (atölyede ürün seçimi) aynen kalır. Baskısız düğmesi metnini korur (logosuz ürün; "logonuzla" yanlış olur).
 #    - İkincil: "Ücretsiz numune" çerçeveli (açılışta beyaz çerçeve; açık zeminde mevcut lacivert çerçeve).
-#      Açılıştaki telefon/WhatsApp (yabancı dillerde WhatsApp/e-posta) kutucukları kalkar, yerine ikincil düğme gelir.
+#      Açılıştaki telefon/WhatsApp (yabancı dillerde WhatsApp/e-posta) kutucukları KALIR (kullanıcı kararı 10.12);
+#      ilk sürümde kaldırılmışlardı, eksikse araclar/veri/d4_ilt.json'daki özgün hâlleriyle birincil düğmenin önüne geri konur.
 #      Numune bölümündeki "WhatsApp'tan iste" düğmesi metin bağlantısına döner (form düğmesinin altında).
 #    - WhatsApp + telefon/e-posta: tek yuvarlak "iletişim" düğmesi; basınca küçük bir menü açılır.
 #      Telefonda alt şeridin sağında (şeritte birincil düğme + iletişim düğmesi), masaüstünde sağ altta yüzer.
@@ -16,7 +17,7 @@
 #    a) H1 alt satırı (.hl-h1-alt, display:block) önüne boşluk: arama motoru ve ekran okuyucu "üreticisi Logolu" okur.
 #    b) Blinker 600/700 latin woff2 için preload (başlık kodu ve önizleme sayfaları; adres mevcut @font-face'ten alınır).
 #    c) Ana sayfalardaki 4 gömülü (base64) WebP görsel teslim/gorseller altına dosya olarak çıkar, site yoluyla bağlanır.
-import os, re, glob, base64, hashlib
+import os, re, glob, base64, hashlib, json
 
 AKTIF = True
 DILLER = 'tr en de fr es ru ro ar el bg it'.split()
@@ -42,14 +43,21 @@ def metin(s):
     return re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', s)).strip()
 
 
-def acilis(t):
-    """Açılış: iletişim kutucukları kalkar; birincilin arkasına ikincil "ücretsiz numune" düğmesi."""
+ILT = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'veri', 'd4_ilt.json'), encoding='utf-8'))
+
+
+def acilis(t, L):
+    """Açılış: iletişim kutucukları kalır (eksikse geri konur); birincilin arkasına ikincil "ücretsiz numune" düğmesi."""
     i = t.find('<section class="hl-ac"')
     if i < 0:
         return t
     j = t.find('</section>', i)
     bas, ac, son = t[:i], t[i:j], t[j:]
-    ac = re.sub(r'\n?[ \t]*<div class="hl-ilt">.*?</div>', '', ac, count=1, flags=re.S)
+    if 'class="hl-ilt"' not in ac and L in ILT:
+        k = ac.find('<a class="hl-fiyat"')
+        if k >= 0:
+            r = ac.rfind('\n', 0, k)
+            ac = ac[:r] + ILT[L] + ac[r:]
     if 'class="hl-ikinci"' not in ac:
         m = re.search(r'<a class="hl-b hl-form"[^>]*>(.*?)</a>', t, re.S)
         f = re.search(r'<a class="hl-fiyat"[^>]*>.*?</a>', ac, re.S)
@@ -114,6 +122,12 @@ def css_ilk():
             'html body .hl-ac a.hl-ikinci:hover{background:rgba(255,255,255,.14)}'
             'html body .hl-ac a.hl-fiyat:focus-visible,html body .hl-ac a.hl-ikinci:focus-visible{outline:3px solid #fff;outline-offset:3px}'
             '@media(max-width:960px){html body .hl-ac a.hl-ikinci{display:flex;order:5;margin:10px 0 0;font-size:16px}}'
+            # telefon (390×844): telefon/WhatsApp kutuları geri geldi; turuncu düğme çerez bandının üstünde, ilk ekranda kalsın
+            '@media(max-width:560px){html body .hl-ac .hl-sag{min-height:272px;margin-top:14px}'
+            'html body .hl-ac .hl-pk{transform:translateY(-50%%) scale(.86);transform-origin:0 50%%}'
+            'html body .hl-ac .hl-ilt{margin-top:14px}html body .hl-ac .hl-ilt a{padding:4px 12px 4px 4px}'
+            'html body .hl-ac .hl-ilt .hl-i{width:40px;height:40px}html body .hl-ac .hl-ilt .hl-i svg{width:21px;height:21px}'
+            'html body .hl-ac a.hl-fiyat{margin-top:10px}}'
             % {'t': TURUNCU, 'k': KOYU})
 
 
@@ -216,11 +230,11 @@ def blok_ekle(t, ana):
     return t[:i] + blok + t[i:] if i >= 0 else t.rstrip('\n') + '\n' + blok
 
 
-def isle(t, ana, T):
+def isle(t, ana, T, L='tr'):
     t2 = t
     if ana:
         t2 = ILK_RE.sub('', t2)
-        t2 = acilis(t2)
+        t2 = acilis(t2, L)
         t2 = kartlar(t2)
         t2 = h1_bosluk(t2)
         t2 = gomulu(t2, SITE, T)
@@ -243,7 +257,8 @@ def uygula(T, yaz, ekler):
         if not os.path.exists(f):
             continue
         o = open(f, encoding='utf-8').read()
-        yaz(f, isle(o, f in ana, T), o)
+        L = re.search(r'-([a-z]{2})\.html$', f).group(1) if f in ana else 'tr'
+        yaz(f, isle(o, f in ana, T, L), o)
     # yazı tipi preload: başlık kodu + önizleme sayfaları (atölye klasörü hariç)
     fs = [f'{T}/hijyenlab-baslik-kodu.html']
     for ek in ekler:

@@ -276,6 +276,9 @@ def isle(t, L, blog=False):
         t = metin(t, fn)
     if L == 'fr':
         t = fr_kisa(t)
+    if L == 'it':
+        # ısıtıcı kart düğmesi telefonda 2 satıra insin (kullanıcı kararı 10.12, FR gibi)
+        t = t.replace('>Chiedete informazioni sul riscaldatore per salviette</a>', '>Informazioni sul riscaldatore</a>')
     return t
 
 
