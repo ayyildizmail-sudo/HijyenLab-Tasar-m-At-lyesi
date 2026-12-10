@@ -61,7 +61,7 @@ test('site → atölye: product command accepted only from parent frame and hijy
   const flush = () => new Promise(r => setTimeout(r, 0));
   let s = setup(); s.fire({ source: s.parent, origin: 'https://www.hijyenlab.com', data: { type: 'hl_site', komut: 'urun', urun: 'BM545' } }); await flush();
   assert.deepEqual(s.selected, ['BM545']);
-  assert.deepEqual(s.replies, [[{ type: 'hl_atolye', event: 'hl_atolye_urun_hazir', params: { hl_dil: 'en', hl_urun: 'BM545', hl_sonuc: 'tamam' } }, 'https://www.hijyenlab.com']]);
+  assert.deepEqual(s.replies, [[{ type: 'hl_atolye', event: 'hl_atolye_urun_alindi', params: { hl_dil: 'en', hl_urun: 'BM545' } }, 'https://www.hijyenlab.com'], [{ type: 'hl_atolye', event: 'hl_atolye_urun_hazir', params: { hl_dil: 'en', hl_urun: 'BM545', hl_sonuc: 'tamam' } }, 'https://www.hijyenlab.com']]);
   s = setup(); s.fire({ source: s.parent, origin: 'https://hijyenlab.com', data: { type: 'hl_site', komut: 'urun', urun: 'NOPE' } }); await flush();
   assert.deepEqual(s.selected, []); assert.equal(s.replies[0][0].params.hl_sonuc, 'gecersiz');
   for (const bad of [{ origin: 'https://evil.example' }, { origin: ev.PREVIEW_ORIGIN }, { origin: 'https://www.hijyenlab.com', source: {} }]) {
@@ -74,7 +74,7 @@ test('site → atölye: product command accepted only from parent frame and hijy
   { const replies = [], parent = { postMessage: (m, o) => replies.push([m, o]) }; let handler;
     ev.listen({ parent, location: { origin: 'https://atolye.hijyenlab.com' }, HLI18n: { lang: 'tr' }, addEventListener: (n, f) => { handler = f; } }, () => Promise.reject(Error('hazır değil')));
     handler({ source: parent, origin: 'https://www.hijyenlab.com', data: { type: 'hl_site', komut: 'urun', urun: 'BM21' } }); await flush(); await flush();
-    assert.deepEqual(replies, []); }
+    assert.deepEqual(replies.map(r => r[0].event), ['hl_atolye_urun_alindi'], 'alındı bildirilir, hazır bildirilmez'); }
 });
 test('height: hl_atolye_yukseklik (not a GA event) goes to parent origin; ≥8 px change, at most ~5/s, last value delivered', () => {
   assert.deepEqual(ev.heightMessage(812.2), { type: 'hl_atolye', event: 'hl_atolye_yukseklik', params: { yukseklik: 813 } });
@@ -100,4 +100,23 @@ test('height wiring: ResizeObserver in the browser part, posts only via parentOr
   const src = fs.readFileSync('frontend/atolye-events.js', 'utf8');
   assert(/new root\.ResizeObserver\(measure\)/.test(src)); assert(src.includes('postToParent(heightMessage(px))'));
   assert(!/hl_atolye_yukseklik[^\n]*gtag/.test(src));
+});
+test('site → atölye: hl_atolye_urun_alindi is sent immediately, before selection resolves; not for invalid products', async () => {
+  const replies = [], parent = { postMessage: (m, o) => replies.push([m, o]) }; let handler, resolveSelect;
+  ev.listen({ parent, location: { origin: 'https://atolye.hijyenlab.com' }, HLI18n: { lang: 'de' }, addEventListener: (n, f) => { handler = f; } }, () => new Promise(r => { resolveSelect = r; }));
+  handler({ source: parent, origin: 'https://hijyenlab.com', data: { type: 'hl_site', komut: 'urun', urun: 'oshibori' } });
+  assert.deepEqual(replies, [[{ type: 'hl_atolye', event: 'hl_atolye_urun_alindi', params: { hl_dil: 'de', hl_urun: 'OSHIBORI' } }, 'https://hijyenlab.com']], 'eşzamanlı, seçimden önce');
+  await new Promise(r => setTimeout(r, 0)); resolveSelect(); await new Promise(r => setTimeout(r, 0));
+  assert.deepEqual(replies.map(r => r[0].event), ['hl_atolye_urun_alindi', 'hl_atolye_urun_hazir']);
+  replies.length = 0; handler({ source: parent, origin: 'https://hijyenlab.com', data: { type: 'hl_site', komut: 'urun', urun: 'XX' } });
+  assert.deepEqual(replies.map(r => r[0].event), ['hl_atolye_urun_hazir']); assert.equal(replies[0][0].params.hl_sonuc, 'gecersiz');
+});
+test('design flag: hl_atolye_tasarim {hl_var} only on change, initial false not sent; not a GA event; wired to hasCustomerDesign', () => {
+  const posted = [], w = ev.designWatcher(m => posted.push(m));
+  assert.equal(w.check(false), false); assert.equal(posted.length, 0);
+  w.check(true); w.check(true); w.check(false); w.check(false); w.check(true);
+  assert.deepEqual(posted, [true, false, true].map(v => ({ type: 'hl_atolye', event: 'hl_atolye_tasarim', params: { hl_var: v } })));
+  assert(!ev.EVENTS.includes('hl_atolye_tasarim') && !ev.EVENTS.includes('hl_atolye_urun_alindi'));
+  const src = fs.readFileSync('frontend/atolye-events.js', 'utf8');
+  assert(src.includes('designWatcher(postToParent)') && src.includes('root.hasCustomerDesign()'));
 });

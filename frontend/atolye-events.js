@@ -8,6 +8,8 @@
    Yalnız üst çerçeveden (e.source === parent) ve hijyenlab.com'dan kabul edilir; atölye github.io önizlemesinde çalışıyorsa önizleme origin'i de.
    GA olayı olmayan yükseklik bildirimi: {type:'hl_atolye', event:'hl_atolye_yukseklik', params:{yukseklik:<px tamsayı>}}; iframe içindeyken,
    içerik yüksekliği ≥8 px değişince, en çok ≈5/sn, üst çerçevenin origin'ine (hijyenlab.com; önizlemede github.io önizleme origin'i de).
+   Aynı hedefe (GA olayı değil): {type:'hl_atolye', event:'hl_atolye_tasarim', params:{hl_var:true|false}} — tasarım başlayınca true, sıfırlanınca false.
+   Ürün komutu geçerliyse hemen {type:'hl_atolye', event:'hl_atolye_urun_alindi', params:{hl_dil, hl_urun}}, ürün hazır olunca hl_atolye_urun_hazir.
    Atölye GA/gtag yüklemez, çerez/depolama kullanmaz; izin (consent) üst sayfanın işidir. */
 (function (root) {
   'use strict';
@@ -54,6 +56,13 @@
   }
   // İçerik yüksekliği bildirimi (GA olayı değil): üst sayfa iframe yüksekliğini buna göre ayarlar.
   const HEIGHT_STEP = 8, HEIGHT_INTERVAL = 200;
+  // Tasarım başladı / sıfırlandı bildirimi (GA olayı değil).
+  function designMessage(has) { return { type: TYPE, event: 'hl_atolye_tasarim', params: { hl_var: !!has } }; }
+  // Yalnız değişimde gönderir; ilk "yok" durumu gönderilmez (başlangıç zaten yok).
+  function designWatcher(post) {
+    let last = false;
+    return { check(has) { const value = !!has; if (value === last) return false; last = value; post(designMessage(value)); return true; }, last: () => last };
+  }
   function heightMessage(px) {
     const n = Math.ceil(Number(px));
     return Number.isFinite(n) && n > 0 ? { type: TYPE, event: 'hl_atolye_yukseklik', params: { yukseklik: n } } : null;
@@ -102,6 +111,8 @@
         if (id === null) return;
         const reply = ok => { try { e.source.postMessage({ type: TYPE, event: 'hl_atolye_urun_hazir', params: { hl_dil: LANGS.includes(win.HLI18n && win.HLI18n.lang) ? win.HLI18n.lang : 'tr', hl_urun: ok ? id : '', hl_sonuc: ok ? 'tamam' : 'gecersiz' } }, e.origin); } catch { /* yanıt gönderilemezse ana site eski yönteme döner */ } };
         if (!id) { reply(false); return; }
+        // Komut alındı: ürün değişimi başlamadan hemen bildirilir (ana site bekleme göstergesini buna göre açar). GA olayı değil.
+        try { e.source.postMessage({ type: TYPE, event: 'hl_atolye_urun_alindi', params: { hl_dil: LANGS.includes(win.HLI18n && win.HLI18n.lang) ? win.HLI18n.lang : 'tr', hl_urun: id } }, e.origin); } catch { /* yok say */ }
         // Seçim başarısızsa (ör. atölye hazır olamadı) yanıt verilmez; ana site süre dolunca eski yönteme (yeniden yükleme) döner.
         Promise.resolve().then(() => select(id)).then(() => reply(true), () => {});
       } catch { /* yok say */ }
@@ -109,7 +120,7 @@
     win.addEventListener('message', onMessage);
     return onMessage;
   }
-  const api = { TYPE, ORIGINS, EVENTS, PRODUCTS, PREVIEW_ORIGIN, HEIGHT_STEP, HEIGHT_INTERVAL, targetOrigin, parentOrigin, payload, commandOrigins, siteCommand, heightMessage, heightReporter, listen, create };
+  const api = { TYPE, ORIGINS, EVENTS, PRODUCTS, PREVIEW_ORIGIN, HEIGHT_STEP, HEIGHT_INTERVAL, targetOrigin, parentOrigin, payload, commandOrigins, siteCommand, heightMessage, heightReporter, designMessage, designWatcher, listen, create };
   if (typeof module !== 'undefined' && module.exports) { module.exports = api; return; }
   const events = create(root);
   root.HijyenLabAtolyeEvents = Object.freeze({ ...api, send: events.send });
@@ -146,6 +157,9 @@
     };
     if (doc.body) start(); else doc.addEventListener('DOMContentLoaded', start, { once: true });
     root.addEventListener('load', measure);
+    // Tasarım var/yok: app.js hasCustomerDesign() ~400 ms aralıkla yoklanır, yalnız değişince gönderilir.
+    const design = designWatcher(postToParent);
+    root.setInterval(() => { try { if (typeof root.hasCustomerDesign === 'function') design.check(root.hasCustomerDesign()); } catch { /* yok say */ } }, 400);
   }
   // Logo/görsel yüklendi: dosya seçildiğinde (dosya adı ya da içerik gönderilmez).
   doc.addEventListener('change', e => {
