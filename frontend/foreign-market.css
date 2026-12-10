@@ -10,7 +10,8 @@
 .foreignNote{margin:0;color:#24384f;line-height:1.5}
 .foreignUnits{display:block;color:#0b29a3;font-weight:600}
 .foreignWhatsApp{display:flex;align-items:center;justify-content:center;min-height:44px;text-decoration:none;border-radius:10px}
-#fqStatus:empty{display:none}
+#fqStatus:empty,#fqCartonsWarn:empty{display:none}
+.foreignWarn{margin:0;color:#9a3412;font-weight:600;line-height:1.45}
 #fqStatus{margin:0;font-weight:600}
 #fqHeater #heaterOffer{margin:6px 0}
 /* Arapça: yön ve rakamlar */

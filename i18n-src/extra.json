@@ -1307,5 +1307,41 @@
   "Το εργαστήριο προετοιμάζεται…",
   "Ателието се подготвя…",
   "Preparazione del laboratorio…"
+ ],
+ "İndirme başlatıldı. Baskıya hazır dosya değildir.": [
+  "Download started. This is not a print-ready file.",
+  "Download gestartet. Dies ist keine druckfertige Datei.",
+  "Téléchargement lancé. Ce fichier n’est pas prêt pour l’impression.",
+  "Descarga iniciada. No es un archivo listo para imprimir.",
+  "Загрузка началась. Это не файл, готовый к печати.",
+  "Descărcarea a început. Nu este un fișier gata de tipar.",
+  "بدأ التنزيل. هذا ليس ملفًا جاهزًا للطباعة.",
+  "Η λήψη ξεκίνησε. Δεν είναι αρχείο έτοιμο για εκτύπωση.",
+  "Изтеглянето започна. Това не е файл, готов за печат.",
+  "Download avviato. Non è un file pronto per la stampa."
+ ],
+ "İndirme başlatıldı. Başlamazsa aşağıdaki görseli açıp kaydedin.": [
+  "Download started. If it does not start, open the image below and save it.",
+  "Download gestartet. Falls er nicht beginnt, öffnen Sie das Bild unten und speichern Sie es.",
+  "Téléchargement lancé. S’il ne démarre pas, ouvrez l’image ci-dessous et enregistrez-la.",
+  "Descarga iniciada. Si no comienza, abra la imagen de abajo y guárdela.",
+  "Загрузка началась. Если она не началась, откройте изображение ниже и сохраните его.",
+  "Descărcarea a început. Dacă nu pornește, deschideți imaginea de mai jos și salvați-o.",
+  "بدأ التنزيل. إذا لم يبدأ، افتح الصورة أدناه واحفظها.",
+  "Η λήψη ξεκίνησε. Αν δεν ξεκινήσει, ανοίξτε την παρακάτω εικόνα και αποθηκεύστε την.",
+  "Изтеглянето започна. Ако не започне, отворете изображението по-долу и го запазете.",
+  "Download avviato. Se non parte, apri l’immagine qui sotto e salvala."
+ ],
+ "Bu miktar 1 paletin (36 koli) altında. Farklı ürünlerle aynı palette birleştirebilir ya da koli sayısını artırabilirsiniz.": [
+  "This is below 1 pallet (36 cartons). You can combine it with other products on the same pallet or increase the number of cartons.",
+  "Diese Menge liegt unter 1 Palette (36 Kartons). Sie können sie mit anderen Produkten auf derselben Palette kombinieren oder die Kartonanzahl erhöhen.",
+  "Cette quantité est inférieure à 1 palette (36 cartons). Vous pouvez la combiner avec d’autres produits sur la même palette ou augmenter le nombre de cartons.",
+  "Esta cantidad es inferior a 1 palé (36 cajas). Puede combinarla con otros productos en el mismo palé o aumentar el número de cajas.",
+  "Это меньше 1 паллеты (36 коробок). Можно объединить заказ с другими товарами на одной паллете или увеличить количество коробок.",
+  "Această cantitate este sub 1 palet (36 de cutii). O puteți combina cu alte produse pe același palet sau puteți mări numărul de cutii.",
+  "هذه الكمية أقل من باليت واحد (36 كرتونة). يمكنك دمجها مع منتجات أخرى على الباليت نفسه أو زيادة عدد الكراتين.",
+  "Η ποσότητα είναι κάτω από 1 παλέτα (36 κιβώτια). Μπορείτε να τη συνδυάσετε με άλλα προϊόντα στην ίδια παλέτα ή να αυξήσετε τον αριθμό των κιβωτίων.",
+  "Това количество е под 1 палет (36 кашона). Можете да го комбинирате с други продукти на същия палет или да увеличите броя на кашоните.",
+  "Questa quantità è inferiore a 1 pallet (36 cartoni). Può combinarla con altri prodotti sullo stesso pallet o aumentare il numero di cartoni."
  ]
 }

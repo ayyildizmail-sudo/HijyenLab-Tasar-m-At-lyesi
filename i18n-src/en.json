@@ -1644,5 +1644,8 @@
  "Baskısız üründe sabit": "Fixed for unprinted products",
  "{cartons} koli × {carton} adet = {units} adet (1 palet)": "{cartons} cartons × {carton} pcs = {units} pcs (1 pallet)",
  "Özel koku için en az {#} adet seçin.": "For a custom fragrance, choose at least {#} units.",
- "Atölye hazırlanıyor…": "Preparing the workshop…"
+ "Atölye hazırlanıyor…": "Preparing the workshop…",
+ "İndirme başlatıldı. Baskıya hazır dosya değildir.": "Download started. This is not a print-ready file.",
+ "İndirme başlatıldı. Başlamazsa aşağıdaki görseli açıp kaydedin.": "Download started. If it does not start, open the image below and save it.",
+ "Bu miktar 1 paletin (36 koli) altında. Farklı ürünlerle aynı palette birleştirebilir ya da koli sayısını artırabilirsiniz.": "This is below 1 pallet (36 cartons). You can combine it with other products on the same pallet or increase the number of cartons."
 }

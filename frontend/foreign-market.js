@@ -65,6 +65,7 @@
     if (!pricing || panel) return;
     const cartons = el('input', { type: 'number', min: '1', max: String(MAX_CARTONS), step: '1', inputMode: 'numeric', value: String(PALLET_CARTONS), required: true });
     const units = el('output', { id: 'fqUnits', className: 'foreignUnits' });
+    const cartonsWarn = el('p', { id: 'fqCartonsWarn', className: 'foreignWarn' }); cartonsWarn.setAttribute('aria-live', 'polite');
     const country = el('select', { required: true, autocomplete: 'country' });
     country.append(el('option', { value: '', textContent: t('Ülke seçin') }));
     for (const c of pure.countries(I.locale)) country.append(el('option', { value: c.code, textContent: c.name }));
@@ -85,6 +86,7 @@
       el('h2', { id: 'fqProduct' }),
       el('p', { id: 'fqDelivery', className: 'foreignNote' }),
       field('fqCartons', t('Koli sayısı'), cartons), units,
+      cartonsWarn,
       el('p', { id: 'fqMinimum', className: 'foreignNote' }),
       el('p', { id: 'fqFragrance', className: 'foreignNote' }),
       heaterHost,
@@ -117,6 +119,9 @@
     const count = cartonsValue();
     const pallets = Math.round(count / PALLET_CARTONS * 100) / 100;
     $('fqUnits').textContent = size && Number.isSafeInteger(count) && count > 0 ? t(pallets === 1 ? '{cartons} koli × {carton} adet = {units} adet (1 palet)' : '{cartons} koli × {carton} adet = {units} adet ({pallets} palet)', { cartons: fmt(count), carton: fmt(size), units: fmt(count * size), pallets: fmt(pallets) }) : '';
+    // Koli sayısı yazılırken anında uyarı: geçersiz/özel koku alt sınırı hatası ya da 1 paletin altı bilgisi.
+    const typed = String(c.cartons.value).trim() !== '', cartonProblem = typed ? pure.cartonError(count, !!custom, productId()) : '';
+    $('fqCartonsWarn').textContent = cartonProblem ? t(cartonProblem) : typed && count >= 1 && count < PALLET_CARTONS ? t('Bu miktar 1 paletin (36 koli) altında. Farklı ürünlerle aynı palette birleştirebilir ya da koli sayısını artırabilirsiniz.') : '';
     c.whatsapp.href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(message());
     c.send.disabled = sent || !c.consent.checked;
     // Isıtıcı dolap (BM21 hariç), fiyatsız; özet sayfasındaki blok buraya taşınır.

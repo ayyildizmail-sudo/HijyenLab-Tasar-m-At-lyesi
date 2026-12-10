@@ -1644,5 +1644,8 @@
  "Baskısız üründe sabit": "Σταθερό στα προϊόντα χωρίς εκτύπωση",
  "{cartons} koli × {carton} adet = {units} adet (1 palet)": "{cartons} κιβώτια × {carton} τεμ. = {units} τεμ. (1 παλέτα)",
  "Özel koku için en az {#} adet seçin.": "Για ειδικό άρωμα επιλέξτε τουλάχιστον {#} τεμάχια.",
- "Atölye hazırlanıyor…": "Το εργαστήριο προετοιμάζεται…"
+ "Atölye hazırlanıyor…": "Το εργαστήριο προετοιμάζεται…",
+ "İndirme başlatıldı. Baskıya hazır dosya değildir.": "Η λήψη ξεκίνησε. Δεν είναι αρχείο έτοιμο για εκτύπωση.",
+ "İndirme başlatıldı. Başlamazsa aşağıdaki görseli açıp kaydedin.": "Η λήψη ξεκίνησε. Αν δεν ξεκινήσει, ανοίξτε την παρακάτω εικόνα και αποθηκεύστε την.",
+ "Bu miktar 1 paletin (36 koli) altında. Farklı ürünlerle aynı palette birleştirebilir ya da koli sayısını artırabilirsiniz.": "Η ποσότητα είναι κάτω από 1 παλέτα (36 κιβώτια). Μπορείτε να τη συνδυάσετε με άλλα προϊόντα στην ίδια παλέτα ή να αυξήσετε τον αριθμό των κιβωτίων."
 }

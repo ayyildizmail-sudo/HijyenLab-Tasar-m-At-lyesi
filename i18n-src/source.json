@@ -4822,5 +4822,8 @@
  "Baskısız üründe sabit": [],
  "{cartons} koli × {carton} adet = {units} adet (1 palet)": [],
  "Özel koku için en az {#} adet seçin.": [],
- "Atölye hazırlanıyor…": []
+ "Atölye hazırlanıyor…": [],
+ "İndirme başlatıldı. Baskıya hazır dosya değildir.": [],
+ "İndirme başlatıldı. Başlamazsa aşağıdaki görseli açıp kaydedin.": [],
+ "Bu miktar 1 paletin (36 koli) altında. Farklı ürünlerle aynı palette birleştirebilir ya da koli sayısını artırabilirsiniz.": []
 }

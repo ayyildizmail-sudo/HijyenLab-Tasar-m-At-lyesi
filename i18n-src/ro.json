@@ -1644,5 +1644,8 @@
  "Baskısız üründe sabit": "Fix la produsele neimprimate",
  "{cartons} koli × {carton} adet = {units} adet (1 palet)": "{cartons} de baxuri × {carton} buc. = {units} buc. (1 palet)",
  "Özel koku için en az {#} adet seçin.": "Pentru un parfum personalizat, alegeți cel puțin {#} bucăți.",
- "Atölye hazırlanıyor…": "Atelierul se pregătește…"
+ "Atölye hazırlanıyor…": "Atelierul se pregătește…",
+ "İndirme başlatıldı. Baskıya hazır dosya değildir.": "Descărcarea a început. Nu este un fișier gata de tipar.",
+ "İndirme başlatıldı. Başlamazsa aşağıdaki görseli açıp kaydedin.": "Descărcarea a început. Dacă nu pornește, deschideți imaginea de mai jos și salvați-o.",
+ "Bu miktar 1 paletin (36 koli) altında. Farklı ürünlerle aynı palette birleştirebilir ya da koli sayısını artırabilirsiniz.": "Această cantitate este sub 1 palet (36 de cutii). O puteți combina cu alte produse pe același palet sau puteți mări numărul de cutii."
 }

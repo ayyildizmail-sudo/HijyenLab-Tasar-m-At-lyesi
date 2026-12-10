@@ -11,7 +11,7 @@ const fragrancePanel=document.createElement('section');fragrancePanel.id='fragra
 fragrancePanel.innerHTML='<h1 id="fragranceTitle" tabindex="-1">Hangi kokuyu tercih edersiniz?</h1><p class="subtitle">Kokunuzu seçin, teklif bilgilerine geçin.</p><div id="fragranceCards" class="fragranceCards" role="radiogroup" aria-label="Koku tercihi"></div><div id="customFragranceFields" hidden><label for="customFragranceName">İstediğiniz kokunun adı</label><input id="customFragranceName" type="text" maxlength="60" autocomplete="off" aria-describedby="customFragranceNotice customFragranceError"><p id="customFragranceNotice" class="notice light">Farklı koku en az 20.000 adet üretilebilir. Koku adını yazın ve devam etmeden önce adedi kontrol edin.</p><p id="customFragranceError" class="hint" role="status"></p><button id="customFragranceQuantity" class="outline" type="button">Adedi 20.000 yap</button></div><p id="fragrancePrivacyNote" class="hint">Onaylanan koku tercihi anonim tarayıcı kimliğiyle kaydedilir. İsim, telefon ve görsel gönderilmez.</p><p id="fragranceSyncStatus" class="notice light" role="status" hidden></p><div class="rearActions"><button id="fragranceBack" class="outline" type="button">← Arka yüze dön</button><button id="fragranceContinue" class="primary" type="button" aria-describedby="fragrancePrivacyNote" disabled>Tercihimi onayla ve fiyatı gör</button></div>';
 $('pricing').before(fragrancePanel);
 const fragranceButtons=new Map();
-for(const item of Fragrance.CHOICES){const label=document.createElement('label');label.className='fragranceCard'+(item.id==='flambau'?' fragranceRecommended':'');const radio=document.createElement('input');radio.type='radio';radio.name='fragrance';radio.value=item.id;const copy=document.createElement('span');copy.className='fragranceCardCopy';const title=document.createElement('strong');const icon=document.createElement('span');icon.className='fragranceIcon';icon.ariaHidden='true';icon.textContent=({flambau:'🌸',green_tea:'🍵',bodrum_mandarin:'🍊',lemon:'🍋',other:'○'}[item.id]);const name=document.createElement('span');name.textContent=item.label;title.append(icon,name);copy.append(title);const badge=document.createElement('span');badge.className='fragranceRecommendation';badge.textContent='HijyenLab önerisi';badge.hidden=item.id!==recommendedFragranceId();copy.append(badge);label.append(radio,copy);$('fragranceCards').append(label);fragranceButtons.set(item.id,{radio,label,badge});radio.onchange=()=>{if(hasFixedProductFragrance()||!radio.checked)return;fragranceRequest++;fragranceStatsRequest++;fragranceSending=false;fragranceChoice=item.id;fragranceConfirmed='';fragranceSyncMessage='';invalidateQuote();latest=null;syncFragrance();globalThis.HijyenLabJourneyMotion?.fragrance(label);};}
+for(const item of Fragrance.CHOICES){const label=document.createElement('label');label.className='fragranceCard'+(item.id==='flambau'?' fragranceRecommended':'');const radio=document.createElement('input');radio.type='radio';radio.name='fragrance';radio.value=item.id;const copy=document.createElement('span');copy.className='fragranceCardCopy';const title=document.createElement('strong');const icon=document.createElement('span');icon.className='fragranceIcon';icon.ariaHidden='true';icon.textContent=({flambau:'🌸',green_tea:'🍵',bodrum_mandarin:'🍊',lemon:'🍋'}[item.id]||'');const name=document.createElement('span');name.textContent=item.label;title.append(...(icon.textContent?[icon]:[]),name);copy.append(title);const badge=document.createElement('span');badge.className='fragranceRecommendation';badge.textContent='HijyenLab önerisi';badge.hidden=item.id!==recommendedFragranceId();copy.append(badge);label.append(radio,copy);$('fragranceCards').append(label);fragranceButtons.set(item.id,{radio,label,badge});radio.onchange=()=>{if(hasFixedProductFragrance()||!radio.checked)return;fragranceRequest++;fragranceStatsRequest++;fragranceSending=false;fragranceChoice=item.id;fragranceConfirmed='';fragranceSyncMessage='';invalidateQuote();latest=null;syncFragrance();globalThis.HijyenLabJourneyMotion?.fragrance(label);};}
 // Özel koku alt sınırı ürüne göre (Fragrance.customMinimum / customPallets). Türkiye: adet (Oshibori 10.000, diğerleri 20.000).
 // Yurt dışı (?lang≠tr): palet (Oshibori 1 palet, diğerleri 2 palet; 1 palet = 36 koli) → gizli adet alanında koli × koli içi adet.
 const FRAGRANCE_PALLET_CARTONS=36;
@@ -63,7 +63,7 @@ $('fragranceContinue').onclick=async()=>{
  if(hasFixedProductFragrance()||fragranceSending||!Fragrance.validChoice(fragranceChoice)||fragranceError())return;
  const chosen=fragranceChoice,ticket=++fragranceRequest;fragranceStatsRequest++;
  fragranceConfirmed=chosen;if(localOnlyFragrance()||chosen==='other'){fragranceSending=false;fragranceSyncMessage='';syncFragrance();go(2);return;}fragranceSending=true;
- fragranceSyncMessage='Koku seçiminiz hazır; istatistik kaydı sürüyor.';
+ fragranceSyncMessage='';
  syncFragrance();go(2);
  try{
   const submission=fragranceSubmission(chosen);
@@ -72,7 +72,8 @@ $('fragranceContinue').onclick=async()=>{
   fragranceStatsRequest++;fragranceStats=result;fragranceSyncMessage='Koku tercihiniz anonim olarak kaydedildi.';
  }catch(e){
   if(ticket!==fragranceRequest||fragranceChoice!==chosen||fragranceConfirmed!==chosen)return;
-  fragranceSyncMessage='Koku seçiminiz korunuyor; istatistiğe kaydedildiği doğrulanamadı.';
+  // İstatistik kaydı alınamadıysa müşteriye iç ayrıntı gösterilmez; seçim zaten korunur.
+  fragranceSyncMessage='';
  }
  if(ticket!==fragranceRequest)return;
  fragranceSending=false;syncFragrance();

@@ -1644,5 +1644,8 @@
  "Baskısız üründe sabit": "Fisso per i prodotti senza stampa",
  "{cartons} koli × {carton} adet = {units} adet (1 palet)": "{cartons} cartoni × {carton} pz = {units} pz (1 pallet)",
  "Özel koku için en az {#} adet seçin.": "Per una profumazione personalizzata, scegli almeno {#} pezzi.",
- "Atölye hazırlanıyor…": "Preparazione del laboratorio…"
+ "Atölye hazırlanıyor…": "Preparazione del laboratorio…",
+ "İndirme başlatıldı. Baskıya hazır dosya değildir.": "Download avviato. Non è un file pronto per la stampa.",
+ "İndirme başlatıldı. Başlamazsa aşağıdaki görseli açıp kaydedin.": "Download avviato. Se non parte, apri l’immagine qui sotto e salvala.",
+ "Bu miktar 1 paletin (36 koli) altında. Farklı ürünlerle aynı palette birleştirebilir ya da koli sayısını artırabilirsiniz.": "Questa quantità è inferiore a 1 pallet (36 cartoni). Può combinarla con altri prodotti sullo stesso pallet o aumentare il numero di cartoni."
 }
