@@ -105,7 +105,7 @@ browser.getHijyenLabSummaryHelpContext = () => null;
 assert.equal(browser.HijyenLabContactHelp.openSummaryDraft(), false);
 browser.getHijyenLabSummaryHelpContext = () => ({ product: 'Test product', quantity: 5200, fragrance: 'Test scent', customerName: 'PRIVATE', phone: 'PRIVATE', image: 'PRIVATE' });
 assert.equal(browser.HijyenLabContactHelp.openSummaryDraft(), true);
-assert.equal(draft.value, 'Merhaba, bu tasarımı görüşmek istiyorum.\nÜrün: Test product\nAdet: 5200\nKoku: Test scent');
+assert.equal(draft.value, 'Merhaba, bu tasarımı görüşmek istiyorum.\nÜrün: Test product\nAdet: 5.200\nKoku: Test scent');
 assert(!draft.value.includes('PRIVATE'));
 browser.getHijyenLabSummaryHelpContext = () => null;
 let stalePrevented = false; proceed.onclick({ preventDefault() { stalePrevented = true; } });

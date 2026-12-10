@@ -1630,5 +1630,18 @@
  "Özel koku: en az {pallets} palet ({cartons} koli)": "Custom fragrance: at least {pallets} pallets ({cartons} cartons)",
  "Özel koku için en az 1 palet (36 koli) gerekir.": "A custom fragrance requires at least 1 pallet (36 cartons).",
  "Özel koku: {name}. Özel koku en az 1 palettir ({cartons} koli).": "Custom fragrance: {name}. A custom fragrance requires at least 1 pallet ({cartons} cartons).",
- "Özel koku: {name}. Özel koku en az {pallets} palettir ({cartons} koli).": "Custom fragrance: {name}. A custom fragrance requires at least {pallets} pallets ({cartons} cartons)."
+ "Özel koku: {name}. Özel koku en az {pallets} palettir ({cartons} koli).": "Custom fragrance: {name}. A custom fragrance requires at least {pallets} pallets ({cartons} cartons).",
+ "1 renk": "1 colour",
+ "2 renk": "2 colours",
+ "3 renk": "3 colours",
+ "Lütfen teslimat ilinizi seçin.": "Please select your delivery province.",
+ "Lütfen Muğla için teslimat ilçenizi seçin.": "Please select your delivery district in Muğla.",
+ "En az {#} adet • beyaz zemin": "Min. {#} pcs • white background",
+ "En az {#} adet • renkli / Pantone talebi zemin": "Min. {#} pcs • coloured / Pantone background",
+ "Minimum adet otomatik seçildi": "Minimum quantity selected automatically",
+ "Adet minimuma yükseltildi": "Quantity raised to the minimum",
+ "{#} adetle hesapla": "Calculate with {#} pcs",
+ "Baskısız üründe sabit": "Fixed for unprinted products",
+ "{cartons} koli × {carton} adet = {units} adet (1 palet)": "{cartons} cartons × {carton} pcs = {units} pcs (1 pallet)",
+ "Özel koku için en az {#} adet seçin.": "For a custom fragrance, choose at least {#} units."
 }

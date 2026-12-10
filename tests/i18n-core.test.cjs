@@ -61,3 +61,22 @@ test('yabancı akış: palet adetleri katalogla uyumlu (36 koli × koli içi)', 
   const cartons = JSON.parse(src.match(/"cartons":\s*(\{[^}]*\})/)[1]);
   assert.deepEqual(Object.fromEntries(Object.entries(cartons).map(([k, v]) => [k, v * 36])), { BM12: 14400, BM11: 14400, BM13: 14400, BM15: 18000, BM545: 22500, BM21: 36000, OSHIBORI: 9000 });
 });
+// Denetim Y2/O3: "Etiket: değer" metinleri, sayı biçimi ve önceden Türkçe kalan metinler.
+test('etiket öneki ayrı çevrilir; sayılar dilin biçimiyle; 1/2/3 renk, koku ve minimum notu çevrili', () => {
+  const e = I.create('en');
+  e.register('en', { 'Koku:': 'Fragrance:', 'Diğer:': 'Other:', 'Flambeau çiçeği': 'Flambeau flower', 'En az {#} adet • beyaz zemin': 'Min. {#} pcs • white background', 'Minimum adet otomatik seçildi': 'Minimum quantity selected automatically' });
+  assert.equal(e.translate('Koku: Diğer: Vanilla'), 'Fragrance: Other: Vanilla');
+  assert.equal(e.translate('Koku: Flambeau çiçeği'), 'Fragrance: Flambeau flower');
+  assert.equal(e.translate('En az 5.200 adet • beyaz zemin · Minimum adet otomatik seçildi'), 'Min. 5,200 pcs • white background · Minimum quantity selected automatically');
+  assert.equal(e.missing.size, 0);
+  const es = I.create('es'); es.register('es', { 'En az {#} adet • beyaz zemin': 'Mín. {#} uds. • fondo blanco' });
+  assert.equal(es.translate('En az 5.200 adet • beyaz zemin'), 'Mín. ' + new Intl.NumberFormat('es-ES').format(5200) + ' uds. • fondo blanco', 'sayı HLI18n.number ile aynı biçimde');
+  const ar = I.create('ar'); ar.register('ar', { 'En az {#} adet • beyaz zemin': 'الحد الأدنى {#} قطعة • خلفية بيضاء' });
+  assert.match(ar.translate('En az 20.000 adet • beyaz zemin'), /20,000/, 'Arapçada tek biçim (20,000)');
+  for (const lang of I.LANGS.filter(l => l !== 'tr')) {
+    const dict = JSON.parse(fs.readFileSync(path.join(root, 'i18n-src', lang + '.json'), 'utf8'));
+    for (const k of ['1 renk', '2 renk', '3 renk', 'Koku:', 'Lütfen teslimat ilinizi seçin.', 'Minimum adet otomatik seçildi', '{cartons} koli × {carton} adet = {units} adet (1 palet)']) assert.ok(dict[k] && !/\brenk\b|\bkoli\b/.test(dict[k]), lang + ': ' + k);
+    // Sözlükteki gruplu sayılar dilin Intl biçiminde (ör. Arapçada 20.000 yerine 20,000).
+    for (const v of Object.values(dict)) for (const m of v.matchAll(/(?<![\d.,])\d{1,3}(?:[.,   ]\d{3})+(?!\d)/g)) assert.equal(m[0], new Intl.NumberFormat(I.LOCALES[lang]).format(Number(m[0].replace(/\D/g, ''))), lang + ': ' + v.slice(0, 60));
+  }
+});

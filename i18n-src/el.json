@@ -1630,5 +1630,18 @@
  "Özel koku: en az {pallets} palet ({cartons} koli)": "Ειδικό άρωμα: τουλάχιστον {pallets} παλέτες ({cartons} κιβώτια)",
  "Özel koku için en az 1 palet (36 koli) gerekir.": "Ένα ειδικό άρωμα απαιτεί τουλάχιστον 1 παλέτα (36 κιβώτια).",
  "Özel koku: {name}. Özel koku en az 1 palettir ({cartons} koli).": "Ειδικό άρωμα: {name}. Ένα ειδικό άρωμα απαιτεί τουλάχιστον 1 παλέτα ({cartons} κιβώτια).",
- "Özel koku: {name}. Özel koku en az {pallets} palettir ({cartons} koli).": "Ειδικό άρωμα: {name}. Ένα ειδικό άρωμα απαιτεί τουλάχιστον {pallets} παλέτες ({cartons} κιβώτια)."
+ "Özel koku: {name}. Özel koku en az {pallets} palettir ({cartons} koli).": "Ειδικό άρωμα: {name}. Ένα ειδικό άρωμα απαιτεί τουλάχιστον {pallets} παλέτες ({cartons} κιβώτια).",
+ "1 renk": "1 χρώμα",
+ "2 renk": "2 χρώματα",
+ "3 renk": "3 χρώματα",
+ "Lütfen teslimat ilinizi seçin.": "Επιλέξτε την επαρχία παράδοσης.",
+ "Lütfen Muğla için teslimat ilçenizi seçin.": "Επιλέξτε την περιοχή παράδοσης στη Muğla.",
+ "En az {#} adet • beyaz zemin": "Ελάχ. {#} τεμ. • λευκό φόντο",
+ "En az {#} adet • renkli / Pantone talebi zemin": "Ελάχ. {#} τεμ. • έγχρωμο φόντο / Pantone",
+ "Minimum adet otomatik seçildi": "Η ελάχιστη ποσότητα επιλέχθηκε αυτόματα",
+ "Adet minimuma yükseltildi": "Η ποσότητα αυξήθηκε στο ελάχιστο",
+ "{#} adetle hesapla": "Υπολογισμός για {#} τεμ.",
+ "Baskısız üründe sabit": "Σταθερό στα προϊόντα χωρίς εκτύπωση",
+ "{cartons} koli × {carton} adet = {units} adet (1 palet)": "{cartons} κιβώτια × {carton} τεμ. = {units} τεμ. (1 παλέτα)",
+ "Özel koku için en az {#} adet seçin.": "Για ειδικό άρωμα επιλέξτε τουλάχιστον {#} τεμάχια."
 }

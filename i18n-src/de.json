@@ -1630,5 +1630,18 @@
  "Özel koku: en az {pallets} palet ({cartons} koli)": "Individueller Duft: mindestens {pallets} Paletten ({cartons} Kartons)",
  "Özel koku için en az 1 palet (36 koli) gerekir.": "Ein individueller Duft erfordert mindestens 1 Palette (36 Kartons).",
  "Özel koku: {name}. Özel koku en az 1 palettir ({cartons} koli).": "Individueller Duft: {name}. Ein individueller Duft erfordert mindestens 1 Palette ({cartons} Kartons).",
- "Özel koku: {name}. Özel koku en az {pallets} palettir ({cartons} koli).": "Individueller Duft: {name}. Ein individueller Duft erfordert mindestens {pallets} Paletten ({cartons} Kartons)."
+ "Özel koku: {name}. Özel koku en az {pallets} palettir ({cartons} koli).": "Individueller Duft: {name}. Ein individueller Duft erfordert mindestens {pallets} Paletten ({cartons} Kartons).",
+ "1 renk": "1 Farbe",
+ "2 renk": "2 Farben",
+ "3 renk": "3 Farben",
+ "Lütfen teslimat ilinizi seçin.": "Bitte wählen Sie Ihre Lieferprovinz.",
+ "Lütfen Muğla için teslimat ilçenizi seçin.": "Bitte wählen Sie Ihren Lieferbezirk in Muğla.",
+ "En az {#} adet • beyaz zemin": "Mind. {#} Stück • weißer Untergrund",
+ "En az {#} adet • renkli / Pantone talebi zemin": "Mind. {#} Stück • farbiger / Pantone-Untergrund",
+ "Minimum adet otomatik seçildi": "Mindestmenge automatisch gewählt",
+ "Adet minimuma yükseltildi": "Menge auf das Minimum erhöht",
+ "{#} adetle hesapla": "Mit {#} Stück berechnen",
+ "Baskısız üründe sabit": "Bei unbedruckten Produkten fest",
+ "{cartons} koli × {carton} adet = {units} adet (1 palet)": "{cartons} Kartons × {carton} Stück = {units} Stück (1 Palette)",
+ "Özel koku için en az {#} adet seçin.": "Wählen Sie für einen individuellen Duft mindestens {#} Stück."
 }

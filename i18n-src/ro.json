@@ -1630,5 +1630,18 @@
  "Özel koku: en az {pallets} palet ({cartons} koli)": "Parfum personalizat: cel puțin {pallets} paleți ({cartons} de baxuri)",
  "Özel koku için en az 1 palet (36 koli) gerekir.": "Un parfum personalizat necesită cel puțin 1 palet (36 de baxuri).",
  "Özel koku: {name}. Özel koku en az 1 palettir ({cartons} koli).": "Parfum personalizat: {name}. Un parfum personalizat necesită cel puțin 1 palet ({cartons} de baxuri).",
- "Özel koku: {name}. Özel koku en az {pallets} palettir ({cartons} koli).": "Parfum personalizat: {name}. Un parfum personalizat necesită cel puțin {pallets} paleți ({cartons} de baxuri)."
+ "Özel koku: {name}. Özel koku en az {pallets} palettir ({cartons} koli).": "Parfum personalizat: {name}. Un parfum personalizat necesită cel puțin {pallets} paleți ({cartons} de baxuri).",
+ "1 renk": "1 culoare",
+ "2 renk": "2 culori",
+ "3 renk": "3 culori",
+ "Lütfen teslimat ilinizi seçin.": "Vă rugăm să alegeți provincia de livrare.",
+ "Lütfen Muğla için teslimat ilçenizi seçin.": "Vă rugăm să alegeți districtul de livrare din Muğla.",
+ "En az {#} adet • beyaz zemin": "Min. {#} buc. • fundal alb",
+ "En az {#} adet • renkli / Pantone talebi zemin": "Min. {#} buc. • fundal colorat / Pantone",
+ "Minimum adet otomatik seçildi": "Cantitatea minimă a fost aleasă automat",
+ "Adet minimuma yükseltildi": "Cantitatea a fost mărită la minimum",
+ "{#} adetle hesapla": "Calculează pentru {#} buc.",
+ "Baskısız üründe sabit": "Fix la produsele neimprimate",
+ "{cartons} koli × {carton} adet = {units} adet (1 palet)": "{cartons} de baxuri × {carton} buc. = {units} buc. (1 palet)",
+ "Özel koku için en az {#} adet seçin.": "Pentru un parfum personalizat, alegeți cel puțin {#} bucăți."
 }

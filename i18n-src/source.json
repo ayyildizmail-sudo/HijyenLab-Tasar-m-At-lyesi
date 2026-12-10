@@ -4808,5 +4808,18 @@
  "Özel koku: en az {pallets} palet ({cartons} koli)": [],
  "Özel koku için en az 1 palet (36 koli) gerekir.": [],
  "Özel koku: {name}. Özel koku en az 1 palettir ({cartons} koli).": [],
- "Özel koku: {name}. Özel koku en az {pallets} palettir ({cartons} koli).": []
+ "Özel koku: {name}. Özel koku en az {pallets} palettir ({cartons} koli).": [],
+ "1 renk": [],
+ "2 renk": [],
+ "3 renk": [],
+ "Lütfen teslimat ilinizi seçin.": [],
+ "Lütfen Muğla için teslimat ilçenizi seçin.": [],
+ "En az {#} adet • beyaz zemin": [],
+ "En az {#} adet • renkli / Pantone talebi zemin": [],
+ "Minimum adet otomatik seçildi": [],
+ "Adet minimuma yükseltildi": [],
+ "{#} adetle hesapla": [],
+ "Baskısız üründe sabit": [],
+ "{cartons} koli × {carton} adet = {units} adet (1 palet)": [],
+ "Özel koku için en az {#} adet seçin.": []
 }

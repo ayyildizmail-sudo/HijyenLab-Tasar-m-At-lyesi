@@ -115,7 +115,8 @@
     const f = fragranceInfo();
     $('fqFragrance').textContent = custom ? (customMin === PALLET_CARTONS ? t('Özel koku: {name}. Özel koku en az 1 palettir ({cartons} koli).', { name: custom, cartons: fmt(customMin) }) : t('Özel koku: {name}. Özel koku en az {pallets} palettir ({cartons} koli).', { name: custom, pallets: fmt(customMin / PALLET_CARTONS), cartons: fmt(customMin) })) : (f && f.label ? t('Koku:') + ' ' + t(f.label) : '');
     const count = cartonsValue();
-    $('fqUnits').textContent = size && Number.isSafeInteger(count) && count > 0 ? t('{cartons} koli × {carton} adet = {units} adet ({pallets} palet)', { cartons: fmt(count), carton: fmt(size), units: fmt(count * size), pallets: fmt(Math.round(count / PALLET_CARTONS * 100) / 100) }) : '';
+    const pallets = Math.round(count / PALLET_CARTONS * 100) / 100;
+    $('fqUnits').textContent = size && Number.isSafeInteger(count) && count > 0 ? t(pallets === 1 ? '{cartons} koli × {carton} adet = {units} adet (1 palet)' : '{cartons} koli × {carton} adet = {units} adet ({pallets} palet)', { cartons: fmt(count), carton: fmt(size), units: fmt(count * size), pallets: fmt(pallets) }) : '';
     c.whatsapp.href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(message());
     c.send.disabled = sent || !c.consent.checked;
     // Isıtıcı dolap (BM21 hariç), fiyatsız; özet sayfasındaki blok buraya taşınır.

@@ -15,7 +15,7 @@ h.waits[0].reject(Error('missing asset'));await job;assert.match(h.note.textCont
 job=h.c.renderQuoteSafely();h.waits[1].resolve({width:100,height:50});await job;assert.match(h.note.textContent,/hazır\./);assert(!h.el('downloadQuote').disabled);assert(h.el('quoteImage').src);
 // Changing quantity invalidates the old image and an older delayed failure cannot replace new success.
 const old=h.c.renderQuoteSafely();h.el('qty').value='20000';h.c.latest={...h.c.latest,base:6600000,subtotal:7300000};h.c.invalidateQuote();assert(!h.el('quoteImage').src);assert(h.el('downloadQuote').disabled);
-const fresh=h.c.renderQuoteSafely();h.waits[3].resolve({width:100,height:50});await fresh;const published=h.el('quoteImage').src;h.waits[2].reject(Error('old failure'));await old;assert.equal(h.el('quoteImage').src,published);assert.match(h.note.textContent,/hazır\./);assert(h.drawn.flat().some(t=>String(t).includes('20000 adet')));
+const fresh=h.c.renderQuoteSafely();h.waits[3].resolve({width:100,height:50});await fresh;const published=h.el('quoteImage').src;h.waits[2].reject(Error('old failure'));await old;assert.equal(h.el('quoteImage').src,published);assert.match(h.note.textContent,/hazır\./);assert(h.drawn.flat().some(t=>String(t).includes('20.000 adet')));
 // Generic canvas/render exceptions have a retry path too.
 h=setup();h.c.renderQuote=async()=>{throw Error('canvas failure')};await h.c.renderQuoteSafely();assert.match(h.note.textContent,/oluşturulamadı/);assert(!h.el('retryQuotePreview').hidden);
 // Price edit and retry call the existing guarded route; no direct bypass or sending.
