@@ -1,1 +1,5 @@
 tanitim/varliklar/bos_mockup/*-duz*.png
+
+# video ara dosyaları (araclar/video_animasyon.js, video_muzik.py yeniden üretir)
+tanitim/video/_sessiz.mp4
+tanitim/video/_muzik.wav
