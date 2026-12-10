@@ -31,25 +31,36 @@
       cache.clear();
     }
     // Türkçe biçimli sayı (5.200 / 3,5) hedef dilin biçimine çevrilir; tarih/kod gibi belirsizler aynen kalır.
+    // Gruplama dilin kendi kuralıyla (HLI18n.number ile aynı biçim): ör. en 5,200 · de 5.200 · es 5200 / 20.000 · ar 14,400.
     function localNumber(m) {
       if (!/^\d{1,3}(\.\d{3})+(,\d+)?$|^\d+(,\d+)?$/.test(m)) return m;
       const n = Number(m.replace(/\./g, '').replace(',', '.'));
       if (!Number.isFinite(n)) return m;
       const decimals = (m.split(',')[1] || '').length;
-      try { return new Intl.NumberFormat(LOCALES[lang], { minimumFractionDigits: decimals, maximumFractionDigits: decimals, useGrouping: n >= 10000 || /\./.test(m) }).format(n); } catch { return m; }
+      try { return new Intl.NumberFormat(LOCALES[lang], { minimumFractionDigits: decimals, maximumFractionDigits: decimals, ...(n >= 10000 || /\./.test(m) ? {} : { useGrouping: false }) }).format(n); } catch { return m; }
     }
     function fill(s, vars) { return vars ? s.replace(/\{(\w+)\}/g, (m, k) => (Object.hasOwn(vars, k) ? String(vars[k]) : m)) : s; }
     function warn(s) { if (!missing.has(s)) { missing.add(s); if (root.console && root.location?.hostname !== '') root.console.warn('[i18n:' + lang + '] eksik çeviri:', s); } }
     const letter = /[\p{L}\p{N}]/u;
-    function core(s) {
+    // Tam eşleşme ya da sayı şablonu ("Otomatik tahmin: {#} klişe."; sayı dile göre biçimlenir); yoksa null.
+    function exact(s) {
       if (Object.hasOwn(dict, s)) return dict[s];
-      for (const [re, out] of patterns) { const m = re.exec(s); if (m) return out.replace(/\$(\d)/g, (x, i) => translate(m[+i] || '')); }
-      // Sayı içeren metin: sayılar {#} ile şablonlanır ("Otomatik tahmin: {#} klişe."), sayı dile göre biçimlenir.
       if (/\d/.test(s)) {
         const nums = [];
         const tpl = s.replace(/\d+(?:[.,]\d+)*/g, m => { nums.push(m); return '{#}'; });
         if (Object.hasOwn(dict, tpl)) { let i = 0; return dict[tpl].replace(/\{#\}/g, () => localNumber(nums[i++] ?? '')); }
       }
+      return null;
+    }
+    function core(s) {
+      const direct = exact(s);
+      if (direct !== null) return direct;
+      for (const [re, out] of patterns) { const m = re.exec(s); if (m) return out.replace(/\$(\d)/g, (x, i) => translate(m[+i] || '')); }
+      // "A · B" metninin her parçası sözlükte (ya da sayı şablonunda) varsa parça parça çevrilir.
+      if (s.includes(' · ')) { const parts = s.split(' · ').map(exact); if (parts.every(x => x !== null)) return parts.join(' · '); }
+      // "Etiket: değer" (ör. "Koku: Diğer: Vanilla"): etiket sözlükteyse ayrı, değer ayrıca çevrilir.
+      const label = /^([^:\n]{2,48}):[ \t](.+)$/su.exec(s);
+      if (label && Object.hasOwn(dict, label[1] + ':')) return dict[label[1] + ':'] + ' ' + translate(label[2]);
       const whole = fragmentsOf(s);
       if (!TURKISH.test(whole) || !s.includes(' · ')) return whole;
       // "A · B · C" gibi birleştirilmiş metinde her parça ayrıca (kısa olsa da) çevrilir; daha az Türkçe kalan seçilir.

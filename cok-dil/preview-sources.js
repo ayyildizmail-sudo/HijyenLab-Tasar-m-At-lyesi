@@ -1,4 +1,5 @@
 // Visible mockup crops only. Original sheets and private provenance are never public assets.
+// web: aynı kırpmanın WebP kopyası (denetim Y5; tarayıcı bunu yükler, açılamazsa PNG). files/hashes kayıpsız PNG asıl kaynaktır.
 globalThis.PrivatePreviewSamples = [
   {
     "id": "example-01",
@@ -7,6 +8,10 @@ globalThis.PrivatePreviewSamples = [
     "files": {
       "front": "gallery-examples/example-01-front.png",
       "back": "gallery-examples/example-01-back.png"
+    },
+    "web": {
+      "front": "gallery-examples/example-01-front.webp",
+      "back": "gallery-examples/example-01-back.webp"
     },
     "front": [
       0,
@@ -33,6 +38,10 @@ globalThis.PrivatePreviewSamples = [
       "front": "gallery-examples/example-02-front.png",
       "back": "gallery-examples/example-02-back.png"
     },
+    "web": {
+      "front": "gallery-examples/example-02-front.webp",
+      "back": "gallery-examples/example-02-back.webp"
+    },
     "front": [
       0,
       0,
@@ -57,6 +66,10 @@ globalThis.PrivatePreviewSamples = [
     "files": {
       "front": "gallery-examples/example-03-front.png",
       "back": "gallery-examples/example-03-back.png"
+    },
+    "web": {
+      "front": "gallery-examples/example-03-front.webp",
+      "back": "gallery-examples/example-03-back.webp"
     },
     "front": [
       0,
@@ -83,6 +96,10 @@ globalThis.PrivatePreviewSamples = [
       "front": "gallery-examples/example-04-front.png",
       "back": "gallery-examples/example-04-back.png"
     },
+    "web": {
+      "front": "gallery-examples/example-04-front.webp",
+      "back": "gallery-examples/example-04-back.webp"
+    },
     "front": [
       0,
       0,
@@ -107,6 +124,10 @@ globalThis.PrivatePreviewSamples = [
     "files": {
       "front": "gallery-examples/example-05-front.png",
       "back": "gallery-examples/example-05-back.png"
+    },
+    "web": {
+      "front": "gallery-examples/example-05-front.webp",
+      "back": "gallery-examples/example-05-back.webp"
     },
     "front": [
       0,
@@ -133,6 +154,10 @@ globalThis.PrivatePreviewSamples = [
       "front": "gallery-examples/example-06-front.png",
       "back": "gallery-examples/example-06-back.png"
     },
+    "web": {
+      "front": "gallery-examples/example-06-front.webp",
+      "back": "gallery-examples/example-06-back.webp"
+    },
     "front": [
       0,
       0,
@@ -157,6 +182,10 @@ globalThis.PrivatePreviewSamples = [
     "files": {
       "front": "gallery-examples/example-07-front.png",
       "back": "gallery-examples/example-07-back.png"
+    },
+    "web": {
+      "front": "gallery-examples/example-07-front.webp",
+      "back": "gallery-examples/example-07-back.webp"
     },
     "front": [
       0,
@@ -183,6 +212,10 @@ globalThis.PrivatePreviewSamples = [
       "front": "gallery-examples/example-08-front.png",
       "back": "gallery-examples/example-08-back.png"
     },
+    "web": {
+      "front": "gallery-examples/example-08-front.webp",
+      "back": "gallery-examples/example-08-back.webp"
+    },
     "front": [
       0,
       0,
@@ -207,6 +240,10 @@ globalThis.PrivatePreviewSamples = [
     "files": {
       "front": "gallery-examples/example-09-front.png",
       "back": "gallery-examples/example-09-back.png"
+    },
+    "web": {
+      "front": "gallery-examples/example-09-front.webp",
+      "back": "gallery-examples/example-09-back.webp"
     },
     "front": [
       0,
@@ -233,6 +270,10 @@ globalThis.PrivatePreviewSamples = [
       "front": "gallery-examples/example-10-front.png",
       "back": "gallery-examples/example-10-back.png"
     },
+    "web": {
+      "front": "gallery-examples/example-10-front.webp",
+      "back": "gallery-examples/example-10-back.webp"
+    },
     "front": [
       0,
       0,
@@ -258,6 +299,10 @@ globalThis.PrivatePreviewSamples = [
       "front": "gallery-examples/example-11-front.png",
       "back": "gallery-examples/example-11-back.png"
     },
+    "web": {
+      "front": "gallery-examples/example-11-front.webp",
+      "back": "gallery-examples/example-11-back.webp"
+    },
     "front": [
       0,
       0,
@@ -282,6 +327,10 @@ globalThis.PrivatePreviewSamples = [
     "files": {
       "front": "gallery-examples/example-12-front.png",
       "back": "gallery-examples/example-12-back.png"
+    },
+    "web": {
+      "front": "gallery-examples/example-12-front.webp",
+      "back": "gallery-examples/example-12-back.webp"
     },
     "front": [
       0,
