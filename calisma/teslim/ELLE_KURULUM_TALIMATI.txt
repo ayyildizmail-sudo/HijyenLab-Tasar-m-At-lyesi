@@ -137,7 +137,8 @@ AŞAMA 6 · SON KONTROL (≈ 2 saat) VE 4 HAFTA SONRA
   Olaylar: hl_whatsapp, hl_eposta, hl_telefon, hl_atolye, hl_baskisiz, hl_numune, hl_tekrar_siparis, hl_yazili_teklif, hl_form,
   hl_dil_secimi, hl_cerez_secimi (ana sayfa, ürün sayfaları), hl_ic_baglanti (ürün ve blog sayfalarından site içi
   geçişler; "hedef" parametresi tıklanan adres). Atölyenin içinden: hl_atolye_logo, hl_atolye_urun, hl_atolye_teklif
-  ("adim" parametresi: teklif_gorseli ya da talep) ve gerçek talep için hl_atolye_talep.
+  ("adim" parametresi: teklif_gorseli ya da talep), hl_atolye_paylas (tasarım/teklif indirme ve paylaşma; "yontem":
+  png, pdf, sistem, whatsapp, eposta, baglanti; "icerik": tasarim ya da teklif) ve gerçek talep için hl_atolye_talep.
   GA4 → Yönetici → Etkinlikler'de hl_form, hl_numune, hl_whatsapp, hl_telefon, hl_eposta, hl_atolye, hl_yazili_teklif ve
   hl_atolye_talep'i "Önemli etkinlik" olarak işaretleyin.
 

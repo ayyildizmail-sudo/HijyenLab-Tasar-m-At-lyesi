@@ -430,3 +430,14 @@ Kullanıcı onayladı; çevirilerde bu farklar bilerek korunur:
 - Dokunulmayan: adresler/slug'lar, dosya adları, href içindeki WhatsApp hazır mesajları (URL kodlu), data-*/value. Atölye (cok-dil) hariç.
 - SEO satırları (başlık ≤60, açıklama ≤155) uzayınca yalnız o satırlar kısaltıldı (SEO_ADIM listesi).
 - Görüntüler: `reports/denetim-3/adlar/`.
+
+## 10.12.2026 · Denetim 4: düğme hiyerarşisi, sıra taslağı, küçük teknik (20 site karşılaştırması, kullanıcı onaylı)
+- Modül: `araclar/uzman_d4_dugme.py` (son_duzeltmeler kancası, `uzman_d3_adlar`tan sonra; ikinci çalıştırma 0 değişiklik).
+- Birincil düğme koyu turuncu #a8420c (açılış "Logonuzla fiyat alın", ürün kartları, baskısız, ürün sayfası `btn f`, telefon şeridindeki fiyat). Kart metni "Bu ürünle fiyat alın" → şeritteki birincil metin (11 dil); `data-urun`/`?urun=` aynı.
+  Baskısız düğmesi metnini korur (logosuz ürün). İkincil: açılışta beyaz çerçeveli "Ücretsiz numune isteyin" (#ucretsiz-numune). Açılıştaki telefon/WhatsApp kutucukları kalktı.
+  Numune bölümünde form düğmesi önde, "WhatsApp'tan iste" metin bağlantısı.
+- Şerit HTML'i DEĞİŞMEDİ (uzman_urun_serit / uzman_denetim ana sayfadan kopyalıyor). Tarayıcıda küçük betik WhatsApp + telefon/e-posta bağlantılarını tek yuvarlak "iletişim" düğmesinin menüsüne taşır
+  (`.hl-yz`, `hl-yz-hazir`): telefonda şerit = turuncu fiyat + iletişim düğmesi, masaüstünde sağ altta tek yüzen düğme (yukarı düğmesi 92 px'e çıkar, menü açıkken gizlenir). Betik çalışmazsa eski şerit görünür. GA olayları href'ten, aynı.
+- Açılış düğmeleri `position:relative;z-index:2`: görsel çerçevesinin büyük gölgesi (0 40px 80px) telefonda düğmeyi karartıyordu.
+- Teknik: H1 `.hl-h1-alt` önüne boşluk; Blinker 600/700 latin preload (başlık kodu + önizleme, adres @font-face'ten); 4 gömülü WebP → teslim/gorseller/ana-gomulu-*.webp (ölçüler aynı, LCP'ye lazy eklenmedi). SVG logo gömülü kaldı.
+- Sıra taslağı (UYGULANMADI): `araclar/taslak_sira.py` → `taslak/ana-sayfa-yeni-sira-{tr,en}.html` (metin aynı, yeni satır 0). Görüntü ve ölçüm: `reports/denetim-4/sira/` (olcum.json). Düğme görüntüleri: `reports/denetim-4/dugme/`.

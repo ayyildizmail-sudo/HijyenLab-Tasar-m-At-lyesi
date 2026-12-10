@@ -91,9 +91,9 @@ ESKI_HASH = "if(location.hash==='#hl-atolye-uygulama')ac();"
 YENI_HASH = "if(location.hash==='#hl-atolye-uygulama'){var q=null;try{q=new URLSearchParams(location.search).get('urun');}catch(x){}ac(q);}"
 
 DINLE = ("<script>/* ATÖLYE ÖLÇÜM (09.12.2026): atölye iframe'inden gelen olaylar; yalnız atolye.hijyenlab.com kabul edilir, kişisel veri yok. "
-         "Olaylar: hl_atolye_logo, hl_atolye_urun, hl_atolye_teklif, hl_atolye_talep */\n"
+         "Olaylar: hl_atolye_logo, hl_atolye_urun, hl_atolye_teklif, hl_atolye_talep, hl_atolye_paylas */\n"
          "(function(){if(window.hl_atolye_olcum)return;window.hl_atolye_olcum=1;window.dataLayer=window.dataLayer||[];"
-         "var IZIN={hl_atolye_logo:1,hl_atolye_urun:1,hl_atolye_teklif:1},ALAN={hl_dil:1,hl_urun:1,hl_adim:1};"
+         "var IZIN={hl_atolye_logo:1,hl_atolye_urun:1,hl_atolye_teklif:1,hl_atolye_paylas:1},ALAN={hl_dil:1,hl_urun:1,hl_adim:1,hl_yontem:1,hl_icerik:1};"
          "function g(){window.dataLayer.push(arguments);}"
          "function yaz(ad,p){var q={},d={event:ad};for(var k in p){q[k.replace(/^hl_/,'')]=p[k];d[k]=p[k];}g('event',ad,q);window.dataLayer.push(d);}"
          "window.addEventListener('message',function(e){if(e.origin!=='https://atolye.hijyenlab.com')return;var m=e.data;"
@@ -110,10 +110,12 @@ def aktif():
 def isle(t, L):
     if 'hl-cerceve' not in t:
         return t
-    if 'window.hl_atolye_olcum' in t and 'hl_atolye_logo_var=1' not in t:
+    if 'window.hl_atolye_olcum' in t and 'hl_atolye_paylas:1' not in t:
         # eski dinleyici: yenisiyle değiştir
         t = re.sub(r'<script>/\* ATÖLYE ÖLÇÜM \(09\.12\.2026\).*?</script>\n?', '', t, count=1, flags=re.S)
     t = t.replace(V5A_AC, YENI_AC).replace(V4_AC, YENI_AC).replace(V3_AC, YENI_AC).replace(V2_AC, YENI_AC).replace(ESKI_YENI_AC, YENI_AC).replace(ARA_AC, YENI_AC).replace(ESKI_AC, YENI_AC).replace(ESKI_TIK, YENI_TIK).replace(ESKI_BAS, YENI_BAS).replace(ESKI_HASH, YENI_HASH)
+    # 10.12: atölye paylaş menüsü (web-share) ve bağlantı kopyalama için
+    t = re.sub(r'(<iframe class="hl-cerceve"[^>]*?) allow="clipboard-write"', r'\1 allow="web-share; clipboard-write"', t)
     if 'window.hl_atolye_olcum' not in t:
         i = t.find('<div class="hl-uygulama" id="hl-atolye-uygulama">')
         if i >= 0:
@@ -125,7 +127,7 @@ def isle(t, L):
                  + ');</script>\n')
             t = t[:i] + j + t[i:]
     t = t.replace('hl_tekrar_siparis, hl_yazili_teklif, hl_dil_secimi */',
-                  'hl_tekrar_siparis, hl_yazili_teklif, hl_dil_secimi; atölye içi: hl_atolye_logo, hl_atolye_urun, hl_atolye_teklif, hl_atolye_talep */')
+                  'hl_tekrar_siparis, hl_yazili_teklif, hl_dil_secimi; atölye içi: hl_atolye_logo, hl_atolye_urun, hl_atolye_teklif, hl_atolye_talep, hl_atolye_paylas */')
     return t
 
 

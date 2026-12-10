@@ -1,0 +1,82 @@
+[
+ {
+  "l": "tr",
+  "tur": "once",
+  "w": 390,
+  "H": 13373,
+  "atolye_ust": 8806,
+  "kaydirma": 10.4,
+  "sw": 390,
+  "hata": []
+ },
+ {
+  "l": "tr",
+  "tur": "once",
+  "w": 1280,
+  "H": 11411,
+  "atolye_ust": 7063,
+  "kaydirma": 8.8,
+  "sw": 1280,
+  "hata": []
+ },
+ {
+  "l": "tr",
+  "tur": "sonra",
+  "w": 390,
+  "H": 10680,
+  "atolye_ust": 2656,
+  "kaydirma": 3.1,
+  "sw": 390,
+  "hata": []
+ },
+ {
+  "l": "tr",
+  "tur": "sonra",
+  "w": 1280,
+  "H": 9453,
+  "atolye_ust": 2237,
+  "kaydirma": 2.8,
+  "sw": 1280,
+  "hata": []
+ },
+ {
+  "l": "en",
+  "tur": "once",
+  "w": 390,
+  "H": 13770,
+  "atolye_ust": 9105,
+  "kaydirma": 10.8,
+  "sw": 390,
+  "hata": []
+ },
+ {
+  "l": "en",
+  "tur": "once",
+  "w": 1280,
+  "H": 11535,
+  "atolye_ust": 7096,
+  "kaydirma": 8.9,
+  "sw": 1280,
+  "hata": []
+ },
+ {
+  "l": "en",
+  "tur": "sonra",
+  "w": 390,
+  "H": 11033,
+  "atolye_ust": 2513,
+  "kaydirma": 3,
+  "sw": 390,
+  "hata": []
+ },
+ {
+  "l": "en",
+  "tur": "sonra",
+  "w": 1280,
+  "H": 9586,
+  "atolye_ust": 2180,
+  "kaydirma": 2.7,
+  "sw": 1280,
+  "hata": []
+ }
+]
