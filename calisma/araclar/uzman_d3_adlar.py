@@ -247,7 +247,9 @@ FR_TAM = re.compile(r'<(h[1-3]|title)\b[^>]*>[\s\S]*?</\1>')
 
 def fr_kisa(t):
     def kisalt(x):
-        return re.sub(r'([Rr]échauffeur de serviettes) chaudes(?! BM41)', r'\1', x)
+        x = re.sub(r'([Rr]échauffeur de serviettes) chaudes(?! BM41)', r'\1', x)
+        # kart düğmesi telefonda 2 satıra insin (EN "Ask about the warmer" gibi; kullanıcı kararı 10.12)
+        return x.replace('>Se renseigner sur le réchauffeur de serviettes</a>', '>Se renseigner sur le réchauffeur</a>')
     out, i = [], 0
     for m in FR_TAM.finditer(t):
         out.append(kisalt(t[i:m.start()]))
