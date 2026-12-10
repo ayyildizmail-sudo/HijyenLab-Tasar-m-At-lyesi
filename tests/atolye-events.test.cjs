@@ -76,3 +76,28 @@ test('site → atölye: product command accepted only from parent frame and hijy
     handler({ source: parent, origin: 'https://www.hijyenlab.com', data: { type: 'hl_site', komut: 'urun', urun: 'BM21' } }); await flush(); await flush();
     assert.deepEqual(replies, []); }
 });
+test('height: hl_atolye_yukseklik (not a GA event) goes to parent origin; ≥8 px change, at most ~5/s, last value delivered', () => {
+  assert.deepEqual(ev.heightMessage(812.2), { type: 'hl_atolye', event: 'hl_atolye_yukseklik', params: { yukseklik: 813 } });
+  assert.equal(ev.heightMessage(0), null); assert.equal(ev.heightMessage('x'), null);
+  assert(!ev.EVENTS.includes('hl_atolye_yukseklik'), 'GA olay listesinde değil');
+  assert.equal(ev.parentOrigin('https://www.hijyenlab.com/de/', null, 'https://atolye.hijyenlab.com'), 'https://www.hijyenlab.com');
+  assert.equal(ev.parentOrigin('', [ev.PREVIEW_ORIGIN], 'https://atolye.hijyenlab.com'), null, 'önizleme origin yalnız atölye önizlemedeyken');
+  assert.equal(ev.parentOrigin('', [ev.PREVIEW_ORIGIN], ev.PREVIEW_ORIGIN), ev.PREVIEW_ORIGIN);
+  assert.equal(ev.parentOrigin('https://www.hijyenlab.com/', ['https://evil.example'], ev.PREVIEW_ORIGIN), null);
+  let t = 0; const posted = [], timers = [];
+  const r = ev.heightReporter({ post: v => posted.push([v, t]), now: () => t, schedule: (fn, ms) => timers.push([fn, t + ms]) });
+  const tick = to => { t = to; for (const item of timers.splice(0).sort((a, b) => a[1] - b[1])) { if (item[1] <= t) item[0](); else timers.push(item); } };
+  r.report(900); assert.deepEqual(posted, [[900, 0]], 'ilk değer hemen');
+  tick(300); r.report(905); assert.equal(posted.length, 1, '8 px altı değişim gönderilmez');
+  r.report(1000); assert.deepEqual(posted.at(-1), [1000, 300]);
+  tick(350); r.report(1100); tick(380); r.report(1200); assert.equal(posted.length, 2, 'aralık dolmadan ikinci gönderim yok');
+  tick(500); assert.deepEqual(posted.at(-1), [1200, 500], 'bekleyen son değer süre dolunca');
+  for (let i = 1; i <= 50; i++) { tick(500 + i * 20); r.report(1200 + i * 10); }
+  tick(2000); const window = posted.filter(p => p[1] > 500 && p[1] <= 1500);
+  assert(window.length <= 5, 'saniyede en çok 5: ' + window.length); assert.equal(r.last(), 1700);
+});
+test('height wiring: ResizeObserver in the browser part, posts only via parentOrigin', () => {
+  const src = fs.readFileSync('frontend/atolye-events.js', 'utf8');
+  assert(/new root\.ResizeObserver\(measure\)/.test(src)); assert(src.includes('postToParent(heightMessage(px))'));
+  assert(!/hl_atolye_yukseklik[^\n]*gtag/.test(src));
+});

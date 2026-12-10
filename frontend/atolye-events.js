@@ -6,6 +6,8 @@
    Ters yön (ana site → atölye): {type:'hl_site', komut:'urun', urun:'BM545'} gelirse ürün, tasarım korunarak değişir;
    yanıt {type:'hl_atolye', event:'hl_atolye_urun_hazir', params:{hl_dil, hl_urun, hl_sonuc:'tamam'|'gecersiz'}} mesajı gönderenin origin'ine gider.
    Yalnız üst çerçeveden (e.source === parent) ve hijyenlab.com'dan kabul edilir; atölye github.io önizlemesinde çalışıyorsa önizleme origin'i de.
+   GA olayı olmayan yükseklik bildirimi: {type:'hl_atolye', event:'hl_atolye_yukseklik', params:{yukseklik:<px tamsayı>}}; iframe içindeyken,
+   içerik yüksekliği ≥8 px değişince, en çok ≈5/sn, üst çerçevenin origin'ine (hijyenlab.com; önizlemede github.io önizleme origin'i de).
    Atölye GA/gtag yüklemez, çerez/depolama kullanmaz; izin (consent) üst sayfanın işidir. */
 (function (root) {
   'use strict';
@@ -43,6 +45,39 @@
     const id = typeof data.urun === 'string' ? data.urun.trim().toUpperCase() : '';
     return PRODUCTS.includes(id) ? id : '';
   }
+  // Olay dışı (GA'ya gitmeyen) mesajların hedefi: doğrudan üst çerçevenin origin'i, komut kabul edilen origin'lerden biriyse.
+  // Atölye github.io önizlemesinde çalışıyorsa önizleme origin'i de geçerli (commandOrigins ile aynı mantık).
+  function parentOrigin(referrer, ancestorOrigins, selfOrigin) {
+    const parent = ancestorOrigins && ancestorOrigins.length ? String(ancestorOrigins[0]) : null;
+    const candidate = parent !== null ? parent : originOf(referrer);
+    return commandOrigins(selfOrigin).includes(candidate) ? candidate : null;
+  }
+  // İçerik yüksekliği bildirimi (GA olayı değil): üst sayfa iframe yüksekliğini buna göre ayarlar.
+  const HEIGHT_STEP = 8, HEIGHT_INTERVAL = 200;
+  function heightMessage(px) {
+    const n = Math.ceil(Number(px));
+    return Number.isFinite(n) && n > 0 ? { type: TYPE, event: 'hl_atolye_yukseklik', params: { yukseklik: n } } : null;
+  }
+  // En az HEIGHT_STEP px değişimde ve en çok HEIGHT_INTERVAL ms'de bir (≈5/sn) gönderir; aradaki son değer süre dolunca gider.
+  function heightReporter({ post, now, schedule }) {
+    let last = null, lastAt = -Infinity, pending = null, waiting = false;
+    function flush() {
+      waiting = false;
+      if (pending === null) return;
+      const value = pending; pending = null;
+      if (last !== null && Math.abs(value - last) < HEIGHT_STEP) return;
+      last = value; lastAt = now(); post(value);
+    }
+    function report(px) {
+      const value = Math.ceil(Number(px));
+      if (!Number.isFinite(value) || value <= 0) return;
+      pending = value;
+      if (waiting) return;
+      const wait = lastAt + HEIGHT_INTERVAL - now();
+      if (wait <= 0) flush(); else { waiting = true; schedule(flush, wait); }
+    }
+    return { report, last: () => last };
+  }
   function create(win) {
     function send(event, params) {
       try {
@@ -74,7 +109,7 @@
     win.addEventListener('message', onMessage);
     return onMessage;
   }
-  const api = { TYPE, ORIGINS, EVENTS, PRODUCTS, PREVIEW_ORIGIN, targetOrigin, payload, commandOrigins, siteCommand, listen, create };
+  const api = { TYPE, ORIGINS, EVENTS, PRODUCTS, PREVIEW_ORIGIN, HEIGHT_STEP, HEIGHT_INTERVAL, targetOrigin, parentOrigin, payload, commandOrigins, siteCommand, heightMessage, heightReporter, listen, create };
   if (typeof module !== 'undefined' && module.exports) { module.exports = api; return; }
   const events = create(root);
   root.HijyenLabAtolyeEvents = Object.freeze({ ...api, send: events.send });
@@ -92,6 +127,26 @@
     if (typeof root.selectProduct !== 'function') throw Error('hazır değil');
     return root.selectProduct(id);
   }));
+  // iframe içindeyken içerik yüksekliğini üst sayfaya bildir (ResizeObserver; ≥8 px değişim, en çok ≈5/sn).
+  function framedOrigin() {
+    if (!root.parent || root.parent === root) return null;
+    return parentOrigin(doc.referrer, root.location && root.location.ancestorOrigins, root.location && root.location.origin);
+  }
+  function postToParent(message) {
+    const origin = message && framedOrigin();
+    if (!origin) return false;
+    try { root.parent.postMessage(message, origin); return true; } catch { return false; }
+  }
+  if (framedOrigin()) {
+    const reporter = heightReporter({ post: px => postToParent(heightMessage(px)), now: () => Date.now(), schedule: (fn, ms) => root.setTimeout(fn, ms) });
+    const measure = () => { const body = doc.body; if (body) reporter.report(Math.max(body.scrollHeight, body.getBoundingClientRect().height)); };
+    const start = () => {
+      measure();
+      if (typeof root.ResizeObserver === 'function') { const observer = new root.ResizeObserver(measure); observer.observe(doc.body); observer.observe(doc.documentElement); }
+    };
+    if (doc.body) start(); else doc.addEventListener('DOMContentLoaded', start, { once: true });
+    root.addEventListener('load', measure);
+  }
   // Logo/görsel yüklendi: dosya seçildiğinde (dosya adı ya da içerik gönderilmez).
   doc.addEventListener('change', e => {
     const input = e.target;
