@@ -163,6 +163,7 @@
       if (!response.ok) throw Object.assign(Error('http'), { status: response.status });
       sent = true;
       root.HijyenLabAtolyeEvents?.send('hl_atolye_teklif', { hl_adim: 'talep' });
+      root.HijyenLabStepHistory?.markSent();
       say(t('Teşekkürler. Talebiniz alındı; fiyat teklifinizi kısa sürede iletiyoruz.'));
     } catch (error) {
       say(error && error.status === 429 ? t('Şu anda çok sayıda talep geliyor; talebiniz kaydedilemedi. Bilgilerinizi WhatsApp ile hemen iletebilirsiniz.') : error && error.status === 422 ? t('Bu ifade içerik kurallarımıza uygun değil. Lütfen metni düzenleyin; diğer seçimleriniz korunur.') : t('Talebiniz gönderilemedi. Lütfen yeniden deneyin veya WhatsApp ile bize yazın.'));

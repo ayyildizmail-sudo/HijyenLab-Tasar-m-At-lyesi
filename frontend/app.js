@@ -21,6 +21,8 @@ function isReferencePreview(){return !isUnprinted()&&state.quoteSource==='source
 function referencePreviewLabel(){return 'Özgün görsel referansı · Seçilen ürüne yeniden uygulanmadı';}
 function referenceGroundLabel(){return 'Fiyat zemin varsayımı: '+(state.photoQuoteBg==='white'?'beyaz':state.photoQuoteBg==='color'?'renkli':'henüz seçilmedi')+' · Kaynak görselin zemini değiştirilmedi';}
 function isDeclaredQuote(){return !isUnprinted()&&state.quoteSource==='customer-declared';}
+// Müşteri bir tasarıma başladı mı (logo, sadece yazı, logo tasarımı, fotoğraf ya da "logom yok" renk beyanı). Geçmiş/çıkış uyarısı ve üst sayfa bildirimi kullanır.
+function hasCustomerDesign(){return !!(state.logo||state.photoLayout||state.sourcePhoto||state.textDesign||state.logoDesign||state.textDesignEditing||state.logoDesignEditing||(typeof state.text==='string'&&state.text.trim())||state.quoteSource==='customer-declared');}
 function declarationIssue(){return !DeclaredQuote.valid(state.declaration)||!!(state.logo||state.photoLayout||state.sourcePhoto||state.text||state.designProcessing||state.designBlocked);}
 function clearDeclaration(){state.quoteSource='uploaded-artwork';state.declaration=null;latest=null;invalidateQuote();}
 function startDeclaredQuote(){

@@ -24,6 +24,8 @@ const panel=document.createElement('section');panel.className='draftPanel';panel
 const anchor=document.querySelector('.productPicker')||$('uploadStart');anchor.before(panel);
 const CONSENT_KEY='hijyenlab-design-draft-optin-v2',LEGACY_KEY='hijyenlab-design-draft-optin-v1';
 let enabled=false,offer=null,restoring=false,generation=0,timer=null,lastKey='',saving=false,dirty=false,initializing=true,firstDirtyAt=0,initialInteraction=false,loadFailed=false,conflict=false,forceNext=false;
+// Cihazdaki taslak açık tasarımla aynıysa true (çıkış uyarısı gerekmez).
+api.isSaved=()=>{if(!enabled||loadFailed||conflict||saving||dirty||restoring||!lastKey)return false;try{return keyOf(snapshot())===lastKey;}catch{return false;}};
 function say(message){if($('draftStatus').textContent!==message)$('draftStatus').textContent=message;}
 function consent(value){enabled=value;$('draftConsent').checked=value;try{if(value)localStorage.setItem(CONSENT_KEY,'yes');else [CONSENT_KEY,LEGACY_KEY].forEach(key=>localStorage.removeItem(key));}catch{/* Current-session consent still works; storage unavailable is reported by save. */}}
 function schedule(){if(!enabled||restoring||offer||initializing||loadFailed||conflict)return;try{if(keyOf(snapshot())===lastKey)return;}catch{}dirty=true;if(!firstDirtyAt)firstDirtyAt=Date.now();clearTimeout(timer);say('Değişiklikler henüz kaydedilmedi…');timer=setTimeout(save,Math.max(0,Math.min(650,2000-(Date.now()-firstDirtyAt))));}
