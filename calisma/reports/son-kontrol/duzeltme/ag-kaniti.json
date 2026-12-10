@@ -1,0 +1,103 @@
+{
+ "ana-sayfa/ru/": {
+  "google": 0,
+  "commissioner": [
+   "commissioner-cyrillic.woff2",
+   "commissioner-latin.woff2",
+   "commissioner-latin-ext.woff2"
+  ],
+  "yuklu": [
+   "Blinker",
+   "Commissioner"
+  ]
+ },
+ "ana-sayfa/el/": {
+  "google": 0,
+  "commissioner": [
+   "commissioner-greek.woff2",
+   "commissioner-latin.woff2",
+   "commissioner-latin-ext.woff2"
+  ],
+  "yuklu": [
+   "Blinker",
+   "Commissioner"
+  ]
+ },
+ "ana-sayfa/bg/": {
+  "google": 0,
+  "commissioner": [
+   "commissioner-cyrillic.woff2",
+   "commissioner-latin.woff2",
+   "commissioner-latin-ext.woff2"
+  ],
+  "yuklu": [
+   "Blinker",
+   "Commissioner"
+  ]
+ },
+ "sayfa/ru/oshibori/": {
+  "google": 0,
+  "commissioner": [
+   "commissioner-latin.woff2",
+   "commissioner-cyrillic.woff2"
+  ],
+  "yuklu": [
+   "Blinker",
+   "Commissioner"
+  ]
+ },
+ "sayfa/el/oshibori/": {
+  "google": 0,
+  "commissioner": [
+   "commissioner-latin.woff2",
+   "commissioner-greek.woff2"
+  ],
+  "yuklu": [
+   "Blinker",
+   "Commissioner"
+  ]
+ },
+ "sayfa/bg/oshibori/": {
+  "google": 0,
+  "commissioner": [
+   "commissioner-latin.woff2",
+   "commissioner-cyrillic.woff2"
+  ],
+  "yuklu": [
+   "Blinker",
+   "Commissioner"
+  ]
+ },
+ "sayfa/ru/rulonnye-vlazhnye-polotenca/": {
+  "google": 0,
+  "commissioner": [
+   "commissioner-cyrillic.woff2",
+   "commissioner-latin.woff2"
+  ],
+  "yuklu": [
+   "Blinker",
+   "Commissioner"
+  ]
+ },
+ "ana-sayfa/": {
+  "google": 0,
+  "commissioner": [],
+  "yuklu": [
+   "Blinker"
+  ]
+ },
+ "ana-sayfa/de/": {
+  "google": 0,
+  "commissioner": [],
+  "yuklu": [
+   "Blinker"
+  ]
+ },
+ "sayfa/oshibori/": {
+  "google": 0,
+  "commissioner": [],
+  "yuklu": [
+   "Blinker"
+  ]
+ }
+}

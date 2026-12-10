@@ -391,10 +391,11 @@ YENİ BÖLÜM SIRASI (menünün altından itibaren, yukarıdan aşağıya):
 
 27) YAZI TİPLERİ (hız + Rusça/Bulgarca/Yunanca)
    a) Blinker yalnızca 400, 600 ve 700 kalınlıklarıyla yüklensin (300 ve 800 kullanılmıyor).
-   b) Rusça, Bulgarca ve Yunanca sayfalarda "Commissioner" yazı tipi de yüklensin (400, 600, 700; Kiril ve Yunan
-      alt kümeleri). Bölüm dosyaları bu dillerde önce Commissioner'ı kullanır; Blinker'da bu harfler yok.
-   c) Avrupa (KVKK/GDPR) açısından yazı tiplerini Google sunucusundan değil sitenin kendisinden yükleyin
-      (The7 > Typography'de yerel yükleme ya da "OMGF" eklentisi).
+   b) Rusça, Bulgarca ve Yunanca için "Commissioner" (Kiril ve Yunan harfleri) da paketle gelir. Blinker ve
+      Commissioner dosyaları eklentiyle /wp-content/uploads/hijyenlab-site/ klasörüne kopyalanır, başlık kodu
+      onları buradan yükler. Commissioner yalnız RU/BG/EL sayfalarında iner.
+   c) Yazı tipleri zaten sitenin kendisinden yüklenir; Google Fonts'tan ek yükleme ya da "OMGF" gibi bir eklenti
+      GEREKMEZ. Temada/Elementor'da Google Fonts çağrısı varsa kapatın (Blinker iki kez yüklenmesin).
 
 28) ÇEREZ İZNİ (Google Consent Mode v2, bütün diller)
    a) Çerez şeridi açılış bölümü dosyasında hazırdır (10 dilde). İlk ziyarette altta çıkar: Reddet / Ayarlar /

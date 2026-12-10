@@ -97,10 +97,10 @@ AŞAMA 5 · TEMA VE SİTE AYARLARI (≈ 3 saat; Türkçe ana sayfa yayına girdi
   5.4 Temanın "Back to top" (yukarı çık) düğmesi kapalı (sayfaların kendi düğmesi var; çift olmasın).
   5.5 Telefonda yakınlaştırma açık olsun: sayfa kaynağında <meta name="viewport" content="width=device-width,
       initial-scale=1"> görünmeli; "maximum-scale=1, user-scalable=0" OLMAMALI (The7 → General / Responsiveness).
-  5.6 Yazı tipleri: Blinker yalnızca bir kaynaktan, 400/600/700 kalınlıklarında yüklensin (Elementor → Ayarlar →
-      Gelişmiş → Google Fonts "Kapalı" ya da temadaki ikinci çağrıyı kaldırın). Rusça, Bulgarca, Yunanca
-      sayfalarda "Commissioner" (400/600/700, Kiril ve Yunan) de yüklensin. AB ziyaretçileri için yazı tiplerini
-      Google'dan değil sitenin kendisinden yükleyin (The7 → Typography yerel yükleme ya da "OMGF" eklentisi).
+  5.6 Yazı tipleri: Blinker ve Commissioner (RU/BG/EL) paketle gelir; eklenti dosyaları
+      /wp-content/uploads/hijyenlab-site/ klasörüne koyar, başlık kodu oradan yükler. Google Fonts ya da "OMGF"
+      gerekmez. Temanın/Elementor'un Google Fonts çağrısını kapatın (Elementor → Ayarlar → Gelişmiş → Google
+      Fonts "Kapalı"), Blinker iki kez yüklenmesin.
   5.7 Üst menüdeki telefon simgesi: "callto:00905425699869" yerine "tel:+905425699869", aria-label "Telefonla arayın".
   5.8 robots.txt tek grup olsun:
         User-agent: *

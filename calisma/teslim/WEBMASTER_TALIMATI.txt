@@ -74,8 +74,8 @@ Bitti. Sorunda: Araçlar → HijyenLab Kurulum → "Sonuç" kutusunun ekran gör
   - Form e-postası: form şu an WhatsApp'ı dolu mesajla açar; e-posta kodu eklentide hazır. E-postaların spam'e
     düşmemesi için "WP Mail SMTP" eklentisini info@hijyenlab.com hesabıyla bağlayın ve hijyenlab.com'a SPF/DKIM
     kayıtlarını girin. Deneme: formdan gönderin → 1 dakika içinde e-posta gelmeli.
-  - Yazı tipleri: Blinker'ı tek kaynaktan, 400/600/700 kalınlıklarında ve sitenin kendisinden yükleyin
-    ("OMGF" eklentisi). Rusça, Bulgarca, Yunanca için "Commissioner" da.
+  - Yazı tipleri: Blinker ve Commissioner (Rusça, Bulgarca, Yunanca) eklentiyle sitenin kendisinden yüklenir;
+    "OMGF" ya da Google Fonts gerekmez. Temanın/Elementor'un Google Fonts çağrısını kapatın (çift yükleme olmasın).
   - 28 gün sonra: Search Console → "Sayfalar" ve "Core Web Vitals" raporları.
   - Search Console'da ürün sayfaları için "fiyat (offers) eksik" uyarısı çıkabilir: fiyat sitede yazılmadığı için
     normaldir, düzeltmeye çalışmayın.

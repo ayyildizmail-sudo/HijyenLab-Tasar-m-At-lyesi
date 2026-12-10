@@ -451,3 +451,15 @@ Kullanıcı onayladı; çevirilerde bu farklar bilerek korunur:
   Üst üste beyaz düşen referanslar, baskısız, koku ve Pantone bölümleri #f4f8ff zemine alındı (`<style id="hl-d4-sira">`).
 - IT: "Chiedete informazioni sul riscaldatore per salviette" → "Informazioni sul riscaldatore" (`uzman_d3_adlar`, it_on2 dahil).
 - Görüntüler: `reports/denetim-4/dugme2/` ve `reports/denetim-4/sira2/` (önce/sonra, olcum.json).
+
+## 10.12.2026 · Son genel kontrol düzeltmeleri (Ö1, K1–K4; kullanıcı onaylı)
+- Modül: `araclar/uzman_d5_son.py` (son_duzeltmeler kancasında en sonda; tekrar çalıştırmak güvenli). Blok `<style id="hl-d5-son">` (+ ana sayfalarda `<script id="hl-d5-cerez">`) dosyanın sonuna, `</body>` varsa hemen önüne girer.
+  Dikkat: blok son `</style>`ın arkasına konursa `hl-d4-dugme` stil+betik çiftinin arasına giriyor, d4 betiği her derlemede çoğalıyordu (düzeltildi, dosyalar geri alınıp yeniden derlendi).
+- Ö1 Commissioner yerelden: `yazi-tipi/commissioner-{latin,latin-ext,cyrillic,cyrillic-ext,greek}.woff2` (Google'ın değişken dosyaları, 400–700 tek dosyada; `font-weight:400 700`), `commissioner-araliklar.json` (unicode-range), `commissioner-OFL.txt`.
+  teslim/gorseller'e kopyalanır (eklentiyle /wp-content/uploads/hijyenlab-site/, önizlemede site-gorsel/). `@font-face` başlık kodunda `<style id="hl-commissioner">` (Blinker bloğunun arkasında); önizlemede yalnız `lang` ru/el/bg sayfalarına.
+  Google Fonts Commissioner `<link>`/preload ve fonts.googleapis/gstatic preconnect'leri teslim ve önizlemeden kalktı. Webmaster metinlerinde OMGF adımı kalktı (WEBMASTER_TALIMATI, ELLE_KURULUM 5.6, EK_AYRINTILI 27).
+- K1 dokunma alanı (telefon): alt bilgi iletişim bağlantıları ve çerez metnindeki bağlantı, ürün kartı ısıtıcı bağlantısı (`p a[style*="--lac"]`), KVKK etiketi, ilgili ürün bağlantıları, KVKK/çerez ayarları, dil şeridi düğmeleri ≥44 px; dolgu + eksi kenar boşluğu, yerleşim kaymaz. Alt menü 40→44 px yalnız ≤560 px'te. Çerez düğmeleri 40→44 px (şerit 4 px uzar).
+- K2: iletişim düğmesi (`.hl-yz-hazir`) olan sayfada `.hl-yukari` hep `bottom:92px`, `bottom` geçişi yok (`body:has(...)`).
+- K3: çerez şeridi açıkken `--hl-cerez-h` (betik ölçer) + 12 px; `!important` çünkü atölye betiği `.hl-devam`a satır içi `bottom` yazıyor.
+- K4: masaüstünde (961 px+, yükseklik ≤940) sekmeler ilk iki / son iki satır (`::after` satır kırıcı + `order`); 961–1199 px'te yazı 16 px. RU uzun etiketlerle 2+1+1 kalıyor.
+- Görüntüler ve ölçüm: `reports/son-kontrol/duzeltme/`.
