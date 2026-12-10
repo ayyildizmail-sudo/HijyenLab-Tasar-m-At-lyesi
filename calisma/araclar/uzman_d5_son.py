@@ -81,6 +81,8 @@ def font_onizleme(t):
 CSS = ('<style id="hl-d5-son">'
        # K1 dokunma alanları (görünmez dolgu, eksi kenar boşluğu → yerleşim değişmez)
        'html body div.hl-alt-k>a{padding-block:13px;margin-block:-13px}'
+       # telefonda alt bilgi iletişim satırları: dokunma alanları üst üste binmesin, aralık açılır (kullanıcı kararı 10.12)
+       '@media(max-width:560px){html body div.hl-alt-k>a{padding-block:11px;margin-block:-2px}}'
        '@media(max-width:560px){html body nav.hl-alt-k.hl-alt-k a{min-height:44px;margin-block:-2px}}'
        'html body .hl-alt-l.hl-alt-l a{padding-block:14px;margin-block:-14px}'
        'html body .hl-yeni p a[style*="--lac"],html body .hl-cerez-m a{padding-block:14px}'
