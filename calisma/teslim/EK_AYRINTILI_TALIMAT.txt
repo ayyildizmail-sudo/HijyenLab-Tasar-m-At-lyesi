@@ -272,7 +272,7 @@ YENİ BÖLÜM SIRASI (menünün altından itibaren, yukarıdan aşağıya):
       HTML bileşeni olarak yapıştırın.
    g. Yoast (İngilizce sayfa):
         SEO başlığı:  Custom-Printed Wet Towels, Hot & Cold Towels | HijyenLab
-        Meta açıklama: Custom-printed roll wet towels, wet wipes and Oshibori for hotels and restaurants. Hot or cold service. Free samples, design within 2 hours. Worldwide export.
+        Meta açıklama: Custom-printed rolled wet towels, wet wipes and Oshibori for hotels and restaurants. Hot or cold service. Free samples, design within 2 hours. Worldwide export.
         Sosyal (Facebook) başlık ve açıklama: aynı metinler.
    h. İngilizce sayfada alttaki tema alt bilgisini de 11d'deki gibi gizleyin; hijyenlab-iletisim-bolumu.html
       kendi alt bilgisini içerir.
@@ -302,19 +302,19 @@ YENİ BÖLÜM SIRASI (menünün altından itibaren, yukarıdan aşağıya):
       ayarından "Noto Sans" (Arapça için "Noto Sans Arabic") eklenebilir.
    h. Yoast (her dilin ana sayfası; sosyal başlık ve açıklama da aynı):
         DE  Başlık:   Feuchttücher mit Logo, heiße & kalte Tücher | HijyenLab
-            Açıklama: Feuchte Rolltücher, Erfrischungstücher und Oshibori mit Logo für Hotels & Restaurants. Heiß oder kalt. Gratis-Muster, Entwurf in 2 Std. Weltweiter Export.
+            Açıklama: Gerollte Feuchttücher, Erfrischungstücher und Oshibori mit Logo für Hotels & Restaurants. Heiß oder kalt. Gratis-Muster, Entwurf in 2 Std. Weltweiter Export.
         FR  Başlık:   Serviettes humides logotées, chaudes et froides | HijyenLab
             Açıklama: Serviettes humides, lingettes et Oshibori logotés pour hôtels et restaurants. Chaud ou froid. Échantillons gratuits, maquette en 2 h, export mondial.
         ES  Başlık:   Toallas húmedas con logotipo y toallas calientes | HijyenLab
-            Açıklama: Toallas húmedas en rollo, toallitas y Oshibori con logo para hoteles y restaurantes, frías o calientes. Muestras gratis, diseño en 2 horas, envío mundial.
+            Açıklama: Toallas húmedas enrolladas, toallitas y Oshibori con logo para hoteles y restaurantes, frías o calientes. Muestras gratis, diseño en 2 horas, envío mundial.
         RU  Başlık:   Влажные полотенца с логотипом: горячие, холодные | HijyenLab
-            Açıklama: Рулонные влажные полотенца, салфетки и Oshibori с логотипом для отелей и ресторанов. Горячая и холодная подача. Бесплатные образцы, макет за 2 часа.
+            Açıklama: Свёрнутые влажные полотенца, салфетки и Oshibori с логотипом для отелей и ресторанов. Горячая и холодная подача. Бесплатные образцы, макет за 2 часа.
         RO  Başlık:   Șervețele umede personalizate, calde și reci | HijyenLab
-            Açıklama: Șervețele umede rulou și Oshibori cu logo pentru hoteluri și restaurante. Servire caldă sau rece. Mostre gratuite, design în 2 ore. Export mondial.
+            Açıklama: Șervețele umede rulate și Oshibori cu logo pentru hoteluri și restaurante. Servire caldă sau rece. Mostre gratuite, design în 2 ore. Export mondial.
         AR  Başlık:   مناشف مبللة بشعاركم، مناشف ساخنة وباردة | HijyenLab
             Açıklama: مناشف مبللة ملفوفة ومناديل مبللة و Oshibori بشعاركم للفنادق والمطاعم. تقديم ساخن أو بارد. عينات مجانية وتصميم خلال ساعتين. تصدير لجميع دول العالم.
         EL  Başlık:   Υγρές πετσέτες με λογότυπο, ζεστές & κρύες | HijyenLab
-            Açıklama: Υγρές πετσέτες ρολό, υγρά μαντηλάκια και Oshibori με λογότυπο για ξενοδοχεία κι εστιατόρια. Ζεστές ή κρύες. Δωρεάν δείγματα, σχέδιο σε 2 ώρες, εξαγωγές.
+            Açıklama: Τυλιγμένες υγρές πετσέτες, υγρά μαντηλάκια και Oshibori με λογότυπο για ξενοδοχεία κι εστιατόρια. Ζεστές ή κρύες. Δωρεάν δείγματα, σχέδιο σε 2 ώρες, εξαγωγές.
         BG  Başlık:   Мокри кърпи с лого, топли и студени кърпи | HijyenLab
             Açıklama: Навити мокри кърпи, мокри кърпички и Oshibori с лого за хотели и ресторанти. Топли или студени. Безплатни мостри, дизайн до 2 часа. Износ по света.
    i. Her dilde alttaki tema alt bilgisini 11d'deki gibi gizleyin; iletişim bölümü kendi alt bilgisini içerir.

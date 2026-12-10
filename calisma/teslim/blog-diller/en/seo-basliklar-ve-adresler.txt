@@ -4,12 +4,12 @@ Nereye: WordPress sayfa adresi (kalıcı bağlantı) + Yoast SEO başlığı ve 
 00  Adres:     /en/blog/
     Dosya:     00-blog-ana-sayfa.html
     Başlık:    Blog · Wet Towels, Oshibori & Hot Towel Guide | HijyenLab
-    Açıklama:  Answers on roll wet towels, Oshibori, hot towel service, sizes, fragrances and custom-printed orders. The HijyenLab blog.
+    Açıklama:  Answers on rolled wet towels, Oshibori, hot towel service, sizes, fragrances and custom-printed orders. The HijyenLab blog.
 
 01  Adres:     /en/blog/what-is-a-roll-wet-towel/
     Dosya:     01-what-is-a-roll-wet-towel.html
-    Başlık:    What Is a Roll Wet Towel? Wet Towel vs Wet Wipe | HijyenLab
-    Açıklama:  What is a roll wet towel and how is it different from a wet wipe? Sizes, hot and cold service, custom printing and fragrance options in one guide.
+    Başlık:    What Is a Rolled Wet Towel? Towel vs Wet Wipe | HijyenLab
+    Açıklama:  What is a rolled wet towel and how is it different from a wet wipe? Sizes, hot and cold service, custom printing and fragrance options in one guide.
 
 02  Adres:     /en/blog/what-is-oshibori/
     Dosya:     02-what-is-oshibori.html
@@ -19,12 +19,12 @@ Nereye: WordPress sayfa adresi (kalıcı bağlantı) + Yoast SEO başlığı ve 
 03  Adres:     /en/blog/how-to-set-up-hot-towel-service/
     Dosya:     03-how-to-set-up-hot-towel-service.html
     Başlık:    How to Set Up Hot Towel Service in a Restaurant | HijyenLab
-    Açıklama:  Set up hot towel service in your restaurant in three steps: the right product, a wet towel warmer and the moment of service. Tips and cold towel ideas.
+    Açıklama:  Set up hot towel service in your restaurant in three steps: the right product, a hot towel warmer and the moment of service. Tips and cold towel ideas.
 
 04  Adres:     /en/blog/wet-wipe-and-wet-towel-sizes/
     Dosya:     04-wet-wipe-and-wet-towel-sizes.html
     Başlık:    Wet Wipe and Wet Towel Sizes: A Complete Guide | HijyenLab
-    Açıklama:  Roll and folded wet towel, wet wipe and Oshibori sizes: pack size vs unfolded size, and which size suits which use, with a comparison table.
+    Açıklama:  Rolled and folded wet towel, wet wipe and Oshibori sizes: pack size vs unfolded size, and which size suits which use, with a comparison table.
 
 05  Adres:     /en/blog/logo-file-for-custom-wet-wipes/
     Dosya:     05-logo-file-for-custom-wet-wipes.html
@@ -78,13 +78,13 @@ Nereye: WordPress sayfa adresi (kalıcı bağlantı) + Yoast SEO başlığı ve 
 
 15  Adres:     /en/blog/wet-towel-warmer-use-and-cleaning/
     Dosya:     15-wet-towel-warmer-use-and-cleaning.html
-    Başlık:    How to Use and Clean a Wet Towel Warmer | HijyenLab
-    Açıklama:  Setup, daily use and cleaning of a wet towel warmer. BM41: 70–80°C, 60–70 packs, 23 litres. No warmer? Packs heat in a microwave in about 10 seconds.
+    Başlık:    How to Use and Clean a Hot Towel Warmer | HijyenLab
+    Açıklama:  Setup, daily use and cleaning of a hot towel warmer. BM41: 70–80°C, 60–70 packs, 23 litres. No warmer? Packs heat in a microwave in about 10 seconds.
 
 16  Adres:     /en/blog/hot-towel-service-aircraft-yachts/
     Dosya:     16-hot-towel-service-aircraft-yachts.html
     Başlık:    Hot Towels on Planes and Yachts: When and Which? | HijyenLab
-    Açıklama:  Hot and cold towel service on airlines and yachts: when to serve, which product to choose, how to heat it. Oshibori, roll wet towels and custom printing.
+    Açıklama:  Hot and cold towel service on airlines and yachts: when to serve, which product to choose, how to heat it. Oshibori, rolled wet towels and custom printing.
 
 17  Adres:     /en/blog/wet-wipe-pack-design-tips/
     Dosya:     17-wet-wipe-pack-design-tips.html

@@ -16,40 +16,40 @@ Fiyat alın   →   /#hl-atolye-uygulama   (menünün en sağında; The7 → The
 
 == EN · English ==
 Products   (üst öğe; bağlantı: /en/#urunler ya da "#" — tıklanınca alt menü açılır)
-   └ Roll wet towels   →   /en/roll-wet-towels/
+   └ Rolled wet towels   →   /en/roll-wet-towels/
    └ Folded wet towels   →   /en/folded-wet-towels/
    └ Custom-printed wet wipes   →   /en/custom-printed-wet-wipes/
    └ Oshibori   →   /en/oshibori-towels/
-   └ Towel warmer   →   /en/towel-warmer/
+   └ Hot towel warmer   →   /en/towel-warmer/
    └ Hot and cold towel service   →   /en/hot-cold-towel-service/
 Blog   →   /en/blog/
 Get a quote   →   /en/#hl-atolye-uygulama   (menünün en sağında; The7 → Theme Options → Header → "Button" alanına da yazılabilir)
 
 == DE · Deutsch ==
 Produkte   (üst öğe; bağlantı: /de/#urunler ya da "#" — tıklanınca alt menü açılır)
-   └ Feuchte Rolltücher   →   /de/feuchte-rolltuecher/
+   └ Gerollte Feuchttücher   →   /de/feuchte-rolltuecher/
    └ Gefaltete Feuchttücher   →   /de/gefaltete-feuchttuecher/
    └ Erfrischungstücher mit Logo   →   /de/erfrischungstuecher-mit-logo/
    └ Oshibori   →   /de/oshibori-tuecher/
-   └ Handtuchwärmer   →   /de/handtuchwaermer/
+   └ Heißtuchwärmer   →   /de/handtuchwaermer/
    └ Heiße und kalte Tücher   →   /de/heisse-und-kalte-tuecher/
 Blog   →   /de/blog/
 Angebot anfordern   →   /de/#hl-atolye-uygulama   (menünün en sağında; The7 → Theme Options → Header → "Button" alanına da yazılabilir)
 
 == FR · Français ==
 Produits   (üst öğe; bağlantı: /fr/#urunler ya da "#" — tıklanınca alt menü açılır)
-   └ Serviettes humides en rouleau   →   /fr/serviettes-humides-rouleau/
+   └ Serviettes humides roulées   →   /fr/serviettes-humides-rouleau/
    └ Serviettes humides pliées   →   /fr/serviettes-humides-pliees/
    └ Lingettes personnalisées   →   /fr/lingettes-personnalisees/
    └ Oshibori   →   /fr/serviettes-oshibori/
-   └ Chauffe-serviettes   →   /fr/chauffe-serviettes/
+   └ Réchauffeur de serviettes chaudes   →   /fr/chauffe-serviettes/
    └ Serviettes chaudes et froides   →   /fr/serviettes-chaudes-et-froides/
 Blog   →   /fr/blog/
 Demander un devis   →   /fr/#hl-atolye-uygulama   (menünün en sağında; The7 → Theme Options → Header → "Button" alanına da yazılabilir)
 
 == ES · Español ==
 Productos   (üst öğe; bağlantı: /es/#urunler ya da "#" — tıklanınca alt menü açılır)
-   └ Toallas húmedas en rollo   →   /es/toallas-humedas-rollo/
+   └ Toallas húmedas enrolladas   →   /es/toallas-humedas-rollo/
    └ Toallas húmedas plegadas   →   /es/toallas-humedas-plegadas/
    └ Toallitas húmedas con logotipo   →   /es/toallitas-humedas-personalizadas/
    └ Oshibori   →   /es/oshibori/
@@ -60,7 +60,7 @@ Pedir presupuesto   →   /es/#hl-atolye-uygulama   (menünün en sağında; The
 
 == RU · Русский ==
 Продукция   (üst öğe; bağlantı: /ru/#urunler ya da "#" — tıklanınca alt menü açılır)
-   └ Рулонные влажные полотенца   →   /ru/rulonnye-vlazhnye-polotenca/
+   └ Свёрнутые влажные полотенца   →   /ru/rulonnye-vlazhnye-polotenca/
    └ Сложенные влажные полотенца   →   /ru/slozhennye-vlazhnye-polotenca/
    └ Влажные салфетки с логотипом   →   /ru/vlazhnye-salfetki-s-logotipom/
    └ Oshibori   →   /ru/oshibori/
@@ -71,7 +71,7 @@ Pedir presupuesto   →   /es/#hl-atolye-uygulama   (menünün en sağında; The
 
 == RO · Română ==
 Produse   (üst öğe; bağlantı: /ro/#urunler ya da "#" — tıklanınca alt menü açılır)
-   └ Șervețele umede rulou   →   /ro/servetele-umede-rulou/
+   └ Șervețele umede rulate   →   /ro/servetele-umede-rulou/
    └ Șervețele umede pliate   →   /ro/servetele-umede-pliate/
    └ Șervețele umede cu logo   →   /ro/servetele-umede-personalizate/
    └ Oshibori   →   /ro/oshibori/
@@ -93,7 +93,7 @@ Cereți ofertă   →   /ro/#hl-atolye-uygulama   (menünün en sağında; The7 
 
 == EL · Ελληνικά ==
 Προϊόντα   (üst öğe; bağlantı: /el/#urunler ya da "#" — tıklanınca alt menü açılır)
-   └ Υγρές πετσέτες ρολό   →   /el/ygres-petsetes-rolo/
+   └ Τυλιγμένες υγρές πετσέτες   →   /el/ygres-petsetes-rolo/
    └ Διπλωμένες υγρές πετσέτες   →   /el/diplomenes-ygres-petsetes/
    └ Υγρά μαντηλάκια με λογότυπο   →   /el/ygra-mantilakia-me-logotypo/
    └ Oshibori   →   /el/oshibori/
@@ -115,11 +115,11 @@ Blog   →   /el/blog/
 
 == IT · Italiano ==
 Prodotti   (üst öğe; bağlantı: /it/#urunler ya da "#" — tıklanınca alt menü açılır)
-   └ Salviette in rotolo   →   /it/salviette-rinfrescanti-in-rotolo/
+   └ Salviette arrotolate   →   /it/salviette-rinfrescanti-in-rotolo/
    └ Salviette piegate   →   /it/salviette-rinfrescanti-piegate/
    └ Salviettine personalizzate   →   /it/salviettine-umidificate-personalizzate/
    └ Oshibori   →   /it/oshibori/
-   └ Scaldasalviette   →   /it/scaldasalviette/
+   └ Riscaldatore per salviette   →   /it/scaldasalviette/
    └ Salviette calde e fredde   →   /it/salviette-calde-e-fredde/
 Blog   →   /it/blog/
 Richiedete un preventivo   →   /it/#hl-atolye-uygulama   (menünün en sağında; The7 → Theme Options → Header → "Button" alanına da yazılabilir)

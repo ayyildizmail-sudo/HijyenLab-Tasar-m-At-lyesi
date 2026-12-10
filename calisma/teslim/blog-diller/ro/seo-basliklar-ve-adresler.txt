@@ -4,12 +4,12 @@ Nereye: WordPress sayfa adresi (kalıcı bağlantı) + Yoast SEO başlığı ve 
 00  Adres:     /ro/blog/
     Dosya:     00-blog-ana-sayfa.html
     Başlık:    Blog · Șervețele umede, Oshibori, prosoape calde | HijyenLab
-    Açıklama:  Șervețele umede rulou, Oshibori, servirea prosoapelor calde, dimensiuni, parfumuri și comenzi cu logo: tot ce trebuie să știți. Blogul HijyenLab.
+    Açıklama:  Șervețele umede rulate, Oshibori, servirea prosoapelor calde, dimensiuni, parfumuri și comenzi cu logo: tot ce trebuie să știți. Blogul HijyenLab.
 
 01  Adres:     /ro/blog/ce-este-servetelul-umed-rulou/
     Dosya:     01-ce-este-servetelul-umed-rulou.html
-    Başlık:    Ce este șervețelul umed rulou? Diferențe | HijyenLab
-    Açıklama:  Ce este șervețelul umed rulou și prin ce diferă de cel în plic? Dimensiuni, servire caldă sau rece, imprimare cu logo și parfumuri, într-un singur articol.
+    Başlık:    Ce este șervețelul umed rulat? Diferențe | HijyenLab
+    Açıklama:  Ce este șervețelul umed rulat și prin ce diferă de cel în plic? Dimensiuni, servire caldă sau rece, imprimare cu logo și parfumuri, într-un singur articol.
 
 02  Adres:     /ro/blog/ce-este-oshibori/
     Dosya:     02-ce-este-oshibori.html
@@ -24,7 +24,7 @@ Nereye: WordPress sayfa adresi (kalıcı bağlantı) + Yoast SEO başlığı ve 
 04  Adres:     /ro/blog/dimensiuni-servetele-umede/
     Dosya:     04-dimensiuni-servetele-umede.html
     Başlık:    Dimensiuni șervețele umede: ghid complet | HijyenLab
-    Açıklama:  Dimensiunile șervețelelor umede rulou, pliate, în plic și Oshibori: pachet vs. șervețel desfăcut și ce dimensiune unde se potrivește, cu tabel.
+    Açıklama:  Dimensiunile șervețelelor umede rulate, pliate, în plic și Oshibori: pachet vs. șervețel desfăcut și ce dimensiune unde se potrivește, cu tabel.
 
 05  Adres:     /ro/blog/fisier-logo-servetele-umede-personalizate/
     Dosya:     05-fisier-logo-servetele-umede-personalizate.html
@@ -84,7 +84,7 @@ Nereye: WordPress sayfa adresi (kalıcı bağlantı) + Yoast SEO başlığı ve 
 16  Adres:     /ro/blog/prosoape-calde-in-avion-si-pe-iaht/
     Dosya:     16-prosoape-calde-in-avion-si-pe-iaht.html
     Başlık:    Prosoape calde în avion și pe iaht: când și care | HijyenLab
-    Açıklama:  Servirea prosoapelor calde și reci în avion și pe iaht: când se oferă, ce produs alegeți și cum îl încălziți. Oshibori, șervețel umed rulou și logo.
+    Açıklama:  Servirea prosoapelor calde și reci în avion și pe iaht: când se oferă, ce produs alegeți și cum îl încălziți. Oshibori, șervețel umed rulat și logo.
 
 17  Adres:     /ro/blog/sfaturi-design-ambalaj-servetele-umede/
     Dosya:     17-sfaturi-design-ambalaj-servetele-umede.html

@@ -18,7 +18,7 @@ DE  Adres:     /de/oshibori-tuecher/
 
 FR  Adres:     /fr/serviettes-oshibori/
     Başlık:    Serviettes Oshibori personnalisées · 100 % coton | HijyenLab
-    Açıklama:  Oshibori 100 % coton avec votre logo, emballés un par un, pour hôtels et restaurants. Chauds au chauffe-serviettes, froids au frigo. Échantillons gratuits.
+    Açıklama:  Oshibori 100 % coton avec votre logo, emballés un par un, pour hôtels et restaurants. Chauds au réchauffeur, froids au frigo. Échantillons gratuits.
 
 ES  Adres:     /es/oshibori/
     Başlık:    Oshibori con logotipo · Toalla caliente 100% algodón
@@ -46,7 +46,7 @@ BG  Adres:     /bg/oshibori/
 
 IT  Adres:     /it/oshibori/
     Başlık:    Oshibori con logo · Salvietta calda in cotone | HijyenLab
-    Açıklama:  Oshibori in 100% cotone con il vostro logo, confezionati singolarmente, per hotel e ristoranti. Caldi dallo scaldasalviette o freddi. Campioni gratuiti.
+    Açıklama:  Oshibori in 100% cotone con il vostro logo, confezionati singolarmente, per hotel e ristoranti. Caldi dal riscaldatore o freddi. Campioni gratuiti.
 
 ======================================================================
 ISLAK HAVLU ISITICISI
@@ -57,15 +57,15 @@ TR  Adres:     /islak-havlu-isiticisi/
 
 EN  Adres:     /en/towel-warmer/
     Başlık:    Hot Towel Warmer BM41 · Wet Towel Heater | HijyenLab
-    Açıklama:  BM41 towel warmer keeps packed wet towels and Oshibori at about 70–80°C by thermostat. Holds 60–70 packs, two stainless steel baskets, UV lamp.
+    Açıklama:  BM41 hot towel warmer keeps packed wet towels and Oshibori at about 70–80°C by thermostat. Holds 60–70 packs, two stainless steel baskets, UV lamp.
 
 DE  Adres:     /de/handtuchwaermer/
-    Başlık:    Handtuchwärmer BM41 · Wärmer für Erfrischungstücher
-    Açıklama:  Der Handtuchwärmer BM41 hält verpackte Feuchttücher und Oshibori per Thermostat bei ca. 70–80 °C. 60–70 Päckchen, zwei Edelstahlkörbe, UV-Lampe.
+    Başlık:    Heißtuchwärmer BM41 · Wärmer für Erfrischungstücher
+    Açıklama:  Der Heißtuchwärmer BM41 hält verpackte Feuchttücher und Oshibori per Thermostat bei ca. 70–80 °C. 60–70 Päckchen, zwei Edelstahlkörbe, UV-Lampe.
 
 FR  Adres:     /fr/chauffe-serviettes/
-    Başlık:    Chauffe-serviettes BM41 pour serviettes chaudes | HijyenLab
-    Açıklama:  Le chauffe-serviettes BM41 maintient serviettes humides en sachet et Oshibori à environ 70–80 °C. 60–70 sachets, deux paniers en inox, lampe UV.
+    Başlık:    Réchauffeur de serviettes chaudes BM41 | HijyenLab
+    Açıklama:  Le réchauffeur de serviettes BM41 maintient serviettes humides en sachet et Oshibori à environ 70–80 °C. 60–70 sachets, deux paniers en inox, lampe UV.
 
 ES  Adres:     /es/calentador-toallas-humedas/
     Başlık:    Calentador de toallas húmedas BM41 con termostato
@@ -92,8 +92,8 @@ BG  Adres:     /bg/nagrevatel-za-mokri-karpi/
     Açıklama:  BM41 поддържа опаковани мокри кърпи и Oshibori топли при около 70–80°C с термостат. Капацитет 60–70 пакетчета, два коша от неръждаема стомана, UV лампа.
 
 IT  Adres:     /it/scaldasalviette/
-    Başlık:    Scaldasalviette BM41 per salviette calde | HijyenLab
-    Açıklama:  Lo scaldasalviette BM41 mantiene salviette confezionate e Oshibori a circa 70–80°C con termostato. 60–70 confezioni, due cestelli inox, lampada UV.
+    Başlık:    Riscaldatore BM41 per salviette calde | HijyenLab
+    Açıklama:  Il riscaldatore BM41 mantiene salviette confezionate e Oshibori a circa 70–80°C con termostato. 60–70 confezioni, due cestelli inox, lampada UV.
 
 ======================================================================
 SICAK VE SOĞUK HAVLU SERVISI
@@ -104,27 +104,27 @@ TR  Adres:     /sicak-soguk-havlu-servisi/
 
 EN  Adres:     /en/hot-cold-towel-service/
     Başlık:    Hot and Cold Towel Service for Restaurants & Hotels
-    Açıklama:  One towel, two ways to welcome: hot towels at 70–80°C in winter, cold towels at +4°C in summer. With custom-printed roll, folded towels and Oshibori.
+    Açıklama:  One towel, two ways to welcome: hot towels at 70–80°C in winter, cold towels at +4°C in summer. With custom-printed rolled, folded towels and Oshibori.
 
 DE  Adres:     /de/heisse-und-kalte-tuecher/
     Başlık:    Heiße und kalte Tücher für Restaurants und Hotels
-    Açıklama:  Ein Tuch, zwei Arten zu empfangen: im Winter heiß bei 70–80 °C, im Sommer kalt bei +4 °C. Mit Rolltüchern, gefalteten Tüchern und Oshibori mit Logo.
+    Açıklama:  Ein Tuch, zwei Arten zu empfangen: im Winter heiß bei 70–80 °C, im Sommer kalt bei +4 °C. Mit gerollten und gefalteten Feuchttüchern und Oshibori mit Logo.
 
 FR  Adres:     /fr/serviettes-chaudes-et-froides/
     Başlık:    Serviettes chaudes et froides : restaurants et hôtels
-    Açıklama:  Une serviette, deux accueils : chaude à 70–80 °C en hiver, froide à +4 °C en été. Avec serviettes en rouleau, pliées et Oshibori personnalisés.
+    Açıklama:  Une serviette, deux accueils : chaude à 70–80 °C en hiver, froide à +4 °C en été. Avec serviettes roulées, pliées et Oshibori personnalisés.
 
 ES  Adres:     /es/servicio-toallas-calientes-frias/
     Başlık:    Toallas calientes y frías para restaurantes y hoteles
-    Açıklama:  La misma toalla, dos bienvenidas: caliente a 70–80°C en invierno y fría a +4°C en verano. Toallas húmedas en rollo, plegadas y Oshibori con su logotipo.
+    Açıklama:  La misma toalla, dos bienvenidas: caliente a 70–80°C en invierno y fría a +4°C en verano. Toallas húmedas enrolladas, plegadas y Oshibori con su logotipo.
 
 RU  Adres:     /ru/podacha-goryachih-i-holodnyh-polotenec/
     Başlık:    Горячие и холодные полотенца для ресторанов и отелей
-    Açıklama:  Одно полотенце — два вида заботы: зимой горячее при 70–80°C, летом холодное при +4°C. Рулонные и сложенные влажные полотенца и Oshibori с логотипом.
+    Açıklama:  Одно полотенце — два вида заботы: зимой горячее при 70–80°C, летом холодное при +4°C. Свёрнутые и сложенные влажные полотенца и Oshibori с логотипом.
 
 RO  Adres:     /ro/servire-servetele-calde-si-reci/
     Başlık:    Șervețele calde și reci pentru hoteluri, restaurante
-    Açıklama:  Același șervețel, două feluri de a primi oaspeții: cald la 70–80°C iarna, rece la +4°C vara. Șervețele umede rulou, pliate și Oshibori cu logo.
+    Açıklama:  Același șervețel, două feluri de a primi oaspeții: cald la 70–80°C iarna, rece la +4°C vara. Șervețele umede rulate, pliate și Oshibori cu logo.
 
 AR  Adres:     /ar/hot-cold-towel-service/
     Başlık:    تقديم المناشف الساخنة والباردة للمطاعم والفنادق | HijyenLab
@@ -132,7 +132,7 @@ AR  Adres:     /ar/hot-cold-towel-service/
 
 EL  Adres:     /el/zesti-kai-krya-petseta/
     Başlık:    Ζεστή και κρύα πετσέτα · Εστιατόρια, ξενοδοχεία | HijyenLab
-    Açıklama:  Η ίδια πετσέτα, δύο τρόποι υποδοχής: ζεστή στους 70–80°C τον χειμώνα, κρύα στους +4°C το καλοκαίρι. Πετσέτες ρολό, διπλωμένες και Oshibori με λογότυπο.
+    Açıklama:  Η ίδια πετσέτα, δύο τρόποι υποδοχής: ζεστή στους 70–80°C τον χειμώνα, κρύα στους +4°C το καλοκαίρι. Τυλιγμένες, διπλωμένες και Oshibori με λογότυπο.
 
 BG  Adres:     /bg/topli-i-studeni-karpi/
     Başlık:    Топли и студени кърпи · Ресторанти и хотели | HijyenLab
@@ -140,7 +140,7 @@ BG  Adres:     /bg/topli-i-studeni-karpi/
 
 IT  Adres:     /it/salviette-calde-e-fredde/
     Başlık:    Salviette calde e fredde per ristoranti e hotel | HijyenLab
-    Açıklama:  Una salvietta, due modi di accogliere: calda a 70–80°C d'inverno, fredda a +4°C d'estate. Con salviette in rotolo, piegate e Oshibori personalizzati.
+    Açıklama:  Una salvietta, due modi di accogliere: calda a 70–80°C d'inverno, fredda a +4°C d'estate. Con salviette arrotolate, piegate e Oshibori personalizzati.
 
 ======================================================================
 RULO ISLAK HAVLU
@@ -150,44 +150,44 @@ TR  Adres:     /rulo-islak-havlu/
     Açıklama:  Otel, restoran ve kafeler için logolu rulo ıslak havlu. 25×25, 25×30, 30×30, 30×35 cm; 60 gr/m² yırtılmayan kumaş, dört koku. Ücretsiz numune.
 
 EN  Adres:     /en/roll-wet-towels/
-    Başlık:    Custom Printed Roll Wet Towels · 25×30 cm | HijyenLab
-    Açıklama:  Custom-printed roll wet towels for hotels, restaurants and cafés. 25×25 to 30×35 cm, 60 g/m² tear-resistant fabric, four fragrances. Free samples.
+    Başlık:    Custom Printed Rolled Wet Towels · 25×30 cm | HijyenLab
+    Açıklama:  Custom-printed rolled wet towels for hotels, restaurants and cafés. 25×25 to 30×35 cm, 60 g/m² tear-resistant fabric, four fragrances. Free samples.
 
 DE  Adres:     /de/feuchte-rolltuecher/
-    Başlık:    Feuchte Rolltücher mit Logo · 25×30 cm | HijyenLab
-    Açıklama:  Feuchte Rolltücher mit Ihrem Logo für Hotels, Restaurants und Cafés. 25×25 bis 30×35 cm, reißfester Vliesstoff 60 g/m², vier Düfte. Gratis Muster.
+    Başlık:    Gerollte Feuchttücher mit Logo · 25×30 cm | HijyenLab
+    Açıklama:  Gerollte Feuchttücher mit Ihrem Logo für Hotels, Restaurants und Cafés. 25×25 bis 30×35 cm, reißfester Vliesstoff 60 g/m², vier Düfte. Gratis Muster.
 
 FR  Adres:     /fr/serviettes-humides-rouleau/
-    Başlık:    Serviettes humides en rouleau personnalisées | HijyenLab
-    Açıklama:  Serviettes humides en rouleau avec votre logo pour hôtels et restaurants. De 25×25 à 30×35 cm, non-tissé 60 g/m², quatre parfums. Échantillons gratuits.
+    Başlık:    Serviettes humides roulées personnalisées | HijyenLab
+    Açıklama:  Serviettes humides roulées avec votre logo pour hôtels et restaurants. De 25×25 à 30×35 cm, non-tissé 60 g/m², quatre parfums. Échantillons gratuits.
 
 ES  Adres:     /es/toallas-humedas-rollo/
-    Başlık:    Toallas húmedas en rollo con logo · 25×30 cm | HijyenLab
-    Açıklama:  Toallas húmedas en rollo con su logotipo para hoteles y restaurantes. De 25×25 a 30×35 cm, tejido de 60 g/m², cuatro fragancias. Muestras gratis.
+    Başlık:    Toallas húmedas enrolladas con logo · 25×30 cm | HijyenLab
+    Açıklama:  Toallas húmedas enrolladas con su logotipo para hoteles y restaurantes. De 25×25 a 30×35 cm, tejido de 60 g/m², cuatro fragancias. Muestras gratis.
 
 RU  Adres:     /ru/rulonnye-vlazhnye-polotenca/
-    Başlık:    Рулонные влажные полотенца с логотипом 25×30 | HijyenLab
-    Açıklama:  Рулонные влажные полотенца с логотипом для отелей, ресторанов и кафе. 25×25, 25×30, 30×30, 30×35 см; материал 60 г/м², 4 аромата. Бесплатные образцы.
+    Başlık:    Свёрнутые влажные полотенца с логотипом 25×30 | HijyenLab
+    Açıklama:  Свёрнутые влажные полотенца с логотипом для отелей, ресторанов и кафе. 25×25, 25×30, 30×30, 30×35 см; материал 60 г/м², 4 аромата. Бесплатные образцы.
 
 RO  Adres:     /ro/servetele-umede-rulou/
-    Başlık:    Șervețele umede rulou cu logo · 25×30 cm | HijyenLab
-    Açıklama:  Șervețele umede rulou cu logo pentru hoteluri și restaurante. De la 25×25 la 30×35 cm, material rezistent de 60 g/m², patru parfumuri. Mostre gratuite.
+    Başlık:    Șervețele umede rulate cu logo · 25×30 cm | HijyenLab
+    Açıklama:  Șervețele umede rulate cu logo pentru hoteluri și restaurante. De la 25×25 la 30×35 cm, material rezistent de 60 g/m², patru parfumuri. Mostre gratuite.
 
 AR  Adres:     /ar/roll-wet-towels/
     Başlık:    مناشف مبللة ملفوفة مطبوعة بشعاركم · 25×30 سم | HijyenLab
     Açıklama:  مناشف مبللة ملفوفة مطبوعة بشعاركم للفنادق والمطاعم والمقاهي. مقاسات من 25×25 إلى 30×35 سم، قماش 60 غرام/م² لا يتمزق، أربعة عطور. عينات مجانية.
 
 EL  Adres:     /el/ygres-petsetes-rolo/
-    Başlık:    Υγρές πετσέτες ρολό με λογότυπο 25×30 | HijyenLab
-    Açıklama:  Υγρές πετσέτες ρολό με λογότυπο για ξενοδοχεία, εστιατόρια και καφέ. 25×25, 25×30, 30×30, 30×35 cm· ύφασμα 60 g/m², τέσσερα αρώματα. Δωρεάν δείγματα.
+    Başlık:    Τυλιγμένες υγρές πετσέτες με λογότυπο 25×30 | HijyenLab
+    Açıklama:  Τυλιγμένες υγρές πετσέτες με λογότυπο για ξενοδοχεία, εστιατόρια και καφέ. 25×25, 25×30, 30×30, 30×35 cm· ύφασμα 60 g/m², τέσσερα αρώματα. Δωρεάν δείγματα.
 
 BG  Adres:     /bg/naviti-mokri-karpi/
     Başlık:    Навити мокри кърпи с лого 25×30 см | HijyenLab
     Açıklama:  Навити мокри кърпи с Вашето лого за хотели, ресторанти и кафенета. 25×25, 25×30, 30×30, 30×35 см; здрав плат 60 г/м², четири аромата. Безплатни мостри.
 
 IT  Adres:     /it/salviette-rinfrescanti-in-rotolo/
-    Başlık:    Salviette rinfrescanti in rotolo con logo | HijyenLab
-    Açıklama:  Salviette rinfrescanti personalizzate in rotolo per hotel, ristoranti e caffè. Da 25×25 a 30×35 cm, tessuto 60 g/m², 4 profumazioni. Campioni gratuiti.
+    Başlık:    Salviette rinfrescanti arrotolate con logo | HijyenLab
+    Açıklama:  Salviette rinfrescanti personalizzate arrotolate per hotel, ristoranti e caffè. Da 25×25 a 30×35 cm, tessuto 60 g/m², 4 profumazioni. Campioni gratuiti.
 
 ======================================================================
 KATLI ISLAK HAVLU
@@ -198,11 +198,11 @@ TR  Adres:     /katli-islak-havlu/
 
 EN  Adres:     /en/folded-wet-towels/
     Başlık:    Custom Printed Folded Wet Towels 20×25 cm | HijyenLab
-    Açıklama:  A 20×25 cm folded wet towel from a compact 14 cm pack. Same 60 g/m² fabric as our roll towels, custom-printed pack, hot or cold. Free samples.
+    Açıklama:  A 20×25 cm folded wet towel from a compact 14 cm pack. Same 60 g/m² fabric as our rolled towels, custom-printed pack, hot or cold. Free samples.
 
 DE  Adres:     /de/gefaltete-feuchttuecher/
     Başlık:    Gefaltete Feuchttücher mit Logo 20×25 cm | HijyenLab
-    Açıklama:  Gefaltetes Feuchttuch 20×25 cm im kleinen 14-cm-Päckchen. Gleicher Vliesstoff (60 g/m²) wie das Rolltuch, mit Logo, heiß oder kalt. Gratis Muster.
+    Açıklama:  Gefaltetes Feuchttuch 20×25 cm im kleinen 14-cm-Päckchen. Gleicher Vliesstoff (60 g/m²) wie das gerollte Tuch, mit Logo, heiß oder kalt. Gratis Muster.
 
 FR  Adres:     /fr/serviettes-humides-pliees/
     Başlık:    Serviettes humides pliées personnalisées 20×25 | HijyenLab
@@ -218,7 +218,7 @@ RU  Adres:     /ru/slozhennye-vlazhnye-polotenca/
 
 RO  Adres:     /ro/servetele-umede-pliate/
     Başlık:    Șervețele umede pliate cu logo 20×25 cm | HijyenLab
-    Açıklama:  Șervețel umed pliat de 20×25 cm, în pachet de 14 cm. Același material de 60 g/m² ca la rulou, ambalaj cu logo, servire caldă sau rece. Mostre gratuite.
+    Açıklama:  Șervețel umed pliat de 20×25 cm, în pachet de 14 cm. Același material de 60 g/m² ca la cel rulat, ambalaj cu logo, servire caldă sau rece. Mostre gratuite.
 
 AR  Adres:     /ar/folded-wet-towels/
     Başlık:    مناشف مبللة مطوية بشعاركم 20×25 سم | HijyenLab
@@ -226,7 +226,7 @@ AR  Adres:     /ar/folded-wet-towels/
 
 EL  Adres:     /el/diplomenes-ygres-petsetes/
     Başlık:    Διπλωμένες υγρές πετσέτες με λογότυπο 20×25 | HijyenLab
-    Açıklama:  Διπλωμένη υγρή πετσέτα 20×25 cm σε πακέτο 14 cm. Ίδιο ύφασμα 60 g/m² με την πετσέτα ρολό, με λογότυπο, ζεστή ή κρύα. Δωρεάν δείγματα.
+    Açıklama:  Διπλωμένη υγρή πετσέτα 20×25 cm σε πακέτο 14 cm. Ίδιο ύφασμα 60 g/m² με την τυλιγμένη πετσέτα, με λογότυπο, ζεστή ή κρύα. Δωρεάν δείγματα.
 
 BG  Adres:     /bg/sganati-mokri-karpi/
     Başlık:    Сгънати мокри кърпи с лого 20×25 см | HijyenLab
@@ -234,7 +234,7 @@ BG  Adres:     /bg/sganati-mokri-karpi/
 
 IT  Adres:     /it/salviette-rinfrescanti-piegate/
     Başlık:    Salviette rinfrescanti piegate 20×25 cm | HijyenLab
-    Açıklama:  Salvietta rinfrescante piegata 20×25 cm, confezione da 14 cm. Stesso tessuto 60 g/m² delle salviette in rotolo, con logo, calda o fredda. Campioni gratis.
+    Açıklama:  Salvietta rinfrescante piegata 20×25 cm, confezione da 14 cm. Stesso tessuto 60 g/m² delle salviette arrotolate, con logo, calda o fredda. Campioni gratis.
 
 ======================================================================
 LOGOLU ISLAK MENDIL

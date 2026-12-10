@@ -4,12 +4,12 @@ Nereye: WordPress sayfa adresi (kalıcı bağlantı) + Yoast SEO başlığı ve 
 00  Adres:     /it/blog/
     Dosya:     00-blog-ana-sayfa.html
     Başlık:    Blog · Salviette, Oshibori e salviette calde | HijyenLab
-    Açıklama:  Risposte su salviette rinfrescanti in rotolo, Oshibori, servizio di salviette calde, misure, profumazioni e ordini personalizzati. Il blog di HijyenLab.
+    Açıklama:  Risposte su salviette rinfrescanti arrotolate, Oshibori, servizio di salviette calde, misure, profumazioni e ordini personalizzati. Il blog di HijyenLab.
 
 01  Adres:     /it/blog/cos-e-la-salvietta-rinfrescante-in-rotolo/
     Dosya:     01-cos-e-la-salvietta-rinfrescante-in-rotolo.html
-    Başlık:    Cos’è la salvietta rinfrescante in rotolo? | HijyenLab
-    Açıklama:  Cos’è la salvietta rinfrescante in rotolo e in cosa differisce dalla salviettina umidificata? Misure, servizio caldo e freddo, logo e profumazioni.
+    Başlık:    Cos’è la salvietta rinfrescante arrotolata? | HijyenLab
+    Açıklama:  Cos’è la salvietta rinfrescante arrotolata e in cosa differisce dalla salviettina umidificata? Misure, servizio caldo e freddo, logo e profumazioni.
 
 02  Adres:     /it/blog/cos-e-l-oshibori/
     Dosya:     02-cos-e-l-oshibori.html
@@ -19,12 +19,12 @@ Nereye: WordPress sayfa adresi (kalıcı bağlantı) + Yoast SEO başlığı ve 
 03  Adres:     /it/blog/come-organizzare-il-servizio-di-salviette-calde/
     Dosya:     03-come-organizzare-il-servizio-di-salviette-calde.html
     Başlık:    Servizio di salviette calde al ristorante | HijyenLab
-    Açıklama:  Il servizio di salviette calde al ristorante in tre passaggi: il prodotto giusto, lo scaldasalviette e il momento del servizio. Consigli e idee fredde.
+    Açıklama:  Il servizio di salviette calde al ristorante in tre passaggi: il prodotto giusto, il riscaldatore e il momento del servizio. Consigli e idee fredde.
 
 04  Adres:     /it/blog/misure-di-salviettine-e-salviette-rinfrescanti/
     Dosya:     04-misure-di-salviettine-e-salviette-rinfrescanti.html
     Başlık:    Misure di salviettine e salviette: la guida | HijyenLab
-    Açıklama:  Misure di salviette in rotolo e piegate, salviettine umidificate e Oshibori: confezione o salvietta aperta, e quale misura per quale uso, con tabella.
+    Açıklama:  Misure di salviette arrotolate e piegate, salviettine umidificate e Oshibori: confezione o salvietta aperta, e quale misura per quale uso, con tabella.
 
 05  Adres:     /it/blog/file-del-logo-per-salviette-personalizzate/
     Dosya:     05-file-del-logo-per-salviette-personalizzate.html
@@ -44,7 +44,7 @@ Nereye: WordPress sayfa adresi (kalıcı bağlantı) + Yoast SEO başlığı ve 
 08  Adres:     /it/blog/scegliere-salviette-per-hotel-e-ristoranti/
     Dosya:     08-scegliere-salviette-per-hotel-e-ristoranti.html
     Başlık:    Salviette rinfrescanti per hotel e ristoranti | HijyenLab
-    Açıklama:  La salvietta giusta per hotel o ristorante: guida passo passo a prodotto, misura, profumazione, servizio caldo o freddo e scelta dello scaldasalviette.
+    Açıklama:  La salvietta giusta per hotel o ristorante: guida passo passo a prodotto, misura, profumazione, servizio caldo o freddo e scelta del riscaldatore.
 
 09  Adres:     /it/blog/salviette-profumate-o-alla-colonia/
     Dosya:     09-salviette-profumate-o-alla-colonia.html
@@ -54,7 +54,7 @@ Nereye: WordPress sayfa adresi (kalıcı bağlantı) + Yoast SEO başlığı ve 
 10  Adres:     /it/blog/salvietta-calda-o-fredda/
     Dosya:     10-salvietta-calda-o-fredda.html
     Başlık:    Salvietta calda o fredda? Servizio per stagione | HijyenLab
-    Açıklama:  Salvietta calda o fredda? Idee di benvenuto per ogni stagione, temperature di scaldasalviette e frigorifero, prodotti adatti e scorte per tutto l’anno.
+    Açıklama:  Salvietta calda o fredda? Idee di benvenuto per ogni stagione, temperature di riscaldatore e frigorifero, prodotti adatti e scorte per tutto l’anno.
 
 11  Adres:     /it/blog/checklist-per-il-preventivo-di-salviette/
     Dosya:     11-checklist-per-il-preventivo-di-salviette.html
@@ -78,13 +78,13 @@ Nereye: WordPress sayfa adresi (kalıcı bağlantı) + Yoast SEO başlığı ve 
 
 15  Adres:     /it/blog/come-usare-e-pulire-lo-scaldasalviette/
     Dosya:     15-come-usare-e-pulire-lo-scaldasalviette.html
-    Başlık:    Come usare e pulire lo scaldasalviette | HijyenLab
-    Açıklama:  Installazione, uso e pulizia dello scaldasalviette. BM41: 70–80 °C, 60–70 confezioni, 23 litri. Senza scaldasalviette? Nel microonde in circa 10 secondi.
+    Başlık:    Uso e pulizia del riscaldatore per salviette | HijyenLab
+    Açıklama:  Installazione, uso e pulizia del riscaldatore. BM41: 70–80 °C, 60–70 confezioni, 23 litri. Senza riscaldatore? Nel microonde in circa 10 secondi.
 
 16  Adres:     /it/blog/salviette-calde-su-aerei-e-yacht/
     Dosya:     16-salviette-calde-su-aerei-e-yacht.html
     Başlık:    Salviette calde su aerei e yacht: quando e quali | HijyenLab
-    Açıklama:  Salviette calde e fredde su aerei e yacht: quando servirle, quale prodotto scegliere e come scaldarlo. Oshibori, salviette in rotolo e stampa con logo.
+    Açıklama:  Salviette calde e fredde su aerei e yacht: quando servirle, quale prodotto scegliere e come scaldarlo. Oshibori, salviette arrotolate e stampa con logo.
 
 17  Adres:     /it/blog/design-confezione-salviettine-7-consigli/
     Dosya:     17-design-confezione-salviettine-7-consigli.html

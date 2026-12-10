@@ -4,12 +4,12 @@ Nereye: WordPress sayfa adresi (kalıcı bağlantı) + Yoast SEO başlığı ve 
 00  Adres:     /fr/blog/
     Dosya:     00-blog-ana-sayfa.html
     Başlık:    Blog · Guide des serviettes humides et Oshibori | HijyenLab
-    Açıklama:  Serviettes humides en rouleau, Oshibori, serviettes chaudes, formats, parfums et commande personnalisée : vos questions. Le blog HijyenLab.
+    Açıklama:  Serviettes humides roulées, Oshibori, serviettes chaudes, formats, parfums et commande personnalisée : vos questions. Le blog HijyenLab.
 
 01  Adres:     /fr/blog/serviette-humide-en-rouleau-definition/
     Dosya:     01-serviette-humide-en-rouleau-definition.html
-    Başlık:    Qu’est-ce qu’une serviette humide en rouleau ? | HijyenLab
-    Açıklama:  Serviette humide en rouleau : définition, différence avec la lingette, formats, service chaud ou froid, logo et parfums en un seul article.
+    Başlık:    Qu’est-ce qu’une serviette humide roulée ? | HijyenLab
+    Açıklama:  Serviette humide roulée : définition, différence avec la lingette, formats, service chaud ou froid, logo et parfums en un seul article.
 
 02  Adres:     /fr/blog/oshibori-definition/
     Dosya:     02-oshibori-definition.html
@@ -19,12 +19,12 @@ Nereye: WordPress sayfa adresi (kalıcı bağlantı) + Yoast SEO başlığı ve 
 03  Adres:     /fr/blog/service-serviettes-chaudes-restaurant/
     Dosya:     03-service-serviettes-chaudes-restaurant.html
     Başlık:    Service de serviettes chaudes au restaurant | HijyenLab
-    Açıklama:  Mettez en place un service de serviettes chaudes en trois étapes : le bon produit, le chauffe-serviettes et le bon moment. Conseils et option froide.
+    Açıklama:  Mettez en place un service de serviettes chaudes en trois étapes : le bon produit, le réchauffeur et le bon moment. Conseils et option froide.
 
 04  Adres:     /fr/blog/dimensions-lingettes-serviettes-humides/
     Dosya:     04-dimensions-lingettes-serviettes-humides.html
     Başlık:    Dimensions des lingettes et serviettes humides | HijyenLab
-    Açıklama:  Formats des serviettes humides en rouleau et pliées, lingettes et Oshibori : taille du sachet ou de la serviette dépliée, quel format pour quel usage.
+    Açıklama:  Formats des serviettes humides roulées et pliées, lingettes et Oshibori : taille du sachet ou de la serviette dépliée, quel format pour quel usage.
 
 05  Adres:     /fr/blog/fichier-logo-lingettes-personnalisees/
     Dosya:     05-fichier-logo-lingettes-personnalisees.html
@@ -44,7 +44,7 @@ Nereye: WordPress sayfa adresi (kalıcı bağlantı) + Yoast SEO başlığı ve 
 08  Adres:     /fr/blog/choisir-serviette-humide-hotel-restaurant/
     Dosya:     08-choisir-serviette-humide-hotel-restaurant.html
     Başlık:    Serviettes humides pour hôtels et restaurants | HijyenLab
-    Açıklama:  Bien choisir la serviette humide de votre hôtel ou restaurant : produit, format, parfum, service chaud ou froid et chauffe-serviettes, étape par étape.
+    Açıklama:  Bien choisir la serviette humide de votre hôtel ou restaurant : produit, format, parfum, service chaud ou froid et réchauffeur, étape par étape.
 
 09  Adres:     /fr/blog/serviette-parfumee-ou-lingette-eau-de-cologne/
     Dosya:     09-serviette-parfumee-ou-lingette-eau-de-cologne.html
@@ -54,7 +54,7 @@ Nereye: WordPress sayfa adresi (kalıcı bağlantı) + Yoast SEO başlığı ve 
 10  Adres:     /fr/blog/serviette-chaude-ou-froide/
     Dosya:     10-serviette-chaude-ou-froide.html
     Başlık:    Serviette chaude ou froide ? Selon la saison | HijyenLab
-    Açıklama:  Serviette chaude ou froide ? Conseils d’accueil selon la saison, températures du chauffe-serviettes et du réfrigérateur, produits adaptés et stock.
+    Açıklama:  Serviette chaude ou froide ? Conseils d’accueil selon la saison, températures du réchauffeur de serviettes et du réfrigérateur, produits adaptés et stock.
 
 11  Adres:     /fr/blog/devis-serviettes-humides-check-list/
     Dosya:     11-devis-serviettes-humides-check-list.html
@@ -78,13 +78,13 @@ Nereye: WordPress sayfa adresi (kalıcı bağlantı) + Yoast SEO başlığı ve 
 
 15  Adres:     /fr/blog/chauffe-serviettes-utilisation-nettoyage/
     Dosya:     15-chauffe-serviettes-utilisation-nettoyage.html
-    Başlık:    Chauffe-serviettes : utilisation et nettoyage | HijyenLab
-    Açıklama:  Installation, utilisation et nettoyage d’un chauffe-serviettes. BM41 : 70–80 °C, 60 à 70 sachets, 23 litres. Sans appareil : 10 secondes au micro-ondes.
+    Başlık:    Réchauffeur de serviettes : usage et nettoyage | HijyenLab
+    Açıklama:  Installation, usage et nettoyage d’un réchauffeur de serviettes. BM41 : 70–80 °C, 60 à 70 sachets, 23 litres. Sans appareil : 10 secondes au micro-ondes.
 
 16  Adres:     /fr/blog/serviette-chaude-avion-yacht/
     Dosya:     16-serviette-chaude-avion-yacht.html
     Başlık:    Serviette chaude en avion et sur un yacht : guide
-    Açıklama:  Serviettes chaudes et froides en avion et en yacht : quand les servir, quel produit choisir, comment les chauffer ? Oshibori, serviette en rouleau et logo.
+    Açıklama:  Serviettes chaudes et froides en avion et en yacht : quand les servir, quel produit choisir, comment les chauffer ? Oshibori, serviette roulée et logo.
 
 17  Adres:     /fr/blog/conseils-design-sachet-lingette/
     Dosya:     17-conseils-design-sachet-lingette.html

@@ -4,12 +4,12 @@ Nereye: WordPress sayfa adresi (kalıcı bağlantı) + Yoast SEO başlığı ve 
 00  Adres:     /de/blog/
     Dosya:     00-blog-ana-sayfa.html
     Başlık:    Blog · Feuchttücher, Oshibori & heiße Tücher | HijyenLab
-    Açıklama:  Wissenswertes über feuchte Rolltücher, Oshibori, heiße Tücher, Größen, Düfte und Bestellungen mit Logo. Der HijyenLab-Blog.
+    Açıklama:  Wissenswertes über gerollte Feuchttücher, Oshibori, heiße Tücher, Größen, Düfte und Bestellungen mit Logo. Der HijyenLab-Blog.
 
 01  Adres:     /de/blog/was-ist-ein-feuchtes-rolltuch/
     Dosya:     01-was-ist-ein-feuchtes-rolltuch.html
-    Başlık:    Feuchtes Rolltuch: Was ist das? Unterschiede | HijyenLab
-    Açıklama:  Was ist ein feuchtes Rolltuch und was unterscheidet es vom Erfrischungstuch? Größen, heiß und kalt servieren, Logodruck und Düfte.
+    Başlık:    Gerolltes Feuchttuch: Was ist das? Unterschiede | HijyenLab
+    Açıklama:  Was ist ein gerolltes Feuchttuch und was unterscheidet es vom Erfrischungstuch? Größen, heiß und kalt servieren, Logodruck und Düfte.
 
 02  Adres:     /de/blog/was-ist-oshibori/
     Dosya:     02-was-ist-oshibori.html
@@ -19,12 +19,12 @@ Nereye: WordPress sayfa adresi (kalıcı bağlantı) + Yoast SEO başlığı ve 
 03  Adres:     /de/blog/heisse-tuecher-im-restaurant-servieren/
     Dosya:     03-heisse-tuecher-im-restaurant-servieren.html
     Başlık:    Heiße Tücher im Restaurant servieren | HijyenLab
-    Açıklama:  Heiße Tücher im Restaurant in drei Schritten: das richtige Produkt, der Handtuchwärmer und der passende Moment. Mit Tipps und Idee für kalte Tücher.
+    Açıklama:  Heiße Tücher im Restaurant in drei Schritten: das richtige Produkt, der Heißtuchwärmer und der passende Moment. Mit Tipps und Idee für kalte Tücher.
 
 04  Adres:     /de/blog/groessen-erfrischungstuecher-feuchttuecher/
     Dosya:     04-groessen-erfrischungstuecher-feuchttuecher.html
     Başlık:    Größen von Erfrischungs- und Feuchttüchern | HijyenLab
-    Açıklama:  Größen von feuchten Rolltüchern, gefalteten Feuchttüchern, Erfrischungstüchern und Oshibori: Päckchen- vs. Tuchmaß, welche Größe wofür – mit Tabelle.
+    Açıklama:  Größen von gerollten Feuchttüchern, gefalteten Feuchttüchern, Erfrischungstüchern und Oshibori: Päckchen- vs. Tuchmaß, welche Größe wofür – mit Tabelle.
 
 05  Adres:     /de/blog/logodatei-erfrischungstuecher-mit-logo/
     Dosya:     05-logodatei-erfrischungstuecher-mit-logo.html
@@ -44,7 +44,7 @@ Nereye: WordPress sayfa adresi (kalıcı bağlantı) + Yoast SEO başlığı ve 
 08  Adres:     /de/blog/feuchttuecher-fuer-hotel-und-restaurant/
     Dosya:     08-feuchttuecher-fuer-hotel-und-restaurant.html
     Başlık:    Feuchttücher für Hotel und Restaurant wählen | HijyenLab
-    Açıklama:  Das richtige Feuchttuch für Hotel und Restaurant: Schritt für Schritt zu Produkt, Größe, Duft, heißem oder kaltem Service und Handtuchwärmer.
+    Açıklama:  Das richtige Feuchttuch für Hotel und Restaurant: Schritt für Schritt zu Produkt, Größe, Duft, heißem oder kaltem Service und Heißtuchwärmer.
 
 09  Adres:     /de/blog/feuchttuch-mit-duft-oder-koelnisch-wasser/
     Dosya:     09-feuchttuch-mit-duft-oder-koelnisch-wasser.html
@@ -78,13 +78,13 @@ Nereye: WordPress sayfa adresi (kalıcı bağlantı) + Yoast SEO başlığı ve 
 
 15  Adres:     /de/blog/handtuchwaermer-benutzen-und-reinigen/
     Dosya:     15-handtuchwaermer-benutzen-und-reinigen.html
-    Başlık:    Handtuchwärmer richtig benutzen und reinigen | HijyenLab
-    Açıklama:  Aufstellung, Gebrauch und Reinigung eines Handtuchwärmers. BM41: 70–80 °C, 60–70 Päckchen, 23 Liter. Ohne Wärmer: etwa 10 Sekunden in der Mikrowelle.
+    Başlık:    Heißtuchwärmer richtig benutzen und reinigen | HijyenLab
+    Açıklama:  Aufstellung, Gebrauch und Reinigung eines Heißtuchwärmers. BM41: 70–80 °C, 60–70 Päckchen, 23 Liter. Ohne Wärmer: etwa 10 Sekunden in der Mikrowelle.
 
 16  Adres:     /de/blog/heisse-tuecher-flugzeug-und-yacht/
     Dosya:     16-heisse-tuecher-flugzeug-und-yacht.html
     Başlık:    Heiße Tücher im Flugzeug und auf der Yacht | HijyenLab
-    Açıklama:  Heiße und kalte Tücher bei Airlines und auf Yachten: wann servieren, welches Produkt wählen, wie erwärmen? Oshibori, feuchte Rolltücher und Logodruck.
+    Açıklama:  Heiße und kalte Tücher bei Airlines und auf Yachten: wann servieren, welches Produkt wählen, wie erwärmen? Oshibori, gerollte Feuchttücher und Logodruck.
 
 17  Adres:     /de/blog/verpackungsdesign-erfrischungstuecher-tipps/
     Dosya:     17-verpackungsdesign-erfrischungstuecher-tipps.html

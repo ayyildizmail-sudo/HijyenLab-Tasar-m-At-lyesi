@@ -4,12 +4,12 @@ Nereye: WordPress sayfa adresi (kalıcı bağlantı) + Yoast SEO başlığı ve 
 00  Adres:     /ru/blog/
     Dosya:     00-blog-ana-sayfa.html
     Başlık:    Блог · Гид по влажным полотенцам и Oshibori | HijyenLab
-    Açıklama:  Рулонные влажные полотенца, Oshibori, подача горячих полотенец, размеры, ароматы и заказ с логотипом — ответы на частые вопросы. Блог HijyenLab.
+    Açıklama:  Свёрнутые влажные полотенца, Oshibori, подача горячих полотенец, размеры, ароматы и заказ с логотипом — ответы на частые вопросы. Блог HijyenLab.
 
 01  Adres:     /ru/blog/chto-takoe-rulonnoe-vlazhnoe-polotence/
     Dosya:     01-chto-takoe-rulonnoe-vlazhnoe-polotence.html
-    Başlık:    Рулонное влажное полотенце и салфетка: отличия | HijyenLab
-    Açıklama:  Что такое рулонное влажное полотенце и чем оно отличается от влажной салфетки? Размеры, горячая и холодная подача, печать логотипа и ароматы.
+    Başlık:    Свёрнутое влажное полотенце и салфетка: отличия | HijyenLab
+    Açıklama:  Что такое свёрнутое влажное полотенце и чем оно отличается от влажной салфетки? Размеры, горячая и холодная подача, печать логотипа и ароматы.
 
 02  Adres:     /ru/blog/chto-takoe-oshibori/
     Dosya:     02-chto-takoe-oshibori.html
@@ -24,7 +24,7 @@ Nereye: WordPress sayfa adresi (kalıcı bağlantı) + Yoast SEO başlığı ve 
 04  Adres:     /ru/blog/razmery-vlazhnyh-salfetok-i-polotenec/
     Dosya:     04-razmery-vlazhnyh-salfetok-i-polotenec.html
     Başlık:    Размеры влажных салфеток и полотенец: гид | HijyenLab
-    Açıklama:  Размеры рулонных и сложенных влажных полотенец, влажных салфеток и Oshibori: упаковка и развёрнутый размер, что где уместно — с таблицей.
+    Açıklama:  Размеры свёрнутых и сложенных влажных полотенец, влажных салфеток и Oshibori: упаковка и развёрнутый размер, что где уместно — с таблицей.
 
 05  Adres:     /ru/blog/fayl-logotipa-dlya-vlazhnyh-salfetok/
     Dosya:     05-fayl-logotipa-dlya-vlazhnyh-salfetok.html
@@ -84,7 +84,7 @@ Nereye: WordPress sayfa adresi (kalıcı bağlantı) + Yoast SEO başlığı ve 
 16  Adres:     /ru/blog/goryachie-polotenca-v-samolete-i-na-yahte/
     Dosya:     16-goryachie-polotenca-v-samolete-i-na-yahte.html
     Başlık:    Горячие полотенца в самолёте и на яхте: когда и какие
-    Açıklama:  Горячие и холодные полотенца в авиакомпаниях и на яхтах: когда подавать, какой продукт выбрать и как нагреть. Oshibori, рулонные полотенца и логотип.
+    Açıklama:  Горячие и холодные полотенца в авиакомпаниях и на яхтах: когда подавать, какой продукт выбрать и как нагреть. Oshibori, свёрнутые полотенца и логотип.
 
 17  Adres:     /ru/blog/sovety-po-dizaynu-upakovki-vlazhnyh-salfetok/
     Dosya:     17-sovety-po-dizaynu-upakovki-vlazhnyh-salfetok.html
