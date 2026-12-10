@@ -11,6 +11,7 @@ AKTIF = True
 DILLER = 'tr en de fr es ru ro ar el bg it'.split()
 ISARET = '/* d2-gorunum */'
 BLOK_RE = re.compile(r'<style id="hl-d2-gorunum">.*?</style>\n?', re.S)
+ILK_RE = re.compile(r'\n?<style id="hl-d2-ilk">.*?</style>', re.S)
 
 YESIL = '#108043'        # beyaz yazıyla 5,0:1
 YESIL_KOYU = '#0b6a35'
@@ -102,14 +103,52 @@ def css(dil, rozet=None):
     return '\n'.join(r)
 
 
+def kurallar(c):
+    """CSS metnini en üst düzey kurallara böler (@media blokları tek parça)."""
+    r, d, bas = [], 0, 0
+    for i, ch in enumerate(c):
+        if ch == '{':
+            d += 1
+        elif ch == '}':
+            d -= 1
+            if d == 0:
+                r.append(c[bas:i + 1].strip())
+                bas = i + 1
+    return [k for k in r if k]
+
+
+def ilk_ekran_yeri(t):
+    """Açılış bölümünün kendi <style> bloğunun bittiği yer (ilk ekran HTML'inden hemen önce); yoksa -1."""
+    i = t.find('<section class="hl-ac"')
+    if i < 0:
+        return -1
+    j = t.find('</style>', i)
+    return -1 if j < 0 else j + len('</style>')
+
+
 def isle(t, dil):
-    """Bloğu ekler ya da günceller."""
-    t2 = BLOK_RE.sub('', t)
-    blok = '<style id="hl-d2-gorunum">\n%s\n</style>\n' % css(dil, rozet_px(t2))
-    i = t2.rfind('</body>')
-    if i >= 0:
-        return t2[:i] + blok + t2[i:]
-    return t2.rstrip('\n') + '\n' + blok
+    """Bloğu ekler ya da günceller.
+    10.12.2026 (Denetim 3, CLS): blok sayfanın sonunda olduğu için tablette açılış ekranı önce bloksuz çiziliyor,
+    blok gelince başlık/düğmeler kayıyordu (CLS 0,48–0,56). Açılışı (.hl-ac) etkileyen kuralların bir kopyası
+    açılış bölümünün stilinin hemen arkasına <style id="hl-d2-ilk"> olarak konur; sondaki blok aynen kalır,
+    böylece kuralların öncelik sırası değişmez."""
+    t2 = ILK_RE.sub('', t)
+    c = css(dil, rozet_px(BLOK_RE.sub('', t2)))
+    blok = '<style id="hl-d2-gorunum">\n%s\n</style>\n' % c
+    if BLOK_RE.search(t2):
+        # blok varsa yerinde güncellenir (sonradan eklenen d3 bloğuyla sırası değişmesin; ikinci çalıştırma değişiklik yapmaz)
+        t2 = BLOK_RE.sub(lambda m: blok, t2, count=1)
+    else:
+        i = t2.rfind('</body>')
+        if i >= 0:
+            t2 = t2[:i] + blok + t2[i:]
+        else:
+            t2 = t2.rstrip('\n') + '\n' + blok
+    j = ilk_ekran_yeri(t2)
+    ilk = [k for k in kurallar(c.replace(ISARET, '')) if '.hl-ac' in k]
+    if j >= 0 and ilk:
+        t2 = t2[:j] + '\n<style id="hl-d2-ilk">%s</style>' % ''.join(ilk) + t2[j:]
+    return t2
 
 
 def uygula(T, yaz, ekler):

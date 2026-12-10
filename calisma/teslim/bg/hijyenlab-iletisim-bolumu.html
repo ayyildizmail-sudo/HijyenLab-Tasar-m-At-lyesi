@@ -109,7 +109,7 @@
       f.querySelectorAll('input[type=text],input[type=tel],input[type=email],select,textarea').forEach(function(el){var v=el.value.trim();if(el.name==='hl-web')return;if(el.tagName==='SELECT'&&el.selectedIndex===0)v='';if(v)sat.push((el.tagName==='TEXTAREA'?ad(el)||'':ad(el))+': '+v);});
       var r=f.querySelector('input[name=hl-tip]:checked');if(r){var lg=f.querySelector('.hl-cip legend');sat.push((lg?lg.textContent.trim():'')+': '+r.parentNode.textContent.trim());}
       var u='https://wa.me/905425699869'+'?te'+'xt='+encodeURIComponent(sat.join('\n'));window.dataLayer=window.dataLayer||[];(function(){window.dataLayer.push(arguments);})('event','hl_form',{dil:document.documentElement.lang||''});window.dataLayer.push({event:'hl_form'});
-      var n=f.querySelector('.hl-form-not');if(n)n.hidden=false;try{var hp=f.querySelector('input[name=hl-web]');fetch('/wp-json/hijyenlab/v1/talep',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({m:sat.join('\n'),dil:document.documentElement.lang||'',s:location.pathname,hp:hp?hp.value:''})}).catch(function(){});}catch(x){}window.open(u,'_blank','noopener');});})();
+      var n=f.querySelector('.hl-form-not');if(n)n.hidden=false;try{var hp=f.querySelector('input[name=hl-web]');fetch('/wp-json/hijyenlab/v1/talep',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({m:sat.join('\n'),dil:document.documentElement.lang||'',s:location.pathname,hp:hp?hp.value:''})}).catch(function(){});}catch(x){}var w=window.open(u,'_blank');if(w){try{w.opener=null;}catch(x){}}else{location.href=u;}});})();
       </script>
       </div></div></div>
 </div></div>

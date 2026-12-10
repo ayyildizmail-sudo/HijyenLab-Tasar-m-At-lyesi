@@ -255,7 +255,7 @@ body.hl-cerez-acik .hl-serit,body.hl-cerez-acik .hl-yukari{visibility:hidden}
 window.dataLayer=window.dataLayer||[];function gtag(){window.dataLayer.push(arguments);}
 var ay=c.querySelector('.hl-cerez-ayar'),kd=c.querySelector('.hl-c-kaydet'),ab=c.querySelector('.hl-c-ayar'),ka=c.querySelector('[data-c="analiz"]'),kr=c.querySelector('[data-c="reklam"]');
 function oku(){try{return JSON.parse(localStorage.getItem('hl-cerez')||'null');}catch(e){return null;}}
-function uygula(v){gtag('consent','update',{analytics_storage:v.a?'granted':'denied',ad_storage:v.r?'granted':'denied',ad_user_data:v.r?'granted':'denied',ad_personalization:v.r?'granted':'denied'});gtag('event','hl_cerez_secimi',{analiz:v.a?1:0,reklam:v.r?1:0});}
+function uygula(v){if(!v.a){try{var h=location.hostname,d=['',h,'.'+h.replace(/^www\./,''),'hijyenlab.com','.hijyenlab.com'];document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(/^(_ga(_.+)?|_gid|_gcl_.+)$/.test(n))d.forEach(function(x){document.cookie=n+'=; Max-Age=0; path=/'+(x?'; domain='+x:'');});});}catch(e){}}gtag('consent','update',{analytics_storage:v.a?'granted':'denied',ad_storage:v.r?'granted':'denied',ad_user_data:v.r?'granted':'denied',ad_personalization:v.r?'granted':'denied'});gtag('event','hl_cerez_secimi',{analiz:v.a?1:0,reklam:v.r?1:0});}
 function kapat(){c.hidden=true;document.body.classList.remove('hl-cerez-acik');}
 function ac(){var v=oku()||{a:0,r:0};ka.checked=!!v.a;kr.checked=!!v.r;c.hidden=false;document.body.classList.add('hl-cerez-acik');}
 function sec(a,r){var v={a:a?1:0,r:r?1:0,t:new Date().toISOString().slice(0,10)};try{localStorage.setItem('hl-cerez',JSON.stringify(v));}catch(e){}uygula(v);kapat();}

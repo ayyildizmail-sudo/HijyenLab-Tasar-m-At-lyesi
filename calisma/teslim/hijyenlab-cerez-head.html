@@ -6,5 +6,6 @@
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
 gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});
 gtag('set','ads_data_redaction',true);gtag('set','url_passthrough',true);
+/* Analiz izni yoksa (ya da geri alındıysa) Google çerezleri silinir. */window.hlCerezSil=function(){try{var h=location.hostname,d=['',h,'.'+h.replace(/^www\./,''),'hijyenlab.com','.hijyenlab.com'];document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(/^(_ga(_.+)?|_gid|_gcl_.+)$/.test(n))d.forEach(function(x){document.cookie=n+'=; Max-Age=0; path=/'+(x?'; domain='+x:'');});});}catch(e){}};try{var hlx=JSON.parse(localStorage.getItem('hl-cerez')||'null');if(hlx&&!hlx.a)hlCerezSil();}catch(e){}
 try{var hlc=JSON.parse(localStorage.getItem('hl-cerez')||'null');if(hlc)gtag('consent','update',{analytics_storage:hlc.a?'granted':'denied',ad_storage:hlc.r?'granted':'denied',ad_user_data:hlc.r?'granted':'denied',ad_personalization:hlc.r?'granted':'denied'});}catch(e){}
 </script>

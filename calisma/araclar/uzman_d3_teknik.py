@@ -114,6 +114,8 @@ def font_baslik(t):
 
 
 def font_onizleme(t):
+    # uzman_ana önizleme kökünü atolye.hijyenlab.com'a çevirir; yazı tipi önizleme görsel klasöründe kalmalı (10.12)
+    t = t.replace('https://atolye.hijyenlab.com/site-gorsel/', P + 'site-gorsel/')
     if BLINKER_LINK.search(t):
         t = BLINKER_LINK.sub(lambda m: '' if 'id="hl-blinker"' in t else font_css(P + 'site-gorsel/'), t, count=1)
         t = BLINKER_LINK.sub('', t)
