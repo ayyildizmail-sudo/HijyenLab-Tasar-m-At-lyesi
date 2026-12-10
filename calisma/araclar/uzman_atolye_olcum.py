@@ -42,7 +42,7 @@ V3_AC = ("var su='',bek=null;window.addEventListener('message',function(e){if(!f
            "bek=function(p){if(bitti)return;bitti=1;if(p.hl_sonuc==='tamam')su=k;};"
            "try{f.contentWindow.postMessage({type:'hl_site',komut:'urun',urun:k},new URL(o,location.href).origin);}catch(x){}"
            "setTimeout(eski,800);}")
-YENI_AC = ("var su='',bek=null;window.addEventListener('message',function(e){if(!f||!bek||e.source!==f.contentWindow)return;var m=e.data;"
+V4_AC = ("var su='',bek=null;window.addEventListener('message',function(e){if(!f||!bek||e.source!==f.contentWindow)return;var m=e.data;"
            "if(m&&m.type==='hl_atolye'&&m.event==='hl_atolye_urun_hazir'){var x=bek;bek=null;x(m.params||{});}});"
            "function ac(u){if(!f)return;var k=(u&&/^[A-Za-z0-9]+$/.test(u))?u.toUpperCase():'',s=f.getAttribute('data-src')+(k?'&urun='+k:''),o=f.getAttribute('src');"
            "if(!o){su=k;f.setAttribute('src',s);f.hidden=false;if(b)b.remove();return;}"
@@ -53,6 +53,30 @@ YENI_AC = ("var su='',bek=null;window.addEventListener('message',function(e){if(
            "bek=function(p){if(bitti)return;if(p.hl_sonuc==='tamam'){bitti=1;su=k;}else eski();};"
            "try{f.contentWindow.postMessage({type:'hl_site',komut:'urun',urun:k},new URL(o,location.href).origin);}catch(x){}"
            "setTimeout(eski,800);}")
+# v5 (10.12, atölye commit 68526d2): yeni olaylar GA'ya gitmez, yalnız iframe'in kendi penceresinden kabul edilir.
+#  hl_atolye_yukseklik {yukseklik}: içerik görünür alandan kısaysa çerçeve içeriğe göre kısalır (boşluk kalmaz);
+#    çerçeve hiçbir zaman CSS'teki üst sınırı (telefonda ekran, tablette 85vh) aşmaz: atölyenin sabit öğeleri ve
+#    diyalogları ekranda kalır, telefondaki "Sayfaya devam et" düğmesi aynen çalışır.
+#  hl_atolye_urun_alindi: 800 ms yedeği iptal edilir; 6 sn içinde urun_hazir gelmezse yeniden yüklemeye geçilir.
+#  hl_atolye_tasarim {hl_var}: "tasarım silinecek" onayı buna bağlıdır; hiç gelmemişse eski davranış (logo yüklendiyse sor).
+YENI_AC = ("var su='',bek=null,ali=null;window.addEventListener('message',function(e){if(!f||e.source!==f.contentWindow)return;var m=e.data;"
+           "if(!m||m.type!=='hl_atolye')return;var p=m.params||{};"
+           "if(m.event==='hl_atolye_yukseklik'){var y=parseInt(p.yukseklik,10);if(!(y>0))return;f.style.height='';f.style.minHeight='';"
+           "var c=f.offsetHeight,h=Math.max(320,Math.min(y,c));if(c&&h<c){f.style.height=h+'px';f.style.minHeight='0';}return;}"
+           "if(m.event==='hl_atolye_tasarim'){window.hl_atolye_tasarim=p.hl_var===true;return;}"
+           "if(m.event==='hl_atolye_urun_alindi'){if(ali)ali();return;}"
+           "if(bek&&m.event==='hl_atolye_urun_hazir'){var x=bek;bek=null;ali=null;x(p);}});"
+           "function ac(u){if(!f)return;var k=(u&&/^[A-Za-z0-9]+$/.test(u))?u.toUpperCase():'',s=f.getAttribute('data-src')+(k?'&urun='+k:''),o=f.getAttribute('src');"
+           "if(!o){su=k;f.setAttribute('src',s);f.hidden=false;if(b)b.remove();return;}"
+           "if(!k||k===su)return;var bitti=0,z;"
+           "function eski(){if(bitti)return;bitti=1;bek=null;ali=null;clearTimeout(z);"
+           "var d=(typeof window.hl_atolye_tasarim==='boolean')?window.hl_atolye_tasarim:!!window.hl_atolye_logo_var;"
+           "if(d&&!window.confirm(document.documentElement.getAttribute('data-hl-onay')||'OK?'))return;"
+           "window.hl_atolye_logo_var=0;window.hl_atolye_tasarim=false;su=k;f.style.height='';f.style.minHeight='';f.setAttribute('src',s);}"
+           "bek=function(p){if(bitti)return;if(p.hl_sonuc==='tamam'){bitti=1;clearTimeout(z);su=k;}else eski();};"
+           "ali=function(){if(bitti)return;clearTimeout(z);z=setTimeout(eski,6000);};"
+           "try{f.contentWindow.postMessage({type:'hl_site',komut:'urun',urun:k},new URL(o,location.href).origin);}catch(x){}"
+           "z=setTimeout(eski,800);}")
 ARA_AC = ("function ac(u){if(!f||f.getAttribute('src'))return;var s=f.getAttribute('data-src');if(u&&/^[A-Za-z0-9]+$/.test(u))s+='&urun='+encodeURIComponent(u);"
           "f.setAttribute('src',s);f.hidden=false;if(b)b.remove();}")
 ESKI_YENI_AC = ("function ac(u){if(!f)return;var s=f.getAttribute('data-src');if(u&&/^[A-Za-z0-9]+$/.test(u))s+='&urun='+encodeURIComponent(u);"
@@ -88,7 +112,7 @@ def isle(t, L):
     if 'window.hl_atolye_olcum' in t and 'hl_atolye_logo_var=1' not in t:
         # eski dinleyici: yenisiyle değiştir
         t = re.sub(r'<script>/\* ATÖLYE ÖLÇÜM \(09\.12\.2026\).*?</script>\n?', '', t, count=1, flags=re.S)
-    t = t.replace(V3_AC, YENI_AC).replace(V2_AC, YENI_AC).replace(ESKI_YENI_AC, YENI_AC).replace(ARA_AC, YENI_AC).replace(ESKI_AC, YENI_AC).replace(ESKI_TIK, YENI_TIK).replace(ESKI_BAS, YENI_BAS).replace(ESKI_HASH, YENI_HASH)
+    t = t.replace(V4_AC, YENI_AC).replace(V3_AC, YENI_AC).replace(V2_AC, YENI_AC).replace(ESKI_YENI_AC, YENI_AC).replace(ARA_AC, YENI_AC).replace(ESKI_AC, YENI_AC).replace(ESKI_TIK, YENI_TIK).replace(ESKI_BAS, YENI_BAS).replace(ESKI_HASH, YENI_HASH)
     if 'window.hl_atolye_olcum' not in t:
         i = t.find('<div class="hl-uygulama" id="hl-atolye-uygulama">')
         if i >= 0:
