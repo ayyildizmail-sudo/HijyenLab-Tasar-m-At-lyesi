@@ -1643,5 +1643,6 @@
  "{#} adetle hesapla": "Calculează pentru {#} buc.",
  "Baskısız üründe sabit": "Fix la produsele neimprimate",
  "{cartons} koli × {carton} adet = {units} adet (1 palet)": "{cartons} de baxuri × {carton} buc. = {units} buc. (1 palet)",
- "Özel koku için en az {#} adet seçin.": "Pentru un parfum personalizat, alegeți cel puțin {#} bucăți."
+ "Özel koku için en az {#} adet seçin.": "Pentru un parfum personalizat, alegeți cel puțin {#} bucăți.",
+ "Atölye hazırlanıyor…": "Atelierul se pregătește…"
 }

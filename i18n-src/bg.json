@@ -1643,5 +1643,6 @@
  "{#} adetle hesapla": "Изчисли за {#} бр.",
  "Baskısız üründe sabit": "Фиксиран при продукти без печат",
  "{cartons} koli × {carton} adet = {units} adet (1 palet)": "{cartons} кашона × {carton} бр. = {units} бр. (1 палет)",
- "Özel koku için en az {#} adet seçin.": "За индивидуален аромат изберете поне {#} броя."
+ "Özel koku için en az {#} adet seçin.": "За индивидуален аромат изберете поне {#} броя.",
+ "Atölye hazırlanıyor…": "Ателието се подготвя…"
 }

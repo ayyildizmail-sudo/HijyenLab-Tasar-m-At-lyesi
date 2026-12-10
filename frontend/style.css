@@ -133,3 +133,11 @@ header.companyHeader{align-items:flex-start;gap:12px}header .companyIdentity{dis
 .reviewHint { margin: 8px 0 0; padding: 10px 12px; border: 1px solid #f0c36d; border-radius: 8px; background: #fff8e1; color: #5d4037; font-size: .95rem; }
 .reviewHint[hidden] { display: none; }
 .inkAdaptationNotice{margin:12px 0!important;border-color:#f0b429;background:#fffaf0}.inkAdaptationNotice strong{display:block;color:#0b2286;font-size:15px}.inkAdaptationList{list-style:none;padding:0;margin:8px 0}.inkAdaptationList li{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:4px 0}.inkColor{display:inline-flex;align-items:center;gap:6px}.inkSwatch{display:inline-block;width:18px;height:18px;border-radius:4px;border:1px solid #0b228633}.inkColor code{font-size:13px}.inkAdaptationNotice p{margin:6px 0;color:#5f6b76}.inkAdaptationContact{display:inline-block;margin-top:4px;font-weight:bold;color:#1638c4}
+
+/* Açılış kayması (denetim Y4): betikler düzeni kurana kadar ana bölüm yer kaplar ama görünmez; boot-ready.js sınıfı kaldırır.
+   Yedek: betik hiç çalışmazsa 12 sn sonra görünür. Bekleme notu sabit konumludur, yerleşimi itmez. */
+html.hlBoot body>main{visibility:hidden;animation:hlBootReveal 0s linear 12s forwards}
+@keyframes hlBootReveal{to{visibility:visible}}
+@keyframes hlBootNoteHide{to{visibility:hidden}}
+.hlBootNote{display:none}
+html.hlBoot .hlBootNote{display:block;position:fixed;inset:38% 16px auto;margin:0;text-align:center;color:#0b2286;font:600 18px Blinker,Arial,sans-serif;animation:hlBootNoteHide 0s linear 12s forwards}

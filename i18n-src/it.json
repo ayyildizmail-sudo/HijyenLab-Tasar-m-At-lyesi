@@ -1643,5 +1643,6 @@
  "{#} adetle hesapla": "Calcola con {#} pz",
  "Baskısız üründe sabit": "Fisso per i prodotti senza stampa",
  "{cartons} koli × {carton} adet = {units} adet (1 palet)": "{cartons} cartoni × {carton} pz = {units} pz (1 pallet)",
- "Özel koku için en az {#} adet seçin.": "Per una profumazione personalizzata, scegli almeno {#} pezzi."
+ "Özel koku için en az {#} adet seçin.": "Per una profumazione personalizzata, scegli almeno {#} pezzi.",
+ "Atölye hazırlanıyor…": "Preparazione del laboratorio…"
 }

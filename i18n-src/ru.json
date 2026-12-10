@@ -1643,5 +1643,6 @@
  "{#} adetle hesapla": "Рассчитать для {#} шт.",
  "Baskısız üründe sabit": "Фиксирован для продукции без печати",
  "{cartons} koli × {carton} adet = {units} adet (1 palet)": "{cartons} коробок × {carton} шт. = {units} шт. (1 паллет)",
- "Özel koku için en az {#} adet seçin.": "Для индивидуального аромата выберите не менее {#} шт."
+ "Özel koku için en az {#} adet seçin.": "Для индивидуального аромата выберите не менее {#} шт.",
+ "Atölye hazırlanıyor…": "Мастерская загружается…"
 }

@@ -1643,5 +1643,6 @@
  "{#} adetle hesapla": "Υπολογισμός για {#} τεμ.",
  "Baskısız üründe sabit": "Σταθερό στα προϊόντα χωρίς εκτύπωση",
  "{cartons} koli × {carton} adet = {units} adet (1 palet)": "{cartons} κιβώτια × {carton} τεμ. = {units} τεμ. (1 παλέτα)",
- "Özel koku için en az {#} adet seçin.": "Για ειδικό άρωμα επιλέξτε τουλάχιστον {#} τεμάχια."
+ "Özel koku için en az {#} adet seçin.": "Για ειδικό άρωμα επιλέξτε τουλάχιστον {#} τεμάχια.",
+ "Atölye hazırlanıyor…": "Το εργαστήριο προετοιμάζεται…"
 }
