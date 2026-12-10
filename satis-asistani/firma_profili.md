@@ -1,5 +1,5 @@
 ---
-profil_surumu: 2026-12-04c
+profil_surumu: 2026-12-10
 fiyat_paylasilabilir: hayir
 ---
 
@@ -78,7 +78,7 @@ Koli başına ücretlendirilir. Bodrum teslimatlarında kargo ücreti alınmaz.
 - Hedef üretim süresi: grafik onayı ve ön ödemeden sonra yeni klişede yaklaşık 25 gün, tekrar siparişte yaklaşık 20 gün.
   Bu bir hedeftir; kesin teslim tarihi sözü verilmez, tarih soran müşteriye "ekibimiz teyit edecek" denir.
 - Teklifler 15 gün geçerlidir.
-- Müşteri logosunu mail veya WhatsApp ile gönderir; işletmeye özel görseli (mockup) HijyenLab ücretsiz hazırlar. Görsel üretim onayı yerine geçmez; üretim grafik onayından sonra başlar.
+- Müşteri logosunu mail ile gönderir; işletmeye özel görseli (mockup) HijyenLab ücretsiz hazırlar. Görsel üretim onayı yerine geçmez; üretim grafik onayından sonra başlar.
 
 ## Sektöre göre anlatım
 - Restoran / kebapçı / kokoreççi / balıkçı / dönerci: yemek sonrası el temizliği; masada ve müşterinin cebinde
@@ -128,13 +128,16 @@ Teknik terim yerine şu onaylı ifadeler kullanılır:
 - İlgilenen, olumlu cevap veren veya teklif isteyen müşteriye ücretsiz numune teklif edilir: "Kumaşı elinizde görmeniz
   için ücretsiz numune gönderelim, kargo bizden."
 - Numune isteyen müşteriden teslim adresi, yetkili kişi ve ilgilendiği ürünler istenir.
-- İlk soğuk tanıtım mailinde numune teklif edilmez (çağrı logo göndermektir).
+- İlk soğuk tanıtım mailinde numune teklif edilmez. Cevap gelmezse hatırlatma mailinde ücretsiz numune teklif edilir.
 - Numune ücretsizdir, kargosu da HijyenLab'a aittir: "Ücretsiz numune gönderelim, kargo bizden."
 - Gönderim tarihi konusunda söz verilmez; ekip teyit eder.
 
 ## Çağrı
-Her tanıtım mailinin tek çağrısı: "Logonuzu gönderin, işletmenize özel görseli en geç 2 saat içinde ücretsiz hazırlayalım."
-(Toptancı ve ajanslarda: "Bir müşterinizin logosunu gönderin, örnek görseli en geç 2 saat içinde ücretsiz hazırlayalım.")
+Her tanıtım mailinin tek çağrısı, evet/hayır ile cevaplanabilen bir soru: "[İşletme adı] logolu paketin görselini görmek
+ister misiniz? 'Evet' yazmanız yeterli; en geç 2 saat içinde ücretsiz hazırlayıp gönderelim."
+(Toptancı ve ajanslarda: "Bir müşterinizin logosuyla örnek görsel görmek ister misiniz? Logoyu bu maile yanıt olarak
+göndermeniz yeterli; en geç 2 saat içinde ücretsiz hazırlayalım.")
+Otellerde çağrıdan sonra tek cümle: "Bu işe başka bir arkadaşınız bakıyorsa iletmeniz yeterli."
 Logolu görsel söz verildiği gibi en geç 2 saat içinde hazırlanır (iş günü değil, saat). Sitede de aynı söz yazar.
 
 ## Müşteriye ASLA söylenmeyecekler
@@ -153,7 +156,7 @@ Satış · HijyenLab · İKA Kurumsal Tedarik Hizmetleri Ltd. Şti.
 
 ## Üslup
 Samimi ama kurumsal, kısa (tanıtımda 50-90 kelime), "siz" diliyle. Abartılı reklam dili yok.
-Tanıtım maili bizden değil, işletmenin kendi müşterisinin yaşadığı bir andan başlar ("Masada kalan son şey: logonuz.");
+Tanıtım mailinin neden yazıldığı ilk cümlede anlaşılır; mail bizden değil, işletmenin kendi müşterisinin yaşadığı bir andan başlar ("Masada kalan son şey: logonuz.");
 sonra tek cümlelik kanıt (izinli referanslar), sonra işletmenin adıyla kişiselleştirilmiş tek çağrı.
 
 ## Çevre

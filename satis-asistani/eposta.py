@@ -4,6 +4,7 @@
 - Son işlenen UID ve UIDVALIDITY saklanır; ayrıca Message-ID ile tekrar önlenir.
 - Gönderilen mail IMAP "Gönderilmiş" klasörüne de kopyalanır (telefondan bütün yazışma görünür).
 """
+import os
 import email
 import imaplib
 import mimetypes
@@ -339,11 +340,25 @@ def gonder(msg: EmailMessage) -> str | None:
 
 # --- Gönderim öncesi kontroller -----------------------------------------------------
 
+# Resmi tatiller (2429 sayılı Kanun). Sabit günler her yıl geçerli; arife günleri de tam gün sayılır.
+SABIT_TATILLER = {"01-01", "04-23", "05-01", "05-19", "07-15", "08-30", "10-28", "10-29"}
+# Dini bayramlar her yıl kayar. Kaynak: Diyanet takvimi (2027 doğrulandı, 10 Aralık 2026).
+# Yeni yıl açıklanınca buraya ya da .env'de TATIL_GUNLERI=2028-02-25,2028-02-26 şeklinde eklenir.
+DINI_TATILLER = {
+    "2027-03-08", "2027-03-09", "2027-03-10", "2027-03-11",                 # Ramazan Bayramı (arife dahil)
+    "2027-05-15", "2027-05-16", "2027-05-17", "2027-05-18", "2027-05-19",   # Kurban Bayramı (arife dahil)
+}
+
+
+def resmi_tatil_mi(gun) -> bool:
+    ek = {g.strip() for g in os.getenv("TATIL_GUNLERI", "").split(",") if g.strip()}
+    return gun.strftime("%m-%d") in SABIT_TATILLER or gun.isoformat() in DINI_TATILLER | ek
+
+
 def gonderim_penceresinde_mi(an: datetime | None = None) -> bool:
-    """Tanıtım/hatırlatma için: hafta içi 09:30–11:30 ve 14:00–16:30 (Türkiye saati).
-    Resmi tatiller kontrol edilmez."""
+    """Tanıtım/hatırlatma için: hafta içi 09:30–11:30 ve 14:00–16:30 (Türkiye saati), resmi tatiller hariç."""
     an = (an or datetime.now(TR)).astimezone(TR)
-    if an.weekday() >= 5:
+    if an.weekday() >= 5 or resmi_tatil_mi(an.date()):
         return False
     dk = an.hour * 60 + an.minute
     return 570 <= dk <= 690 or 840 <= dk <= 990

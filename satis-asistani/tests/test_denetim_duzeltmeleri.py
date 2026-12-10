@@ -312,8 +312,11 @@ def test_gelen_mail_etiketten_kacamaz():
     assert blok.count("</gelen_mail>") == 1 and blok.endswith("</gelen_mail>")
 
 
-def test_whatsapp_ret_satiri():
-    assert '"ret" yazmanız yeterli' in im.whatsapp_metni({"ad": "X", "tur": "kebapci"})
+def test_whatsapp_tamamen_cikarildi():
+    import panel
+    assert not hasattr(im, "whatsapp_metni") and not hasattr(im, "whatsapp_baglantisi")
+    assert "whatsapp_yazildi" not in panel.TELEFON_DURUM
+    assert "WhatsApp" not in im.telefon_notu({"tur": "kebapci"})
 
 
 # --- Referans grupları (4 Aralık 2026 kararları) --------------------------------------------
@@ -335,3 +338,28 @@ def test_canli_gonderim_yasak_terim_istemez(monkeypatch):
     """HijyenLab üreticidir; üretim ortağı adı yoktur, YASAK_TERIMLER isteğe bağlıdır."""
     monkeypatch.delenv("YASAK_TERIMLER", raising=False)
     assert islemler.canli_gonderim_eksikleri() == []
+
+
+def test_canli_tanitim_cikis_baglantisi_zorunlu(monkeypatch):
+    """Canlı modda CIKIS_URL_KOK (https) yoksa tanıtım maili gönderilmez."""
+    monkeypatch.setattr(yz, "tanitim_maili_yaz", lambda m, **k: yz.TanitimMaili(konu=f"{m['ad']} masası",
+                                                                                   metin="Merhaba, logonuzu gönderin."))
+    with vt.baglanti() as con:
+        vt.musteri_ekle(con, ad="Deniz Restoran", eposta="info@deniz.com", kaynak="elle")
+    islemler.tanitim_taslaklari_olustur(1, ilerleme=lambda s: None)
+    with vt.baglanti() as con:
+        tid = con.execute("SELECT id FROM taslak").fetchone()[0]
+    canli(monkeypatch)
+    monkeypatch.setattr(islemler, "AYAR", dataclasses.replace(islemler.AYAR, cikis_url_kok=""))
+    sonuc = islemler.taslak_gonder(tid, onaylanan_bulgular=None)
+    assert "CIKIS_URL_KOK" in sonuc
+
+
+def test_resmi_tatilde_tanitim_gonderilmez(monkeypatch):
+    from datetime import datetime
+    tr = eposta.TR
+    assert eposta.gonderim_penceresinde_mi(datetime(2027, 3, 3, 10, 0, tzinfo=tr))        # sıradan çarşamba
+    assert not eposta.gonderim_penceresinde_mi(datetime(2027, 3, 10, 10, 0, tzinfo=tr))   # Ramazan Bayramı
+    assert not eposta.gonderim_penceresinde_mi(datetime(2027, 10, 29, 10, 0, tzinfo=tr))  # Cumhuriyet Bayramı
+    monkeypatch.setenv("TATIL_GUNLERI", "2028-02-28")
+    assert not eposta.gonderim_penceresinde_mi(datetime(2028, 2, 28, 10, 0, tzinfo=tr))

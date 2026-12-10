@@ -1,4 +1,4 @@
-"""Faz 2 ekleri: logo eki, WhatsApp/telefon metinleri, mükerrer kayıt, yedek."""
+"""Faz 2 ekleri: logo eki, telefon notu, mükerrer kayıt, yedek."""
 import json
 import zipfile
 from email.message import EmailMessage
@@ -71,19 +71,13 @@ def test_panel_teklif_maildeki_logoyla(monkeypatch, tmp_path):
     assert r.status_code == 302 and "/teklif/" in r.headers["Location"]
 
 
-# --- WhatsApp / telefon ----------------------------------------------------------
+# --- Telefon --------------------------------------------------------------------
 
-def test_whatsapp_metni_guvenli_ve_baglanti():
+def test_telefon_notu_guvenli():
     for tur in list(im.SEKTOR_CUMLESI) + ["bilinmeyen"]:
-        metin = im.whatsapp_metni({"ad": "Lezzet Kebap", "tur": tur})
+        metin = im.telefon_notu({"ad": "Lezzet Kebap", "tur": tur})
         assert gk.denetle(metin, fiyat_paylasilabilir=False) == []
-        assert ("Logonuzu" in metin or "müşterinizin logosunu" in metin) and "pamuk" not in metin.lower()
-    assert im.telefon_numarasi("0532 123 45 67") == "905321234567"
-    assert im.telefon_numarasi("+90 (252) 316 00 00") == "902523160000"
-    assert im.telefon_numarasi("5321234567") == "905321234567"
-    assert im.telefon_numarasi("123") is None
-    assert im.cep_mi("0532 123 45 67") and not im.cep_mi("0252 316 00 00")
-    assert im.whatsapp_baglantisi("0532 123 45 67", "Merhaba dünya").startswith("https://wa.me/905321234567?text=Merhaba%20d")
+        assert "pamuk" not in metin.lower() and "WhatsApp" not in metin
 
 
 def test_telefon_sayfasi_ve_durum():
@@ -96,10 +90,10 @@ def test_telefon_sayfasi_ve_durum():
     with c.session_transaction() as s:
         csrf = s["csrf"]
     sayfa = c.get("/telefon").get_data(as_text=True)
-    assert "Ocakbaşı Usta" in sayfa and "E-postalı" not in sayfa and "wa.me/905321112233" in sayfa
-    c.post(f"/telefon/{mid}", data={"csrf": csrf, "durum": "whatsapp_yazildi"})
+    assert "Ocakbaşı Usta" in sayfa and "E-postalı" not in sayfa and "wa.me" not in sayfa
+    c.post(f"/telefon/{mid}", data={"csrf": csrf, "durum": "arandi"})
     with vt.baglanti() as con:
-        assert con.execute("SELECT durum FROM musteri WHERE id=?", (mid,)).fetchone()[0] == "whatsapp_yazildi"
+        assert con.execute("SELECT durum FROM musteri WHERE id=?", (mid,)).fetchone()[0] == "arandi"
 
 
 # --- Mükerrer kayıt -------------------------------------------------------------
@@ -167,8 +161,6 @@ def test_toptanci_ajans_sektoru_ve_metni():
     assert musteri_bul.sektor_bul({"shop": "wholesale"}) == "toptanci"
     assert musteri_bul.sektor_bul({"office": "advertising_agency"}) == "ajans"
     assert 'office"~"^(advertising_agency)$' in musteri_bul.overpass_sorgusu("Bodrum", ["ajans"])
-    metin = im.whatsapp_metni({"ad": "Ege Otel Malzemeleri", "tur": "toptanci"})
-    assert "müşterinizin logosunu" in metin and gk.denetle(metin) == []
     assert "bayi fiyatı" in im.telefon_notu({"tur": "ajans"})
 
 

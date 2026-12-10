@@ -498,7 +498,7 @@ def rapor(con, gun: int | None = 7) -> dict:
     huni = [
         ("Tanıtım maili gönderildi", say("SELECT COUNT(*) FROM taslak WHERE tur='tanitim' AND durum='gonderildi' "
                                          "AND gonderim>=?", sinir)),
-        ("WhatsApp / telefonla ulaşıldı", say("SELECT COUNT(*) FROM musteri WHERE durum IN ('arandi','whatsapp_yazildi',"
+        ("Telefonla ulaşıldı", say("SELECT COUNT(*) FROM musteri WHERE durum IN ('arandi','whatsapp_yazildi',"
                                                "'ilgileniyor','olumsuz') AND (eposta IS NULL OR eposta='') "
                                                "AND telefon!='' AND son_temas>=?", sinir)),
         ("Cevap geldi", say("SELECT COUNT(DISTINCT kimden) FROM mail WHERE yon='gelen' AND kategori IN "

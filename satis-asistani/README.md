@@ -42,7 +42,7 @@ Teklifi panelden hazırlarsınız; başka bir programa veya yapay zekaya gerek y
 1. **Teklifler → Yeni teklif.** Teklif isteyen bir mail geldiyse onay bekleyenlerdeki "Teklif dosyası" kartında **Bu talepten teklif hazırla** düğmesine basın; firma, e-posta, ürün, adet, şehir ve zemin forma kendiliğinden dolar.
 2. Logoyu yükleyin, ürünü, zemini ve baskı renklerini seçin. Aynı görselde en fazla 3 seçenek ayrı ayrı fiyatlanır (ör. beyaz zemin / lacivert zemin).
 3. **Teklif görselini hazırla.** Gerçek boş paket üzerine logolu mockup ve kalıcı teklif şablonunuzla 1800×3900 JPG (telefon ekranı) üretilir. Rakamları yalnız `teklif_hesapla.py` hesaplar (`fiyatlar.json`): adet minimuma ve koli katına yuvarlanır, klişe zemin dahil renk başına, Bodrum'da kargo yok.
-4. **Mail taslağı oluştur.** Görsel ekli teklif maili onay bekleyenlere düşer. Mail metninde rakam yoktur; rakamlar ekteki görseldedir. Siz okuyup onaylayınca gider. WhatsApp ile göndermek için **Görseli indir**, sonra **WhatsApp / elden gönderdim**.
+4. **Mail taslağı oluştur.** Görsel ekli teklif maili onay bekleyenlere düşer. Mail metninde rakam yoktur; rakamlar ekteki görseldedir. Siz okuyup onaylayınca gider. Elden ya da başka yolla iletmek için **Görseli indir**, sonra **Elden / başka yolla gönderdim**.
 5. **10. gün takibi.** Gönderimden 10 gün sonra müşteriden cevap gelmemişse kibar bir takip maili aynı yazışma zincirinde onay bekleyenlere düşer (Özet → "10 gündür cevapsız tekliflere takip hazırla" veya `python calistir.py otomatik`). Müşteri cevap verirse takip iptal olur; süresi (15 gün) dolan teklife takip yazılmaz.
 6. Sonucu **Kabul edildi / Reddedildi** ile işaretleyin.
 
@@ -52,9 +52,9 @@ Teklif dosyaları `teklifler/` klasöründe durur. Görsel, bilgisayardaki Chrom
 
 ## Rapor
 
-**Rapor** sayfası son 7 gün, 30 gün veya tüm zamanlar için hunisi gösterir: tanıtım gönderildi → WhatsApp/telefonla ulaşıldı → cevap geldi → teklif hazırlandı → gönderildi → kabul. Cevap oranı, teklif→kabul oranı, cevap bekleyen ve kabul edilen teklif tutarı ve sektöre göre tablo da burada. Hangi sektörün daha çok cevap verdiğine bakıp müşteri bulmayı ona göre yönlendirin.
+**Rapor** sayfası son 7 gün, 30 gün veya tüm zamanlar için hunisi gösterir: tanıtım gönderildi → telefonla ulaşıldı → cevap geldi → teklif hazırlandı → gönderildi → kabul. Cevap oranı, teklif→kabul oranı, cevap bekleyen ve kabul edilen teklif tutarı ve sektöre göre tablo da burada. Hangi sektörün daha çok cevap verdiğine bakıp müşteri bulmayı ona göre yönlendirin.
 
-Müşteri bulmada **Toptancı** ve **Reklam/promosyon ajansı** da seçilebilir. Bunlara giden tanıtım ve WhatsApp metni ürünü kendi müşterilerine sunabilecekleri şekilde anlatır ("bir müşterinizin logosunu gönderin").
+Müşteri bulmada **Toptancı** ve **Reklam/promosyon ajansı** da seçilebilir. Bunlara giden tanıtım maili ürünü kendi müşterilerine sunabilecekleri şekilde anlatır ("bir müşterinizin logosunu gönderin").
 
 ## Mükerrer kayıt ve yedek
 
@@ -106,7 +106,7 @@ Tarayıcıda **http://127.0.0.1:5000** adresini açın ve panel şifrenizle giri
 2. **Müşteri bul:** Bir ilçe yazın, örneğin Bodrum, Marmaris veya Fethiye. Bulunan işletmeler öncelik puanına göre sıralanır. Puanı sektör, Bodrum'da olması, zincir olması ve e-postası bulunması belirler.
 3. **Tanıtım taslakları → Taslak yaz:** Önce 5–10 işletmeyle başlayın.
 4. **Onay bekleyenler:** Taslakları okuyun, gerekirse düzeltin, gönderin.
-5. **Telefon / WhatsApp:** E-postası olmayan işletmeler (çoğu kebapçı ve fast food böyledir) sektörüne göre hazır WhatsApp mesajı ve telefon konuşma notuyla listelenir. "WhatsApp'ta aç" mesajı hazır açar, göndermeyi siz yaparsınız; sonra Arandı / WhatsApp yazıldı / İlgileniyor olarak işaretlersiniz. Aynı liste CSV olarak da indirilir.
+5. **Telefon listesi:** E-postası olmayan işletmeler (çoğu kebapçı ve fast food böyledir) sektörüne göre telefon konuşma notuyla listelenir. Aradıktan sonra Arandı / İlgileniyor / İlgilenmiyor olarak işaretlersiniz. WhatsApp kullanılmaz. Aynı liste CSV olarak da indirilir.
 
 Deneme modunda birkaç gün kullanıp taslakları beğendiğinizde `.env` içinde `DENEME_MODU=0` yapın.
 

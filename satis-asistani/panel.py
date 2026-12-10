@@ -332,7 +332,7 @@ def telefon_listesi():
     return send_file(veri, as_attachment=True, download_name="telefon_listesi.csv", mimetype="text/csv")
 
 
-TELEFON_DURUM = {"aranacak": "Aranacak", "arandi": "Arandı", "whatsapp_yazildi": "WhatsApp yazıldı",
+TELEFON_DURUM = {"aranacak": "Aranacak", "arandi": "Arandı",
                  "ilgileniyor": "İlgileniyor", "olumsuz": "İlgilenmiyor",
                  "listeden_cikti": "Ret dedi (bir daha yazılmaz)"}
 
@@ -350,11 +350,7 @@ def telefon():
             liste = con.execute(sql + " AND durum=? ORDER BY puan DESC, ad LIMIT 300", (durum,)).fetchall()
         else:
             liste = con.execute(sql + " ORDER BY (durum='yeni') DESC, puan DESC, ad LIMIT 300").fetchall()
-    satirlar = []
-    for m in liste:
-        metin = im.whatsapp_metni(dict(m))
-        satirlar.append({"m": m, "metin": metin, "wa": im.whatsapp_baglantisi(m["telefon"], metin),
-                         "cep": im.cep_mi(m["telefon"]), "not_": im.telefon_notu(dict(m))})
+    satirlar = [{"m": m, "not_": im.telefon_notu(dict(m))} for m in liste]
     return render_template("telefon.html", satirlar=satirlar, durum=durum, durumlar=TELEFON_DURUM,
                            turler=musteri_bul.TURLER)
 
@@ -561,7 +557,7 @@ def teklif_islem(tid, islem):
         if islem in ("kabul", "ret", "gonderildi"):
             islemler.teklif_durumu(tid, islem)
             flash({"kabul": "Teklif kabul edildi olarak işaretlendi.", "ret": "Teklif reddedildi olarak işaretlendi.",
-                   "gonderildi": "WhatsApp/elden gönderildi olarak işaretlendi; 10. gün takibi bu tarihten sayılır."}[islem])
+                   "gonderildi": "Başka yolla gönderildi olarak işaretlendi; 10. gün takibi bu tarihten sayılır."}[islem])
         else:
             abort(404)
     except tg.TeklifHatasi as h:

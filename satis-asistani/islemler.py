@@ -440,11 +440,14 @@ def taslak_gonder(taslak_id: int, konu: str | None = None, metin: str | None = N
                     + "; ".join(f"{b['aciklama']} ({b['parca']})" for b in gorulmeyen))
 
         if tanitim:
+            if not AYAR.deneme_modu and not AYAR.cikis_url_kok.startswith("https://"):
+                return ("Tanıtım maili gönderilmedi: tek tık listeden çıkma bağlantısı için .env'de "
+                        "CIKIS_URL_KOK (https://panel.hijyenlab.com/cik) yazılmalı.")
             if vt.kara_listede_mi(con, t["kime"]):
                 con.execute("UPDATE taslak SET durum='reddedildi', hata='kara listede' WHERE id=?", (taslak_id,))
                 return "Bu adres listeden çıkmış, gönderilmedi."
             if AYAR.gonderim_penceresi and not eposta.gonderim_penceresinde_mi():
-                return "Tanıtım mailleri yalnız hafta içi 09:30–11:30 ve 14:00–16:30 arasında gönderilir."
+                return "Tanıtım mailleri yalnız hafta içi 09:30–11:30 ve 14:00–16:30 arasında, resmi tatiller dışında gönderilir."
             if vt.bugun_giden_tanitim_sayisi(con) >= AYAR.gunluk_tanitim_limiti:
                 return f"Günlük tanıtım limiti ({AYAR.gunluk_tanitim_limiti}) doldu. Yarın tekrar deneyin."
             if vt.alan_adina_bugun_giden(con, t["kime"]) >= AYAR.alan_adi_gunluk_limit:
@@ -627,7 +630,7 @@ def teklif_taslagi_olustur(teklif_id: int) -> int:
         if not t:
             raise tg.TeklifHatasi("Teklif bulunamadı.")
         if not t["eposta"]:
-            raise tg.TeklifHatasi("Bu teklifte e-posta adresi yok; görseli indirip WhatsApp ile gönderebilirsiniz.")
+            raise tg.TeklifHatasi("Bu teklifte e-posta adresi yok; görseli indirip elden ya da başka yolla iletebilirsiniz.")
         if t["durum"] not in ("hazirlandi",):
             raise tg.TeklifHatasi("Bu teklifin maili zaten hazırlanmış veya gönderilmiş.")
         if vt.kara_listede_mi(con, t["eposta"]):
@@ -644,10 +647,11 @@ def teklif_takip_metni(t) -> tuple[str, str]:
     hitap = f"Merhaba {t['kisi']}," if t["kisi"] else "Merhaba,"
     gonderim = _tr_tarih((t["gonderim"] or t["tarih"])[:10])
     metin = (f"{hitap}\n\n"
-             f"{gonderim} tarihinde gönderdiğimiz {t['teklif_no']} numaralı teklifi inceleme fırsatınız oldu mu? "
-             f"Teklifimiz {_tr_tarih(t['gecerlilik'])} tarihine kadar geçerli.\n\n"
-             "Belki farklı bir zemin rengi ya da başka bir ölçü aklınızdadır; yazmanız yeterli, görseli ve teklifi "
-             "buna göre yeniden hazırlarız. Kumaşı denemek isterseniz numune de ücretsiz, kargo bizden.\n\n"
+             f"{gonderim} tarihinde gönderdiğimiz {t['teklif_no']} numaralı teklif için bir öneri: aynı logoyla, "
+             "farklı bir zemin rengiyle ikinci bir görsel hazırlayıp göndermemizi ister misiniz? İki seçeneği yan yana "
+             "görmek karar vermeyi kolaylaştırır; \"Evet\" yazmanız yeterli.\n\n"
+             f"Teklifimiz {_tr_tarih(t['gecerlilik'])} tarihine kadar geçerli. Kumaşı elinizde görmek isterseniz "
+             "numune de ücretsiz, kargo bizden.\n\n"
              + IMZA)
     return "Ynt: " + teklif_konusu(t), metin
 
@@ -682,7 +686,7 @@ def teklif_durumu(teklif_id: int, durum: str) -> None:
     if durum not in ("kabul", "ret", "gonderildi", "cevap_geldi"):
         raise ValueError(durum)
     with vt.baglanti() as con:
-        if durum == "gonderildi":   # WhatsApp / elden gönderildi: takip bu andan sayılır
+        if durum == "gonderildi":   # elden / başka yolla gönderildi: takip bu andan sayılır
             con.execute("UPDATE teklif SET durum='gonderildi', gonderim=COALESCE(gonderim, ?) WHERE id=? "
                         "AND durum IN ('hazirlandi','taslakta')", (vt.simdi(), teklif_id))
             con.execute("UPDATE taslak SET durum='reddedildi', hata='teklif başka yoldan gönderildi' "

@@ -7,7 +7,7 @@ Kişisel adres tahmini yapılmaz; görsel/JS içinde gizlenmiş adresler çözü
 Nazik tarama: tanımlı User-Agent, istekler arası bekleme (varsayılan 2 sn), robots.txt'ye uyum,
 yalnız ana sayfa ve iletişim sayfaları.
 
-E-postası bulunamayan işletmeler de (telefonuyla) kaydedilir; bunlara telefon/WhatsApp ile
+E-postası bulunamayan işletmeler de (telefonuyla) kaydedilir; bunlara telefonla
 elle ulaşılır. Kebapçı ve fast food dükkânlarının çoğunun maili yoktur.
 """
 import csv
@@ -253,7 +253,7 @@ def csv_ice_aktar(dosya: str, mevcut_musteri: bool = False) -> int:
 
 
 def telefon_listesi_csv(dosya: str) -> int:
-    """E-postası olmayan ama telefonu olan işletmeleri telefon/WhatsApp için CSV'ye yazar."""
+    """E-postası olmayan ama telefonu olan işletmeleri arama listesi olarak CSV'ye yazar."""
     with vt.baglanti() as con:
         satirlar = con.execute(
             "SELECT ad, tur, ilce, telefon, web FROM musteri WHERE (eposta IS NULL OR eposta='') "
@@ -262,9 +262,8 @@ def telefon_listesi_csv(dosya: str) -> int:
     import iletisim_metinleri as im
     with open(dosya, "w", newline="", encoding="utf-8-sig") as f:
         w = csv.writer(f)
-        w.writerow(["ad", "tur", "ilce", "telefon", "web", "whatsapp_metni", "whatsapp_baglantisi"])
+        w.writerow(["ad", "tur", "ilce", "telefon", "web", "konusma_notu"])
         for s in satirlar:
-            metin = im.whatsapp_metni(dict(s))
-            w.writerow((s["ad"], TURLER.get(s["tur"], s["tur"]), s["ilce"], s["telefon"], s["web"], metin,
-                        im.whatsapp_baglantisi(s["telefon"], metin) or ""))
+            w.writerow((s["ad"], TURLER.get(s["tur"], s["tur"]), s["ilce"], s["telefon"], s["web"],
+                        im.telefon_notu(dict(s))))
     return len(satirlar)

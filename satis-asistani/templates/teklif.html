@@ -4,7 +4,7 @@
 <div class="izgara" style="grid-template-columns:minmax(260px,360px) 1fr">
   <div class="kart">
     <a href="{{ url_for('teklif_gorsel', tid=t.id) }}" target="_blank"><img src="{{ url_for('teklif_gorsel', tid=t.id) }}" alt="Teklif görseli" style="width:100%;border-radius:8px;border:1px solid #e4e7ec"></a>
-    <p><a class="dugme" href="{{ url_for('teklif_gorsel', tid=t.id, indir=1) }}">Görseli indir (WhatsApp için)</a></p>
+    <p><a class="dugme" href="{{ url_for('teklif_gorsel', tid=t.id, indir=1) }}">Görseli indir</a></p>
   </div>
   <div>
     <div class="kart">
@@ -26,7 +26,7 @@
       <form method="post" action="{{ url_for('teklif_islem', tid=t.id, islem='mail') }}" style="display:inline">
         <input type="hidden" name="csrf" value="{{ csrf }}"><button {% if not t.eposta %}disabled{% endif %}>Mail taslağı oluştur (görsel ekli)</button></form>
       <form method="post" action="{{ url_for('teklif_islem', tid=t.id, islem='gonderildi') }}" style="display:inline">
-        <input type="hidden" name="csrf" value="{{ csrf }}"><button class="ikincil">WhatsApp / elden gönderdim</button></form>
+        <input type="hidden" name="csrf" value="{{ csrf }}"><button class="ikincil">Elden / başka yolla gönderdim</button></form>
       <p class="soluk">Mail, onay bekleyenler sayfasına düşer; siz okuyup onaylayınca gider. Gönderimden {{ takip_gun }} gün sonra cevap yoksa takip taslağı hazırlanır.</p>
       {% elif t.durum == 'taslakta' %}
       <p>Mail taslağı <a href="{{ url_for('taslaklar') }}">onay bekleyenler</a> sayfasında.</p>
