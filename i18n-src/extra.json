@@ -1343,5 +1343,29 @@
   "Η ποσότητα είναι κάτω από 1 παλέτα (36 κιβώτια). Μπορείτε να τη συνδυάσετε με άλλα προϊόντα στην ίδια παλέτα ή να αυξήσετε τον αριθμό των κιβωτίων.",
   "Това количество е под 1 палет (36 кашона). Можете да го комбинирате с други продукти на същия палет или да увеличите броя на кашоните.",
   "Questa quantità è inferiore a 1 pallet (36 cartoni). Può combinarla con altri prodotti sullo stesso pallet o aumentare il numero di cartoni."
+ ],
+ "↷ Yinele": [
+  "↷ Redo",
+  "↷ Wiederholen",
+  "↷ Rétablir",
+  "↷ Rehacer",
+  "↷ Повторить",
+  "↷ Refaceți",
+  "↷ إعادة",
+  "↷ Επανάληψη",
+  "↷ Повтори",
+  "↷ Ripeti"
+ ],
+ "Düzenleme yinelendi.": [
+  "The edit has been redone.",
+  "Die Bearbeitung wurde wiederhergestellt.",
+  "La modification a été rétablie.",
+  "Se ha rehecho la edición.",
+  "Изменение повторено.",
+  "Modificarea a fost refăcută.",
+  "تمت إعادة التعديل.",
+  "Η επεξεργασία επαναλήφθηκε.",
+  "Редакцията е повторена.",
+  "La modifica è stata ripristinata."
  ]
 }

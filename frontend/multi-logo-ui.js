@@ -80,7 +80,11 @@ const oldClearRear=clearRearContent;clearRearContent=function(){reset('rear');re
 const oldReset=resetDesign;resetDesign=function(){const saved={front:list('front'),rear:list('rear'),rearPrimary:rearContent.sponsorHash};reset('front');reset('rear');const result=oldReset();if(history.length)history[history.length-1].multiLogoHistory=saved;return result;};$('reset').onclick=resetDesign;
 for(const [id,side] of [['remove','front'],['removeRearSponsor','rear']]){const old=$(id).onclick;$(id).onclick=function(...args){const result=old.apply(this,args);changed(side);return result;};}
 // History retains immutable source references, not mutable live array aliases.
-const oldRemember=remember;remember=function(){state.multiLogoHistory={front:list('front'),rear:list('rear'),rearPrimary:rearContent.sponsorHash};return oldRemember();};
-const oldUndo=$('undo').onclick;$('undo').onclick=async function(...args){if(!history.length)return;const target=history[history.length-1],saved=target.multiLogoHistory;reset('front');reset('rear');const result=await oldUndo.apply(this,args);if(state===target&&saved){model.restore('front',saved.front);if(saved.rearPrimary===rearContent.sponsorHash)model.restore('rear',saved.rear);changed('front');}sync();return result;};
+function markMultiLogoHistory(){state.multiLogoHistory={front:list('front'),rear:list('rear'),rearPrimary:rearContent.sponsorHash};}
+const oldRemember=remember;remember=function(){markMultiLogoHistory();return oldRemember();};
+if(typeof snapshotState==='function'){const oldSnapshot=snapshotState;snapshotState=function(){markMultiLogoHistory();return oldSnapshot();};}
+// Geri al ve Yinele aynı sarmalayıcıyı kullanır; ek logoların o anki listesi sıfırlamadan önce alınır ki yinelenebilsin.
+function wrapHistoryButton(id,stack){const old=$(id).onclick;$(id).onclick=async function(event){const list=stack();if(!list.length)return;const target=list[list.length-1],saved=target.multiLogoHistory,current=typeof snapshotState==='function'?snapshotState():(markMultiLogoHistory(),{...state});reset('front');reset('rear');const result=await old.call(this,event,current);if(state===target&&saved){model.restore('front',saved.front);if(saved.rearPrimary===rearContent.sponsorHash)model.restore('rear',saved.rear);changed('front');}sync();return result;};}
+wrapHistoryButton('undo',()=>history);if($('redo'))wrapHistoryButton('redo',()=>future);
 sync();
 })(globalThis);

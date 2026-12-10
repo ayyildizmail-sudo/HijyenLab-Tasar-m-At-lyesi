@@ -1647,5 +1647,7 @@
  "Atölye hazırlanıyor…": "Préparation de l’atelier…",
  "İndirme başlatıldı. Baskıya hazır dosya değildir.": "Téléchargement lancé. Ce fichier n’est pas prêt pour l’impression.",
  "İndirme başlatıldı. Başlamazsa aşağıdaki görseli açıp kaydedin.": "Téléchargement lancé. S’il ne démarre pas, ouvrez l’image ci-dessous et enregistrez-la.",
- "Bu miktar 1 paletin (36 koli) altında. Farklı ürünlerle aynı palette birleştirebilir ya da koli sayısını artırabilirsiniz.": "Cette quantité est inférieure à 1 palette (36 cartons). Vous pouvez la combiner avec d’autres produits sur la même palette ou augmenter le nombre de cartons."
+ "Bu miktar 1 paletin (36 koli) altında. Farklı ürünlerle aynı palette birleştirebilir ya da koli sayısını artırabilirsiniz.": "Cette quantité est inférieure à 1 palette (36 cartons). Vous pouvez la combiner avec d’autres produits sur la même palette ou augmenter le nombre de cartons.",
+ "↷ Yinele": "↷ Rétablir",
+ "Düzenleme yinelendi.": "La modification a été rétablie."
 }

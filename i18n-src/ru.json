@@ -1647,5 +1647,7 @@
  "Atölye hazırlanıyor…": "Мастерская загружается…",
  "İndirme başlatıldı. Baskıya hazır dosya değildir.": "Загрузка началась. Это не файл, готовый к печати.",
  "İndirme başlatıldı. Başlamazsa aşağıdaki görseli açıp kaydedin.": "Загрузка началась. Если она не началась, откройте изображение ниже и сохраните его.",
- "Bu miktar 1 paletin (36 koli) altında. Farklı ürünlerle aynı palette birleştirebilir ya da koli sayısını artırabilirsiniz.": "Это меньше 1 паллеты (36 коробок). Можно объединить заказ с другими товарами на одной паллете или увеличить количество коробок."
+ "Bu miktar 1 paletin (36 koli) altında. Farklı ürünlerle aynı palette birleştirebilir ya da koli sayısını artırabilirsiniz.": "Это меньше 1 паллеты (36 коробок). Можно объединить заказ с другими товарами на одной паллете или увеличить количество коробок.",
+ "↷ Yinele": "↷ Повторить",
+ "Düzenleme yinelendi.": "Изменение повторено."
 }

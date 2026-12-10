@@ -1647,5 +1647,7 @@
  "Atölye hazırlanıyor…": "Preparing the workshop…",
  "İndirme başlatıldı. Baskıya hazır dosya değildir.": "Download started. This is not a print-ready file.",
  "İndirme başlatıldı. Başlamazsa aşağıdaki görseli açıp kaydedin.": "Download started. If it does not start, open the image below and save it.",
- "Bu miktar 1 paletin (36 koli) altında. Farklı ürünlerle aynı palette birleştirebilir ya da koli sayısını artırabilirsiniz.": "This is below 1 pallet (36 cartons). You can combine it with other products on the same pallet or increase the number of cartons."
+ "Bu miktar 1 paletin (36 koli) altında. Farklı ürünlerle aynı palette birleştirebilir ya da koli sayısını artırabilirsiniz.": "This is below 1 pallet (36 cartons). You can combine it with other products on the same pallet or increase the number of cartons.",
+ "↷ Yinele": "↷ Redo",
+ "Düzenleme yinelendi.": "The edit has been redone."
 }
