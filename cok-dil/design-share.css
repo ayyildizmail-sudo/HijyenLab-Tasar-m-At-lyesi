@@ -1,0 +1,11 @@
+/* Tasarımı indir / ekibime gönder. Boş açılışta ve baskısız modda gizlidir. */
+.designShare{margin:14px 0 6px;padding:14px 16px;border:1px solid #dee5f9;border-radius:14px;background:#fff}
+.designShare h2{margin:0 0 10px;font-size:16px;font-weight:700;color:var(--navy,#0b2286)}
+.designShare .shareRow,.designShare .shareMenu{display:flex;flex-wrap:wrap;gap:8px}
+.designShare .shareMenu{margin-top:10px}
+.designShare button{min-height:44px;padding:8px 14px;font-weight:700}
+.designShare .hint{margin:8px 0 0}
+.designShare .shareMenu[hidden]{display:none}
+.quoteShare{border:0;padding:0;background:none;margin:10px 0 0}
+.welcomeEmpty #designShare,.unprintedMode #designShare{display:none}
+@media(max-width:650px){.designShare .shareRow>button{flex:1 1 calc(50% - 8px)}.designShare .shareRow>button.primary,.designShare .shareMenu>button{flex:1 1 100%}}

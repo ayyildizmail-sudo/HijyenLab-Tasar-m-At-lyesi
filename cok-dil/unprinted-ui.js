@@ -35,7 +35,7 @@ async function setPrintMode(mode){
  if(typeof isDeclaredQuote==='function'&&isDeclaredQuote())clearDeclaration();
  if(mode==='unprinted')printedModeMemory={state:{...state},history:[...history],logoImg,photoImg,lastUploadedFile,productId:globalThis.selectedProductId};
  cancelCurrentProcessing('print-mode-change');rearPreviewGeneration++;hideRearPreview();hideFragrance();resetRegionEditor();
- globalThis.selectedPrintMode=mode;resetFragrance();latest=null;approvedDesignFingerprint=null;history=[];
+ globalThis.selectedPrintMode=mode;resetFragrance();latest=null;approvedDesignFingerprint=null;history=[];if(typeof future!=='undefined')future=[];if(typeof syncRedoButton==='function')syncRedoButton();
  if(mode==='unprinted'){state={...initial,requestedQuantity:productRules().unitsPerBox,productAssetPending:state.productAssetPending,productAssetFailure:state.productAssetFailure};logoImg=null;photoImg=null;lastUploadedFile=null;}
  else if(printedModeMemory){const saved=printedModeMemory,pending=state.productAssetPending,failure=state.productAssetFailure;state={...saved.state,productAssetPending:pending,productAssetFailure:failure};history=saved.history;logoImg=saved.logoImg;photoImg=saved.photoImg;lastUploadedFile=saved.lastUploadedFile;state.designProcessing=false;state.extractionApprovalRequired=!!(state.logo||state.photoLayout);state.productReviewRequired=saved.productId!==globalThis.selectedProductId&&!!(state.logo||state.photoLayout);if(state.processingResult)restoreProcessingResult(state.processingResult);state.extractionApprovalRequired=!!(state.logo||state.photoLayout);printedModeMemory=null;}
  else{state={...initial};logoImg=null;photoImg=null;}
