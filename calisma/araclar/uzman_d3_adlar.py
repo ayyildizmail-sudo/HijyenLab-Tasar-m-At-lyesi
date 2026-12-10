@@ -240,8 +240,27 @@ def nonwoven(s):
     return re.sub(r'\s*\(nonwoven\)', '', s)
 
 
-KURAL = {'en': [en], 'de': [de], 'fr': [fr], 'es': [es], 'it': [it], 'ru': [ru], 'ro': [ro], 'el': [el], 'ar': [ar]}
-NONWOVEN = ('es', 'ru', 'ar')
+# FR kısa ad (kullanıcı kararı 10.12): başlıklarda (h1-h3, title) ve ürün adında ("… BM41") tam ad kalır;
+# düğme ve gövde metinde "réchauffeur de serviettes".
+FR_TAM = re.compile(r'<(h[1-3]|title)\b[^>]*>[\s\S]*?</\1>')
+
+
+def fr_kisa(t):
+    def kisalt(x):
+        return re.sub(r'([Rr]échauffeur de serviettes) chaudes(?! BM41)', r'\1', x)
+    out, i = [], 0
+    for m in FR_TAM.finditer(t):
+        out.append(kisalt(t[i:m.start()]))
+        out.append(m.group(0))
+        i = m.end()
+    out.append(kisalt(t[i:]))
+    return ''.join(out)
+
+
+KURAL = {'en': [en], 'de': [de], 'fr': [fr], 'es': [es], 'it': [it], 'ru': [ru], 'ro': [ro], 'el': [el], 'ar': [ar],
+         'tr': [], 'bg': []}
+# "(nonwoven)": kullanıcı kararı 10.12 — TR, RO, EL, BG'de de kalkar (terim yazısı hariç)
+NONWOVEN = ('es', 'ru', 'ar', 'tr', 'ro', 'el', 'bg')
 # "(nonwoven)" yalnız terimi anlatan yazıda kalır (blog 14: nonwoven, spunlace, g/m²)
 TERIM_YAZISI = re.compile(r'/14-|spunlace|spanleys')
 DILLER = 'tr en de fr es ru ro ar el bg it'.split()
@@ -253,6 +272,8 @@ def isle(t, L, blog=False):
         fns.append(nonwoven)
     for fn in fns:
         t = metin(t, fn)
+    if L == 'fr':
+        t = fr_kisa(t)
     return t
 
 
@@ -292,7 +313,7 @@ def uygula(T, yaz, ekler):
         L = dil_yol(f, T)
         if L == 'tr' and os.path.dirname(f) == T:
             # kökteki TR bölüm dosyaları + başlık kodu/şema: içlerinde çok dilli sözlükler (SD, ürün listeleri) var
-            _isle(f, yaz, isle_hepsi)
+            _isle(f, yaz, lambda t: metin(isle_hepsi(t), nonwoven))
         elif L in KURAL:
             blog = bool(TERIM_YAZISI.search(f))
             _isle(f, yaz, lambda t, L=L, blog=blog: isle(t, L, blog))
@@ -321,4 +342,7 @@ def uygula(T, yaz, ekler):
             if L in KURAL:
                 blog = bool(TERIM_YAZISI.search(f))
                 # önizleme kabuğu başka dilin sayfasından alınabiliyor (IT sayfalarında EN <title>): tüm kurallar
-                _isle(f, yaz, lambda t, L=L, blog=blog: isle_hepsi(isle(t, L, blog)))
+                if KURAL[L]:
+                    _isle(f, yaz, lambda t, L=L, blog=blog: isle_hepsi(isle(t, L, blog)))
+                else:
+                    _isle(f, yaz, lambda t, L=L, blog=blog: isle(t, L, blog))
