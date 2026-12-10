@@ -16,7 +16,7 @@ test('payload is an allowlist: hl_dil always; hl_urun only for known products; P
   assert.deepEqual(ev.payload('hl_atolye_teklif', { hl_adim: 'talep', contact: 'x' }, 'zz'), { type: 'hl_atolye', event: 'hl_atolye_teklif', params: { hl_dil: 'tr', hl_adim: 'talep' } });
   assert.deepEqual(ev.payload('hl_atolye_teklif', { hl_adim: '05001234567' }, 'en').params, { hl_dil: 'en' });
   assert.equal(ev.payload('page_view', {}, 'tr'), null);
-  assert.deepEqual([...ev.EVENTS], ['hl_atolye_logo', 'hl_atolye_urun', 'hl_atolye_teklif']);
+  assert.deepEqual([...ev.EVENTS], ['hl_atolye_logo', 'hl_atolye_urun', 'hl_atolye_teklif', 'hl_atolye_paylas']);
 });
 function win({ framed = true, referrer = 'https://www.hijyenlab.com/de/', ancestors, lang = 'de' } = {}) {
   const sent = [], w = { document: { referrer }, location: { ancestorOrigins: ancestors }, HLI18n: { lang } };

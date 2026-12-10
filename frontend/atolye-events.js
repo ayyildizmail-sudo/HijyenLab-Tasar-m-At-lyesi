@@ -15,10 +15,13 @@
   'use strict';
   const TYPE = 'hl_atolye';
   const ORIGINS = Object.freeze(['https://www.hijyenlab.com', 'https://hijyenlab.com']);
-  const EVENTS = Object.freeze(['hl_atolye_logo', 'hl_atolye_urun', 'hl_atolye_teklif']);
+  const EVENTS = Object.freeze(['hl_atolye_logo', 'hl_atolye_urun', 'hl_atolye_teklif', 'hl_atolye_paylas']);
   const LANGS = Object.freeze(['tr', 'en', 'de', 'fr', 'es', 'ru', 'ro', 'ar', 'el', 'bg', 'it']);
   const PRODUCTS = Object.freeze(['BM12', 'BM11', 'BM13', 'BM15', 'BM545', 'BM21', 'OSHIBORI']);
   const STEPS = Object.freeze(['teklif_gorseli', 'talep']);
+  // İndirme/paylaşma ölçümü: yöntem ve içerik (tasarım görseli ya da teklif görseli). Görselin kendisi hiçbir zaman gönderilmez.
+  const SHARE_METHODS = Object.freeze(['png', 'pdf', 'sistem', 'whatsapp', 'eposta', 'baglanti']);
+  const SHARE_CONTENT = Object.freeze(['tasarim', 'teklif']);
   function originOf(value) { try { return new URL(String(value)).origin; } catch { return null; } }
   // Doğrudan üst çerçevenin origin'i: önce ancestorOrigins[0] (Chromium/Safari), yoksa document.referrer.
   function targetOrigin(referrer, ancestorOrigins) {
@@ -36,6 +39,11 @@
       out.hl_urun = id;
     }
     if (event === 'hl_atolye_teklif' && params && STEPS.includes(params.hl_adim)) out.hl_adim = params.hl_adim;
+    if (event === 'hl_atolye_paylas') {
+      if (!params || !SHARE_METHODS.includes(params.hl_yontem)) return null;
+      out.hl_yontem = params.hl_yontem;
+      out.hl_icerik = SHARE_CONTENT.includes(params.hl_icerik) ? params.hl_icerik : 'tasarim';
+    }
     return { type: TYPE, event, params: out };
   }
   const PREVIEW_ORIGIN = 'https://ayyildizmail-sudo.github.io';
@@ -120,7 +128,7 @@
     win.addEventListener('message', onMessage);
     return onMessage;
   }
-  const api = { TYPE, ORIGINS, EVENTS, PRODUCTS, PREVIEW_ORIGIN, HEIGHT_STEP, HEIGHT_INTERVAL, targetOrigin, parentOrigin, payload, commandOrigins, siteCommand, heightMessage, heightReporter, designMessage, designWatcher, listen, create };
+  const api = { TYPE, ORIGINS, EVENTS, SHARE_METHODS, SHARE_CONTENT, PRODUCTS, PREVIEW_ORIGIN, HEIGHT_STEP, HEIGHT_INTERVAL, targetOrigin, parentOrigin, payload, commandOrigins, siteCommand, heightMessage, heightReporter, designMessage, designWatcher, listen, create };
   if (typeof module !== 'undefined' && module.exports) { module.exports = api; return; }
   const events = create(root);
   root.HijyenLabAtolyeEvents = Object.freeze({ ...api, send: events.send });
