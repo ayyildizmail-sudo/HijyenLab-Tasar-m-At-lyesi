@@ -140,7 +140,7 @@
     function defaultGroup(id) {
       if (id === 'logoDesignPanel') return get('logoDesignInputGroup') || get(id);
       if (id === 'textDesignPanel') return get('textDesignInputGroup') || get(id);
-      if (id === 'pricing') return get('leadFields') || get(id);
+      if (id === 'pricing') return doc.querySelector('#pricing > article') || get(id);
       if (id === 'summary') return doc.querySelector('#summary > article') || get(id);
       if (id === 'design') {
         const openEditor = [...doc.querySelectorAll('#design .editPanel[open]')].find(visible);
