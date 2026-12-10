@@ -1619,5 +1619,16 @@
  "Bu fotoğraftan ambalaj tasarımı hazırlanamadı.": "No se pudo preparar un diseño de envase a partir de esta foto.",
  "Görsel yüklemeden fiyat alabilir ya da WhatsApp’tan bize yazabilirsiniz.": "Puede solicitar un presupuesto sin imagen o escribirnos por WhatsApp.",
  "WhatsApp’tan yazın": "Escríbanos por WhatsApp",
- "Merhaba, fotoğrafımdan ambalaj tasarımı hazırlanamadı. Yardım almak istiyorum.": "Hola, no se pudo preparar un diseño de envase a partir de mi foto. Me gustaría recibir ayuda."
+ "Merhaba, fotoğrafımdan ambalaj tasarımı hazırlanamadı. Yardım almak istiyorum.": "Hola, no se pudo preparar un diseño de envase a partir de mi foto. Me gustaría recibir ayuda.",
+ "Özel koku için en az 1 palet ({cartons} koli = {units} adet) gerekir. Koku adını yazın; koli sayısını teklif isteğinizde seçersiniz.": "Una fragancia personalizada requiere al menos 1 palé ({cartons} cajas = {units} uds.). Escriba el nombre de la fragancia; el número de cajas lo elegirá en su solicitud de presupuesto.",
+ "Özel koku için en az {pallets} palet ({cartons} koli = {units} adet) gerekir. Koku adını yazın; koli sayısını teklif isteğinizde seçersiniz.": "Una fragancia personalizada requiere al menos {pallets} palés ({cartons} cajas = {units} uds.). Escriba el nombre de la fragancia; el número de cajas lo elegirá en su solicitud de presupuesto.",
+ "Koli sayısını {cartons} yap (1 palet)": "Fijar en {cartons} cajas (1 palé)",
+ "Koli sayısını {cartons} yap ({pallets} palet)": "Fijar en {cartons} cajas ({pallets} palés)",
+ "Özel koku için en az {cartons} koli (1 palet) seçin.": "Para una fragancia personalizada, elija al menos {cartons} cajas (1 palé).",
+ "Özel koku için en az {cartons} koli ({pallets} palet) seçin.": "Para una fragancia personalizada, elija al menos {cartons} cajas ({pallets} palés).",
+ "Özel koku: en az 1 palet ({cartons} koli)": "Fragancia personalizada: al menos 1 palé ({cartons} cajas)",
+ "Özel koku: en az {pallets} palet ({cartons} koli)": "Fragancia personalizada: al menos {pallets} palés ({cartons} cajas)",
+ "Özel koku için en az 1 palet (36 koli) gerekir.": "Una fragancia personalizada requiere al menos 1 palé (36 cajas).",
+ "Özel koku: {name}. Özel koku en az 1 palettir ({cartons} koli).": "Fragancia personalizada: {name}. Una fragancia personalizada requiere al menos 1 palé ({cartons} cajas).",
+ "Özel koku: {name}. Özel koku en az {pallets} palettir ({cartons} koli).": "Fragancia personalizada: {name}. Una fragancia personalizada requiere al menos {pallets} palés ({cartons} cajas)."
 }

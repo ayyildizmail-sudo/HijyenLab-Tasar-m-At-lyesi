@@ -1,7 +1,7 @@
 /* Yabancı pazar akışı (?lang≠tr). Türkçede hiçbir şey yapmaz.
  * Kurallar (iş kararı): TL fiyat, KDV, il/ilçe ve Türkiye kargo hesabı gösterilmez; fiyat yerine "teklif iste".
  * En az sipariş 1 palet = 36 koli (ürünler aynı palette karışık olabilir); adet koli ile girilir.
- * Özel koku en az 2 palet (72 koli). Baskılı: üretim 25 gün, nakliye teklifte. Baskısız: 5 günde hazır.
+ * Özel koku en az 2 palet (72 koli); Oshibori'de 1 palet (36 koli) (Fragrance.customPallets). Baskılı: üretim 25 gün, nakliye teklifte. Baskısız: 5 günde hazır.
  * Numune ücretsiz, kargo müşteriye ait. Isıtıcı dolap fiyatsız gösterilir. Kur API'si çağrılmaz. */
 (function (root) {
   'use strict';
@@ -10,9 +10,11 @@
   const REGIONS = 'AD AE AF AG AL AM AO AR AT AU AZ BA BB BD BE BF BG BH BI BJ BN BO BR BS BT BW BY BZ CA CD CF CG CH CI CL CM CN CO CR CU CV CY CZ DE DJ DK DM DO DZ EC EE EG ER ES ET FI FJ FR GA GB GD GE GH GM GN GQ GR GT GW GY HK HN HR HT HU ID IE IL IN IQ IR IS IT JM JO JP KE KG KH KM KN KR KW KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MG MK ML MM MN MO MR MT MU MV MW MX MY MZ NA NE NG NI NL NO NP NZ OM PA PE PG PH PK PL PS PT PY QA RO RS RU RW SA SB SC SD SE SG SI SK SL SM SN SO SR SS ST SV SY SZ TD TG TH TJ TL TM TN TO TR TT TW TZ UA UG US UY UZ VA VC VE VN VU WS XK YE ZA ZM ZW'.split(' ');
   const pure = { PALLET_CARTONS, CUSTOM_FRAGRANCE_CARTONS, MAX_CARTONS, REGIONS,
     // Koli sayısı kuralı; hata yoksa ''. Metinler Türkçe kaynak anahtarlarıdır (HLI18n.t ile çevrilir).
-    cartonError(cartons, customFragrance) {
+    // Özel koku alt sınırı (koli): ürüne göre palet × 36 (Oshibori 1 palet, diğerleri 2 palet).
+    customCartons(productId) { const pallets = root.Fragrance?.customPallets?.(productId) ?? (productId === 'OSHIBORI' ? 1 : 2); return pallets * PALLET_CARTONS; },
+    cartonError(cartons, customFragrance, productId) {
       if (!Number.isSafeInteger(cartons) || cartons < 1 || cartons > MAX_CARTONS) return 'Koli sayısını 1 ile 2.000 arasında bir tam sayı olarak yazın.';
-      if (customFragrance && cartons < CUSTOM_FRAGRANCE_CARTONS) return 'Özel koku için en az 2 palet (72 koli) gerekir.';
+      if (customFragrance && cartons < pure.customCartons(productId)) return pure.customCartons(productId) === PALLET_CARTONS ? 'Özel koku için en az 1 palet (36 koli) gerekir.' : 'Özel koku için en az 2 palet (72 koli) gerekir.';
       return '';
     },
     countries(locale) {
@@ -105,12 +107,13 @@
   function sync() {
     if (!panel) return;
     const c = panel.controls, size = cartonSize(), n = cartonsValue(), custom = customFragrance();
-    if (custom && document.activeElement !== c.cartons && n < CUSTOM_FRAGRANCE_CARTONS) c.cartons.value = String(CUSTOM_FRAGRANCE_CARTONS);
+    const customMin = pure.customCartons(productId());
+    if (custom && document.activeElement !== c.cartons && n < customMin) c.cartons.value = String(customMin);
     $('fqProduct').textContent = productLabel() + ' · ' + (unprinted() ? t('Baskısız') : t('Logolu / Baskılı'));
     $('fqDelivery').textContent = deliveryText();
     $('fqMinimum').textContent = minimumText();
     const f = fragranceInfo();
-    $('fqFragrance').textContent = custom ? t('Özel koku: {name}. Özel koku en az 2 palettir (72 koli).', { name: custom }) : (f && f.label ? t('Koku:') + ' ' + t(f.label) : '');
+    $('fqFragrance').textContent = custom ? (customMin === PALLET_CARTONS ? t('Özel koku: {name}. Özel koku en az 1 palettir ({cartons} koli).', { name: custom, cartons: fmt(customMin) }) : t('Özel koku: {name}. Özel koku en az {pallets} palettir ({cartons} koli).', { name: custom, pallets: fmt(customMin / PALLET_CARTONS), cartons: fmt(customMin) })) : (f && f.label ? t('Koku:') + ' ' + t(f.label) : '');
     const count = cartonsValue();
     $('fqUnits').textContent = size && Number.isSafeInteger(count) && count > 0 ? t('{cartons} koli × {carton} adet = {units} adet ({pallets} palet)', { cartons: fmt(count), carton: fmt(size), units: fmt(count * size), pallets: fmt(Math.round(count / PALLET_CARTONS * 100) / 100) }) : '';
     c.whatsapp.href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(message());
@@ -144,7 +147,7 @@
   async function submit() {
     if (sent) return;
     const c = panel.controls, n = cartonsValue(), custom = customFragrance(), info = contact();
-    const problem = pure.cartonError(n, !!custom) || (!c.country.value ? 'Ülkenizi seçin.' : '') || (!info.companyName ? 'Firma adını yazın.' : '') || (!info.contactName ? 'Adınızı yazın.' : '') || (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(info.email) ? 'Geçerli bir e-posta adresi yazın.' : '') || (info.phone && (!/^\+?[0-9 ()-]+$/.test(info.phone) || info.phone.replace(/\D/g, '').length < 7 || info.phone.replace(/\D/g, '').length > 15) ? 'Geçerli bir telefon numarası yazın.' : '') || (!c.consent.checked ? 'Devam etmek için izin kutusunu işaretleyin.' : '');
+    const problem = pure.cartonError(n, !!custom, productId()) || (!c.country.value ? 'Ülkenizi seçin.' : '') || (!info.companyName ? 'Firma adını yazın.' : '') || (!info.contactName ? 'Adınızı yazın.' : '') || (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(info.email) ? 'Geçerli bir e-posta adresi yazın.' : '') || (info.phone && (!/^\+?[0-9 ()-]+$/.test(info.phone) || info.phone.replace(/\D/g, '').length < 7 || info.phone.replace(/\D/g, '').length > 15) ? 'Geçerli bir telefon numarası yazın.' : '') || (!c.consent.checked ? 'Devam etmek için izin kutusunu işaretleyin.' : '');
     if (problem) { say(t(problem)); return; }
     let base = null; try { base = root.getHijyenLabLeadRequestContext?.('contact_request') || null; } catch { base = null; }
     const size = cartonSize();
@@ -172,9 +175,9 @@
   }
   // Gizlilik bildirimi bağlantıları dilin kendi sayfasına gider (Türkçe kvkk.html aynen kalır).
   function links() { for (const a of doc.querySelectorAll('a[href="kvkk.html"]')) a.setAttribute('href', 'kvkk-' + I.lang + '.html'); }
-  // Özel koku seçildiyse Türkiye adet kuralı (20.000 adet) gizli adet alanında karşılanır; yurt dışı kuralı
-  // (en az 72 koli) teklif isteğinde ayrıca uygulanır.
-  function customQuantity() { const q = $('qty'); if (!q || !customFragrance()) return; const min = Number(root.Fragrance?.CUSTOM_MINIMUM) || 20000; if (Number(q.value) < min) { q.value = String(min); q.dispatchEvent(new root.Event('input', { bubbles: true })); q.dispatchEvent(new root.Event('change', { bubbles: true })); } }
+  // Özel koku seçildiyse gizli adet alanı yurt dışı alt sınırına (ürünün özel koku kolisi × koli içi adet) çekilir;
+  // aynı kural (ör. en az 72 koli, Oshibori 36 koli) teklif isteğinde ayrıca uygulanır.
+  function customQuantity() { const q = $('qty'), size = cartonSize(); if (!q || !customFragrance() || !size) return; const min = pure.customCartons(productId()) * size; if (Number(q.value) < min) { q.value = String(min); q.dispatchEvent(new root.Event('input', { bubbles: true })); q.dispatchEvent(new root.Event('change', { bubbles: true })); } }
   function tick() { try { links(); customQuantity(); welcome(); build(); sync(); sample(); } catch (error) { root.console?.warn?.('[foreign-market]', error); } }
   function start() { tick(); root.setInterval(tick, 700); doc.addEventListener('change', () => setTimeout(tick, 0)); }
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', start, { once: true }); else start();

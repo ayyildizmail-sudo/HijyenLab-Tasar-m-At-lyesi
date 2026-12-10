@@ -1619,5 +1619,16 @@
  "Bu fotoğraftan ambalaj tasarımı hazırlanamadı.": "Non è stato possibile preparare un design della confezione da questa foto.",
  "Görsel yüklemeden fiyat alabilir ya da WhatsApp’tan bize yazabilirsiniz.": "Puoi richiedere un preventivo senza immagine o scriverci su WhatsApp.",
  "WhatsApp’tan yazın": "Scrivici su WhatsApp",
- "Merhaba, fotoğrafımdan ambalaj tasarımı hazırlanamadı. Yardım almak istiyorum.": "Buongiorno, non è stato possibile preparare un design della confezione dalla mia foto. Vorrei un aiuto."
+ "Merhaba, fotoğrafımdan ambalaj tasarımı hazırlanamadı. Yardım almak istiyorum.": "Buongiorno, non è stato possibile preparare un design della confezione dalla mia foto. Vorrei un aiuto.",
+ "Özel koku için en az 1 palet ({cartons} koli = {units} adet) gerekir. Koku adını yazın; koli sayısını teklif isteğinizde seçersiniz.": "Una profumazione personalizzata richiede almeno 1 pallet ({cartons} cartoni = {units} pz). Inserisci il nome della profumazione; il numero di cartoni lo sceglierai nella richiesta di preventivo.",
+ "Özel koku için en az {pallets} palet ({cartons} koli = {units} adet) gerekir. Koku adını yazın; koli sayısını teklif isteğinizde seçersiniz.": "Una profumazione personalizzata richiede almeno {pallets} pallet ({cartons} cartoni = {units} pz). Inserisci il nome della profumazione; il numero di cartoni lo sceglierai nella richiesta di preventivo.",
+ "Koli sayısını {cartons} yap (1 palet)": "Imposta {cartons} cartoni (1 pallet)",
+ "Koli sayısını {cartons} yap ({pallets} palet)": "Imposta {cartons} cartoni ({pallets} pallet)",
+ "Özel koku için en az {cartons} koli (1 palet) seçin.": "Per una profumazione personalizzata scegli almeno {cartons} cartoni (1 pallet).",
+ "Özel koku için en az {cartons} koli ({pallets} palet) seçin.": "Per una profumazione personalizzata scegli almeno {cartons} cartoni ({pallets} pallet).",
+ "Özel koku: en az 1 palet ({cartons} koli)": "Profumazione personalizzata: almeno 1 pallet ({cartons} cartoni)",
+ "Özel koku: en az {pallets} palet ({cartons} koli)": "Profumazione personalizzata: almeno {pallets} pallet ({cartons} cartoni)",
+ "Özel koku için en az 1 palet (36 koli) gerekir.": "Una profumazione personalizzata richiede almeno 1 pallet (36 cartoni).",
+ "Özel koku: {name}. Özel koku en az 1 palettir ({cartons} koli).": "Profumazione personalizzata: {name}. Richiede almeno 1 pallet ({cartons} cartoni).",
+ "Özel koku: {name}. Özel koku en az {pallets} palettir ({cartons} koli).": "Profumazione personalizzata: {name}. Richiede almeno {pallets} pallet ({cartons} cartoni)."
 }

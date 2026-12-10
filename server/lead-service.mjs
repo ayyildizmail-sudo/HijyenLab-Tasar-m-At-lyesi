@@ -10,6 +10,9 @@ const PRODUCTS=COMMERCIAL_RULES.products,FRAGRANCES=COMMERCIAL_RULES.fragrances;
 export const HEATER_EXCLUDED=Object.freeze(['BM21']),HEATER_MAX=20;
 // Foreign-market requests (?lang≠tr): no TL price, cartons instead of units, country, e-mail required.
 export const FOREIGN_LANGS=Object.freeze(['en','de','fr','es','ru','ro','ar','el','bg','it']),PALLET_CARTONS=36,CUSTOM_FRAGRANCE_CARTONS=72,MAX_CARTONS=2000;
+// Özel koku alt sınırı ürüne göre (frontend/fragrance.js → commercial-rules.generated.mjs): Oshibori 10.000 adet / 1 palet, diğerleri 20.000 adet / 2 palet.
+export function customFragranceMinimum(productId){return COMMERCIAL_RULES.customFragranceMinimum[productId]??COMMERCIAL_RULES.customFragranceMinimum.BM12;}
+export function customFragranceCartons(productId){return (COMMERCIAL_RULES.customFragrancePallets[productId]??COMMERCIAL_RULES.customFragrancePallets.BM12)*PALLET_CARTONS;}
 const UUID=/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i,DAY=86400000;
 export function adminIds(env={}){try{const ids=JSON.parse(env.ADMIN_USER_IDS||'[]');return Array.isArray(ids)&&ids.length>0&&ids.length<=10&&ids.every(x=>typeof x==='string'&&x.length>0&&x.length<=256&&x.trim()===x)?ids:[];}catch{return [];}}
 const days=(value,max)=>typeof value==='string'&&/^\d+$/.test(value)&&+value>=1&&+value<=max?+value:null;
@@ -37,7 +40,7 @@ function validateMarket(value){
  if(!FOREIGN_LANGS.includes(m.lang)||typeof m.country!=='string'||!/^[A-Z]{2}$/.test(m.country)||!text(m.customFragrance,60))return false;
  if(!Number.isSafeInteger(m.cartons)||m.cartons<1||m.cartons>MAX_CARTONS)return false;
  const carton=value.productId===null?null:COMMERCIAL_RULES.cartons[value.productId];if(!carton||value.quantity!==m.cartons*carton)return false;
- if(m.customFragrance.trim()&&(m.cartons<CUSTOM_FRAGRANCE_CARTONS||value.fragrance!==null||value.kind!=='contact_request'||value.printMode!=='printed'))return false;
+ if(m.customFragrance.trim()&&(m.cartons<customFragranceCartons(value.productId)||value.fragrance!==null||value.kind!=='contact_request'||value.printMode!=='printed'))return false;
  return true;
 }
 export function validateLead(value){
@@ -45,10 +48,10 @@ export function validateLead(value){
  if(!exact(value,['requestId','kind','printMode','consent','productId','quantity','fragrance','contact','design',...(hasHeater?['heaterQuantity']:[]),...(hasMarket?['market']:[]),...(hasCustom?['customFragrance']:[])])||!['printed','unprinted'].includes(value.printMode)||!uuid(value.requestId)||!['complete','contact_request'].includes(value.kind)||!consent(value.consent,LEAD_CONSENT_VERSION))return false;
  const partial=value.kind==='contact_request';
  // Türkiye özel koku ("Diğer"): isteğe bağlı, en çok 60 karakter; yurt dışında market.customFragrance kullanılır.
- // Doluysa standart koku boş, baskılı ürün ve (adet biliniyorsa) en az 20.000 adet; tam talepte adet zorunlu.
+ // Doluysa standart koku boş, baskılı ürün ve (adet biliniyorsa) ürünün özel koku alt sınırı (Oshibori 10.000, diğerleri 20.000 adet); tam talepte adet zorunlu.
  if(hasCustom&&(hasMarket||!text(value.customFragrance,60)))return false;
  const custom=hasCustom?value.customFragrance.trim():'';
- if(custom&&(value.fragrance!==null||value.printMode!=='printed'||(value.quantity!==null&&value.quantity<COMMERCIAL_RULES.customFragranceMinimum)))return false;
+ if(custom&&(value.fragrance!==null||value.printMode!=='printed'||(value.quantity!==null&&value.quantity<customFragranceMinimum(value.productId))))return false;
  if(!(PRODUCTS.includes(value.productId)||(partial&&value.productId===null))||!((Number.isInteger(value.quantity)&&value.quantity>=1&&value.quantity<=1000000)||(partial&&value.quantity===null))||!(FRAGRANCES.includes(value.fragrance)||((partial||custom)&&value.fragrance===null))||!(value.printMode==='unprinted'?value.design===null:((declaredDesign(value.design)?validateDeclaredDesign(value.design):validateDesign(value.design))||(partial&&value.design===null))))return false;
  if(value.printMode==='unprinted'&&COMMERCIAL_RULES.unprintedFragrance[value.productId]&&value.fragrance!==null&&value.fragrance!==COMMERCIAL_RULES.unprintedFragrance[value.productId])return false;
  if(value.printMode==='unprinted'&&value.quantity!==null){const carton=COMMERCIAL_RULES.cartons[value.productId];if(!carton||value.quantity<carton||value.quantity%carton!==0)return false;}

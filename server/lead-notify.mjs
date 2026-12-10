@@ -1,9 +1,13 @@
+import { COMMERCIAL_RULES } from './commercial-rules.generated.mjs';
 // Yeni teklif talebi bildirimi (ürün sahibi kararı, 7 Aralık 2026): her yeni talepte e-posta.
 // Gönderim Cloudflare'in kendi e-posta bağlamasıyla (send_email) yapılır; dış servis, yapay zekâ yok.
 // E-postada kişisel veri YOK: ad, telefon, e-posta, adres ve müşteri görseli eklenmez.
 // Yalnız talep özeti ve panel bağlantısı gider; ayrıntı panelde görülür.
 // Ortam: NOTIFY_EMAIL (send_email bağlaması), NOTIFY_FROM, NOTIFY_TO, PANEL_URL (isteğe bağlı).
 
+// Özel koku alt sınırı ürüne göre (Oshibori 10.000 adet / 1 palet, diğerleri 20.000 adet / 2 palet).
+const customMinimum = id => COMMERCIAL_RULES.customFragranceMinimum[id] ?? COMMERCIAL_RULES.customFragranceMinimum.BM12;
+const customPallets = id => COMMERCIAL_RULES.customFragrancePallets[id] ?? COMMERCIAL_RULES.customFragrancePallets.BM12;
 const EMAIL = /^[^\s@<>"]+@[^\s@<>"]+\.[a-z]{2,}$/i;
 // Ürün adları frontend/product-catalog.js ile aynı olmalı (tests/lead-notify.test.mjs denetler).
 export const PRODUCT_NAMES = {
@@ -45,12 +49,12 @@ export function summarize(lead, id, now) {
   if (market) {
     lines.push('Pazar: Yurt dışı · dil ' + String(market.lang || '').toUpperCase() + (market.country ? ' · ülke ' + market.country : ''));
     if (Number.isFinite(market.cartons)) lines.push('Koli: ' + n(market.cartons));
-    if (market.customFragrance && String(market.customFragrance).trim()) lines.push('Özel koku istendi');
+    if (market.customFragrance && String(market.customFragrance).trim()) { const pallets = customPallets(lead.productId); lines.push('Özel koku istendi (en az ' + pallets + ' palet = ' + n(pallets * 36) + ' koli)'); }
   } else if (Number.isFinite(lead.quantity)) {
     lines.push('Adet: ' + n(lead.quantity));
   }
   // Türkiye özel koku: koku adı müşterinin yazdığı serbest metindir, e-postaya yazılmaz (yurt dışıyla aynı).
-  if (!market && typeof lead.customFragrance === 'string' && lead.customFragrance.trim()) lines.push('Özel koku istendi');
+  if (!market && typeof lead.customFragrance === 'string' && lead.customFragrance.trim()) lines.push('Özel koku istendi (en az ' + n(customMinimum(lead.productId)) + ' adet)');
   if (Number.isFinite(lead.heaterQuantity) && lead.heaterQuantity > 0) lines.push('Isıtıcı dolap: ' + n(lead.heaterQuantity) + ' adet');
   const subject = 'Yeni teklif talebi · ' + (lead.productId || 'ürün') + (market && Number.isFinite(market.cartons) ? ' · ' + n(market.cartons) + ' koli' : Number.isFinite(lead.quantity) ? ' · ' + n(lead.quantity) + ' adet' : '');
   return { subject, lines };

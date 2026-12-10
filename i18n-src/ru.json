@@ -1619,5 +1619,16 @@
  "Bu fotoğraftan ambalaj tasarımı hazırlanamadı.": "Не удалось подготовить дизайн упаковки по этому фото.",
  "Görsel yüklemeden fiyat alabilir ya da WhatsApp’tan bize yazabilirsiniz.": "Вы можете запросить предложение без изображения или написать нам в WhatsApp.",
  "WhatsApp’tan yazın": "Написать в WhatsApp",
- "Merhaba, fotoğrafımdan ambalaj tasarımı hazırlanamadı. Yardım almak istiyorum.": "Здравствуйте, по моему фото не удалось подготовить дизайн упаковки. Мне нужна помощь."
+ "Merhaba, fotoğrafımdan ambalaj tasarımı hazırlanamadı. Yardım almak istiyorum.": "Здравствуйте, по моему фото не удалось подготовить дизайн упаковки. Мне нужна помощь.",
+ "Özel koku için en az 1 palet ({cartons} koli = {units} adet) gerekir. Koku adını yazın; koli sayısını teklif isteğinizde seçersiniz.": "Для индивидуального аромата нужен минимум 1 паллет ({cartons} коробок = {units} шт.). Укажите название аромата; количество коробок вы выберете в запросе предложения.",
+ "Özel koku için en az {pallets} palet ({cartons} koli = {units} adet) gerekir. Koku adını yazın; koli sayısını teklif isteğinizde seçersiniz.": "Для индивидуального аромата нужно минимум {pallets} паллеты ({cartons} коробки = {units} шт.). Укажите название аромата; количество коробок вы выберете в запросе предложения.",
+ "Koli sayısını {cartons} yap (1 palet)": "Установить {cartons} коробок (1 паллет)",
+ "Koli sayısını {cartons} yap ({pallets} palet)": "Установить {cartons} коробки ({pallets} паллеты)",
+ "Özel koku için en az {cartons} koli (1 palet) seçin.": "Для индивидуального аромата выберите не менее {cartons} коробок (1 паллет).",
+ "Özel koku için en az {cartons} koli ({pallets} palet) seçin.": "Для индивидуального аромата выберите не менее {cartons} коробки ({pallets} паллеты).",
+ "Özel koku: en az 1 palet ({cartons} koli)": "Индивидуальный аромат: минимум 1 паллет ({cartons} коробок)",
+ "Özel koku: en az {pallets} palet ({cartons} koli)": "Индивидуальный аромат: минимум {pallets} паллеты ({cartons} коробки)",
+ "Özel koku için en az 1 palet (36 koli) gerekir.": "Для индивидуального аромата нужен минимум 1 паллет (36 коробок).",
+ "Özel koku: {name}. Özel koku en az 1 palettir ({cartons} koli).": "Индивидуальный аромат: {name}. Для индивидуального аромата нужен минимум 1 паллет ({cartons} коробок).",
+ "Özel koku: {name}. Özel koku en az {pallets} palettir ({cartons} koli).": "Индивидуальный аромат: {name}. Для индивидуального аромата нужно минимум {pallets} паллеты ({cartons} коробки)."
 }

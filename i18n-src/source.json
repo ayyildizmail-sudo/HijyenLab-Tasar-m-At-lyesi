@@ -4797,5 +4797,16 @@
  "Bu fotoğraftan ambalaj tasarımı hazırlanamadı.": [],
  "Görsel yüklemeden fiyat alabilir ya da WhatsApp’tan bize yazabilirsiniz.": [],
  "WhatsApp’tan yazın": [],
- "Merhaba, fotoğrafımdan ambalaj tasarımı hazırlanamadı. Yardım almak istiyorum.": []
+ "Merhaba, fotoğrafımdan ambalaj tasarımı hazırlanamadı. Yardım almak istiyorum.": [],
+ "Özel koku için en az 1 palet ({cartons} koli = {units} adet) gerekir. Koku adını yazın; koli sayısını teklif isteğinizde seçersiniz.": [],
+ "Özel koku için en az {pallets} palet ({cartons} koli = {units} adet) gerekir. Koku adını yazın; koli sayısını teklif isteğinizde seçersiniz.": [],
+ "Koli sayısını {cartons} yap (1 palet)": [],
+ "Koli sayısını {cartons} yap ({pallets} palet)": [],
+ "Özel koku için en az {cartons} koli (1 palet) seçin.": [],
+ "Özel koku için en az {cartons} koli ({pallets} palet) seçin.": [],
+ "Özel koku: en az 1 palet ({cartons} koli)": [],
+ "Özel koku: en az {pallets} palet ({cartons} koli)": [],
+ "Özel koku için en az 1 palet (36 koli) gerekir.": [],
+ "Özel koku: {name}. Özel koku en az 1 palettir ({cartons} koli).": [],
+ "Özel koku: {name}. Özel koku en az {pallets} palettir ({cartons} koli).": []
 }

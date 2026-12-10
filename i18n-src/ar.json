@@ -1619,5 +1619,16 @@
  "Bu fotoğraftan ambalaj tasarımı hazırlanamadı.": "تعذّر إعداد تصميم العبوة من هذه الصورة.",
  "Görsel yüklemeden fiyat alabilir ya da WhatsApp’tan bize yazabilirsiniz.": "يمكنك طلب عرض سعر دون صورة أو مراسلتنا عبر واتساب.",
  "WhatsApp’tan yazın": "راسلونا عبر واتساب",
- "Merhaba, fotoğrafımdan ambalaj tasarımı hazırlanamadı. Yardım almak istiyorum.": "مرحبًا، تعذّر إعداد تصميم العبوة من صورتي. أرغب في المساعدة."
+ "Merhaba, fotoğrafımdan ambalaj tasarımı hazırlanamadı. Yardım almak istiyorum.": "مرحبًا، تعذّر إعداد تصميم العبوة من صورتي. أرغب في المساعدة.",
+ "Özel koku için en az 1 palet ({cartons} koli = {units} adet) gerekir. Koku adını yazın; koli sayısını teklif isteğinizde seçersiniz.": "يتطلب العطر المخصص باليت واحد على الأقل ({cartons} كرتونة = {units} قطعة). اكتب اسم العطر؛ ستختار عدد الكراتين في طلب عرض السعر.",
+ "Özel koku için en az {pallets} palet ({cartons} koli = {units} adet) gerekir. Koku adını yazın; koli sayısını teklif isteğinizde seçersiniz.": "يتطلب العطر المخصص {pallets} باليت على الأقل ({cartons} كرتونة = {units} قطعة). اكتب اسم العطر؛ ستختار عدد الكراتين في طلب عرض السعر.",
+ "Koli sayısını {cartons} yap (1 palet)": "اجعلها {cartons} كرتونة (باليت واحد)",
+ "Koli sayısını {cartons} yap ({pallets} palet)": "اجعلها {cartons} كرتونة ({pallets} باليت)",
+ "Özel koku için en az {cartons} koli (1 palet) seçin.": "للعطر المخصص اختر {cartons} كرتونة على الأقل (باليت واحد).",
+ "Özel koku için en az {cartons} koli ({pallets} palet) seçin.": "للعطر المخصص اختر {cartons} كرتونة على الأقل ({pallets} باليت).",
+ "Özel koku: en az 1 palet ({cartons} koli)": "عطر مخصص: باليت واحد على الأقل ({cartons} كرتونة)",
+ "Özel koku: en az {pallets} palet ({cartons} koli)": "عطر مخصص: {pallets} باليت على الأقل ({cartons} كرتونة)",
+ "Özel koku için en az 1 palet (36 koli) gerekir.": "يتطلب العطر المخصص باليت واحد على الأقل (36 كرتونة).",
+ "Özel koku: {name}. Özel koku en az 1 palettir ({cartons} koli).": "عطر مخصص: {name}. يتطلب العطر المخصص باليت واحد على الأقل ({cartons} كرتونة).",
+ "Özel koku: {name}. Özel koku en az {pallets} palettir ({cartons} koli).": "عطر مخصص: {name}. يتطلب العطر المخصص {pallets} باليت على الأقل ({cartons} كرتونة)."
 }

@@ -1619,5 +1619,16 @@
  "Bu fotoğraftan ambalaj tasarımı hazırlanamadı.": "От тази снимка не можа да се подготви дизайн на опаковка.",
  "Görsel yüklemeden fiyat alabilir ya da WhatsApp’tan bize yazabilirsiniz.": "Можете да поискате оферта без изображение или да ни пишете в WhatsApp.",
  "WhatsApp’tan yazın": "Пишете ни в WhatsApp",
- "Merhaba, fotoğrafımdan ambalaj tasarımı hazırlanamadı. Yardım almak istiyorum.": "Здравейте, от моята снимка не можа да се подготви дизайн на опаковка. Бих искал помощ."
+ "Merhaba, fotoğrafımdan ambalaj tasarımı hazırlanamadı. Yardım almak istiyorum.": "Здравейте, от моята снимка не можа да се подготви дизайн на опаковка. Бих искал помощ.",
+ "Özel koku için en az 1 palet ({cartons} koli = {units} adet) gerekir. Koku adını yazın; koli sayısını teklif isteğinizde seçersiniz.": "Индивидуалният аромат изисква поне 1 палет ({cartons} кашона = {units} бр.). Въведете името на аромата; броя кашони ще изберете в запитването за оферта.",
+ "Özel koku için en az {pallets} palet ({cartons} koli = {units} adet) gerekir. Koku adını yazın; koli sayısını teklif isteğinizde seçersiniz.": "Индивидуалният аромат изисква поне {pallets} палета ({cartons} кашона = {units} бр.). Въведете името на аромата; броя кашони ще изберете в запитването за оферта.",
+ "Koli sayısını {cartons} yap (1 palet)": "Задай {cartons} кашона (1 палет)",
+ "Koli sayısını {cartons} yap ({pallets} palet)": "Задай {cartons} кашона ({pallets} палета)",
+ "Özel koku için en az {cartons} koli (1 palet) seçin.": "За индивидуален аромат изберете поне {cartons} кашона (1 палет).",
+ "Özel koku için en az {cartons} koli ({pallets} palet) seçin.": "За индивидуален аромат изберете поне {cartons} кашона ({pallets} палета).",
+ "Özel koku: en az 1 palet ({cartons} koli)": "Индивидуален аромат: поне 1 палет ({cartons} кашона)",
+ "Özel koku: en az {pallets} palet ({cartons} koli)": "Индивидуален аромат: поне {pallets} палета ({cartons} кашона)",
+ "Özel koku için en az 1 palet (36 koli) gerekir.": "Индивидуалният аромат изисква поне 1 палет (36 кашона).",
+ "Özel koku: {name}. Özel koku en az 1 palettir ({cartons} koli).": "Индивидуален аромат: {name}. Индивидуалният аромат изисква поне 1 палет ({cartons} кашона).",
+ "Özel koku: {name}. Özel koku en az {pallets} palettir ({cartons} koli).": "Индивидуален аромат: {name}. Индивидуалният аромат изисква поне {pallets} палета ({cartons} кашона)."
 }

@@ -6,12 +6,16 @@
   const countryName = code => { try { return new Intl.DisplayNames(['tr'], { type: 'region' }).of(code) + ' (' + code + ')'; } catch { return code; } };
   const PRODUCTS = Object.freeze({ BM12: '25 × 30 cm Rulo Islak Havlu', BM11: '30 × 30 cm Rulo Islak Havlu', BM13: '30 × 35 cm Rulo Islak Havlu', BM15: '25 × 25 cm Rulo Islak Havlu', BM545: '20 × 25 cm Katlı Islak Havlu', BM21: '7 × 12 cm Islak Mendil', OSHIBORI: '22,5 × 24,5 cm Oshibori' });
   const FRAGRANCES = Object.freeze({ flambau: 'Flambeau', green_tea: 'Yeşil çay', bodrum_mandarin: 'Bodrum mandalinası', lemon: 'Limon' });
+  // Özel koku alt sınırı ürüne göre; frontend/fragrance.js ile aynı olmalı (tests/lead-panel-ui.test.cjs denetler).
+  const CUSTOM_FRAGRANCE = Object.freeze({ minimum: 20000, pallets: 2, OSHIBORI: { minimum: 10000, pallets: 1 } });
+  const customMinimum = id => (CUSTOM_FRAGRANCE[id] || CUSTOM_FRAGRANCE).minimum;
+  const customPallets = id => (CUSTOM_FRAGRANCE[id] || CUSTOM_FRAGRANCE).pallets;
   // Özel koku istenen talepte standart koku boştur; "Belirtilmedi" yerine özel koku gösterilir.
   function fragranceText(lead) {
     const custom = typeof lead.customFragrance === 'string' ? lead.customFragrance.trim() : '';
-    if (custom) return 'Özel koku: ' + custom + ' (en az 20.000 adet)';
+    if (custom) return 'Özel koku: ' + custom + ' (en az ' + customMinimum(lead.productId).toLocaleString('tr-TR') + ' adet)';
     const market = typeof lead.market?.customFragrance === 'string' ? lead.market.customFragrance.trim() : '';
-    if (market && !lead.fragrance) return 'Özel koku: ' + market;
+    if (market && !lead.fragrance) return 'Özel koku: ' + market + ' (en az ' + customPallets(lead.productId) + ' palet = ' + customPallets(lead.productId) * 36 + ' koli)';
     return FRAGRANCES[lead.fragrance] || lead.fragrance;
   }
   const STAGES = Object.freeze({ visit: 'Ölçümlü ziyaret', design_started: 'Tasarım başlatıldı', design_ready: 'Tasarım hazır aşamasına ulaşıldı', fragrance_selected: 'Koku seçildi', quote_viewed: 'Teklif görüntülendi' });

@@ -1619,5 +1619,16 @@
  "Bu fotoğraftan ambalaj tasarımı hazırlanamadı.": "Aus diesem Foto konnte kein Verpackungsdesign erstellt werden.",
  "Görsel yüklemeden fiyat alabilir ya da WhatsApp’tan bize yazabilirsiniz.": "Sie können ein Angebot ohne Bild anfordern oder uns über WhatsApp schreiben.",
  "WhatsApp’tan yazın": "Über WhatsApp schreiben",
- "Merhaba, fotoğrafımdan ambalaj tasarımı hazırlanamadı. Yardım almak istiyorum.": "Hallo, aus meinem Foto konnte kein Verpackungsdesign erstellt werden. Ich hätte gern Hilfe."
+ "Merhaba, fotoğrafımdan ambalaj tasarımı hazırlanamadı. Yardım almak istiyorum.": "Hallo, aus meinem Foto konnte kein Verpackungsdesign erstellt werden. Ich hätte gern Hilfe.",
+ "Özel koku için en az 1 palet ({cartons} koli = {units} adet) gerekir. Koku adını yazın; koli sayısını teklif isteğinizde seçersiniz.": "Ein individueller Duft erfordert mindestens 1 Palette ({cartons} Kartons = {units} Stück). Geben Sie den Duftnamen ein; die Kartonanzahl wählen Sie in Ihrer Angebotsanfrage.",
+ "Özel koku için en az {pallets} palet ({cartons} koli = {units} adet) gerekir. Koku adını yazın; koli sayısını teklif isteğinizde seçersiniz.": "Ein individueller Duft erfordert mindestens {pallets} Paletten ({cartons} Kartons = {units} Stück). Geben Sie den Duftnamen ein; die Kartonanzahl wählen Sie in Ihrer Angebotsanfrage.",
+ "Koli sayısını {cartons} yap (1 palet)": "Auf {cartons} Kartons setzen (1 Palette)",
+ "Koli sayısını {cartons} yap ({pallets} palet)": "Auf {cartons} Kartons setzen ({pallets} Paletten)",
+ "Özel koku için en az {cartons} koli (1 palet) seçin.": "Wählen Sie für einen individuellen Duft mindestens {cartons} Kartons (1 Palette).",
+ "Özel koku için en az {cartons} koli ({pallets} palet) seçin.": "Wählen Sie für einen individuellen Duft mindestens {cartons} Kartons ({pallets} Paletten).",
+ "Özel koku: en az 1 palet ({cartons} koli)": "Individueller Duft: mindestens 1 Palette ({cartons} Kartons)",
+ "Özel koku: en az {pallets} palet ({cartons} koli)": "Individueller Duft: mindestens {pallets} Paletten ({cartons} Kartons)",
+ "Özel koku için en az 1 palet (36 koli) gerekir.": "Ein individueller Duft erfordert mindestens 1 Palette (36 Kartons).",
+ "Özel koku: {name}. Özel koku en az 1 palettir ({cartons} koli).": "Individueller Duft: {name}. Ein individueller Duft erfordert mindestens 1 Palette ({cartons} Kartons).",
+ "Özel koku: {name}. Özel koku en az {pallets} palettir ({cartons} koli).": "Individueller Duft: {name}. Ein individueller Duft erfordert mindestens {pallets} Paletten ({cartons} Kartons)."
 }

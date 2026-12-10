@@ -1619,5 +1619,16 @@
  "Bu fotoğraftan ambalaj tasarımı hazırlanamadı.": "Δεν ήταν δυνατή η προετοιμασία σχεδίου συσκευασίας από αυτή τη φωτογραφία.",
  "Görsel yüklemeden fiyat alabilir ya da WhatsApp’tan bize yazabilirsiniz.": "Μπορείτε να ζητήσετε προσφορά χωρίς εικόνα ή να μας γράψετε στο WhatsApp.",
  "WhatsApp’tan yazın": "Γράψτε μας στο WhatsApp",
- "Merhaba, fotoğrafımdan ambalaj tasarımı hazırlanamadı. Yardım almak istiyorum.": "Γεια σας, δεν ήταν δυνατή η προετοιμασία σχεδίου συσκευασίας από τη φωτογραφία μου. Θα ήθελα βοήθεια."
+ "Merhaba, fotoğrafımdan ambalaj tasarımı hazırlanamadı. Yardım almak istiyorum.": "Γεια σας, δεν ήταν δυνατή η προετοιμασία σχεδίου συσκευασίας από τη φωτογραφία μου. Θα ήθελα βοήθεια.",
+ "Özel koku için en az 1 palet ({cartons} koli = {units} adet) gerekir. Koku adını yazın; koli sayısını teklif isteğinizde seçersiniz.": "Ένα ειδικό άρωμα απαιτεί τουλάχιστον 1 παλέτα ({cartons} κιβώτια = {units} τεμ.). Γράψτε το όνομα του αρώματος· τον αριθμό κιβωτίων θα τον επιλέξετε στο αίτημα προσφοράς.",
+ "Özel koku için en az {pallets} palet ({cartons} koli = {units} adet) gerekir. Koku adını yazın; koli sayısını teklif isteğinizde seçersiniz.": "Ένα ειδικό άρωμα απαιτεί τουλάχιστον {pallets} παλέτες ({cartons} κιβώτια = {units} τεμ.). Γράψτε το όνομα του αρώματος· τον αριθμό κιβωτίων θα τον επιλέξετε στο αίτημα προσφοράς.",
+ "Koli sayısını {cartons} yap (1 palet)": "Ορισμός σε {cartons} κιβώτια (1 παλέτα)",
+ "Koli sayısını {cartons} yap ({pallets} palet)": "Ορισμός σε {cartons} κιβώτια ({pallets} παλέτες)",
+ "Özel koku için en az {cartons} koli (1 palet) seçin.": "Για ειδικό άρωμα επιλέξτε τουλάχιστον {cartons} κιβώτια (1 παλέτα).",
+ "Özel koku için en az {cartons} koli ({pallets} palet) seçin.": "Για ειδικό άρωμα επιλέξτε τουλάχιστον {cartons} κιβώτια ({pallets} παλέτες).",
+ "Özel koku: en az 1 palet ({cartons} koli)": "Ειδικό άρωμα: τουλάχιστον 1 παλέτα ({cartons} κιβώτια)",
+ "Özel koku: en az {pallets} palet ({cartons} koli)": "Ειδικό άρωμα: τουλάχιστον {pallets} παλέτες ({cartons} κιβώτια)",
+ "Özel koku için en az 1 palet (36 koli) gerekir.": "Ένα ειδικό άρωμα απαιτεί τουλάχιστον 1 παλέτα (36 κιβώτια).",
+ "Özel koku: {name}. Özel koku en az 1 palettir ({cartons} koli).": "Ειδικό άρωμα: {name}. Ένα ειδικό άρωμα απαιτεί τουλάχιστον 1 παλέτα ({cartons} κιβώτια).",
+ "Özel koku: {name}. Özel koku en az {pallets} palettir ({cartons} koli).": "Ειδικό άρωμα: {name}. Ένα ειδικό άρωμα απαιτεί τουλάχιστον {pallets} παλέτες ({cartons} κιβώτια)."
 }

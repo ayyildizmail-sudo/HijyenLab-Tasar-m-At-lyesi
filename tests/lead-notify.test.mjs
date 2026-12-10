@@ -69,6 +69,14 @@ test('yurt dışı talebi koli ve dil ile özetlenir', () => {
   const text = lines.join('\n');
   assert.match(text, /dil DE · ülke DE/); assert.match(text, /Koli: 36/); assert.match(text, /Özel koku istendi/);
   assert.ok(!text.includes('Vanille'));
+  assert.match(text, /Özel koku istendi \(en az 2 palet = 72 koli\)/);
+  const oshibori = summarize({ productId: 'OSHIBORI', printMode: 'printed', quantity: 9000, market: { lang: 'en', country: 'GB', cartons: 36, customFragrance: 'Vanilla' } }, 'abcdef123456', now).lines.join('\n');
+  assert.match(oshibori, /Özel koku istendi \(en az 1 palet = 36 koli\)/);
+});
+
+test('Türkiye özel koku alt sınırı e-postada ürüne göre yazılır (Oshibori 10.000, diğerleri 20.000)', () => {
+  assert.ok(summarize(lead({ quantity: 20000, fragrance: null, customFragrance: 'X' }), 'x', now).lines.includes('Özel koku istendi (en az 20.000 adet)'));
+  assert.ok(summarize(lead({ productId: 'OSHIBORI', quantity: 10000, fragrance: null, customFragrance: 'X' }), 'x', now).lines.includes('Özel koku istendi (en az 10.000 adet)'));
 });
 
 test('gönderim hatası ya da yavaşlık talep kaydını bozmaz', async () => {

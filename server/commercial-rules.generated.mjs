@@ -52,5 +52,22 @@ export const COMMERCIAL_RULES = Object.freeze({
     "BM21": "green_tea",
     "OSHIBORI": null
   },
-  "customFragranceMinimum": 20000
+  "customFragranceMinimum": {
+    "BM12": 20000,
+    "BM11": 20000,
+    "BM13": 20000,
+    "BM15": 20000,
+    "BM21": 20000,
+    "BM545": 20000,
+    "OSHIBORI": 10000
+  },
+  "customFragrancePallets": {
+    "BM12": 2,
+    "BM11": 2,
+    "BM13": 2,
+    "BM15": 2,
+    "BM21": 2,
+    "BM545": 2,
+    "OSHIBORI": 1
+  }
 });

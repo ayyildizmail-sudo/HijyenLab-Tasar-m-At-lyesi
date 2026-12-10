@@ -29,8 +29,20 @@ select('lemon');$('qty').value='10000';assert.equal(c.fragranceMinimumQuantity()
 c.selectedPrintMode='unprinted';c.syncFragrance();assert.equal(c.fragranceSnapshot().id,'flambau');assert(c.fragranceReady());assert.equal(vm.runInContext("fragranceButtons.get('other').label.hidden",c),true);
 c.selectedProductId='BM21';c.syncFragrance();assert.equal(c.fragranceSnapshot().id,'green_tea');
 c.selectedProductId='OSHIBORI';c.resetFragrance();select('other');name('Nane');$('qty').value='19999';assert.equal(c.fragranceReady(),false);$('customFragranceQuantity').onclick();await $('fragranceContinue').onclick();assert(c.fragranceReady());assert.equal(c.fragranceSnapshot().customName,'Nane');assert.equal(calls.length,0);
+// Denetim K1: Oshibori özel koku Türkiye'de en az 10.000 adet (250'lik koli → 40 koli); diğer ürünler 20.000.
+c.selectedPrintMode='printed';c.productRules=()=>({unitsPerBox:250,minimum:{white:3000,colored:3000}});$('qty').value='3000';c.syncFragrance();
+assert.equal(c.fragranceMinimumQuantity(),10000);assert.equal(c.fragranceOrderMinimum(),10000);assert.equal($('customFragranceQuantity').textContent,'Adedi 10.000 yap (40 koli)');assert.match($('customFragranceNotice').textContent,/en az 10\.000 adet/);assert.equal($('customFragranceQuantity').hidden,false);
+assert.equal(c.fragranceError(),'Farklı koku için en az 10.000 adet seçmelisiniz.');assert.equal(c.customFragranceText('minimum'),'Özel koku için en az 10.000 adet');assert.equal(c.fragranceSnapshot().minimumQuantity,10000);
+$('customFragranceQuantity').onclick();assert.equal($('qty').value,'10000');assert.equal($('customFragranceQuantity').hidden,true,'minimuma ulaşınca düğme kalkar');
+// Yurt dışı (?lang≠tr): koli/palet; Oshibori 1 palet (36 koli), diğerleri 2 palet (72 koli); "koli" Türkçe kalmaz (metin HLI18n.t ile).
+const translated=[];c.HLI18n={foreign:true,t:(s,v)=>{translated.push(s);return '['+s.replace(/\{(\w+)\}/g,(m,k)=>v[k])+']';},number:n=>String(n)};
+$('qty').value='3000';c.syncFragrance();assert.equal(c.fragranceOrderMinimum(),9000);assert.equal($('customFragranceQuantity').textContent,'[Koli sayısını 36 yap (1 palet)]');assert.equal($('customFragranceNotice').textContent,'[Özel koku için en az 1 palet (36 koli = 9000 adet) gerekir. Koku adını yazın; koli sayısını teklif isteğinizde seçersiniz.]');
+$('customFragranceQuantity').onclick();assert.equal($('qty').value,'9000');
+c.selectedProductId='BM12';c.productRules=()=>({unitsPerBox:400,minimum:{white:5200,colored:10000}});$('qty').value='20000';c.syncFragrance();assert.equal(c.fragranceOrderMinimum(),28800,'2 palet = 72 koli × 400');assert.equal($('customFragranceQuantity').textContent,'[Koli sayısını 72 yap (2 palet)]');assert.equal($('customFragranceQuantity').hidden,false,'20.000 adet yurt dışında minimumun altında: düğme 72 koliye götürür');
+assert.match(c.fragranceError(),/72 koli \(2 palet\)/);$('customFragranceQuantity').onclick();assert.equal($('qty').value,'28800');assert.equal(c.fragranceError(),'');
+delete c.HLI18n;$('qty').value='3000';
 c.productRules=()=>({unitsPerBox:3000,minimum:{white:9000,colored:12000}});c.selectedPrintMode='printed';c.syncFragrance();assert.equal(c.fragranceOrderMinimum(),21000);assert.equal($('customFragranceQuantity').textContent,'Adedi 21.000 yap (7 koli)');assert.equal(c.fragranceReady(),false);$('customFragranceQuantity').onclick();assert.equal($('qty').value,'21000');await $('fragranceContinue').onclick();assert(c.fragranceReady());
 c.productRules=()=>({unitsPerBox:3000,minimum:{white:25000,colored:30000}});assert.equal(c.fragranceOrderMinimum(),27000,'higher product minimum also rounds up');
 assert(invalidations>0);assert.match(fs.readFileSync('frontend/style.css','utf8'),/input\[value=other\].*--fragrance-tint:#f4f5f7/);
-console.log('PASS custom fragrance: fifth gray choice, required bounded literal name, explicit 20k quantity action, confirmation invalidation, local restore, fixed scent isolation, no custom network/storage statistics.');
+console.log('PASS custom fragrance: fifth gray choice, required bounded literal name, explicit per-product quantity action (Oshibori 10k / others 20k; foreign 1 or 2 pallets), confirmation invalidation, local restore, fixed scent isolation, no custom network/storage statistics.');
 })().catch(e=>{console.error(e);process.exitCode=1;});

@@ -1619,5 +1619,16 @@
  "Bu fotoğraftan ambalaj tasarımı hazırlanamadı.": "Nu s-a putut pregăti un design de ambalaj din această fotografie.",
  "Görsel yüklemeden fiyat alabilir ya da WhatsApp’tan bize yazabilirsiniz.": "Puteți solicita o ofertă fără imagine sau ne puteți scrie pe WhatsApp.",
  "WhatsApp’tan yazın": "Scrieți-ne pe WhatsApp",
- "Merhaba, fotoğrafımdan ambalaj tasarımı hazırlanamadı. Yardım almak istiyorum.": "Bună ziua, nu s-a putut pregăti un design de ambalaj din fotografia mea. Aș dori ajutor."
+ "Merhaba, fotoğrafımdan ambalaj tasarımı hazırlanamadı. Yardım almak istiyorum.": "Bună ziua, nu s-a putut pregăti un design de ambalaj din fotografia mea. Aș dori ajutor.",
+ "Özel koku için en az 1 palet ({cartons} koli = {units} adet) gerekir. Koku adını yazın; koli sayısını teklif isteğinizde seçersiniz.": "Un parfum personalizat necesită cel puțin 1 palet ({cartons} baxuri = {units} buc.). Scrieți numele parfumului; numărul de baxuri îl alegeți în cererea de ofertă.",
+ "Özel koku için en az {pallets} palet ({cartons} koli = {units} adet) gerekir. Koku adını yazın; koli sayısını teklif isteğinizde seçersiniz.": "Un parfum personalizat necesită cel puțin {pallets} paleți ({cartons} de baxuri = {units} buc.). Scrieți numele parfumului; numărul de baxuri îl alegeți în cererea de ofertă.",
+ "Koli sayısını {cartons} yap (1 palet)": "Setează {cartons} de baxuri (1 palet)",
+ "Koli sayısını {cartons} yap ({pallets} palet)": "Setează {cartons} de baxuri ({pallets} paleți)",
+ "Özel koku için en az {cartons} koli (1 palet) seçin.": "Pentru un parfum personalizat, alegeți cel puțin {cartons} de baxuri (1 palet).",
+ "Özel koku için en az {cartons} koli ({pallets} palet) seçin.": "Pentru un parfum personalizat, alegeți cel puțin {cartons} de baxuri ({pallets} paleți).",
+ "Özel koku: en az 1 palet ({cartons} koli)": "Parfum personalizat: cel puțin 1 palet ({cartons} de baxuri)",
+ "Özel koku: en az {pallets} palet ({cartons} koli)": "Parfum personalizat: cel puțin {pallets} paleți ({cartons} de baxuri)",
+ "Özel koku için en az 1 palet (36 koli) gerekir.": "Un parfum personalizat necesită cel puțin 1 palet (36 de baxuri).",
+ "Özel koku: {name}. Özel koku en az 1 palettir ({cartons} koli).": "Parfum personalizat: {name}. Un parfum personalizat necesită cel puțin 1 palet ({cartons} de baxuri).",
+ "Özel koku: {name}. Özel koku en az {pallets} palettir ({cartons} koli).": "Parfum personalizat: {name}. Un parfum personalizat necesită cel puțin {pallets} paleți ({cartons} de baxuri)."
 }

@@ -1619,5 +1619,16 @@
  "Bu fotoğraftan ambalaj tasarımı hazırlanamadı.": "We could not prepare a pack design from this photo.",
  "Görsel yüklemeden fiyat alabilir ya da WhatsApp’tan bize yazabilirsiniz.": "You can request a quote without an image or message us on WhatsApp.",
  "WhatsApp’tan yazın": "Message us on WhatsApp",
- "Merhaba, fotoğrafımdan ambalaj tasarımı hazırlanamadı. Yardım almak istiyorum.": "Hello, a pack design could not be prepared from my photo. I would like some help."
+ "Merhaba, fotoğrafımdan ambalaj tasarımı hazırlanamadı. Yardım almak istiyorum.": "Hello, a pack design could not be prepared from my photo. I would like some help.",
+ "Özel koku için en az 1 palet ({cartons} koli = {units} adet) gerekir. Koku adını yazın; koli sayısını teklif isteğinizde seçersiniz.": "A custom fragrance requires at least 1 pallet ({cartons} cartons = {units} pcs). Enter the fragrance name; you will choose the number of cartons in your quote request.",
+ "Özel koku için en az {pallets} palet ({cartons} koli = {units} adet) gerekir. Koku adını yazın; koli sayısını teklif isteğinizde seçersiniz.": "A custom fragrance requires at least {pallets} pallets ({cartons} cartons = {units} pcs). Enter the fragrance name; you will choose the number of cartons in your quote request.",
+ "Koli sayısını {cartons} yap (1 palet)": "Set to {cartons} cartons (1 pallet)",
+ "Koli sayısını {cartons} yap ({pallets} palet)": "Set to {cartons} cartons ({pallets} pallets)",
+ "Özel koku için en az {cartons} koli (1 palet) seçin.": "For a custom fragrance, choose at least {cartons} cartons (1 pallet).",
+ "Özel koku için en az {cartons} koli ({pallets} palet) seçin.": "For a custom fragrance, choose at least {cartons} cartons ({pallets} pallets).",
+ "Özel koku: en az 1 palet ({cartons} koli)": "Custom fragrance: at least 1 pallet ({cartons} cartons)",
+ "Özel koku: en az {pallets} palet ({cartons} koli)": "Custom fragrance: at least {pallets} pallets ({cartons} cartons)",
+ "Özel koku için en az 1 palet (36 koli) gerekir.": "A custom fragrance requires at least 1 pallet (36 cartons).",
+ "Özel koku: {name}. Özel koku en az 1 palettir ({cartons} koli).": "Custom fragrance: {name}. A custom fragrance requires at least 1 pallet ({cartons} cartons).",
+ "Özel koku: {name}. Özel koku en az {pallets} palettir ({cartons} koli).": "Custom fragrance: {name}. A custom fragrance requires at least {pallets} pallets ({cartons} cartons)."
 }
