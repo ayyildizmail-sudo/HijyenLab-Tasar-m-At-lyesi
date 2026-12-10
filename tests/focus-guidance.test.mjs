@@ -196,7 +196,7 @@ test('initial product, upload, declaration and all stage defaults use the real e
   assert.equal(f.description.hasAttribute('data-focus-passive'), false);
   f.dispatch('pointerdown', f.doc.getElementById('focusUpload')); assert.equal(c.getActiveGroup(), 'upload', 'first tap promotes before target handler');
   const noLogo = f.doc.getElementById('personaNoLogo'); noLogo.open = true; f.flush(); f.focus('declarationContinue'); assert.equal(c.getActiveGroup(), 'declaration-choices');
-  for (const [stage, group] of [['pdfPicker','pdf'], ['photoEditor','photo'], ['whiteCarrierPanel','source-review'], ['rearPreview','rear'], ['fragrancePanel','fragrance'], ['pricing','quote-contact'], ['summary','summary-download']]) { f.show(stage); assert.equal(c.getActiveGroup(), group, stage); f.focus(stage + 'Heading'); assert.equal(c.getActiveGroup(), group, 'native heading focus retains useful panel'); }
+  for (const [stage, group] of [['pdfPicker','pdf'], ['photoEditor','photo'], ['whiteCarrierPanel','source-review'], ['rearPreview','rear'], ['fragrancePanel','fragrance'], ['pricing','quote-settings'], ['summary','summary-download']]) { f.show(stage); assert.equal(c.getActiveGroup(), group, stage); f.focus(stage + 'Heading'); assert.equal(c.getActiveGroup(), group, 'native heading focus retains useful panel'); }
   assert.equal(f.model.mount(f.doc), c, 'mount is idempotent');
 });
 
@@ -296,7 +296,7 @@ test('body-level and late dialogs own visual attention without changing native f
   assert.equal(f.controller.getActiveGroup(), 'help-dialog'); assert.equal(f.helpDialog.style.getPropertyValue('--focus-guidance-accent'), '#b58a43');
   assert.equal(f.doc.activeElement.id, 'contactMessage'); assert.equal(f.helpDialog.hasAttribute('data-focus-passive'), false);
   f.dispatch('pointerdown', f.doc.getElementById('province')); assert.equal(f.controller.getActiveGroup(), 'help-dialog', 'background cannot steal native modal attention');
-  f.helpDialog.open = false; f.doc.activeElement = null; f.flush(); assert.equal(f.controller.getActiveGroup(), 'quote-contact');
+  f.helpDialog.open = false; f.doc.activeElement = null; f.flush(); assert.equal(f.controller.getActiveGroup(), 'quote-settings');
   const request = f.add('dialog', 'visitorRequestDialog'); const consent = f.add('input', 'requestConsent', request); consent.type = 'checkbox'; request.open = true; f.flush(); f.focus(consent);
   assert.equal(f.controller.getActiveGroup(), 'request-dialog'); assert.equal(consent.checked, false); assert.equal(consent.disabled, false);
   const activeBefore = f.doc.activeElement; f.controller.destroy(); f.flush(); assert.equal(f.doc.activeElement, activeBefore); assert.equal(request.hasAttribute('data-focus-group'), false);

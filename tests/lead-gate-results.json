@@ -60,7 +60,7 @@
     "status": "PASS"
   },
   {
-    "name": "Price breakdown hidden without required data",
+    "name": "Price breakdown visible before contact data",
     "status": "PASS"
   }
 ]

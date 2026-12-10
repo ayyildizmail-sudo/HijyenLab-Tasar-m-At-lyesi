@@ -27,11 +27,11 @@ assert.match(html,/<select[^>]*id="province"/);assert.match(html,/<select[^>]*id
 assert(nodes.province.children.some(n=>n.value==='Muğla'));assert.equal(nodes.leadError.hidden,true);
 function type(id,value){nodes[id].value=value;nodes[id].fire('input');}
 type('customerName','Test Otel');nodes.customerName.fire('blur');type('contactName','Ayşe');nodes.contactName.fire('blur');type('contactPhone','05321234567');nodes.contactPhone.fire('blur');
-assert.equal(nodes.leadError.hidden,true,'empty delivery is absent from contact banner');assert.equal(article.hidden,true,'empty province still blocks quote');
+assert.equal(nodes.leadError.hidden,true,'empty delivery is absent from contact banner');assert.equal(article.hidden,false,'price area stays visible; quote is blocked below');
 let prevented=false;nodes.quoteOpen.onclick({preventDefault(){prevented=true;}});assert(prevented);assert.equal(active,'province');assert.equal(scrolled,'province');assert.equal(nodes.leadError.hidden,true);
 nodes.province.value='Muğla';ctx.setDistrict();nodes.province.fire('change');assert.equal(nodes.district.required,true);assert.equal(nodes.districtField.hidden,false);assert.equal(ctx.validateLead(true),false);assert.equal(active,'district');assert.equal(nodes.leadError.hidden,true);
 nodes.district.value='Bodrum';nodes.district.fire('change');assert.equal(article.hidden,false);
-for(const value of ['', 'A','Ayşe']){type('contactName',value);nodes.contactName.fire('blur');assert.equal(nodes.contactName.value,value);assert.equal(article.hidden,value.length<2);assert.equal(nodes.leadError.hidden,value.length>=2);}
+for(const value of ['', 'A','Ayşe']){type('contactName',value);nodes.contactName.fire('blur');assert.equal(nodes.contactName.value,value);assert.equal(article.hidden,false,'price visible whatever the contact state');assert.equal(ctx.validateLead(false),value.length>=2);assert.equal(nodes.leadError.hidden,value.length>=2);}
 nodes.province.value='Antalya';ctx.setDistrict();nodes.province.fire('change');assert.equal(nodes.district.required,false);assert.equal(nodes.districtField.hidden,true);assert.equal(ctx.validateLead(false),true);
 // The ID-specific rule beats the later generic welcome-layout focus selector.
 const inputRule=css.match(/#leadFields input \{([^}]+)\}/)[1],focusRule=css.match(/#leadFields input:focus-visible \{([^}]+)\}/)[1];
