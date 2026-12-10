@@ -44,7 +44,12 @@ h2 span{font-size:8.5pt;font-weight:400;color:#4a5f7a}
 figure{text-align:center}figure img{width:100%;display:block}.g3 img{aspect-ratio:1.6;object-fit:cover}.g4 img{aspect-ratio:1.7;object-fit:contain}
 figcaption{font-size:7.6pt;font-weight:600;color:#0b3558;line-height:1.2;margin-top:.3mm}
 .alt{position:absolute;left:0;right:0;bottom:0;background:#0b3558;color:#eaf2fa;padding:4mm 16mm;display:flex;justify-content:space-between;align-items:center;font-size:9pt}
-.alt b{color:#fff;font-size:10pt;white-space:nowrap}.alt span:last-child{white-space:nowrap}.not{position:absolute;left:16mm;right:16mm;bottom:21mm;font-size:7pt;color:#4a5f7a}"""
+.alt b{color:#fff;font-size:10pt;white-space:nowrap}.alt span:last-child{white-space:nowrap}.not{position:absolute;left:16mm;right:16mm;bottom:21mm;font-size:7pt;color:#4a5f7a}
+.alt{gap:6mm}.alt a{color:inherit;text-decoration:none}.alt .qr{display:flex;align-items:center;gap:3mm}.alt .qr img{width:12mm;height:12mm}
+.vaka{display:grid;grid-template-columns:62mm 1fr;gap:6mm;align-items:center;border:1px solid #c6d9ec;border-radius:3mm;padding:5mm 6mm;margin-top:6mm;background:#f6f9fc}
+.vaka img{width:100%;display:block}.vaka small{font-size:8pt;font-weight:600;color:#29537B;text-transform:uppercase;letter-spacing:.08em}
+.vaka h3{font-size:15pt;color:#0b3558;margin:1mm 0 2mm}.vaka p{font-size:10pt;line-height:1.45;color:#2a3f5c}.vaka p+p{margin-top:1.5mm}
+.giris{font-size:11pt;line-height:1.5;color:#2a3f5c;margin-top:6mm}"""
 
 
 def kart(gorsel, isim):
@@ -55,17 +60,45 @@ def kart(gorsel, isim):
     return f'<figure><img src="{yol}" alt="{e(isim)}"><figcaption>{e(isim)}</figcaption></figure>'
 
 
+VAKALAR = [  # Hakan Bey teyidi, 10 Aralık 2026. Rakam yazılmaz.
+    ("Restoran", "Novikov Bodrum", "varliklar/cesitler/novikov_katli.jpg",
+     "Markasının kırmızı zemininde, logolu ve tek tek paketli ıslak havlu.",
+     "Yemekten sonra masaya bırakılıyor; misafirin masadan kalkmadan önce gördüğü son şey Novikov'un logosu."),
+    ("Otel", "Hilton", "varliklar/vaka/hilton_renkli.jpg",
+     "Renkli zeminli, logolu ve tek tek paketli ıslak havlu.",
+     "Restoranlarda, odalarda, havuz başında ve plajda misafire aynı tasarımla sunuluyor."),
+    ("Otel ve spa", "Çırağan Palace Kempinski", "varliklar/cesitler/ciragan_katli.jpg",
+     "Koyu renkli zemin üzerinde, sarayın logosuyla tek tek paketli ıslak havlu.",
+     "Restoranlardan odalara, havuzdan spa ve hamama kadar otelin her alanında kullanılıyor."),
+]
+
+ALT = ('<div class="alt"><span><b>Logonuzu gönderin; görseli en geç 2 saatte, ücretsiz.</b></span>'
+       '<span class="qr"><span><a href="tel:+905425699869">0 (542) 569 98 69</a> · '
+       '<a href="mailto:info@hijyenlab.com">info@hijyenlab.com</a> · <a href="https://hijyenlab.com">hijyenlab.com</a></span>'
+       '<a href="https://hijyenlab.com"><img src="varliklar/qr_hijyenlab_beyaz.svg" alt="hijyenlab.com QR kodu"></a></span></div>')
+
+
+def vaka_karti(sektor, ad, gorsel, urun, kullanim):
+    return (f'<div class="vaka"><img src="{gorsel}" alt="{e(ad)} logolu ıslak havlu"><div><small>{e(sektor)}</small>'
+            f'<h3>{e(ad)}</h3><p>{e(urun)}</p><p>{e(kullanim)}</p></div></div>')
+
+
 def sayfa():
-    toplam = sum(len(l) for _, l in GRUPLAR)
-    bolumler = "".join(f'<h2>{e(b)} <span>{len(l)} müşteri</span></h2><div class="g8">' + "".join(kart(g, i) for g, i in l) + "</div>"
+    bolumler = "".join(f'<h2>{e(b)}</h2><div class="g8">' + "".join(kart(g, i) for g, i in l) + "</div>"
                        for b, l in GRUPLAR)
+    bas = '<div class="bas"><img src="varliklar/hijyenlab_logo.svg" alt="HijyenLab"><h1>{}<span>{}</span></h1></div>'
     return (f'<!doctype html><html lang="tr"><head><meta charset="utf-8"><title>HijyenLab · Referanslarımız</title>'
             f'<style>{CSS}</style></head><body><section class="s">'
-            f'<div class="bas"><img src="varliklar/hijyenlab_logo.svg" alt="HijyenLab"><h1>Referanslarımız<span>{toplam} müşterimiz için ürettiğimiz logolu ıslak havlu ve mendiller</span></h1></div>'
-            f'<div class="ic">{bolumler}</div>'
+            + bas.format("Referanslarımız", "Müşterilerimiz için ürettiğimiz logolu ıslak havlu ve mendiller")
+            + f'<div class="ic">{bolumler}</div>'
             f'<p class="not">Logolar müşterilerimizin izniyle kullanılmıştır; markalar sahiplerine aittir. Görseller baskılı paketlerin temsili sunumudur.</p>'
-            f'<div class="alt"><span><b>Logonuzu gönderin; görseli en geç 2 saatte, ücretsiz.</b></span>'
-            f'<span>0 (542) 569 98 69 · info@hijyenlab.com · hijyenlab.com</span></div></section></body></html>')
+            + ALT + '</section><section class="s">'
+            + bas.format("Müşterilerimiz nasıl kullanıyor", "Üç işletme, üç kullanım")
+            + '<div class="ic"><p class="giris">Aynı ürün, her işletmede kendi markasının rengiyle ve kendi misafirinin '
+            'anında. Sizin işletmeniz için de logolu paketin görselini ücretsiz hazırlayalım.</p>'
+            + "".join(vaka_karti(*v) for v in VAKALAR) + '</div>'
+            '<p class="not">Bilgiler müşterilerimizin izniyle paylaşılmıştır. Görseller baskılı paketlerin temsili sunumudur.</p>'
+            + ALT + '</section></body></html>')
 
 
 if __name__ == "__main__":

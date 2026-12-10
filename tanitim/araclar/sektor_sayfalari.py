@@ -119,10 +119,10 @@ h1{font-family:"Inter Display","Inter",sans-serif;font-size:24pt;line-height:1.1
 .sv img{width:30mm;height:20mm;object-fit:contain;flex:none}.sv b{display:block;font-size:11.5pt;color:#0b3558}.sv p{font-size:9.8pt;line-height:1.4;color:#2a3f5c}
 .adim{display:flex;gap:3mm;margin-top:4mm}.adim div{flex:1;background:#fff;border:1px solid #c6d9ec;border-radius:3.5mm;padding:2.5mm 3mm;font-size:9.5pt;color:#2a3f5c}
 .adim b{display:block;color:#29537B;font-size:10.5pt;margin-bottom:1mm}
-.cagri{position:absolute;left:16mm;right:16mm;bottom:20mm;background:#0b3558;border-left:3mm solid #D9622B;color:#eaf2fa;border-radius:4mm;padding:4.5mm 7mm;display:flex;justify-content:space-between;gap:6mm;align-items:center}
+.cagri{position:absolute;left:16mm;right:16mm;bottom:17mm;background:#0b3558;border-left:3mm solid #D9622B;color:#eaf2fa;border-radius:4mm;padding:3.5mm 7mm;display:flex;justify-content:space-between;gap:6mm;align-items:center}
 .cip{display:inline-block;background:#D9622B;color:#fff;font-size:7.5pt;font-weight:800;letter-spacing:.1em;border-radius:99px;padding:.6mm 2.5mm;margin-bottom:2mm}
-.cagri b{font-size:13pt;display:block;color:#fff;line-height:1.3}.cagri p{font-size:9pt;color:#cfe0f1;margin-top:1.5mm}
-.cagri p b.iki{display:inline;font-size:9pt;color:#fff}.cagri .il{text-align:right;font-size:10pt;line-height:1.6;white-space:nowrap;color:#fff}
+.cagri b{font-size:12.5pt;display:block;color:#fff;line-height:1.3}.cagri p{font-size:9pt;color:#cfe0f1;margin-top:1.5mm}
+.cagri p b.iki{display:inline;font-size:9pt;color:#fff}.cagri .il{text-align:right;font-size:10pt;line-height:1.6;white-space:nowrap;color:#fff}.cagri .il a{color:#fff;text-decoration:none}.cagri .qr{width:17mm;height:17mm;flex:none}
 .gr{margin-top:3mm;margin-bottom:0}.gr h3{font-size:11pt;color:#0b3558;margin-bottom:2mm}.gr h3 span{font-weight:400;font-size:8.5pt;color:#4a5f7a}
 .gr div{display:grid;grid-template-columns:repeat(4,1fr);gap:3mm}.gr img{width:100%;aspect-ratio:2.3;object-fit:contain}.gr figure{margin:0;text-align:center}.gr figcaption{font-size:8pt;font-weight:600;color:#0b3558;margin-top:.5mm}
 .bl{display:flex;gap:2mm;margin-top:6mm}
@@ -165,8 +165,9 @@ def sayfa(ad: str, s: dict) -> str:
             f'<div class="bas"><div class="ust"><img src="../varliklar/hijyenlab_logo.svg" alt="HijyenLab"><div class="et">{e(s["etiket"])}</div></div>'
             f'<h1>{e(s["baslik"])}</h1><p class="giris">{e(s["giris"])}</p></div>'
             f'<div class="ic"><div class="urunler">{urunler}</div><div class="f">{faydalar}</div>{orta}</div>'
-            f'<div class="cagri"><div><span class="cip">ÜCRETSİZ</span><b>{e(cagri)}</b><p><b class="iki">Ücretsiz:</b> numune, kargo bizden · <b class="iki">Ücretli:</b> denemek için baskısız tek koli, fiyatı teklifle · Geri dönüştürülebilir ürünler</p></div>'
-            f'<div class="il">0 (542) 569 98 69<br>info@hijyenlab.com<br>hijyenlab.com</div></div>'
+            f'<div class="cagri"><div><span class="cip">ÜCRETSİZ</span><b>{e(cagri)}</b><p><b class="iki">Ücretsiz:</b> numune, kargo bizden · <b class="iki">Ücretli:</b> denemek için baskısız tek koli, fiyatı teklifle · Geri dönüştürülebilir ürünler<br>Üretim süresi onaydan sonra yaklaşık 25 gün, tekrar siparişte 20&nbsp;gün</p></div>'
+            f'<div class="il"><a href="tel:+905425699869">0 (542) 569 98 69</a><br><a href="mailto:info@hijyenlab.com">info@hijyenlab.com</a><br><a href="https://hijyenlab.com">hijyenlab.com</a></div>'
+            f'<img class="qr" src="../varliklar/qr_hijyenlab_beyaz.svg" alt="hijyenlab.com QR kodu"></div>'
             f'<div class="alt"><span>İKA Kurumsal Tedarik Hizmetleri Ltd. Şti.</span>'
             f'<span>{"Üstteki marka adları örnek tasarımdır; alttakiler müşterilerimizdir (izinle)." if ad in ORNEK_KARTLI else "Görsellerdeki logolar müşterilerimize aittir (izinle)."}</span></div>'
             f"</section></body></html>")
