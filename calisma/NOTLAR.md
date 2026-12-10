@@ -422,3 +422,11 @@ Kullanıcı onayladı; çevirilerde bu farklar bilerek korunur:
 - uzman_atolye_olcum: "Bu ürünle fiyat alın" → atölye ?urun=<kod> (açıkken önce yeniden yüklemeden geçiş: hl_site komutu → hl_atolye_urun_hazir yanıtı; 800 ms yanıt yoksa yeniden yükleme, logo yüklendiyse 11 dilde onay); atolye.hijyenlab.com postMessage (type hl_atolye) → gtag + dataLayer; talep için ayrıca hl_atolye_talep. Atölye tarafı dalı: ozellik/denetim-duzeltmeleri (yayına alınınca çalışır; önce ?urun yok sayılır, zarar vermez).
 - paketle: MENU_LISTESI.txt eklendi, google-sema arşivden çıkarıldı.
 - 09.12 (atölye ekibinin bildirdiği hata): ürün sayfalarındaki fiyat al bağlantıları …/?urun=KOD#hl-atolye-uygulama (rulo BM12, katlı BM545, mendil BM21, oshibori OSHIBORI); ana sayfa hash ile açılırken ?urun okunur; 'gecersiz' yanıtında da yeniden yükleme yedeğine dönülür. onizleme_uret bağlantılarda sorguyu korur.
+
+## 10.12.2026 · Ürün adları (denetim 3, kullanıcı onayı: 11 dilin hepsinde)
+- Modül: `araclar/uzman_d3_adlar.py` (son_duzeltmeler kancası, en sonda; `uzman_d3_teknik`ten sonra). Kaynak (blog taslakları, itblog, dil_paket) değiştirilmedi: kural her derlemede çıktılara yeniden uygulanır, ikinci çalıştırma 0 değişiklik.
+- Uygulanan: EN rolled wet towel / hot towel warmer / "Alcohol-based (Turkish cologne) versions"; DE gerollte Feuchttücher (çekim ekleri korunur) / Heißtuchwärmer; FR serviette roulée / réchauffeur de serviettes chaudes; ES toalla enrollada; IT salvietta arrotolata / riscaldatore per salviette (lo→il, nello→nel…); RU свёрнутые (sıfat ekleri aynı); RO șervețel rulat/rulate; EL τυλιγμένη υγρή πετσέτα (sıfat öne, hâl uyumlu); AR طبقة الحماية (لامينيشن); ES/RU/AR "(nonwoven)" kalktı (yalnız blog 14 terim yazısında kalır).
+- DE'de rapordaki "gerollte Erfrischungstücher" yerine "gerollte Feuchttücher": sitede "Erfrischungstücher" ıslak mendilin adı, katlı ürün "Gefaltete Feuchttücher".
+- Dokunulmayan: adresler/slug'lar, dosya adları, href içindeki WhatsApp hazır mesajları (URL kodlu), data-*/value. Atölye (cok-dil) hariç.
+- SEO satırları (başlık ≤60, açıklama ≤155) uzayınca yalnız o satırlar kısaltıldı (SEO_ADIM listesi).
+- Görüntüler: `reports/denetim-3/adlar/`.
