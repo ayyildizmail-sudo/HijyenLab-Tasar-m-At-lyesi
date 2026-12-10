@@ -52,6 +52,7 @@ Klasör yapısı (ZIP açılınca):
      DENEME_MODU=1
      PANEL_HTTPS=1
      CIKIS_URL_KOK=https://panel.hijyenlab.com/cik
+     (CIKIS_URL_KOK zorunludur: https ile başlamazsa uygulama canlı tanıtım maili göndermez.)
    Şu üç satırı BOŞ bırakın, Hakan Bey kendisi dolduracak (şifreleri bize ve size iletmiyor):
      MAIL_SIFRESI=   (info@hijyenlab.com'un mail şifresi)
      ANTHROPIC_API_KEY=   (Claude API anahtarı)
@@ -73,7 +74,7 @@ Klasör yapısı (ZIP açılınca):
      - overpass-api.de : 443 (OpenStreetMap'ten işletme arama)
      - işletmelerin web siteleri : 443/80 (herkese açık iletişim e-postasını bulmak için, robots.txt'ye uyar, 2 sn arayla)
 
-8. Kontrol: Sanal ortamda uygulama klasöründe  python -m pytest -q  komutu "121 passed" vermeli. Sonra https://panel.hijyenlab.com açılınca giriş sayfası görünmeli.
+8. Kontrol: Sanal ortamda uygulama klasöründe  python -m pytest -q  komutu "123 passed" vermeli. Sonra https://panel.hijyenlab.com açılınca giriş sayfası görünmeli.
 
 == 4) BİZE DÖNÜŞ ==
 
