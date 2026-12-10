@@ -25,7 +25,8 @@ def kucuk_ad(ad):
 
 
 # ---------------- O23: ürün üst görseli ----------------
-SAHNE = {'rulo': 'restoran-logolu-islak-mendil', 'katli': 'otel-logolu-islak-havlu', 'mendil': 'sirket-logolu-islak-mendil'}
+SAHNE = {'rulo': 'restoran-logolu-islak-mendil', 'katli': 'otel-logolu-islak-havlu', 'mendil': 'restoran-servis-logolu-islak-mendil'}
+ESKI_SAHNE = {'mendil': 'sirket-logolu-islak-mendil'}  # 10.12: kullanıcı restoran fotoğrafını seçti
 SAHNE_CSS = ('/*d2-sahne*/.hl-yeni .gorsel.foto.sahne{position:relative;aspect-ratio:16/10}'
              '.hl-yeni .gorsel.foto.sahne>img:first-child{width:100%;height:100%;object-fit:cover}'
              '.hl-yeni .gorsel.foto.sahne img.paket{position:absolute;inset-inline-end:14px;bottom:14px;width:44%;max-width:250px;height:auto;'
@@ -40,6 +41,8 @@ def SRCSET(s):
 
 def urun_sahne(t, tur):
     s = SAHNE[tur]
+    if tur in ESKI_SAHNE:
+        t = t.replace(f'{SITE}{ESKI_SAHNE[tur]}-', f'{SITE}{s}-')
     if 'gorsel foto sahne' in t:
         # telefon için 600 px sürüm (yüksek çözünürlüklü telefonlar 1200'ü seçiyordu)
         return t.replace(f'srcset="{SITE}{s}-800.webp 800w, {SITE}{s}-1200.webp 1200w" sizes="(max-width:760px) 100vw, 560px"', SRCSET(s))
