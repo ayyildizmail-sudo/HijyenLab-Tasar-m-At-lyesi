@@ -4,7 +4,8 @@ Paket: gerçek boş paket görseli (varliklar/bos_mockup). Açılmış havlu: ü
 çizilmiş dikdörtgen, kumaş dokusu çizimiyle doldurulur. Ölçüler mm cinsinden ve aynı
 ölçekte çizilir; müşteri "küçük paketten ne büyüklükte havlu çıkıyor" sorusunun cevabını görür.
 
-Kullanım (tanitim/ klasöründen): python araclar/olcu_karsilastirma.py
+Kullanım (tanitim/ klasöründen): python araclar/olcu_karsilastirma.py [en]
+("en" verilirse İngilizce etiketlerle gorseller/olcu_<kod>_en.jpg üretilir.)
 """
 import sys
 from pathlib import Path
@@ -76,8 +77,17 @@ def olcu_cizgisi(d, x1, y1, x2, y2, yazi, yatay=True):
     return None
 
 
-def olustur(kod, doku):
+ETIKET_EN = {"rulo": "Pack · 17 cm", "katli": "Pack · 14 cm", "mendil": "Pack · 12×7 cm"}
+
+
+def olustur(kod, doku, dil="tr"):
     dosya, gen_mm, (en, boy), baslik, paket_etiket = URUNLER[kod]
+    if dil == "en":
+        paket_etiket = ETIKET_EN[kod]
+    acinca = "unfolds" if dil == "en" else "açınca"
+    acilmis = ("Unfolded wipe" if kod == "mendil" else "Unfolded towel") if dil == "en" else (
+        "Açılmış mendil" if kod == "mendil" else "Açılmış havlu")
+    ad = f"olcu_{kod}_en.jpg" if dil == "en" else f"olcu_{kod}.jpg"
     pk = paket_goruntusu(dosya, gen_mm)
     hw, hh = int(en * PX_MM), int(boy * PX_MM)
     # açılmış havlu: doku ile dolu, köşeleri hafif yuvarlak
@@ -105,7 +115,7 @@ def olustur(kod, doku):
     ay = ust + hh // 2
     d.line([(ax, ay), (ax + ok_alan - 70, ay)], fill=MAVI, width=9)
     d.polygon([(ax + ok_alan - 70, ay - 28), (ax + ok_alan - 25, ay), (ax + ok_alan - 70, ay + 28)], fill=MAVI)
-    d.text((ax + (ok_alan - 40) / 2 - d.textlength("açınca", font=f(48, "Medium")) / 2, ay - 80), "açınca",
+    d.text((ax + (ok_alan - 40) / 2 - d.textlength(acinca, font=f(48, "Medium")) / 2, ay - 80), acinca,
            font=f(48, "Medium"), fill=SOLUK)
     hx = ax + ok_alan
     golgeli_yapistir(can, havlu, (hx, ust), op=0.18, blur=22, dy=12)
@@ -113,12 +123,12 @@ def olustur(kod, doku):
     olcu_cizgisi(d, hx, ust + hh + 70, hx + hw, ust + hh + 70, f"{en / 10:g} cm")
     t = olcu_cizgisi(d, hx + hw + 70, ust, hx + hw + 70, ust + hh, f"{boy / 10:g} cm", yatay=False)
     can.alpha_composite(t, (hx + hw + 70 - t.width // 2, ust + hh // 2 - t.height // 2))  # çizginin üstüne
-    d.text((hx, ust + hh + 140), "Açılmış mendil" if kod == "mendil" else "Açılmış havlu", font=f(58), fill=SOLUK)
-    can.convert("RGB").save(OUT / f"olcu_{kod}.jpg", quality=92)
-    return OUT / f"olcu_{kod}.jpg"
+    d.text((hx, ust + hh + 140), acilmis, font=f(58), fill=SOLUK)
+    can.convert("RGB").save(OUT / ad, quality=92)
+    return OUT / ad
 
 
 if __name__ == "__main__":
     doku = KD.nonwoven().crop((200, 200, 900, 900))
     for k in URUNLER:
-        print(olustur(k, doku))
+        print(olustur(k, doku, "en" if "en" in sys.argv[1:] else "tr"))

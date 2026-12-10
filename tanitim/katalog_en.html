@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>HijyenLab Corporate Product Catalogue</title>
+<style>
+  @page { size: A4; margin: 0; }
+  /* Renkler fiyat teklifi şablonuyla aynı: zemin #cfe0f1, çizgi #1f5f96, yazı #0b3558 */
+  :root {
+    --lacivert: #0b3558; --mavi: #29537B; --vurgu: #D9622B; --vurgu-acik: #FCEDE4; --zemin: #cfe0f1; --acik: #e4eef8; --cizgi: #c6d9ec;
+    --yazi: #13294b; --soluk: #4a5f7a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #fff; }
+  body { font-family: "Inter", sans-serif; color: var(--yazi); font-size: 10.5pt; line-height: 1.5;
+         -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .sayfa { width: 210mm; height: 297mm; position: relative; overflow: hidden; page-break-after: always;
+           padding: 18mm 18mm 22mm; }
+  .sayfa:last-child { page-break-after: auto; }
+  .alt { position: absolute; left: 18mm; right: 18mm; bottom: 10mm; display: flex; justify-content: space-between;
+         font-size: 8pt; color: var(--soluk); border-top: 1px solid var(--cizgi); padding-top: 3mm; }
+  .logo { display: block; }
+  .ust-etiket { font-size: 8.5pt; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--mavi); }
+  h2 { font-family: "Inter Display", "Inter", sans-serif; font-size: 22pt; line-height: 1.15; color: var(--lacivert); letter-spacing: -0.015em; margin: 2mm 0 5mm; }
+  h3 { font-size: 12.5pt; color: var(--lacivert); margin-bottom: 1.5mm; }
+  p + p { margin-top: 2.5mm; }
+  .giris { font-size: 11.5pt; color: #2a3f5c; max-width: 165mm; }
+  .izgara2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; }
+  .izgara3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 5mm; }
+  .kart { background: var(--acik); border: 1px solid var(--cizgi); border-radius: 4mm; padding: 6mm; }
+  .kart.beyaz { background: #fff; }
+  .sayi { font-family: "Inter Display", sans-serif; font-size: 24pt; font-weight: 800; color: var(--mavi); line-height: 1; }
+  .soluk { color: var(--soluk); }
+  .kucuk { font-size: 8.5pt; }
+  ul.liste { list-style: none; }
+  ul.liste li { padding-left: 5mm; position: relative; margin: 1.2mm 0; }
+  ul.liste li::before { content: ""; position: absolute; left: 0; top: 2.1mm; width: 2mm; height: 2mm; border-radius: 50%; background: var(--mavi); }
+  table { width: 100%; border-collapse: collapse; font-size: 9.5pt; }
+  th { background: var(--zemin); color: var(--lacivert); text-align: left; padding: 2.5mm 3mm; font-weight: 700; border-bottom: 2px solid var(--mavi); }
+  td { padding: 2.6mm 3mm; border-bottom: 1px solid var(--cizgi); vertical-align: top; }
+  .etiket { display: inline-block; font-size: 8pt; font-weight: 600; color: var(--lacivert); background: #fff;
+            border: 1px solid var(--cizgi); border-radius: 99px; padding: .4mm 2.5mm; margin: .8mm 1mm 0 0; }
+  img { display: block; max-width: 100%; }
+
+  /* Kapak */
+  .kapak { padding: 0; }
+  .kapak .bas { background: var(--zemin); border-bottom: 2mm solid var(--mavi); padding: 22mm 18mm 14mm; }
+  .kapak .bas .logo { width: 62mm; }
+  .kapak .slogan { font-family: "Inter Display", sans-serif; font-size: 26pt; line-height: 1.18; font-weight: 700;
+                   color: var(--lacivert); margin-top: 12mm; max-width: 160mm; letter-spacing: -0.015em; }
+  .kapak .alt-baslik { margin-top: 5mm; font-size: 12pt; color: #2a3f5c; max-width: 160mm; }
+  .kapak .urunler { position: absolute; left: 14mm; right: 14mm; top: 128mm; display: grid;
+                    grid-template-columns: 1fr 1fr; gap: 2mm 6mm; align-items: center; }
+  .kapak .urunler img { width: 100%; }
+  .kapak .serit { position: absolute; left: 0; right: 0; bottom: 0; height: 24mm; background: var(--zemin);
+                  border-top: 1.2mm solid var(--mavi); display: flex; align-items: center; justify-content: space-between;
+                  padding: 0 18mm; font-size: 10pt; font-weight: 700; color: var(--lacivert); }
+
+  /* Ürün kartları */
+  .urun { background: #fff; border: 1px solid var(--cizgi); border-radius: 4mm; overflow: hidden; display: flex; flex-direction: column; }
+  .urun .foto { height: 50mm; display: flex; align-items: center; justify-content: center; padding: 1mm 3mm 0; }
+  .urun .foto img { max-height: 100%; }
+  .rulo .urun .foto { height: 34mm; }
+  .rulo .izgara2 { gap: 5mm; }
+  .rulo h2 { margin-bottom: 4mm; }
+  .urun .icerik { padding: 3mm 5mm 5mm; border-top: 1px solid var(--cizgi); }
+  .urun .kod { font-size: 8pt; font-weight: 700; color: var(--mavi); letter-spacing: .08em; }
+  .ozellik { display: grid; grid-template-columns: auto 1fr; gap: .6mm 3mm; font-size: 8.8pt; margin-top: 2mm; }
+  .ozellik dt { color: var(--soluk); } .ozellik dd { font-weight: 600; }
+
+  .olcu { border: 1px solid var(--cizgi); border-radius: 4mm; overflow: hidden; background: #fff; padding: 2mm 3mm 3mm; }
+  .olcu img { width: 100%; }
+  .olcu figcaption { font-size: 9pt; font-weight: 700; color: var(--lacivert); padding-top: 1mm; }
+  .olcu figcaption span { display: block; font-weight: 400; color: var(--soluk); font-size: 8pt; }
+  table.fayda th span { font-weight: 400; font-size: 8pt; }
+  table.fayda td:first-child { color: var(--soluk); font-weight: 600; width: 24mm; }
+  table.fayda td { font-size: 9pt; padding: 1.6mm 3mm; }
+  table.fayda th { padding: 2mm 3mm; }
+  .kumas-sayfa .izgara2 { gap: 4mm !important; }
+  .kumas-sayfa h2 { margin-bottom: 3mm; }
+  .servis-baslik { display:flex; align-items:center; gap:3mm; margin-bottom:2mm; }
+  .servis-baslik h3 { margin:0; }
+  .servis-ikon { width:10mm; height:10mm; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:15pt; color:#fff; }
+  .kart.sicak { background:#fff3ea url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22120%22%20height%3D%22120%22%20viewBox%3D%220%200%20120%20120%22%3E%3Cpath%20d%3D%22M20.0%2052.0c-6.0%20-6.0%206.0%20-10.0%200%20-17.0s6.0%20-12.0%200%20-18.0M29.0%2052.0c-6.0%20-6.0%206.0%20-10.0%200%20-17.0s6.0%20-12.0%200%20-18.0M38.0%2052.0c-6.0%20-6.0%206.0%20-10.0%200%20-17.0s6.0%20-12.0%200%20-18.0M74.0%20108.0c-4.8%20-4.8%204.8%20-8.0%200%20-13.6s4.8%20-9.6%200%20-14.4M81.2%20108.0c-4.8%20-4.8%204.8%20-8.0%200%20-13.6s4.8%20-9.6%200%20-14.4M88.4%20108.0c-4.8%20-4.8%204.8%20-8.0%200%20-13.6s4.8%20-9.6%200%20-14.4M86.0%2040.0c-3.3%20-3.3%203.3%20-5.5%200%20-9.4s3.3%20-6.6%200%20-9.9M91.0%2040.0c-3.3%20-3.3%203.3%20-5.5%200%20-9.4s3.3%20-6.6%200%20-9.9M95.9%2040.0c-3.3%20-3.3%203.3%20-5.5%200%20-9.4s3.3%20-6.6%200%20-9.9%22%20stroke%3D%22%23f07a3a%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22%20opacity%3D%22.17%22/%3E%3C/svg%3E") repeat; background-size:30mm 30mm; border-color:#ffd3b5; }
+  .kart.sicak .servis-ikon { background:#f07a3a; }
+  .kart.serin { background:#eaf6fd url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22120%22%20height%3D%22120%22%20viewBox%3D%220%200%20120%20120%22%3E%3Cpath%20d%3D%22M30.0%2032.0L44.0%2032.0M37.7%2032.0L41.1%2029.1M37.7%2032.0L41.1%2034.9M30.0%2032.0L37.0%2044.1M33.9%2038.7L38.1%2040.2M33.9%2038.7L33.1%2043.1M30.0%2032.0L23.0%2044.1M26.2%2038.7L26.9%2043.1M26.2%2038.7L21.9%2040.2M30.0%2032.0L16.0%2032.0M22.3%2032.0L18.9%2034.9M22.3%2032.0L18.9%2029.1M30.0%2032.0L23.0%2019.9M26.1%2025.3L21.9%2023.8M26.1%2025.3L26.9%2020.9M30.0%2032.0L37.0%2019.9M33.9%2025.3L33.1%2020.9M33.9%2025.3L38.1%2023.8M88.0%2078.0L97.7%2080.6M93.3%2079.4L96.2%2078.1M93.3%2079.4L95.1%2082.0M88.0%2078.0L90.6%2087.7M89.4%2083.3L92.0%2085.1M89.4%2083.3L88.1%2086.2M88.0%2078.0L80.9%2085.1M84.1%2081.9L83.8%2085.1M84.1%2081.9L80.9%2082.2M88.0%2078.0L78.3%2075.4M82.7%2076.6L79.8%2077.9M82.7%2076.6L80.9%2074.0M88.0%2078.0L85.4%2068.3M86.6%2072.7L84.0%2070.9M86.6%2072.7L87.9%2069.8M88.0%2078.0L95.1%2070.9M91.9%2074.1L92.2%2070.9M91.9%2074.1L95.1%2073.8M92.0%2022.0L97.2%2025.0M94.9%2023.6L96.7%2023.3M94.9%2023.6L95.5%2025.5M92.0%2022.0L92.0%2028.0M92.0%2025.3L93.2%2026.8M92.0%2025.3L90.8%2026.8M92.0%2022.0L86.8%2025.0M89.1%2023.6L88.5%2025.5M89.1%2023.6L87.3%2023.3M92.0%2022.0L86.8%2019.0M89.1%2020.3L87.3%2020.7M89.1%2020.3L88.5%2018.5M92.0%2022.0L92.0%2016.0M92.0%2018.7L90.8%2017.2M92.0%2018.7L93.2%2017.2M92.0%2022.0L97.2%2019.0M94.9%2020.3L95.5%2018.5M94.9%2020.3L96.7%2020.7M26.0%2096.0L32.9%2097.2M29.8%2096.7L31.7%2095.5M29.8%2096.7L31.2%2098.4M26.0%2096.0L28.4%20102.6M27.3%2099.6L29.3%20100.7M27.3%2099.6L26.6%20101.7M26.0%2096.0L21.5%20101.4M23.5%2098.9L23.5%20101.2M23.5%2098.9L21.3%2099.3M26.0%2096.0L19.1%2094.8M22.2%2095.3L20.3%2096.5M22.2%2095.3L20.8%2093.6M26.0%2096.0L23.6%2089.4M24.7%2092.4L22.7%2091.3M24.7%2092.4L25.4%2090.3M26.0%2096.0L30.5%2090.6M28.5%2093.1L28.5%2090.8M28.5%2093.1L30.7%2092.7%22%20stroke%3D%22%232aa7c9%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22%20opacity%3D%22.16%22/%3E%3C/svg%3E") repeat; background-size:30mm 30mm; border-color:#bfe3f6; }
+  .kart.serin .servis-ikon { background:#2aa7c9; }
+  .karsilastir { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 4mm; }
+  .karsilastir figure { border: 1px solid var(--cizgi); border-radius: 4mm; overflow: hidden; background: #fff; padding: 2mm; }
+  .karsilastir figcaption { text-align: center; font-size: 8.5pt; font-weight: 700; color: var(--lacivert); padding: 1mm 0 1mm; }
+
+  .adimlar { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5mm 6mm; }
+  .adim { display: flex; gap: 4mm; align-items: flex-start; }
+  .adim .no { flex: none; width: 9mm; height: 9mm; border-radius: 50%; background: var(--mavi); color: #fff;
+              font-weight: 800; display: flex; align-items: center; justify-content: center; font-size: 10pt; }
+  .adim b { color: var(--lacivert); display: block; }
+
+  .arka { padding: 0; }
+  .arka .bas { background: var(--zemin); border-bottom: 2mm solid var(--mavi); padding: 24mm 18mm 18mm; }
+  .arka .bas .logo { width: 50mm; }
+  .arka h2 { font-size: 26pt; margin-top: 12mm; }
+  .iletisim { font-size: 14pt; line-height: 2.1; padding: 14mm 18mm 0; color: var(--lacivert); }
+  .iletisim b { color: var(--mavi); display: inline-block; width: 30mm; font-size: 9.5pt; text-transform: uppercase; letter-spacing: .1em; }
+
+  /* 5 sayfalık hızlı katalog */
+  .kapak .urunler { top: 108mm; gap: 4mm 8mm; align-items: start; }
+  .kapak .hucre .resim { height: 56mm; display:flex; align-items:center; justify-content:center; }
+  .kapak .hucre .resim img { max-height: 100%; width:auto; max-width:100%; }
+  .kapak .hucre img { width: 100%; }
+  .kapak .hucre .ad { font-size: 11pt; font-weight: 800; color: var(--lacivert); margin-top: 0; }
+  .kapak .hucre { text-align:center; }
+  .kapak .hucre .olc { font-size: 10pt; font-weight: 600; color: var(--mavi); }
+  .kapak .hucre .kms { font-size: 8.5pt; color: var(--soluk); }
+  .kapak .bas { padding: 18mm 18mm 10mm; }
+  .kapak .slogan { margin-top: 8mm; font-size: 24pt; }
+  table.urun-tablo td, table.urun-tablo th { font-size: 8.2pt; padding: 1.2mm 1.6mm; line-height:1.3; }
+  table.urun-tablo td:nth-child(n+5) { white-space:nowrap; }
+  table.urun-tablo td .t { display:inline; } table.urun-tablo td b { display:block; }
+  table.urun-tablo td b { color: var(--lacivert); }
+  table.urun-tablo td .t { display:block; font-size:7.5pt; color: var(--soluk); }
+  .mini-olcu { display:grid; grid-template-columns: 1fr 1fr 1fr; gap: 3mm; }
+  .mini-olcu figure { border:1px solid var(--cizgi); border-radius:3mm; background:#fff; padding:1.5mm 2mm 2mm; }
+  .mini-olcu figcaption { font-size:8pt; font-weight:700; color:var(--lacivert); }
+  .mini-olcu figcaption span { display:block; font-weight:400; color:var(--soluk); font-size:7.5pt; }
+  .adim4 { display:grid; grid-template-columns: repeat(4,1fr); gap:3mm; }
+  .adim4 .k { background: var(--acik); border:1px solid var(--cizgi); border-radius:3mm; padding:3.5mm; font-size:8.6pt; }
+  .adim4 .no { width:8mm; height:8mm; border-radius:50%; background:var(--mavi); color:#fff; font-weight:800; display:flex; align-items:center; justify-content:center; margin-bottom:2mm; }
+  .adim4 b { display:block; color:var(--lacivert); font-size:9.5pt; margin-bottom:1mm; }
+  table.oneri td { font-size: 9pt; padding: 1.1mm 3mm; } table.oneri td:first-child { font-weight:700; color:var(--lacivert); width:58mm; }
+  .vurgu-kutu { background: var(--vurgu-acik); border-left: 2.5mm solid var(--vurgu); border-radius: 2mm; padding: 2.5mm 4mm; font-size: 9pt; color: var(--yazi); }
+  .vurgu-kutu b { color: #A8441A; }
+  .ucretli-kutu { background: #fff; border: 1px solid var(--cizgi); border-left: 2.5mm solid var(--mavi); border-radius: 2mm; padding: 2.5mm 4mm; font-size: 9pt; color: var(--yazi); }
+  .ucretli-kutu b { color: var(--lacivert); }
+  .vurgu-adim .no { background: var(--vurgu) !important; }
+  .kapak .serit span { flex: none; }
+  .iletisim-satir { display:flex; justify-content:space-between; padding: 6mm 18mm 0; font-size: 12pt; font-weight: 700; color: var(--lacivert); }
+  .iletisim-satir a { color: inherit; text-decoration: none; }
+  .iletisim-satir .qr img { width: 17mm; height: 17mm; display:block; margin-top:-3mm; }
+  .iletisim-satir b { display:block; color: var(--mavi); font-size: 8pt; text-transform: uppercase; letter-spacing: .1em; font-weight: 700; }
+  .belgeler { display:flex; gap:2mm; flex-wrap:nowrap; }
+  .rz { flex:1; border:1.2px solid var(--mavi); border-radius:2mm; padding:1.2mm 1mm; text-align:center; background:#fff; }
+  .rz b { display:block; font-size:8.5pt; color:var(--lacivert); line-height:1.2; letter-spacing:.02em; }
+  .rz i { display:block; font-style:normal; font-size:6.5pt; color:var(--soluk); }
+  .isaretler { display:flex; justify-content:space-around; align-items:center; margin:4mm 0 10mm; }
+  .isaretler img { height:17mm; width:auto; }
+  .mg-b { font-size:10.5pt; margin:5mm 0 1.5mm; display:flex; justify-content:space-between; align-items:baseline; }
+  .mg-b span { font-size:8pt; font-weight:400; color:var(--soluk); }
+  .mg { display:grid; grid-template-columns:repeat(6,1fr); gap:2.5mm 2.5mm; }
+  .mg figure { text-align:center; }
+  .mg img { width:100%; aspect-ratio:1.75; object-fit:cover; }
+  .mg figcaption { font-size:7pt; font-weight:600; color:var(--lacivert); line-height:1.2; }
+  .galeri-gercek { display:grid; grid-template-columns: repeat(4,1fr); gap: 0 3mm; }
+  .galeri-gercek img { width:100%; aspect-ratio: 2.1; object-fit: cover; }
+</style>
+</head>
+<body>
+
+<!-- 1. KAPAK -->
+<section class="sayfa kapak">
+  <div class="bas">
+    <img class="logo" src="varliklar/hijyenlab_logo.svg" alt="HijyenLab">
+    <div class="slogan">The last thing left on the table: your logo.</div>
+    <div class="alt-baslik"><b style="color:var(--lacivert)">Your brand in every guest's hand.</b> Individually wrapped, logo-printed wet towels, wet wipes and Oshibori, made to order for restaurants, hotels, cafés and service businesses.</div>
+  </div>
+  <div class="urunler">
+    <div class="hucre"><div class="resim"><img src="gorseller/kapak_rulo_mandarin.jpg" alt="Rolled wet towel, Mandarin Oriental"></div>
+      <div class="ad">Rolled wet towel</div><div class="olc">25×25 · 25×30 · 30×30 · 30×35 cm</div><div class="kms">Nonwoven, cross-textured · 17 cm pack</div></div>
+    <div class="hucre"><div class="resim"><img src="gorseller/kapak_katli_movenpick.jpg" alt="Folded wet towel, Mövenpick"></div>
+      <div class="ad">Folded wet towel</div><div class="olc">20×25 cm</div><div class="kms">Nonwoven, cross-textured · 14 cm pack</div></div>
+    <div class="hucre"><div class="resim"><img src="gorseller/kapak_mendil_titanic.jpg" alt="Wet wipe, Titanic Hotels"></div>
+      <div class="ad">Wet wipe</div><div class="olc">Pack 7×12 cm · opens to 16×18 cm</div><div class="kms">Nonwoven · 4 scents</div></div>
+    <div class="hucre"><div class="resim"><img src="gorseller/kapak_renkli_rixos.jpg" alt="Coloured pack, Rixos"></div>
+      <div class="ad">Coloured packs too</div><div class="olc">White or coloured background on every product</div><div class="kms">Rolled, folded, wipes and Oshibori · printed or plain</div></div>
+  </div>
+  <div class="serit"><span>Corporate Product Catalogue</span><span style="font-weight:400;font-size:8pt">The packs on the cover were made for our customers.</span><span>hijyenlab.com</span></div>
+</section>
+
+<!-- 2. ÜRÜNLER VE KUMAŞ -->
+<section class="sayfa">
+  <div class="ust-etiket">Products and fabric</div>
+  <h2>Not a paper napkin: soft as cloth, individually wrapped.</h2>
+  <table class="urun-tablo">
+    <tr><th>Product</th><th>Unfolded size</th><th>Fabric</th><th>Pack</th><th>Per carton</th><th>Minimum order<br><span style="font-weight:400">white / coloured</span></th></tr>
+    <tr><td><b>Rolled wet towel</b><span class="t">BM12 · most popular</span></td><td>25×30 cm</td><td>Nonwoven,<br>cross-textured</td><td>Single OPP<br>16×17 cm</td><td>400</td><td>5,200 / 10,000</td></tr>
+    <tr><td><b>Rolled wet towel</b><span class="t">BM15 · economy</span></td><td>25×25 cm</td><td>Nonwoven,<br>cross-textured</td><td>Single OPP</td><td>500</td><td>5,000 / 10,000</td></tr>
+    <tr><td><b>Rolled wet towel</b><span class="t">BM11 · large</span></td><td>30×30 cm</td><td>Nonwoven,<br>cross-textured</td><td>Single OPP<br>16×17 cm</td><td>400</td><td>5,200 / 10,000</td></tr>
+    <tr><td><b>Rolled wet towel</b><span class="t">BM13 · largest</span></td><td>30×35 cm</td><td>Nonwoven,<br>cross-textured</td><td>Single OPP<br>16×17 cm</td><td>400</td><td>5,200 / 10,000</td></tr>
+    <tr><td><b>Folded wet towel</b><span class="t">BM545</span></td><td>20×25 cm</td><td>Nonwoven,<br>cross-textured</td><td>Single OPP<br>14×19 cm</td><td>625</td><td>5,000 / 10,000</td></tr>
+    <tr><td><b>Wet wipe</b><span class="t">BM21 · 4 scents</span></td><td>16×18 cm<span class="t">pack 7×12 cm</span></td><td>Nonwoven</td><td>Single triplex</td><td>1,000</td><td>10,000</td></tr>
+    <tr><td><b>Oshibori</b><span class="t">premium service</span></td><td>22.5×24.5 cm<span class="t">15 g each</span></td><td>100% cotton terry</td><td>Single pack</td><td>250</td><td>3,000</td></tr>
+  </table>
+  <h3 style="margin-top:3.5mm">A small pack, a large towel</h3>
+  <div class="mini-olcu">
+    <figure><img src="gorseller/olcu_rulo_en.jpg" alt="25×30 rolled: pack and unfolded towel"><figcaption>Rolled · 25×30 cm<span>from a 17 cm pack</span></figcaption></figure>
+    <figure><img src="gorseller/olcu_katli_en.jpg" alt="20×25 folded: pack and unfolded towel"><figcaption>Folded · 20×25 cm<span>from a 14 cm pack</span></figcaption></figure>
+    <figure><img src="gorseller/olcu_mendil_en.jpg" alt="7×12 wipe: pack and unfolded wipe"><figcaption>Wipe · 16×18 cm<span>from a 7×12 cm pack</span></figcaption></figure>
+  </div>
+  <div class="izgara2" style="margin-top:4mm;gap:4mm">
+    <div class="kart" style="padding:4mm 5mm;display:flex;gap:4mm;align-items:center">
+      <img src="gorseller/doku_nonwoven.jpg" alt="Cross-textured nonwoven fabric" style="width:24mm;border-radius:2mm">
+      <ul class="liste kucuk"><li>Soft as cloth</li><li>Does not tear, shred or leave lint</li><li>Moist and scented; does not drip when squeezed</li><li>Individually wrapped, your logo on the pack</li><li>Recyclable products</li></ul>
+    </div>
+    <div class="kart" style="padding:4mm 5mm">
+      <h3 style="font-size:10.5pt">Wet wipe scents</h3>
+      <span class="etiket">Flambau (standard)</span><span class="etiket">Lemon</span><span class="etiket">Bodrum Mandarin</span><span class="etiket">Green Tea</span>
+      <div class="vurgu-kutu" style="margin-top:3mm"><b>FREE sample:</b> feel the fabric yourself; shipping on us.</div>
+      <div class="ucretli-kutu" style="margin-top:2mm"><b>PAID trial carton:</b> one plain carton of each product if you want to try it; price on quotation.</div>
+    </div>
+  </div>
+  <div class="alt"><span style="max-width:160mm">Prices are quoted individually by product, quantity, background and print colours. Minimum orders are in whole cartons.</span><span>2</span></div>
+</section>
+
+<!-- 5c. SICAK YA DA SERİN SERVİS -->
+<section class="sayfa servis-sayfa">
+  <div class="ust-etiket">Hot or chilled service</div>
+  <h2>Hot in winter, chilled in summer</h2>
+  <p class="giris" style="margin-bottom:5mm">The same wet towel, two different welcomes depending on the season. Rolled and folded wet towels and Oshibori can be served hot or chilled.</p>
+  <div class="izgara2">
+    <div class="kart sicak">
+      <div class="servis-baslik"><span class="servis-ikon">♨</span><h3>Hot service</h3></div>
+      <ul class="liste kucuk">
+        <li><b>In a towel warmer:</b> wet towels are kept at 80°C in their packs, ready to serve at any time.</li>
+        <li><b>No warmer?</b> Heat for about 10 seconds in your own microwave oven before serving.</li>
+      </ul>
+      <p class="kucuk soluk">Grill houses, fine dining, Asian cuisine; winter months.</p>
+    </div>
+    <div class="kart serin">
+      <div class="servis-baslik"><span class="servis-ikon">❄</span><h3>Chilled service</h3></div>
+      <ul class="liste kucuk">
+        <li><b>In a fridge:</b> kept at +4°C and served chilled; refreshing on hot days.</li>
+      </ul>
+      <p class="kucuk soluk">Beach clubs, pools, hotel lobbies, summer terraces, boat tours, transfer vehicles.</p>
+      <img src="varliklar/buzdolabi_paketli.jpg" alt="HijyenLab wet towels in a glass-door fridge" style="width:46%;display:block;margin:1mm auto 0;mix-blend-mode:multiply">
+    </div>
+  </div>
+  <div class="kart beyaz" style="margin-top:6mm;padding:4mm 6mm">
+    <img src="varliklar/isitici_rtd23a_paketli.jpg" alt="RTD-23A towel warmer with HijyenLab wet towels inside" style="width:62%;display:block;margin:0 auto">
+    <div class="izgara2" style="margin-top:3mm;align-items:start">
+      <div>
+        <div class="kod" style="font-size:8pt;font-weight:700;color:var(--mavi);letter-spacing:.08em">TOWEL WARMER · RTD-23A</div>
+        <h3>Towels and the warmer, both from us</h3>
+        <p class="kucuk">A glass-door, two-shelf warmer that keeps packed wet towels at 80°C.</p>
+      </div>
+      <dl class="ozellik"><dt>Capacity</dt><dd>23 litres · 60–70 packed wet towels</dd><dt>Temperature</dt><dd>80°C, in the pack</dd><dt>Shelves</dt><dd>2 removable stainless baskets</dd><dt>Power</dt><dd>200 W · 220–230 V, 50/60 Hz</dd><dt>Size</dt><dd>45.2 × 28.5 × 35 cm (W × D × H)</dd><dt>Sale</dt><dd>Sold separately; ask for a quote</dd></dl>
+    </div>
+  </div>
+  <p class="kucuk soluk" style="margin-top:3mm">The 7×12 wet wipe is not recommended for hot or chilled service.</p>
+  <div class="alt"><span>Towel warmer: supplier photo. Fridge: illustration. Packs are illustrative.</span><span>3</span></div>
+</section>
+
+
+<!-- 4. MARKANIZA ÖZEL VE SİPARİŞ -->
+<section class="sayfa">
+  <div class="ust-etiket">Designed for your brand</div>
+  <h2>From a blank pack to a branded product</h2>
+  <div class="karsilastir">
+    <figure><img src="gorseller/rulo_25x30_bos.jpg" alt=""><figcaption>Plain</figcaption></figure>
+    <figure><img src="gorseller/kat4_novikov_beyaz.jpg" alt="Novikov logo, white background"><figcaption>White, with your logo</figcaption></figure>
+    <figure><img src="gorseller/kat4_novikov_renkli.jpg" alt="Novikov logo, red background"><figcaption>Coloured, in your brand colour</figcaption></figure>
+  </div>
+  <div class="izgara2" style="margin-top:4mm">
+    <div>
+      <h3>We do the design</h3>
+      <ul class="liste kucuk">
+        <li>A pack visual with your logo within 2 hours, free of charge.</li>
+        <li>No logo? We design it with your business name.</li>
+        <li>Nothing is printed before you approve the artwork.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Print options</h3>
+      <ul class="liste kucuk">
+        <li>White or coloured background; up to 3 colours as standard.</li>
+        <li>Matt or gloss lamination on coloured packs.</li>
+        <li>Logo, website, phone or Instagram on the back.</li>
+      </ul>
+    </div>
+  </div>
+  <h3 style="margin-top:4mm">Ordering in 4 steps</h3>
+  <div class="adim4">
+    <div class="k vurgu-adim"><div class="no">1</div><b>Send your logo</b>By e-mail; we agree on product and quantity together.</div>
+    <div class="k vurgu-adim"><div class="no">2</div><b>Free visual within 2 hours</b>We show your product with your logo; you approve.</div>
+    <div class="k"><div class="no">3</div><b>50% advance payment</b>We invoice; plates and production start.</div>
+    <div class="k"><div class="no">4</div><b>Photo and shipping</b>We share a photo of your order; it ships on the remaining 50%.</div>
+  </div>
+  <div class="kart beyaz" style="margin-top:4mm;padding:3mm 6mm">
+    <h3 style="font-size:10.5pt">Terms</h3>
+    <ul class="liste kucuk">
+      <li>Printing plates are charged once per colour; repeat orders with the same design carry no plate cost.</li>
+      <li>Shipping is charged per carton; delivery within Bodrum is free.</li>
+      <li>Samples are free. A plain trial carton of each product is charged.</li>
+      <li>Lead time: about 25 days after approval and advance payment; about 20 days for repeat orders.</li>
+      <li>Quotes are valid for 15 days; prices exclude VAT.</li>
+    </ul>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 46%;gap:6mm;align-items:center;margin-top:4mm">
+    <div>
+      <h3>Front and back printing</h3>
+      <p class="kucuk soluk">Repeat your logo on the back, or add your website, phone, Instagram or a short message. Using the same colours front and back needs no extra plates.</p>
+    </div>
+    <div class="karsilastir" style="grid-template-columns:1fr 1fr">
+      <figure><img src="gorseller/kat4_garson_sukru_on.jpg" alt="Front with the Garson Şükrü logo"><figcaption>Front: logo</figcaption></figure>
+      <figure><img src="gorseller/katli_20x25_arka_iletisim.jpg" alt="Back with website, phone and Instagram example"><figcaption>Back: contact (example)</figcaption></figure>
+    </div>
+  </div>
+  <div class="alt"><span>Logos shown belong to our customers (Novikov Bodrum, Garson Şükrü; used with permission). Final appearance is confirmed at artwork approval.</span><span>4</span></div>
+</section>
+
+<!-- 5. MÜŞTERİLERİMİZ İÇİN ÜRETTİKLERİMİZ -->
+<section class="sayfa">
+  <div class="ust-etiket">References</div>
+  <h2>Made for our customers</h2>
+  <p class="giris" style="margin-bottom:2mm">From hotels to restaurants, companies to public institutions: our customers' logos on our packs.</p>
+  <h3 class="mg-b">Hotels</h3><div class="mg"><figure><img src="varliklar/cesitler/ciragan_katli.jpg" alt="Çırağan Palace"><figcaption>Çırağan Palace</figcaption></figure><figure><img src="varliklar/cesitler/fourseasons_katli.jpg" alt="Four Seasons"><figcaption>Four Seasons</figcaption></figure><figure><img src="varliklar/cesitler/hilton_katli.jpg" alt="Hilton"><figcaption>Hilton</figcaption></figure><figure><img src="varliklar/cesitler/marriott_katli.jpg" alt="Marriott"><figcaption>Marriott</figcaption></figure><figure><img src="varliklar/cesitler/sheraton_katli.jpg" alt="Sheraton"><figcaption>Sheraton</figcaption></figure><figure><img src="varliklar/cesitler/swissotel_katli.jpg" alt="Swissôtel"><figcaption>Swissôtel</figcaption></figure><figure><img src="varliklar/cesitler/doubletree_katli.jpg" alt="DoubleTree by Hilton"><figcaption>DoubleTree by Hilton</figcaption></figure><figure><img src="varliklar/cesitler/merit_katli.jpg" alt="Merit"><figcaption>Merit</figcaption></figure><figure><img src="varliklar/cesitler/divan_katli.jpg" alt="Divan"><figcaption>Divan</figcaption></figure><figure><img src="varliklar/cesitler/barut_katli.jpg" alt="Barut Hotels"><figcaption>Barut Hotels</figcaption></figure><figure><img src="varliklar/cesitler/tui_katli.jpg" alt="TUI Magic Life"><figcaption>TUI Magic Life</figcaption></figure></div><h3 class="mg-b">Restaurants</h3><div class="mg"><figure><img src="varliklar/cesitler/novikov_katli.jpg" alt="Novikov Bodrum"><figcaption>Novikov Bodrum</figcaption></figure><figure><img src="varliklar/cesitler/sahan_katli.jpg" alt="Sahan"><figcaption>Sahan</figcaption></figure><figure><img src="varliklar/cesitler/lacivert_katli.jpg" alt="Lacivert"><figcaption>Lacivert</figcaption></figure><figure><img src="varliklar/cesitler/garson_sukru_katli.jpg" alt="Garson Şükrü"><figcaption>Garson Şükrü</figcaption></figure><figure><img src="varliklar/cesitler/yedi_mehmet_katli.jpg" alt="7 Mehmet"><figcaption>7 Mehmet</figcaption></figure><figure><img src="varliklar/cesitler/sarihan_katli.jpg" alt="Sarıhan Fresh"><figcaption>Sarıhan Fresh</figcaption></figure></div><h3 class="mg-b">Companies</h3><div class="mg"><figure><img src="varliklar/cesitler/akbank_katli.jpg" alt="Akbank"><figcaption>Akbank</figcaption></figure><figure><img src="varliklar/cesitler/denizbank_katli.jpg" alt="DenizBank"><figcaption>DenizBank</figcaption></figure><figure><img src="varliklar/cesitler/turk_telekom_katli.jpg" alt="Türk Telekom"><figcaption>Türk Telekom</figcaption></figure><figure><img src="varliklar/cesitler/vestel_katli.jpg" alt="Vestel"><figcaption>Vestel</figcaption></figure><figure><img src="varliklar/cesitler/petrol_ofisi_katli.jpg" alt="Petrol Ofisi"><figcaption>Petrol Ofisi</figcaption></figure><figure><img src="varliklar/cesitler/total_katli.jpg" alt="Total"><figcaption>Total</figcaption></figure><figure><img src="varliklar/cesitler/stone_katli.jpg" alt="Stone Group"><figcaption>Stone Group</figcaption></figure><figure><img src="varliklar/kurumsal/cevheri.jpg" alt="Cevheri"><figcaption>Cevheri</figcaption></figure><figure><img src="varliklar/cesitler/orkun_katli.jpg" alt="Orkun Group"><figcaption>Orkun Group</figcaption></figure></div><h3 class="mg-b">Public institutions</h3><div class="mg"><figure><img src="varliklar/cesitler/ibb_katli.jpg" alt="Istanbul Metropolitan Mun."><figcaption>Istanbul Metropolitan Mun.</figcaption></figure><figure><img src="varliklar/cesitler/istanbul_valiligi_katli.jpg" alt="Istanbul Governorship"><figcaption>Istanbul Governorship</figcaption></figure><figure><img src="varliklar/cesitler/ankara_bb_katli.jpg" alt="Ankara Metropolitan Mun."><figcaption>Ankara Metropolitan Mun.</figcaption></figure><figure><img src="varliklar/cesitler/ankara_valiligi_katli.jpg" alt="Ankara Governorship"><figcaption>Ankara Governorship</figcaption></figure><figure><img src="varliklar/kurumsal/iletisim_baskanligi.jpg" alt="Directorate of Communications"><figcaption>Directorate of Communications</figcaption></figure><figure><img src="varliklar/kurumsal/tubitak_bilgem.jpg" alt="TÜBİTAK BİLGEM"><figcaption>TÜBİTAK BİLGEM</figcaption></figure><figure><img src="varliklar/kurumsal/botas.jpg" alt="BOTAŞ"><figcaption>BOTAŞ</figcaption></figure><figure><img src="varliklar/kurumsal/jandarma.jpg" alt="Gendarmerie Training Cmd."><figcaption>Gendarmerie Training Cmd.</figcaption></figure><figure><img src="varliklar/kurumsal/sosyal_hizmetler.jpg" alt="Social Services"><figcaption>Social Services</figcaption></figure></div>
+  <div class="alt"><span>Logos used with our customers' permission; trademarks belong to their owners.</span><span>5</span></div>
+</section>
+
+<!-- 5. ARKA KAPAK -->
+<section class="sayfa arka">
+  <div class="bas" style="padding:12mm 18mm 7mm">
+    <img class="logo" src="varliklar/hijyenlab_logo.svg" alt="HijyenLab">
+    <h2 style="margin-top:4mm">Send us your logo,<br>we'll show you your product.</h2>
+    <div class="vurgu-kutu" style="margin-top:5mm;font-size:11pt"><b>Free:</b> a product visual with your logo within 2 hours, plus a fabric sample, shipping on us.</div>
+    <p style="font-size:11.5pt;color:#2a3f5c;max-width:155mm">Send your logo and the product you're interested in; we'll prepare your pack visual and a quote.</p>
+  </div>
+  <div class="iletisim-satir"><span><b>Phone</b><a href="tel:+905425699869">+90 542 569 98 69</a></span><span><b>E-mail</b><a href="mailto:info@hijyenlab.com">info@hijyenlab.com</a></span><span><b>Web</b><a href="https://hijyenlab.com">hijyenlab.com</a></span><span class="qr"><a href="https://hijyenlab.com"><img src="varliklar/qr_hijyenlab.svg" alt="hijyenlab.com QR code"></a></span></div>
+  
+  <div style="padding:10mm 18mm 0">
+    <p class="kucuk" style="margin:0.5mm 0 8mm;font-size:9.5pt"><b style="color:var(--lacivert)">References:</b> Mandarin Oriental, Mövenpick, Rixos, Titanic, Çırağan Palace, Four Seasons, Hilton, Akbank, Istanbul Metropolitan Municipality and more; see page 5.</p>
+    <h3>Certificates</h3>
+    <div class="belgeler"><span class="rz"><b>ISO 9001</b><i>2015 · Quality</i></span><span class="rz"><b>ISO 14001</b><i>2015 · Environment</i></span><span class="rz"><b>ISO 22000</b><i>2018 · Food safety</i></span><span class="rz"><b>ISO 45001</b><i>2018 · Occupational H&amp;S</i></span><span class="rz"><b>GMP</b><i>Good manufacturing</i></span><span class="rz"><b>CE</b><i>Conformity</i></span><span class="rz"><b>IFRA</b><i>Fragrance standard</i></span></div>
+    <div class="isaretler"><img src="varliklar/belge_isaretleri/aliment_iso14001.png" alt=""><img src="varliklar/belge_isaretleri/turkak.png" alt=""><img src="varliklar/belge_isaretleri/egemikal.png" alt=""><img src="varliklar/belge_isaretleri/ascert.png" alt=""><img src="varliklar/belge_isaretleri/ce.png" alt=""></div>
+    <h3>What suits your business</h3>
+    <table class="oneri">
+      <tr><td>Restaurant, kebab house, fast food</td><td>7×12 wet wipe · 25×30 rolled</td></tr>
+      <tr><td>Hotel and resort</td><td>20×25 folded · 30×30 / 30×35 rolled · Oshibori</td></tr>
+      <tr><td>Café, patisserie, catering</td><td>25×25 rolled · 7×12 wet wipe</td></tr>
+      <tr><td>Hair salon, barber, beauty centre</td><td>25×30 rolled · 20×25 folded</td></tr>
+    </table>
+  </div>
+  <div class="alt"><span>İKA Kurumsal Tedarik Hizmetleri Ltd. Şti. · We also work with chains, wholesalers and agencies.</span><span>Customer logos used with permission.</span></div>
+</section>
+
+</body>
+</html>

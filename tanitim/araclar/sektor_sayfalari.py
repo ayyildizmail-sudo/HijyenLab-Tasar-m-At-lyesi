@@ -1,7 +1,7 @@
 """Sektöre özel tek sayfalık tanıtımlar (A4, fiyatsız): restoran/kebapçı, otel, kuaför/güzellik merkezi/spa, toptancı/ajans.
 
 Kullanım (tanitim/ klasöründen): python araclar/sektor_sayfalari.py && node sektor_pdf.js
-Çıktı: sektor/<ad>.html ve sektor/HijyenLab_<Ad>.pdf
+Çıktı: sektor/<ad>.html ve sektor/HijyenLab_<Ad>.pdf; İngilizce: sektor/<ad>_en.html ve HijyenLab_<Ad>_EN.pdf
 Metinler firma_profili.md'deki sektör anlatımı ve onaylı kumaş ifadelerine dayanır.
 """
 from html import escape as e
@@ -98,6 +98,94 @@ SAYFALAR = {
     ),
 }
 
+# ---- İngilizce (sektor/<ad>_en.html, sektor/HijyenLab_<Ad>_EN.pdf) ----
+URUN_EN = {
+    "mendil": ("7×12 wet wipe", "Opens to 16×18 cm · 4 scents"),
+    "rulo": ("Rolled wet towel", "25×25 · 25×30 · 30×30 · 30×35 cm"),
+    "katli": ("20×25 folded wet towel", "Neat, professional presentation"),
+    "renkli": ("Coloured packs", "On every product, in your brand colour"),
+    "doku": ("Oshibori", "100% cotton terry · 22.5×24.5 cm"),
+}
+SERVIS_EN = {
+    "sicak": ("Hot service", "Kept ready at 80°C in its pack in a towel warmer (warmer sold separately)."),
+    "serin": ("Chilled service", "Kept in a +4°C fridge and served chilled."),
+}
+GERCEK_EN = {
+    "restoran": ("Made for our restaurant customers", {}),
+    "otel": ("Made for our hotel customers", {}),
+    "kuafor": ("Made for our beauty centre customer", {"Zehra Bora · rulo": "Zehra Bora · rolled",
+               "Zehra Bora · katlı": "Zehra Bora · folded", "Zehra Bora · mendil": "Zehra Bora · wipe"}),
+    "toptanci": ("Made for our customers in different sectors", {"Hilton · otel": "Hilton · hotel",
+                 "Sahan · restoran": "Sahan · restaurant", "Akbank · kurumsal": "Akbank · corporate",
+                 "İBB · kamu": "Istanbul Mun. · public"}),
+}
+SAYFALAR_EN = {
+    "restoran": dict(
+        etiket="Restaurant · Kebab house · Seafood · Fast food",
+        baslik="The meal ends, your logo stays on the table.",
+        giris="The wet wipe or towel left on the table after a wrap, kebab or seafood is the last moment a guest "
+              "spends with your business. Put your logo on it; it goes into a pocket and goes home.",
+        faydalar=[("At the table and in takeaway", "A logo wipe on every table and in every bag: steady use, constant visibility."),
+                  ("Not a paper napkin", "Soft as cloth; does not tear, shred or leave lint, and does not drip when squeezed."),
+                  ("Hot in winter, chilled in summer", "A hot towel at the grill; a chilled towel from the fridge on the summer terrace.")],
+    ),
+    "otel": dict(
+        etiket="Hotel · Resort · Beach club",
+        baslik="In the restaurant, the room, by the pool: your brand everywhere.",
+        giris="Folded towels, large rolled towels and Oshibori for a careful touch at every point. "
+              "For hotel groups, the same design supplied regularly to every property.",
+        faydalar=[("The right size everywhere", "20×25 folded for restaurants, 30×30 and 30×35 rolled for pool and spa, Oshibori for fine dining."),
+                  ("Chilled towels by the pool", "Kept at +4°C in the fridge; refreshing on hot days."),
+                  ("Easy for purchasing", "Bulk production, no plate cost on repeat orders, the same quality for every property.")],
+    ),
+    "kuafor": dict(
+        etiket="Hair salon · Barber · Beauty centre · Spa",
+        baslik="Your salon's name, with every client.",
+        giris="After a shave, after a treatment: let the single-use wet towel every client uses carry your salon's "
+              "name. Simple and stylish on white, individually wrapped.",
+        faydalar=[("Individually wrapped", "A fresh, unopened towel for every client; a sense of real care."),
+                  ("A hot towel welcome", "Kept at 80°C in its pack in a towel warmer; a hot towel after a shave or treatment."),
+                  ("Simple or coloured", "Your logo on white, or a pack in your salon's colour; we do the design.")],
+    ),
+    "toptanci": dict(
+        etiket="Hotel and restaurant suppliers · Advertising and promotional agencies",
+        baslik="Branded products for your customers: design and production by us.",
+        giris="Offer your restaurant, hotel and café customers wet towels and wipes carrying their own logo. "
+              "We prepare the logo visual, then produce and ship after artwork approval.",
+        faydalar=[("The full product range", "Rolled, folded, wipes and Oshibori; white or coloured, printed or plain."),
+                  ("A visual for each customer", "A logo visual for each customer within 2 hours, free; production after approval."),
+                  ("Regular supply", "No plate cost on repeat orders with the same design; the same quality for every customer.")],
+        cagri="Send a customer's logo; we'll prepare a sample visual within 2 hours, free.",
+    ),
+}
+
+METIN = {
+    "tr": dict(
+        adimlar=[("Logo", "Müşterinizin logosunu gönderirsiniz."), ("Görsel", "Logolu ürün görselini ücretsiz hazırlarız."),
+                 ("Onay", "Müşteriniz grafiği onaylar."), ("Üretim", "Klişe ve üretim; ürün fotoğrafını paylaşırız."),
+                 ("Sevkiyat", "Kolilenip gönderilir.")],
+        cagri="Logonuzu gönderin, işletmenize özel görseli en geç 2 saat içinde ücretsiz hazırlayalım.",
+        cip="ÜCRETSİZ",
+        kosul='<b class="iki">Ücretsiz:</b> numune, kargo bizden · <b class="iki">Ücretli:</b> denemek için baskısız tek koli, '
+              'fiyatı teklifle · Geri dönüştürülebilir ürünler<br>Üretim süresi onaydan sonra yaklaşık 25 gün, tekrar siparişte 20&nbsp;gün',
+        tel="0 (542) 569 98 69", qr="hijyenlab.com QR kodu",
+        ornek="Üstteki marka adları örnek tasarımdır; alttakiler müşterilerimizdir (izinle).",
+        izin="Görsellerdeki logolar müşterilerimize aittir (izinle).",
+    ),
+    "en": dict(
+        adimlar=[("Logo", "You send your customer's logo."), ("Visual", "We prepare the logo product visual, free."),
+                 ("Approval", "Your customer approves the artwork."), ("Production", "Plates and production; we share a product photo."),
+                 ("Shipping", "Packed in cartons and shipped.")],
+        cagri="Send us your logo and we'll prepare a visual for your business within 2 hours, free of charge.",
+        cip="FREE",
+        kosul='<b class="iki">Free:</b> samples, shipping on us · <b class="iki">Paid:</b> one plain trial carton, '
+              'price on quotation · Recyclable products<br>Lead time about 25 days after approval, 20&nbsp;days for repeat orders',
+        tel="+90 542 569 98 69", qr="hijyenlab.com QR code",
+        ornek="Brand names on the top row are sample designs; those below are our customers (with permission).",
+        izin="Logos shown belong to our customers (with permission).",
+    ),
+}
+
 CSS = """@page{size:A4;margin:0}*{box-sizing:border-box;margin:0;padding:0}
 body{font-family:"Inter",sans-serif;color:#13294b;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .s{width:210mm;height:297mm;position:relative;overflow:hidden}
@@ -132,7 +220,11 @@ h1{font-family:"Inter Display","Inter",sans-serif;font-size:24pt;line-height:1.1
 .alt{position:absolute;left:16mm;right:16mm;bottom:9mm;font-size:7.5pt;color:#4a5f7a;display:flex;justify-content:space-between;border-top:1px solid #c6d9ec;padding-top:2mm}"""
 
 
-def sayfa(ad: str, s: dict) -> str:
+def sayfa(ad: str, s: dict, dil: str = "tr") -> str:
+    m = METIN[dil]
+    if dil == "en":
+        s = {**s, **SAYFALAR_EN[ad]}
+
     def gorsel(k):
         g = GORSEL.get(ad, {}).get(k)
         if not g:
@@ -140,36 +232,42 @@ def sayfa(ad: str, s: dict) -> str:
         if g.startswith("c:"):
             return f"../varliklar/cesitler/{g[2:]}.jpg"
         return f"../gorseller/{g[2:] if g.startswith('g:') else g}.jpg"
-    urunler = "".join(f'<div class="u"><div class="r"><img src="{gorsel(k)}" alt=""></div><b>{e(URUN[k][1])}</b>'
-                      f'<span>{e(URUN[k][2])}</span></div>' for k in s["urunler"])
+
+    def urun_ad(k):
+        return URUN_EN[k] if dil == "en" else URUN[k][1:]
+
+    def servis(k):
+        return SERVIS_EN[k] if dil == "en" else SERVIS[k][1:]
+    urunler = "".join(f'<div class="u"><div class="r"><img src="{gorsel(k)}" alt=""></div><b>{e(urun_ad(k)[0])}</b>'
+                      f'<span>{e(urun_ad(k)[1])}</span></div>' for k in s["urunler"])
     faydalar = "".join(f"<div><b>{e(a)}</b><p>{e(b)}</p></div>" for a, b in s["faydalar"])
     if s["servis"]:
         orta = '<div class="sv">' + "".join(
-            f'<div class="k {k}"><img src="{SERVIS[k][0]}" alt=""><div><b>{e(SERVIS[k][1])}</b><p>{e(SERVIS[k][2])}</p></div></div>'
+            f'<div class="k {k}"><img src="{SERVIS[k][0]}" alt=""><div><b>{e(servis(k)[0])}</b><p>{e(servis(k)[1])}</p></div></div>'
             for k in s["servis"]) + "</div>"
     else:
-        orta = ('<div class="adim">' + "".join(f"<div><b>{i}. {e(a)}</b>{e(b)}</div>" for i, (a, b) in enumerate([
-            ("Logo", "Müşterinizin logosunu gönderirsiniz."), ("Görsel", "Logolu ürün görselini ücretsiz hazırlarız."),
-            ("Onay", "Müşteriniz grafiği onaylar."), ("Üretim", "Klişe ve üretim; ürün fotoğrafını paylaşırız."),
-            ("Sevkiyat", "Kolilenip gönderilir.")], 1)) + "</div>")
+        orta = ('<div class="adim">' + "".join(f"<div><b>{i}. {e(a)}</b>{e(b)}</div>"
+                                               for i, (a, b) in enumerate(m["adimlar"], 1)) + "</div>")
     baslik_gr, liste = GERCEK.get(ad, ("", []))
+    if dil == "en":
+        baslik_gr, ceviri = GERCEK_EN[ad]
+        liste = [(g, ceviri.get(i, i)) for g, i in liste]
     gercek = "".join(f'<figure><img src="../varliklar/cesitler/{g}.jpg" alt="{e(i)}"><figcaption>{e(i)}</figcaption></figure>'
                      for g, i in liste)
     if gercek:
         orta += (f'<div class="gr"><h3>{e(baslik_gr)}</h3>'
                  f'<div style="grid-template-columns:repeat({len(liste)},1fr)">{gercek}</div></div>')
-    belgeler = "".join(f"<span><b>{a}</b><i>{b}</i></span>" for a, b in BELGELER)
-    cagri = s.get("cagri", "Logonuzu gönderin, işletmenize özel görseli en geç 2 saat içinde ücretsiz hazırlayalım.")
-    return (f'<!doctype html><html lang="tr"><head><meta charset="utf-8"><title>HijyenLab · {e(s["etiket"])}</title>'
+    cagri = s.get("cagri", m["cagri"])
+    return (f'<!doctype html><html lang="{dil}"><head><meta charset="utf-8"><title>HijyenLab · {e(s["etiket"])}</title>'
             f'<style>{CSS}</style></head><body><section class="s">'
             f'<div class="bas"><div class="ust"><img src="../varliklar/hijyenlab_logo.svg" alt="HijyenLab"><div class="et">{e(s["etiket"])}</div></div>'
             f'<h1>{e(s["baslik"])}</h1><p class="giris">{e(s["giris"])}</p></div>'
             f'<div class="ic"><div class="urunler">{urunler}</div><div class="f">{faydalar}</div>{orta}</div>'
-            f'<div class="cagri"><div><span class="cip">ÜCRETSİZ</span><b>{e(cagri)}</b><p><b class="iki">Ücretsiz:</b> numune, kargo bizden · <b class="iki">Ücretli:</b> denemek için baskısız tek koli, fiyatı teklifle · Geri dönüştürülebilir ürünler<br>Üretim süresi onaydan sonra yaklaşık 25 gün, tekrar siparişte 20&nbsp;gün</p></div>'
-            f'<div class="il"><a href="tel:+905425699869">0 (542) 569 98 69</a><br><a href="mailto:info@hijyenlab.com">info@hijyenlab.com</a><br><a href="https://hijyenlab.com">hijyenlab.com</a></div>'
-            f'<img class="qr" src="../varliklar/qr_hijyenlab_beyaz.svg" alt="hijyenlab.com QR kodu"></div>'
+            f'<div class="cagri"><div><span class="cip">{m["cip"]}</span><b>{e(cagri)}</b><p>{m["kosul"]}</p></div>'
+            f'<div class="il"><a href="tel:+905425699869">{m["tel"]}</a><br><a href="mailto:info@hijyenlab.com">info@hijyenlab.com</a><br><a href="https://hijyenlab.com">hijyenlab.com</a></div>'
+            f'<img class="qr" src="../varliklar/qr_hijyenlab_beyaz.svg" alt="{m["qr"]}"></div>'
             f'<div class="alt"><span>İKA Kurumsal Tedarik Hizmetleri Ltd. Şti.</span>'
-            f'<span>{"Üstteki marka adları örnek tasarımdır; alttakiler müşterilerimizdir (izinle)." if ad in ORNEK_KARTLI else "Görsellerdeki logolar müşterilerimize aittir (izinle)."}</span></div>'
+            f'<span>{m["ornek"] if ad in ORNEK_KARTLI else m["izin"]}</span></div>'
             f"</section></body></html>")
 
 
@@ -177,4 +275,5 @@ if __name__ == "__main__":
     CIKTI.mkdir(exist_ok=True)
     for ad, s in SAYFALAR.items():
         (CIKTI / f"{ad}.html").write_text(sayfa(ad, s), encoding="utf-8")
+        (CIKTI / f"{ad}_en.html").write_text(sayfa(ad, s, "en"), encoding="utf-8")
     print("hazır:", ", ".join(SAYFALAR))
