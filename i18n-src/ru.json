@@ -598,7 +598,6 @@
  "JPEG dosyası eksik.": "Файл JPEG неполный.",
  "JPG olarak indir": "Скачать в формате JPG",
  "JPG önizlemesini aç": "Открыть предпросмотр JPG",
- "KDV HARİÇ": "БЕЗ НДС",
  "KDV dahil değildir.": "НДС не включён.",
  "KVKK Aydınlatma Metni": "Уведомление о конфиденциальности",
  "KVKK Aydınlatma Metni’nde": "в Уведомлении о конфиденциальности",
@@ -1713,5 +1712,6 @@
  "60–70 ambalajlı ıslak havlu alır, yaklaşık 70–80°C’de sıcak tutar": "Вмещает 60–70 влажных полотенец в упаковке и поддерживает температуру около 70–80°C",
  "%10 İNDİRİM": "СКИДКА 10 %",
  "Havluyla birlikte": "С полотенцами",
- "Islak havlu ısıtıcı dolap BM41": "Шкаф-нагреватель для влажных полотенец BM41"
+ "Islak havlu ısıtıcı dolap BM41": "Шкаф-нагреватель для влажных полотенец BM41",
+ "Türkiye içi teslim · TL · KDV hariç": "Доставка по Турции · TL · без НДС"
 }

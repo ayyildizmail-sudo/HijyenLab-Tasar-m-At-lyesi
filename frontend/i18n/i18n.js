@@ -1,4 +1,4 @@
-/* Çok dil katmanı. Dil: ?lang=xx → navigator.language → tr. Geçersiz ?lang → tr.
+/* Çok dil katmanı. Dil: ?lang=xx → navigator.language → en. Geçersiz/boş ?lang → en (Türkiye fiyatı yalnız açıkça tr'de).
  * Türkçe kaynak metin anahtardır: sözlük { "Türkçe metin": "çeviri" }. Türkçede hiçbir şey yapmaz.
  * Yabancı dilde sayfadaki metin düğümleri ve placeholder/title/aria-label/alt öznitelikleri çevrilir;
  * WhatsApp mesajı, çizim (canvas) gibi DOM dışı metinler HLI18n.t(...) ile çevrilir.
@@ -14,9 +14,9 @@
   function pick(search, languages) {
     let param = null;
     try { param = new URLSearchParams(search || '').get('lang'); } catch { param = null; }
-    if (param !== null) { const p = String(param).trim().toLowerCase(); return LANGS.includes(p) ? p : 'tr'; }
+    if (param !== null) { const p = String(param).trim().toLowerCase(); return LANGS.includes(p) ? p : 'en'; }
     for (const value of languages || []) { const p = String(value || '').toLowerCase().split(/[-_]/)[0]; if (LANGS.includes(p)) return p; }
-    return 'tr';
+    return 'en';
   }
 
   function create(lang) {
@@ -113,11 +113,14 @@
 
   const nav = root.navigator ? (root.navigator.languages && root.navigator.languages.length ? root.navigator.languages : [root.navigator.language]) : [];
   const lang = pick(root.location ? root.location.search : '', nav);
+  // Yurt dışı teslim: yabancı dil ya da Türkçede ?teslim=yurtdisi. Fiyat yerine palet/koli teklif isteği (fiyatsız) gösterilir.
+  function abroadOf(search, code) { if (code !== 'tr') return true; try { return new URLSearchParams(search || '').get('teslim') === 'yurtdisi'; } catch { return false; } }
   const engine = create(lang);
   const foreign = lang !== 'tr';
+  const abroad = abroadOf(root.location ? root.location.search : '', lang);
   const locale = LOCALES[lang];
   const api = {
-    LANGS, LOCALES, pick, create, turkishLetters, lang, locale, foreign, dir: lang === 'ar' ? 'rtl' : 'ltr',
+    LANGS, LOCALES, pick, abroadOf, create, turkishLetters, lang, locale, foreign, abroad, dir: lang === 'ar' ? 'rtl' : 'ltr',
     t: engine.t, translate: engine.translate, message: engine.message, register: engine.register, missing: engine.missing,
     number(value, options) { return new Intl.NumberFormat(locale, options).format(value); },
   };
@@ -128,8 +131,8 @@
   doc.documentElement.lang = lang;
   doc.documentElement.dir = api.dir;
   doc.documentElement.dataset.lang = lang;
+  if (abroad) doc.documentElement.classList.add('hl-foreign');
   if (!foreign) return;
-  doc.documentElement.classList.add('hl-foreign');
   // Sözlük, sayfa gövdesi okunmadan önce yüklenir (aynı kaynak, eşzamanlı).
   const base = (doc.currentScript && doc.currentScript.src) ? doc.currentScript.src.replace(/i18n\.js(\?.*)?$/, '') : 'i18n/';
   const version = (doc.currentScript && /\?v=([\w]+)/.exec(doc.currentScript.src)) ? '?v=' + /\?v=([\w]+)/.exec(doc.currentScript.src)[1] : '';

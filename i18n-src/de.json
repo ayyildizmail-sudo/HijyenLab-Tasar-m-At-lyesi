@@ -598,7 +598,6 @@
  "JPEG dosyası eksik.": "JPEG-Datei unvollständig.",
  "JPG olarak indir": "Als JPG herunterladen",
  "JPG önizlemesini aç": "JPG-Vorschau öffnen",
- "KDV HARİÇ": "ZZGL. MWST.",
  "KDV dahil değildir.": "% MwSt.",
  "KVKK Aydınlatma Metni": "Datenschutzhinweis",
  "KVKK Aydınlatma Metni’nde": "im Datenschutzhinweis",
@@ -1713,5 +1712,6 @@
  "60–70 ambalajlı ıslak havlu alır, yaklaşık 70–80°C’de sıcak tutar": "Fasst 60–70 verpackte Feuchttücher und hält sie bei ca. 70–80 °C warm",
  "%10 İNDİRİM": "10 % RABATT",
  "Havluyla birlikte": "Mit Tüchern",
- "Islak havlu ısıtıcı dolap BM41": "Feuchttuch-Wärmeschrank BM41"
+ "Islak havlu ısıtıcı dolap BM41": "Feuchttuch-Wärmeschrank BM41",
+ "Türkiye içi teslim · TL · KDV hariç": "Lieferung innerhalb der Türkei · TL · zzgl. MwSt."
 }

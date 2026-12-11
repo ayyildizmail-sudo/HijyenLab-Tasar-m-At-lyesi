@@ -598,7 +598,6 @@
  "JPEG dosyası eksik.": "El archivo JPEG está incompleto.",
  "JPG olarak indir": "Descargar como JPG",
  "JPG önizlemesini aç": "Abrir la vista previa JPG",
- "KDV HARİÇ": "SIN IVA",
  "KDV dahil değildir.": "IVA no incluido.",
  "KVKK Aydınlatma Metni": "Aviso de privacidad",
  "KVKK Aydınlatma Metni’nde": "en el aviso de privacidad",
@@ -1713,5 +1712,6 @@
  "60–70 ambalajlı ıslak havlu alır, yaklaşık 70–80°C’de sıcak tutar": "Admite 60–70 toallas húmedas envasadas y las mantiene calientes a unos 70–80 °C",
  "%10 İNDİRİM": "10 % DTO.",
  "Havluyla birlikte": "Con toallitas",
- "Islak havlu ısıtıcı dolap BM41": "Armario calientatoallas húmedas BM41"
+ "Islak havlu ısıtıcı dolap BM41": "Armario calientatoallas húmedas BM41",
+ "Türkiye içi teslim · TL · KDV hariç": "Entrega en Turquía · TL · IVA no incluido"
 }

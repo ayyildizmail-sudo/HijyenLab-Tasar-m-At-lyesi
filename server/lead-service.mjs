@@ -37,7 +37,8 @@ function validateDeclaredDesign(value){return exact(value,['source','ground','in
 const declaredDesign=value=>!!value&&typeof value==='object'&&value.source==='declared';
 function validateMarket(value){
  const m=value.market;if(!exact(m,['lang','country','cartons','customFragrance']))return false;
- if(!FOREIGN_LANGS.includes(m.lang)||typeof m.country!=='string'||!/^[A-Z]{2}$/.test(m.country)||!text(m.customFragrance,60))return false;
+ // Türkçe konuşan yurt dışı müşteri (?teslim=yurtdisi): lang tr olabilir, ülke Türkiye olamaz.
+ if(!(FOREIGN_LANGS.includes(m.lang)||m.lang==='tr')||typeof m.country!=='string'||!/^[A-Z]{2}$/.test(m.country)||(m.lang==='tr'&&m.country==='TR')||!text(m.customFragrance,60))return false;
  if(!Number.isSafeInteger(m.cartons)||m.cartons<1||m.cartons>MAX_CARTONS)return false;
  const carton=value.productId===null?null:COMMERCIAL_RULES.cartons[value.productId];if(!carton||value.quantity!==m.cartons*carton)return false;
  if(m.customFragrance.trim()&&(m.cartons<customFragranceCartons(value.productId)||value.fragrance!==null||value.kind!=='contact_request'||value.printMode!=='printed'))return false;

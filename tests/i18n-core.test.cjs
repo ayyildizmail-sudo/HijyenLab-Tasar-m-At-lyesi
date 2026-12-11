@@ -2,14 +2,17 @@
 const test = require('node:test'), assert = require('node:assert/strict'), fs = require('node:fs'), path = require('node:path'), vm = require('node:vm');
 const I = require('../frontend/i18n/i18n.js'), M = require('../frontend/foreign-market.js');
 const root = path.join(__dirname, '..');
-test('dil seçimi: ?lang önce, sonra tarayıcı dili, yoksa tr; geçersiz ?lang → tr', () => {
+test('dil seçimi: ?lang önce, sonra tarayıcı dili, yoksa en; geçersiz ?lang → en', () => {
   assert.equal(I.pick('?lang=en', ['de-DE']), 'en');
   assert.equal(I.pick('?lang=AR', []), 'ar');
-  assert.equal(I.pick('?lang=xx', ['de-DE']), 'tr');
-  assert.equal(I.pick('?lang=', ['de-DE']), 'tr');
+  assert.equal(I.pick('?lang=xx', ['de-DE']), 'en');
+  assert.equal(I.pick('?lang=', ['de-DE']), 'en');
   assert.equal(I.pick('', ['fr-CA', 'en']), 'fr');
-  assert.equal(I.pick('', ['ja-JP']), 'tr');
+  assert.equal(I.pick('', ['ja-JP']), 'en');
   assert.equal(I.pick('?foo=1', ['bg']), 'bg');
+  assert.equal(I.pick('?lang=zh', ['tr-TR']), 'en', 'geçersiz ?lang tarayıcı Türkçe olsa da fiyatsız açılır');
+  assert.equal(I.pick('', ['tr-TR', 'en']), 'tr');
+  assert.equal(I.pick('', []), 'en');
   assert.deepEqual(I.LANGS, ['tr', 'en', 'de', 'fr', 'es', 'ru', 'ro', 'ar', 'el', 'bg', 'it']);
   assert.equal(I.LOCALES.ar, 'ar-u-nu-latn');
   assert.equal(new Intl.NumberFormat(I.LOCALES.ar).format(14400).replace(/[^\d]/g, ''), '14400', 'Arapçada Latin rakam');

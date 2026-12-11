@@ -136,8 +136,8 @@ test('rate-limited lead shows a clear busy message and a WhatsApp continue link 
 });
 // Denetim Y2: yabancı dilde "Bana ulaşın" düğmesi yok (yurt dışı müşteri yalnız yurt dışı teklif formunu kullanır);
 // Türkçede (ya da çok dil katmanı yokken) düğme eskisi gibi var.
-test('contact-me button is hidden in a foreign market and kept in Turkish',()=>{
- for(const [extras,expected] of [[{HLI18n:{foreign:true,lang:'en'}},false],[{HLI18n:{foreign:false,lang:'tr'}},true],[{},true]]){
+test('contact-me button is hidden in a foreign market (also Turkish ?teslim=yurtdisi) and kept for Türkiye delivery',()=>{
+ for(const [extras,expected] of [[{HLI18n:{foreign:true,abroad:true,lang:'en'}},false],[{HLI18n:{foreign:false,abroad:true,lang:'tr'}},false],[{HLI18n:{foreign:false,abroad:false,lang:'tr'}},true],[{},true]]){
   const f=fixture();const {api}=load('visitor-requests.js',{getHijyenLabLeadRequestContext:()=>partial(),...extras});api.mount(f.doc,{leadEnabled:true});
   assert.equal(!!f.get('requestContact'),expected,JSON.stringify(extras));assert.ok(f.get('requestComplete'),'tam talep düğmesi etkilenmez');
  }

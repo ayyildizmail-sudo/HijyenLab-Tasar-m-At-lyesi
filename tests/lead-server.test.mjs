@@ -139,7 +139,7 @@ test('foreign lead: cartons × carton size, country, required e-mail, optional p
  assert.equal(api.validateLead(foreign()),true);
  assert.equal(api.validateLead(foreign({quantity:400*5},{cartons:5})),true,'tek tasarım 1 koliden başlar; palet karışık olabilir');
  assert.equal(api.validateLead(foreign({contact:{companyName:'Acme',contactName:'Jane',phone:'+49 30 1234567',email:'j@example.com',province:'',district:''}})),true);
- for(const bad of [foreign({quantity:5200}),foreign({},{lang:'tr'}),foreign({},{lang:'xx'}),foreign({},{country:'de'}),foreign({},{country:'DEU'}),foreign({},{cartons:0}),foreign({},{cartons:2001}),
+ for(const bad of [foreign({quantity:5200}),foreign({},{lang:'tr',country:'TR'}),foreign({},{lang:'xx'}),foreign({},{country:'de'}),foreign({},{country:'DEU'}),foreign({},{cartons:0}),foreign({},{cartons:2001}),
   foreign({contact:{companyName:'Acme',contactName:'Jane',phone:'',email:'',province:'',district:''}}),foreign({contact:{companyName:'Acme',contactName:'Jane',phone:'',email:'jane@example.com',province:'İstanbul',district:''}}),
   foreign({contact:{companyName:'',contactName:'Jane',phone:'',email:'jane@example.com',province:'',district:''}}),{...foreign(),market:{lang:'de',country:'DE',cartons:36}}])assert.equal(api.validateLead(bad),false,JSON.stringify(bad.market)+JSON.stringify(bad.contact));
  // Özel koku: en az 2 palet (72 koli; Oshibori 1 palet), standart koku yerine ad ile, "contact_request" olarak.
@@ -193,6 +193,8 @@ test('Turkish custom fragrance: bounded, needs 20,000 units, no standard fragran
  assert.equal(api.validateLead(custom({kind:'contact_request',quantity:null,productId:null,design:null})),true);
  for(const bad of [custom({quantity:19999}),custom({fragrance:'lemon'}),custom({customFragrance:'x'.repeat(61)}),custom({customFragrance:'Lav\u0001anta'}),custom({customFragrance:42}),custom({customFragrance:null}),lead({fragrance:null,customFragrance:''}),lead({fragrance:null,customFragrance:'   '}),custom({printMode:'unprinted',design:null,quantity:20000}),custom({kind:'contact_request',quantity:5200})])assert.equal(api.validateLead(bad),false,JSON.stringify({q:bad.quantity,f:bad.fragrance,c:bad.customFragrance,m:bad.printMode}));
  assert.equal(api.validateLead({...foreign(),customFragrance:'Lavanta'}),false,'yurt dışında market.customFragrance kullanılır');
+ assert.equal(api.validateLead(foreign({},{lang:'tr',country:'DE'})),true,'Türkçe yurt dışı talebi (?teslim=yurtdisi) kabul edilir');
+ assert.equal(api.validateLead(foreign({},{lang:'tr',country:'TR'})),false,'Türkçe yurt dışı talebinde ülke Türkiye olamaz');
  const F=require('../frontend/fragrance.js');
  for(const id of COMMERCIAL_RULES.products){assert.equal(COMMERCIAL_RULES.customFragranceMinimum[id],F.customMinimum(id));assert.equal(COMMERCIAL_RULES.customFragrancePallets[id],F.customPallets(id));}
  assert.equal(COMMERCIAL_RULES.customFragranceMinimum.BM12,20000);assert.equal(COMMERCIAL_RULES.customFragranceMinimum.OSHIBORI,10000);assert.equal(COMMERCIAL_RULES.customFragrancePallets.OSHIBORI,1);

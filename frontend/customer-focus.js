@@ -3,7 +3,7 @@
   'use strict';
   function priceChange(before, after) {
     // Yurt dışında (?lang≠tr) TL fiyat ve Türkiye minimumu gösterilmez.
-    if (!before || !after || root.HLI18n?.foreign) return '';
+    if (!before || !after || root.HLI18n?.abroad) return '';
     const parts = [];
     const reason = before.product !== after.product ? 'Ürün seçimi değişti.' : before.ground !== after.ground ? (after.ground === 'white' ? 'Beyaz zemin seçildi.' : 'Renkli / Pantone zemin seçildi.') : '';
     if (before.minimum !== after.minimum) parts.push('Minimum sipariş ' + after.minimum.toLocaleString('tr-TR') + ' adet.');

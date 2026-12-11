@@ -15,7 +15,7 @@ for(const item of Fragrance.CHOICES){const label=document.createElement('label')
 // Özel koku alt sınırı ürüne göre (Fragrance.customMinimum / customPallets). Türkiye: adet (Oshibori 10.000, diğerleri 20.000).
 // Yurt dışı (?lang≠tr): palet (Oshibori 1 palet, diğerleri 2 palet; 1 palet = 36 koli) → gizli adet alanında koli × koli içi adet.
 const FRAGRANCE_PALLET_CARTONS=36;
-function fragranceForeign(){return !!globalThis.HLI18n?.foreign;}
+function fragranceForeign(){return !!globalThis.HLI18n?.abroad;}
 function fragranceProductId(){return globalThis.selectedProductId||'BM12';}
 function fragranceBox(){const rules=typeof productRules==='function'?productRules():null;return Number(rules?.unitsPerBox)||1;}
 function customFragranceCartons(){return Fragrance.customPallets(fragranceProductId())*FRAGRANCE_PALLET_CARTONS;}

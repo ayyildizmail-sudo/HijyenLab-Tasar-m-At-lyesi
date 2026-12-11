@@ -21,7 +21,7 @@ assert.equal(E.payload('hl_atolye_urun',{hl_urun:'BM41'},'tr').params.hl_urun,'B
 assert.match(fs.readFileSync('frontend/atolye-events.js','utf8'),/if \(id === 'BM41'\) \{ if \(!root\.HijyenLabHeaterProduct\) throw Error\('hazır değil'\); return root\.HijyenLabHeaterProduct\.open\(\); \}/);
 // Sunucuya istek yok, depolama yok; yurt dışında fiyat öğesi oluşturulmaz.
 assert.doesNotMatch(js,/fetch\(|XMLHttpRequest|localStorage|sessionStorage|sendBeacon/);
-assert.match(js,/el\('p', \{ class: 'heaterUnit' \+ \(foreign \? ' heaterHidden' : ''\) \}, '360 \$ \+ KDV \/ adet'\)/);
+assert.match(js,/foreign \? null : el\('p', \{ class: 'heaterUnit' \}, '360 \$ \+ KDV \/ adet'\)/);
 assert.match(js,/foreign \? el\('strong', \{\}, 'Havluyla birlikte alırsanız ısıtıcıda %10 indirim'\) : el\('span', \{ class: 'heaterDealText' \}, el\('small', \{\}, 'Havluyla birlikte'\), el\('strong', \{\}, '324 \$ \+ KDV \/ adet'\)\)/);
 // İndirim etiketi; "Logo gerekmez" yazısı kaldırıldı (11 Aralık 2026 kullanıcı isteği).
 assert.match(js,/el\('span', \{ class: 'heaterBadge' \}, '%10 İNDİRİM'\)/);assert.doesNotMatch(js,/'Logo gerekmez'|logo gerekmez'/);

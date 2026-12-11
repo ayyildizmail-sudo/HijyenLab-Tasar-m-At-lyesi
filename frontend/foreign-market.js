@@ -26,7 +26,7 @@
   if (typeof module !== 'undefined' && module.exports) { module.exports = pure; return; }
   root.HijyenLabForeignMarket = pure;
   const I = root.HLI18n;
-  if (!I || !I.foreign) return;
+  if (!I || !I.abroad) return;
   const doc = root.document, t = (s, v) => I.t(s, v), $ = id => doc.getElementById(id);
   const fmt = n => I.number(n);
 
@@ -70,6 +70,7 @@
     country.append(el('option', { value: '', textContent: t('Ülke seçin') }));
     for (const c of pure.countries(I.locale)) country.append(el('option', { value: c.code, textContent: c.name }));
     country.value = pure.defaultCountry(root.navigator?.languages || [root.navigator?.language]);
+    if (country.value === 'TR') country.value = '';
     const company = el('input', { type: 'text', maxLength: 120, autocomplete: 'organization', required: true });
     const name = el('input', { type: 'text', maxLength: 120, autocomplete: 'name', required: true });
     const email = el('input', { type: 'email', maxLength: 254, autocomplete: 'email', required: true });
@@ -185,7 +186,19 @@
   // Özel koku seçildiyse gizli adet alanı yurt dışı alt sınırına (ürünün özel koku kolisi × koli içi adet) çekilir;
   // aynı kural (ör. en az 72 koli, Oshibori 36 koli) teklif isteğinde ayrıca uygulanır.
   function customQuantity() { const q = $('qty'), size = cartonSize(); if (!q || !customFragrance() || !size) return; const min = pure.customCartons(productId()) * size; if (Number(q.value) < min) { q.value = String(min); q.dispatchEvent(new root.Event('input', { bubbles: true })); q.dispatchEvent(new root.Event('change', { bubbles: true })); } }
-  function tick() { try { links(); customQuantity(); welcome(); build(); sync(); sample(); } catch (error) { root.console?.warn?.('[foreign-market]', error); } }
-  function start() { tick(); root.setInterval(tick, 700); doc.addEventListener('change', () => setTimeout(tick, 0)); }
+  // Türkiye fiyat metinleri (birim fiyat, KDV notu, fiyat dökümü) yabancı dilde gizlenmekle kalmaz, sayfadan çıkarılır.
+  function scrub() {
+    for (const n of doc.querySelectorAll('[data-commercial-prices],[data-commercial-vat],[data-commercial-quantities],#pricing details.priceNotes,#pricing h2 > small')) n.remove();
+    for (const id of ['breakdown', 'deliveryNote']) { const e = $(id); if (e && e.childNodes.length) e.replaceChildren(); }
+  }
+  // Türkçe yurt dışı modunda (?teslim=yurtdisi) "fiyat" düğmeleri teklif isteğine döner (yabancı dillerde sözlük aynısını yapar).
+  const TR_ABROAD = Object.freeze({ 'Tercihimi onayla ve fiyatı gör': 'Tercihimi onayla ve teklif iste', 'Görsel yüklemeden fiyat al': 'Görsel yüklemeden teklif iste', 'Fiyatı gör →': 'Teklif iste →', 'Fiyatınız': 'Teklif isteğiniz', 'Fiyat / teklif': 'Teklif isteği', 'Merhaba, fiyat teklifi almak istiyorum.': 'Merhaba, yurt dışı teslim için teklif almak istiyorum.' });
+  function abroadWording() {
+    if (I.lang !== 'tr') return;
+    const w = doc.createTreeWalker(doc.body, root.NodeFilter.SHOW_TEXT);
+    for (let n = w.nextNode(); n; n = w.nextNode()) { const k = n.nodeValue.trim(); if (Object.hasOwn(TR_ABROAD, k)) n.nodeValue = n.nodeValue.replace(k, TR_ABROAD[k]); }
+  }
+  function tick() { try { scrub(); abroadWording(); links(); customQuantity(); welcome(); build(); sync(); sample(); } catch (error) { root.console?.warn?.('[foreign-market]', error); } }
+  function start() { tick(); for (const id of ['breakdown', 'deliveryNote']) { const e = $(id); if (e && root.MutationObserver) new root.MutationObserver(scrub).observe(e, { childList: true, characterData: true, subtree: true }); } root.setInterval(tick, 700); doc.addEventListener('change', () => setTimeout(tick, 0)); }
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', start, { once: true }); else start();
 })(typeof window !== 'undefined' ? window : globalThis);

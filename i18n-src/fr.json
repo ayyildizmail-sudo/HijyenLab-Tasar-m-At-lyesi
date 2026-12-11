@@ -598,7 +598,6 @@
  "JPEG dosyası eksik.": "Fichier JPEG incomplet.",
  "JPG olarak indir": "Télécharger en JPG",
  "JPG önizlemesini aç": "Ouvrir le rendu JPG",
- "KDV HARİÇ": "HORS TVA",
  "KDV dahil değildir.": "% non comprise.",
  "KVKK Aydınlatma Metni": "Politique de confidentialité",
  "KVKK Aydınlatma Metni’nde": "politique de confidentialité",
@@ -1713,5 +1712,6 @@
  "60–70 ambalajlı ıslak havlu alır, yaklaşık 70–80°C’de sıcak tutar": "Contient 60 à 70 serviettes humides emballées et les maintient à environ 70–80 °C",
  "%10 İNDİRİM": "−10 %",
  "Havluyla birlikte": "Avec les serviettes",
- "Islak havlu ısıtıcı dolap BM41": "Armoire chauffe-serviettes humides BM41"
+ "Islak havlu ısıtıcı dolap BM41": "Armoire chauffe-serviettes humides BM41",
+ "Türkiye içi teslim · TL · KDV hariç": "Livraison en Turquie · TL · hors TVA"
 }
