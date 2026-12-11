@@ -6,6 +6,8 @@ hijyenlab.com hostingimize (cPanel) bir web uygulaması kurmamız gerekiyor. Uyg
 Beşini de aynı klasöre açın; hepsi aynı hijyenlab-satis-asistani/ klasörünün içine yerleşir, birbirinin üzerine yazmaz.
 (Not: Gmail .js uzantılı dosya içeren ZIP'leri engellediği için tanitim/ klasöründeki 4 yardımcı betik pdf_olustur.js.txt, referans_pdf.js.txt, sektor_pdf.js.txt ve araclar/video_animasyon.js.txt adıyla konuldu. Bunlar yalnız katalog PDF'lerini ve tanıtım videosunu yeniden üretmek içindir; satış asistanı bunları kullanmaz, kurulumda bir şey yapmanız gerekmez.) Aşağıda uygulamanın ne olduğunu, sizden neler istediğimizi ve sorabileceğiniz soruların cevaplarını yazdım.
 
+Ayrıca hijyenlab.com sitesi için ayrı bir düzeltme listesi var: 1. parçadaki SITE_DUZELTMELERI.md dosyası (bozuk "[fpd]" logo aracı, metin düzeltmeleri, katalog indirme düğmesi). Kurulumdan bağımsızdır; uygun olduğunuzda yapabilirsiniz.
+
 == 1) UYGULAMA NEDİR? ==
 
 "HijyenLab Satış Asistanı": info@hijyenlab.com adresine gelen mailleri okuyup sınıflandıran, cevap taslağı yazan, potansiyel müşterilere tanıtım maili taslağı hazırlayan ve fiyat teklifi görseli üreten küçük bir web paneli. Yapay zeka olarak Anthropic'in Claude API'sini kullanıyor.
