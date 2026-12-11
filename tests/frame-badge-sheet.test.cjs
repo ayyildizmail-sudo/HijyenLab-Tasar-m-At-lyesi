@@ -28,6 +28,22 @@ test('kenara yakın logo içeriği çerçeve sanılmaz',async()=>{
  assert.equal(FT.detect(pixels(await jpeg(c)),800,400),null);
 });
 
+// Logonun kendi dört kenarlı çerçevesi (ör. kırmızı dikdörtgen içinde yazı) kırpılmaz. Eskiden 1200×400 gibi geniş
+// görsellerde yalnız sol-sağ kenar eşiği tuttuğu için yan çizgiler silinip çerçeve "üst-alt çizgi"ye dönüşüyordu.
+function framedLogo({w=1200,h=400,stroke=6,margin=30,radius=0,ground='#ffffff',color='#cc1e24'}={}){
+ const c=createCanvas(w,h),g=c.getContext('2d');g.fillStyle=ground;g.fillRect(0,0,w,h);g.strokeStyle=color;g.lineWidth=stroke;
+ const x=margin+stroke/2,y=margin+stroke/2,fw=w-2*margin-stroke,fh=h-2*margin-stroke;g.beginPath();
+ if(radius)g.roundRect(x,y,fw,fh,radius);else g.rect(x,y,fw,fh);g.stroke();
+ g.fillStyle=color;g.font=`bold ${Math.round(h*.22)}px "DejaVu Sans"`;g.textAlign='center';g.textBaseline='middle';g.fillText(w>=h*1.5?'ACME LOKANTA':'ACME',w/2,h/2);return c;
+}
+for(const [ad,o] of [['geniş ince',{}],['geniş kalın',{stroke:16}],['geniş, kenara dayalı',{stroke:8,margin:0}],['geniş yuvarlak köşeli',{stroke:8,radius:40}],
+ ['kare ince',{w:600,h:600,margin:20}],['kare kalın',{w:600,h:600,stroke:18,margin:20}],['dik',{w:400,h:1000,stroke:8,margin:20}],['koyu zeminde açık çerçeve',{ground:'#86744c',color:'#ffffff',stroke:6,margin:24}]])
+ test(`logonun kendi dört kenarlı çerçevesi kırpılmaz (${ad})`,async()=>{const c=await jpeg(framedLogo(o));assert.equal(FT.detect(pixels(c),c.width,c.height),null);});
+test('çerçeveli logonun dışındaki ince ekran şeridi yine kırpılır, çerçeve kalır',async()=>{
+ const c=framedLogo({w:1000,h:700,ground:'#86744c',color:'#ffffff',stroke:6,margin:80}),g=c.getContext('2d');g.fillStyle='#f2f0ea';g.fillRect(0,0,1000,3);g.fillRect(997,0,3,700);
+ const r=FT.detect(pixels(await jpeg(c)),1000,700);assert.ok(r&&r.top>=3&&r.right>=3&&r.top<80&&r.right<80&&r.left===0&&r.bottom===0,JSON.stringify(r));
+});
+
 function badgeOnSquare(ground='#000000'){
  const c=createCanvas(600,600),g=c.getContext('2d');g.fillStyle=ground;g.fillRect(0,0,600,600);
  g.strokeStyle='#e8411c';g.lineWidth=6;g.beginPath();g.arc(300,300,292,0,7);g.stroke();
