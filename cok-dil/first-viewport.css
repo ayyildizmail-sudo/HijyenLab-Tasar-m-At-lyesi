@@ -4,3 +4,6 @@ main.atelierLayout.welcomeEmpty > #openingExamples canvas {
  max-height:var(--first-viewport-canvas-height, min(320px, max(100px, calc(100svh - 480px))));
  object-fit:contain;
 }
+
+/* Siteye gömülüyken (iframe) atölyenin kendi logo/şirket/e-posta başlığı gösterilmez. */
+html.hl-embedded .companyHeader{display:none!important}

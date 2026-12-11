@@ -15,7 +15,8 @@ main{--customer-accent:#28686b;--customer-tint:#eef8f9;--customer-decoration:#85
    canvas coordinates or exported artwork changes. The neutral hairline defines pale hues. */
 @media screen{
  .atelierLayout[data-customer-theme] :is(#design .preview,#rearPreview .rearFlipScene){outline:3px solid var(--customer-decoration);outline-offset:0;box-shadow:0 0 0 4px #0b228629}
- .atelierLayout[data-customer-theme] :is(#design,#rearPreview,#fragrancePanel,#pricing,#summary) button.primary{background:var(--customer-decoration);color:var(--customer-on-decoration);border-color:var(--customer-accent);box-shadow:inset 0 0 0 1px var(--customer-accent)}
+ /* Ana düğmeler logo renginden bağımsız: her zaman HijyenLab laciverti (11.12.2026 kararı). Logo rengi yalnız önizleme çerçevesinde. */
+ .atelierLayout[data-customer-theme] :is(#design,#rearPreview,#fragrancePanel,#pricing,#summary) button.primary{background:#0b2286;color:#fff;border-color:#0b2286;box-shadow:none}
  .atelierLayout[data-customer-theme] :is(#design,#rearPreview,#fragrancePanel,#pricing,#summary) button.primary:focus-visible{outline:3px solid var(--customer-accent);outline-offset:3px}
  .atelierLayout[data-customer-theme] #journeyProductSummary{border-color:var(--customer-decoration);background:var(--customer-tint);box-shadow:inset 0 0 0 1px var(--customer-decoration)}
  .atelierLayout[data-customer-theme] #journeyProductMode{color:#4a5560}

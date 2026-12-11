@@ -60,10 +60,16 @@
     };
     const summaryPanel = doc.getElementById('summary');
     const discussion = doc.createElement('div'); discussion.id = 'summaryDiscussion';
-    const discuss = doc.createElement('button'); discuss.type = 'button'; discuss.id = 'discussDesign'; discuss.className = 'primary full'; discuss.textContent = 'Bu tasarımı görüşelim';
+    const discuss = doc.createElement('button'); discuss.type = 'button'; discuss.id = 'discussDesign'; discuss.className = 'primary full'; discuss.textContent = 'WhatsApp’tan gönder';
     const note = doc.createElement('p'); note.className = 'hint'; note.textContent = 'Mesajı önce görüp düzenlersiniz. Görsel otomatik gönderilmez; isterseniz JPG’yi indirip WhatsApp’ta kendiniz ekleyebilirsiniz.';
     const discussionError = doc.createElement('p'); discussionError.id = 'summaryDiscussionError'; discussionError.setAttribute('role', 'alert'); discussionError.hidden = true;
     discuss.onclick = () => {
+      // Telefonda (dokunmatik + dosya paylaşımı destekli) teklif JPG'si ve mesaj tek adımda paylaş menüsüne verilir.
+      const shared = shareQuote(doc);
+      if (shared) { discussionError.hidden = true; shared.then(result => { if (result === 'unsupported') fallback(); }); return; }
+      fallback();
+    };
+    const fallback = () => {
       const opened = root.HijyenLabContactHelp?.openSummaryDraft?.() === true;
       discussionError.hidden = opened;
       if (!opened) discussionError.textContent = 'Tasarım değişmiş olabilir. Teklif önizlemesini yeniden oluşturun.';
@@ -93,7 +99,26 @@
     if (existing) onStatus(existing);
     sync();
   }
-  const api = Object.freeze({ uploadFailure, onStatus, stepFromPanels, mount });
+  // Telefonda paylaş menüsü: navigator.share({files}) yalnız dokunmatik cihazda ve dosya paylaşımı destekleniyorsa.
+  function canShareFiles() {
+    const nav = root.navigator;
+    try { return !!(nav && nav.share && nav.canShare && root.matchMedia?.('(pointer: coarse)').matches && root.File && nav.canShare({ files: [new root.File([''], 'a.jpg', { type: 'image/jpeg' })] })); } catch { return false; }
+  }
+  function jpegFile(src) {
+    const b64 = String(src).split(',')[1] || '', bin = root.atob(b64), bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new root.File([bytes], 'HijyenLab-On-Teklif.jpg', { type: 'image/jpeg' });
+  }
+  // Paylaşım başlatıldıysa Promise ('shared' | 'cancelled' | 'unsupported'), başlatılamadıysa null döner (eski yol kullanılır).
+  function shareQuote(doc) {
+    if (!canShareFiles()) return null;
+    const src = doc.getElementById('quoteImage')?.src || '';
+    let text = null; try { text = root.HijyenLabContactHelp?.summaryDraftText?.(); } catch { text = null; }
+    if (!text || !src.startsWith('data:image/jpeg')) return null;
+    let file; try { file = jpegFile(src); if (!root.navigator.canShare({ files: [file] })) return null; } catch { return null; }
+    return root.navigator.share({ files: [file], text }).then(() => 'shared', error => (error && error.name === 'AbortError' ? 'cancelled' : 'unsupported'));
+  }
+  const api = Object.freeze({ uploadFailure, onStatus, stepFromPanels, mount, canShareFiles, shareQuote });
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else { root.HijyenLabExperience = api; if (root.document.readyState === 'loading') root.document.addEventListener('DOMContentLoaded', () => mount(root.document), { once: true }); else mount(root.document); }
 })(typeof window !== 'undefined' ? window : globalThis);

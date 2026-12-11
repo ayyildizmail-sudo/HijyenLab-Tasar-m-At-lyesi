@@ -4,7 +4,9 @@
   const DELIVERY_DAYS = 25;
   function deliveryDate(now, days = DELIVERY_DAYS) {
     const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + days);
-    return d.toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' });
+    // Tarih sayfanın diline göre yazılır (ör. Almanca '5. Januar 2027'); Türkçede '5 Ocak 2027'.
+    const locale = (root.HLI18n && root.HLI18n.foreign && root.HLI18n.locale) || 'tr-TR';
+    return d.toLocaleDateString(locale, { day: 'numeric', month: 'long', year: 'numeric' });
   }
   function deliveryText(now, productId) {
     if (productId === 'OSHIBORI') return 'Oshibori için teslim tarihi sipariş aşamasında teyit edilir.';

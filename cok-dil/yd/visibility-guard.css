@@ -1,0 +1,6 @@
+#visibilityWarning{margin:12px auto;max-width:640px;padding:14px 16px;border-radius:12px;font-size:16px;line-height:1.45}
+#visibilityWarning p{margin:0 0 10px}
+#visibilityWarning p:last-child{margin:0}
+#visibilityWarning.visibilityBlock{background:#fff4ec;border:2px solid #c2410c;color:#7c2d12}
+#visibilityWarning.visibilityNote{background:#fffbe6;border:1px solid #d4a017;color:#5c4400}
+#visibilityWarning button{min-height:44px;padding:0 18px}
