@@ -6,9 +6,13 @@ html body section.hl-ref.hl-ref,html body section.hl-urunler.hl-urunler,html bod
 /* Ürünler: kartlar yatay kaydırmalı şerit */
 html body section.hl-urunler.hl-urunler .hl-izgara{display:flex!important;grid-template-columns:none!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px!important;padding-bottom:8px;-webkit-overflow-scrolling:touch}
 html body section.hl-urunler.hl-urunler .hl-izgara>.hl-kart{flex:0 0 68%!important;max-width:68%!important;scroll-snap-align:start;grid-column:auto!important}
-html body section.hl-urunler.hl-urunler .hl-izgara>.hl-kart .hl-gorsel{height:110px!important}
-/* "En çok tercih edilen" rozeti şeridin üstünde kesilmesin */
-html body section.hl-urunler.hl-urunler .hl-izgara{padding-top:34px!important}
+/* "En çok tercih edilen" rozeti telefonda: görselin üstünde ayrılmış şeritte küçük etiket; mockup'ın üstüne binmez, kesilmez */
+html body section.hl-urunler.hl-urunler .hl-izgara>.hl-kart .hl-gorsel{height:136px!important;padding-top:28px!important;position:relative}
+html body section.hl-urunler.hl-urunler .hl-izgara .hl-rozet{position:absolute!important;top:6px!important;left:12px!important;right:auto!important;width:auto!important;height:auto!important;clip-path:none!important;border-radius:999px!important;padding:3px 10px!important;transform:none!important;display:inline-block!important;line-height:1.2!important}
+html body section.hl-urunler.hl-urunler .hl-izgara .hl-rozet>span{font-size:12px!important;display:inline!important;white-space:nowrap}
+html body section.hl-urunler.hl-urunler .hl-izgara .hl-rozet br{display:none}
+html body section.hl-urunler.hl-urunler .hl-izgara .hl-rozet b{display:inline!important;font-size:12px!important;margin:0!important;margin-inline-start:5px!important;direction:ltr;unicode-bidi:isolate}
+html body[dir=rtl] section.hl-urunler.hl-urunler .hl-izgara .hl-rozet,html[dir=rtl] body section.hl-urunler.hl-urunler .hl-izgara .hl-rozet{left:auto!important;right:12px!important}
 /* Isıtıcı kartı boş kalmasın: kısa açıklama + %10 indirim cümlesi */
 html body section.hl-urunler.hl-urunler #hl-isitici .hl-govde>p{display:block!important}
 html body section.hl-urunler.hl-urunler #hl-isitici .hl-govde>p.hl-d7-isk{color:#a5441c;font-weight:600}
@@ -680,7 +684,7 @@ b.addEventListener('click',function(){var d=k.classList.toggle('durdu');b.setAtt
 
   <div class="hl-izgara hl-kisa">
     <article class="hl-kart hl-genis">
-      <div class="hl-gorsel"><span class="hl-rozet" aria-label="الأكثر طلبًا: 25×30 سم"><span>الأكثر<br>طلبًا<b><bdi dir="ltr">25×30</bdi></b></span></span><img src="/wp-content/uploads/hijyenlab-site/ar-logolu-rulo-islak-havlu-25x30.webp" srcset="/wp-content/uploads/hijyenlab-site/ar-logolu-rulo-islak-havlu-25x30-480.webp 480w, /wp-content/uploads/hijyenlab-site/ar-logolu-rulo-islak-havlu-25x30.webp 800w" sizes="(max-width:600px) 88vw, (max-width:960px) 44vw, 360px" alt="عبوة منشفة مبللة ملفوفة مطبوعة بالشعار، 25×30 سم: عبوة بيضاء وأخرى ملوّنة جنبًا إلى جنب" loading="lazy" width="924" height="380"></div>
+      <div class="hl-gorsel"><span class="hl-rozet" aria-label="الأكثر طلبًا: 25×30 سم"><span>الأكثر<br> طلبًا<b><bdi dir="ltr">25×30</bdi></b></span></span><img src="/wp-content/uploads/hijyenlab-site/ar-logolu-rulo-islak-havlu-25x30.webp" srcset="/wp-content/uploads/hijyenlab-site/ar-logolu-rulo-islak-havlu-25x30-480.webp 480w, /wp-content/uploads/hijyenlab-site/ar-logolu-rulo-islak-havlu-25x30.webp 800w" sizes="(max-width:600px) 88vw, (max-width:960px) 44vw, 360px" alt="عبوة منشفة مبللة ملفوفة مطبوعة بالشعار، 25×30 سم: عبوة بيضاء وأخرى ملوّنة جنبًا إلى جنب" loading="lazy" width="924" height="380"></div>
       <div class="hl-govde">
         <span class="hl-etiket">60 غرام/م² · قماش غير منسوج</span>
         <h3>منشفة مبللة ملفوفة</h3>
