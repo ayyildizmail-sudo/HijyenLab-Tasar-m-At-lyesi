@@ -89,3 +89,24 @@ Bu öneriler bilgi olsun diye listede kaldı. Kararınız değişmedikçe uygula
 - Telefondaki alttaki "Logonuzla fiyat alın" çubuğu
 - Kısa form ve ürün sayfasındaki teknik bilgiler tablosu
 - Lacivert-turuncu renk düzeni ve tek yazı tipi
+
+## Kararlar (11.12.2026, site sahibi)
+
+| # | Öneri | Karar |
+|---|---|---|
+| 1 | Pantone, sıcak/soğuk, oshibori kimler için, koku kartları, geri dönüşüm ana sayfadan taşınsın | Evet, önce taslak |
+| 2 | 13 bölüm 7–8'e, karar sırasına göre | Evet, önce taslak |
+| 3 | İlk ekran sadeleşsin | Sadeleşsin; telefon/WhatsApp kutuları kalsın |
+| 4 | Tekrar eden vaatler bir kez | Evet |
+| 5 | Atölye giriş metni 25–30 kelimeye | Evet |
+| 6 | Belgeler tek rozet şeridi | Evet |
+| 7 | Turuncu yalnızca fiyat al; bölüm başına bir düğme | Evet |
+| 8 | WhatsApp/telefon iki yerde (açılış kutuları kalır) | Evet |
+| 9 | SSS 6–8 soruya | Evet, önce soru listesi |
+| 10 | İletişim tek ekran, tek kutu | Evet |
+| 11 | Baskısız Ürünler bölümüne katılsın | Evet |
+| 12 | Yukarı çık oku | Telefonda kaldırılsın, masaüstünde kalsın |
+| 13 | Atölye telefonda tam ekran | Evet, atölye ekibiyle |
+| 14 | Tasarımdan pakete teknik terimler | Evet, sadeleşsin |
+| 15 | Başlık üstü küçük etiketler | Kaldırılsın |
+| — | Numune kargo | Pazartesi–perşembe istenen numune ertesi gün kargoda; cuma, cumartesi, pazar istenen numune pazartesi kargoda |
