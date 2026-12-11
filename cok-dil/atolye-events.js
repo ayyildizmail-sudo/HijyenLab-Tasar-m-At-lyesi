@@ -17,7 +17,8 @@
   const ORIGINS = Object.freeze(['https://www.hijyenlab.com', 'https://hijyenlab.com']);
   const EVENTS = Object.freeze(['hl_atolye_logo', 'hl_atolye_urun', 'hl_atolye_teklif', 'hl_atolye_paylas']);
   const LANGS = Object.freeze(['tr', 'en', 'de', 'fr', 'es', 'ru', 'ro', 'ar', 'el', 'bg', 'it']);
-  const PRODUCTS = Object.freeze(['BM12', 'BM11', 'BM13', 'BM15', 'BM545', 'BM21', 'OSHIBORI']);
+  // Katalog ürünleri + BM41 ısıtıcı dolap (logo gerekmez; heater-product.js açar, ürün kataloğunda değildir).
+  const PRODUCTS = Object.freeze(['BM12', 'BM11', 'BM13', 'BM15', 'BM545', 'BM21', 'OSHIBORI'].concat('BM41'));
   const STEPS = Object.freeze(['teklif_gorseli', 'talep']);
   // İndirme/paylaşma ölçümü: yöntem ve içerik (tasarım görseli ya da teklif görseli). Görselin kendisi hiçbir zaman gönderilmez.
   const SHARE_METHODS = Object.freeze(['png', 'pdf', 'sistem', 'whatsapp', 'eposta', 'baglanti']);
@@ -143,6 +144,7 @@
   root.addEventListener('load', markReady, { once: true });
   function whenReady() { return ready ? Promise.resolve() : new Promise((resolve, reject) => { waiting.push(resolve); root.setTimeout(() => reject(Error('zaman aşımı')), 20000); }); }
   listen(root, id => whenReady().then(() => {
+    if (id === 'BM41') { if (!root.HijyenLabHeaterProduct) throw Error('hazır değil'); return root.HijyenLabHeaterProduct.open(); }
     if (typeof root.selectProduct !== 'function') throw Error('hazır değil');
     return root.selectProduct(id);
   }));
