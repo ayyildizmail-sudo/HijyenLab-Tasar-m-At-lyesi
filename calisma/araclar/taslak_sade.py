@@ -7,7 +7,7 @@ Kaynak: önizlemedeki ana sayfa (ör. wt-pages/ana-sayfa/index.html).
 Yapı (sınıf/kimlik) üzerinden çalışır; dile bağlı metinler METIN[dil] sözlüğündedir.
 Yeni sıra: açılış → referanslar → ürünler (baskısız kutusu + taşınan konular içinde) → atölye
 → tasarımdan pakete (4 adım, sade dil) → numune → belgeler (tek rozet şeridi) → SSS → iletişim.
-Kaldırılan bölümler: baskısız (ürünlere katıldı), koku + oshibori kimler için, sıcak/soğuk, Pantone.
+Kaldırılan bölümler: baskısız (ürünlere katıldı), koku + oshibori kimler için, sıcak/soğuk. Pantone ve geri dönüşüm ana sayfada kalır.
 """
 import json
 import re
@@ -18,6 +18,9 @@ P = 'https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/'
 METIN = {
     'tr': {
         'incele': 'İncele →',
+        'kart_fiyat': 'Fiyat al →',
+        'yr_vaat': ': Pantone C kodunuzu ya da logonuzu gönderin, ambalaj görseliniz 2 saatte hazır.',
+        'yr_vaat_yeni': '.',
         'urun_fiyat': 'Logonuzla fiyat alın',
         'bz_bas': 'Logo şart değil:',
         'bz_metin': 'Bütün ürünlerimizi baskısız, beyaz ambalajda 1 koliden gönderiyoruz. Klişe ücreti yok, her çeşitten koli alınabilir.',
@@ -28,7 +31,6 @@ METIN = {
             ('Koku seçenekleri', 'sayfa/blog/ifra-nedir-islak-havlu-kokulari/'),
             ('Sıcak ve soğuk servis', 'sayfa/sicak-soguk-havlu-servisi/'),
             ('Oshibori kimler için', 'sayfa/oshibori/'),
-            ('Renk ve Pantone seçimi', 'sayfa/blog/islak-mendil-paket-tasarimi-ipuclari/'),
         ],
         'at_h2': 'Ambalajınızı tasarlayın,<br>fiyatınızı hemen görün',
         'at_giris': 'Ürününüzü seçin, logonuzu yükleyin; ambalajınızı ve fiyat teklifinizi anında görün. Üyelik yok, teklif bağlayıcı değil.',
@@ -54,8 +56,8 @@ METIN = {
     },
 }
 
-KALDIR = ['hl-bz', 'hl-ek-u', 'hl-ss2', 'hl-ek-b']
-SIRA = ['hl-ac', 'hl-ref', 'hl-urunler', 'hl-at', 'hl-bk', 'hl-nm', 'hl-sr', 'hl-sss', 'hl-il']
+KALDIR = ['hl-bz', 'hl-ek-u', 'hl-ss2']
+SIRA = ['hl-ac', 'hl-ref', 'hl-urunler', 'hl-at', 'hl-bk', 'hl-ek-b', 'hl-nm', 'hl-sr', 'hl-sss', 'hl-il']
 
 
 def bolumler(t):
@@ -102,7 +104,12 @@ def acilis(s, M):
 
 
 def urunler(s, bz, M):
-    s = sil(s, r'\s*<a class="hl-kart-buton[^"]*"[^>]*>.*?</a>', 5)
+    # Isıtıcının WhatsApp düğmesi kalkar; diğer kartlarda küçük 'Fiyat al' bağlantısı (data-urun ön seçimi korunur)
+    s = sil(s, r'\s*<a class="hl-kart-buton hl-ikincil"[^>]*>.*?</a>', 1)
+    s = re.sub(r'<a class="hl-kart-buton"([^>]*data-urun="[^"]*"[^>]*)>.*?</a>',
+               lambda m: f'<a class="hl-kart-buton hl-sd-kucuk"{m.group(1)}>{M["kart_fiyat"]}</a>', s, flags=re.S)
+    s = re.sub(r'(<a class="hl-detay".*?</a>)(\s*<a class="hl-kart-buton hl-sd-kucuk".*?</a>)?',
+               lambda m: f'<div class="hl-sd-ba">{m.group(1)}{m.group(2) or ""}</div>', s, flags=re.S)
     s = re.sub(r'(<a class="hl-detay"[^>]*>)[^<]*(</a>)', lambda m: m.group(1) + M['incele'] + m.group(2), s)
     # Baskısız bölümünden yalnızca bilgi kutusu
     gorsel = re.search(r'<img src="([^"]*baskisiz-rulo-islak-havlu\.webp)"', bz).group(1)
@@ -156,7 +163,6 @@ def belgeler(s, M):
     s = re.sub(r'(<p class="hl-giris">).*?(</p>)', lambda m: m.group(1) + M['sr_giris'] + m.group(2), s, count=1, flags=re.S)
     s = sil(s, r'\s*<ul class="hl-maddeler">.*?</ul>', 1)
     s = sil(s, r'\s*<div class="hl-harita".*?</svg>\s*</div>', 1)
-    s = blok_sil(s, '<div class="hl-cevre">')
     return s
 
 
@@ -229,8 +235,18 @@ html body .hl-il .hl-kanal em{display:none}
  html body .hl-il .hl-kartlar .hl-kanal{padding:10px 14px;min-height:0}
  html body .hl-il .hl-sosyal{display:none}
 }
+html body .hl-urunler .hl-kart-buton.hl-sd-kucuk{display:inline-flex!important;align-items:center;align-self:flex-start!important;min-height:44px;width:auto!important;margin:0!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;color:#a8420c!important;font-weight:700;font-size:16px!important;text-decoration:underline;text-underline-offset:3px}
+html body .hl-urunler .hl-sd-ba{display:flex;flex-wrap:wrap;align-items:center;gap:4px 22px;margin-top:auto;padding-top:8px}
+html body .hl-urunler .hl-sd-ba .hl-detay{display:inline-flex;align-items:center;min-height:44px;line-height:1.2;margin:0!important;padding:0}
+html body .hl-ek-b .hl-yr{margin-top:0}
 </style>
 '''
+
+
+def pantone(s, M):
+    # Başlık üstü küçük etiket ve tekrar eden '2 saatte' vaadi kalkar
+    s = re.sub(r'<span>[^<]*</span>(\s*<h3 id="hl-yr-b">)', r'\1', s, count=1)
+    return s.replace(M['yr_vaat'], M['yr_vaat_yeni'])
 
 
 def sadelestir(t, dil='tr'):
@@ -246,6 +262,7 @@ def sadelestir(t, dil='tr'):
         'hl-urunler': urunler(par['hl-urunler'], bz, M),
         'hl-at': atolye(par['hl-at'], M),
         'hl-bk': baski(par['hl-bk'], M),
+        'hl-ek-b': pantone(par['hl-ek-b'], M),
         'hl-nm': numune(par['hl-nm'], M),
         'hl-sr': belgeler(par['hl-sr'], M),
         'hl-sss': sss(par['hl-sss'], M),
