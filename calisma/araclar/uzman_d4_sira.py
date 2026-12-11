@@ -101,7 +101,9 @@ ZEMIN_RE = re.compile(r'<style id="hl-d4-sira">.*?</style>\n?', re.S)
 ZEMIN = ('<style id="hl-d4-sira">/* d4-sira */'
          'html body section.hl-ref,html body section.hl-bz,html body section.hl-ek-u,html body section.hl-ek-b'
          '{background:#f4f8ff;background-image:none}'
-         'html body .hl-ek-u .hl-koku2,html body .hl-ek-b .hl-yr{margin-top:0}</style>\n')
+         'html body .hl-ek-u .hl-koku2,html body .hl-ek-b .hl-yr{margin-top:0}'
+         # Referans paket görsellerinin beyaz zemini mavi bölümde şerit gibi görünmesin
+         'html body section.hl-ref .hl-l{mix-blend-mode:multiply}</style>\n')
 
 
 def zemin(t):
