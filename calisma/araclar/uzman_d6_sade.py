@@ -60,9 +60,10 @@ def acilis(s, M):
 
 
 def urunler(s, bz, M, il):
-    # Isıtıcı: 'Isıtıcıyı sorun' düğmesi aynı WhatsApp adresine giden küçük 'Fiyat al →' bağlantısına döner
+    # Isıtıcı: 'Isıtıcıyı sorun' düğmesi küçük 'Fiyat al →' bağlantısına döner
+    # (11.12.2026) BM41 atölyeye eklendi: bağlantı atölyenin ısıtıcı ekranını açar
     s, k = re.subn(r'<a class="hl-kart-buton hl-ikincil"([^>]*)>.*?</a>',
-                   lambda m: f'<a class="hl-kart-buton hl-sd-kucuk"{m.group(1)}>{M["kart_fiyat"]}</a>', s, flags=re.S)
+                   lambda m: f'<a class="hl-kart-buton hl-sd-kucuk" href="#hl-atolye-uygulama" data-urun="BM41">{M["kart_fiyat"]}</a>', s, flags=re.S)
     assert k == 1, k
     urun_fiyat = re.search(r'<a class="hl-kart-buton"[^>]*data-urun="[^"]*"[^>]*>(.*?)</a>', s, re.S).group(1).strip()
     s, k = re.subn(r'<a class="hl-kart-buton"([^>]*data-urun="[^"]*"[^>]*)>.*?</a>',
@@ -232,9 +233,17 @@ html body .hl-ek-b .hl-yr .yr-yeni{position:static;display:inline-block;align-se
 '''
 
 
+ISITICI_WA = re.compile(r'<a class="hl-kart-buton hl-sd-kucuk" href="https://wa\.me/[^"]*BM41[^"]*"[^>]*>')
+
+
+def isitici_atolye(t):
+    # Önceden sadeleşmiş sayfalarda ısıtıcı kartının WhatsApp bağlantısı atölyeye (BM41) çevrilir
+    return ISITICI_WA.sub('<a class="hl-kart-buton hl-sd-kucuk" href="#hl-atolye-uygulama" data-urun="BM41">', t)
+
+
 def sadelestir(t, dil):
     if ISARET in t:
-        return t
+        return isitici_atolye(t)
     M = METIN[dil]
     d = bolumler(t)
     if not all(k in d for k in SIRA + KALDIR):

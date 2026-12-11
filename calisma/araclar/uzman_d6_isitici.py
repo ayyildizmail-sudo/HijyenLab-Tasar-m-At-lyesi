@@ -23,12 +23,28 @@ CUMLE = {
     'it': 'Ordinandolo insieme alle salviette, avete uno sconto del 10% sul riscaldatore.',
 }
 
+# 'Isıtıcıyı sorun' (WhatsApp) düğmeleri atölyenin ısıtıcı ekranına gider (atölyede BM41, 11.12.2026)
+FIYAT = {
+    'tr': 'Fiyat alın', 'en': 'Request a price', 'de': 'Preis anfragen', 'fr': 'Demander un prix',
+    'es': 'Solicitar precio', 'ru': 'Запросить цену', 'ro': 'Cereți prețul', 'ar': 'اطلبوا السعر',
+    'el': 'Ζητήστε τιμή', 'bg': 'Поискайте цена', 'it': 'Richiedi il prezzo',
+}
+SOR = re.compile(r'<a class="btn a" href="https://wa\.me/[^"]*BM41[^"]*" target="_blank" rel="noopener">[^<]*</a>')
+
+
+def atolye_adres(L, it_on):
+    if it_on:
+        return 'ana.html?urun=BM41#hl-atolye-uygulama'
+    return ('/' if L == 'tr' else f'/{L}/') + '?urun=BM41#hl-atolye-uygulama'
+
+
 KAL = re.compile(r'<p class="hl-isitici-indirim">.*?</p>', re.S)
 BANT = re.compile(r'(<div class="bant"><div><h2>[^<]*</h2><p>[^<]*</p>)')
 STIL = ('<style id="hl-isitici-indirim">.bant .hl-isitici-indirim{margin:8px 0 0;font-weight:700}</style>')
 
 
-def isle(t, L):
+def isle(t, L, it_on=False):
+    t = SOR.sub(f'<a class="btn a" href="{atolye_adres(L, it_on)}">{FIYAT[L]}</a>', t)
     t = KAL.sub('', t)
     t = t.replace(STIL, '')
     m = list(BANT.finditer(t))
@@ -46,7 +62,7 @@ def uygula(T, yaz, ekler):
     for L in CUMLE:
         fs += [(f, L) for f in glob.glob(f'{T}/yeni-sayfalar/{L}/hijyenlab-isitici-{L}.html')]
     for ek in ekler:
-        fs += [(f, 'it') for f in glob.glob(f'{ek}/hijyenlab-isitici-it.html')]
+        fs += [(f, 'it*') for f in glob.glob(f'{ek}/hijyenlab-isitici-it.html')]
     for f, L in fs:
         o = open(f, encoding='utf-8').read()
-        yaz(f, isle(o, L), o)
+        yaz(f, isle(o, L.rstrip('*'), L.endswith('*')), o)
