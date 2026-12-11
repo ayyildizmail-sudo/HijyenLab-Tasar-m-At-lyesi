@@ -188,7 +188,7 @@
   function customQuantity() { const q = $('qty'), size = cartonSize(); if (!q || !customFragrance() || !size) return; const min = pure.customCartons(productId()) * size; if (Number(q.value) < min) { q.value = String(min); q.dispatchEvent(new root.Event('input', { bubbles: true })); q.dispatchEvent(new root.Event('change', { bubbles: true })); } }
   // Türkiye fiyat metinleri (birim fiyat, KDV notu, fiyat dökümü) yabancı dilde gizlenmekle kalmaz, sayfadan çıkarılır.
   function scrub() {
-    for (const n of doc.querySelectorAll('[data-commercial-prices],[data-commercial-vat],[data-commercial-quantities],#pricing details.priceNotes,#pricing h2 > small')) n.remove();
+    for (const n of doc.querySelectorAll('[data-commercial-prices],[data-commercial-vat],[data-commercial-quantities],#pricing details.priceNotes,#pricing h2 > small,#domesticNote')) n.remove();
     for (const id of ['breakdown', 'deliveryNote']) { const e = $(id); if (e && e.childNodes.length) e.replaceChildren(); }
   }
   // Türkçe yurt dışı modunda (?teslim=yurtdisi) "fiyat" düğmeleri teklif isteğine döner (yabancı dillerde sözlük aynısını yapar).

@@ -2,3 +2,5 @@
 #deliveryPlace button{border:1px solid #c7d4e4;border-radius:999px;padding:7px 16px;background:#fff;color:#0b2286;font-weight:600}
 #deliveryPlace button[aria-pressed=true]{background:#0b2286;color:#fff;border-color:#0b2286;cursor:default}
 #deliveryPlace small{flex-basis:100%;text-align:center;color:#5f6b76;font-size:13px}
+#domesticNote{margin:12px 0 0;padding:8px 12px;border-radius:8px;background:#fff4d6;color:#6b4a00;font-weight:700;font-size:14px}
+.hl-foreign #domesticNote{display:none!important}
