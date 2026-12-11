@@ -1,4 +1,5 @@
 <style id="hl-d7-mobil">
+.hl-d7-isk{display:none}
 @media (max-width:600px){
 /* Bölümler arası boşluk biraz daralır */
 html body section.hl-ref.hl-ref,html body section.hl-urunler.hl-urunler,html body section.hl-at.hl-at,html body section.hl-bka.hl-bka,html body section.hl-ek-b.hl-ek-b,html body section.hl-nm.hl-nm,html body section.hl-sr.hl-sr,html body section.hl-sss.hl-sss{padding-top:36px!important;padding-bottom:36px!important}
@@ -6,6 +7,11 @@ html body section.hl-ref.hl-ref,html body section.hl-urunler.hl-urunler,html bod
 html body section.hl-urunler.hl-urunler .hl-izgara{display:flex!important;grid-template-columns:none!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px!important;padding-bottom:8px;-webkit-overflow-scrolling:touch}
 html body section.hl-urunler.hl-urunler .hl-izgara>.hl-kart{flex:0 0 68%!important;max-width:68%!important;scroll-snap-align:start;grid-column:auto!important}
 html body section.hl-urunler.hl-urunler .hl-izgara>.hl-kart .hl-gorsel{height:110px!important}
+/* "En çok tercih edilen" rozeti şeridin üstünde kesilmesin */
+html body section.hl-urunler.hl-urunler .hl-izgara{padding-top:34px!important}
+/* Isıtıcı kartı boş kalmasın: kısa açıklama + %10 indirim cümlesi */
+html body section.hl-urunler.hl-urunler #hl-isitici .hl-govde>p{display:block!important}
+html body section.hl-urunler.hl-urunler #hl-isitici .hl-govde>p.hl-d7-isk{color:#a5441c;font-weight:600}
 html body section.hl-urunler.hl-urunler .hl-giris{display:none!important}
 /* Tekrarlanan fiyat düğmeleri: kartlarda yalnız ısıtıcınınki kalır */
 html body section.hl-urunler.hl-urunler .hl-sd-kucuk:not([data-urun="BM41"]){display:none!important}
@@ -21,7 +27,9 @@ html body section.hl-bka.hl-bka .hl-hat>.hl-ist{flex:0 0 62%!important;scroll-sn
 /* Pantone: renkler yatay şerit */
 html body section.hl-ek-b.hl-ek-b .yr-iz{display:flex!important;overflow-x:auto;gap:8px!important;grid-template-columns:none!important;padding-bottom:6px}
 html body section.hl-ek-b.hl-ek-b .yr-iz>.yr-c{flex:0 0 96px!important;grid-column:auto!important}
-html body section.hl-ek-b.hl-ek-b .yr-iz>.yr-c.yr-on{flex:0 0 220px!important;order:-1}
+html body section.hl-ek-b.hl-ek-b .yr-iz>.yr-c.yr-on{flex:0 0 220px!important}
+/* Pantone: en yeni yıl solda, sağa doğru eski yıllar (kaynakta yıllar eskiden yeniye sıralı) */
+html body section.hl-ek-b.hl-ek-b .yr-iz>.yr-c:nth-last-child(1){order:1}html body section.hl-ek-b.hl-ek-b .yr-iz>.yr-c:nth-last-child(2){order:2}html body section.hl-ek-b.hl-ek-b .yr-iz>.yr-c:nth-last-child(3){order:3}html body section.hl-ek-b.hl-ek-b .yr-iz>.yr-c:nth-last-child(4){order:4}html body section.hl-ek-b.hl-ek-b .yr-iz>.yr-c:nth-last-child(5){order:5}html body section.hl-ek-b.hl-ek-b .yr-iz>.yr-c:nth-last-child(6){order:6}html body section.hl-ek-b.hl-ek-b .yr-iz>.yr-c:nth-last-child(7){order:7}html body section.hl-ek-b.hl-ek-b .yr-iz>.yr-c:nth-last-child(8){order:8}html body section.hl-ek-b.hl-ek-b .yr-iz>.yr-c:nth-last-child(9){order:9}html body section.hl-ek-b.hl-ek-b .yr-iz>.yr-c:nth-last-child(10){order:10}html body section.hl-ek-b.hl-ek-b .yr-iz>.yr-c:nth-last-child(11){order:11}html body section.hl-ek-b.hl-ek-b .yr-iz>.yr-c:nth-last-child(12){order:12}
 /* Numune: fotoğraf tepsisi gizlenir, metin ve düğme kalır */
 html body section.hl-nm.hl-nm .hl-sahne{display:none!important}
 /* Belgeler: rozetler tek sıra kaydırmalı, geri dönüşüm görselleri küçülür */
@@ -728,6 +736,7 @@ b.addEventListener('click',function(){var d=k.classList.toggle('durdu');b.setAtt
           <span class="hl-etiket">Heißtuchwärmer · separat erhältlich</span>
           <h3>Heißtuchwärmer BM41</h3>
           <p>Hält Feuchttücher per Thermostat bei 70–80 °C warm.</p>
+          <p class="hl-d7-isk">Zusammen mit Ihren Erfrischungstüchern bestellt, erhalten Sie 10 % Rabatt auf den Wärmer.</p>
           <div class="hl-sd-ba"><a class="hl-detay" href="/de/handtuchwaermer/" aria-label="Zur Produktseite – Heißtuchwärmer BM41">Details →</a>
           <a class="hl-kart-buton hl-sd-kucuk" href="#hl-atolye-uygulama" data-urun="BM41">Angebot →</a></div>
         </div>
