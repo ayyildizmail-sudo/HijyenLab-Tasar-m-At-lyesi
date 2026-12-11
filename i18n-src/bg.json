@@ -598,6 +598,7 @@
  "JPEG dosyası eksik.": "JPEG файлът е непълен.",
  "JPG olarak indir": "Изтеглете като JPG",
  "JPG önizlemesini aç": "Отворете JPG прегледа",
+ "KDV HARİÇ": "БЕЗ ДДС",
  "KDV dahil değildir.": "Не включва ДДС.",
  "KVKK Aydınlatma Metni": "Уведомление за поверителност",
  "KVKK Aydınlatma Metni’nde": "в Уведомлението за поверителност",
@@ -1713,5 +1714,6 @@
  "%10 İNDİRİM": "10% ОТСТЪПКА",
  "Havluyla birlikte": "С кърпи",
  "Islak havlu ısıtıcı dolap BM41": "Шкаф за затопляне на мокри кърпи BM41",
+ "Türkiye içi teslim fiyatıdır · TL · KDV hariç": "Цена за доставка в Турция · TL · без ДДС",
  "Türkiye içi teslim · TL · KDV hariç": "Доставка в Турция · TL · без ДДС"
 }

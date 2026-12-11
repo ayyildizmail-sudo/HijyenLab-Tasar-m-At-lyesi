@@ -598,6 +598,7 @@
  "JPEG dosyası eksik.": "ملف JPEG ناقص.",
  "JPG olarak indir": "تنزيل بصيغة JPG",
  "JPG önizlemesini aç": "فتح معاينة JPG",
+ "KDV HARİÇ": "دون ضريبة القيمة المضافة",
  "KDV dahil değildir.": "لا يشمل ضريبة القيمة المضافة.",
  "KVKK Aydınlatma Metni": "إشعار الخصوصية",
  "KVKK Aydınlatma Metni’nde": "في إشعار الخصوصية",
@@ -1713,5 +1714,6 @@
  "%10 İNDİRİM": "خصم 10%",
  "Havluyla birlikte": "مع المناشف",
  "Islak havlu ısıtıcı dolap BM41": "خزانة تسخين المناشف المبللة BM41",
+ "Türkiye içi teslim fiyatıdır · TL · KDV hariç": "سعر التسليم داخل تركيا · ليرة تركية · غير شامل ضريبة القيمة المضافة",
  "Türkiye içi teslim · TL · KDV hariç": "التسليم داخل تركيا · ليرة تركية · غير شامل ضريبة القيمة المضافة"
 }

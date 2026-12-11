@@ -598,6 +598,7 @@
  "JPEG dosyası eksik.": "Fișierul JPEG este incomplet.",
  "JPG olarak indir": "Descărcați ca JPG",
  "JPG önizlemesini aç": "Deschideți previzualizarea JPG",
+ "KDV HARİÇ": "FĂRĂ TVA",
  "KDV dahil değildir.": "TVA nu este inclus.",
  "KVKK Aydınlatma Metni": "Notă de informare privind confidențialitatea",
  "KVKK Aydınlatma Metni’nde": "în Nota de informare privind confidențialitatea",
@@ -1713,5 +1714,6 @@
  "%10 İNDİRİM": "REDUCERE 10%",
  "Havluyla birlikte": "Împreună cu prosoapele",
  "Islak havlu ısıtıcı dolap BM41": "Dulap de încălzire pentru prosoape umede BM41",
+ "Türkiye içi teslim fiyatıdır · TL · KDV hariç": "Preț pentru livrare în Turcia · TL · fără TVA",
  "Türkiye içi teslim · TL · KDV hariç": "Livrare în Turcia · TL · fără TVA"
 }

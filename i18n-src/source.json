@@ -1863,6 +1863,9 @@
  "JPG önizlemesini aç": [
   "journey-motion.js"
  ],
+ "KDV HARİÇ": [
+  "index.html"
+ ],
  "KDV dahil değildir.": [
   "app.js"
  ],
@@ -4877,5 +4880,6 @@
  "%10 İNDİRİM": [],
  "Havluyla birlikte": [],
  "Islak havlu ısıtıcı dolap BM41": [],
+ "Türkiye içi teslim fiyatıdır · TL · KDV hariç": [],
  "Türkiye içi teslim · TL · KDV hariç": []
 }

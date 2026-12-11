@@ -598,6 +598,7 @@
  "JPEG dosyası eksik.": "JPEG-Datei unvollständig.",
  "JPG olarak indir": "Als JPG herunterladen",
  "JPG önizlemesini aç": "JPG-Vorschau öffnen",
+ "KDV HARİÇ": "ZZGL. MWST.",
  "KDV dahil değildir.": "% MwSt.",
  "KVKK Aydınlatma Metni": "Datenschutzhinweis",
  "KVKK Aydınlatma Metni’nde": "im Datenschutzhinweis",
@@ -1713,5 +1714,6 @@
  "%10 İNDİRİM": "10 % RABATT",
  "Havluyla birlikte": "Mit Tüchern",
  "Islak havlu ısıtıcı dolap BM41": "Feuchttuch-Wärmeschrank BM41",
+ "Türkiye içi teslim fiyatıdır · TL · KDV hariç": "Preis für Lieferung innerhalb der Türkei · TL · zzgl. MwSt.",
  "Türkiye içi teslim · TL · KDV hariç": "Lieferung innerhalb der Türkei · TL · zzgl. MwSt."
 }

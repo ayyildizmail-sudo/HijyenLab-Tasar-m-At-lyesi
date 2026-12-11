@@ -598,6 +598,7 @@
  "JPEG dosyası eksik.": "Файл JPEG неполный.",
  "JPG olarak indir": "Скачать в формате JPG",
  "JPG önizlemesini aç": "Открыть предпросмотр JPG",
+ "KDV HARİÇ": "БЕЗ НДС",
  "KDV dahil değildir.": "НДС не включён.",
  "KVKK Aydınlatma Metni": "Уведомление о конфиденциальности",
  "KVKK Aydınlatma Metni’nde": "в Уведомлении о конфиденциальности",
@@ -1713,5 +1714,6 @@
  "%10 İNDİRİM": "СКИДКА 10 %",
  "Havluyla birlikte": "С полотенцами",
  "Islak havlu ısıtıcı dolap BM41": "Шкаф-нагреватель для влажных полотенец BM41",
+ "Türkiye içi teslim fiyatıdır · TL · KDV hariç": "Цена для доставки по Турции · TL · без НДС",
  "Türkiye içi teslim · TL · KDV hariç": "Доставка по Турции · TL · без НДС"
 }

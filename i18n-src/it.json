@@ -598,6 +598,7 @@
  "JPEG dosyası eksik.": "File JPEG incompleto.",
  "JPG olarak indir": "Scarica come JPG",
  "JPG önizlemesini aç": "Apri l’anteprima JPG",
+ "KDV HARİÇ": "IVA ESCLUSA",
  "KDV dahil değildir.": "esclusa dai prezzi.",
  "KVKK Aydınlatma Metni": "Informativa sulla privacy",
  "KVKK Aydınlatma Metni’nde": "nell’Informativa sulla privacy",
@@ -1713,5 +1714,6 @@
  "%10 İNDİRİM": "SCONTO 10%",
  "Havluyla birlikte": "Con le salviette",
  "Islak havlu ısıtıcı dolap BM41": "Armadietto scaldasalviette umide BM41",
+ "Türkiye içi teslim fiyatıdır · TL · KDV hariç": "Prezzo per consegna in Turchia · TL · IVA esclusa",
  "Türkiye içi teslim · TL · KDV hariç": "Consegna in Turchia · TL · IVA esclusa"
 }
