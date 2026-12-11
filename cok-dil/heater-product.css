@@ -5,11 +5,17 @@ body.heaterProductOpen main > :not(header):not(#heaterProduct):not(#status):not(
 #heaterProduct article { border: 1px solid #dee5f9; border-radius: 14px; padding: 16px; margin-bottom: 14px; background: #fff; }
 #heaterProduct .heaterBack { margin: 0 0 10px; padding-left: 0; }
 #heaterProduct .heaterProductCard img { width: 100%; height: auto; border-radius: 10px; display: block; background: #fff; }
-#heaterProduct .heaterTag { display: inline-block; background: #e3f4ea; color: #127a46; font-weight: 700; font-size: 13px; padding: 5px 10px; border-radius: 12px; margin: 12px 0 4px; }
+#heaterProduct .heaterPhoto { position: relative; margin-bottom: 12px; }
+#heaterProduct .heaterBadge { position: absolute; top: 10px; left: 10px; background: #e5262b; color: #fff; font-weight: 800; font-size: 15px; letter-spacing: .3px; padding: 7px 12px; border-radius: 8px; box-shadow: 0 3px 10px #e5262b55; transform: rotate(-4deg); }
+#heaterProduct .heaterHidden { display: none; }
+#heaterProduct .heaterDeal { display: flex; align-items: center; gap: 12px; margin: 8px 0 10px; padding: 10px 12px; border: 2px solid #e5262b; border-radius: 12px; background: #fff3f2; }
+#heaterProduct .heaterDealTag { flex: none; background: #e5262b; color: #fff; font-weight: 800; font-size: 14px; padding: 6px 10px; border-radius: 8px; }
+#heaterProduct .heaterDealText { display: grid; line-height: 1.2; }
+#heaterProduct .heaterDealText small { color: #9a1b1f; font-size: 13px; font-weight: 600; }
+#heaterProduct .heaterDeal strong { color: #b3191d; font-size: 19px; }
 #heaterProduct h1 { text-align: left; font-size: 24px; line-height: 1.2; margin: 6px 0 4px; }
 #heaterProduct h2 { font-size: 17px; margin: 0 0 10px; }
 #heaterProduct .heaterUnit { color: #1638c4; font-weight: 700; font-size: 19px; margin: 4px 0; }
-#heaterProduct .heaterTowel { color: #127a46; font-weight: 700; font-size: 16px; margin: 2px 0 4px; }
 #heaterProduct ul { padding-left: 20px; margin: 8px 0; line-height: 1.5; color: #334a66; font-size: 15px; }
 #heaterProduct small { color: #5f6b76; font-size: 13px; }
 #heaterProduct .heaterQty { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }

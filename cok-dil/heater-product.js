@@ -1,5 +1,5 @@
 /* Isıtıcı dolap BM41 (RTD-23A) ayrı ürün olarak (11 Aralık 2026 kararı).
-   - Logo gerekmez: ürün listesinden, ?urun=BM41 bağlantısından ya da ana site komutundan açılır.
+   - Logo yüklemeden açılır: ürün listesinden, ?urun=BM41 bağlantısından ya da ana site komutundan açılır.
    - Türkiye: 360 $ + KDV / adet; havluyla birlikte %10 indirimli 324 $ + KDV (11 Aralık 2026 site sahibi kararı).
      Kargo adet başına 350 TL + KDV (indirimsiz). Fiyatlar heater-offer.js ile aynıdır.
      Teklif WhatsApp mesajı ve bu cihazda hazırlanan JPG görsel olarak alınır.
@@ -63,10 +63,11 @@
   section.setAttribute('aria-labelledby', 'heaterProductTitle');
   const back = el('button', { type: 'button', class: 'back heaterBack', id: 'heaterProductBack' }, '← Islak havlu ve mendil ürünleri');
   const product = el('article', { class: 'heaterProductCard' },
-    el('img', { src: 'assets/isitici-rtd23a.jpg', alt: 'Islak havlu ısıtıcı dolap BM41 (RTD-23A), içinde ambalajlı ıslak havlular', width: 900, height: 602 }),
-    el('span', { class: 'heaterTag' }, 'Logo gerekmez'),
+    // %10 indirim etiketi fotoğrafın köşesinde ve fiyatın yanında (11 Aralık 2026 kullanıcı isteği).
+    el('div', { class: 'heaterPhoto' }, el('img', { src: 'assets/isitici-rtd23a.jpg', alt: 'Islak havlu ısıtıcı dolap BM41 (RTD-23A), içinde ambalajlı ıslak havlular', width: 900, height: 602 }), el('span', { class: 'heaterBadge' }, '%10 İNDİRİM')),
     el('h1', { id: 'heaterProductTitle' }, NAME),
-    ...(foreign ? [el('p', { class: 'heaterTowel' }, 'Havluyla birlikte alırsanız ısıtıcıda %10 indirim')] : [el('p', { class: 'heaterUnit' }, '360 $ + KDV / adet'), el('p', { class: 'heaterTowel' }, 'Havluyla birlikte 324 $ + KDV (%10 indirim)')]),
+    el('p', { class: 'heaterUnit' + (foreign ? ' heaterHidden' : '') }, '360 $ + KDV / adet'),
+    el('div', { class: 'heaterDeal' }, el('span', { class: 'heaterDealTag' }, '%10 İNDİRİM'), foreign ? el('strong', {}, 'Havluyla birlikte alırsanız ısıtıcıda %10 indirim') : el('span', { class: 'heaterDealText' }, el('small', {}, 'Havluyla birlikte'), el('strong', {}, '324 $ + KDV / adet'))),
     el('ul', {}, ...SPECS.map(s => el('li', {}, s))),
     el('small', {}, 'Görseldeki paketler temsilidir.'));
   const qtyCard = el('article', { class: 'heaterQtyCard' }, el('h2', {}, 'Kaç adet?'), el('div', { class: 'heaterQty' }, minus, qty, plus, el('span', { class: 'hint' }, 'En çok 20 adet')));
@@ -177,7 +178,7 @@
   back.onclick = () => { close(); root.scrollTo?.(0, 0); };
 
   // Ürün listesine ekle; başka ürün seçilince (liste, ana site komutu, öneri) ısıtıcı ekranı kapanır.
-  if (select && !select.querySelector('option[value="' + ID + '"]')) { select.append(el('option', { value: ID }, 'Islak havlu ısıtıcı dolap · logo gerekmez')); }
+  if (select && !select.querySelector('option[value="' + ID + '"]')) { select.append(el('option', { value: ID }, 'Islak havlu ısıtıcı dolap BM41')); }
   if (select) { const original = select.onchange; select.onchange = e => { if (select.value === ID) { open(); return; } close(); return original?.call(select, e); }; }
   if (typeof root.selectProduct === 'function') { const original = root.selectProduct; root.selectProduct = function (id) { if (id === ID) return open(); close(); return original.apply(this, arguments); }; }
   (doc.querySelector('main > header') || doc.querySelector('main')?.firstChild)?.after(section);

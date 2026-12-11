@@ -17,3 +17,6 @@
 #heaterOffer .heaterPrice s { color: #647796; font-weight: 400; margin-right: 2px; }
 #heaterOffer .heaterForeignNote { display: none; margin: 0 0 8px; font-weight: 700; color: #127a46; }
 .hl-foreign #heaterOffer .heaterForeignNote { display: block; }
+#heaterOffer .heaterPhoto { position: relative; }
+#heaterOffer .heaterBadge { position: absolute; top: 8px; left: 8px; background: #e5262b; color: #fff; font-weight: 800; font-size: 13px; letter-spacing: .3px; padding: 5px 9px; border-radius: 8px; box-shadow: 0 3px 10px #e5262b55; transform: rotate(-4deg); }
+@media (max-width: 600px) { #heaterOffer .heaterPhoto { max-width: 320px; justify-self: center; } }
