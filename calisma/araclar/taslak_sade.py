@@ -239,6 +239,7 @@ html body .hl-urunler .hl-kart-buton.hl-sd-kucuk{display:inline-flex!important;a
 html body .hl-urunler .hl-sd-ba{display:flex;flex-wrap:wrap;align-items:center;gap:4px 22px;margin-top:auto;padding-top:8px}
 html body .hl-urunler .hl-sd-ba .hl-detay{display:inline-flex;align-items:center;min-height:44px;line-height:1.2;margin:0!important;padding:0}
 html body .hl-ek-b .hl-yr{margin-top:0}
+html body .hl-ek-b .hl-yr .yr-yeni{position:static;display:inline-block;align-self:flex-start;margin:0 0 6px;background:#e3f6f6}
 </style>
 '''
 
@@ -246,6 +247,8 @@ html body .hl-ek-b .hl-yr{margin-top:0}
 def pantone(s, M):
     # Başlık üstü küçük etiket ve tekrar eden '2 saatte' vaadi kalkar
     s = re.sub(r'<span>[^<]*</span>(\s*<h3 id="hl-yr-b">)', r'\1', s, count=1)
+    # 'Yeni · 2027' rozeti mockup'ın üstünden alınıp yazı tarafına, yılın üstüne taşınır
+    s = re.sub(r'(<span class="yr-yeni">[^<]*</span>)(.*?<div class="yr-m">)', r'\2\1', s, count=1, flags=re.S)
     return s.replace(M['yr_vaat'], M['yr_vaat_yeni'])
 
 
