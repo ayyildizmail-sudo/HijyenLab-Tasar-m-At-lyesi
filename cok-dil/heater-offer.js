@@ -7,7 +7,9 @@
   'use strict';
   const OFFER = Object.freeze({
     model: 'RTD-23A',
-    title: 'İsteğe bağlı: Islak havlu ısıtıcı dolap RTD-23A',
+    // Ad biçimi (site sahibi kararı 11 Aralık 2026): ana kod BM41, model kodu parantez içinde.
+    name: 'BM41 (RTD-23A)',
+    title: 'İsteğe bağlı: Islak havlu ısıtıcı dolap BM41 (RTD-23A)',
     image: 'assets/isitici-rtd23a.jpg',
     listUsd: 360,
     towelUsd: 324,
@@ -16,7 +18,7 @@
     foreignNote: 'Havluyla birlikte alırsanız ısıtıcıda %10 indirim',
     excluded: 'Yukarıdaki toplam tutara dahil değildir.',
     specs: Object.freeze([
-      '60–70 ambalajlı ıslak havlu alır, sürekli yaklaşık 80°C’de sıcak tutar',
+      '60–70 ambalajlı ıslak havlu alır, yaklaşık 70–80°C’de sıcak tutar',
       '23 litre · 200 W · 220–230 V, 50/60 Hz',
       'Dış ölçü yaklaşık 45,2 × 28,5 × 35 cm (genişlik × derinlik × yükseklik)',
       'Cam kapak, iki çıkarılabilir paslanmaz tel sepet'
@@ -30,7 +32,7 @@
   function setRequested(n) { const v = Number.isSafeInteger(n) ? Math.max(0, Math.min(MAX_QUANTITY, n)) : 0; const changed = v !== requested; requested = v; return changed; }
   function requestedQuantity(productId) { return applies(productId) ? requested : 0; }
   // Line added to the customer's WhatsApp message; empty when nothing was requested.
-  function requestLine(productId) { const n = requestedQuantity(productId); return n ? '\nEk ürün talebi: Isıtıcı dolap ' + OFFER.model + ' × ' + n + ' adet (havluyla birlikte 324 $ + KDV / adet, %10 indirimli; liste fiyatı 360 $ + KDV; kargo adet başına 350 TL + KDV; teklif toplamına dahil değil; havlularla aynı sevkiyatta)' : ''; }
+  function requestLine(productId) { const n = requestedQuantity(productId); return n ? '\nEk ürün talebi: Isıtıcı dolap ' + OFFER.name + ' × ' + n + ' adet (havluyla birlikte 324 $ + KDV / adet, %10 indirimli; liste fiyatı 360 $ + KDV; kargo adet başına 350 TL + KDV; teklif toplamına dahil değil; havlularla aynı sevkiyatta)' : ''; }
   function applies(productId) { return typeof productId === 'string' && productId.length > 0 && !EXCLUDED_PRODUCTS.includes(productId); }
 
   const QUOTE_HEIGHT = 470;
@@ -58,7 +60,7 @@
 
   function buildBlock(doc) {
     const box = doc.createElement('section'); box.id = 'heaterOffer'; box.hidden = true;
-    const img = doc.createElement('img'); img.src = OFFER.image; img.alt = 'Islak havlu ısıtıcı dolap RTD-23A, içinde ambalajlı ıslak havlular'; img.loading = 'lazy'; img.width = 900; img.height = 602;
+    const img = doc.createElement('img'); img.src = OFFER.image; img.alt = 'Islak havlu ısıtıcı dolap BM41 (RTD-23A), içinde ambalajlı ıslak havlular'; img.loading = 'lazy'; img.width = 900; img.height = 602;
     const body = doc.createElement('div');
     const h = doc.createElement('h2'); h.textContent = OFFER.title;
     const price = doc.createElement('p'); price.className = 'heaterPrice'; const was = doc.createElement('s'); was.textContent = OFFER.listPrice; price.append(was, ' ', OFFER.priceLine);
