@@ -1920,18 +1920,6 @@
   "Не е необходимо лого",
   "Nessun logo necessario"
  ],
- "Islak havlu ısıtıcı dolap RTD-23A": [
-  "Wet towel warmer cabinet RTD-23A",
-  "Feuchttuch-Wärmeschrank RTD-23A",
-  "Armoire chauffe-serviettes humides RTD-23A",
-  "Armario calientatoallas húmedas RTD-23A",
-  "Шкаф-нагреватель для влажных полотенец RTD-23A",
-  "Dulap de încălzire pentru prosoape umede RTD-23A",
-  "خزانة تسخين المناشف المبللة RTD-23A",
-  "Θερμαντική ντουλάπα για υγρές πετσέτες RTD-23A",
-  "Шкаф за затопляне на мокри кърпи RTD-23A",
-  "Armadietto scaldasalviette umide RTD-23A"
- ],
  "Islak havlu ısıtıcı dolap": [
   "Wet towel warmer cabinet",
   "Feuchttuch-Wärmeschrank",
@@ -2147,5 +2135,65 @@
   "τεμ. (μαζί με πετσέτες 324 $ + ΦΠΑ/τεμ., έκπτωση 10%· τιμή καταλόγου 360 $ + ΦΠΑ· μεταφορικά 350 TL + ΦΠΑ ανά τεμάχιο· δεν περιλαμβάνεται στο σύνολο της προσφοράς· αποστέλλεται μαζί με τις πετσέτες)",
   "бр. (с кърпи 324 $ + ДДС/бр., 10% отстъпка; цена по ценоразпис 360 $ + ДДС; доставка 350 TL + ДДС на брой; не е включено в общата сума на офертата; изпраща се заедно с кърпите)",
   "pz. (con le salviette 324 $ + IVA/pz., sconto 10%; prezzo di listino 360 $ + IVA; spedizione 350 TL + IVA a pezzo; non incluso nel totale del preventivo; spedito insieme alle salviette)"
+ ],
+ "Islak havlu ısıtıcı dolap BM41 (RTD-23A), içinde ambalajlı ıslak havlular": [
+  "Wet towel warmer cabinet BM41 (RTD-23A), with packed wet towels inside",
+  "Handtuchwärmer BM41 (RTD-23A) mit verpackten Feuchttüchern",
+  "Chauffe-serviettes BM41 (RTD-23A), contenant des serviettes humides emballées",
+  "Armario calentador de toallas húmedas BM41 (RTD-23A), con toallas húmedas envasadas en su interior",
+  "Шкаф-подогреватель для влажных полотенец BM41 (RTD-23A) с влажными полотенцами в упаковке внутри",
+  "Dulap încălzitor pentru șervețele umede BM41 (RTD-23A), cu șervețele umede ambalate în interior",
+  "خزانة تسخين المناشف المبللة BM41 (RTD-23A)، وبداخلها مناشف مبللة مغلّفة",
+  "Θερμαντήρας υγρών πετσετών BM41 (RTD-23A), με συσκευασμένες υγρές πετσέτες στο εσωτερικό",
+  "Шкаф нагревател за мокри кърпи BM41 (RTD-23A) с мокри кърпи в опаковка",
+  "Scaldasalviette BM41 (RTD-23A) con salviette umidificate confezionate all’interno"
+ ],
+ "Isıtıcı dolap BM41 (RTD-23A):": [
+  "Towel warmer cabinet BM41 (RTD-23A):",
+  "Handtuchwärmer BM41 (RTD-23A):",
+  "Chauffe-serviettes BM41 (RTD-23A) :",
+  "Armario calentador BM41 (RTD-23A):",
+  "Шкаф-подогреватель BM41 (RTD-23A):",
+  "Dulap încălzitor BM41 (RTD-23A):",
+  "خزانة التسخين BM41 (RTD-23A):",
+  "Θερμαντήρας πετσετών BM41 (RTD-23A):",
+  "Шкаф нагревател BM41 (RTD-23A):",
+  "Scaldasalviette BM41 (RTD-23A):"
+ ],
+ "İsteğe bağlı: Islak havlu ısıtıcı dolap BM41 (RTD-23A)": [
+  "Optional: Wet towel warmer cabinet BM41 (RTD-23A)",
+  "Optional: Handtuchwärmer BM41 (RTD-23A) für Feuchttücher",
+  "En option : chauffe-serviettes BM41 (RTD-23A)",
+  "Opcional: armario calentador de toallas húmedas BM41 (RTD-23A)",
+  "По желанию: шкаф-подогреватель для влажных полотенец BM41 (RTD-23A)",
+  "Opțional: dulap încălzitor pentru șervețele umede BM41 (RTD-23A)",
+  "اختياري: خزانة تسخين المناشف المبللة BM41 (RTD-23A)",
+  "Προαιρετικά: θερμαντήρας υγρών πετσετών BM41 (RTD-23A)",
+  "По желание: шкаф нагревател за мокри кърпи BM41 (RTD-23A)",
+  "Facoltativo: scaldasalviette BM41 (RTD-23A) per salviette umidificate"
+ ],
+ "Islak havlu ısıtıcı dolap BM41 (RTD-23A)": [
+  "Wet towel warmer cabinet BM41 (RTD-23A)",
+  "Feuchttuch-Wärmeschrank BM41 (RTD-23A)",
+  "Armoire chauffe-serviettes humides BM41 (RTD-23A)",
+  "Armario calientatoallas húmedas BM41 (RTD-23A)",
+  "Шкаф-нагреватель для влажных полотенец BM41 (RTD-23A)",
+  "Dulap de încălzire pentru prosoape umede BM41 (RTD-23A)",
+  "خزانة تسخين المناشف المبللة BM41 (RTD-23A)",
+  "Θερμαντική ντουλάπα για υγρές πετσέτες BM41 (RTD-23A)",
+  "Шкаф за затопляне на мокри кърпи BM41 (RTD-23A)",
+  "Armadietto scaldasalviette umide BM41 (RTD-23A)"
+ ],
+ "60–70 ambalajlı ıslak havlu alır, yaklaşık 70–80°C’de sıcak tutar": [
+  "Holds 60–70 packed wet towels and keeps them hot at about 70–80°C",
+  "Fasst 60–70 verpackte Feuchttücher und hält sie bei ca. 70–80 °C warm",
+  "Contient 60 à 70 serviettes humides emballées et les maintient à environ 70–80 °C",
+  "Admite 60–70 toallas húmedas envasadas y las mantiene calientes a unos 70–80 °C",
+  "Вмещает 60–70 влажных полотенец в упаковке и поддерживает температуру около 70–80°C",
+  "Încape 60–70 de șervețele umede ambalate și le menține calde la circa 70–80°C",
+  "يتسع لـ 60–70 منشفة مبللة مغلّفة، ويحافظ عليها ساخنة عند نحو 70–80°C",
+  "Χωράει 60–70 συσκευασμένες υγρές πετσέτες και τις διατηρεί ζεστές στους 70–80°C περίπου",
+  "Побира 60–70 мокри кърпи в опаковка и ги поддържа топли при около 70–80°C",
+  "Contiene 60–70 salviette umidificate confezionate e le mantiene calde a circa 70–80 °C"
  ]
 }
