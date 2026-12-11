@@ -1,0 +1,4 @@
+#deliveryPlace{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin:10px 0;font-size:15px}
+#deliveryPlace button{border:1px solid #c7d4e4;border-radius:999px;padding:7px 16px;background:#fff;color:#0b2286;font-weight:600}
+#deliveryPlace button[aria-pressed=true]{background:#0b2286;color:#fff;border-color:#0b2286;cursor:default}
+#deliveryPlace small{flex-basis:100%;text-align:center;color:#5f6b76;font-size:13px}

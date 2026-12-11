@@ -81,7 +81,10 @@
     const remove = doc.createElement('button'); remove.type = 'button'; remove.id = 'heaterRemove'; remove.className = 'outline'; remove.textContent = 'Kaldır';
     const said = doc.createElement('p'); said.id = 'heaterStatus'; said.setAttribute('role', 'status');
     picked.append(label, remove); ask.append(add, picked, said);
-    body.append(h, price, foreignNote, ex, ul, note, ask); box.append(photo, body);
+    // Yabancı dilde fiyat satırı ve TL notu sayfaya hiç eklenmez (gizli metin olarak da kalmaz).
+    const foreign = root.HLI18n?.abroad === true;
+    if (foreign) note.textContent = 'Görseldeki paketler temsilidir.';
+    body.append(h, ...(foreign ? [] : [price]), foreignNote, ex, ul, note, ask); box.append(photo, body);
     const refresh = changed => {
       add.hidden = requested > 0; picked.hidden = requested === 0;
       said.textContent = requested ? requested + ' adet ısıtıcı talebiniz WhatsApp mesajınıza ve teklif görseline eklendi. Toplam tutara dahil değildir.' : '';

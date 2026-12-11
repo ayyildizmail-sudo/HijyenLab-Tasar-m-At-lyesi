@@ -46,10 +46,10 @@
 
   const doc = root.document;
   const i18n = root.HLI18n;
-  const foreign = i18n?.foreign === true;
+  const foreign = i18n?.abroad === true;
   const tr = s => (i18n ? i18n.t(s) : s);
   const msg = s => (i18n ? i18n.message(s) : s);
-  const el = (tag, props = {}, ...children) => { const n = doc.createElement(tag); for (const [k, v] of Object.entries(props)) { if (k === 'class') n.className = v; else if (k in n) n[k] = v; else n.setAttribute(k, v); } n.append(...children); return n; };
+  const el = (tag, props = {}, ...children) => { const n = doc.createElement(tag); for (const [k, v] of Object.entries(props)) { if (k === 'class') n.className = v; else if (k in n) n[k] = v; else n.setAttribute(k, v); } n.append(...children.filter(c => c !== null && c !== undefined)); return n; };
   const events = () => root.HijyenLabAtolyeEvents;
   let quantity = 1, isOpen = false;
 
@@ -66,7 +66,7 @@
     // %10 indirim etiketi fotoğrafın köşesinde ve fiyatın yanında (11 Aralık 2026 kullanıcı isteği).
     el('div', { class: 'heaterPhoto' }, el('img', { src: 'assets/isitici-rtd23a.jpg', alt: 'Islak havlu ısıtıcı dolap BM41 (RTD-23A), içinde ambalajlı ıslak havlular', width: 900, height: 602 }), el('span', { class: 'heaterBadge' }, '%10 İNDİRİM')),
     el('h1', { id: 'heaterProductTitle' }, NAME),
-    el('p', { class: 'heaterUnit' + (foreign ? ' heaterHidden' : '') }, '360 $ + KDV / adet'),
+    foreign ? null : el('p', { class: 'heaterUnit' }, '360 $ + KDV / adet'),
     el('div', { class: 'heaterDeal' }, el('span', { class: 'heaterDealTag' }, '%10 İNDİRİM'), foreign ? el('strong', {}, 'Havluyla birlikte alırsanız ısıtıcıda %10 indirim') : el('span', { class: 'heaterDealText' }, el('small', {}, 'Havluyla birlikte'), el('strong', {}, '324 $ + KDV / adet'))),
     el('ul', {}, ...SPECS.map(s => el('li', {}, s))),
     el('small', {}, 'Görseldeki paketler temsilidir.'));
