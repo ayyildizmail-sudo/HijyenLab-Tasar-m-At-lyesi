@@ -437,7 +437,6 @@
  "Fiyat teklifinizi kısa sürede iletiyoruz. Bu form sipariş değildir; ödeme alınmaz.": "We will send you your quote shortly. This form is not an order; no payment is taken.",
  "Fiyat ve iletişim bilgileri": "Price and contact details",
  "Fiyat zemin varsayımı:": "Price background assumption:",
- "Fiyat: 350 USD + KDV · Kargo: adet başına 350 TL + KDV": "Price: 350 USD + VAT · Shipping: 350 TL + VAT per unit",
  "Fiyatlara %": "Prices exclude %",
  "Fiyatlara %20 KDV dahil değildir.": "Prices exclude 20% VAT.",
  "Fiyatı gör →": "Request a quote →",
@@ -1228,7 +1227,6 @@
  "Zemini": "Background",
  "Zemini ayrılan marka önizlemesi": "Brand preview with background removed",
  "adet": "pcs",
- "adet (350 USD + KDV / adet, kargo adet başına 350 TL + KDV; teklif toplamına dahil değil; havlularla aynı sevkiyatta)": "pcs (350 USD + VAT per unit, shipping 350 TL + VAT per unit; not included in the quote total; in the same consignment as the towels)",
  "adet / koli": "pcs / carton",
  "adet / koli ·": "pcs / carton ·",
  "adet / koli.": "pcs / carton.",
@@ -1711,5 +1709,8 @@
  "E-posta ile teklif iste": "Request a quote by e-mail",
  "WhatsApp ile teklif iste": "Request a quote on WhatsApp",
  "Isıtıcı dolap teklif talebi": "Warmer cabinet quote request",
- "Merhaba, ısıtıcı dolap için teklif almak istiyorum.": "Hello, I would like a quote for the warmer cabinet."
+ "Merhaba, ısıtıcı dolap için teklif almak istiyorum.": "Hello, I would like a quote for the warmer cabinet.",
+ "Havluyla birlikte 324 $ + KDV (%10 indirim) · Kargo: adet başına 350 TL + KDV": "With towels 324 $ + VAT (10% discount) · Shipping: 350 TL + VAT per unit",
+ "Havluyla birlikte alırsanız ısıtıcıda %10 indirim": "10% off the warmer when ordered with towels",
+ "adet (havluyla birlikte 324 $ + KDV / adet, %10 indirimli; liste fiyatı 360 $ + KDV; kargo adet başına 350 TL + KDV; teklif toplamına dahil değil; havlularla aynı sevkiyatta)": "pcs (with towels 324 $ + VAT per unit, 10% discount; list price 360 $ + VAT; shipping 350 TL + VAT per unit; not included in the quote total; shipped together with the towels)"
 }

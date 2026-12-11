@@ -437,7 +437,6 @@
  "Fiyat teklifinizi kısa sürede iletiyoruz. Bu form sipariş değildir; ödeme alınmaz.": "Le enviaremos su presupuesto en breve. Este formulario no es un pedido; no se realiza ningún pago.",
  "Fiyat ve iletişim bilgileri": "Precio y datos de contacto",
  "Fiyat zemin varsayımı:": "Fondo supuesto para el precio:",
- "Fiyat: 350 USD + KDV · Kargo: adet başına 350 TL + KDV": "Precio: 350 USD + IVA · Envío: 350 TL + IVA por unidad",
  "Fiyatlara %": "Los precios incluyen un",
  "Fiyatlara %20 KDV dahil değildir.": "Los precios no incluyen el 20 % de IVA.",
  "Fiyatı gör →": "Solicitar presupuesto →",
@@ -1228,7 +1227,6 @@
  "Zemini": "Fondo",
  "Zemini ayrılan marka önizlemesi": "Vista previa de la marca sin fondo",
  "adet": "unidades",
- "adet (350 USD + KDV / adet, kargo adet başına 350 TL + KDV; teklif toplamına dahil değil; havlularla aynı sevkiyatta)": "unidad(es) (350 USD + IVA/unidad, envío 350 TL + IVA por unidad; no incluido en el total del presupuesto; en el mismo envío que las toallas)",
  "adet / koli": "unidades / caja",
  "adet / koli ·": "unidades / caja ·",
  "adet / koli.": "unidades / caja.",
@@ -1711,5 +1709,8 @@
  "E-posta ile teklif iste": "Solicitar presupuesto por correo",
  "WhatsApp ile teklif iste": "Solicitar presupuesto por WhatsApp",
  "Isıtıcı dolap teklif talebi": "Solicitud de presupuesto de armario calentador",
- "Merhaba, ısıtıcı dolap için teklif almak istiyorum.": "Hola, quisiera un presupuesto para el armario calentador."
+ "Merhaba, ısıtıcı dolap için teklif almak istiyorum.": "Hola, quisiera un presupuesto para el armario calentador.",
+ "Havluyla birlikte 324 $ + KDV (%10 indirim) · Kargo: adet başına 350 TL + KDV": "Con toallitas 324 $ + IVA (10 % de descuento) · Envío: 350 TL + IVA por unidad",
+ "Havluyla birlikte alırsanız ısıtıcıda %10 indirim": "10 % de descuento en el armario calentador si lo pide con toallitas",
+ "adet (havluyla birlikte 324 $ + KDV / adet, %10 indirimli; liste fiyatı 360 $ + KDV; kargo adet başına 350 TL + KDV; teklif toplamına dahil değil; havlularla aynı sevkiyatta)": "uds. (con toallitas 324 $ + IVA/ud., 10 % de descuento; precio de lista 360 $ + IVA; envío 350 TL + IVA por unidad; no incluido en el total del presupuesto; se envía junto con las toallitas)"
 }

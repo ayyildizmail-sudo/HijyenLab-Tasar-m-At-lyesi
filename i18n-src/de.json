@@ -437,7 +437,6 @@
  "Fiyat teklifinizi kısa sürede iletiyoruz. Bu form sipariş değildir; ödeme alınmaz.": "Wir senden Ihnen Ihr Preisangebot in Kürze. Dieses Formular ist keine Bestellung; es erfolgt keine Zahlung.",
  "Fiyat ve iletişim bilgileri": "Preis- und Kontaktangaben",
  "Fiyat zemin varsayımı:": "Hintergrundannahme für den Preis:",
- "Fiyat: 350 USD + KDV · Kargo: adet başına 350 TL + KDV": "Preis: 350 USD zzgl. MwSt. · Versand: 350 TL zzgl. MwSt. pro Stück",
  "Fiyatlara %": "Die Preise verstehen sich zzgl.",
  "Fiyatlara %20 KDV dahil değildir.": "Die Preise verstehen sich zzgl. 20 % MwSt.",
  "Fiyatı gör →": "Angebot anfordern →",
@@ -1228,7 +1227,6 @@
  "Zemini": "Hintergrund",
  "Zemini ayrılan marka önizlemesi": "Markenvorschau mit entferntem Hintergrund",
  "adet": "Stück",
- "adet (350 USD + KDV / adet, kargo adet başına 350 TL + KDV; teklif toplamına dahil değil; havlularla aynı sevkiyatta)": "Stück (350 USD zzgl. MwSt./Stück, Versand 350 TL zzgl. MwSt. pro Stück; nicht in der Angebotssumme enthalten; Lieferung zusammen mit den Tüchern)",
  "adet / koli": "Stück / Karton",
  "adet / koli ·": "Stück / Karton ·",
  "adet / koli.": "Stück / Karton.",
@@ -1711,5 +1709,8 @@
  "E-posta ile teklif iste": "Angebot per E-Mail anfordern",
  "WhatsApp ile teklif iste": "Angebot per WhatsApp anfordern",
  "Isıtıcı dolap teklif talebi": "Angebotsanfrage Wärmeschrank",
- "Merhaba, ısıtıcı dolap için teklif almak istiyorum.": "Hallo, ich hätte gern ein Angebot für den Wärmeschrank."
+ "Merhaba, ısıtıcı dolap için teklif almak istiyorum.": "Hallo, ich hätte gern ein Angebot für den Wärmeschrank.",
+ "Havluyla birlikte 324 $ + KDV (%10 indirim) · Kargo: adet başına 350 TL + KDV": "Mit Tüchern 324 $ zzgl. MwSt. (10 % Rabatt) · Versand: 350 TL zzgl. MwSt. pro Stück",
+ "Havluyla birlikte alırsanız ısıtıcıda %10 indirim": "10 % Rabatt auf den Wärmeschrank bei Bestellung mit Tüchern",
+ "adet (havluyla birlikte 324 $ + KDV / adet, %10 indirimli; liste fiyatı 360 $ + KDV; kargo adet başına 350 TL + KDV; teklif toplamına dahil değil; havlularla aynı sevkiyatta)": "Stück (mit Tüchern 324 $ zzgl. MwSt./Stück, 10 % Rabatt; Listenpreis 360 $ zzgl. MwSt.; Versand 350 TL zzgl. MwSt. pro Stück; nicht in der Angebotssumme enthalten; Lieferung zusammen mit den Tüchern)"
 }

@@ -9,6 +9,7 @@ body.heaterProductOpen main > :not(header):not(#heaterProduct):not(#status):not(
 #heaterProduct h1 { text-align: left; font-size: 24px; line-height: 1.2; margin: 6px 0 4px; }
 #heaterProduct h2 { font-size: 17px; margin: 0 0 10px; }
 #heaterProduct .heaterUnit { color: #1638c4; font-weight: 700; font-size: 19px; margin: 4px 0; }
+#heaterProduct .heaterTowel { color: #127a46; font-weight: 700; font-size: 16px; margin: 2px 0 4px; }
 #heaterProduct ul { padding-left: 20px; margin: 8px 0; line-height: 1.5; color: #334a66; font-size: 15px; }
 #heaterProduct small { color: #5f6b76; font-size: 13px; }
 #heaterProduct .heaterQty { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }

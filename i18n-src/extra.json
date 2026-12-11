@@ -2111,5 +2111,41 @@
   "Γεια σας, θα ήθελα προσφορά για τη θερμαντική ντουλάπα.",
   "Здравейте, бих искал оферта за шкафа за затопляне.",
   "Buongiorno, vorrei un preventivo per l'armadietto scaldante."
+ ],
+ "Havluyla birlikte 324 $ + KDV (%10 indirim) · Kargo: adet başına 350 TL + KDV": [
+  "With towels 324 $ + VAT (10% discount) · Shipping: 350 TL + VAT per unit",
+  "Mit Tüchern 324 $ zzgl. MwSt. (10 % Rabatt) · Versand: 350 TL zzgl. MwSt. pro Stück",
+  "Avec les serviettes 324 $ HT (10 % de remise) · Expédition : 350 TL HT par unité",
+  "Con toallitas 324 $ + IVA (10 % de descuento) · Envío: 350 TL + IVA por unidad",
+  "С полотенцами 324 $ + НДС (скидка 10 %) · Доставка: 350 TL + НДС за штуку",
+  "Împreună cu prosoapele 324 $ + TVA (reducere 10%) · Transport: 350 TL + TVA pe bucată",
+  "مع المناشف 324 $ + ضريبة القيمة المضافة (خصم 10%) · الشحن: 350 TL + ضريبة القيمة المضافة لكل قطعة",
+  "Μαζί με πετσέτες 324 $ + ΦΠΑ (έκπτωση 10%) · Μεταφορικά: 350 TL + ΦΠΑ ανά τεμάχιο",
+  "С кърпи 324 $ + ДДС (10% отстъпка) · Доставка: 350 TL + ДДС на брой",
+  "Con le salviette 324 $ + IVA (sconto 10%) · Spedizione: 350 TL + IVA a pezzo"
+ ],
+ "Havluyla birlikte alırsanız ısıtıcıda %10 indirim": [
+  "10% off the warmer when ordered with towels",
+  "10 % Rabatt auf den Wärmeschrank bei Bestellung mit Tüchern",
+  "10 % de remise sur l'armoire chauffante si commandée avec des serviettes",
+  "10 % de descuento en el armario calentador si lo pide con toallitas",
+  "Скидка 10 % на шкаф-нагреватель при заказе вместе с полотенцами",
+  "Reducere de 10% la dulapul de încălzire dacă îl comandați împreună cu prosoapele",
+  "خصم 10% على خزانة التسخين عند طلبها مع المناشف",
+  "Έκπτωση 10% στη θερμαντική ντουλάπα αν την παραγγείλετε μαζί με πετσέτες",
+  "10% отстъпка за шкафа за затопляне при поръчка заедно с кърпи",
+  "Sconto del 10% sull'armadietto scaldante se ordinato con le salviette"
+ ],
+ "adet (havluyla birlikte 324 $ + KDV / adet, %10 indirimli; liste fiyatı 360 $ + KDV; kargo adet başına 350 TL + KDV; teklif toplamına dahil değil; havlularla aynı sevkiyatta)": [
+  "pcs (with towels 324 $ + VAT per unit, 10% discount; list price 360 $ + VAT; shipping 350 TL + VAT per unit; not included in the quote total; shipped together with the towels)",
+  "Stück (mit Tüchern 324 $ zzgl. MwSt./Stück, 10 % Rabatt; Listenpreis 360 $ zzgl. MwSt.; Versand 350 TL zzgl. MwSt. pro Stück; nicht in der Angebotssumme enthalten; Lieferung zusammen mit den Tüchern)",
+  "unités (avec les serviettes 324 $ HT/unité, remise de 10 % ; prix catalogue 360 $ HT ; expédition 350 TL HT par unité ; non inclus dans le total du devis ; livré avec les serviettes)",
+  "uds. (con toallitas 324 $ + IVA/ud., 10 % de descuento; precio de lista 360 $ + IVA; envío 350 TL + IVA por unidad; no incluido en el total del presupuesto; se envía junto con las toallitas)",
+  "шт. (с полотенцами 324 $ + НДС за шт., скидка 10 %; цена по прайсу 360 $ + НДС; доставка 350 TL + НДС за шт.; не входит в сумму предложения; отправляется вместе с полотенцами)",
+  "buc. (împreună cu prosoapele 324 $ + TVA/buc., reducere 10%; preț de listă 360 $ + TVA; transport 350 TL + TVA pe bucată; nu este inclus în totalul ofertei; se livrează împreună cu prosoapele)",
+  "قطعة (مع المناشف 324 $ + ضريبة القيمة المضافة للقطعة، خصم 10%؛ السعر الأساسي 360 $ + ضريبة القيمة المضافة؛ الشحن 350 TL + ضريبة القيمة المضافة لكل قطعة؛ غير مشمول في إجمالي العرض؛ يُشحن مع المناشف)",
+  "τεμ. (μαζί με πετσέτες 324 $ + ΦΠΑ/τεμ., έκπτωση 10%· τιμή καταλόγου 360 $ + ΦΠΑ· μεταφορικά 350 TL + ΦΠΑ ανά τεμάχιο· δεν περιλαμβάνεται στο σύνολο της προσφοράς· αποστέλλεται μαζί με τις πετσέτες)",
+  "бр. (с кърпи 324 $ + ДДС/бр., 10% отстъпка; цена по ценоразпис 360 $ + ДДС; доставка 350 TL + ДДС на брой; не е включено в общата сума на офертата; изпраща се заедно с кърпите)",
+  "pz. (con le salviette 324 $ + IVA/pz., sconto 10%; prezzo di listino 360 $ + IVA; spedizione 350 TL + IVA a pezzo; non incluso nel totale del preventivo; spedito insieme alle salviette)"
  ]
 }

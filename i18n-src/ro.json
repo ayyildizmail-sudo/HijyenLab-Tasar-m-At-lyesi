@@ -437,7 +437,6 @@
  "Fiyat teklifinizi kısa sürede iletiyoruz. Bu form sipariş değildir; ödeme alınmaz.": "Vă trimitem oferta de preț în scurt timp. Acest formular nu este o comandă; nu se efectuează nicio plată.",
  "Fiyat ve iletişim bilgileri": "Preț și date de contact",
  "Fiyat zemin varsayımı:": "Fondul presupus pentru preț:",
- "Fiyat: 350 USD + KDV · Kargo: adet başına 350 TL + KDV": "Preț: 350 USD + TVA · Transport: 350 TL + TVA per bucată",
  "Fiyatlara %": "Prețurile nu includ TVA de %",
  "Fiyatlara %20 KDV dahil değildir.": "Prețurile nu includ TVA de 20%.",
  "Fiyatı gör →": "Cereți o ofertă →",
@@ -1228,7 +1227,6 @@
  "Zemini": "Fondul",
  "Zemini ayrılan marka önizlemesi": "Previzualizarea mărcii cu fondul separat",
  "adet": "buc.",
- "adet (350 USD + KDV / adet, kargo adet başına 350 TL + KDV; teklif toplamına dahil değil; havlularla aynı sevkiyatta)": "buc. (350 USD + TVA / buc., transport 350 TL + TVA per bucată; nu este inclus în totalul ofertei; în aceeași expediere cu șervețelele)",
  "adet / koli": "buc. / bax",
  "adet / koli ·": "buc. / bax ·",
  "adet / koli.": "buc. / bax.",
@@ -1711,5 +1709,8 @@
  "E-posta ile teklif iste": "Solicitați ofertă prin e-mail",
  "WhatsApp ile teklif iste": "Solicitați ofertă pe WhatsApp",
  "Isıtıcı dolap teklif talebi": "Cerere de ofertă dulap de încălzire",
- "Merhaba, ısıtıcı dolap için teklif almak istiyorum.": "Bună ziua, aș dori o ofertă pentru dulapul de încălzire."
+ "Merhaba, ısıtıcı dolap için teklif almak istiyorum.": "Bună ziua, aș dori o ofertă pentru dulapul de încălzire.",
+ "Havluyla birlikte 324 $ + KDV (%10 indirim) · Kargo: adet başına 350 TL + KDV": "Împreună cu prosoapele 324 $ + TVA (reducere 10%) · Transport: 350 TL + TVA pe bucată",
+ "Havluyla birlikte alırsanız ısıtıcıda %10 indirim": "Reducere de 10% la dulapul de încălzire dacă îl comandați împreună cu prosoapele",
+ "adet (havluyla birlikte 324 $ + KDV / adet, %10 indirimli; liste fiyatı 360 $ + KDV; kargo adet başına 350 TL + KDV; teklif toplamına dahil değil; havlularla aynı sevkiyatta)": "buc. (împreună cu prosoapele 324 $ + TVA/buc., reducere 10%; preț de listă 360 $ + TVA; transport 350 TL + TVA pe bucată; nu este inclus în totalul ofertei; se livrează împreună cu prosoapele)"
 }

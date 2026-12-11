@@ -437,7 +437,6 @@
  "Fiyat teklifinizi kısa sürede iletiyoruz. Bu form sipariş değildir; ödeme alınmaz.": "Ще Ви изпратим ценова оферта в кратък срок. Този формуляр не е поръчка; не се извършва плащане.",
  "Fiyat ve iletişim bilgileri": "Цена и данни за контакт",
  "Fiyat zemin varsayımı:": "Допускане за фона при цената:",
- "Fiyat: 350 USD + KDV · Kargo: adet başına 350 TL + KDV": "Цена: 350 USD + ДДС · Доставка: 350 TL + ДДС на брой",
  "Fiyatlara %": "Цените не включват %",
  "Fiyatlara %20 KDV dahil değildir.": "Цените не включват 20% ДДС.",
  "Fiyatı gör →": "Поискайте оферта →",
@@ -1228,7 +1227,6 @@
  "Zemini": "Фона",
  "Zemini ayrılan marka önizlemesi": "Преглед на марката с отделен фон",
  "adet": "бр.",
- "adet (350 USD + KDV / adet, kargo adet başına 350 TL + KDV; teklif toplamına dahil değil; havlularla aynı sevkiyatta)": "бр. (350 USD + ДДС/бр., доставка 350 TL + ДДС на брой; не е включено в общата сума на офертата; в една пратка с кърпите)",
  "adet / koli": "бр. / кашон",
  "adet / koli ·": "бр. / кашон ·",
  "adet / koli.": "бр. / кашон.",
@@ -1711,5 +1709,8 @@
  "E-posta ile teklif iste": "Поискайте оферта по имейл",
  "WhatsApp ile teklif iste": "Поискайте оферта в WhatsApp",
  "Isıtıcı dolap teklif talebi": "Запитване за оферта за шкаф за затопляне",
- "Merhaba, ısıtıcı dolap için teklif almak istiyorum.": "Здравейте, бих искал оферта за шкафа за затопляне."
+ "Merhaba, ısıtıcı dolap için teklif almak istiyorum.": "Здравейте, бих искал оферта за шкафа за затопляне.",
+ "Havluyla birlikte 324 $ + KDV (%10 indirim) · Kargo: adet başına 350 TL + KDV": "С кърпи 324 $ + ДДС (10% отстъпка) · Доставка: 350 TL + ДДС на брой",
+ "Havluyla birlikte alırsanız ısıtıcıda %10 indirim": "10% отстъпка за шкафа за затопляне при поръчка заедно с кърпи",
+ "adet (havluyla birlikte 324 $ + KDV / adet, %10 indirimli; liste fiyatı 360 $ + KDV; kargo adet başına 350 TL + KDV; teklif toplamına dahil değil; havlularla aynı sevkiyatta)": "бр. (с кърпи 324 $ + ДДС/бр., 10% отстъпка; цена по ценоразпис 360 $ + ДДС; доставка 350 TL + ДДС на брой; не е включено в общата сума на офертата; изпраща се заедно с кърпите)"
 }

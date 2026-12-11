@@ -1,15 +1,17 @@
 /* Isıtıcı dolap BM41 (RTD-23A) ayrı ürün olarak (11 Aralık 2026 kararı).
    - Logo gerekmez: ürün listesinden, ?urun=BM41 bağlantısından ya da ana site komutundan açılır.
-   - Türkiye: 350 USD + KDV / adet, kargo adet başına 350 TL + KDV (heater-offer.js ile aynı onaylı liste).
+   - Türkiye: 360 $ + KDV / adet; havluyla birlikte %10 indirimli 324 $ + KDV (11 Aralık 2026 site sahibi kararı).
+     Kargo adet başına 350 TL + KDV (indirimsiz). Fiyatlar heater-offer.js ile aynıdır.
      Teklif WhatsApp mesajı ve bu cihazda hazırlanan JPG görsel olarak alınır.
-   - Yurt dışı: fiyat gösterilmez; talep e-posta ya da WhatsApp ile iletilir.
+   - Yurt dışı: fiyat gösterilmez (yalnız fiyatsız %10 indirim cümlesi); talep e-posta ya da WhatsApp ile iletilir.
    - Sunucuya hiçbir şey gönderilmez, hiçbir şey saklanmaz. Adet 1–20. */
 (function (root) {
   'use strict';
   const ID = 'BM41';
   const MODEL = 'RTD-23A';
   const MAX_QUANTITY = 20;
-  const UNIT_USD = 350;
+  const UNIT_USD = 360;
+  const TOWEL_USD = 324;
   const FREIGHT_TL = 350;
   const EMAIL = 'info@hijyenlab.com';
   const SPECS = Object.freeze([
@@ -27,7 +29,7 @@
   function turkishMessage(quantity, contact) {
     const t = totals(quantity), c = contact || {};
     const lines = ['Merhaba, ısıtıcı dolap için teklif almak istiyorum.', 'Ürün: Islak havlu ısıtıcı dolap ' + MODEL + ' (BM41)', 'Adet: ' + t.quantity,
-      'Ön fiyat: ' + group(t.usd) + ' USD + KDV (' + t.quantity + ' × ' + UNIT_USD + ' USD)', 'Kargo: ' + group(t.freightTl) + ' TL + KDV (' + t.quantity + ' × ' + FREIGHT_TL + ' TL)'];
+      'Ön fiyat: ' + group(t.usd) + ' $ + KDV (' + t.quantity + ' × ' + UNIT_USD + ' $)', 'Havluyla birlikte alırsam: adet başına ' + TOWEL_USD + ' $ + KDV (%10 indirim)', 'Kargo: ' + group(t.freightTl) + ' TL + KDV (' + t.quantity + ' × ' + FREIGHT_TL + ' TL)'];
     for (const [label, value] of [['İşletme', c.company], ['İlgili kişi', c.name], ['Telefon', c.phone]]) { const v = clean(value); if (v) lines.push(label + ': ' + v); }
     return lines.join('\n');
   }
@@ -38,7 +40,7 @@
     for (const [label, value] of [['Firma', c.company], ['Ülke', c.country], ['E-posta', c.email]]) { const v = clean(value); if (v) lines.push(label + ': ' + v); }
     return lines.join('\n');
   }
-  const api = { ID, MODEL, MAX_QUANTITY, UNIT_USD, FREIGHT_TL, SPECS, clampQuantity, idFromQuery, totals, turkishMessage, foreignMessage };
+  const api = { ID, MODEL, MAX_QUANTITY, UNIT_USD, TOWEL_USD, FREIGHT_TL, SPECS, clampQuantity, idFromQuery, totals, turkishMessage, foreignMessage };
   if (typeof module !== 'undefined' && module.exports) { module.exports = api; return; }
 
   const doc = root.document;
@@ -63,7 +65,7 @@
     el('img', { src: 'assets/isitici-rtd23a.jpg', alt: 'Islak havlu ısıtıcı dolap RTD-23A, içinde ambalajlı ıslak havlular', width: 900, height: 602 }),
     el('span', { class: 'heaterTag' }, 'Logo gerekmez'),
     el('h1', { id: 'heaterProductTitle' }, 'Islak havlu ısıtıcı dolap RTD-23A'),
-    ...(foreign ? [] : [el('p', { class: 'heaterUnit' }, '350 USD + KDV / adet')]),
+    ...(foreign ? [el('p', { class: 'heaterTowel' }, 'Havluyla birlikte alırsanız ısıtıcıda %10 indirim')] : [el('p', { class: 'heaterUnit' }, '360 $ + KDV / adet'), el('p', { class: 'heaterTowel' }, 'Havluyla birlikte 324 $ + KDV (%10 indirim)')]),
     el('ul', {}, ...SPECS.map(s => el('li', {}, s))),
     el('small', {}, 'Görseldeki paketler temsilidir.'));
   const qtyCard = el('article', { class: 'heaterQtyCard' }, el('h2', {}, 'Kaç adet?'), el('div', { class: 'heaterQty' }, minus, qty, plus, el('span', { class: 'hint' }, 'En çok 20 adet')));
@@ -78,7 +80,7 @@
       el('div', { class: 'priceRow' }, unitLabel, usdOut),
       el('div', { class: 'priceRow' }, freightLabel, freightOut),
       el('div', { class: 'priceRow total' }, el('span', {}, 'Toplam'), totalOut),
-      el('p', { class: 'hint' }, 'TL tutarı siparişte teyit edilir. Bu ön teklif 15 gün geçerlidir.')));
+      el('p', { class: 'hint' }, 'Havluyla birlikte alırsanız ısıtıcı adet başına 324 $ + KDV (%10 indirim). TL tutarı siparişte teyit edilir. Bu ön teklif 15 gün geçerlidir.')));
     const [company, companyInput] = field('heaterProductCompany', 'İşletme adı', 'text', 'organization');
     const [name, nameInput] = field('heaterProductName', 'İlgili kişi', 'text', 'name');
     const [phone, phoneInput] = field('heaterProductPhone', 'Telefon', 'tel', 'tel');
@@ -89,7 +91,7 @@
     parts.push(el('article', { class: 'heaterContactCard' }, el('h2', {}, 'Teklif için bilgileriniz'), el('p', { class: 'hint' }, 'İsteğe bağlı. Yalnız WhatsApp mesajınıza ve teklif görseline eklenir; hiçbir yere kaydedilmez.'), el('div', { class: 'heaterFields' }, company, name, phone), action, download));
     const design = el('button', { type: 'button', id: 'heaterProductDesign', class: 'outline full' }, 'Islak havlu tasarla →');
     design.onclick = () => designTowels();
-    parts.push(el('article', { class: 'heaterUpsell' }, el('h2', {}, 'Islak havlunuzu da tasarlamak ister misiniz?'), el('p', { class: 'hint' }, 'Logonuzu yükleyin; seçtiğiniz ısıtıcı adedi havlu teklifinize eklenir ve havlularla aynı sevkiyatta gönderilir.'), design));
+    parts.push(el('article', { class: 'heaterUpsell' }, el('h2', {}, 'Islak havlunuzu da tasarlamak ister misiniz?'), el('p', { class: 'hint' }, 'Havluyla birlikte ısıtıcı 324 $ + KDV olur (%10 indirim). Logonuzu yükleyin; seçtiğiniz ısıtıcı adedi havlu teklifinize eklenir ve havlularla aynı sevkiyatta gönderilir.'), design));
   } else {
     const [company, companyInput] = field('heaterProductCompany', 'Firma', 'text', 'organization');
     const [country, countryInput] = field('heaterProductCountry', 'Ülke', 'text', 'country-name');
@@ -109,9 +111,9 @@
     const help = root.HijyenLabContactHelp;
     if (!foreign) {
       const t = totals(quantity);
-      unitLabel.textContent = 'Isıtıcı · ' + t.quantity + ' × 350 USD'; usdOut.textContent = group(t.usd) + ' USD + KDV';
+      unitLabel.textContent = 'Isıtıcı · ' + t.quantity + ' × 360 $'; usdOut.textContent = group(t.usd) + ' $ + KDV';
       freightLabel.textContent = 'Kargo · ' + t.quantity + ' × 350 TL'; freightOut.textContent = group(t.freightTl) + ' TL + KDV';
-      totalOut.textContent = group(t.usd) + ' USD + ' + group(t.freightTl) + ' TL + KDV';
+      totalOut.textContent = group(t.usd) + ' $ + ' + group(t.freightTl) + ' TL + KDV';
       if (help) action.href = help.messageLink(turkishMessage(quantity, contact()), { translated: true });
     } else {
       const text = msg(foreignMessage(quantity, contact()));
@@ -140,9 +142,10 @@
     let y = 380; g.fillStyle = '#0b2286'; g.font = font('bold', 32); g.fillText('Islak havlu ısıtıcı dolap ' + MODEL, 670, y, 660);
     g.fillStyle = '#334a66'; g.font = font('', 23); y += 50; for (const s of SPECS) { g.fillText('• ' + s, 670, y, 660); y += 40; }
     y = 800; const row = (label, value, bold) => { g.font = font(bold ? 'bold' : '', bold ? 32 : 28); g.fillStyle = '#0b2286'; g.fillText(label, 70, y); g.textAlign = 'right'; g.fillText(value, 1330, y); g.textAlign = 'left'; g.fillStyle = '#e8eef5'; g.fillRect(70, y + 22, 1260, 2); y += 70; };
-    row('Isıtıcı · ' + t.quantity + ' × 350 USD', group(t.usd) + ' USD + KDV');
+    row('Isıtıcı · ' + t.quantity + ' × 360 $', group(t.usd) + ' $ + KDV');
     row('Kargo · ' + t.quantity + ' × 350 TL', group(t.freightTl) + ' TL + KDV');
-    row('Toplam', group(t.usd) + ' USD + ' + group(t.freightTl) + ' TL + KDV', true);
+    row('Toplam', group(t.usd) + ' $ + ' + group(t.freightTl) + ' TL + KDV', true);
+    g.fillStyle = '#127a46'; g.font = font('bold', 24); g.fillText('Havluyla birlikte alırsanız ısıtıcı adet başına 324 $ + KDV (%10 indirim).', 70, y); y += 40;
     g.fillStyle = '#5f6b76'; g.font = font('', 22); g.fillText('TL tutarı siparişte teyit edilir. Sipariş ve ödeme bu ekranda alınmaz.', 70, y); y += 50;
     const who = [['İşletme', c.company], ['İlgili kişi', c.name], ['Telefon', c.phone]].filter(([, v]) => clean(v)).map(([k, v]) => k + ': ' + clean(v));
     g.fillStyle = '#0b2286'; g.font = font('', 24); for (const line of who) { g.fillText(line, 70, y); y += 36; }

@@ -1361,9 +1361,6 @@
  "Fiyat zemin varsayımı:": [
   "app.js"
  ],
- "Fiyat: 350 USD + KDV · Kargo: adet başına 350 TL + KDV": [
-  "heater-offer.js"
- ],
  "Fiyatlara %": [
   "app.js"
  ],
@@ -3811,9 +3808,6 @@
  "adet": [
   "foreign-market.js"
  ],
- "adet (350 USD + KDV / adet, kargo adet başına 350 TL + KDV; teklif toplamına dahil değil; havlularla aynı sevkiyatta)": [
-  "heater-offer.js"
- ],
  "adet / koli": [
   "app.js"
  ],
@@ -4889,5 +4883,8 @@
  "E-posta ile teklif iste": [],
  "WhatsApp ile teklif iste": [],
  "Isıtıcı dolap teklif talebi": [],
- "Merhaba, ısıtıcı dolap için teklif almak istiyorum.": []
+ "Merhaba, ısıtıcı dolap için teklif almak istiyorum.": [],
+ "Havluyla birlikte 324 $ + KDV (%10 indirim) · Kargo: adet başına 350 TL + KDV": [],
+ "Havluyla birlikte alırsanız ısıtıcıda %10 indirim": [],
+ "adet (havluyla birlikte 324 $ + KDV / adet, %10 indirimli; liste fiyatı 360 $ + KDV; kargo adet başına 350 TL + KDV; teklif toplamına dahil değil; havlularla aynı sevkiyatta)": []
 }

@@ -3,25 +3,25 @@
 const assert=require('assert/strict'),fs=require('fs');
 const H=require('../frontend/heater-product.js'),E=require('../frontend/atolye-events.js'),O=require('../frontend/heater-offer.js');
 const js=fs.readFileSync('frontend/heater-product.js','utf8'),html=fs.readFileSync('frontend/index.html','utf8'),css=fs.readFileSync('frontend/heater-product.css','utf8');
-// Onaylı liste heater-offer.js ile aynı: 350 USD + KDV, kargo adet başına 350 TL + KDV, en çok 20.
-assert.equal(H.UNIT_USD,350);assert.equal(H.FREIGHT_TL,350);assert.equal(H.MAX_QUANTITY,O.MAX_QUANTITY);assert.match(O.OFFER.priceLine,/350 USD \+ KDV.*350 TL \+ KDV/);
+// Site sahibi kararı (11 Aralık 2026): 360 $ + KDV; havluyla %10 indirim 324 $; kargo adet başına 350 TL + KDV (indirimsiz); en çok 20.
+assert.equal(H.UNIT_USD,360);assert.equal(H.TOWEL_USD,324);assert.equal(H.UNIT_USD,O.OFFER.listUsd);assert.equal(H.TOWEL_USD,O.OFFER.towelUsd);assert.equal(Math.round(H.UNIT_USD*.9),H.TOWEL_USD);assert.equal(H.FREIGHT_TL,350);assert.equal(H.MAX_QUANTITY,O.MAX_QUANTITY);assert.match(O.OFFER.priceLine,/324 \$ \+ KDV.*350 TL \+ KDV/);assert.match(O.requestLine('BM12'),/^$/);
 assert.deepEqual([...H.SPECS],[...O.OFFER.specs]);assert.equal(H.MODEL,O.OFFER.model);
-assert.deepEqual(H.totals(3),{quantity:3,usd:1050,freightTl:1050});
+assert.deepEqual(H.totals(3),{quantity:3,usd:1080,freightTl:1050});
 for(const [i,o] of [[0,1],[-4,1],[21,20],['7',7],['x',1],[2.6,3]])assert.equal(H.clampQuantity(i),o);
 // ?urun=BM41 büyük/küçük harf duyarsız; başka ürün açmaz.
 assert.ok(H.idFromQuery('?urun=bm41'));assert.ok(H.idFromQuery('?lang=en&urun=BM41'));assert.ok(!H.idFromQuery('?urun=BM12'));assert.ok(!H.idFromQuery(''));
 // Mesajlar: TR fiyatlı, yurt dışı fiyatsız; boş alan eklenmez, satır kırma temizlenir.
 const tr=H.turkishMessage(2,{company:'A\nB',name:'',phone:'0555'});
-assert.match(tr,/Adet: 2/);assert.match(tr,/700 USD \+ KDV/);assert.match(tr,/Kargo: 700 TL \+ KDV/);assert.match(tr,/İşletme: A B/);assert.doesNotMatch(tr,/İlgili kişi/);
+assert.match(tr,/Adet: 2/);assert.match(tr,/720 \$ \+ KDV/);assert.match(tr,/324 \$ \+ KDV \(%10 indirim\)/);assert.match(tr,/Kargo: 700 TL \+ KDV/);assert.match(tr,/İşletme: A B/);assert.doesNotMatch(tr,/İlgili kişi/);
 const fr=H.foreignMessage(4,{company:'Co',country:'',email:'a@b.c'});
-assert.doesNotMatch(fr,/USD|TL|KDV/);assert.match(fr,/Adet: 4/);assert.match(fr,/E-posta: a@b.c/);assert.doesNotMatch(fr,/Ülke/);
+assert.doesNotMatch(fr,/USD|\$|TL|KDV/);assert.match(fr,/Adet: 4/);assert.match(fr,/E-posta: a@b.c/);assert.doesNotMatch(fr,/Ülke/);
 // Ana site: BM41 komutu geçerli, ısıtıcı ekranını açar; ürün olayı BM41 taşıyabilir.
 assert.equal(E.siteCommand({type:'hl_site',komut:'urun',urun:'bm41'}),'BM41');
 assert.equal(E.payload('hl_atolye_urun',{hl_urun:'BM41'},'tr').params.hl_urun,'BM41');
 assert.match(fs.readFileSync('frontend/atolye-events.js','utf8'),/if \(id === 'BM41'\) \{ if \(!root\.HijyenLabHeaterProduct\) throw Error\('hazır değil'\); return root\.HijyenLabHeaterProduct\.open\(\); \}/);
 // Sunucuya istek yok, depolama yok; yurt dışında fiyat öğesi oluşturulmaz.
 assert.doesNotMatch(js,/fetch\(|XMLHttpRequest|localStorage|sessionStorage|sendBeacon/);
-assert.match(js,/\.\.\.\(foreign \? \[\] : \[el\('p', \{ class: 'heaterUnit' \}/);
+assert.match(js,/\.\.\.\(foreign \? \[el\('p', \{ class: 'heaterTowel' \}, 'Havluyla birlikte alırsanız ısıtıcıda %10 indirim'\)\] : \[el\('p', \{ class: 'heaterUnit' \}, '360 \$ \+ KDV \/ adet'\), el\('p', \{ class: 'heaterTowel' \}, 'Havluyla birlikte 324 \$ \+ KDV \(%10 indirim\)'\)\]\)/);
 assert.match(js,/if \(!foreign\) \{\s*parts\.push\(el\('article', \{ class: 'heaterPriceCard' \}/);
 // Başka ürün seçilince ekran kapanır; havlu tasarımına geçerken ısıtıcı adedi havlu teklifine taşınır.
 assert.match(js,/root\.selectProduct = function \(id\) \{ if \(id === ID\) return open\(\); close\(\);/);
@@ -31,6 +31,6 @@ const at=n=>html.indexOf(n);for(const before of ['product-ui.js','heater-offer.j
 assert.ok(at('heater-product.css')>0);assert.match(css,/body\.heaterProductOpen main > :not\(header\):not\(#heaterProduct\)/);
 // Yurt dışında görünen metinlerin 10 dilde çevirisi var.
 const langs=['en','de','fr','es','ru','ro','ar','el','bg','it'];
-for(const key of ['← Islak havlu ve mendil ürünleri','Logo gerekmez','Islak havlu ısıtıcı dolap RTD-23A','Islak havlu ısıtıcı dolap · logo gerekmez','Görseldeki paketler temsilidir.','Kaç adet?','En çok 20 adet','Isıtıcı adedi','Azalt','Artır','Firma','Ülke','E-posta','Bilgileriniz','Fiyat ve kargo ülkenize göre ekibimizce bildirilir.','E-posta ile teklif iste','WhatsApp ile teklif iste','Isıtıcı dolap teklif talebi','Merhaba, ısıtıcı dolap için teklif almak istiyorum.','Ürün:','Adet:','Firma:','Ülke:','E-posta:'])
+for(const key of ['← Islak havlu ve mendil ürünleri','Logo gerekmez','Islak havlu ısıtıcı dolap RTD-23A','Islak havlu ısıtıcı dolap · logo gerekmez','Görseldeki paketler temsilidir.','Kaç adet?','En çok 20 adet','Isıtıcı adedi','Azalt','Artır','Firma','Ülke','E-posta','Bilgileriniz','Fiyat ve kargo ülkenize göre ekibimizce bildirilir.','E-posta ile teklif iste','WhatsApp ile teklif iste','Isıtıcı dolap teklif talebi','Havluyla birlikte alırsanız ısıtıcıda %10 indirim','Havluyla birlikte 324 $ + KDV (%10 indirim) · Kargo: adet başına 350 TL + KDV','Merhaba, ısıtıcı dolap için teklif almak istiyorum.','Ürün:','Adet:','Firma:','Ülke:','E-posta:'])
  for(const l of langs){const d=JSON.parse(fs.readFileSync('i18n-src/'+l+'.json','utf8'));assert.ok(typeof d[key]==='string'&&d[key].trim(),l+': '+key);}
 console.log('heater-product: ok');

@@ -437,7 +437,6 @@
  "Fiyat teklifinizi kısa sürede iletiyoruz. Bu form sipariş değildir; ödeme alınmaz.": "Nous vous transmettons votre devis dans les meilleurs délais. Ce formulaire n’est pas une commande ; aucun paiement n’est demandé.",
  "Fiyat ve iletişim bilgileri": "Prix et coordonnées",
  "Fiyat zemin varsayımı:": "Fond retenu pour le prix :",
- "Fiyat: 350 USD + KDV · Kargo: adet başına 350 TL + KDV": "Prix : 350 USD + TVA · Transport : 350 TL + TVA par unité",
  "Fiyatlara %": "TVA de ",
  "Fiyatlara %20 KDV dahil değildir.": "Les prix s’entendent hors TVA de 20 %.",
  "Fiyatı gör →": "Demander un devis →",
@@ -1228,7 +1227,6 @@
  "Zemini": "Fond",
  "Zemini ayrılan marka önizlemesi": "Rendu de la marque, fond séparé",
  "adet": "unités",
- "adet (350 USD + KDV / adet, kargo adet başına 350 TL + KDV; teklif toplamına dahil değil; havlularla aynı sevkiyatta)": "unité(s) (350 USD + TVA / unité, transport 350 TL + TVA par unité ; non inclus dans le total du devis ; expédié avec les serviettes)",
  "adet / koli": "unités / carton",
  "adet / koli ·": "unités / carton ·",
  "adet / koli.": "unités / carton.",
@@ -1711,5 +1709,8 @@
  "E-posta ile teklif iste": "Demander un devis par e-mail",
  "WhatsApp ile teklif iste": "Demander un devis sur WhatsApp",
  "Isıtıcı dolap teklif talebi": "Demande de devis armoire chauffante",
- "Merhaba, ısıtıcı dolap için teklif almak istiyorum.": "Bonjour, je souhaite un devis pour l'armoire chauffante."
+ "Merhaba, ısıtıcı dolap için teklif almak istiyorum.": "Bonjour, je souhaite un devis pour l'armoire chauffante.",
+ "Havluyla birlikte 324 $ + KDV (%10 indirim) · Kargo: adet başına 350 TL + KDV": "Avec les serviettes 324 $ HT (10 % de remise) · Expédition : 350 TL HT par unité",
+ "Havluyla birlikte alırsanız ısıtıcıda %10 indirim": "10 % de remise sur l'armoire chauffante si commandée avec des serviettes",
+ "adet (havluyla birlikte 324 $ + KDV / adet, %10 indirimli; liste fiyatı 360 $ + KDV; kargo adet başına 350 TL + KDV; teklif toplamına dahil değil; havlularla aynı sevkiyatta)": "unités (avec les serviettes 324 $ HT/unité, remise de 10 % ; prix catalogue 360 $ HT ; expédition 350 TL HT par unité ; non inclus dans le total du devis ; livré avec les serviettes)"
 }

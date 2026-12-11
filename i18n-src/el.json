@@ -437,7 +437,6 @@
  "Fiyat teklifinizi kısa sürede iletiyoruz. Bu form sipariş değildir; ödeme alınmaz.": "Θα σας στείλουμε την προσφορά τιμής σύντομα. Η φόρμα αυτή δεν αποτελεί παραγγελία· δεν γίνεται καμία πληρωμή.",
  "Fiyat ve iletişim bilgileri": "Στοιχεία τιμής και επικοινωνίας",
  "Fiyat zemin varsayımı:": "Υπόθεση φόντου για την τιμή:",
- "Fiyat: 350 USD + KDV · Kargo: adet başına 350 TL + KDV": "Τιμή: 350 USD + ΦΠΑ · Μεταφορικά: 350 TL + ΦΠΑ ανά τεμάχιο",
  "Fiyatlara %": "Στις τιμές %",
  "Fiyatlara %20 KDV dahil değildir.": "Στις τιμές δεν περιλαμβάνεται ΦΠΑ 20%.",
  "Fiyatı gör →": "Ζητήστε προσφορά →",
@@ -1228,7 +1227,6 @@
  "Zemini": "Φόντο",
  "Zemini ayrılan marka önizlemesi": "Προεπισκόπηση μάρκας με διαχωρισμένο φόντο",
  "adet": "τεμ.",
- "adet (350 USD + KDV / adet, kargo adet başına 350 TL + KDV; teklif toplamına dahil değil; havlularla aynı sevkiyatta)": "τεμ. (350 USD + ΦΠΑ / τεμ., μεταφορικά 350 TL + ΦΠΑ ανά τεμάχιο· δεν περιλαμβάνεται στο σύνολο της προσφοράς· στην ίδια αποστολή με τις πετσέτες)",
  "adet / koli": "τεμ. / κιβώτιο",
  "adet / koli ·": "τεμ. / κιβώτιο ·",
  "adet / koli.": "τεμ. / κιβώτιο.",
@@ -1711,5 +1709,8 @@
  "E-posta ile teklif iste": "Ζητήστε προσφορά με e-mail",
  "WhatsApp ile teklif iste": "Ζητήστε προσφορά μέσω WhatsApp",
  "Isıtıcı dolap teklif talebi": "Αίτημα προσφοράς για θερμαντική ντουλάπα",
- "Merhaba, ısıtıcı dolap için teklif almak istiyorum.": "Γεια σας, θα ήθελα προσφορά για τη θερμαντική ντουλάπα."
+ "Merhaba, ısıtıcı dolap için teklif almak istiyorum.": "Γεια σας, θα ήθελα προσφορά για τη θερμαντική ντουλάπα.",
+ "Havluyla birlikte 324 $ + KDV (%10 indirim) · Kargo: adet başına 350 TL + KDV": "Μαζί με πετσέτες 324 $ + ΦΠΑ (έκπτωση 10%) · Μεταφορικά: 350 TL + ΦΠΑ ανά τεμάχιο",
+ "Havluyla birlikte alırsanız ısıtıcıda %10 indirim": "Έκπτωση 10% στη θερμαντική ντουλάπα αν την παραγγείλετε μαζί με πετσέτες",
+ "adet (havluyla birlikte 324 $ + KDV / adet, %10 indirimli; liste fiyatı 360 $ + KDV; kargo adet başına 350 TL + KDV; teklif toplamına dahil değil; havlularla aynı sevkiyatta)": "τεμ. (μαζί με πετσέτες 324 $ + ΦΠΑ/τεμ., έκπτωση 10%· τιμή καταλόγου 360 $ + ΦΠΑ· μεταφορικά 350 TL + ΦΠΑ ανά τεμάχιο· δεν περιλαμβάνεται στο σύνολο της προσφοράς· αποστέλλεται μαζί με τις πετσέτες)"
 }

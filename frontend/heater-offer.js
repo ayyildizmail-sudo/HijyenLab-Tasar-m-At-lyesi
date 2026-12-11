@@ -1,13 +1,19 @@
 /* Optional towel warmer offer shown under every quote except the 7 × 12 wet wipe (BM21).
  * It is never part of the quote total. Facts come from the approved sales-assistant price list
- * (ek_urunler.ISITICI_RTD23A) and its product notes; no warranty, UV or sterilisation claims. */
+ * (ek_urunler.ISITICI_RTD23A) and its product notes; no warranty, UV or sterilisation claims.
+ * 11 Aralık 2026 site sahibi kararı: liste 360 $ + KDV; aynı teklifte havluyla %10 indirim → 324 $ + KDV.
+ * İndirim yalnız ısıtıcıya; kargo adet başına 350 TL + KDV değişmez. Bu kutu her zaman havlu teklifinin altındadır. */
 (function (root) {
   'use strict';
   const OFFER = Object.freeze({
     model: 'RTD-23A',
     title: 'İsteğe bağlı: Islak havlu ısıtıcı dolap RTD-23A',
     image: 'assets/isitici-rtd23a.jpg',
-    priceLine: 'Fiyat: 350 USD + KDV · Kargo: adet başına 350 TL + KDV',
+    listUsd: 360,
+    towelUsd: 324,
+    listPrice: '360 $',
+    priceLine: 'Havluyla birlikte 324 $ + KDV (%10 indirim) · Kargo: adet başına 350 TL + KDV',
+    foreignNote: 'Havluyla birlikte alırsanız ısıtıcıda %10 indirim',
     excluded: 'Yukarıdaki toplam tutara dahil değildir.',
     specs: Object.freeze([
       '60–70 ambalajlı ıslak havlu alır, sürekli yaklaşık 80°C’de sıcak tutar',
@@ -24,7 +30,7 @@
   function setRequested(n) { const v = Number.isSafeInteger(n) ? Math.max(0, Math.min(MAX_QUANTITY, n)) : 0; const changed = v !== requested; requested = v; return changed; }
   function requestedQuantity(productId) { return applies(productId) ? requested : 0; }
   // Line added to the customer's WhatsApp message; empty when nothing was requested.
-  function requestLine(productId) { const n = requestedQuantity(productId); return n ? '\nEk ürün talebi: Isıtıcı dolap ' + OFFER.model + ' × ' + n + ' adet (350 USD + KDV / adet, kargo adet başına 350 TL + KDV; teklif toplamına dahil değil; havlularla aynı sevkiyatta)' : ''; }
+  function requestLine(productId) { const n = requestedQuantity(productId); return n ? '\nEk ürün talebi: Isıtıcı dolap ' + OFFER.model + ' × ' + n + ' adet (havluyla birlikte 324 $ + KDV / adet, %10 indirimli; liste fiyatı 360 $ + KDV; kargo adet başına 350 TL + KDV; teklif toplamına dahil değil; havlularla aynı sevkiyatta)' : ''; }
   function applies(productId) { return typeof productId === 'string' && productId.length > 0 && !EXCLUDED_PRODUCTS.includes(productId); }
 
   const QUOTE_HEIGHT = 470;
@@ -38,7 +44,8 @@
     c.drawImage(image, x + 10, y + (h - imgH) / 2, imgW, imgH);
     const tx = x + imgW + 40, tw = width - imgW - 50;
     c.textAlign = 'left'; c.fillStyle = '#071e49'; c.font = 'bold 27px Blinker, Arial, sans-serif'; c.fillText(OFFER.title, tx, y + 50, tw);
-    c.fillStyle = '#075dc9'; c.font = 'bold 23px Blinker, Arial, sans-serif'; c.fillText(OFFER.priceLine, tx, y + 92, tw);
+    c.fillStyle = '#647796'; c.font = '23px Blinker, Arial, sans-serif'; c.fillText(OFFER.listPrice, tx, y + 92); const lw = c.measureText(OFFER.listPrice).width; c.fillRect(tx, y + 84, lw, 2);
+    c.fillStyle = '#075dc9'; c.font = 'bold 23px Blinker, Arial, sans-serif'; c.fillText(OFFER.priceLine, tx + lw + 12, y + 92, tw - lw - 12);
     c.fillStyle = '#9a3412'; c.font = 'bold 21px Blinker, Arial, sans-serif'; c.fillText(OFFER.excluded, tx, y + 126, tw);
     c.fillStyle = '#334a66'; c.font = '21px Blinker, Arial, sans-serif';
     let ly = y + 172; for (const line of OFFER.specs) { c.fillText('• ' + line, tx, ly, tw); ly += 36; }
@@ -54,7 +61,8 @@
     const img = doc.createElement('img'); img.src = OFFER.image; img.alt = 'Islak havlu ısıtıcı dolap RTD-23A, içinde ambalajlı ıslak havlular'; img.loading = 'lazy'; img.width = 900; img.height = 602;
     const body = doc.createElement('div');
     const h = doc.createElement('h2'); h.textContent = OFFER.title;
-    const price = doc.createElement('p'); price.className = 'heaterPrice'; price.textContent = OFFER.priceLine;
+    const price = doc.createElement('p'); price.className = 'heaterPrice'; const was = doc.createElement('s'); was.textContent = OFFER.listPrice; price.append(was, ' ', OFFER.priceLine);
+    const foreignNote = doc.createElement('p'); foreignNote.className = 'heaterForeignNote'; foreignNote.textContent = OFFER.foreignNote;
     const ex = doc.createElement('p'); ex.className = 'heaterExcluded'; ex.textContent = OFFER.excluded;
     const ul = doc.createElement('ul'); for (const line of OFFER.specs) { const li = doc.createElement('li'); li.textContent = line; ul.append(li); }
     const deliv = doc.createElement('li'); deliv.textContent = OFFER.delivery; ul.append(deliv);
@@ -67,7 +75,7 @@
     const remove = doc.createElement('button'); remove.type = 'button'; remove.id = 'heaterRemove'; remove.className = 'outline'; remove.textContent = 'Kaldır';
     const said = doc.createElement('p'); said.id = 'heaterStatus'; said.setAttribute('role', 'status');
     picked.append(label, remove); ask.append(add, picked, said);
-    body.append(h, price, ex, ul, note, ask); box.append(img, body);
+    body.append(h, price, foreignNote, ex, ul, note, ask); box.append(img, body);
     const refresh = changed => {
       add.hidden = requested > 0; picked.hidden = requested === 0;
       said.textContent = requested ? requested + ' adet ısıtıcı talebiniz WhatsApp mesajınıza ve teklif görseline eklendi. Toplam tutara dahil değildir.' : '';

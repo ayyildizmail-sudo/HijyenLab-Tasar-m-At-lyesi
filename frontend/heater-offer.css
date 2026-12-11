@@ -14,3 +14,6 @@
 #heaterOffer .heaterPicked label { display: grid; gap: 2px; font-size: 13px; font-weight: 600; color: #0b2286; }
 #heaterOffer .heaterPicked input { width: 90px; font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid #a2afe7; border-radius: 8px; }
 #heaterStatus { margin: 0; color: #127a46; font-size: 14px; font-weight: 600; min-height: 1em; }
+#heaterOffer .heaterPrice s { color: #647796; font-weight: 400; margin-right: 2px; }
+#heaterOffer .heaterForeignNote { display: none; margin: 0 0 8px; font-weight: 700; color: #127a46; }
+.hl-foreign #heaterOffer .heaterForeignNote { display: block; }

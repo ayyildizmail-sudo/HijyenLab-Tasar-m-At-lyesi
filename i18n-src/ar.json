@@ -437,7 +437,6 @@
  "Fiyat teklifinizi kısa sürede iletiyoruz. Bu form sipariş değildir; ödeme alınmaz.": "نرسل إليكم عرض السعر في أقرب وقت. هذا النموذج ليس طلب شراء؛ ولا يتم تحصيل أي دفعة.",
  "Fiyat ve iletişim bilgileri": "بيانات السعر والتواصل",
  "Fiyat zemin varsayımı:": "افتراض الخلفية في السعر:",
- "Fiyat: 350 USD + KDV · Kargo: adet başına 350 TL + KDV": "السعر: 350 USD + ضريبة القيمة المضافة · الشحن: 350 TL + ضريبة القيمة المضافة للقطعة",
  "Fiyatlara %": "الأسعار لا تشمل ضريبة القيمة المضافة بنسبة %",
  "Fiyatlara %20 KDV dahil değildir.": "الأسعار لا تشمل ضريبة القيمة المضافة بنسبة 20%.",
  "Fiyatı gör →": "اطلبوا عرض سعر →",
@@ -1228,7 +1227,6 @@
  "Zemini": "الخلفية",
  "Zemini ayrılan marka önizlemesi": "معاينة العلامة التجارية بعد فصل الخلفية",
  "adet": "قطعة",
- "adet (350 USD + KDV / adet, kargo adet başına 350 TL + KDV; teklif toplamına dahil değil; havlularla aynı sevkiyatta)": "قطعة (350 USD + ضريبة القيمة المضافة / للقطعة، والشحن 350 TL + ضريبة القيمة المضافة للقطعة؛ غير مشمول في إجمالي عرض السعر؛ في الشحنة نفسها مع المناشف)",
  "adet / koli": "قطعة / كرتونة",
  "adet / koli ·": "قطعة / كرتونة ·",
  "adet / koli.": "قطعة / كرتونة.",
@@ -1711,5 +1709,8 @@
  "E-posta ile teklif iste": "اطلب عرض سعر عبر البريد الإلكتروني",
  "WhatsApp ile teklif iste": "اطلب عرض سعر عبر واتساب",
  "Isıtıcı dolap teklif talebi": "طلب عرض سعر لخزانة التسخين",
- "Merhaba, ısıtıcı dolap için teklif almak istiyorum.": "مرحبًا، أود الحصول على عرض سعر لخزانة التسخين."
+ "Merhaba, ısıtıcı dolap için teklif almak istiyorum.": "مرحبًا، أود الحصول على عرض سعر لخزانة التسخين.",
+ "Havluyla birlikte 324 $ + KDV (%10 indirim) · Kargo: adet başına 350 TL + KDV": "مع المناشف 324 $ + ضريبة القيمة المضافة (خصم 10%) · الشحن: 350 TL + ضريبة القيمة المضافة لكل قطعة",
+ "Havluyla birlikte alırsanız ısıtıcıda %10 indirim": "خصم 10% على خزانة التسخين عند طلبها مع المناشف",
+ "adet (havluyla birlikte 324 $ + KDV / adet, %10 indirimli; liste fiyatı 360 $ + KDV; kargo adet başına 350 TL + KDV; teklif toplamına dahil değil; havlularla aynı sevkiyatta)": "قطعة (مع المناشف 324 $ + ضريبة القيمة المضافة للقطعة، خصم 10%؛ السعر الأساسي 360 $ + ضريبة القيمة المضافة؛ الشحن 350 TL + ضريبة القيمة المضافة لكل قطعة؛ غير مشمول في إجمالي العرض؛ يُشحن مع المناشف)"
 }

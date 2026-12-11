@@ -437,7 +437,6 @@
  "Fiyat teklifinizi kısa sürede iletiyoruz. Bu form sipariş değildir; ödeme alınmaz.": "Мы вскоре пришлём Вам коммерческое предложение. Эта форма не является заказом; оплата не взимается.",
  "Fiyat ve iletişim bilgileri": "Цена и контактные данные",
  "Fiyat zemin varsayımı:": "Фон, принятый для расчёта цены:",
- "Fiyat: 350 USD + KDV · Kargo: adet başına 350 TL + KDV": "Цена: 350 USD + НДС · Доставка: 350 TL + НДС за штуку",
  "Fiyatlara %": "К ценам %",
  "Fiyatlara %20 KDV dahil değildir.": "НДС 20% в цены не включён.",
  "Fiyatı gör →": "Запросить предложение →",
@@ -1228,7 +1227,6 @@
  "Zemini": "Фон",
  "Zemini ayrılan marka önizlemesi": "Предпросмотр бренда с отделённым фоном",
  "adet": "шт.",
- "adet (350 USD + KDV / adet, kargo adet başına 350 TL + KDV; teklif toplamına dahil değil; havlularla aynı sevkiyatta)": "шт. (350 USD + НДС за шт., доставка 350 TL + НДС за шт.; не входит в сумму предложения; той же отгрузкой, что и полотенца)",
  "adet / koli": "шт. / коробка",
  "adet / koli ·": "шт. / коробка ·",
  "adet / koli.": "шт. / коробка.",
@@ -1711,5 +1709,8 @@
  "E-posta ile teklif iste": "Запросить предложение по e-mail",
  "WhatsApp ile teklif iste": "Запросить предложение в WhatsApp",
  "Isıtıcı dolap teklif talebi": "Запрос предложения на шкаф-нагреватель",
- "Merhaba, ısıtıcı dolap için teklif almak istiyorum.": "Здравствуйте, хочу получить предложение на шкаф-нагреватель."
+ "Merhaba, ısıtıcı dolap için teklif almak istiyorum.": "Здравствуйте, хочу получить предложение на шкаф-нагреватель.",
+ "Havluyla birlikte 324 $ + KDV (%10 indirim) · Kargo: adet başına 350 TL + KDV": "С полотенцами 324 $ + НДС (скидка 10 %) · Доставка: 350 TL + НДС за штуку",
+ "Havluyla birlikte alırsanız ısıtıcıda %10 indirim": "Скидка 10 % на шкаф-нагреватель при заказе вместе с полотенцами",
+ "adet (havluyla birlikte 324 $ + KDV / adet, %10 indirimli; liste fiyatı 360 $ + KDV; kargo adet başına 350 TL + KDV; teklif toplamına dahil değil; havlularla aynı sevkiyatta)": "шт. (с полотенцами 324 $ + НДС за шт., скидка 10 %; цена по прайсу 360 $ + НДС; доставка 350 TL + НДС за шт.; не входит в сумму предложения; отправляется вместе с полотенцами)"
 }

@@ -437,7 +437,6 @@
  "Fiyat teklifinizi kısa sürede iletiyoruz. Bu form sipariş değildir; ödeme alınmaz.": "Le inviamo a breve il preventivo. Questo modulo non è un ordine; non viene richiesto alcun pagamento.",
  "Fiyat ve iletişim bilgileri": "Prezzo e dati di contatto",
  "Fiyat zemin varsayımı:": "Ipotesi di fondo per il prezzo:",
- "Fiyat: 350 USD + KDV · Kargo: adet başına 350 TL + KDV": "Prezzo: 350 USD + IVA · Spedizione: 350 TL + IVA al pezzo",
  "Fiyatlara %": "IVA %",
  "Fiyatlara %20 KDV dahil değildir.": "I prezzi non includono l’IVA del 20%.",
  "Fiyatı gör →": "Richiedi un preventivo →",
@@ -1228,7 +1227,6 @@
  "Zemini": "Fondo",
  "Zemini ayrılan marka önizlemesi": "Anteprima del marchio con fondo separato",
  "adet": "pezzi",
- "adet (350 USD + KDV / adet, kargo adet başına 350 TL + KDV; teklif toplamına dahil değil; havlularla aynı sevkiyatta)": "pz (350 USD + IVA / pz, spedizione 350 TL + IVA al pezzo; non inclusi nel totale del preventivo; nella stessa spedizione delle salviette)",
  "adet / koli": "pezzi / cartone",
  "adet / koli ·": "pezzi / cartone ·",
  "adet / koli.": "pezzi / cartone.",
@@ -1711,5 +1709,8 @@
  "E-posta ile teklif iste": "Richiedi un preventivo via e-mail",
  "WhatsApp ile teklif iste": "Richiedi un preventivo su WhatsApp",
  "Isıtıcı dolap teklif talebi": "Richiesta di preventivo armadietto scaldante",
- "Merhaba, ısıtıcı dolap için teklif almak istiyorum.": "Buongiorno, vorrei un preventivo per l'armadietto scaldante."
+ "Merhaba, ısıtıcı dolap için teklif almak istiyorum.": "Buongiorno, vorrei un preventivo per l'armadietto scaldante.",
+ "Havluyla birlikte 324 $ + KDV (%10 indirim) · Kargo: adet başına 350 TL + KDV": "Con le salviette 324 $ + IVA (sconto 10%) · Spedizione: 350 TL + IVA a pezzo",
+ "Havluyla birlikte alırsanız ısıtıcıda %10 indirim": "Sconto del 10% sull'armadietto scaldante se ordinato con le salviette",
+ "adet (havluyla birlikte 324 $ + KDV / adet, %10 indirimli; liste fiyatı 360 $ + KDV; kargo adet başına 350 TL + KDV; teklif toplamına dahil değil; havlularla aynı sevkiyatta)": "pz. (con le salviette 324 $ + IVA/pz., sconto 10%; prezzo di listino 360 $ + IVA; spedizione 350 TL + IVA a pezzo; non incluso nel totale del preventivo; spedito insieme alle salviette)"
 }
