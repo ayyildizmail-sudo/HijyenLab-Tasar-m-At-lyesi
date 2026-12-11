@@ -7,3 +7,7 @@ if (!previewOnly) await import('./check-logo-regressions.mjs');
 await rm('public', {recursive:true, force:true});
 await mkdir('public', {recursive:true});
 await cp('frontend', 'public', {recursive:true, filter: path => !path.endsWith('/package.json')});
+// Fiyatsız yurt dışı sürümü: public/yd (WordPress'teki yabancı dil sayfaları /yd/?lang=xx adresini gömer).
+const { spawnSync } = await import('node:child_process');
+const yd = spawnSync(process.execPath, ['scripts/build-foreign.mjs', 'public/yd'], { stdio: 'inherit' });
+if (yd.status !== 0) throw new Error('Yurt dışı sürümü (public/yd) derlenemedi.');

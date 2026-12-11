@@ -20,7 +20,7 @@ async function edit(file, change) {
 
 await rm(out, { recursive: true, force: true });
 await mkdir(out, { recursive: true });
-await cp('frontend', out, { recursive: true, filter: path => !path.endsWith('/package.json') && !path.endsWith('/kvkk.html') });
+await cp('frontend', out, { recursive: true, filter: path => !path.endsWith('/package.json') && !path.endsWith('/kvkk.html') && !path.endsWith('/_headers') });
 
 await edit('index.html', s => s.replace('<meta charset="utf-8">', '<meta charset="utf-8"><meta name="hl-build" content="yd">'));
 

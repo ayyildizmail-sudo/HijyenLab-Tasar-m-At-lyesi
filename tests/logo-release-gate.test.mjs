@@ -18,7 +18,10 @@ try {
   assert.equal(await readFile(join(tmp,'public/sentinel.txt'),'utf8'),'untouched');
   for(const file of inputs.filter(x=>/\.[cm]js$/.test(x)))await writeFile(join(tmp,file),'process.exit(0);');
   await mkdir(join(tmp,'frontend'));await writeFile(join(tmp,'frontend/index.html'),'frontend only');
+  // Yurt dışı sürümü (public/yd) derleyicisi burada sahte: yalnız çağrıldığı ve çıktı klasörünün public/yd olduğu denetlenir.
+  await writeFile(join(tmp,'scripts/build-foreign.mjs'),"import {mkdir,writeFile} from 'node:fs/promises';await mkdir(process.argv[2],{recursive:true});await writeFile(process.argv[2]+'/index.html','yd');");
   const passed=run();assert.equal(passed.status,0,passed.stderr);assert.equal(await readFile(join(tmp,'public/index.html'),'utf8'),'frontend only');
+  assert.equal(await readFile(join(tmp,'public/yd/index.html'),'utf8'),'yd');
   await assert.rejects(access(join(tmp,'public/tests')));
   console.log('PASS missing fixture and failed test stop before public mutation; passing gate copies frontend only.');
 } finally {await rm(tmp,{recursive:true,force:true});}

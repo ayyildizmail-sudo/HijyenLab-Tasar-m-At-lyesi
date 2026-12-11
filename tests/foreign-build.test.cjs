@@ -24,3 +24,14 @@ test('yd sürümü: fiyatsız katalog, fiyatsız sözlük, Türkçe yok', () => 
     assert.match(i18n, /ydBuild && picked === 'tr' \? 'en' : picked/);
   } finally { fs.rmSync(out, { recursive: true, force: true }); }
 });
+
+test('yd sürümü yayın derlemesine girer ve iframe korumasını taşır', () => {
+  const prep = fs.readFileSync('scripts/prepare-legacy-frontend.mjs', 'utf8');
+  assert.match(prep, /'scripts\/build-foreign\.mjs', 'public\/yd'/);
+  const headers = fs.readFileSync('frontend/_headers', 'utf8');
+  for (const route of ['/yd/', '/yd/index.html']) {
+    const block = headers.split('\n\n').find(b => b.split('\n').some(l => l === route));
+    assert.ok(block, route + ' başlık bloğu yok');
+    assert.match(block, /frame-ancestors 'self' https:\/\/www\.hijyenlab\.com https:\/\/hijyenlab\.com/);
+  }
+});

@@ -5,7 +5,7 @@ const html=fs.readFileSync('frontend/index.html','utf8'),headers=fs.readFileSync
 const meta=/<meta http-equiv="Content-Security-Policy" content="([^"]+)"/.exec(html)[1];
 test('page CSP header repeats the meta CSP and only lets hijyenlab.com embed the workshop',()=>{
  const lines=headers.split('\n').filter(l=>l.trim().startsWith('Content-Security-Policy:')).map(l=>l.trim().slice('Content-Security-Policy:'.length).trim());
- assert.equal(lines.length,2);
+ assert.equal(lines.length,4); // /, /index.html, /yd/, /yd/index.html (fiyatsız yurt dışı sürümü)
  for(const csp of lines){assert.equal(csp,meta+"; frame-ancestors 'self' https://www.hijyenlab.com https://hijyenlab.com");}
  assert(headers.includes('/_next/static/*\n  Cache-Control: public, max-age=31536000, immutable'));
  assert(/\/\*\n {2}X-Content-Type-Options: nosniff/.test(headers));
