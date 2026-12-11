@@ -192,7 +192,7 @@ def llms(T):
     en_b = '\n'.join(f'- [{b}]({S}{a})' for b, a in blog['en'])
     return f'''# HijyenLab
 
-> HijyenLab (İKA Kurumsal Tedarik Hizmetleri Ltd. Şti.), İstanbul merkezli logolu ıslak havlu, ıslak mendil ve Oshibori üreticisidir. Oteller, restoranlar, kafeler, kurumlar ve şirketler için logolu, tek tek paketli ürünler üretir; ürünler sıcak ya da soğuk servis edilebilir. Site 11 dildedir: tr, en, de, fr, es, ru, ro, ar, el, bg, it.
+> HijyenLab (İKA Kurumsal Tedarik Hizmetleri Ltd. Şti.), İstanbul merkezli logolu ıslak havlu, ıslak mendil ve oshibori üreticisidir. Oteller, restoranlar, kafeler, kurumlar ve şirketler için logolu, tek tek paketli ürünler üretir; ürünler sıcak ya da soğuk servis edilebilir. Site 11 dildedir: tr, en, de, fr, es, ru, ro, ar, el, bg, it.
 
 ## Ürünler
 - Rulo ıslak havlu (rulo ıslak mendil olarak da bilinir): 25×25, 25×30 (en çok tercih edilen), 30×30, 30×35 cm; 60 gr/m² dokumasız (nonwoven) kumaş.
@@ -203,14 +203,14 @@ def llms(T):
 - Koku seçenekleri: Flambeau çiçeği, Limon, Bodrum Mandalinası, Yeşil Çay.
 
 ## En az sipariş
-- Türkiye: logolu rulo 5.200 adet (25×25 cm'de 5.000), katlı 5.000, ıslak mendil 10.000, Oshibori 3.000; renkli zeminde rulo ve katlı 10.000; baskısız ürünlerde 1 koli. Markaya özel koku 20.000 adetten itibaren. Numune kargosu ücretsiz.
-- Yurt dışı: en az 1 palet (36 koli; ürünler karışık olabilir): rulo 14.400 (25×25 cm'de 18.000), katlı 22.500, ıslak mendil 36.000, Oshibori 9.000 adet. Numune ücretsiz, kargo ücreti müşteriye ait; uluslararası kargo süresi üretim süresine dahil değildir.
+- Türkiye: logolu rulo 5.200 adet (25×25 cm'de 5.000), katlı 5.000, ıslak mendil 10.000, oshibori 3.000; renkli zeminde rulo ve katlı 10.000; baskısız ürünlerde 1 koli. Markaya özel koku 20.000 adetten itibaren. Numune kargosu ücretsiz.
+- Yurt dışı: en az 1 palet (36 koli; ürünler karışık olabilir): rulo 14.400 (25×25 cm'de 18.000), katlı 22.500, ıslak mendil 36.000, oshibori 9.000 adet. Numune ücretsiz, kargo ücreti müşteriye ait; uluslararası kargo süresi üretim süresine dahil değildir.
 
 ## Sipariş ve fiyat
 - Türkçe sitede fiyat, Tasarım Atölyesi'nde (https://atolye.hijyenlab.com/) ürün ve adet seçilip logo yüklenerek alınır. Logo WhatsApp'tan (+90 542 569 98 69) ya da e-postayla (info@hijyenlab.com) da gönderilebilir. Üyelik gerekmez, teklif bağlayıcı değildir.
 - Logolu ambalaj tasarımı ve fiyat teklifi en geç 2 saatte ücretsiz hazırlanır; onaylanana kadar değişiklik ücretsizdir.
 - Üretim süresi: tasarım onayından sonra yaklaşık 25 gün, tekrar siparişte yaklaşık 20 gün.
-- Ücretsiz numune: en geç ertesi iş günü kargoda.
+- Ücretsiz numune: kargoyla gönderilir.
 - Kurumsal fatura (e-fatura) kesilir.
 
 ## Belgeler

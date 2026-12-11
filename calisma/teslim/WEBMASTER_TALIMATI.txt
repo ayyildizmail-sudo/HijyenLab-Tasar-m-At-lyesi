@@ -65,6 +65,8 @@ yedek-elle-kurulum/ klasörü yalnızca eklenti kullanılamazsa içindir; arsiv/
        sıcak/soğuk servis), ayrı bir "Blog" öğesi ve en sağda "Fiyat alın" öğesi ekleyin. Her dilin adları
        ve adresleri MENU_LISTESI.txt dosyasında (bu pakette). Menüdeki diğer öğeler aynen kalır.
        Deneme: hijyenlab.com ve hijyenlab.com/en/ → Ürünler'in altında 6 sayfa açılmalı.
+       Türkçe menüde "Sertifikalar" öğesinin adını "Belgeler" yapın (adres aynı kalır: /#sertifikalar).
+       Diğer dillerdeki menü adları değişmez.
 
 Bitti. Sorunda: Araçlar → HijyenLab Kurulum → "Sonuç" kutusunun ekran görüntüsünü bize gönderin.
 
