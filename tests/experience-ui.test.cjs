@@ -11,7 +11,26 @@ for (const text of ['Dosya en fazla 8 MB olmalı.', 'Dosya boş veya 8 MB sını
 const unsupported = 'Bu cihazda HEIC/HEIF ve TIFF dosyaları açılamıyor. PNG, JPG veya PDF olarak dışa aktarın.';
 assert(E.onStatus(unsupported).includes('HEIC/HEIF ve TIFF'));
 for (const message of ['Logo yüklendi.', 'Yeni görsel işleniyor; eski tasarımın teklifi kullanılmaz.', 'QR kod için menü veya bağlantı adresini yazın.', 'Geçerli bir telefon numarası yazın.', 'Teklif önizlemeniz hazır.']) { assert.equal(E.uploadFailure(message), null); assert.equal(E.onStatus(message), message); }
-assert(!/fetch\(|localStorage|sessionStorage|navigator\.share|wa\.me/.test(source));
+assert(!/fetch\(|localStorage|sessionStorage|wa\.me/.test(source));
+// Telefonda paylaş menüsü (11.12.2026 kararı): yalnız dokunmatik + dosya paylaşımı destekliyse; JPG ve mesaj birlikte verilir.
+{
+  const shareSrc = 'data:image/jpeg;base64,' + Buffer.from('jpeg').toString('base64');
+  class FakeFile { constructor(parts, name, opts) { this.parts = parts; this.name = name; this.type = opts.type; } }
+  const shared = [];
+  const make = ({ coarse = true, files = true, text = 'Merhaba HijyenLab', src = shareSrc, reject = null } = {}) => {
+    const c = { module: { exports: {} }, File: FakeFile, atob: b => Buffer.from(b, 'base64').toString('binary'),
+      matchMedia: () => ({ matches: coarse }),
+      HijyenLabContactHelp: { summaryDraftText: () => text },
+      navigator: { canShare: () => files, share: data => { shared.push(data); return reject ? Promise.reject(reject) : Promise.resolve(); } } };
+    vm.runInNewContext(source, c); return { api: c.module.exports, doc: { getElementById: id => (id === 'quoteImage' ? { src } : null) } };
+  };
+  let m = make(); assert.equal(m.api.canShareFiles(), true);
+  const run = m.api.shareQuote(m.doc); assert(run && typeof run.then === 'function');
+  assert.equal(shared.length, 1); assert.equal(shared[0].text, 'Merhaba HijyenLab'); assert.equal(shared[0].files[0].name, 'HijyenLab-On-Teklif.jpg'); assert.equal(shared[0].files[0].type, 'image/jpeg');
+  for (const opts of [{ coarse: false }, { files: false }, { text: null }, { src: '' }]) { m = make(opts); assert.equal(m.api.shareQuote(m.doc), null); }
+  m = make({ reject: Object.assign(new Error('x'), { name: 'AbortError' }) }); m.api.shareQuote(m.doc).then(r => assert.equal(r, 'cancelled'));
+  m = make({ reject: Object.assign(new Error('x'), { name: 'NotAllowedError' }) }); m.api.shareQuote(m.doc).then(r => assert.equal(r, 'unsupported'));
+}
 // DOM checks: only UI metadata changes; no design, lead or uploaded file data is read/written.
 const nodes = new Map(), events = {}; let fileOpens = 0, helpOpens = 0, discussionOpens = 0, observer;
 function el(tag) {

@@ -1,0 +1,26 @@
+'use strict';
+// Fiyatsız yurt dışı sürümü (/yd/): scripts/build-foreign.mjs çıktısında fiyat verisi ve Türkçe seçimi olmamalı.
+const test = require('node:test'), assert = require('node:assert/strict'), fs = require('node:fs'), os = require('node:os'), path = require('node:path'), { execFileSync } = require('node:child_process');
+
+test('yd sürümü: fiyatsız katalog, fiyatsız sözlük, Türkçe yok', () => {
+  const out = fs.mkdtempSync(path.join(os.tmpdir(), 'yd-'));
+  try {
+    execFileSync(process.execPath, ['scripts/build-foreign.mjs', out], { stdio: 'pipe' });
+    const html = fs.readFileSync(path.join(out, 'index.html'), 'utf8');
+    assert.match(html, /<meta charset="utf-8"><meta name="hl-build" content="yd">/);
+    assert.match(html, /frame-ancestors|Content-Security-Policy/);
+    assert.equal(fs.existsSync(path.join(out, 'kvkk.html')), false);
+    assert.equal(fs.existsSync(path.join(out, 'kvkk-en.html')), true);
+    const catalog = fs.readFileSync(path.join(out, 'product-catalog.js'), 'utf8');
+    for (const m of catalog.matchAll(/make\('([A-Z0-9]+)',[^;]*?,(\d+),(\d+),(\d+),(\d+)\)/g)) { assert.equal(m[2], '0', m[1]); assert.equal(m[3], '0', m[1]); }
+    assert.doesNotMatch(catalog, /platePerInkKurus:[1-9]|freightPerBoxKurus:[1-9]/);
+    const heater = fs.readFileSync(path.join(out, 'heater-product.js'), 'utf8');
+    assert.match(heater, /const UNIT_USD = 0;/); assert.match(heater, /const FREIGHT_TL = 0;/);
+    for (const f of fs.readdirSync(path.join(out, 'i18n')).filter(f => /^[a-z]{2}\.js$/.test(f))) {
+      const s = fs.readFileSync(path.join(out, 'i18n', f), 'utf8');
+      assert.doesNotMatch(s, /\d[\d.,]*\s*(TL\b|₺)/, f);
+    }
+    const i18n = fs.readFileSync(path.join(out, 'i18n', 'i18n.js'), 'utf8');
+    assert.match(i18n, /ydBuild && picked === 'tr' \? 'en' : picked/);
+  } finally { fs.rmSync(out, { recursive: true, force: true }); }
+});

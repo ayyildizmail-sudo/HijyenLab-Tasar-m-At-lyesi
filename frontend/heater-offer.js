@@ -74,7 +74,7 @@
     const deliv = doc.createElement('li'); deliv.textContent = OFFER.delivery; ul.append(deliv);
     const note = doc.createElement('small'); note.textContent = OFFER.note;
     const ask = doc.createElement('div'); ask.className = 'heaterAsk';
-    const add = doc.createElement('button'); add.type = 'button'; add.id = 'heaterAdd'; add.className = 'primary'; add.textContent = 'Isıtıcıyı da teklife ekle';
+    const add = doc.createElement('button'); add.type = 'button'; add.id = 'heaterAdd'; add.className = 'outline'; add.textContent = 'Isıtıcıyı da teklife ekle';
     const picked = doc.createElement('div'); picked.className = 'heaterPicked'; picked.hidden = true;
     const label = doc.createElement('label'); label.textContent = 'Adet';
     const qty = doc.createElement('input'); qty.id = 'heaterQty'; qty.type = 'number'; qty.min = '1'; qty.max = String(MAX_QUANTITY); qty.step = '1'; qty.value = '1'; qty.inputMode = 'numeric'; label.append(qty);
@@ -87,7 +87,7 @@
     body.append(h, ...(foreign ? [] : [price]), foreignNote, ex, ul, note, ask); box.append(photo, body);
     const refresh = changed => {
       add.hidden = requested > 0; picked.hidden = requested === 0;
-      said.textContent = requested ? requested + ' adet ısıtıcı talebiniz WhatsApp mesajınıza ve teklif görseline eklendi. Toplam tutara dahil değildir.' : '';
+      said.textContent = requested ? (root.HLI18n ? root.HLI18n.t('{n} adet ısıtıcı talebiniz WhatsApp mesajınıza ve teklif görseline eklendi. Toplam tutara dahil değildir.', { n: root.HLI18n.number(requested) }) : requested + ' adet ısıtıcı talebiniz WhatsApp mesajınıza ve teklif görseline eklendi. Toplam tutara dahil değildir.') : '';
       if (changed && typeof root.renderQuoteSafely === 'function' && !doc.getElementById('summary')?.hidden) root.renderQuoteSafely();
     };
     add.addEventListener('click', () => { qty.value = '1'; refresh(setRequested(1)); qty.focus(); });

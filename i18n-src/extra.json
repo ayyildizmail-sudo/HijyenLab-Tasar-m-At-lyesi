@@ -2114,7 +2114,7 @@
  ],
  "Islak havlu ısıtıcı dolap BM41 (RTD-23A), içinde ambalajlı ıslak havlular": [
   "Wet towel warmer cabinet BM41 (RTD-23A), with packed wet towels inside",
-  "Handtuchwärmer BM41 (RTD-23A) mit verpackten Feuchttüchern",
+  "Feuchttuch-Wärmeschrank BM41 (RTD-23A) mit verpackten Feuchttüchern",
   "Chauffe-serviettes BM41 (RTD-23A), contenant des serviettes humides emballées",
   "Armario calentador de toallas húmedas BM41 (RTD-23A), con toallas húmedas envasadas en su interior",
   "Шкаф-подогреватель для влажных полотенец BM41 (RTD-23A) с влажными полотенцами в упаковке внутри",
@@ -2126,7 +2126,7 @@
  ],
  "Isıtıcı dolap BM41 (RTD-23A):": [
   "Towel warmer cabinet BM41 (RTD-23A):",
-  "Handtuchwärmer BM41 (RTD-23A):",
+  "Feuchttuch-Wärmeschrank BM41 (RTD-23A):",
   "Chauffe-serviettes BM41 (RTD-23A) :",
   "Armario calentador BM41 (RTD-23A):",
   "Шкаф-подогреватель BM41 (RTD-23A):",
@@ -2138,7 +2138,7 @@
  ],
  "İsteğe bağlı: Islak havlu ısıtıcı dolap BM41 (RTD-23A)": [
   "Optional: Wet towel warmer cabinet BM41 (RTD-23A)",
-  "Optional: Handtuchwärmer BM41 (RTD-23A) für Feuchttücher",
+  "Optional: Feuchttuch-Wärmeschrank BM41 (RTD-23A)",
   "En option : chauffe-serviettes BM41 (RTD-23A)",
   "Opcional: armario calentador de toallas húmedas BM41 (RTD-23A)",
   "По желанию: шкаф-подогреватель для влажных полотенец BM41 (RTD-23A)",
@@ -2231,5 +2231,29 @@
   "Παράδοση εντός Τουρκίας · TL · χωρίς ΦΠΑ",
   "Доставка в Турция · TL · без ДДС",
   "Consegna in Turchia · TL · IVA esclusa"
+ ],
+ "23 litre · 200 W · 220–230 V, 50/60 Hz": [
+  "23 litres · 200 W · 220–230 V, 50/60 Hz",
+  "23 Liter · 200 W · 220–230 V, 50/60 Hz",
+  "23 litres · 200 W · 220–230 V, 50/60 Hz",
+  "23 litros · 200 W · 220–230 V, 50/60 Hz",
+  "23 литра · 200 Вт · 220–230 В, 50/60 Гц",
+  "23 litri · 200 W · 220–230 V, 50/60 Hz",
+  "23 لترًا · 200 واط · 220–230 فولت، 50/60 هرتز",
+  "23 λίτρα · 200 W · 220–230 V, 50/60 Hz",
+  "23 литра · 200 W · 220–230 V, 50/60 Hz",
+  "23 litri · 200 W · 220–230 V, 50/60 Hz"
+ ],
+ "{n} adet ısıtıcı talebiniz WhatsApp mesajınıza ve teklif görseline eklendi. Toplam tutara dahil değildir.": [
+  "Your request for {n} BM41 warmer cabinet(s) has been added to your WhatsApp message and quote image. It is not included in the total.",
+  "Ihre Anfrage für {n} Feuchttuch-Wärmeschrank/-schränke wurde Ihrer WhatsApp-Nachricht und dem Angebotsbild hinzugefügt. Nicht in der Summe enthalten.",
+  "Votre demande de {n} armoire(s) chauffe-serviettes BM41 a été ajoutée à votre message WhatsApp et à l’image du devis. Non incluse dans le total.",
+  "Su solicitud de {n} armario(s) calentador(es) BM41 se ha añadido a su mensaje de WhatsApp y a la imagen del presupuesto. No está incluida en el total.",
+  "Ваш запрос на {n} шт. нагревателя добавлен в сообщение WhatsApp и изображение предложения. В итоговую сумму не входит.",
+  "Solicitarea dvs. pentru {n} încălzitor(e) a fost adăugată în mesajul WhatsApp și în imaginea ofertei. Nu este inclusă în total.",
+  "تمت إضافة طلبكم لعدد {n} من أجهزة التسخين إلى رسالة واتساب وصورة العرض. غير مشمول في الإجمالي.",
+  "Το αίτημά σας για {n} θερμαντήρα(ες) προστέθηκε στο μήνυμα WhatsApp και στην εικόνα της προσφοράς. Δεν περιλαμβάνεται στο σύνολο.",
+  "Заявката ви за {n} бр. нагревател е добавена към съобщението в WhatsApp и изображението на офертата. Не е включена в общата сума.",
+  "La sua richiesta di {n} armadietto/i scaldasalviette BM41 è stata aggiunta al messaggio WhatsApp e all’immagine del preventivo. Non è inclusa nel totale."
  ]
 }

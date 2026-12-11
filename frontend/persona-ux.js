@@ -72,7 +72,7 @@
     dismiss.onclick = () => hide(prompt, true);
     prompt.append(promptText, options, dismiss); get('simpleDetails')?.before(prompt);
     const sharing = doc.querySelector('#summaryDiscussion .hint');
-    if (sharing) put(sharing, '1 · JPG’yi kaydet → 2 · WhatsApp’ı aç → 3 · Görseli ekle. Görsel otomatik eklenmez; Gönder’e siz basarsınız.');
+    if (sharing) put(sharing, root.HijyenLabExperience?.canShareFiles?.() ? 'Paylaş menüsü açılır: WhatsApp’ı ve HijyenLab’ı (0 542 569 98 69) seçin. Teklif görseli ve mesaj hazır gelir; Gönder’e siz basarsınız.' : '1 · JPG’yi kaydet → 2 · WhatsApp’ı aç → 3 · Görseli ekle. Görsel otomatik eklenmez; Gönder’e siz basarsınız.');
     let seen = false, previousOpening = null;
     function sync() {
       const value = typeof state === 'undefined' ? {} : state;

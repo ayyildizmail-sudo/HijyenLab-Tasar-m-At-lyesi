@@ -112,7 +112,10 @@
   }
 
   const nav = root.navigator ? (root.navigator.languages && root.navigator.languages.length ? root.navigator.languages : [root.navigator.language]) : [];
-  const lang = pick(root.location ? root.location.search : '', nav);
+  // Fiyatsız yurt dışı sürümü (/yd/, scripts/build-foreign.mjs): <meta name="hl-build" content="yd"> varsa Türkçe hiç seçilmez (?lang=tr → en).
+  const ydBuild = !!(root.document && root.document.querySelector && root.document.querySelector('meta[name="hl-build"][content="yd"]'));
+  const picked = pick(root.location ? root.location.search : '', nav);
+  const lang = ydBuild && picked === 'tr' ? 'en' : picked;
   // Yurt dışı teslim: yabancı dil ya da Türkçede ?teslim=yurtdisi. Fiyat yerine palet/koli teklif isteği (fiyatsız) gösterilir.
   function abroadOf(search, code) { if (code !== 'tr') return true; try { return new URLSearchParams(search || '').get('teslim') === 'yurtdisi'; } catch { return false; } }
   const engine = create(lang);

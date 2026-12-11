@@ -183,9 +183,10 @@ test('fragrance selection and keyboard focus remain visible without relying on c
  assert.match(css,/@media\(max-width:560px\)\{\.fragranceCards\{grid-template-columns:1fr;gap:10px\}/,'existing mobile stack stays intact');
 });
 
-test('source-colored primary actions are visible and contrast-safe without recoloring scents',()=>{
+test('primary actions stay HijyenLab navy regardless of logo color (11.12.2026) and contrast-safe',()=>{
  const css=require('node:fs').readFileSync('frontend/customer-theme.css','utf8');
- assert.match(css,/button\.primary\{background:var\(--customer-decoration\);color:var\(--customer-on-decoration\)/);
+ assert.match(css,/button\.primary\{background:#0b2286;color:#fff/);
+ assert.ok(!/button\.primary\{background:var\(--customer-decoration\)/.test(css),'logo color no longer paints primary buttons');
  assert.match(css,/button\.primary:focus-visible\{outline:3px solid var\(--customer-accent\)/);
  for(const color of ['#fff200','#183078','#f01818','#222222','#999999'])assert(contrast(palette([color]).onDecoration,color)>=4.5);
 });

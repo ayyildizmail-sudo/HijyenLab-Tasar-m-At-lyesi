@@ -23,3 +23,14 @@ test('full-screen strip links by language; hidden inside the site iframe', () =>
   assert.equal(run('tr', false)[0].children[0].href, 'https://www.hijyenlab.com/');
   assert.equal(run('en', true).length, 0);
 });
+test('gömülüyken (iframe) <html> hl-embedded alır ve şirket başlığı CSS ile gizlenir', () => {
+  const cls = new Set();
+  const doc = { readyState: 'complete', documentElement: { classList: { add: c => cls.add(c) } }, querySelector: () => null };
+  const win = { document: doc, HLI18n: { lang: 'tr' }, top: {} };
+  vm.runInNewContext(fs.readFileSync('frontend/site-return.js', 'utf8'), { window: win });
+  assert.ok(cls.has('hl-embedded'));
+  const own = new Set(); const self = { document: { ...doc, documentElement: { classList: { add: c => own.add(c) } }, createElement: () => ({ appendChild() {} }), head: { appendChild() {} }, body: { firstChild: null, insertBefore() {} } }, HLI18n: { lang: 'tr' } }; self.top = self;
+  vm.runInNewContext(fs.readFileSync('frontend/site-return.js', 'utf8'), { window: self });
+  assert.equal(own.has('hl-embedded'), false);
+  assert.match(fs.readFileSync('frontend/first-viewport.css', 'utf8'), /html\.hl-embedded \.companyHeader\{display:none!important\}/);
+});
