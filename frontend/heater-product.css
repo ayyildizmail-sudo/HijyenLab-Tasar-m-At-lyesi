@@ -1,0 +1,28 @@
+/* Isıtıcı dolap BM41 ayrı ürün ekranı. Açıkken atölyenin diğer bölümleri gizlenir. */
+body.heaterProductOpen main > :not(header):not(#heaterProduct):not(#status):not(footer) { display: none !important; }
+#heaterProduct[hidden] { display: none !important; }
+#heaterProduct { max-width: 640px; margin: 8px auto 0; }
+#heaterProduct article { border: 1px solid #dee5f9; border-radius: 14px; padding: 16px; margin-bottom: 14px; background: #fff; }
+#heaterProduct .heaterBack { margin: 0 0 10px; padding-left: 0; }
+#heaterProduct .heaterProductCard img { width: 100%; height: auto; border-radius: 10px; display: block; background: #fff; }
+#heaterProduct .heaterTag { display: inline-block; background: #e3f4ea; color: #127a46; font-weight: 700; font-size: 13px; padding: 5px 10px; border-radius: 12px; margin: 12px 0 4px; }
+#heaterProduct h1 { text-align: left; font-size: 24px; line-height: 1.2; margin: 6px 0 4px; }
+#heaterProduct h2 { font-size: 17px; margin: 0 0 10px; }
+#heaterProduct .heaterUnit { color: #1638c4; font-weight: 700; font-size: 19px; margin: 4px 0; }
+#heaterProduct ul { padding-left: 20px; margin: 8px 0; line-height: 1.5; color: #334a66; font-size: 15px; }
+#heaterProduct small { color: #5f6b76; font-size: 13px; }
+#heaterProduct .heaterQty { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+#heaterProduct .heaterStep { width: 46px; height: 46px; border: 1px solid #c7d4e4; border-radius: 8px; background: #f4f8ff; font-size: 22px; padding: 0; }
+#heaterProduct .heaterQty input { width: 84px; text-align: center; font-size: 20px; font-weight: 700; }
+#heaterProduct .heaterQty .hint { margin: 0; }
+#heaterProduct .heaterPriceCard { background: #f3f5fc; }
+#heaterProduct .priceRow.total { margin: 10px 0 0; font-size: 18px; }
+#heaterProduct .priceRow b { text-align: right; }
+#heaterProduct .heaterFields { display: grid; gap: 10px; margin: 10px 0 12px; }
+#heaterProduct .heaterFields label { font-size: 14px; display: grid; gap: 6px; }
+#heaterProduct a.full { display: block; box-sizing: border-box; text-align: center; text-decoration: none; margin-top: 8px; padding: 15px; font-size: 17px; }
+#heaterProduct a.primary.heaterRequest { background: #0b2286 !important; color: #fff !important; border: 0 !important; }
+#heaterProduct a.primary.heaterRequest[href^="https://wa.me/"] { background: #1fa855 !important; }
+#heaterProduct button.full { font-size: 17px; padding: 14px; }
+#heaterProduct .heaterUpsell { background: #f3f5fc; }
+@media (max-width: 420px) { #heaterProduct .priceRow { flex-direction: column; gap: 4px; } #heaterProduct .priceRow b { text-align: left; } }

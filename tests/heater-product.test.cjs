@@ -1,0 +1,36 @@
+// Isıtıcı dolap BM41 ayrı ürün (11 Aralık 2026 kararı): logo gerekmez, TR fiyatlı, yurt dışı fiyatsız, sunucuya gönderim yok.
+'use strict';
+const assert=require('assert/strict'),fs=require('fs');
+const H=require('../frontend/heater-product.js'),E=require('../frontend/atolye-events.js'),O=require('../frontend/heater-offer.js');
+const js=fs.readFileSync('frontend/heater-product.js','utf8'),html=fs.readFileSync('frontend/index.html','utf8'),css=fs.readFileSync('frontend/heater-product.css','utf8');
+// Onaylı liste heater-offer.js ile aynı: 350 USD + KDV, kargo adet başına 350 TL + KDV, en çok 20.
+assert.equal(H.UNIT_USD,350);assert.equal(H.FREIGHT_TL,350);assert.equal(H.MAX_QUANTITY,O.MAX_QUANTITY);assert.match(O.OFFER.priceLine,/350 USD \+ KDV.*350 TL \+ KDV/);
+assert.deepEqual([...H.SPECS],[...O.OFFER.specs]);assert.equal(H.MODEL,O.OFFER.model);
+assert.deepEqual(H.totals(3),{quantity:3,usd:1050,freightTl:1050});
+for(const [i,o] of [[0,1],[-4,1],[21,20],['7',7],['x',1],[2.6,3]])assert.equal(H.clampQuantity(i),o);
+// ?urun=BM41 büyük/küçük harf duyarsız; başka ürün açmaz.
+assert.ok(H.idFromQuery('?urun=bm41'));assert.ok(H.idFromQuery('?lang=en&urun=BM41'));assert.ok(!H.idFromQuery('?urun=BM12'));assert.ok(!H.idFromQuery(''));
+// Mesajlar: TR fiyatlı, yurt dışı fiyatsız; boş alan eklenmez, satır kırma temizlenir.
+const tr=H.turkishMessage(2,{company:'A\nB',name:'',phone:'0555'});
+assert.match(tr,/Adet: 2/);assert.match(tr,/700 USD \+ KDV/);assert.match(tr,/Kargo: 700 TL \+ KDV/);assert.match(tr,/İşletme: A B/);assert.doesNotMatch(tr,/İlgili kişi/);
+const fr=H.foreignMessage(4,{company:'Co',country:'',email:'a@b.c'});
+assert.doesNotMatch(fr,/USD|TL|KDV/);assert.match(fr,/Adet: 4/);assert.match(fr,/E-posta: a@b.c/);assert.doesNotMatch(fr,/Ülke/);
+// Ana site: BM41 komutu geçerli, ısıtıcı ekranını açar; ürün olayı BM41 taşıyabilir.
+assert.equal(E.siteCommand({type:'hl_site',komut:'urun',urun:'bm41'}),'BM41');
+assert.equal(E.payload('hl_atolye_urun',{hl_urun:'BM41'},'tr').params.hl_urun,'BM41');
+assert.match(fs.readFileSync('frontend/atolye-events.js','utf8'),/if \(id === 'BM41'\) \{ if \(!root\.HijyenLabHeaterProduct\) throw Error\('hazır değil'\); return root\.HijyenLabHeaterProduct\.open\(\); \}/);
+// Sunucuya istek yok, depolama yok; yurt dışında fiyat öğesi oluşturulmaz.
+assert.doesNotMatch(js,/fetch\(|XMLHttpRequest|localStorage|sessionStorage|sendBeacon/);
+assert.match(js,/\.\.\.\(foreign \? \[\] : \[el\('p', \{ class: 'heaterUnit' \}/);
+assert.match(js,/if \(!foreign\) \{\s*parts\.push\(el\('article', \{ class: 'heaterPriceCard' \}/);
+// Başka ürün seçilince ekran kapanır; havlu tasarımına geçerken ısıtıcı adedi havlu teklifine taşınır.
+assert.match(js,/root\.selectProduct = function \(id\) \{ if \(id === ID\) return open\(\); close\(\);/);
+assert.match(js,/HijyenLabHeaterOffer\?\.setRequested\(quantity\)/);
+// Yükleme sırası: ürün listesi, ısıtıcı teklifi ve iletişim yardımcısından sonra.
+const at=n=>html.indexOf(n);for(const before of ['product-ui.js','heater-offer.js','contact-help.js','foreign-market.js'])assert.ok(at(before)>0&&at(before)<at('heater-product.js'),before);
+assert.ok(at('heater-product.css')>0);assert.match(css,/body\.heaterProductOpen main > :not\(header\):not\(#heaterProduct\)/);
+// Yurt dışında görünen metinlerin 10 dilde çevirisi var.
+const langs=['en','de','fr','es','ru','ro','ar','el','bg','it'];
+for(const key of ['← Islak havlu ve mendil ürünleri','Logo gerekmez','Islak havlu ısıtıcı dolap RTD-23A','Islak havlu ısıtıcı dolap · logo gerekmez','Görseldeki paketler temsilidir.','Kaç adet?','En çok 20 adet','Isıtıcı adedi','Azalt','Artır','Firma','Ülke','E-posta','Bilgileriniz','Fiyat ve kargo ülkenize göre ekibimizce bildirilir.','E-posta ile teklif iste','WhatsApp ile teklif iste','Isıtıcı dolap teklif talebi','Merhaba, ısıtıcı dolap için teklif almak istiyorum.','Ürün:','Adet:','Firma:','Ülke:','E-posta:'])
+ for(const l of langs){const d=JSON.parse(fs.readFileSync('i18n-src/'+l+'.json','utf8'));assert.ok(typeof d[key]==='string'&&d[key].trim(),l+': '+key);}
+console.log('heater-product: ok');
