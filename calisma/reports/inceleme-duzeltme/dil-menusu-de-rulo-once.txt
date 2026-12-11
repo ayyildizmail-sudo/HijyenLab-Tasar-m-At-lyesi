@@ -1,0 +1,26 @@
+Almanca rulo sayfası (sayfa/de/feuchte-rolltuecher/)
+Başlık: Erfrischungstücher mit Logo – Hersteller | HijyenLab
+Açıklama: Hersteller von gerollten Feuchttüchern, heißen und kalten Tüchern, Erfrischungstüchern und Oshibori mit Ihrem Logo. Kostenlose Muster.
+Dil menüsü:
+  tr → ana-sayfa/
+  en → ana-sayfa/en/
+  de → ana-sayfa/de/
+  fr → ana-sayfa/fr/
+  es → ana-sayfa/es/
+  ru → ana-sayfa/ru/
+  ro → ana-sayfa/ro/
+  ar → ana-sayfa/ar/
+  el → ana-sayfa/el/
+  bg → ana-sayfa/bg/
+  it → ana-sayfa/it/
+  tr → ana-sayfa/
+  en → ana-sayfa/en/
+  de → ana-sayfa/de/
+  fr → ana-sayfa/fr/
+  es → ana-sayfa/es/
+  ru → ana-sayfa/ru/
+  ro → ana-sayfa/ro/
+  ar → ana-sayfa/ar/
+  el → ana-sayfa/el/
+  bg → ana-sayfa/bg/
+  it → ana-sayfa/it/

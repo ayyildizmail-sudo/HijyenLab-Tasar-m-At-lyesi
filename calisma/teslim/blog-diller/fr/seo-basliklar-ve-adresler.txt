@@ -4,7 +4,7 @@ Nereye: WordPress sayfa adresi (kalıcı bağlantı) + Yoast SEO başlığı ve 
 00  Adres:     /fr/blog/
     Dosya:     00-blog-ana-sayfa.html
     Başlık:    Blog · Guide des serviettes humides et Oshibori | HijyenLab
-    Açıklama:  Serviettes humides roulées, Oshibori, serviettes chaudes, formats, parfums et commande personnalisée : vos questions. Le blog HijyenLab.
+    Açıklama:  Serviettes humides roulées, oshibori, serviettes chaudes, formats, parfums et commande personnalisée : vos questions. Le blog HijyenLab.
 
 01  Adres:     /fr/blog/serviette-humide-en-rouleau-definition/
     Dosya:     01-serviette-humide-en-rouleau-definition.html
@@ -24,7 +24,7 @@ Nereye: WordPress sayfa adresi (kalıcı bağlantı) + Yoast SEO başlığı ve 
 04  Adres:     /fr/blog/dimensions-lingettes-serviettes-humides/
     Dosya:     04-dimensions-lingettes-serviettes-humides.html
     Başlık:    Dimensions des lingettes et serviettes humides | HijyenLab
-    Açıklama:  Formats des serviettes humides roulées et pliées, lingettes et Oshibori : taille du sachet ou de la serviette dépliée, quel format pour quel usage.
+    Açıklama:  Formats des serviettes humides roulées et pliées, lingettes et oshibori : taille du sachet ou de la serviette dépliée, quel format pour quel usage.
 
 05  Adres:     /fr/blog/fichier-logo-lingettes-personnalisees/
     Dosya:     05-fichier-logo-lingettes-personnalisees.html

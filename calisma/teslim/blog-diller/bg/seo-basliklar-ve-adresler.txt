@@ -4,7 +4,7 @@ Nereye: WordPress sayfa adresi (kalıcı bağlantı) + Yoast SEO başlığı ve 
 00  Adres:     /bg/blog/
     Dosya:     00-blog-ana-sayfa.html
     Başlık:    Блог · Мокри кърпи, Oshibori и топли кърпи | HijyenLab
-    Açıklama:  Всичко за навитите мокри кърпи, Oshibori, сервирането на топли кърпи, размерите, ароматите и поръчките с лого. Блогът на HijyenLab.
+    Açıklama:  Всичко за навитите мокри кърпи, oshibori, сервирането на топли кърпи, размерите, ароматите и поръчките с лого. Блогът на HijyenLab.
 
 01  Adres:     /bg/blog/kakvo-e-navita-mokra-karpa/
     Dosya:     01-kakvo-e-navita-mokra-karpa.html
@@ -24,7 +24,7 @@ Nereye: WordPress sayfa adresi (kalıcı bağlantı) + Yoast SEO başlığı ve 
 04  Adres:     /bg/blog/razmeri-na-mokri-karpi-i-karpichki/
     Dosya:     04-razmeri-na-mokri-karpi-i-karpichki.html
     Başlık:    Размери на мокри кърпи и мокри кърпички | HijyenLab
-    Açıklama:  Размери на навити и сгънати мокри кърпи, мокри кърпички и Oshibori: разлика между пакетче и разгъната кърпа и кой размер за какво – с таблица.
+    Açıklama:  Размери на навити и сгънати мокри кърпи, мокри кърпички и oshibori: разлика между пакетче и разгъната кърпа и кой размер за какво – с таблица.
 
 05  Adres:     /bg/blog/logo-fayl-za-mokri-karpichki/
     Dosya:     05-logo-fayl-za-mokri-karpichki.html

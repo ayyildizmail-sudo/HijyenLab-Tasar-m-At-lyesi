@@ -37,6 +37,65 @@ for L in DILLER:
         ADRES[yol] = (L, f)
 
 
+# 11.12.2026 (inceleme): her önizleme sayfasına kendi Google başlığı/açıklaması (canlıda Yoast'a yazılan aynı metinler)
+# ve dil menüsünde aynı sayfanın o dildeki karşılığı (canlıda WPML aynı eşleşmeyi kurar). Karşılık yoksa o dilin ana sayfası.
+SEO = {}    # adres → (başlık, açıklama)
+GRUP = {}   # adres → grup anahtarı
+UYE = {}    # grup → {dil: adres}
+
+
+def _seo_ekle(adres, bas, ac, grup=None, L=None):
+    SEO[adres] = (bas.strip(), ac.strip())
+    if grup:
+        GRUP[adres] = grup
+        UYE.setdefault(grup, {})[L] = adres
+
+
+_t = open(T + '/hijyenlab-seo-basliklar.txt', encoding='utf-8').read()
+for _m in re.finditer(r'^([A-Z]{2})\s+(/\S*)\n\s+[^:\n]+:\s+(.+)\n\s+[^:\n]+:\s+(.+)$', _t, re.M):
+    _seo_ekle(_m.group(2), _m.group(3), _m.group(4), 'ana', _m.group(1).lower())
+_t = open(T + '/yeni-sayfalar/seo-basliklar-ve-adresler.txt', encoding='utf-8').read()
+_b = re.split(r'\n=+\n([^\n=]+)\n=+\n', _t)
+for _i in range(1, len(_b), 2):
+    for _m in re.finditer(r'^([A-Z]{2})\s+Adres:\s+(\S+)\n\s+Başlık:\s+(.+)\n\s+Açıklama:\s+(.+)$', _b[_i + 1], re.M):
+        _seo_ekle(_m.group(2), _m.group(3), _m.group(4), 'urun-' + _b[_i].strip(), _m.group(1).lower())
+for _L in DILLER:
+    _f = T + ('/blog' if _L == 'tr' else '/blog-diller/' + _L) + '/seo-basliklar-ve-adresler.txt'
+    if os.path.exists(_f):
+        for _m in re.finditer(r'^(\d\d)\s+Adres:\s+(\S+)\n\s+Dosya:\s+\S+\n\s+Başlık:\s+(.+)\n\s+Açıklama:\s+(.+)$', open(_f, encoding='utf-8').read(), re.M):
+            _seo_ekle(_m.group(2), _m.group(3), _m.group(4), 'blog-' + _m.group(1), _L)
+
+
+def _esc(s):
+    return s.replace('&', '&amp;').replace('"', '&quot;').replace('<', '&lt;')
+
+
+def bas_ac(k, adres):
+    """Kabuğun <title> ve açıklamalarını bu sayfanınkiyle değiştirir."""
+    if adres not in SEO:
+        return k
+    b, a = SEO[adres]
+    k = re.sub(r'<title>[^<]*</title>', lambda m: '<title>' + _esc(b) + '</title>', k, count=1)
+    k = re.sub(r'(<meta (?:name="description"|property="og:description"|name="twitter:description") content=")[^"]*(")', lambda m: m.group(1) + _esc(a) + m.group(2), k)
+    k = re.sub(r'(<meta (?:property="og:title"|name="twitter:title") content=")[^"]*(")', lambda m: m.group(1) + _esc(b) + m.group(2), k)
+    return k
+
+
+def dil_menu(k, adres):
+    """Üst menüdeki dil bağlantıları aynı sayfanın diğer dildeki karşılığına gider."""
+    g = GRUP.get(adres)
+    if not g or g == 'ana':
+        return k
+    h = k.find('</header>')
+    def f(m):
+        L = m.group(3)
+        y = UYE[g].get(L)
+        if not y:
+            return m.group(0)
+        return '<a href="' + P + 'sayfa' + y + '"' + m.group(2) + ' lang="' + L + '">'
+    return re.sub(r'<a href="([^"]*)"((?: aria-current="page")?) lang="(' + '|'.join(DILLER) + r')">', f, k[:h]) + k[h:]
+
+
 def baglantilar(t):
     def f(m):
         u = m.group(1)
@@ -75,6 +134,7 @@ def kabuk(L):
     if 'lang="it">Italiano</a>' not in b[:b.find('</header>')]:
         h = b.find('</header>')
         b = re.sub(r'(<a href="([^"]*)bg/"[^>]*lang="bg">Български</a>)', lambda m: m.group(1) + '<a href="' + m.group(2) + 'it/"' + (' aria-current="page"' if L == 'it' else '') + ' lang="it">Italiano</a>', b[:h]) + b[h:]
+    b = re.sub(r'<style id="hl-d7-mobil">[\s\S]*?</style>\n?', '', b)  # yalnız ana sayfa gövdesinde olmalı
     d = b.find('<!doctype')
     h = b.find('</header>')
     e = b.find('</style>', h) + len('</style>')
@@ -99,6 +159,7 @@ for f in glob.glob(T + '/yeni-sayfalar/gorseller/*'):
 say = 0
 for L in DILLER:
     k, dil = kabuk(L)
+    k = bas_ac(k, '/' if L == 'tr' else '/' + L + '/')
     t = open(f'{T}/hijyenlab-ana-sayfa-{L}.html', encoding='utf-8').read()
     t = ortak(t)
     if dil:
@@ -114,8 +175,9 @@ for L in DILLER:
         if LL != L:
             continue
         s = ortak(open(f, encoding='utf-8').read())
+        k3 = dil_menu(bas_ac(k2, yol), yol)
         hedef = W + '/sayfa' + yol
         os.makedirs(hedef, exist_ok=True)
-        open(hedef + 'index.html', 'w', encoding='utf-8').write(k2 + '\n' + s + '\n</body></html>\n')
+        open(hedef + 'index.html', 'w', encoding='utf-8').write(k3 + '\n' + s + '\n</body></html>\n')
         say += 1
 print(say, 'önizleme sayfası yazıldı')

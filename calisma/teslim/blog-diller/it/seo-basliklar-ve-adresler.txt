@@ -4,7 +4,7 @@ Nereye: WordPress sayfa adresi (kalıcı bağlantı) + Yoast SEO başlığı ve 
 00  Adres:     /it/blog/
     Dosya:     00-blog-ana-sayfa.html
     Başlık:    Blog · Salviette, Oshibori e salviette calde | HijyenLab
-    Açıklama:  Risposte su salviette rinfrescanti arrotolate, Oshibori, servizio di salviette calde, misure, profumazioni e ordini personalizzati. Il blog di HijyenLab.
+    Açıklama:  Risposte su salviette rinfrescanti arrotolate, oshibori, servizio di salviette calde, misure, profumazioni e ordini personalizzati. Il blog di HijyenLab.
 
 01  Adres:     /it/blog/cos-e-la-salvietta-rinfrescante-in-rotolo/
     Dosya:     01-cos-e-la-salvietta-rinfrescante-in-rotolo.html
@@ -24,7 +24,7 @@ Nereye: WordPress sayfa adresi (kalıcı bağlantı) + Yoast SEO başlığı ve 
 04  Adres:     /it/blog/misure-di-salviettine-e-salviette-rinfrescanti/
     Dosya:     04-misure-di-salviettine-e-salviette-rinfrescanti.html
     Başlık:    Misure di salviettine e salviette: la guida | HijyenLab
-    Açıklama:  Misure di salviette arrotolate e piegate, salviettine umidificate e Oshibori: confezione o salvietta aperta, e quale misura per quale uso, con tabella.
+    Açıklama:  Misure di salviette arrotolate e piegate, salviettine umidificate e oshibori: confezione o salvietta aperta, e quale misura per quale uso, con tabella.
 
 05  Adres:     /it/blog/file-del-logo-per-salviette-personalizzate/
     Dosya:     05-file-del-logo-per-salviette-personalizzate.html

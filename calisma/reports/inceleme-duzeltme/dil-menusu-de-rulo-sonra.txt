@@ -1,0 +1,26 @@
+Almanca rulo sayfası (sayfa/de/feuchte-rolltuecher/)
+Başlık: Gerollte Feuchttücher mit Logo · 25×30 cm | HijyenLab
+Açıklama: Gerollte Feuchttücher mit Ihrem Logo für Hotels, Restaurants und Cafés. 25×25 bis 30×35 cm, reißfester Vliesstoff 60 g/m², vier Düfte. Gratis Muster.
+Dil menüsü:
+  tr → sayfa/rulo-islak-havlu/
+  en → sayfa/en/roll-wet-towels/
+  de → sayfa/de/feuchte-rolltuecher/
+  fr → sayfa/fr/serviettes-humides-rouleau/
+  es → sayfa/es/toallas-humedas-rollo/
+  ru → sayfa/ru/rulonnye-vlazhnye-polotenca/
+  ro → sayfa/ro/servetele-umede-rulou/
+  ar → sayfa/ar/roll-wet-towels/
+  el → sayfa/el/ygres-petsetes-rolo/
+  bg → sayfa/bg/naviti-mokri-karpi/
+  it → sayfa/it/salviette-rinfrescanti-in-rotolo/
+  tr → sayfa/rulo-islak-havlu/
+  en → sayfa/en/roll-wet-towels/
+  de → sayfa/de/feuchte-rolltuecher/
+  fr → sayfa/fr/serviettes-humides-rouleau/
+  es → sayfa/es/toallas-humedas-rollo/
+  ru → sayfa/ru/rulonnye-vlazhnye-polotenca/
+  ro → sayfa/ro/servetele-umede-rulou/
+  ar → sayfa/ar/roll-wet-towels/
+  el → sayfa/el/ygres-petsetes-rolo/
+  bg → sayfa/bg/naviti-mokri-karpi/
+  it → sayfa/it/salviette-rinfrescanti-in-rotolo/

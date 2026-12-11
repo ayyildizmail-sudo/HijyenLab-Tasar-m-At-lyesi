@@ -4,7 +4,7 @@ Nereye: WordPress sayfa adresi (kalıcı bağlantı) + Yoast SEO başlığı ve 
 00  Adres:     /el/blog/
     Dosya:     00-blog-ana-sayfa.html
     Başlık:    Blog · Υγρές πετσέτες, Oshibori, ζεστή πετσέτα | HijyenLab
-    Açıklama:  Τυλιγμένη υγρή πετσέτα, Oshibori, ζεστή πετσέτα, διαστάσεις, αρώματα και παραγγελίες με λογότυπο: όσα θέλετε να μάθετε. Το blog της HijyenLab.
+    Açıklama:  Τυλιγμένη υγρή πετσέτα, oshibori, ζεστή πετσέτα, διαστάσεις, αρώματα και παραγγελίες με λογότυπο: όσα θέλετε να μάθετε. Το blog της HijyenLab.
 
 01  Adres:     /el/blog/ti-einai-i-ygri-petseta-rolo/
     Dosya:     01-ti-einai-i-ygri-petseta-rolo.html
@@ -14,7 +14,7 @@ Nereye: WordPress sayfa adresi (kalıcı bağlantı) + Yoast SEO başlığı ve 
 02  Adres:     /el/blog/ti-einai-to-oshibori/
     Dosya:     02-ti-einai-to-oshibori.html
     Başlık:    Τι είναι το Oshibori; Οδηγός ζεστής πετσέτας | HijyenLab
-    Açıklama:  Τι είναι το Oshibori, πώς διαφέρει από την υγρή πετσέτα και πώς ζεσταίνεται; Η χρήση της βαμβακερής ζεστής πετσέτας και για ποιους ταιριάζει.
+    Açıklama:  Τι είναι το oshibori, πώς διαφέρει από την υγρή πετσέτα και πώς ζεσταίνεται; Η χρήση της βαμβακερής ζεστής πετσέτας και για ποιους ταιριάζει.
 
 03  Adres:     /el/blog/servirisma-zestis-petsetas-se-estiatorio/
     Dosya:     03-servirisma-zestis-petsetas-se-estiatorio.html
@@ -24,7 +24,7 @@ Nereye: WordPress sayfa adresi (kalıcı bağlantı) + Yoast SEO başlığı ve 
 04  Adres:     /el/blog/diastaseis-ygron-mantilion-kai-petseton/
     Dosya:     04-diastaseis-ygron-mantilion-kai-petseton.html
     Başlık:    Διαστάσεις υγρών μαντηλιών και πετσετών | HijyenLab
-    Açıklama:  Διαστάσεις για τυλιγμένη υγρή πετσέτα, διπλωμένη, υγρό μαντηλάκι και Oshibori: πακέτο ή ανοιγμένη πετσέτα, ποια διάσταση ταιριάζει πού, με πίνακα.
+    Açıklama:  Διαστάσεις για τυλιγμένη υγρή πετσέτα, διπλωμένη, υγρό μαντηλάκι και oshibori: πακέτο ή ανοιγμένη πετσέτα, ποια διάσταση ταιριάζει πού, με πίνακα.
 
 05  Adres:     /el/blog/archeio-logotypou-gia-ygra-mantilakia/
     Dosya:     05-archeio-logotypou-gia-ygra-mantilakia.html
@@ -84,7 +84,7 @@ Nereye: WordPress sayfa adresi (kalıcı bağlantı) + Yoast SEO başlığı ve 
 16  Adres:     /el/blog/zesti-petseta-se-aeroplano-kai-skafos/
     Dosya:     16-zesti-petseta-se-aeroplano-kai-skafos.html
     Başlık:    Ζεστή πετσέτα σε αεροπλάνο και σκάφος: πότε και ποια;
-    Açıklama:  Ζεστή και κρύα πετσέτα σε αεροπλάνα και θαλαμηγούς: πότε σερβίρεται, ποιο προϊόν να επιλέξετε, πώς ζεσταίνεται; Oshibori, τυλιγμένη πετσέτα, λογότυπο.
+    Açıklama:  Ζεστή και κρύα πετσέτα σε αεροπλάνα και θαλαμηγούς: πότε σερβίρεται, ποιο προϊόν να επιλέξετε, πώς ζεσταίνεται; oshibori, τυλιγμένη πετσέτα, λογότυπο.
 
 17  Adres:     /el/blog/schediasmos-paketou-ygron-mantilion-symvoules/
     Dosya:     17-schediasmos-paketou-ygron-mantilion-symvoules.html

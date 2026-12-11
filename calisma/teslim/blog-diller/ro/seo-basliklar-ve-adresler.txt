@@ -4,7 +4,7 @@ Nereye: WordPress sayfa adresi (kalıcı bağlantı) + Yoast SEO başlığı ve 
 00  Adres:     /ro/blog/
     Dosya:     00-blog-ana-sayfa.html
     Başlık:    Blog · Șervețele umede, Oshibori, prosoape calde | HijyenLab
-    Açıklama:  Șervețele umede rulate, Oshibori, servirea prosoapelor calde, dimensiuni, parfumuri și comenzi cu logo: tot ce trebuie să știți. Blogul HijyenLab.
+    Açıklama:  Șervețele umede rulate, oshibori, servirea prosoapelor calde, dimensiuni, parfumuri și comenzi cu logo: tot ce trebuie să știți. Blogul HijyenLab.
 
 01  Adres:     /ro/blog/ce-este-servetelul-umed-rulou/
     Dosya:     01-ce-este-servetelul-umed-rulou.html
@@ -14,7 +14,7 @@ Nereye: WordPress sayfa adresi (kalıcı bağlantı) + Yoast SEO başlığı ve 
 02  Adres:     /ro/blog/ce-este-oshibori/
     Dosya:     02-ce-este-oshibori.html
     Başlık:    Ce este Oshibori? Ghidul prosopului cald | HijyenLab
-    Açıklama:  Ce este Oshibori, prin ce diferă de șervețelul umed și cum se încălzește? Folosirea prosopului cald din bumbac 100% și pentru cine este potrivit.
+    Açıklama:  Ce este oshibori, prin ce diferă de șervețelul umed și cum se încălzește? Folosirea prosopului cald din bumbac 100% și pentru cine este potrivit.
 
 03  Adres:     /ro/blog/servire-servetele-calde-restaurant/
     Dosya:     03-servire-servetele-calde-restaurant.html
@@ -24,7 +24,7 @@ Nereye: WordPress sayfa adresi (kalıcı bağlantı) + Yoast SEO başlığı ve 
 04  Adres:     /ro/blog/dimensiuni-servetele-umede/
     Dosya:     04-dimensiuni-servetele-umede.html
     Başlık:    Dimensiuni șervețele umede: ghid complet | HijyenLab
-    Açıklama:  Dimensiunile șervețelelor umede rulate, pliate, în plic și Oshibori: pachet vs. șervețel desfăcut și ce dimensiune unde se potrivește, cu tabel.
+    Açıklama:  Dimensiunile șervețelelor umede rulate, pliate, în plic și oshibori: pachet vs. șervețel desfăcut și ce dimensiune unde se potrivește, cu tabel.
 
 05  Adres:     /ro/blog/fisier-logo-servetele-umede-personalizate/
     Dosya:     05-fisier-logo-servetele-umede-personalizate.html

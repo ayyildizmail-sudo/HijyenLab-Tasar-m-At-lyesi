@@ -4,7 +4,7 @@ Nereye: WordPress sayfa adresi (kalıcı bağlantı) + Yoast SEO başlığı ve 
 00  Adres:     /en/blog/
     Dosya:     00-blog-ana-sayfa.html
     Başlık:    Blog · Wet Towels, Oshibori & Hot Towel Guide | HijyenLab
-    Açıklama:  Answers on rolled wet towels, Oshibori, hot towel service, sizes, fragrances and custom-printed orders. The HijyenLab blog.
+    Açıklama:  Answers on rolled wet towels, oshibori, hot towel service, sizes, fragrances and custom-printed orders. The HijyenLab blog.
 
 01  Adres:     /en/blog/what-is-a-roll-wet-towel/
     Dosya:     01-what-is-a-roll-wet-towel.html
@@ -14,7 +14,7 @@ Nereye: WordPress sayfa adresi (kalıcı bağlantı) + Yoast SEO başlığı ve 
 02  Adres:     /en/blog/what-is-oshibori/
     Dosya:     02-what-is-oshibori.html
     Başlık:    What Is Oshibori? A Guide to the Cotton Hot Towel
-    Açıklama:  What is Oshibori, how is it different from a wet towel and how do you heat it? How the 100% cotton hot towel is used and who it suits.
+    Açıklama:  What is oshibori, how is it different from a wet towel and how do you heat it? How the 100% cotton hot towel is used and who it suits.
 
 03  Adres:     /en/blog/how-to-set-up-hot-towel-service/
     Dosya:     03-how-to-set-up-hot-towel-service.html
@@ -24,7 +24,7 @@ Nereye: WordPress sayfa adresi (kalıcı bağlantı) + Yoast SEO başlığı ve 
 04  Adres:     /en/blog/wet-wipe-and-wet-towel-sizes/
     Dosya:     04-wet-wipe-and-wet-towel-sizes.html
     Başlık:    Wet Wipe and Wet Towel Sizes: A Complete Guide | HijyenLab
-    Açıklama:  Rolled and folded wet towel, wet wipe and Oshibori sizes: pack size vs unfolded size, and which size suits which use, with a comparison table.
+    Açıklama:  Rolled and folded wet towel, wet wipe and oshibori sizes: pack size vs unfolded size, and which size suits which use, with a comparison table.
 
 05  Adres:     /en/blog/logo-file-for-custom-wet-wipes/
     Dosya:     05-logo-file-for-custom-wet-wipes.html
