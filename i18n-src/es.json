@@ -1689,9 +1689,7 @@
  "Merhaba, paket fotoğrafımdaki logonun temiz olarak hazırlanmasını istiyorum. Fotoğrafı bu mesaja ekliyorum.": "Hola, me gustaría que preparen limpiamente el logotipo de la foto de mi envase. Adjunto la foto a este mensaje.",
  "Logo doğru görünmüyor mu?": "¿El logotipo no se ve bien?",
  "← Islak havlu ve mendil ürünleri": "← Toallitas y paños húmedos",
- "Logo gerekmez": "No necesita logotipo",
  "Islak havlu ısıtıcı dolap": "Armario calientatoallas húmedas",
- "Islak havlu ısıtıcı dolap · logo gerekmez": "Armario calientatoallas húmedas · no necesita logotipo",
  "Görseldeki paketler temsilidir.": "Los paquetes de la imagen son ilustrativos.",
  "Kaç adet?": "¿Cuántas unidades?",
  "En çok 20 adet": "Máximo 20 unidades",
@@ -1712,5 +1710,8 @@
  "Isıtıcı dolap BM41 (RTD-23A):": "Armario calentador BM41 (RTD-23A):",
  "İsteğe bağlı: Islak havlu ısıtıcı dolap BM41 (RTD-23A)": "Opcional: armario calentador de toallas húmedas BM41 (RTD-23A)",
  "Islak havlu ısıtıcı dolap BM41 (RTD-23A)": "Armario calientatoallas húmedas BM41 (RTD-23A)",
- "60–70 ambalajlı ıslak havlu alır, yaklaşık 70–80°C’de sıcak tutar": "Admite 60–70 toallas húmedas envasadas y las mantiene calientes a unos 70–80 °C"
+ "60–70 ambalajlı ıslak havlu alır, yaklaşık 70–80°C’de sıcak tutar": "Admite 60–70 toallas húmedas envasadas y las mantiene calientes a unos 70–80 °C",
+ "%10 İNDİRİM": "10 % DTO.",
+ "Havluyla birlikte": "Con toallitas",
+ "Islak havlu ısıtıcı dolap BM41": "Armario calientatoallas húmedas BM41"
 }

@@ -1689,9 +1689,7 @@
  "Merhaba, paket fotoğrafımdaki logonun temiz olarak hazırlanmasını istiyorum. Fotoğrafı bu mesaja ekliyorum.": "Salve, vorrei che il logo della foto della mia confezione fosse preparato in modo pulito. Allego la foto a questo messaggio.",
  "Logo doğru görünmüyor mu?": "Il logo non sembra corretto?",
  "← Islak havlu ve mendil ürünleri": "← Salviette e fazzoletti umidificati",
- "Logo gerekmez": "Nessun logo necessario",
  "Islak havlu ısıtıcı dolap": "Armadietto scaldasalviette umide",
- "Islak havlu ısıtıcı dolap · logo gerekmez": "Armadietto scaldasalviette umide · nessun logo necessario",
  "Görseldeki paketler temsilidir.": "Le confezioni nell'immagine sono illustrative.",
  "Kaç adet?": "Quanti pezzi?",
  "En çok 20 adet": "Al massimo 20 pezzi",
@@ -1712,5 +1710,8 @@
  "Isıtıcı dolap BM41 (RTD-23A):": "Scaldasalviette BM41 (RTD-23A):",
  "İsteğe bağlı: Islak havlu ısıtıcı dolap BM41 (RTD-23A)": "Facoltativo: scaldasalviette BM41 (RTD-23A) per salviette umidificate",
  "Islak havlu ısıtıcı dolap BM41 (RTD-23A)": "Armadietto scaldasalviette umide BM41 (RTD-23A)",
- "60–70 ambalajlı ıslak havlu alır, yaklaşık 70–80°C’de sıcak tutar": "Contiene 60–70 salviette umidificate confezionate e le mantiene calde a circa 70–80 °C"
+ "60–70 ambalajlı ıslak havlu alır, yaklaşık 70–80°C’de sıcak tutar": "Contiene 60–70 salviette umidificate confezionate e le mantiene calde a circa 70–80 °C",
+ "%10 İNDİRİM": "SCONTO 10%",
+ "Havluyla birlikte": "Con le salviette",
+ "Islak havlu ısıtıcı dolap BM41": "Armadietto scaldasalviette umide BM41"
 }

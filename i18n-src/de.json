@@ -1689,9 +1689,7 @@
  "Merhaba, paket fotoğrafımdaki logonun temiz olarak hazırlanmasını istiyorum. Fotoğrafı bu mesaja ekliyorum.": "Hallo, ich möchte das Logo aus meinem Packungsfoto sauber aufbereiten lassen. Ich hänge das Foto an diese Nachricht an.",
  "Logo doğru görünmüyor mu?": "Logo sieht nicht richtig aus?",
  "← Islak havlu ve mendil ürünleri": "← Feuchttücher und Erfrischungstücher",
- "Logo gerekmez": "Kein Logo nötig",
  "Islak havlu ısıtıcı dolap": "Feuchttuch-Wärmeschrank",
- "Islak havlu ısıtıcı dolap · logo gerekmez": "Feuchttuch-Wärmeschrank · kein Logo nötig",
  "Görseldeki paketler temsilidir.": "Die abgebildeten Packungen dienen nur zur Veranschaulichung.",
  "Kaç adet?": "Wie viele?",
  "En çok 20 adet": "Höchstens 20 Stück",
@@ -1712,5 +1710,8 @@
  "Isıtıcı dolap BM41 (RTD-23A):": "Handtuchwärmer BM41 (RTD-23A):",
  "İsteğe bağlı: Islak havlu ısıtıcı dolap BM41 (RTD-23A)": "Optional: Handtuchwärmer BM41 (RTD-23A) für Feuchttücher",
  "Islak havlu ısıtıcı dolap BM41 (RTD-23A)": "Feuchttuch-Wärmeschrank BM41 (RTD-23A)",
- "60–70 ambalajlı ıslak havlu alır, yaklaşık 70–80°C’de sıcak tutar": "Fasst 60–70 verpackte Feuchttücher und hält sie bei ca. 70–80 °C warm"
+ "60–70 ambalajlı ıslak havlu alır, yaklaşık 70–80°C’de sıcak tutar": "Fasst 60–70 verpackte Feuchttücher und hält sie bei ca. 70–80 °C warm",
+ "%10 İNDİRİM": "10 % RABATT",
+ "Havluyla birlikte": "Mit Tüchern",
+ "Islak havlu ısıtıcı dolap BM41": "Feuchttuch-Wärmeschrank BM41"
 }

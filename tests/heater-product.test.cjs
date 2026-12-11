@@ -21,7 +21,10 @@ assert.equal(E.payload('hl_atolye_urun',{hl_urun:'BM41'},'tr').params.hl_urun,'B
 assert.match(fs.readFileSync('frontend/atolye-events.js','utf8'),/if \(id === 'BM41'\) \{ if \(!root\.HijyenLabHeaterProduct\) throw Error\('hazır değil'\); return root\.HijyenLabHeaterProduct\.open\(\); \}/);
 // Sunucuya istek yok, depolama yok; yurt dışında fiyat öğesi oluşturulmaz.
 assert.doesNotMatch(js,/fetch\(|XMLHttpRequest|localStorage|sessionStorage|sendBeacon/);
-assert.match(js,/\.\.\.\(foreign \? \[el\('p', \{ class: 'heaterTowel' \}, 'Havluyla birlikte alırsanız ısıtıcıda %10 indirim'\)\] : \[el\('p', \{ class: 'heaterUnit' \}, '360 \$ \+ KDV \/ adet'\), el\('p', \{ class: 'heaterTowel' \}, 'Havluyla birlikte 324 \$ \+ KDV \(%10 indirim\)'\)\]\)/);
+assert.match(js,/el\('p', \{ class: 'heaterUnit' \+ \(foreign \? ' heaterHidden' : ''\) \}, '360 \$ \+ KDV \/ adet'\)/);
+assert.match(js,/foreign \? el\('strong', \{\}, 'Havluyla birlikte alırsanız ısıtıcıda %10 indirim'\) : el\('span', \{ class: 'heaterDealText' \}, el\('small', \{\}, 'Havluyla birlikte'\), el\('strong', \{\}, '324 \$ \+ KDV \/ adet'\)\)/);
+// İndirim etiketi; "Logo gerekmez" yazısı kaldırıldı (11 Aralık 2026 kullanıcı isteği).
+assert.match(js,/el\('span', \{ class: 'heaterBadge' \}, '%10 İNDİRİM'\)/);assert.doesNotMatch(js,/'Logo gerekmez'|logo gerekmez'/);
 assert.match(js,/if \(!foreign\) \{\s*parts\.push\(el\('article', \{ class: 'heaterPriceCard' \}/);
 // Başka ürün seçilince ekran kapanır; havlu tasarımına geçerken ısıtıcı adedi havlu teklifine taşınır.
 assert.match(js,/root\.selectProduct = function \(id\) \{ if \(id === ID\) return open\(\); close\(\);/);
@@ -31,7 +34,7 @@ const at=n=>html.indexOf(n);for(const before of ['product-ui.js','heater-offer.j
 assert.ok(at('heater-product.css')>0);assert.match(css,/body\.heaterProductOpen main > :not\(header\):not\(#heaterProduct\)/);
 // Yurt dışında görünen metinlerin 10 dilde çevirisi var.
 const langs=['en','de','fr','es','ru','ro','ar','el','bg','it'];
-for(const key of ['← Islak havlu ve mendil ürünleri','Logo gerekmez','Islak havlu ısıtıcı dolap BM41 (RTD-23A)','60–70 ambalajlı ıslak havlu alır, yaklaşık 70–80°C’de sıcak tutar','Isıtıcı dolap BM41 (RTD-23A):','Islak havlu ısıtıcı dolap · logo gerekmez','Görseldeki paketler temsilidir.','Kaç adet?','En çok 20 adet','Isıtıcı adedi','Azalt','Artır','Firma','Ülke','E-posta','Bilgileriniz','Fiyat ve kargo ülkenize göre ekibimizce bildirilir.','E-posta ile teklif iste','WhatsApp ile teklif iste','Isıtıcı dolap teklif talebi','Havluyla birlikte alırsanız ısıtıcıda %10 indirim','Havluyla birlikte 324 $ + KDV (%10 indirim) · Kargo: adet başına 350 TL + KDV','Merhaba, ısıtıcı dolap için teklif almak istiyorum.','Ürün:','Adet:','Firma:','Ülke:','E-posta:'])
+for(const key of ['← Islak havlu ve mendil ürünleri','%10 İNDİRİM','Havluyla birlikte','Islak havlu ısıtıcı dolap BM41','Islak havlu ısıtıcı dolap BM41 (RTD-23A)','60–70 ambalajlı ıslak havlu alır, yaklaşık 70–80°C’de sıcak tutar','Isıtıcı dolap BM41 (RTD-23A):','Görseldeki paketler temsilidir.','Kaç adet?','En çok 20 adet','Isıtıcı adedi','Azalt','Artır','Firma','Ülke','E-posta','Bilgileriniz','Fiyat ve kargo ülkenize göre ekibimizce bildirilir.','E-posta ile teklif iste','WhatsApp ile teklif iste','Isıtıcı dolap teklif talebi','Havluyla birlikte alırsanız ısıtıcıda %10 indirim','Havluyla birlikte 324 $ + KDV (%10 indirim) · Kargo: adet başına 350 TL + KDV','Merhaba, ısıtıcı dolap için teklif almak istiyorum.','Ürün:','Adet:','Firma:','Ülke:','E-posta:'])
  for(const l of langs){const d=JSON.parse(fs.readFileSync('i18n-src/'+l+'.json','utf8'));assert.ok(typeof d[key]==='string'&&d[key].trim(),l+': '+key);}
 console.log('heater-product: ok');
 // Ad ve sıcaklık (site sahibi kararı 11 Aralık 2026): "BM41 (RTD-23A)" ve "yaklaşık 70–80°C"; eski ifadeler kalmaz.

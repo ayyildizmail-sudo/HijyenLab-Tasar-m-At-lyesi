@@ -1689,9 +1689,7 @@
  "Merhaba, paket fotoğrafımdaki logonun temiz olarak hazırlanmasını istiyorum. Fotoğrafı bu mesaja ekliyorum.": "Bonjour, je souhaite que le logo de ma photo d'emballage soit préparé proprement. Je joins la photo à ce message.",
  "Logo doğru görünmüyor mu?": "Le logo ne s'affiche pas correctement ?",
  "← Islak havlu ve mendil ürünleri": "← Serviettes et lingettes humides",
- "Logo gerekmez": "Aucun logo nécessaire",
  "Islak havlu ısıtıcı dolap": "Armoire chauffe-serviettes humides",
- "Islak havlu ısıtıcı dolap · logo gerekmez": "Armoire chauffe-serviettes humides · aucun logo nécessaire",
  "Görseldeki paketler temsilidir.": "Les sachets illustrés sont représentatifs.",
  "Kaç adet?": "Combien ?",
  "En çok 20 adet": "20 unités maximum",
@@ -1712,5 +1710,8 @@
  "Isıtıcı dolap BM41 (RTD-23A):": "Chauffe-serviettes BM41 (RTD-23A) :",
  "İsteğe bağlı: Islak havlu ısıtıcı dolap BM41 (RTD-23A)": "En option : chauffe-serviettes BM41 (RTD-23A)",
  "Islak havlu ısıtıcı dolap BM41 (RTD-23A)": "Armoire chauffe-serviettes humides BM41 (RTD-23A)",
- "60–70 ambalajlı ıslak havlu alır, yaklaşık 70–80°C’de sıcak tutar": "Contient 60 à 70 serviettes humides emballées et les maintient à environ 70–80 °C"
+ "60–70 ambalajlı ıslak havlu alır, yaklaşık 70–80°C’de sıcak tutar": "Contient 60 à 70 serviettes humides emballées et les maintient à environ 70–80 °C",
+ "%10 İNDİRİM": "−10 %",
+ "Havluyla birlikte": "Avec les serviettes",
+ "Islak havlu ısıtıcı dolap BM41": "Armoire chauffe-serviettes humides BM41"
 }

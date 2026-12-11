@@ -1908,18 +1908,6 @@
   "← Мокри кърпи и салфетки",
   "← Salviette e fazzoletti umidificati"
  ],
- "Logo gerekmez": [
-  "No logo needed",
-  "Kein Logo nötig",
-  "Aucun logo nécessaire",
-  "No necesita logotipo",
-  "Логотип не нужен",
-  "Nu este nevoie de logo",
-  "لا حاجة إلى شعار",
-  "Δεν χρειάζεται λογότυπο",
-  "Не е необходимо лого",
-  "Nessun logo necessario"
- ],
  "Islak havlu ısıtıcı dolap": [
   "Wet towel warmer cabinet",
   "Feuchttuch-Wärmeschrank",
@@ -1931,18 +1919,6 @@
   "Θερμαντική ντουλάπα για υγρές πετσέτες",
   "Шкаф за затопляне на мокри кърпи",
   "Armadietto scaldasalviette umide"
- ],
- "Islak havlu ısıtıcı dolap · logo gerekmez": [
-  "Wet towel warmer cabinet · no logo needed",
-  "Feuchttuch-Wärmeschrank · kein Logo nötig",
-  "Armoire chauffe-serviettes humides · aucun logo nécessaire",
-  "Armario calientatoallas húmedas · no necesita logotipo",
-  "Шкаф-нагреватель для влажных полотенец · логотип не нужен",
-  "Dulap de încălzire pentru prosoape umede · nu este nevoie de logo",
-  "خزانة تسخين المناشف المبللة · لا حاجة إلى شعار",
-  "Θερμαντική ντουλάπα για υγρές πετσέτες · δεν χρειάζεται λογότυπο",
-  "Шкаф за затопляне на мокри кърпи · не е необходимо лого",
-  "Armadietto scaldasalviette umide · nessun logo necessario"
  ],
  "Görseldeki paketler temsilidir.": [
   "The packs shown are for illustration.",
@@ -2195,5 +2171,41 @@
   "Χωράει 60–70 συσκευασμένες υγρές πετσέτες και τις διατηρεί ζεστές στους 70–80°C περίπου",
   "Побира 60–70 мокри кърпи в опаковка и ги поддържа топли при около 70–80°C",
   "Contiene 60–70 salviette umidificate confezionate e le mantiene calde a circa 70–80 °C"
+ ],
+ "%10 İNDİRİM": [
+  "10% OFF",
+  "10 % RABATT",
+  "−10 %",
+  "10 % DTO.",
+  "СКИДКА 10 %",
+  "REDUCERE 10%",
+  "خصم 10%",
+  "ΕΚΠΤΩΣΗ 10%",
+  "10% ОТСТЪПКА",
+  "SCONTO 10%"
+ ],
+ "Havluyla birlikte": [
+  "With towels",
+  "Mit Tüchern",
+  "Avec les serviettes",
+  "Con toallitas",
+  "С полотенцами",
+  "Împreună cu prosoapele",
+  "مع المناشف",
+  "Μαζί με πετσέτες",
+  "С кърпи",
+  "Con le salviette"
+ ],
+ "Islak havlu ısıtıcı dolap BM41": [
+  "Wet towel warmer cabinet BM41",
+  "Feuchttuch-Wärmeschrank BM41",
+  "Armoire chauffe-serviettes humides BM41",
+  "Armario calientatoallas húmedas BM41",
+  "Шкаф-нагреватель для влажных полотенец BM41",
+  "Dulap de încălzire pentru prosoape umede BM41",
+  "خزانة تسخين المناشف المبللة BM41",
+  "Θερμαντική ντουλάπα για υγρές πετσέτες BM41",
+  "Шкаф за затопляне на мокри кърпи BM41",
+  "Armadietto scaldasalviette umide BM41"
  ]
 }

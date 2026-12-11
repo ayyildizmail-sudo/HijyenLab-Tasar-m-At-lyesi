@@ -44,6 +44,8 @@
     c.strokeStyle = '#c6d9ec'; c.lineWidth = 2; c.strokeRect(x - 10, y, width + 20, h);
     const imgW = 380, imgH = Math.min(h - 40, imgW * image.height / image.width);
     c.drawImage(image, x + 10, y + (h - imgH) / 2, imgW, imgH);
+    // %10 indirim etiketi (havlu teklifinde ısıtıcı her zaman indirimli fiyattadır).
+    c.save(); c.translate(x + 30, y + (h - imgH) / 2 + 16); c.rotate(-0.07); c.fillStyle = '#e5262b'; c.fillRect(0, 0, 178, 44); c.fillStyle = '#fff'; c.font = 'bold 24px Blinker, Arial, sans-serif'; c.textAlign = 'left'; c.fillText('%10 İNDİRİM', 14, 31); c.restore();
     const tx = x + imgW + 40, tw = width - imgW - 50;
     c.textAlign = 'left'; c.fillStyle = '#071e49'; c.font = 'bold 27px Blinker, Arial, sans-serif'; c.fillText(OFFER.title, tx, y + 50, tw);
     c.fillStyle = '#647796'; c.font = '23px Blinker, Arial, sans-serif'; c.fillText(OFFER.listPrice, tx, y + 92); const lw = c.measureText(OFFER.listPrice).width; c.fillRect(tx, y + 84, lw, 2);
@@ -61,6 +63,8 @@
   function buildBlock(doc) {
     const box = doc.createElement('section'); box.id = 'heaterOffer'; box.hidden = true;
     const img = doc.createElement('img'); img.src = OFFER.image; img.alt = 'Islak havlu ısıtıcı dolap BM41 (RTD-23A), içinde ambalajlı ıslak havlular'; img.loading = 'lazy'; img.width = 900; img.height = 602;
+    const badge = doc.createElement('span'); badge.className = 'heaterBadge'; badge.textContent = '%10 İNDİRİM';
+    const photo = doc.createElement('div'); photo.className = 'heaterPhoto'; photo.append(img, badge);
     const body = doc.createElement('div');
     const h = doc.createElement('h2'); h.textContent = OFFER.title;
     const price = doc.createElement('p'); price.className = 'heaterPrice'; const was = doc.createElement('s'); was.textContent = OFFER.listPrice; price.append(was, ' ', OFFER.priceLine);
@@ -77,7 +81,7 @@
     const remove = doc.createElement('button'); remove.type = 'button'; remove.id = 'heaterRemove'; remove.className = 'outline'; remove.textContent = 'Kaldır';
     const said = doc.createElement('p'); said.id = 'heaterStatus'; said.setAttribute('role', 'status');
     picked.append(label, remove); ask.append(add, picked, said);
-    body.append(h, price, foreignNote, ex, ul, note, ask); box.append(img, body);
+    body.append(h, price, foreignNote, ex, ul, note, ask); box.append(photo, body);
     const refresh = changed => {
       add.hidden = requested > 0; picked.hidden = requested === 0;
       said.textContent = requested ? requested + ' adet ısıtıcı talebiniz WhatsApp mesajınıza ve teklif görseline eklendi. Toplam tutara dahil değildir.' : '';

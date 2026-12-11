@@ -1689,9 +1689,7 @@
  "Merhaba, paket fotoğrafımdaki logonun temiz olarak hazırlanmasını istiyorum. Fotoğrafı bu mesaja ekliyorum.": "مرحبًا، أرغب في تجهيز الشعار الموجود في صورة عبوتي بشكل نظيف. أرفق الصورة بهذه الرسالة.",
  "Logo doğru görünmüyor mu?": "هل يبدو الشعار غير صحيح؟",
  "← Islak havlu ve mendil ürünleri": "← المناشف والمناديل المبللة",
- "Logo gerekmez": "لا حاجة إلى شعار",
  "Islak havlu ısıtıcı dolap": "خزانة تسخين المناشف المبللة",
- "Islak havlu ısıtıcı dolap · logo gerekmez": "خزانة تسخين المناشف المبللة · لا حاجة إلى شعار",
  "Görseldeki paketler temsilidir.": "العبوات المعروضة في الصورة للتوضيح فقط.",
  "Kaç adet?": "كم عدد القطع؟",
  "En çok 20 adet": "20 قطعة كحد أقصى",
@@ -1712,5 +1710,8 @@
  "Isıtıcı dolap BM41 (RTD-23A):": "خزانة التسخين BM41 (RTD-23A):",
  "İsteğe bağlı: Islak havlu ısıtıcı dolap BM41 (RTD-23A)": "اختياري: خزانة تسخين المناشف المبللة BM41 (RTD-23A)",
  "Islak havlu ısıtıcı dolap BM41 (RTD-23A)": "خزانة تسخين المناشف المبللة BM41 (RTD-23A)",
- "60–70 ambalajlı ıslak havlu alır, yaklaşık 70–80°C’de sıcak tutar": "يتسع لـ 60–70 منشفة مبللة مغلّفة، ويحافظ عليها ساخنة عند نحو 70–80°C"
+ "60–70 ambalajlı ıslak havlu alır, yaklaşık 70–80°C’de sıcak tutar": "يتسع لـ 60–70 منشفة مبللة مغلّفة، ويحافظ عليها ساخنة عند نحو 70–80°C",
+ "%10 İNDİRİM": "خصم 10%",
+ "Havluyla birlikte": "مع المناشف",
+ "Islak havlu ısıtıcı dolap BM41": "خزانة تسخين المناشف المبللة BM41"
 }

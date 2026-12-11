@@ -1689,9 +1689,7 @@
  "Merhaba, paket fotoğrafımdaki logonun temiz olarak hazırlanmasını istiyorum. Fotoğrafı bu mesaja ekliyorum.": "Здравствуйте, прошу чисто подготовить логотип с фото моей упаковки. Прикладываю фото к сообщению.",
  "Logo doğru görünmüyor mu?": "Логотип выглядит неправильно?",
  "← Islak havlu ve mendil ürünleri": "← Влажные полотенца и салфетки",
- "Logo gerekmez": "Логотип не нужен",
  "Islak havlu ısıtıcı dolap": "Шкаф-нагреватель для влажных полотенец",
- "Islak havlu ısıtıcı dolap · logo gerekmez": "Шкаф-нагреватель для влажных полотенец · логотип не нужен",
  "Görseldeki paketler temsilidir.": "Упаковки на изображении показаны для примера.",
  "Kaç adet?": "Сколько штук?",
  "En çok 20 adet": "Не более 20 штук",
@@ -1712,5 +1710,8 @@
  "Isıtıcı dolap BM41 (RTD-23A):": "Шкаф-подогреватель BM41 (RTD-23A):",
  "İsteğe bağlı: Islak havlu ısıtıcı dolap BM41 (RTD-23A)": "По желанию: шкаф-подогреватель для влажных полотенец BM41 (RTD-23A)",
  "Islak havlu ısıtıcı dolap BM41 (RTD-23A)": "Шкаф-нагреватель для влажных полотенец BM41 (RTD-23A)",
- "60–70 ambalajlı ıslak havlu alır, yaklaşık 70–80°C’de sıcak tutar": "Вмещает 60–70 влажных полотенец в упаковке и поддерживает температуру около 70–80°C"
+ "60–70 ambalajlı ıslak havlu alır, yaklaşık 70–80°C’de sıcak tutar": "Вмещает 60–70 влажных полотенец в упаковке и поддерживает температуру около 70–80°C",
+ "%10 İNDİRİM": "СКИДКА 10 %",
+ "Havluyla birlikte": "С полотенцами",
+ "Islak havlu ısıtıcı dolap BM41": "Шкаф-нагреватель для влажных полотенец BM41"
 }
