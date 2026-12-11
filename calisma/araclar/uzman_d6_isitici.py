@@ -43,7 +43,19 @@ BANT = re.compile(r'(<div class="bant"><div><h2>[^<]*</h2><p>[^<]*</p>)')
 STIL = ('<style id="hl-isitici-indirim">.bant .hl-isitici-indirim{margin:8px 0 0;font-weight:700}</style>')
 
 
+MODEL = 'RTD-23A'  # kullanıcı kararı 11.12.2026: başlık ve teknik tabloda 'BM41 (RTD-23A)'
+
+
+def model_kodu(t, L):
+    if MODEL in t:
+        return t
+    ad = f'<bdi dir="ltr">BM41 ({MODEL})</bdi>' if L == 'ar' else f'BM41 ({MODEL})'
+    t = re.sub(r'(<h1>[^<]*?)BM41', lambda m: m.group(1) + ad, t, count=1)
+    return t.replace('<td>BM41</td>', f'<td>{ad}</td>', 1)
+
+
 def isle(t, L, it_on=False):
+    t = model_kodu(t, L)
     t = SOR.sub(f'<a class="btn a" href="{atolye_adres(L, it_on)}">{FIYAT[L]}</a>', t)
     t = KAL.sub('', t)
     t = t.replace(STIL, '')
