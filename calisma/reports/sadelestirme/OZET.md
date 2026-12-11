@@ -66,7 +66,7 @@ Beş uzman da aynı sonuca vardı: bilgi eksik değil, fazla dağınık.
 
 ## Uzmanların bulduğu hatalar ve tutarsızlıklar (sadeleştirmeden bağımsız)
 
-1. Numune bölümünde "pazartesi günü kargoda", SSS ve ürün sayfasında "en geç ertesi gün kargoda" yazıyor (uzman 3). Doğrusu sorulacak.
+1. Numune bölümünde "pazartesi günü kargoda", SSS ve ürün sayfasında "en geç ertesi gün kargoda" yazıyor (uzman 3). Karar: kargo günü sitede hiç yazılmayacak (geçiş listesi: taslak/numune-kargo-gecisleri.md).
 2. Girişteki "Ücretsiz numune isteyin" iletişim bölümüne, menüdeki "Numune" numune bölümüne gidiyor (uzman 3).
 3. Menüde "Sertifikalar", bölüm başlığında "Her ülkeye ihracat" yazıyor (uzman 3 ve 5).
 4. Ürün ve blog sayfalarında oshibori 6 yerde kesme işaretiyle yazılmış ("Oshibori'de" gibi) (uzman 5).
@@ -109,4 +109,4 @@ Bu öneriler bilgi olsun diye listede kaldı. Kararınız değişmedikçe uygula
 | 13 | Atölye telefonda tam ekran | Evet, atölye ekibiyle |
 | 14 | Tasarımdan pakete teknik terimler | Evet, sadeleşsin |
 | 15 | Başlık üstü küçük etiketler | Kaldırılsın |
-| — | Numune kargo | Pazartesi–perşembe istenen numune ertesi gün kargoda; cuma, cumartesi, pazar istenen numune pazartesi kargoda |
+| — | Numune kargo | Kargo günü bilgisi sitede hiç yer almasın (karar güncellendi); "ücretsiz numune kargoyla gönderilir, kargo masrafı bizden" gibi gün belirtmeyen ifade |
