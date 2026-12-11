@@ -328,8 +328,9 @@ for L in sorted(DILLER):
 #     uzman_atolye_dil.py → yabancı ana sayfalarda çok dilli atölye (AKTIF=False iken kapalı)
 #     Her modülün uygula(T, yaz, ekler) işlevi vardır; birden çok kez çalıştırmak güvenlidir.
 #     uzman_d6_sade.py → sade ana sayfa (11.12.2026, kullanıcı onaylı; metinler uzman_d6_metin.py, 11 dil + it_on2)
+#     uzman_d6_isitici.py → BM41 sayfasında havluyla birlikte %10 indirim cümlesi (11 dil)
 #     uzman_d6_temizlik.py → numune kargo günü site genelinden kalkar, TR oshibori yazımı, beyaz zeminli kesitlere multiply
-for _m in ('uzman_ana', 'uzman_urun_blog', 'uzman_atolye_dil', 'uzman_son', 'uzman_urun_serit', 'uzman_imla', 'uzman_form', 'uzman_denetim', 'uzman_d2_metin', 'uzman_d2_icerik', 'uzman_d2_gorunum', 'uzman_d3_gorunum', 'uzman_atolye_olcum', 'uzman_d3_teknik', 'uzman_d3_adlar', 'uzman_d4_dugme', 'uzman_d4_sira', 'uzman_d4_kart_geri', 'uzman_d5_son', 'uzman_d6_sade', 'uzman_d6_temizlik'):
+for _m in ('uzman_ana', 'uzman_urun_blog', 'uzman_atolye_dil', 'uzman_son', 'uzman_urun_serit', 'uzman_imla', 'uzman_form', 'uzman_denetim', 'uzman_d2_metin', 'uzman_d2_icerik', 'uzman_d2_gorunum', 'uzman_d3_gorunum', 'uzman_atolye_olcum', 'uzman_d3_teknik', 'uzman_d3_adlar', 'uzman_d4_dugme', 'uzman_d4_sira', 'uzman_d4_kart_geri', 'uzman_d5_son', 'uzman_d6_sade', 'uzman_d6_temizlik', 'uzman_d6_isitici'):
     if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), _m + '.py')):
         __import__(_m).uygula(T, yaz, sys.argv[1:])
 
