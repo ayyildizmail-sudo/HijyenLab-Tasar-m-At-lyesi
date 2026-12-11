@@ -3,7 +3,8 @@
    görselin kenarına paralel ince çerçeve çizgisi, logonun parçası değildir; ambalajda iz bırakır ve
    zeminin "tam kaplayan" olarak tanınmasını engeller.
    Yalnız şu durumda kırpar: kenarda, tüm kenar boyunca tek renkte uzanan, ince (≤3 px veya ≤%1,5) bir şerit/çizgi
-   ve onun hemen içinde yine tek renkte, kenarın ötesiyle aynı zemin. Logo içeriğine dokunmaz. Saf fonksiyon. */
+   ve onun hemen içinde yine tek renkte, kenarın ötesiyle aynı zemin. Logo içeriğine dokunmaz. Saf fonksiyon.
+   Çizgi logonun kendi kapalı çerçevesinin (dört kenarlı halka) parçasıysa kırpmaz; bkz. closedFrame. */
 (function(root){'use strict';
 const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]);
 function lineStats(data,w,h,side,k){
@@ -22,11 +23,34 @@ function sideTrim(data,w,h,side){
  // Yalnız en dış tek piksel satırı farklıysa bu, yeniden örnekleme/sıkıştırma artığıdır; çerçeve sayılmaz.
  if(last<1||strokes>maxStroke)return 0;
  for(let k=last+1;k<=depth+2;k++)if(dist(stats[k].color,ground.color)>40||stats[k].uniform<.85)return 0;
- return last+2; // çizginin bir piksel içinden kes (kenar yumuşatma artığı kalmasın)
+ return {trim:last+2,line:last,color:stats[last].color}; // çizginin bir piksel içinden kes (kenar yumuşatma artığı kalmasın)
+}
+// Kenarda bulunan çizgi, logonun kendi kapalı çerçevesinin bir kenarı mı? Çizgiden başlayıp aynı renkteki bağlı
+// pikselleri izler; bu bileşen dört kenarı da olan bir halka ise (dikdörtgen, yuvarlak köşeli, kenara dayalı ya da
+// kenardan boşluklu çerçeve) çerçeve logonundur. Tarama/ekran şeridi ve kenara paralel kesik çizgiler (bir-iki kenar)
+// halka oluşturmaz; ayrı renkte/ayrık bir iç çerçeve de dıştaki şeridi korumaz.
+function closedFrame(data,w,h,side,k,color){
+ const match=p=>{const i=p*4;return data[i+3]>=250&&Math.hypot(data[i]-color[0],data[i+1]-color[1],data[i+2]-color[2])<=48;};
+ const vertical=side==='left'||side==='right',n=vertical?h:w,at=t=>{const x=side==='left'?k:side==='right'?w-1-k:t,y=side==='top'?k:side==='bottom'?h-1-k:t;return y*w+x;};
+ let seed=-1;for(let d=0;d<n/2&&seed<0;d++)for(const t of [(n>>1)+d,(n>>1)-d])if(t>=0&&t<n&&match(at(t))){seed=at(t);break;}
+ if(seed<0)return false;
+ const mask=new Uint8Array(w*h),queue=new Int32Array(w*h);let head=0,tail=0,x0=w,y0=h,x1=-1,y1=-1;
+ const push=p=>{if(mask[p]||!match(p))return;mask[p]=1;queue[tail++]=p;};push(seed);
+ while(head<tail){const p=queue[head++],x=p%w,y=(p/w)|0;if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;if(x>0)push(p-1);if(x<w-1)push(p+1);if(y>0)push(p-w);if(y<h-1)push(p+w);}
+ const bw=x1-x0+1,bh=y1-y0+1;if(bw<w*.5||bh<h*.5)return false;
+ // Halkanın her kenarında, kutu kenarına yakın bantta, kenar boyunun en az yarısı kadar kesintisiz bir çizgi olmalı.
+ const edge=(len,band,cell)=>{for(let q=0;q<band;q++){let run=0;for(let t=0;t<len;t++){if(mask[cell(q,t)]){if(++run>=len*.5)return true;}else run=0;}}return false;};
+ const bx=Math.max(1,Math.ceil(bw*.25)),by=Math.max(1,Math.ceil(bh*.25));
+ return edge(bh,bx,(q,t)=>(y0+t)*w+x0+q)&&edge(bh,bx,(q,t)=>(y0+t)*w+x1-q)&&edge(bw,by,(q,t)=>(y0+q)*w+x0+t)&&edge(bw,by,(q,t)=>(y1-q)*w+x0+t);
 }
 function detect(data,w,h){
  if(!data||data.length!==w*h*4||w<64||h<64)return null;
- const t={left:sideTrim(data,w,h,'left'),top:sideTrim(data,w,h,'top'),right:sideTrim(data,w,h,'right'),bottom:sideTrim(data,w,h,'bottom')};
+ const sides=['left','top','right','bottom'],found={},t={};
+ for(const side of sides){const r=sideTrim(data,w,h,side);found[side]=r||null;t[side]=r?r.trim:0;}
+ // Çizgi, logonun kendi kapalı çerçevesine aitse (ör. kırmızı dikdörtgen içinde yazı) kırpılmaz: müşterinin logosu
+ // haber verilmeden değişmez. Geniş/dik görsellerde kenar eşikleri boyuta göre değiştiğinden yalnız iki kenar kırpılıp
+ // çerçeve "üst-alt çizgi"ye dönüşüyordu.
+ for(const side of sides)if(found[side]&&closedFrame(data,w,h,side,found[side].line,found[side].color))t[side]=0;
  if(!t.left&&!t.top&&!t.right&&!t.bottom)return null;
  const cw=w-t.left-t.right,ch=h-t.top-t.bottom;if(cw<w*.85||ch<h*.85)return null;
  return {...t,width:cw,height:ch,method:'outer-frame-trim-v1'};
