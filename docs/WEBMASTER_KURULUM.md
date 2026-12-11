@@ -1,8 +1,8 @@
 Merhaba,
 
-hijyenlab.com hostingimize (cPanel) bir web uygulaması kurmamız gerekiyor. Uygulamanın dosyaları, mail ekine sığması için 4 parça ZIP olarak ekte:
-  HijyenLab_Satis_Asistani_Kurulum_Parca1_4.zip  -> uygulamanın tüm kodu + çalışması için gereken dosyalar (incelemek için yalnız bu yeterli; testler bu parçayla tek başına geçer)
-  HijyenLab_Satis_Asistani_Kurulum_Parca2_4.zip, Parca3_4.zip, Parca4_4.zip  -> tanıtım görselleri ve video
+hijyenlab.com hostingimize (cPanel) bir web uygulaması kurmamız gerekiyor. Uygulamanın dosyaları, mail ekine sığması için 5 parça ZIP olarak ekte:
+  HijyenLab_Satis_Asistani_Kurulum_Parca1_5.zip  -> uygulamanın tüm kodu + çalışması için gereken dosyalar (incelemek için yalnız bu yeterli; testler bu parçayla tek başına geçer)
+  HijyenLab_Satis_Asistani_Kurulum_Parca2_5.zip … Parca5_5.zip  -> tanıtım görselleri, İngilizce PDF'ler ve videolar
 Dördünü de aynı klasöre açın; hepsi aynı hijyenlab-satis-asistani/ klasörünün içine yerleşir, birbirinin üzerine yazmaz.
 (Not: Gmail .js uzantılı dosya içeren ZIP'leri engellediği için tanitim/ klasöründeki 3 yardımcı betik pdf_olustur.js.txt, referans_pdf.js.txt, sektor_pdf.js.txt adıyla konuldu. Bunlar yalnız katalog PDF'lerini yeniden üretmek içindir; satış asistanı bunları kullanmaz, kurulumda bir şey yapmanız gerekmez.) Aşağıda uygulamanın ne olduğunu, sizden neler istediğimizi ve sorabileceğiniz soruların cevaplarını yazdım.
 
