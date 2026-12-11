@@ -88,11 +88,12 @@ Gönderimle kendiliğinden yayın olmaz.
 
 ## 7. Yayın sonrası denetim
 
-- `https://atolye.hijyenlab.com/?lang=tr` ve `?lang=en` açılıyor mu?
+- `https://atolye.hijyenlab.com/?lang=tr` açılıyor mu, fiyatlar görünüyor mu?
+- `https://atolye.hijyenlab.com/yd/?lang=en` açılıyor mu? Bu sürümde hiçbir yerde TL fiyatı görünmemeli; `/yd/?lang=tr` yazılınca İngilizce açılmalı.
 - `https://atolye.hijyenlab.com/admin` adresi giriş yapmadan Cloudflare Access ekranına yönleniyor mu?
 - Doğru e-postayla kod girildiğinde panel açılıyor mu? Başka bir e-postaya kod gönderilmemeli.
 - Panel güvenlik betiği: `node scripts/admin-spoof-check.mjs https://atolye.hijyenlab.com`. Sahte kimlik başlıklarıyla panel ve yönetici API'lerinin kapalı kaldığını denetler.
-- WordPress sayfasındaki iframe adresini yeni alan adına çevirin. `?lang=` parametresi aynı kalır.
+- WordPress sayfalarındaki iframe adresleri pakette hazırdır: Türkçe `https://atolye.hijyenlab.com/?lang=tr`, yabancı diller `https://atolye.hijyenlab.com/yd/?lang=<dil>`. Alan adı farklı olursa yalnız alan adını değiştirin; `/yd/` ve `?lang=` aynı kalır.
 
 ## Saklama süreleri
 

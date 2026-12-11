@@ -6,6 +6,8 @@ import os, re, glob
 
 AKTIF = True  # 07.12.2026 kullanıcı onayı
 ATOLYE = 'https://atolye.hijyenlab.com/'
+# Yabancı diller fiyatsız yurt dışı derlemesini açar (11.12.2026 kullanıcı onayı; atölye /yd/ sürümü Türkiye fiyatlarını içermez)
+YD = ATOLYE + 'yd/'
 
 # etiket, başlık, giriş, 3 adım, başlat, başlat alt, iframe başlığı, yardım soru, yardım bağlantı, tam ekran
 M = {
@@ -87,7 +89,7 @@ def bolum(t, L, T):
     if '<iframe' in b:
         return t  # zaten atölyeli
     et, h2, gi, ad, bs, bk, ti, ys, yb, ay = M[L]
-    src = f'{ATOLYE}?lang={L}'
+    src = f'{YD}?lang={L}'
     wa = re.search(r'<a class="hl-baslat" href="([^"]+)"', b).group(1)
     mail = re.search(r'href="(mailto:[^"]+)"', b).group(1)
     b = re.sub(r'(<span class="hl-etiket">)[^<]*', lambda m: m.group(1) + et, b, 1)
@@ -111,7 +113,7 @@ def bolum(t, L, T):
 
 
 LLMS_ESKI = ("Send your logo on WhatsApp or by e-mail; package design and quote within 2 hours, free of charge.")
-LLMS_YENI = ("Design your pack and request a quote in the Design Studio (https://atolye.hijyenlab.com/?lang=en; "
+LLMS_YENI = ("Design your pack and request a quote in the Design Studio (https://atolye.hijyenlab.com/yd/?lang=en; "
              "11 languages: tr, en, de, fr, es, ru, ro, ar, el, bg, it), or send your logo on WhatsApp or by e-mail; "
              "package design and quote within 2 hours, free of charge.")
 
@@ -132,7 +134,10 @@ def uygula(T, yaz, ekler):
         for f in hedef:
             if os.path.exists(f):
                 t = o = open(f, encoding='utf-8').read()
-                yaz(f, bolum(t, L, T), o)
+                t = bolum(t, L, T)
+                # önceden kök adresle gömülmüş sayfalar: yabancı dil → /yd/ (idempotent)
+                t = t.replace(f'{ATOLYE}?lang={L}', f'{YD}?lang={L}')
+                yaz(f, t, o)
     # Türkçe de açıkça ?lang=tr ile gömülür (tarayıcısı İngilizce olan Türk ziyaretçi yabancı akışı görmesin; atölye oturumu notu)
     tr = [f'{T}/hijyenlab-ana-sayfa-tr.html'] + [g for ek in ekler for g in glob.glob(f'{ek}/ana-sayfa/tr/index.html') + glob.glob(f'{ek}/ana-sayfa/index.html')]
     for f in tr:

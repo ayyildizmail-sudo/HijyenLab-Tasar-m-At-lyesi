@@ -11,8 +11,9 @@ Durum
   docs/CLOUDFLARE_KURULUM.md). atolye alt adresinin DNS kaydı yayında otomatik oluşur.
 - Yayına hazır kod: bu GitHub deposunda "yayin/hazirlik" dalı. DENEME yazısı kaldırıldı, 7 ürünün hepsinde talep
   kaydı açık, iki sekme sorunu düzeltildi, güvenlik başlıkları eklendi.
-- 11 dilin ana sayfasındaki atölye kutusu https://atolye.hijyenlab.com/?lang=<dil> adresini açar (Türkçe dahil:
-  ?lang=tr). Bu adres çalışmazsa kutu boş kalır.
+- Türkçe ana sayfadaki atölye kutusu https://atolye.hijyenlab.com/?lang=tr adresini açar. 10 yabancı dil sayfası
+  https://atolye.hijyenlab.com/yd/?lang=<dil> adresini açar (fiyatsız yurt dışı atölyesi; yayın derlemesi /yd/
+  klasörünü kendisi üretir). Bu adresler çalışmazsa kutu boş kalır.
 - Çok dilli sürüm atölye deposunun "ozellik/cok-dil" dalında hazırlanıyor; yayından önce "yayin/hazirlik" ile
   birleştirilmiş olmalı (yabancı dillerde fiyatsız teklif akışı, 0006 göçü dahil).
 - Atölye güvenlik için YALNIZCA https://www.hijyenlab.com ve https://hijyenlab.com içinde açılır. Deneme sitesinde

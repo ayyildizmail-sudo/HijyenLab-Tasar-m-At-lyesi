@@ -87,8 +87,10 @@ Bitti. Sorunda: Araçlar → HijyenLab Kurulum → "Sonuç" kutusunun ekran gör
 
 
 EK A · TASARIM ATÖLYESİ: atolye.hijyenlab.com (YAYINDAN ÖNCE ŞART)
-  11 dilin ana sayfasındaki atölye kutusu https://atolye.hijyenlab.com/?lang=<dil> adresini açar. Bu adres
-  çalışmadan site yayına alınmamalı (kutu boş kalır).
+  Türkçe ana sayfadaki atölye kutusu https://atolye.hijyenlab.com/?lang=tr adresini açar (fiyatlı Türkçe atölye).
+  10 yabancı dil sayfası https://atolye.hijyenlab.com/yd/?lang=<dil> adresini açar (fiyatsız yurt dışı atölyesi;
+  Türkiye fiyatlarını içermez). Paketteki sayfalarda bu adresler hazır yazılıdır; değiştirmeyin.
+  Bu adresler çalışmadan site yayına alınmamalı (kutu boş kalır).
   - ÖNCE: kuruluma başlamadan önce atölye kodunun yayın dalına alındığını bize sorarak teyit edin.
   - Atölye şirketin KENDİ Cloudflare hesabında çalışır (Workers + D1, ücretsiz plan yeterli).
   - Adım adım kurulum: ATOLYE_CLOUDFLARE_KURULUM.md (bu pakette). Özetle: hijyenlab.com alanını Cloudflare'e
