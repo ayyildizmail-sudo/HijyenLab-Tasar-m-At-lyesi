@@ -108,8 +108,8 @@ def zemin_boya(bos: Path | str, renk: tuple[int, int, int], cikti: Path | str) -
     return Path(cikti)
 
 
-def mock(bos: Path | str, logo: Path | str, cikti: Path | str, oran: float,
-         cy: int | None = None, isik_kaynagi: Path | str | None = None) -> Path:
+def mock(bos: Path | str, logo: Path | str | None, cikti: Path | str, oran: float,
+         cy: int | None = None, isik_kaynagi: Path | str | None = None, seffaf: bool = False) -> Path:
     """bos: boş paket PNG (renkli zemin için zemin_boya çıktısı)
     isik_kaynagi: gölgelendirmenin okunacağı BEYAZ boş paket. Renkli zeminde mutlaka
     beyaz orijinal verilmeli; yoksa beyaz logo griye döner (eski hata)."""
@@ -122,6 +122,8 @@ def mock(bos: Path | str, logo: Path | str, cikti: Path | str, oran: float,
         A[..., 3] = np.where(lab == 1 + int(np.argmax(sz)), A[..., 3], 0)
     lum = np.array(Image.open(isik_kaynagi or bos).convert("RGB")).astype(float).mean(2) / 255
 
+    if logo is None:                                 # boş paket (yalnız gölge)
+        return golgele(Image.fromarray(np.clip(A, 0, 255).astype("uint8"), "RGBA"), cikti, seffaf)
     im = Image.open(logo).convert("RGBA")
     im = im.crop(im.getbbox())
     w = int(bg.width * oran)
@@ -135,12 +137,16 @@ def mock(bos: Path | str, logo: Path | str, cikti: Path | str, oran: float,
     reg[..., :3] = reg[..., :3] * (1 - a) + np.clip(L[..., :3] * sh, 0, 255) * a  # clip: uint8 taşması yok
     A[oy:oy + lg.height, ox:ox + w] = reg
 
-    pk = Image.fromarray(np.clip(A, 0, 255).astype("uint8"), "RGBA")
+    return golgele(Image.fromarray(np.clip(A, 0, 255).astype("uint8"), "RGBA"), cikti, seffaf)
+
+
+def golgele(pk: Image.Image, cikti: Path | str, seffaf: bool = False) -> Path:
+    """Paketin şeklinden 3 katmanlı yumuşak gölge. seffaf=True: zemin saydam PNG (video vb. için)."""
     pk = pk.crop(pk.getbbox())
     pad = 130
     W, H = pk.width + 2 * pad, pk.height + 2 * pad
     px, py = pad, pad - 40
-    can = Image.new("RGBA", (W, H), (255, 255, 255, 255))
+    can = Image.new("RGBA", (W, H), (255, 255, 255, 0 if seffaf else 255))
     al = pk.split()[3]
 
     def golge(op, blur, dy, inset):
@@ -155,12 +161,15 @@ def mock(bos: Path | str, logo: Path | str, cikti: Path | str, oran: float,
     for p in [(0.30, 55, 70, 40), (0.38, 20, 24, 14), (0.25, 6, 4, 4)]:
         can = Image.alpha_composite(can, golge(*p))
     can.alpha_composite(pk, (px, py))
-    can.convert("RGB").save(cikti, quality=93)
+    if seffaf:
+        can.save(cikti)
+    else:
+        can.convert("RGB").save(cikti, quality=93)
     return Path(cikti)
 
 
 def urun_mockup(urun: str, logo: Path | str, cikti: Path | str, zemin=(255, 255, 255),
-                yuz: str = "on", hedef_genislik_mm: float | None = None) -> Path:
+                yuz: str = "on", hedef_genislik_mm: float | None = None, seffaf: bool = False) -> Path:
     """Tek çağrıda doğru paket + güvenli alan + (gerekirse) renkli zemin."""
     beyaz = paket(urun, yuz)
     bos = beyaz
@@ -171,7 +180,7 @@ def urun_mockup(urun: str, logo: Path | str, cikti: Path | str, zemin=(255, 255,
     if yuz == "arka":
         h = Image.open(beyaz).height
         cy = int(h * PAKETLER[urun][5])
-    return mock(bos, logo, cikti, oran, cy=cy, isik_kaynagi=beyaz)
+    return mock(bos, logo, cikti, oran, cy=cy, isik_kaynagi=beyaz, seffaf=seffaf)
 
 
 def on_arka_birlestir(on_jpg: Path | str, arka_jpg: Path | str, cikti: Path | str) -> Path:
