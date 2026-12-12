@@ -332,7 +332,8 @@ for L in sorted(DILLER):
 #     uzman_d6_temizlik.py → numune kargo günü site genelinden kalkar, TR oshibori yazımı, beyaz zeminli kesitlere multiply
 #     uzman_d7_inceleme.py → Claude incelemesi (11.12.2026): telefonda ince çerez şeridi, ISO rozet numarası, meta oshibori yazımı, BG birimleri
 #     uzman_d7_mobil.py → telefonda kısa ana sayfa (11.12.2026, 11 dil)
-for _m in ('uzman_ana', 'uzman_urun_blog', 'uzman_atolye_dil', 'uzman_son', 'uzman_urun_serit', 'uzman_imla', 'uzman_form', 'uzman_denetim', 'uzman_d2_metin', 'uzman_d2_icerik', 'uzman_d2_gorunum', 'uzman_d3_gorunum', 'uzman_atolye_olcum', 'uzman_d3_teknik', 'uzman_d3_adlar', 'uzman_d4_dugme', 'uzman_d4_sira', 'uzman_d4_kart_geri', 'uzman_d5_son', 'uzman_d6_sade', 'uzman_d6_temizlik', 'uzman_d6_isitici', 'uzman_d7_inceleme', 'uzman_d7_mobil'):
+#     uzman_d8_ajans.py → 10 ajans denetimi düzeltmeleri (12.12.2026): oshibori yazımı, blog görselleri, telefonda iletişim, erişilebilir adlar, Arapça yazı tipi
+for _m in ('uzman_ana', 'uzman_urun_blog', 'uzman_atolye_dil', 'uzman_son', 'uzman_urun_serit', 'uzman_imla', 'uzman_form', 'uzman_denetim', 'uzman_d2_metin', 'uzman_d2_icerik', 'uzman_d2_gorunum', 'uzman_d3_gorunum', 'uzman_atolye_olcum', 'uzman_d3_teknik', 'uzman_d3_adlar', 'uzman_d4_dugme', 'uzman_d4_sira', 'uzman_d4_kart_geri', 'uzman_d5_son', 'uzman_d6_sade', 'uzman_d6_temizlik', 'uzman_d6_isitici', 'uzman_d7_inceleme', 'uzman_d7_mobil', 'uzman_d8_ajans'):
     if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), _m + '.py')):
         __import__(_m).uygula(T, yaz, sys.argv[1:])
 

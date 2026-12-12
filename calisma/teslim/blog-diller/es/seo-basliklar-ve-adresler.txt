@@ -3,7 +3,7 @@ Nereye: WordPress sayfa adresi (kalıcı bağlantı) + Yoast SEO başlığı ve 
 
 00  Adres:     /es/blog/
     Dosya:     00-blog-ana-sayfa.html
-    Başlık:    Blog · Guía de toallas húmedas y Oshibori | HijyenLab
+    Başlık:    Blog · Guía de toallas húmedas y oshibori | HijyenLab
     Açıklama:  Toallas húmedas enrolladas, oshibori, servicio de toallas calientes, medidas, fragancias y pedidos con logotipo. Blog de HijyenLab.
 
 01  Adres:     /es/blog/que-es-una-toalla-humeda-en-rollo/
@@ -13,7 +13,7 @@ Nereye: WordPress sayfa adresi (kalıcı bağlantı) + Yoast SEO başlığı ve 
 
 02  Adres:     /es/blog/que-es-el-oshibori/
     Dosya:     02-que-es-el-oshibori.html
-    Başlık:    ¿Qué es el Oshibori? Guía de la toalla caliente | HijyenLab
+    Başlık:    ¿Qué es el oshibori? Guía de la toalla caliente | HijyenLab
     Açıklama:  Qué es el oshibori, en qué se diferencia de la toalla húmeda y cómo se calienta. Usos de la toalla caliente 100% algodón y para quién es ideal.
 
 03  Adres:     /es/blog/como-montar-servicio-toallas-calientes/

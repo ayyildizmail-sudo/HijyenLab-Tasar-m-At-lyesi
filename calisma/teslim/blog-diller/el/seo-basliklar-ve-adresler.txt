@@ -3,7 +3,7 @@ Nereye: WordPress sayfa adresi (kalıcı bağlantı) + Yoast SEO başlığı ve 
 
 00  Adres:     /el/blog/
     Dosya:     00-blog-ana-sayfa.html
-    Başlık:    Blog · Υγρές πετσέτες, Oshibori, ζεστή πετσέτα | HijyenLab
+    Başlık:    Blog · Υγρές πετσέτες, oshibori, ζεστή πετσέτα | HijyenLab
     Açıklama:  Τυλιγμένη υγρή πετσέτα, oshibori, ζεστή πετσέτα, διαστάσεις, αρώματα και παραγγελίες με λογότυπο: όσα θέλετε να μάθετε. Το blog της HijyenLab.
 
 01  Adres:     /el/blog/ti-einai-i-ygri-petseta-rolo/
@@ -13,7 +13,7 @@ Nereye: WordPress sayfa adresi (kalıcı bağlantı) + Yoast SEO başlığı ve 
 
 02  Adres:     /el/blog/ti-einai-to-oshibori/
     Dosya:     02-ti-einai-to-oshibori.html
-    Başlık:    Τι είναι το Oshibori; Οδηγός ζεστής πετσέτας | HijyenLab
+    Başlık:    Τι είναι το oshibori; Οδηγός ζεστής πετσέτας | HijyenLab
     Açıklama:  Τι είναι το oshibori, πώς διαφέρει από την υγρή πετσέτα και πώς ζεσταίνεται; Η χρήση της βαμβακερής ζεστής πετσέτας και για ποιους ταιριάζει.
 
 03  Adres:     /el/blog/servirisma-zestis-petsetas-se-estiatorio/

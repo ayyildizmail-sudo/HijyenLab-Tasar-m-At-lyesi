@@ -32,6 +32,11 @@ def ilk_gorsel(dosya):
     return m.group(1) if m else 'hijyenlab-paylasim-1200x630.jpg'
 
 
+def blog_karti(n, L, dosya):
+    k = f'paylasim-blog-{n}-{L}.jpg'
+    return k if os.path.isfile(f'{T}/paylasim/{k}') else ilk_gorsel(dosya)
+
+
 sayfalar = []  # her biri: grup, dil, tur, adres, slug, ebeveyn, baslik, seo_baslik, seo_aciklama, dosya
 
 # 1) Ürün sayfaları
@@ -64,7 +69,7 @@ for L in DILLER:
             assert len(yol) == 2, adres
             sayfalar.append(dict(grup='blog-' + n, dil=L, tur='yazi', adres=adres, slug=yol[1], ebeveyn='blog-00',
                                  baslik=h1(f'{T}/{rel}'), seo_baslik=m.group(4).strip(), seo_aciklama=m.group(5).strip(), dosya=rel,
-                                 paylasim=ilk_gorsel(f'{T}/{rel}')))  # 09.12.2026: yazının kendi ilk görseli
+                                 paylasim=blog_karti(n, L, f'{T}/{rel}')))  # 12.12.2026: 1200×630 blog kartı (paylasim_uret.py), yoksa ilk görsel
 
 # 3) Ana sayfalar (mevcut ana sayfanın içeriği değiştirilir; el/bg/it yoksa çevirisi oluşturulur)
 t = open(T + '/hijyenlab-seo-basliklar.txt', encoding='utf-8').read()

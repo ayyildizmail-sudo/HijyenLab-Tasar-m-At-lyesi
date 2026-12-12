@@ -3,7 +3,7 @@ Nereye: WordPress sayfa adresi (kalıcı bağlantı) + Yoast SEO başlığı ve 
 
 00  Adres:     /it/blog/
     Dosya:     00-blog-ana-sayfa.html
-    Başlık:    Blog · Salviette, Oshibori e salviette calde | HijyenLab
+    Başlık:    Blog · Salviette, oshibori e salviette calde | HijyenLab
     Açıklama:  Risposte su salviette rinfrescanti arrotolate, oshibori, servizio di salviette calde, misure, profumazioni e ordini personalizzati. Il blog di HijyenLab.
 
 01  Adres:     /it/blog/cos-e-la-salvietta-rinfrescante-in-rotolo/
@@ -13,8 +13,8 @@ Nereye: WordPress sayfa adresi (kalıcı bağlantı) + Yoast SEO başlığı ve 
 
 02  Adres:     /it/blog/cos-e-l-oshibori/
     Dosya:     02-cos-e-l-oshibori.html
-    Başlık:    Cos’è l’Oshibori? La salvietta calda in cotone | HijyenLab
-    Açıklama:  Cos’è l’Oshibori, in cosa differisce da una salvietta rinfrescante e come si scalda? Come si usa la salvietta calda in 100% cotone e a chi è adatta.
+    Başlık:    Cos’è l’oshibori? La salvietta calda in cotone | HijyenLab
+    Açıklama:  Cos’è l’oshibori, in cosa differisce da una salvietta rinfrescante e come si scalda? Come si usa la salvietta calda in 100% cotone e a chi è adatta.
 
 03  Adres:     /it/blog/come-organizzare-il-servizio-di-salviette-calde/
     Dosya:     03-come-organizzare-il-servizio-di-salviette-calde.html

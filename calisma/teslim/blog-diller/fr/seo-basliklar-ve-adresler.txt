@@ -3,7 +3,7 @@ Nereye: WordPress sayfa adresi (kalıcı bağlantı) + Yoast SEO başlığı ve 
 
 00  Adres:     /fr/blog/
     Dosya:     00-blog-ana-sayfa.html
-    Başlık:    Blog · Guide des serviettes humides et Oshibori | HijyenLab
+    Başlık:    Blog · Guide des serviettes humides et oshibori | HijyenLab
     Açıklama:  Serviettes humides roulées, oshibori, serviettes chaudes, formats, parfums et commande personnalisée : vos questions. Le blog HijyenLab.
 
 01  Adres:     /fr/blog/serviette-humide-en-rouleau-definition/
@@ -14,7 +14,7 @@ Nereye: WordPress sayfa adresi (kalıcı bağlantı) + Yoast SEO başlığı ve 
 02  Adres:     /fr/blog/oshibori-definition/
     Dosya:     02-oshibori-definition.html
     Başlık:    Oshibori : la serviette chaude en coton | HijyenLab
-    Açıklama:  Qu’est-ce que l’Oshibori, quelle différence avec une serviette humide, comment le chauffer ? Usage de la serviette chaude 100 % coton et pour qui.
+    Açıklama:  Qu’est-ce que l’oshibori, quelle différence avec une serviette humide, comment le chauffer ? Usage de la serviette chaude 100 % coton et pour qui.
 
 03  Adres:     /fr/blog/service-serviettes-chaudes-restaurant/
     Dosya:     03-service-serviettes-chaudes-restaurant.html

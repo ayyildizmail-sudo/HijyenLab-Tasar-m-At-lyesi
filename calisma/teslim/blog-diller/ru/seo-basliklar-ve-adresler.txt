@@ -3,7 +3,7 @@ Nereye: WordPress sayfa adresi (kalıcı bağlantı) + Yoast SEO başlığı ve 
 
 00  Adres:     /ru/blog/
     Dosya:     00-blog-ana-sayfa.html
-    Başlık:    Блог · Гид по влажным полотенцам и Oshibori | HijyenLab
+    Başlık:    Блог · Гид по влажным полотенцам и oshibori | HijyenLab
     Açıklama:  Свёрнутые влажные полотенца, oshibori, подача горячих полотенец, размеры, ароматы и заказ с логотипом — ответы на частые вопросы. Блог HijyenLab.
 
 01  Adres:     /ru/blog/chto-takoe-rulonnoe-vlazhnoe-polotence/
@@ -14,7 +14,7 @@ Nereye: WordPress sayfa adresi (kalıcı bağlantı) + Yoast SEO başlığı ve 
 02  Adres:     /ru/blog/chto-takoe-oshibori/
     Dosya:     02-chto-takoe-oshibori.html
     Başlık:    Что такое осибори? Гид по горячим полотенцам | HijyenLab
-    Açıklama:  Что такое осибори (Oshibori), чем оно отличается от влажного полотенца и как его нагреть? Горячее полотенце из 100% хлопка: подача и применение.
+    Açıklama:  Что такое oshibori (oshibori), чем оно отличается от влажного полотенца и как его нагреть? Горячее полотенце из 100% хлопка: подача и применение.
 
 03  Adres:     /ru/blog/kak-organizovat-podachu-goryachih-polotenec/
     Dosya:     03-kak-organizovat-podachu-goryachih-polotenec.html

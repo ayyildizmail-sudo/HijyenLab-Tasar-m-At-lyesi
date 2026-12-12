@@ -3,7 +3,7 @@ Nereye: WordPress sayfa adresi (kalıcı bağlantı) + Yoast SEO başlığı ve 
 
 00  Adres:     /ro/blog/
     Dosya:     00-blog-ana-sayfa.html
-    Başlık:    Blog · Șervețele umede, Oshibori, prosoape calde | HijyenLab
+    Başlık:    Blog · Șervețele umede, oshibori, prosoape calde | HijyenLab
     Açıklama:  Șervețele umede rulate, oshibori, servirea prosoapelor calde, dimensiuni, parfumuri și comenzi cu logo: tot ce trebuie să știți. Blogul HijyenLab.
 
 01  Adres:     /ro/blog/ce-este-servetelul-umed-rulou/
@@ -13,7 +13,7 @@ Nereye: WordPress sayfa adresi (kalıcı bağlantı) + Yoast SEO başlığı ve 
 
 02  Adres:     /ro/blog/ce-este-oshibori/
     Dosya:     02-ce-este-oshibori.html
-    Başlık:    Ce este Oshibori? Ghidul prosopului cald | HijyenLab
+    Başlık:    Ce este oshibori? Ghidul prosopului cald | HijyenLab
     Açıklama:  Ce este oshibori, prin ce diferă de șervețelul umed și cum se încălzește? Folosirea prosopului cald din bumbac 100% și pentru cine este potrivit.
 
 03  Adres:     /ro/blog/servire-servetele-calde-restaurant/

@@ -17,7 +17,7 @@ DE  Adres:     /de/oshibori-tuecher/
     Açıklama:  Oshibori aus 100 % Baumwolle mit Logo, einzeln verpackt, für Hotels und Restaurants. Heiß aus dem Wärmer oder kalt aus dem Kühlschrank. Gratis Muster.
 
 FR  Adres:     /fr/serviettes-oshibori/
-    Başlık:    Serviettes Oshibori personnalisées · 100 % coton | HijyenLab
+    Başlık:    Serviettes oshibori personnalisées · 100 % coton | HijyenLab
     Açıklama:  Oshibori 100 % coton avec votre logo, emballés un par un, pour hôtels et restaurants. Chauds au réchauffeur, froids au frigo. Échantillons gratuits.
 
 ES  Adres:     /es/oshibori/
@@ -26,7 +26,7 @@ ES  Adres:     /es/oshibori/
 
 RU  Adres:     /ru/oshibori/
     Başlık:    Осибори с логотипом: горячие полотенца из 100% хлопка
-    Açıklama:  Осибори (Oshibori) из 100% хлопка с Вашим логотипом, в индивидуальной упаковке, для отелей и ресторанов. Горячая и холодная подача. Бесплатные образцы.
+    Açıklama:  Oshibori (oshibori) из 100% хлопка с Вашим логотипом, в индивидуальной упаковке, для отелей и ресторанов. Горячая и холодная подача. Бесплатные образцы.
 
 RO  Adres:     /ro/oshibori/
     Başlık:    Oshibori cu logo · Prosop cald din bumbac 100% | HijyenLab
@@ -53,7 +53,7 @@ ISLAK HAVLU ISITICISI
 ======================================================================
 TR  Adres:     /islak-havlu-isiticisi/
     Başlık:    Islak Havlu Isıtıcısı BM41 · Sıcak Havlu Makinesi
-    Açıklama:  Paketli ıslak havlu ve Oshiboriyi termostatla yaklaşık 70–80°C'de sıcak tutan BM41 ısıtıcı. 60–70 paket kapasite, iki paslanmaz sepet, UV lamba.
+    Açıklama:  Paketli ıslak havlu ve oshiboriyi termostatla yaklaşık 70–80°C'de sıcak tutan BM41 ısıtıcı. 60–70 paket kapasite, iki paslanmaz sepet, UV lamba.
 
 EN  Adres:     /en/towel-warmer/
     Başlık:    Hot Towel Warmer BM41 · Wet Towel Heater | HijyenLab

@@ -3,7 +3,7 @@ Nereye: WordPress sayfa adresi (kalıcı bağlantı) + Yoast SEO başlığı ve 
 
 00  Adres:     /bg/blog/
     Dosya:     00-blog-ana-sayfa.html
-    Başlık:    Блог · Мокри кърпи, Oshibori и топли кърпи | HijyenLab
+    Başlık:    Блог · Мокри кърпи, oshibori и топли кърпи | HijyenLab
     Açıklama:  Всичко за навитите мокри кърпи, oshibori, сервирането на топли кърпи, размерите, ароматите и поръчките с лого. Блогът на HijyenLab.
 
 01  Adres:     /bg/blog/kakvo-e-navita-mokra-karpa/
@@ -13,7 +13,7 @@ Nereye: WordPress sayfa adresi (kalıcı bağlantı) + Yoast SEO başlığı ve 
 
 02  Adres:     /bg/blog/kakvo-e-oshibori/
     Dosya:     02-kakvo-e-oshibori.html
-    Başlık:    Какво е Oshibori? Топла кърпа от памук | HijyenLab
+    Başlık:    Какво е oshibori? Топла кърпа от памук | HijyenLab
     Açıklama:  Какво е oshibori, с какво се различава от мократа кърпа и как се затопля? Употреба на топлата кърпа от 100% памук и за кого е подходяща.
 
 03  Adres:     /bg/blog/servirane-na-topli-karpi-v-restorant/
