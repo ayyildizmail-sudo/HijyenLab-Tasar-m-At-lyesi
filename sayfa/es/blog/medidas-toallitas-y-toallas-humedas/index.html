@@ -68,7 +68,7 @@ html,body{margin:0;padding:0;background:var(--zemin);overflow-x:hidden}body{font
   <div class="ust"><span>Guía</span>Tiempo de lectura: 4 minutos · <span class="hl-yazar">Equipo de producción de HijyenLab</span> · <time datetime="2026-12-06">6 de diciembre de 2026</time></div>
   <h1>Guía de medidas de toallitas y toallas húmedas</h1>
   <p class="giris">Al pedir un presupuesto, la primera duda suele ser: «¿Qué medida?». Y es que una toalla húmeda tiene dos medidas distintas: la del paquete que tiene en la mano y la de la toalla abierta que sale de él. No confundirlas es el primer paso para recibir el presupuesto correcto.</p>
-  <figure class="kapak c"><img src="https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/blog-gorsel/es-paquete-toalla-humeda-enrollada-tamano-real.webp" alt="" width="745" height="420" fetchpriority="high" decoding="async"></figure>
+  <figure class="kapak c"><img src="https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/blog-gorsel/es-toalla-humeda-enrollada-con-logo-blanco-y-color.webp" alt="" width="924" height="241" fetchpriority="high" decoding="async"></figure>
   <h2>¿Por qué la medida del paquete y la de la toalla abierta son distintas?</h2>
   <p>La toalla húmeda se envasa enrollada o plegada. Por eso el paquete es pequeño y la toalla que sale al abrirlo es mucho más grande. Por ejemplo, en la toalla húmeda enrollada, de un paquete de 17 cm sale una toalla de 25×30 cm.</p>
   <p>Esta diferencia importa al comparar presupuestos. Si un proveedor indica la medida del paquete y otro la de la toalla abierta, dos productos pueden parecer iguales sin serlo. Por eso le recomendamos preguntar por separado la medida interior (abierta) y la medida exterior del paquete. Las medidas de nuestras páginas de producto son las de la toalla abierta.</p>
@@ -152,6 +152,7 @@ function g(){window.dataLayer.push(arguments);}
 function gonder(ad,el){var b=el&&el.closest?el.closest('section'):null;var bo=b?(b.id||(b.className||'').split(' ')[0]):'',dl=document.documentElement.lang||'',mt=((el&&el.textContent)||'').trim().slice(0,60);g('event',ad,{bolum:bo,dil:dl,metin:mt});window.dataLayer.push({event:ad,hl_bolum:b?(b.id||(b.className||'').split(' ')[0]):'',hl_dil:document.documentElement.lang||'',hl_metin:((el&&el.textContent)||'').trim().slice(0,60)});}
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a,button');if(!a)return;var h=a.getAttribute('href')||'',t=decodeURIComponent(h).toLowerCase();
 if(a.closest('.hl-dil')){gonder('hl_dil_secimi',a);return;}
+if(a.hasAttribute('data-hl-numune')||a.hasAttribute('data-numune')){gonder('hl_numune',a);return;}
 if(h.indexOf('wa.me/')>-1){gonder(t.indexOf('numune')>-1||t.indexOf('sample')>-1||a.closest('#ucretsiz-numune')?'hl_numune':a.closest('.hl-kurumsal')?'hl_yazili_teklif':(a.closest('.hl-tkr,.hl-tekrar')||t.indexOf('tekrar')>-1)?'hl_tekrar_siparis':'hl_whatsapp',a);return;}
 if(h.indexOf('#ucretsiz-numune')>-1){gonder('hl_numune',a);return;}if(h.indexOf('mailto:')===0){gonder('hl_eposta',a);return;}
 if(h.indexOf('tel:')===0){gonder('hl_telefon',a);return;}

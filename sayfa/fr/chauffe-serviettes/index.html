@@ -114,6 +114,7 @@ function g(){window.dataLayer.push(arguments);}
 function gonder(ad,el){var b=el&&el.closest?el.closest('section'):null;var bo=b?(b.id||(b.className||'').split(' ')[0]):'',dl=document.documentElement.lang||'',mt=((el&&el.textContent)||'').trim().slice(0,60);g('event',ad,{bolum:bo,dil:dl,metin:mt});window.dataLayer.push({event:ad,hl_bolum:b?(b.id||(b.className||'').split(' ')[0]):'',hl_dil:document.documentElement.lang||'',hl_metin:((el&&el.textContent)||'').trim().slice(0,60)});}
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a,button');if(!a)return;var h=a.getAttribute('href')||'',t=decodeURIComponent(h).toLowerCase();
 if(a.closest('.hl-dil')){gonder('hl_dil_secimi',a);return;}
+if(a.hasAttribute('data-hl-numune')||a.hasAttribute('data-numune')){gonder('hl_numune',a);return;}
 if(h.indexOf('wa.me/')>-1){gonder(t.indexOf('numune')>-1||t.indexOf('sample')>-1||a.closest('#ucretsiz-numune')?'hl_numune':a.closest('.hl-kurumsal')?'hl_yazili_teklif':(a.closest('.hl-tkr,.hl-tekrar')||t.indexOf('tekrar')>-1)?'hl_tekrar_siparis':'hl_whatsapp',a);return;}
 if(h.indexOf('#ucretsiz-numune')>-1){gonder('hl_numune',a);return;}if(h.indexOf('mailto:')===0){gonder('hl_eposta',a);return;}
 if(h.indexOf('tel:')===0){gonder('hl_telefon',a);return;}

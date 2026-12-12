@@ -68,7 +68,7 @@ html,body{margin:0;padding:0;background:var(--zemin);overflow-x:hidden}body{font
   <div class="ust"><span>Ghid</span>Timp de citire: 4 minute · <span class="hl-yazar">Echipa de producție HijyenLab</span> · <time datetime="2026-12-06">6 decembrie 2026</time></div>
   <h1>Ghidul dimensiunilor pentru șervețele umede</h1>
   <p class="giris">Când cereți o ofertă, prima întrebare la care vă blocați este adesea „Ce dimensiune?”. Asta pentru că un șervețel umed are două dimensiuni distincte: cea a pachetului pe care îl țineți în mână și cea a șervețelului desfăcut, care iese din pachet. Să nu le confundați este primul pas spre oferta corectă.</p>
-  <figure class="kapak c"><img src="https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/blog-gorsel/ro-pachet-servetel-umed-rulat-marime-reala.webp" alt="" width="745" height="420" fetchpriority="high" decoding="async"></figure>
+  <figure class="kapak c"><img src="https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/blog-gorsel/ro-servetel-umed-rulat-cu-logo-alb-si-colorat.webp" alt="" width="924" height="241" fetchpriority="high" decoding="async"></figure>
   <h2>De ce diferă dimensiunea pachetului de cea a șervețelului desfăcut?</h2>
   <p>Șervețelul umed se ambalează rulat sau pliat. De aceea pachetul este mic, iar șervețelul care iese la deschidere este mult mai mare. De exemplu, la șervețelul umed rulat, dintr-un pachet de 17 cm iese un șervețel de 25×30 cm.</p>
   <p>Această distincție este importantă când comparați oferte. Dacă o firmă indică dimensiunea pachetului, iar alta pe cea a șervețelului desfăcut, cele două produse pot părea identice, deși nu sunt. De aceea vă recomandăm să cereți separat atât dimensiunea interioară (desfăcut), cât și dimensiunea exterioară a pachetului. Dimensiunile de pe paginile noastre de produs se referă la șervețelul desfăcut.</p>
@@ -152,6 +152,7 @@ function g(){window.dataLayer.push(arguments);}
 function gonder(ad,el){var b=el&&el.closest?el.closest('section'):null;var bo=b?(b.id||(b.className||'').split(' ')[0]):'',dl=document.documentElement.lang||'',mt=((el&&el.textContent)||'').trim().slice(0,60);g('event',ad,{bolum:bo,dil:dl,metin:mt});window.dataLayer.push({event:ad,hl_bolum:b?(b.id||(b.className||'').split(' ')[0]):'',hl_dil:document.documentElement.lang||'',hl_metin:((el&&el.textContent)||'').trim().slice(0,60)});}
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a,button');if(!a)return;var h=a.getAttribute('href')||'',t=decodeURIComponent(h).toLowerCase();
 if(a.closest('.hl-dil')){gonder('hl_dil_secimi',a);return;}
+if(a.hasAttribute('data-hl-numune')||a.hasAttribute('data-numune')){gonder('hl_numune',a);return;}
 if(h.indexOf('wa.me/')>-1){gonder(t.indexOf('numune')>-1||t.indexOf('sample')>-1||a.closest('#ucretsiz-numune')?'hl_numune':a.closest('.hl-kurumsal')?'hl_yazili_teklif':(a.closest('.hl-tkr,.hl-tekrar')||t.indexOf('tekrar')>-1)?'hl_tekrar_siparis':'hl_whatsapp',a);return;}
 if(h.indexOf('#ucretsiz-numune')>-1){gonder('hl_numune',a);return;}if(h.indexOf('mailto:')===0){gonder('hl_eposta',a);return;}
 if(h.indexOf('tel:')===0){gonder('hl_telefon',a);return;}
