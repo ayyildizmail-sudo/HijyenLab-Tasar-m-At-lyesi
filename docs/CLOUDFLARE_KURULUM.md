@@ -124,7 +124,7 @@ Gönderimle kendiliğinden yayın olmaz.
 
 ### Yeni göç varsa önce yedek (ör. `0009_lead_quote_code`)
 
-İş akışı göçü yayından hemen önce uzak D1'e uygular ve geri almaz. `drizzle/` altında yeni bir `.sql` dosyası geldiyse (en son `0009_lead_quote_code.sql`: talebe teklif kodu ve ön teklif tutarı sütunları ile kod indeksi) yayını başlatmadan **önce** canlı veritabanının yedeğini alın:
+İş akışı göçü yayından hemen önce `scripts/d1-guvenli-goc.mjs` ile uygular: önce Time Travel geri dönüş noktası alır, alamazsa göçü uygulamaz ve yayını durdurur (ayrıntı: `docs/YEDEK_VE_GOC.md`). Göçü kendisi geri almaz. `drizzle/` altında yeni bir `.sql` dosyası geldiyse (en son `0009_lead_quote_code.sql`: talebe teklif kodu ve ön teklif tutarı sütunları ile kod indeksi) yayını başlatmadan **önce** canlı veritabanının yedeğini alın:
 
 ```sh
 npx wrangler d1 export hijyenlab-atolye --remote --output yedek-$(date +%Y%m%d-%H%M).sql
