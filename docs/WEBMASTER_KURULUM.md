@@ -1,13 +1,13 @@
 Merhaba,
 
-hijyenlab.com hostingimize (cPanel) bir web uygulaması kurmamız gerekiyor. Uygulamanın dosyaları, mail ekine sığması için 4 parça ZIP olarak ekte:
-  HijyenLab_Satis_Asistani_Kurulum_Parca1_4.zip  -> uygulamanın tüm kodu + çalışması için gereken dosyalar (incelemek için yalnız bu yeterli; testler bu parçayla tek başına geçer)
-  HijyenLab_Satis_Asistani_Kurulum_Parca2_4.zip … Parca4_4.zip  -> tanıtım görselleri, İngilizce PDF'ler ve tanıtım videosu
-  (Sitede/sosyal medyada yayınlanacak video: tanitim/video/HijyenLab_tanitim.mp4, dikey 1080x1920, 40 sn; kapak görseli: tanitim/video/HijyenLab_tanitim_kapak.jpg. Sitede daha önceki bir tanıtım videosu varsa bununla değiştirin.)
-Dördünü de aynı klasöre açın; hepsi aynı hijyenlab-satis-asistani/ klasörünün içine yerleşir, birbirinin üzerine yazmaz.
-(Not: Gmail .js uzantılı dosya içeren ZIP'leri engellediği için tanitim/ klasöründeki 4 yardımcı betik pdf_olustur.js.txt, referans_pdf.js.txt, sektor_pdf.js.txt ve araclar/video_animasyon.js.txt adıyla konuldu. Bunlar yalnız katalog PDF'lerini ve tanıtım videosunu yeniden üretmek içindir; satış asistanı bunları kullanmaz, kurulumda bir şey yapmanız gerekmez.) Aşağıda uygulamanın ne olduğunu, sizden neler istediğimizi ve sorabileceğiniz soruların cevaplarını yazdım.
+KISA YOL: Önce BENI_OKU.txt dosyasına bakın; 6 adım ve tek komut (kur.sh) ile kurulum yaklaşık 15 dakika.
+Bu dosya ayrıntılar, elle kurulum ve sık sorulan sorular içindir.
 
-Ayrıca hijyenlab.com sitesi için ayrı bir düzeltme listesi var: 1. parçadaki SITE_DUZELTMELERI.md dosyası (bozuk "[fpd]" logo aracı, metin düzeltmeleri, katalog indirme düğmesi). Kurulumdan bağımsızdır; uygun olduğunuzda yapabilirsiniz.
+hijyenlab.com hostingimize (cPanel) bir web uygulaması kurmamız gerekiyor. Her şey tek ZIP'te (HijyenLab_Webmaster.zip); açınca hijyenlab-satis-asistani/ klasörü oluşur.
+(Sitede/sosyal medyada yayınlanacak video: tanitim/video/HijyenLab_tanitim.mp4, dikey 1080x1920, 40 sn; kapak görseli: tanitim/video/HijyenLab_tanitim_kapak.jpg. Sitede daha önceki bir tanıtım videosu varsa bununla değiştirin.)
+(Not: tanitim/ klasöründeki .js.txt dosyaları yalnız katalog PDF'lerini ve videoyu yeniden üretmek içindir; Gmail .js içeren ZIP'leri engellediği için uzantıları böyle. Kurulumda bir şey yapmanız gerekmez.)
+
+Ayrıca hijyenlab.com sitesi için ayrı bir düzeltme listesi var: SITE_DUZELTMELERI.md (bozuk "[fpd]" logo aracı, metin düzeltmeleri, katalog indirme düğmesi). Kurulumdan bağımsızdır; uygun olduğunuzda yapabilirsiniz.
 
 == 1) UYGULAMA NEDİR? ==
 
@@ -32,6 +32,8 @@ Klasör yapısı (ZIP açılınca):
     tanitim/          -> uygulamanın kullandığı paket görselleri ve PDF'ler (satis-asistani ile AYNI klasörde, yan yana durmalı)
 
 == 3) SİZDEN İSTEDİKLERİMİZ ==
+
+(Terminal varsa 4., 5. ve 8. adımları "bash ~/hijyenlab-satis-asistani/kur.sh" tek komutla yapar; aşağıdakiler elle kurulum içindir.)
 
 1. Alt alan adı: panel.hijyenlab.com oluşturun ve AutoSSL ile HTTPS sertifikası verin (HTTP -> HTTPS yönlendirmesi açık olsun).
 
@@ -71,7 +73,8 @@ Klasör yapısı (ZIP açılınca):
 
 6. DMARC kaydı (DNS / Zone Editor): SPF ve DKIM zaten var, DMARC eksik. Şu TXT kaydını ekleyin:
      Ad: _dmarc.hijyenlab.com
-     Değer: v=DMARC1; p=none; rua=mailto:info@hijyenlab.com
+     Değer: v=DMARC1; p=none
+     (rua= eklemeyin: raporlar uygulamanın okuduğu info@ kutusuna düşmesin.)
 
 7. Dışa bağlantılar (sunucudan çıkışa açık olmalı):
      - mail.hijyenlab.com : 993 (IMAP SSL) ve 465 (SMTP SSL) - aynı sunucu

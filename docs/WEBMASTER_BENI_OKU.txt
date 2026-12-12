@@ -1,0 +1,44 @@
+HİJYENLAB SATIŞ ASİSTANI — KISA KURULUM (yaklaşık 15 dakika)
+=============================================================
+
+Küçük bir Python (Flask) paneli: info@hijyenlab.com'a gelen mailleri okuyup taslak hazırlar.
+Hiçbir mail onaysız gitmez; şu an "deneme modu"nda kurulur, hiç mail göndermez.
+Veritabanı (SQLite), Node, PHP, root GEREKMEZ.
+
+1) Alt alan adı
+   cPanel > Domains: panel.hijyenlab.com oluşturun. SSL/TLS Status > Run AutoSSL.
+
+2) Dosyalar
+   cPanel > File Manager: bu ZIP'i EV DİZİNİNE yükleyip (public_html'e DEĞİL) "Extract" yapın.
+   hijyenlab-satis-asistani/ klasörü oluşur.
+
+3) Setup Python App > Create Application
+   Python version ............ 3.11 (ya da en yenisi; en az 3.10)
+   Application root .......... hijyenlab-satis-asistani/satis-asistani
+   Application URL ........... panel.hijyenlab.com
+   Application startup file .. passenger_wsgi.py
+   Application Entry point ... application
+   > Create
+
+4) cPanel > Terminal'de TEK KOMUT:
+
+   bash ~/hijyenlab-satis-asistani/kur.sh
+
+   Paketleri kurar, .env'yi hazırlar (şifreler boş kalır), testleri çalıştırır,
+   saatlik cron'u ekler, uygulamayı yeniden başlatır. 2-3 dakika sürer.
+   (Terminal yoksa: KURULUM.md'deki elle kurulum adımları.)
+
+5) cPanel > Zone Editor > hijyenlab.com > + Add Record
+   Tür: TXT   Ad: _dmarc.hijyenlab.com   Değer: v=DMARC1; p=none
+
+6) Bitince hijyenlab-satis-asistani/KURULUM_RAPORU.txt dosyasını info@hijyenlab.com'a gönderin.
+
+Bu kadar. Şifreleri (mail şifresi, Claude API anahtarı, panel şifresi) Hakan Bey kendisi girecek;
+size ve bize iletilmiyor.
+
+Ayrıca (kurulumdan bağımsız, uygun olduğunuzda):
+- SITE_DUZELTMELERI.md: hijyenlab.com için düzeltme listesi.
+- tanitim/HijyenLab_Katalog.pdf ve tanitim/sektor/*.pdf: sitedeki "Kataloğu indir" düğmesi için.
+- tanitim/video/HijyenLab_tanitim.mp4 (+ _kapak.jpg): siteye konacak tanıtım videosu.
+
+Ayrıntı ve sık sorulan sorular: KURULUM.md
