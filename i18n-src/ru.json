@@ -1731,5 +1731,16 @@
  "Tek renkli çizimin ince çizgilerindeki gri tonlar aynı mürekkebin kenar tonlarıdır; yaklaşık klişe hesabı, baskı ayrımı garantisi değildir.": "Серые оттенки в тонких линиях одноцветного рисунка — это краевые оттенки той же краски; это приблизительный расчёт клише, а не гарантированное цветоделение.",
  "Yazıların tamamı görünüyor mu? Eksik varsa net dosyayı WhatsApp’tan gönderin.": "Весь текст виден? Если чего-то не хватает, отправьте чёткий файл в WhatsApp.",
  "Net dosyayı WhatsApp’tan gönder": "Отправить чёткий файл в WhatsApp",
- "Fotoğraftaki kâğıt rengi beyaz ambalaj olarak alındı. İsterseniz rengini değiştirebilirsiniz.": "Цвет бумаги на фото принят как белая упаковка. При желании вы можете изменить цвет."
+ "Fotoğraftaki kâğıt rengi beyaz ambalaj olarak alındı. İsterseniz rengini değiştirebilirsiniz.": "Цвет бумаги на фото принят как белая упаковка. При желании вы можете изменить цвет.",
+ "Görsel işleniyor… adım {#}/{#}": "Обработка изображения… шаг {#}/{#}",
+ "Fotoğraf işleniyor… adım {#}/{#}": "Обработка фотографии… шаг {#}/{#}",
+ "Görsel hazırlanıyor.": "Подготовка изображения.",
+ "Kenarlar ve zemin inceleniyor.": "Проверка краёв и фона.",
+ "Logo ve zemin ayrılıyor.": "Отделение логотипа от фона.",
+ "Baskı renkleri sayılıyor.": "Подсчёт цветов печати.",
+ "Logo ve yazı aranıyor.": "Поиск логотипа и текста.",
+ "Baskı yüzeyi aranıyor.": "Поиск поверхности с печатью.",
+ "Baskı düzleştiriliyor.": "Выравнивание печати.",
+ "Yazılar okunuyor ve temizleniyor.": "Распознавание и очистка текста.",
+ "Sonuç ambalaja yerleştiriliyor.": "Размещение результата на упаковке."
 }

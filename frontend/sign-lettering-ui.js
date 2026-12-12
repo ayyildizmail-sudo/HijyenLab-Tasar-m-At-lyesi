@@ -72,7 +72,9 @@ async function attempt(){
  try{
   fontsReady=fontsReady||root.SignLettering.loadFonts().catch(()=>false);
   if(!await fontsReady){states.set(file,'failed');return;}
-  const image=await decode(file);
+  // F13-1: şerit "adım 1" olarak boyansın diye ağır şablon okumasından önce bir kare bırakılır
+  busy.step?.('photo',1,busy.PHOTO_STEPS,'Logo ve yazı aranıyor.');if(busy.yield)await busy.yield();
+  const image=await decode(root.HijyenLabOriginalSource?.(file)||file);
   const still=()=>sameAs(file)&&(failed?placementFailed():photoTakenAsLogo(currentFile()));
   if(!still()){states.set(file,'failed');return;}
   const result=root.SignLettering.fromImage(image,{createCanvas:makeCanvas});
@@ -98,7 +100,7 @@ async function fallback(file){
   if(d?.result){if(await place(file,d.result)){states.set(file,'placed');return true;}return false;}
   const kit=await root.HijyenLabProductPhotoUI?.recognizer?.();if(!kit||!still())return false;
   showBusy(true);shown=true;
-  const image=await decode(file);
+  const image=await decode(root.HijyenLabOriginalSource?.(file)||file);
   const read=async(img,box)=>{const r=kit.TR.recTensor(img,box),out=await kit.recognize(r.tensor,r.width);const ch=kit.TR.ctcDecode(out.probs,out.T,out.C,out.keys);if(!ch.length)return null;return {text:ch.map(c=>c.ch).join(''),conf:ch.reduce((a,c)=>a+c.p,0)/ch.length};};
   const r=await root.SignLettering.fromImageAsync(image,{createCanvas:makeCanvas,read});if(typeof image.close==='function')image.close();
   if(r.ok&&r.reader==='ocr'&&r.otherRows===0&&(!d?.misread||looksLikeScene(r))&&still()&&await place(file,r)){states.set(file,'placed');return true;}

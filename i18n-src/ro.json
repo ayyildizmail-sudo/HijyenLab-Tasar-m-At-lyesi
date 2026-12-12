@@ -1731,5 +1731,16 @@
  "Tek renkli çizimin ince çizgilerindeki gri tonlar aynı mürekkebin kenar tonlarıdır; yaklaşık klişe hesabı, baskı ayrımı garantisi değildir.": "Tonurile de gri din liniile subțiri ale unui desen monocrom sunt nuanțe de margine ale aceleiași cerneluri; este o estimare aproximativă a clișeelor, nu o separare garantată a culorilor.",
  "Yazıların tamamı görünüyor mu? Eksik varsa net dosyayı WhatsApp’tan gönderin.": "Se vede tot textul? Dacă lipsește ceva, trimiteți fișierul clar pe WhatsApp.",
  "Net dosyayı WhatsApp’tan gönder": "Trimiteți fișierul clar pe WhatsApp",
- "Fotoğraftaki kâğıt rengi beyaz ambalaj olarak alındı. İsterseniz rengini değiştirebilirsiniz.": "Culoarea hârtiei din fotografie a fost considerată ambalaj alb. Puteți schimba culoarea dacă doriți."
+ "Fotoğraftaki kâğıt rengi beyaz ambalaj olarak alındı. İsterseniz rengini değiştirebilirsiniz.": "Culoarea hârtiei din fotografie a fost considerată ambalaj alb. Puteți schimba culoarea dacă doriți.",
+ "Görsel işleniyor… adım {#}/{#}": "Se procesează imaginea… pasul {#}/{#}",
+ "Fotoğraf işleniyor… adım {#}/{#}": "Se procesează fotografia… pasul {#}/{#}",
+ "Görsel hazırlanıyor.": "Se pregătește imaginea.",
+ "Kenarlar ve zemin inceleniyor.": "Se verifică marginile și fundalul.",
+ "Logo ve zemin ayrılıyor.": "Se separă logoul de fundal.",
+ "Baskı renkleri sayılıyor.": "Se numără culorile de tipar.",
+ "Logo ve yazı aranıyor.": "Se caută logoul și textul.",
+ "Baskı yüzeyi aranıyor.": "Se caută suprafața imprimată.",
+ "Baskı düzleştiriliyor.": "Se îndreaptă imprimarea.",
+ "Yazılar okunuyor ve temizleniyor.": "Se citește și se curăță textul.",
+ "Sonuç ambalaja yerleştiriliyor.": "Se plasează rezultatul pe ambalaj."
 }

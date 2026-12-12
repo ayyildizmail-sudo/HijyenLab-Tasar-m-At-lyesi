@@ -1731,5 +1731,16 @@
  "Tek renkli çizimin ince çizgilerindeki gri tonlar aynı mürekkebin kenar tonlarıdır; yaklaşık klişe hesabı, baskı ayrımı garantisi değildir.": "Les tons gris des traits fins d’un dessin monochrome sont des nuances de bord de la même encre ; il s’agit d’une estimation approximative des clichés, pas d’une séparation des couleurs garantie.",
  "Yazıların tamamı görünüyor mu? Eksik varsa net dosyayı WhatsApp’tan gönderin.": "Tout le texte est-il visible ? S’il manque quelque chose, envoyez le fichier net par WhatsApp.",
  "Net dosyayı WhatsApp’tan gönder": "Envoyer le fichier net par WhatsApp",
- "Fotoğraftaki kâğıt rengi beyaz ambalaj olarak alındı. İsterseniz rengini değiştirebilirsiniz.": "La couleur du papier sur la photo a été prise comme emballage blanc. Vous pouvez changer la couleur si vous le souhaitez."
+ "Fotoğraftaki kâğıt rengi beyaz ambalaj olarak alındı. İsterseniz rengini değiştirebilirsiniz.": "La couleur du papier sur la photo a été prise comme emballage blanc. Vous pouvez changer la couleur si vous le souhaitez.",
+ "Görsel işleniyor… adım {#}/{#}": "Traitement de l’image… étape {#}/{#}",
+ "Fotoğraf işleniyor… adım {#}/{#}": "Traitement de la photo… étape {#}/{#}",
+ "Görsel hazırlanıyor.": "Préparation de l’image.",
+ "Kenarlar ve zemin inceleniyor.": "Analyse des bords et du fond.",
+ "Logo ve zemin ayrılıyor.": "Séparation du logo et du fond.",
+ "Baskı renkleri sayılıyor.": "Comptage des couleurs d’impression.",
+ "Logo ve yazı aranıyor.": "Recherche du logo et du texte.",
+ "Baskı yüzeyi aranıyor.": "Recherche de la surface imprimée.",
+ "Baskı düzleştiriliyor.": "Redressement de l’impression.",
+ "Yazılar okunuyor ve temizleniyor.": "Lecture et nettoyage du texte.",
+ "Sonuç ambalaja yerleştiriliyor.": "Placement du résultat sur l’emballage."
 }

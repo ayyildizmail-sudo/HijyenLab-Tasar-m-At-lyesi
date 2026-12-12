@@ -1731,5 +1731,16 @@
  "Tek renkli çizimin ince çizgilerindeki gri tonlar aynı mürekkebin kenar tonlarıdır; yaklaşık klişe hesabı, baskı ayrımı garantisi değildir.": "Los tonos grises de las líneas finas de un dibujo de un solo color son matices de borde de la misma tinta; es una estimación aproximada de clichés, no una separación de colores garantizada.",
  "Yazıların tamamı görünüyor mu? Eksik varsa net dosyayı WhatsApp’tan gönderin.": "¿Se ve todo el texto? Si falta algo, envíe el archivo nítido por WhatsApp.",
  "Net dosyayı WhatsApp’tan gönder": "Enviar el archivo nítido por WhatsApp",
- "Fotoğraftaki kâğıt rengi beyaz ambalaj olarak alındı. İsterseniz rengini değiştirebilirsiniz.": "El color del papel de la foto se ha tomado como envase blanco. Puede cambiar el color si lo desea."
+ "Fotoğraftaki kâğıt rengi beyaz ambalaj olarak alındı. İsterseniz rengini değiştirebilirsiniz.": "El color del papel de la foto se ha tomado como envase blanco. Puede cambiar el color si lo desea.",
+ "Görsel işleniyor… adım {#}/{#}": "Procesando la imagen… paso {#}/{#}",
+ "Fotoğraf işleniyor… adım {#}/{#}": "Procesando la foto… paso {#}/{#}",
+ "Görsel hazırlanıyor.": "Preparando la imagen.",
+ "Kenarlar ve zemin inceleniyor.": "Revisando bordes y fondo.",
+ "Logo ve zemin ayrılıyor.": "Separando el logotipo y el fondo.",
+ "Baskı renkleri sayılıyor.": "Contando los colores de impresión.",
+ "Logo ve yazı aranıyor.": "Buscando el logotipo y el texto.",
+ "Baskı yüzeyi aranıyor.": "Buscando la superficie impresa.",
+ "Baskı düzleştiriliyor.": "Enderezando la impresión.",
+ "Yazılar okunuyor ve temizleniyor.": "Leyendo y limpiando el texto.",
+ "Sonuç ambalaja yerleştiriliyor.": "Colocando el resultado en el envase."
 }

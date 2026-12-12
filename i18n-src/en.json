@@ -1731,5 +1731,16 @@
  "Tek renkli çizimin ince çizgilerindeki gri tonlar aynı mürekkebin kenar tonlarıdır; yaklaşık klişe hesabı, baskı ayrımı garantisi değildir.": "The grey tones in the thin lines of a single-colour drawing are edge tints of the same ink; this is an approximate plate estimate, not a guaranteed colour separation.",
  "Yazıların tamamı görünüyor mu? Eksik varsa net dosyayı WhatsApp’tan gönderin.": "Is all of the text visible? If anything is missing, send the sharp file via WhatsApp.",
  "Net dosyayı WhatsApp’tan gönder": "Send the sharp file via WhatsApp",
- "Fotoğraftaki kâğıt rengi beyaz ambalaj olarak alındı. İsterseniz rengini değiştirebilirsiniz.": "The paper colour in the photo was taken as white packaging. You can change the colour if you wish."
+ "Fotoğraftaki kâğıt rengi beyaz ambalaj olarak alındı. İsterseniz rengini değiştirebilirsiniz.": "The paper colour in the photo was taken as white packaging. You can change the colour if you wish.",
+ "Görsel işleniyor… adım {#}/{#}": "Processing image… step {#}/{#}",
+ "Fotoğraf işleniyor… adım {#}/{#}": "Processing photo… step {#}/{#}",
+ "Görsel hazırlanıyor.": "Preparing the image.",
+ "Kenarlar ve zemin inceleniyor.": "Checking edges and background.",
+ "Logo ve zemin ayrılıyor.": "Separating logo and background.",
+ "Baskı renkleri sayılıyor.": "Counting print colours.",
+ "Logo ve yazı aranıyor.": "Looking for the logo and text.",
+ "Baskı yüzeyi aranıyor.": "Looking for the printed surface.",
+ "Baskı düzleştiriliyor.": "Straightening the print.",
+ "Yazılar okunuyor ve temizleniyor.": "Reading and cleaning up the text.",
+ "Sonuç ambalaja yerleştiriliyor.": "Placing the result on the package."
 }

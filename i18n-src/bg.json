@@ -1731,5 +1731,16 @@
  "Tek renkli çizimin ince çizgilerindeki gri tonlar aynı mürekkebin kenar tonlarıdır; yaklaşık klişe hesabı, baskı ayrımı garantisi değildir.": "Сивите тонове в тънките линии на едноцветна рисунка са крайни нюанси на същото мастило; това е приблизителна оценка на клишетата, а не гарантирано цветоотделяне.",
  "Yazıların tamamı görünüyor mu? Eksik varsa net dosyayı WhatsApp’tan gönderin.": "Вижда ли се целият текст? Ако нещо липсва, изпратете ясния файл в WhatsApp.",
  "Net dosyayı WhatsApp’tan gönder": "Изпратете ясния файл в WhatsApp",
- "Fotoğraftaki kâğıt rengi beyaz ambalaj olarak alındı. İsterseniz rengini değiştirebilirsiniz.": "Цветът на хартията на снимката е приет за бяла опаковка. Можете да смените цвета, ако желаете."
+ "Fotoğraftaki kâğıt rengi beyaz ambalaj olarak alındı. İsterseniz rengini değiştirebilirsiniz.": "Цветът на хартията на снимката е приет за бяла опаковка. Можете да смените цвета, ако желаете.",
+ "Görsel işleniyor… adım {#}/{#}": "Обработка на изображението… стъпка {#}/{#}",
+ "Fotoğraf işleniyor… adım {#}/{#}": "Обработка на снимката… стъпка {#}/{#}",
+ "Görsel hazırlanıyor.": "Подготовка на изображението.",
+ "Kenarlar ve zemin inceleniyor.": "Проверка на краищата и фона.",
+ "Logo ve zemin ayrılıyor.": "Отделяне на логото от фона.",
+ "Baskı renkleri sayılıyor.": "Преброяване на цветовете за печат.",
+ "Logo ve yazı aranıyor.": "Търсене на логото и текста.",
+ "Baskı yüzeyi aranıyor.": "Търсене на отпечатаната повърхност.",
+ "Baskı düzleştiriliyor.": "Изправяне на отпечатъка.",
+ "Yazılar okunuyor ve temizleniyor.": "Разчитане и почистване на текста.",
+ "Sonuç ambalaja yerleştiriliyor.": "Поставяне на резултата върху опаковката."
 }

@@ -180,13 +180,16 @@ async function routeUploadedFile(file,mode='auto'){
  }
  if(typeof clearDeclaration==='function')clearDeclaration();globalThis.ReferenceRecovery?.clear();if($('designError')){$('designError').hidden=true;$('designError').textContent='';}if(state.designBlocked){state.sourcePhoto=null;state.sourceKind=null;}if(typeof resetFragrance==='function')resetFragrance();if(typeof resetRearPreview==='function')resetRearPreview();loading++;if(typeof clearWhiteCarrierProposal==='function')clearWhiteCarrierProposal();disposePdf();resetRegionEditor();$('pdfPicker').hidden=true;$('photoEditor').hidden=true;$('pdfPages').replaceChildren();photoRectified=null;photoTouched=false;approvedDesignFingerprint=null;invalidateQuote();state.extractionApprovalRequired=true;state.processingDiagnostics=[];state.outerFrameTrim=null;state.technicalSheetDetected=false;state.groundScope=null;state.sourcePackageGroundEvidence=null;state.restoredGroundCandidate=null;state.photoTextCheck=null;state.photoPaperGround=null;state.designProcessing=true;state.designBlocked=false;state.extractionSourceLimited=false;state.nativeContentReviewRequired=false;state.flexoOriginalLogo=null;state.screenSelectionRequired=false;state.screenCropApplied=false;state.technicalFrameProposed=false;state.extractionApproximate=false;state.regionBgSuggestedWhite=false;printInkKey=null;printInkManual=false;
  const token=processingSession.begin({name:file.name,byteLength:file.size}),context={token,pending:null,produced:false};processingContext=context;
+ const progress=globalThis.HijyenLabPhotoBusy;progress?.begin?.();
  try{
   if(file.size>UploadFormat.MAX_BYTES)throw Error('Dosya en fazla 8 MB olmalı.');
   const bytes=await file.arrayBuffer();if(!processingSession.isCurrent(token))return;
+  {const w=processingStep(1,'Görsel hazırlanıyor.');if(w){await w;if(!processingSession.isCurrent(token))return;}}
   const info=UploadFormat.inspect(new Uint8Array(bytes));if(info.needsDecoder)throw Error('Bu cihazda HEIC/HEIF ve TIFF dosyaları açılamıyor. PNG, JPG veya PDF olarak dışa aktarın.');
   const identity=await sourceIdentity(file,bytes);if(!processingSession.isCurrent(token))return;processingSession.setSource(token,identity);
   let normalized;if(['pdf','svg','png','jpeg'].includes(info.type))normalized=new File([file],file.name.replace(/\.[^.]*$/,'')+'.'+(info.type==='jpeg'?'jpg':info.type),{type:info.mime});
   else{const bitmap=await createImageBitmap(new Blob([bytes],{type:info.mime}));try{UploadFormat.dimensions(bitmap.width,bitmap.height);if(!processingSession.isCurrent(token))return;const c=document.createElement('canvas');c.width=bitmap.width;c.height=bitmap.height;c.getContext('2d').drawImage(bitmap,0,0);const blob=await new Promise(resolve=>c.toBlob(resolve,'image/png'));if(!processingSession.isCurrent(token))return;if(!blob)throw Error('Görsel dönüştürülemedi.');normalized=new File([blob],file.name.replace(/\.[^.]*$/,'')+'.png',{type:'image/png'});}finally{bitmap.close();}}
+  {const w=processingStep(2,'Kenarlar ve zemin inceleniyor.');if(w){await w;if(!processingSession.isCurrent(token))return;}}
   // Dış kenar şeridi / ince çerçeve: logonun parçası değildir, ambalajda iz bırakır ve zemin tanımayı bozar (frame-trim.js).
   if(globalThis.FrameTrim&&['png','jpeg'].includes(info.type)&&['auto','logo'].includes(mode)&&typeof createImageBitmap==='function'){
    try{const bitmap=await createImageBitmap(normalized);try{if(bitmap.width*bitmap.height<=40e6){const c=document.createElement('canvas');c.width=bitmap.width;c.height=bitmap.height;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(bitmap,0,0);const trim=FrameTrim.detect(g.getImageData(0,0,c.width,c.height).data,c.width,c.height);
@@ -196,6 +199,8 @@ async function routeUploadedFile(file,mode='auto'){
    if(!processingSession.isCurrent(token))return;
    if(!processingSession.isCurrent(token))return;
   }
+  // Çerçeve kırpımı özgün çözünürlükte yapıldıktan sonra (sonuç önceki sürümle aynı) çok büyük fotoğrafın çalışma kopyası alınır.
+  if(info.type==='jpeg'&&(info.width||0)*(info.height||0)>WORKING_TRIGGER_PIXELS&&['auto','photo','logo'].includes(mode)&&globalThis.document&&typeof createImageBitmap==='function'){let small=null;try{small=await workingCopy(normalized,info);}catch{small=null;}if(!processingSession.isCurrent(token))return;if(small){workingOriginals.set(small,{file:normalized,pixels:info.width*info.height});normalized=small;}}
   sourceIdentityCache.set(normalized,identity);if(photoSourceFiles.has(file))photoSourceFiles.add(normalized);
   let recovered=false;
   const reviewedSource=!!verifiedLogoReferences.get(identity.sha256)?.assetSHA256;
@@ -219,6 +224,7 @@ async function routeUploadedFile(file,mode='auto'){
     if(sheet){const data=await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(normalized);});if(!processingSession.isCurrent(token))return;
      if(typeof lastUploadedFile!=='undefined')lastUploadedFile=file;blockScreenshotSelection(data);state.technicalSheetDetected=true;$('designError').textContent=sheet.reason;status(sheet.reason);globalThis.recordProcessingDiagnostic?.('technical-sheet',sheet.evidence);recovered=true;}
    }
+   if(!recovered){const w=processingStep(3,'Logo ve zemin ayrılıyor.');if(w){await w;if(!processingSession.isCurrent(token))return;}}
    if(!recovered&&['auto','photo','logo'].includes(mode)){
     recovered=await recoverIlluminatedSign(identity,token,normalized);
     if(!processingSession.isCurrent(token))return;
@@ -229,20 +235,51 @@ async function routeUploadedFile(file,mode='auto'){
   if(!processingSession.isCurrent(token))return;
   // Interpretation labels are hints, not proposal eligibility. Only a verified
   // source-derived proposal may release this file's prior photo-routing lock.
+  // F13-1: düz renk önerisi (renk tahmini + öneri) ayrı bir görevde başlar; önceki adımın ardından sayfa bir kare nefes alır
+  if(!recovered&&globalThis.FlexoDesignUI){const w=globalThis.HijyenLabPhotoBusy?.yield?.();if(w){await w;if(!processingSession.isCurrent(token))return;}}
   if(!recovered&&globalThis.FlexoDesignUI){const ticket=loading;const proposed=await FlexoDesignUI.prepare(()=>processingContext===context&&processingSession.isCurrent(token)&&loading===ticket,{allowReferenceRecovery:['auto','photo','logo'].includes(mode),ingressMode:mode});if(!processingSession.isCurrent(token))return;if(!proposed&&mode!=='logo'&&state.designBlocked&&FlexoDesignUI.lastReason?.()==='full-color-illustration-preserved'){/* Tam renkli resim: düz renge indirilmez; özgün renkleriyle logo olarak işlenir. */globalThis.recordProcessingDiagnostic?.('full-color-artwork','reroute-as-logo');await routeUploadedFile(file,'logo');return;}if(proposed){photoSourceFiles.delete(file);photoSourceFiles.delete(normalized);}}
   if(state.designBlocked){processingSession.fail(token,'No supported source-preserving extraction.');state.processingResult=null;}
   else if(context.produced&&(state.logo||state.photoLayout)){state.logoName=file.name;finalizeProcessingResult();}else processingSession.pendingSelection(token,'Decoded input awaiting explicit region or PDF page selection; no new design output.');
   if(info.type==='gif'||info.type==='webp')status('Görsel yüklendi; hareketli dosyalarda yalnız ilk kare kullanılır.');
  }catch(error){if(processingSession.isCurrent(token)){processingSession.fail(token,error.message);state.processingResult=null;status(error.message||'Bu dosya çözülemedi. PNG, JPG veya PDF olarak dışa aktarın.');}}
- finally{if(processingContext===context){state.designProcessing=false;printInkKey=null;syncPrintInks();refresh();if(state.designBlocked){
+ finally{try{if(processingContext===context){const w=processingStep(4,'Baskı renkleri sayılıyor.');if(w)await w;}
+ if(processingContext===context){state.designProcessing=false;printInkKey=null;syncPrintInks();refresh();if(state.designBlocked){
   if(['auto','photo'].includes(mode)&&globalThis.ReferenceRecovery?.showSourcePreview&&!contentSafetyError())await globalThis.ReferenceRecovery.showSourcePreview();
   if(processingContext===context&&state.designBlocked){
   showDesignIssue();
   if(context.reviewedUnavailable){if($('designError'))$('designError').textContent=reviewedArtworkUnavailable;status(reviewedArtworkUnavailable);}
  }
  }
- }}
+ }}finally{progress?.end?.();}}
 }
+// F13-1 (telefonda uzun donma): çok büyük kamera fotoğrafı işlenmeden önce uzun kenarı 1600 px'e küçültülür.
+// Yalnız 4 MP'yi aşan JPEG'ler (ör. 12 MP telefon fotoğrafı). Uygulamanın kendi ağır adımları zaten 4 MP üstünü atlar;
+// bunun altındaki görsellerde (2016×1512 telefon fotoğrafı, logolar) küçültme sonucu değiştirebildiği için dokunulmaz
+// (gerileme ölçümü: 2016 px fotoğrafta klişe sayısı ve çerçeve kırpımı değişti). PNG/SVG/PDF'e hiç dokunulmaz.
+// Kaynak kimliği (SHA-256) özgün baytlardan alınır; küçük kopya kaynağın türünü korur (fotoğraf yolu türüne bakar).
+// Fotoğraftan baskı/yazı ayırma yolları (product-photo-ui, sign-lettering-ui) özgün dosyayı kullanmaya devam eder
+// (kendi 2048 px sınırlarıyla); böylece onların sonucu küçültmeden etkilenmez. Eşleme: HijyenLabOriginalSource(küçük kopya).
+const WORKING_LONG_EDGE=1600,WORKING_TRIGGER_PIXELS=4000000,workingOriginals=new WeakMap();
+if(globalThis.document){globalThis.HijyenLabOriginalSource=file=>(file&&workingOriginals.get(file)?.file)||file;
+ // Özgün piksel sayısı: 4 MP üstü kaynakları atlayan adımlar (ör. düz renk önerisi) küçük kopyada da aynı kararı verir.
+ globalThis.HijyenLabWorkingPixels=file=>(file&&workingOriginals.get(file)?.pixels)||0;}
+async function workingCopy(file,info){
+ if(info.type!=='jpeg'||(info.width||0)*(info.height||0)<=WORKING_TRIGGER_PIXELS||typeof createImageBitmap!=='function'||!globalThis.document)return null;
+ const bitmap=await createImageBitmap(file);
+ try{const scale=WORKING_LONG_EDGE/Math.max(bitmap.width,bitmap.height);if(!(scale<1)||bitmap.width*bitmap.height<=WORKING_TRIGGER_PIXELS)return null;
+  // kırpılmış (kayıpsız PNG) kaynak PNG kalır; JPEG kaynak JPEG kalır (fotoğraf yolları türe bakar)
+  const png=file.type==='image/png';
+  const c=document.createElement('canvas');c.width=Math.max(1,Math.round(bitmap.width*scale));c.height=Math.max(1,Math.round(bitmap.height*scale));
+  const g=c.getContext('2d');g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';g.drawImage(bitmap,0,0,c.width,c.height);
+  const blob=await new Promise(resolve=>png?c.toBlob(resolve,'image/png'):c.toBlob(resolve,'image/jpeg',.95));if(!blob)return null;
+  globalThis.recordProcessingDiagnostic?.('working-copy',JSON.stringify({from:[bitmap.width,bitmap.height],to:[c.width,c.height]}));
+  return new File([blob],file.name,{type:png?'image/png':'image/jpeg'});
+ }finally{bitmap.close?.();}
+}
+// Ağır adımlar arasında ana iş parçacığı bırakılır ve ilerleme şeridine gerçek adım yazılır (photo-progress.js yoksa hiçbir şey yapmaz).
+const IMAGE_STEPS=4;
+// photo-progress.js yoksa (testler, eski gömme) null döner: hiçbir bekleme eklenmez, akışın zamanlaması aynen kalır.
+function processingStep(n,label){const P=globalThis.HijyenLabPhotoBusy;if(!P?.step)return null;P.step('image',n,IMAGE_STEPS,label);return P.yield();}
 function restoreProcessingResult(record){if(!record){state.processingResult=null;return;}const token=processingSession.begin(record.source);processingContext={token,pending:null,produced:true};processingSession.decoded(token,record.frame);processingContext.pending={...record};delete processingContext.pending.source;delete processingContext.pending.operation;delete processingContext.pending.approval;delete processingContext.pending.designRevision;state.processingResult=processingSession.commit(token,processingContext.pending);syncProcessingDesign();state.nativeContentReviewRequired=!!record.contentReviewRequired;state.extractionApprovalRequired=!!state.extractionApproximate||state.nativeContentReviewRequired;}
 function recordManualRegionResult(result){const old=processingSession.getState(),identity=old.source;if(!identity?.sha256||!regionSource){state.processingResult=null;return;}const token=processingSession.begin(identity);processingContext={token,pending:null,produced:true};recordDecodedFrame(regionSource,selectedPdfLogoFile?'pdf-rendered-page':'browser-decoded');const quad=result.quad.map(p=>({x:p.x*regionSource.width,y:p.y*regionSource.height})),box=[Math.min(...quad.map(p=>p.x)),Math.min(...quad.map(p=>p.y)),Math.max(...quad.map(p=>p.x)),Math.max(...quad.map(p=>p.y))];stageProcessingResult('manual-perspective-region','v18',box,{maskBasis:result.localPanelPreserved?'Original rectified selected-region pixels; local colored field retained without alpha deletion.':'Rectified-region local coordinates; then alpha crop and six-pixel padding.',transforms:['browser-decode','user-selected-quad','homography-rectification',...(result.localPanelPreserved?['preserve-source-local-panel']:['local-background-mask','alpha-crop-plus-padding']),'aspect-safe-fit'],limitations:['User-selected region, not automatic semantic validation.'],extra:{sourceQuad:quad}});finalizeProcessingResult();}
 function makeQuoteSnapshot(){const declared=typeof isDeclaredQuote==='function'&&isDeclaredQuote(),unprinted=typeof isUnprinted==='function'&&isUnprinted();syncProcessingDesign();const live=processingSession.getState();const snapshot=JSON.parse(JSON.stringify({quoteSource:declared?'customer-declared':unprinted?'unprinted':(typeof isReferencePreview==='function'&&isReferencePreview())?'source-reference':state.logoDesign?'locally-created-logo-artwork':state.textDesign?'text-created-artwork':'uploaded-artwork',textDesign:state.textDesign||null,logoDesign:state.logoDesign||null,reference:(typeof isReferencePreview==='function'&&isReferencePreview())?{sourceSHA256:processingSession.getState().source?.sha256,ground:state.photoQuoteBg,groundLabel:referenceGroundLabel(),label:referencePreviewLabel(),artworkApplied:false,operationId:processingSession.getState().operationId,extractionRevision:processingSession.getState().result?.extractionRevision}:null,declaration:declared?state.declaration:null,designApproval:declared||(typeof isReferencePreview==='function'&&isReferencePreview())?false:null,artworkAdaptation:state.processingResult?.flatPrintProposal?.method==='source-flat-flexo-proposal-v1'?{method:state.processingResult.flatPrintProposal.method,sourceSHA256:state.processingResult.flatPrintProposal.sourceSHA256,outputPixelSHA256:state.processingResult.flatPrintProposal.outputPixelSHA256,proposedPalette:state.processingResult.flatPrintProposal.actualProposedPalette,originalInkAdaptation:typeof inkAdaptationSummary==='function'?inkAdaptationSummary():null,...(state.processingResult.flatPrintProposal.adaptationMethod?{adaptationMethod:state.processingResult.flatPrintProposal.adaptationMethod,algorithmRevision:state.processingResult.flatPrintProposal.algorithmRevision||null,localFieldColor:state.processingResult.flatPrintProposal.localFieldColor||null,groundRgb:state.bg}:{}),physicalInksConfirmed:false}:null,ruleVersion:productRules().revision,groundPantone:!unprinted&&!declared&&typeof pantoneGroundInk==='function'?pantoneGroundInk():null,printMode:unprinted?'unprinted':'printed',product:globalThis.selectedProductId||'BM12',design:unprinted||declared?null:designFingerprint(),sourceSHA256:live.source?.sha256,designRevision:live.designRevision,rear:unprinted||declared?null:(typeof rearQuoteSnapshot==='function'?rearQuoteSnapshot():null),filmFinish:typeof currentFilmFinish==='function'?currentFilmFinish():'',fragrance:typeof fragranceSnapshot==='function'?fragranceSnapshot():null,lead:leadValues(),quantity:$('qty').value,inkCount:unprinted?'0':$('inks').value,inkSelection:unprinted?null:(state.inkSelection||null),cliche:unprinted?'none':'new',rules:productRules(),price:latest?{...latest}:null}));return freezeCommercial(snapshot);}

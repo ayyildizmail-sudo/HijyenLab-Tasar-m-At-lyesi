@@ -1731,5 +1731,16 @@
  "Tek renkli çizimin ince çizgilerindeki gri tonlar aynı mürekkebin kenar tonlarıdır; yaklaşık klişe hesabı, baskı ayrımı garantisi değildir.": "الدرجات الرمادية في الخطوط الرفيعة لرسم أحادي اللون هي درجات حواف للحبر نفسه؛ هذا تقدير تقريبي للكليشيهات وليس ضمانًا لفصل الألوان.",
  "Yazıların tamamı görünüyor mu? Eksik varsa net dosyayı WhatsApp’tan gönderin.": "هل تظهر جميع الكتابات؟ إذا كان هناك نقص، أرسلوا الملف الواضح عبر واتساب.",
  "Net dosyayı WhatsApp’tan gönder": "أرسلوا الملف الواضح عبر واتساب",
- "Fotoğraftaki kâğıt rengi beyaz ambalaj olarak alındı. İsterseniz rengini değiştirebilirsiniz.": "تم اعتبار لون الورق في الصورة عبوة بيضاء. يمكنكم تغيير اللون إذا رغبتم."
+ "Fotoğraftaki kâğıt rengi beyaz ambalaj olarak alındı. İsterseniz rengini değiştirebilirsiniz.": "تم اعتبار لون الورق في الصورة عبوة بيضاء. يمكنكم تغيير اللون إذا رغبتم.",
+ "Görsel işleniyor… adım {#}/{#}": "جارٍ معالجة الصورة… الخطوة {#}/{#}",
+ "Fotoğraf işleniyor… adım {#}/{#}": "جارٍ معالجة الصورة الفوتوغرافية… الخطوة {#}/{#}",
+ "Görsel hazırlanıyor.": "جارٍ تجهيز الصورة.",
+ "Kenarlar ve zemin inceleniyor.": "جارٍ فحص الحواف والخلفية.",
+ "Logo ve zemin ayrılıyor.": "جارٍ فصل الشعار عن الخلفية.",
+ "Baskı renkleri sayılıyor.": "جارٍ عدّ ألوان الطباعة.",
+ "Logo ve yazı aranıyor.": "جارٍ البحث عن الشعار والنص.",
+ "Baskı yüzeyi aranıyor.": "جارٍ البحث عن السطح المطبوع.",
+ "Baskı düzleştiriliyor.": "جارٍ تسوية الطباعة.",
+ "Yazılar okunuyor ve temizleniyor.": "جارٍ قراءة النص وتنظيفه.",
+ "Sonuç ambalaja yerleştiriliyor.": "جارٍ وضع النتيجة على العبوة."
 }
