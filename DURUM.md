@@ -132,7 +132,7 @@ Bunlar yapılmadı. Bu ortamda yapılamazlar ya da ürün sahibinin kararını g
 
 ## Kurul denetimi sonrası yapılanlar (2 Aralık 2026)
 - Görünmez logo (zeminle aynı renk) ve boş görsel artık onaylanamıyor; tek tıkla zemin önerisi var (`frontend/visibility-guard.js`).
-- 160 pikselden küçük kaynaklarda bulanıklık uyarısı. Bulanık ya da düşük kontrastlı fotoğrafta kaybolan kelime için otomatik kontrol HENÜZ YOK.
+- 160 pikselden küçük kaynaklarda bulanıklık uyarısı. Tabela/kartvizit fotoğrafı yolunda (illuminated-sign) kelime kaybı kontrolü VAR (OCR değil, piksel kanıtı): kaynakta zeminden ayrışan ama tek mürekkep katmanına alınamayan pikseller yazı satırı gibi diziliyorsa ya da harf kenar geçişi ortalama 3,5 pikselden genişse (bulanık) onay kutusunda "Yazıların tamamı görünüyor mu? Eksik varsa net dosyayı WhatsApp’tan gönderin" uyarısı + WhatsApp düğmesi + özgün fotoğrafla karşılaştırma açılır. Aynı yolda krem/kırık beyaz kâğıt yüzey (en düşük kanal ≥ 220; nötr fark ≤ 10, sıcak ton R≥G≥B fark ≤ 28) beyaz ambalaj zemini sayılır → beyaz zemin fiyatı (F19-1). Diğer fotoğraf yollarında (ürün fotoğrafı referansı, uyarlanmış fotoğraf önerisi) bu kelime kaybı kontrolü YOK.
 - "Görsel hazırlanıyor…" yazısının takılı kalması düzeltildi.
 - Hazır müşteri sonuçları yalnız birebir dosya özetiyle eşleşiyor; şekil benzerliği ve dosyası olmayan kayıtlar kaldırıldı.
 - Teklif: "Demo" yerine "Ön teklif · 15 gün geçerlidir"; WhatsApp özet mesajında klişe, kargo ve toplam; Oshibori teslim yazısı teyitli; ısıtıcı satırında kargo.

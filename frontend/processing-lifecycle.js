@@ -149,11 +149,15 @@ async function recoverIlluminatedSign(identity,token,file){
     const expected=loading+1;
     await logoFileHandler({target:{files:[new File([blob],'tabela-baski-katmani.png',{type:'image/png'})],value:''}});
     if(!processingSession.isCurrent(token)||loading!==expected||!processingContext?.produced||!state.logo||state.designBlocked)return false;
+    // Kâğıt/krem/kırık beyaz kart yüzeyi renkli zemin sayılmaz: ambalaj beyaz (beyaz zemin fiyatı).
+    const packageGround=sign.paperWhite?'#ffffff':sign.ground;
     if(state.bgSource!=='manual'){
-     state.bg=sign.ground;state.bgSource='photo-estimate';state.bgDecisionPending=false;
-     state.groundScope={...state.groundScope,packageColor:sign.ground,sourceIdentity:identity.sha256,packageGroundProposed:true};
+     state.bg=packageGround;state.bgSource='photo-estimate';state.bgDecisionPending=false;state.photoPaperGround=sign.paperWhite?sign.ground:null;
+     state.groundScope={...state.groundScope,packageColor:packageGround,sourceIdentity:identity.sha256,packageGroundProposed:true};
     }
     state.sourcePhoto=data;state.sourceKind='illuminated-sign';state.removeWhite=false;
+    // Bulanık kaynak veya sonuçta karşılığı olmayan yazı satırı: müşteriye sor (sessiz kayıp yok).
+    state.photoTextCheck=sign.evidence?.textCheck?{blurry:!!sign.evidence.blurry,lostLine:!!sign.evidence.lostLine}:null;
     state.size=VisibleArtwork.defaultSize(visibleLogoMeasurement(logoImg).measured);
     state.extractionApproximate=true;state.extractionApprovalRequired=true;state.nativeContentReviewRequired=true;
     stageProcessingResult(sign.quad?'illuminated-sign-perspective':'illuminated-sign-silhouette','2',sign.box,{
@@ -174,7 +178,7 @@ async function routeUploadedFile(file,mode='auto'){
  if(state.quoteSource==='source-reference'){
   state.sourcePhoto=null;state.sourceKind=null;state.referenceInkDeclaration=null;photoImg=null;
  }
- if(typeof clearDeclaration==='function')clearDeclaration();globalThis.ReferenceRecovery?.clear();if($('designError')){$('designError').hidden=true;$('designError').textContent='';}if(state.designBlocked){state.sourcePhoto=null;state.sourceKind=null;}if(typeof resetFragrance==='function')resetFragrance();if(typeof resetRearPreview==='function')resetRearPreview();loading++;if(typeof clearWhiteCarrierProposal==='function')clearWhiteCarrierProposal();disposePdf();resetRegionEditor();$('pdfPicker').hidden=true;$('photoEditor').hidden=true;$('pdfPages').replaceChildren();photoRectified=null;photoTouched=false;approvedDesignFingerprint=null;invalidateQuote();state.extractionApprovalRequired=true;state.processingDiagnostics=[];state.outerFrameTrim=null;state.technicalSheetDetected=false;state.groundScope=null;state.sourcePackageGroundEvidence=null;state.restoredGroundCandidate=null;state.designProcessing=true;state.designBlocked=false;state.extractionSourceLimited=false;state.nativeContentReviewRequired=false;state.flexoOriginalLogo=null;state.screenSelectionRequired=false;state.screenCropApplied=false;state.technicalFrameProposed=false;state.extractionApproximate=false;state.regionBgSuggestedWhite=false;printInkKey=null;printInkManual=false;
+ if(typeof clearDeclaration==='function')clearDeclaration();globalThis.ReferenceRecovery?.clear();if($('designError')){$('designError').hidden=true;$('designError').textContent='';}if(state.designBlocked){state.sourcePhoto=null;state.sourceKind=null;}if(typeof resetFragrance==='function')resetFragrance();if(typeof resetRearPreview==='function')resetRearPreview();loading++;if(typeof clearWhiteCarrierProposal==='function')clearWhiteCarrierProposal();disposePdf();resetRegionEditor();$('pdfPicker').hidden=true;$('photoEditor').hidden=true;$('pdfPages').replaceChildren();photoRectified=null;photoTouched=false;approvedDesignFingerprint=null;invalidateQuote();state.extractionApprovalRequired=true;state.processingDiagnostics=[];state.outerFrameTrim=null;state.technicalSheetDetected=false;state.groundScope=null;state.sourcePackageGroundEvidence=null;state.restoredGroundCandidate=null;state.photoTextCheck=null;state.photoPaperGround=null;state.designProcessing=true;state.designBlocked=false;state.extractionSourceLimited=false;state.nativeContentReviewRequired=false;state.flexoOriginalLogo=null;state.screenSelectionRequired=false;state.screenCropApplied=false;state.technicalFrameProposed=false;state.extractionApproximate=false;state.regionBgSuggestedWhite=false;printInkKey=null;printInkManual=false;
  const token=processingSession.begin({name:file.name,byteLength:file.size}),context={token,pending:null,produced:false};processingContext=context;
  try{
   if(file.size>UploadFormat.MAX_BYTES)throw Error('Dosya en fazla 8 MB olmalı.');
