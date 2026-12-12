@@ -44,8 +44,4 @@ Sayfada atölyenin görüneceği yere **Özel HTML** (Custom HTML) bloğu ekleni
 
 ## 4. Yayın günü kontrol listesi
 
-1. Veritabanı yedeği (`docs/YEDEK_VE_GOC.md`).
-2. Göçler 0004 → 0005.
-3. `yayin/hazirlik` dalı yayına alınır (DENEME yazısı kalkar).
-4. `node scripts/admin-spoof-check.mjs https://atolye.hijyenlab.com` → GEÇTİ olmalı.
-5. WordPress sayfasında telefon ve bilgisayardan: logo yükle → teklif → WhatsApp → talep formu.
+Güncel ve tam liste: `docs/CANLI_KONTROL_LISTESI.md` (web yöneticisi + site sahibi + geri dönüş).
