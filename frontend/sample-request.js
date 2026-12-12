@@ -90,6 +90,8 @@
     const opener = doc.createElement('button'); opener.type = 'button'; opener.id = 'sampleOpener'; opener.className = 'linkButton';
     opener.textContent = 'Önce ürünü görmek ister misiniz? Ücretsiz numune isteyin';
     opener.addEventListener('click', () => { box.open = true; box.scrollIntoView({ behavior: 'smooth', block: 'start' }); doc.getElementById('sampleName').focus({ preventScroll: true }); });
+    // Ana siteden komutla açma (atolye-events.js, {type:'hl_site', komut:'numune'}): tasarım korunur, yalnız form açılıp gösterilir.
+    openForm = () => { box.open = true; box.scrollIntoView({ behavior: 'smooth', block: 'start' }); return true; };
     doc.getElementById('welcomeDelivery')?.after(opener);
     // Ana siteden doğrudan numune formu: ?numune=1 (ya da #numune) ile form açık gelir ve görünür alana kaydırılır.
     if (wantsSample(root.location)) {
@@ -98,11 +100,13 @@
       if (doc.readyState === 'complete') root.setTimeout(show, 0); else root.addEventListener('load', show, { once: true });
     }
   }
+  let openForm = null;
+  function open() { return openForm ? openForm() : false; }
   function wantsSample(loc) {
     try { return !!loc && (new URLSearchParams(loc.search || '').get('numune') === '1' || loc.hash === '#numune'); } catch { return false; }
   }
 
-  const api = { PRODUCTS, SCENTS, validate, message, link, mount, wantsSample };
+  const api = { PRODUCTS, SCENTS, validate, message, link, mount, wantsSample, open };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else {
     root.HijyenLabSampleRequest = api;

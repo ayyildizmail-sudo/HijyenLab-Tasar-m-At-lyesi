@@ -125,3 +125,21 @@ test('design flag: hl_atolye_tasarim {hl_var} only on change, initial false not 
   const src = fs.readFileSync('frontend/atolye-events.js', 'utf8');
   assert(src.includes('designWatcher(postToParent)') && src.includes('root.hasCustomerDesign()'));
 });
+test('site → atölye numune komutu: form açılır, hl_atolye_numune_acildi döner; yabancı origin/kaynak yok sayılır; GA olayı değil', async () => {
+  const replies = [], parent = { postMessage: (m, o) => replies.push([m, o]) }; let handler, opened = 0, works = true;
+  ev.listen({ parent, location: { origin: 'https://atolye.hijyenlab.com' }, HLI18n: { lang: 'it' }, addEventListener: (n, f) => { handler = f; } }, () => { throw Error('ürün seçilmemeli'); }, () => { opened++; return works; });
+  const tick = () => new Promise(r => setTimeout(r, 0));
+  handler({ source: parent, origin: 'https://www.hijyenlab.com', data: { type: 'hl_site', komut: 'numune' } }); await tick();
+  assert.equal(opened, 1);
+  assert.deepEqual(replies, [[{ type: 'hl_atolye', event: 'hl_atolye_numune_acildi', params: { hl_dil: 'it', hl_sonuc: 'tamam' } }, 'https://www.hijyenlab.com']]);
+  replies.length = 0;
+  handler({ source: parent, origin: 'https://evil.example', data: { type: 'hl_site', komut: 'numune' } });
+  handler({ source: {}, origin: 'https://hijyenlab.com', data: { type: 'hl_site', komut: 'numune' } }); await tick();
+  assert.equal(opened, 1); assert.equal(replies.length, 0);
+  works = false; handler({ source: parent, origin: 'https://hijyenlab.com', data: { type: 'hl_site', komut: 'numune' } }); await tick();
+  assert.equal(replies[0][0].params.hl_sonuc, 'gecersiz');
+  assert.equal(ev.isSampleCommand({ type: 'hl_site', komut: 'numune' }), true); assert.equal(ev.isSampleCommand({ type: 'hl_site', komut: 'urun' }), false);
+  assert(!ev.EVENTS.includes('hl_atolye_numune_acildi'));
+  const src = fs.readFileSync('frontend/atolye-events.js', 'utf8');
+  assert(src.includes('root.HijyenLabSampleRequest.open()'));
+});

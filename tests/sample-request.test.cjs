@@ -24,3 +24,6 @@ assert.equal(S.wantsSample({ search: '', hash: '#numune' }), true);
 assert.equal(S.wantsSample({ search: '?numune=0', hash: '' }), false);
 assert.equal(S.wantsSample({ search: '', hash: '' }), false);
 console.log('PASS sample request deep link: ?numune=1 / #numune opens the form.');
+// Ana site komutu için open(): form kurulmadan false.
+assert.equal(S.open(), false);
+assert(require('node:fs').readFileSync('frontend/sample-request.js', 'utf8').includes('openForm = () => { box.open = true;'));

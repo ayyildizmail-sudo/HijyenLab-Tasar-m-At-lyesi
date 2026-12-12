@@ -11,6 +11,8 @@
    GA olayı olmayan yükseklik bildirimi: {type:'hl_atolye', event:'hl_atolye_yukseklik', params:{yukseklik:<px tamsayı>}}; iframe içindeyken,
    içerik yüksekliği ≥8 px değişince, en çok ≈5/sn, üst çerçevenin origin'ine (hijyenlab.com; önizlemede github.io önizleme origin'i de).
    Aynı hedefe (GA olayı değil): {type:'hl_atolye', event:'hl_atolye_tasarim', params:{hl_var:true|false}} — tasarım başlayınca true, sıfırlanınca false.
+   Numune komutu: {type:'hl_site', komut:'numune'} gelirse (aynı origin doğrulaması) tasarım korunarak numune formu açılır ve görünür alana kaydırılır;
+   yanıt (GA olayı değil) {type:'hl_atolye', event:'hl_atolye_numune_acildi', params:{hl_dil, hl_sonuc:'tamam'|'gecersiz'}} gönderenin origin'ine gider.
    Ürün komutu geçerliyse hemen {type:'hl_atolye', event:'hl_atolye_urun_alindi', params:{hl_dil, hl_urun}}, ürün hazır olunca hl_atolye_urun_hazir.
    Atölye GA/gtag yüklemez, çerez/depolama kullanmaz; izin (consent) üst sayfanın işidir. */
 (function (root) {
@@ -64,6 +66,8 @@
     const id = typeof data.urun === 'string' ? data.urun.trim().toUpperCase() : '';
     return PRODUCTS.includes(id) ? id : '';
   }
+  // Ana siteden numune formu açma komutu mu: {type:'hl_site', komut:'numune'}.
+  function isSampleCommand(data) { return !!data && typeof data === 'object' && data.type === 'hl_site' && data.komut === 'numune'; }
   // Olay dışı (GA'ya gitmeyen) mesajların hedefi: doğrudan üst çerçevenin origin'i, komut kabul edilen origin'lerden biriyse.
   // Atölye github.io önizlemesinde çalışıyorsa önizleme origin'i de geçerli (commandOrigins ile aynı mantık).
   function parentOrigin(referrer, ancestorOrigins, selfOrigin) {
@@ -119,11 +123,18 @@
     return { send };
   }
   // Ana site → atölye ürün değiştirme. select(id) ürünü seçen işlevdir (Promise dönebilir).
-  function listen(win, select) {
+  // openSample() numune formunu açar (true/false ya da Promise); verilmezse numune komutu 'gecersiz' yanıtlanır.
+  function listen(win, select, openSample) {
     const accepted = commandOrigins(win.location && win.location.origin);
     function onMessage(e) {
       try {
         if (!e || e.source !== win.parent || win.parent === win || !accepted.includes(e.origin)) return;
+        const lang = () => LANGS.includes(win.HLI18n && win.HLI18n.lang) ? win.HLI18n.lang : 'tr';
+        if (isSampleCommand(e.data)) {
+          const answer = ok => { try { e.source.postMessage({ type: TYPE, event: 'hl_atolye_numune_acildi', params: { hl_dil: lang(), hl_sonuc: ok ? 'tamam' : 'gecersiz' } }, e.origin); } catch { /* yok say */ } };
+          Promise.resolve().then(() => (typeof openSample === 'function' ? openSample() : false)).then(ok => answer(!!ok), () => answer(false));
+          return;
+        }
         const id = siteCommand(e.data);
         if (id === null) return;
         const reply = ok => { try { e.source.postMessage({ type: TYPE, event: 'hl_atolye_urun_hazir', params: { hl_dil: LANGS.includes(win.HLI18n && win.HLI18n.lang) ? win.HLI18n.lang : 'tr', hl_urun: ok ? id : '', hl_sonuc: ok ? 'tamam' : 'gecersiz' } }, e.origin); } catch { /* yanıt gönderilemezse ana site eski yönteme döner */ } };
@@ -137,7 +148,7 @@
     win.addEventListener('message', onMessage);
     return onMessage;
   }
-  const api = { TYPE, ORIGINS, EVENTS, SHARE_METHODS, SHARE_CONTENT, WHATSAPP_CONTENT, WHATSAPP_METHODS, PRODUCTS, PREVIEW_ORIGIN, HEIGHT_STEP, HEIGHT_INTERVAL, targetOrigin, parentOrigin, payload, commandOrigins, siteCommand, heightMessage, heightReporter, designMessage, designWatcher, listen, create };
+  const api = { TYPE, ORIGINS, EVENTS, SHARE_METHODS, SHARE_CONTENT, WHATSAPP_CONTENT, WHATSAPP_METHODS, PRODUCTS, PREVIEW_ORIGIN, HEIGHT_STEP, HEIGHT_INTERVAL, targetOrigin, parentOrigin, payload, commandOrigins, siteCommand, isSampleCommand, heightMessage, heightReporter, designMessage, designWatcher, listen, create };
   if (typeof module !== 'undefined' && module.exports) { module.exports = api; return; }
   const events = create(root);
   root.HijyenLabAtolyeEvents = Object.freeze({ ...api, send: events.send });
@@ -155,7 +166,7 @@
     if (id === 'BM41') { if (!root.HijyenLabHeaterProduct) throw Error('hazır değil'); return root.HijyenLabHeaterProduct.open(); }
     if (typeof root.selectProduct !== 'function') throw Error('hazır değil');
     return root.selectProduct(id);
-  }));
+  }), () => whenReady().then(() => !!(root.HijyenLabSampleRequest && root.HijyenLabSampleRequest.open())));
   // iframe içindeyken içerik yüksekliğini üst sayfaya bildir (ResizeObserver; ≥8 px değişim, en çok ≈5/sn).
   function framedOrigin() {
     if (!root.parent || root.parent === root) return null;
