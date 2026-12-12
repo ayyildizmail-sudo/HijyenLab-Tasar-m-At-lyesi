@@ -54,7 +54,7 @@ AŞAMA 1 · HAZIRLIK, BÜTÜN SİTE (≈ 3–4 saat, 1. gün)
       bilgisayarda açın → hijyenlab-kurulum/veri/gorseller/hijyenlab-site/ içindeki BÜTÜN dosyalar
                                                     → /wp-content/uploads/hijyenlab-site/
       Kontrol: şu iki adres tarayıcıda açılmalı:
-        https://www.hijyenlab.com/wp-content/uploads/hijyenlab-yeni-sayfalar/oshibori-tabak-yesil-cay.webp
+        https://www.hijyenlab.com/wp-content/uploads/hijyenlab-yeni-sayfalar/pamuklu-oshibori-havlu-yesil-cay.webp
         https://www.hijyenlab.com/wp-content/uploads/hijyenlab-blog/logolu-rulo-islak-havlu-beyaz-renkli.webp
         https://www.hijyenlab.com/wp-content/uploads/hijyenlab-site/hijyenlab-logo-kobalt.svg
       (Ana sayfalar görsellerini bu üçüncü klasörden alır; yüklenmezse ana sayfada görseller kırık çıkar.)

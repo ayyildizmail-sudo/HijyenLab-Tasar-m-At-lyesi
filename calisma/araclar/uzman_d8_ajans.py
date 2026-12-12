@@ -95,8 +95,9 @@ def blog_gorsel(t, L):
     if L == 'tr':
         return t
     t = re.sub(r'(hijyenlab-site/)(logolu-rulo-islak-havlu-25x30(?:-480)?\.webp)', r'\g<1>' + L + r'-\2', t)
+    # (yabanci kopyanin adi sonra uzman_d9_gorsel_ad ile o dilin kelimelerine cevrilir)
     # ölçü görseli: dildeki sürümü (480'lik küçük kopyası yok; srcset kalkar, 745 px tek dosya yeter)
-    t = re.sub(r'(<img src="/wp-content/uploads/hijyenlab-blog/)rulo-islak-havlu-paketi-olcek\.webp"'
+    t = re.sub(r'(<img src="/wp-content/uploads/hijyenlab-blog/)rulo-islak-havlu-paketi-(?:olcek|gercek-boyut)\.webp"'
                r' srcset="[^"]*"(?: sizes="[^"]*")?',
                r'\g<1>' + L + '-rulo-islak-havlu-paketi-olcek.webp"', t)
     return t

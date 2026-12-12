@@ -17,6 +17,10 @@ Eklenti şunları kendisi yapar:
   - 11 dilin ana sayfası (eskisi yedeklenir)
   - Doğru adresler, Yoast başlık / açıklama / paylaşım görseli, WPML dil bağlantıları, görseller ve yazı tipleri
     (/wp-content/uploads/hijyenlab-site/, hijyenlab-yeni-sayfalar/, hijyenlab-blog/)
+  - Görseller Ortam Kütüphanesi'ne başlık ve alt metinle kaydedilir (eklenti sürüm 1.2.0; telefon için
+    küçük kopyalar kaydedilmez). Görsel dosya adları her dilde o dilin kelimeleriyle hazırdır; adları
+    DEĞİŞTİRMEYİN, sayfalar bu adlarla bağlıdır. "Her şeyi geri al" bu kayıtları kaldırır, dosyalara dokunmaz.
+  - Görsel site haritası: Yoast'un sayfa site haritasına her sayfanın görselleri alt metniyle eklenir
   - Çerez izni + Google Analytics (başlık kodu; WPCode gerekmez), yabancı ana sayfalardaki canonical hatası
   - Yeni diller (Yunanca, Bulgarca, İtalyanca) WPML'de etkinleşir
   - Joinchat ve eski çerez eklentisi kapanır (onay kutularıyla); eski "KARGO ÜCRETSİZ" yazısı silinir;
@@ -166,6 +170,8 @@ düğmesine BASMAYIN: düğme kurulumu yapar ve siteyi aynı anda yayına alır,
       - Ayarlar → Okuma: "Arama motorlarının bu siteyi dizine eklemesini engelle" kutusu BOŞ.
       - Mümkünse "Alan adı" mülkü ekleyin (www, kök ve atolye alt adresini birlikte kapsar).
       - Site haritaları → sitemap_index.xml → Gönder.
+      - Kontrol: tarayıcıda /page-sitemap.xml açın; ürün sayfalarının altında "Görseller" sayısı 0 olmamalı.
+        Medya → Kütüphane'de "kokulu ıslak havlu" araması isimli görselleri göstermeli.
       - URL denetimi → "Dizine eklenmesini iste": 11 ana sayfa ve birkaç ürün sayfası.
       - Bing Web Yöneticisi Araçları'na Search Console'dan içe aktarın.
 

@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       HijyenLab Kurulum
  * Description:       HijyenLab yeni sitesini (11 dil: ana sayfalar, 6 ürün sayfası, blog) tek düğmeyle kurar; Yoast, WPML, görseller, başlık kodu ve site ayarlarını yapar. "Her şeyi geri al" değiştirdiği ayarları da geri yükler. Araçlar → HijyenLab Kurulum.
- * Version:           1.1.0
+ * Version:           1.2.0
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            HijyenLab
@@ -11,7 +11,7 @@
 
 defined('ABSPATH') || exit;
 
-define('HLK_SURUM', '1.1.0');
+define('HLK_SURUM', '1.2.0');
 define('HLK_DIR', plugin_dir_path(__FILE__));
 define('HLK_VERI', HLK_DIR . 'veri/');
 define('HLK_DILLER', 'tr,en,de,fr,es,ru,ro,ar,el,bg,it');
@@ -136,6 +136,26 @@ function hlk_dil() {
     if (!$d) $d = substr(get_locale(), 0, 2);
     return $d;
 }
+
+// Görsel site haritası (1.2.0): Yoast sayfa haritasına, eklentinin kurduğu sayfalardaki
+// HijyenLab görselleri (alt metniyle) eklenir; Google Görseller bu listeyi okur.
+add_filter('wpseo_sitemap_urlimages', function ($images, $post_id) {
+    if (!metadata_exists('post', $post_id, '_hlk_grup') && !metadata_exists('post', $post_id, '_hlk_ana') && !metadata_exists('post', $post_id, '_hlk_yeni_ana')) return $images;
+    $c = (string) get_post_field('post_content', $post_id) . (string) get_post_meta($post_id, '_elementor_data', true);
+    $c = str_replace(array('\\/', '\\"'), array('/', '"'), $c);
+    if (!preg_match_all('#<img\b[^>]*>#i', $c, $m)) return $images;
+    $var = array();
+    foreach ((array) $images as $i) if (!empty($i['src'])) $var[$i['src']] = true;
+    foreach ($m[0] as $img) {
+        if (!preg_match('#src="(/wp-content/uploads/hijyenlab-(?:site|yeni-sayfalar|blog)/[^"]+\.(?:webp|jpe?g|png))"#i', $img, $s)) continue;
+        $u = home_url($s[1]);
+        if (isset($var[$u])) continue;
+        $var[$u] = true;
+        $alt = preg_match('#alt="([^"]*)"#i', $img, $a) ? html_entity_decode($a[1], ENT_QUOTES, 'UTF-8') : '';
+        $images[] = array('src' => $u, 'alt' => $alt, 'title' => $alt);
+    }
+    return $images;
+}, 10, 2);
 
 add_action('wp_footer', function () {
     if (!hlk_ayar('impressum') || is_front_page()) return;
@@ -411,6 +431,48 @@ function hlk_yedek_meta($id, $anahtar, $degerler) {
  * 3. ADIMLAR
  * ===================================================================== */
 
+// Ortam Kütüphanesi (1.2.0): kopyalanan görseller başlık ve alt metinle kaydedilir;
+// yönetim panelinde isimli görünür. Telefon için küçük kopyalar (-480 vb.) kaydedilmez.
+// Bilgiler veri/gorsel-bilgi.json dosyasından gelir. Tekrar çalıştırmak güvenlidir.
+function hlk_ortam_kaydet() {
+    $bilgi = json_decode((string) @file_get_contents(HLK_VERI . 'gorsel-bilgi.json'), true);
+    if (!is_array($bilgi)) return array(array('uyari', 'Görsel bilgi dosyası okunamadı; görseller Ortam Kütüphanesi\'ne kaydedilmedi (sitede görünmeleri etkilenmez).'));
+    if (function_exists('set_time_limit')) @set_time_limit(300);
+    global $wpdb;
+    $var = $wpdb->get_results("SELECT post_id, meta_value FROM {$wpdb->postmeta} WHERE meta_key='_wp_attached_file' AND meta_value LIKE 'hijyenlab-%'", OBJECT_K);
+    $kayitli = array();
+    foreach ($var as $pid => $r) $kayitli[$r->meta_value] = (int) $pid;
+    $yeni = 0; $guncel = 0; $yok = 0;
+    $up = wp_upload_dir();
+    foreach ($bilgi as $yol => $b) {
+        $dosya = trailingslashit($up['basedir']) . $yol;
+        if (!is_file($dosya)) { $yok++; continue; }
+        $baslik = isset($b['t']) ? (string) $b['t'] : basename($yol);
+        $alt = isset($b['a']) ? (string) $b['a'] : '';
+        if (isset($kayitli[$yol])) {
+            $id = $kayitli[$yol];
+            if (!get_post_meta($id, '_hlk_gorsel', true)) continue; // başkasının kaydına dokunulmaz
+            wp_update_post(wp_slash(array('ID' => $id, 'post_title' => $baslik, 'post_excerpt' => $alt)));
+            update_post_meta($id, '_wp_attachment_image_alt', wp_slash($alt));
+            $guncel++;
+            continue;
+        }
+        $tip = wp_check_filetype($dosya);
+        $id = wp_insert_attachment(wp_slash(array('post_title' => $baslik, 'post_excerpt' => $alt, 'post_content' => '', 'post_status' => 'inherit',
+            'post_mime_type' => $tip['type'] ? $tip['type'] : 'image/webp', 'guid' => trailingslashit($up['baseurl']) . $yol)), false, 0, true);
+        if (is_wp_error($id) || !$id) continue;
+        update_post_meta($id, '_wp_attached_file', $yol);
+        update_post_meta($id, '_wp_attachment_image_alt', wp_slash($alt));
+        update_post_meta($id, '_hlk_gorsel', 1);
+        $o = @getimagesize($dosya);
+        if ($o) wp_update_attachment_metadata($id, array('width' => $o[0], 'height' => $o[1], 'file' => $yol, 'sizes' => array()));
+        $yeni++;
+    }
+    $s = array(array('tamam', "Ortam Kütüphanesi: $yeni görsel başlık ve alt metinle eklendi" . ($guncel ? ", $guncel görselin bilgisi güncellendi" : '') . '.'));
+    if ($yok) $s[] = array('uyari', "$yok görsel dosyası bulunamadığı için Ortam Kütüphanesi'ne eklenmedi.");
+    return $s;
+}
+
 // Adım 1: bütün site için hazırlık. $kapat: yönetim sayfasında işaretli bırakılan eklenti dosyaları
 function hlk_hazirlik($kapat = array()) {
     $s = array();
@@ -419,6 +481,7 @@ function hlk_hazirlik($kapat = array()) {
         list($t, $h) = hlk_kopyala(HLK_VERI . 'gorseller/' . $k, WP_CONTENT_DIR . '/uploads/' . $k);
         $s[] = array($h ? 'hata' : 'tamam', "Görseller → /wp-content/uploads/$k/ ($t dosya" . ($h ? ", $h dosya YAZILAMADI: klasör izinlerine bakın" : '') . ')');
     }
+    $s = array_merge($s, hlk_ortam_kaydet());
     // llms.txt
     $kok = ABSPATH . 'llms.txt';
     hlk_yedek_al('dosya', 'llms.txt', is_file($kok) ? (string) @file_get_contents($kok) : null);
@@ -827,6 +890,15 @@ function hlk_geri_al() {
         hlk_yoast_yenile($id);
         $s[] = array('tamam', 'Ana sayfa #' . $id . ' (' . strtoupper(hlk_dil_kodu($id)) . ') eski hâline döndü.');
     }
+    // 3b) Ortam Kütüphanesi kayıtları (görsel dosyaları silinmez; yalnız kayıtlar kalkar)
+    $q = get_posts(array('post_type' => 'attachment', 'post_status' => 'any', 'posts_per_page' => -1, 'fields' => 'ids', 'meta_key' => '_hlk_gorsel'));
+    global $wpdb;
+    foreach ($q as $id) { // wp_delete_post dosyayı da silerdi; kayıt doğrudan kaldırılır
+        $wpdb->delete($wpdb->postmeta, array('post_id' => (int) $id));
+        $wpdb->delete($wpdb->posts, array('ID' => (int) $id, 'post_type' => 'attachment'));
+        clean_post_cache((int) $id);
+    }
+    if ($q) $s[] = array('tamam', count($q) . ' görselin Ortam Kütüphanesi kaydı kaldırıldı.');
     // 4) silinen meta değerleri (canonical, "KARGO ÜCRETSİZ" açıklamaları)
     $n = 0;
     foreach ((array) (isset($y['meta']) ? $y['meta'] : array()) as $k => $degerler) {

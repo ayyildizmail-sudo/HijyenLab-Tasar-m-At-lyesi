@@ -117,6 +117,9 @@ KAPAK = {
     20: ('s', 'otel-logolu-islak-havlu-800.webp', 'f'),
     21: ('s', 'ucretsiz-numune-katli-islak-havlu.webp', 'c'),
 }
+# 12.12.2026: gorseller SEO adlarina gecti (uzman_d9_gorsel_ad); kapaklar yeni adlarla aranir
+from uzman_d9_gorsel_ad import hedef as _yeni_ad
+KAPAK = {n: (k, _yeni_ad(ad) or ad, c) for n, (k, ad, c) in KAPAK.items()}
 BLOG_BASLIK = {
     'tr': 'Islak havlu rehberi ve blog', 'en': 'Wet towel guide and blog', 'de': 'Ratgeber und Blog zu feuchten Tüchern',
     'fr': 'Guide et blog des serviettes humides', 'es': 'Guía y blog de toallas húmedas', 'it': 'Guida e blog sulle salviette rinfrescanti',

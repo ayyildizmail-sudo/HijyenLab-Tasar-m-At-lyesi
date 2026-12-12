@@ -7,6 +7,8 @@
 # Kullanım: python3 araclar/paylasim_uret.py   (Chromium + Playwright ve Google Fonts erişimi gerekir)
 import os, re, glob, json, base64, subprocess, html, tempfile
 from PIL import Image
+import sys as _sys; _sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from uzman_d9_gorsel_ad import tr_karsilik as _tr_ad  # 12.12.2026: dile özgü görsel adı -> Türkçe ad (ürün/fotoğraf ayrımı için)
 
 K = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 T = K + '/teslim'
@@ -111,7 +113,7 @@ for f in sorted(glob.glob(T + '/yeni-sayfalar/*/hijyenlab-*-*.html')):
     bas = html.unescape(re.sub(r'<[^>]+>', '', m.group(1))).strip()
     alt = html.unescape(re.sub(r'<[^>]+>', '', m.group(2) or '')).strip() or KART[L][1]
     cip = CIP.get(urun, {}).get(L, (KART[L][2], KART[L][3]))
-    isler.append((sayfa(L, bas, alt, cip, veri(png, 'image/png'), 'paketi' not in g.group(1) and 'isiticisi' not in g.group(1)), f'{OUT}/paylasim-{urun}-{L}.jpg'))
+    isler.append((sayfa(L, bas, alt, cip, veri(png, 'image/png'), 'paketi' not in _tr_ad(g.group(1)) and 'isiticisi' not in _tr_ad(g.group(1))), f'{OUT}/paylasim-{urun}-{L}.jpg'))
 
 # Blog yazısı kartları: başlık + yazının ilk görseli (fotoğraf geniş ve saydamsızsa sağ yarıyı doldurur, değilse açık mavi zeminde)
 BLOG_ETIKET = {'tr': 'HijyenLab Blog', 'ar': 'مدونة HijyenLab'}

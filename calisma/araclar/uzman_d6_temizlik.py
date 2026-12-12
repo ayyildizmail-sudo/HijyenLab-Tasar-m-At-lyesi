@@ -113,6 +113,27 @@ KESIT = ['katli-islak-havlu-paketi', 'rulo-islak-havlu-paketi', 'islak-mendil-pa
          'baskisiz-', 'isiticisi-bm41.', 'isiticisi-bm41-480', 'isiticisi-bm41-on', 'isiticisi-oshibori', 'soguk-havlu-buzdolabi', 'logolu-islak-mendil-7x12',
          'logolu-islak-mendil.', 'logolu-rulo-islak-havlu-25x30', 'logolu-rulo-islak-havlu-beyaz-renkli',
          'logolu-katli-islak-havlu-20x25', 'logolu-oshibori-pamuklu', 'logolu-islak-havlu-referans-', 'ifra-logo']
+
+
+def _kesit_yeni_adlar(kesit):
+    """12.12.2026: gorseller SEO adlarina gecti. Eski adlardan birini yakalayan her parca icin, yeni adi
+    listedeki hicbir parcayla yakalanmayan gorselin yeni kokunu (genislik eki olmadan) listeye ekler."""
+    try:
+        from uzman_d9_gorsel_ad import hedef, _ESKI_LISTE
+    except ImportError:
+        return []
+    if not os.path.exists(_ESKI_LISTE):
+        return []
+    ek = set()
+    for a in (x.strip() for x in open(_ESKI_LISTE, encoding='utf-8')):
+        y = hedef(a) if a else None
+        if not y or y == a or not any(k in a for k in kesit) or any(k in y for k in kesit):
+            continue
+        ek.add(re.sub(r'-(?:480|600|800|1200)$', '', y.rsplit('.', 1)[0]))
+    return sorted(ek)
+
+
+KESIT = KESIT + _kesit_yeni_adlar(KESIT)
 CARPMA_ISARET = '<style id="hl-kesit">'
 CARPMA = (CARPMA_ISARET + '/* beyaz zeminli ürün kesitleri renkli zeminde beyaz dikdörtgen bırakmasın (d6) */'
           + ','.join('img[src*="%s"]' % k for k in KESIT)

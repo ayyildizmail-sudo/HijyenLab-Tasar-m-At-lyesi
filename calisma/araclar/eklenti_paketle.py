@@ -1,7 +1,7 @@
 # HijyenLab Kurulum eklentisini (WordPress) teslim dosyalarından üretir.
 # Çıktı: calisma/teslim/hijyenlab-kurulum.zip  (paketle.py bunu pakete "1-eklenti/" olarak koyar)
 # Sıra: derleme betikleri → son_duzeltmeler.py → eklenti_paketle.py → paketle.py
-import os, re, glob, json, zipfile, html
+import html, os, re, glob, json, zipfile
 
 K = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 T = K + '/teslim'
@@ -98,6 +98,55 @@ adresler = [s['adres'] for s in sayfalar]
 assert len(adresler) == len(set(adresler)), 'aynı adres iki kez'
 assert {s['dil'] for s in sayfalar} == set(DILLER)
 
+GORSEL_KLASOR = {'hijyenlab-site': 'gorseller', 'hijyenlab-yeni-sayfalar': 'yeni-sayfalar/gorseller', 'hijyenlab-blog': 'blog/gorseller'}
+
+
+TR_HARF = {'islak': 'ıslak', 'sicak': 'sıcak', 'soguk': 'soğuk', 'baskisiz': 'baskısız', 'baskili': 'baskılı', 'yesil': 'yeşil',
+           'cay': 'çay', 'cicegi': 'çiçeği', 'katli': 'katlı', 'isiticisi': 'ısıtıcısı', 'resmi': 'resmî', 'sirket': 'şirket',
+           'buzdolabinda': 'buzdolabında', 'buzdolabi': 'buzdolabı', 'ucakta': 'uçakta', 'gercek': 'gerçek', 'boyut': 'boyut',
+           'ahsap': 'ahşap', 'altlikta': 'altlıkta', 'ornek': 'örnek', 'haritasi': 'haritası', 'dunya': 'dünya', 'ihracat': 'ihracat',
+           'referans': 'referansı:', 'valiligi': 'Valiliği', 'istanbul': 'İstanbul', 'ankara': 'Ankara', 'ambalajsiz': 'ambalajsız'}
+
+
+def insan_adi(ad):
+    """Alt metni olmayan görsel için okunur başlık: 'logolu-islak-havlu-referans-hilton.webp' -> 'Logolu ıslak havlu referansı: hilton'."""
+    k = ad.rsplit('.', 1)[0]
+    if re.match(r'^(?:en|de|fr|es|ru|ro|ar|el|bg|it)-', k):
+        return k[3:].replace('-', ' ').capitalize()
+    s = ' '.join(TR_HARF.get(w, w) for w in k.split('-'))
+    return s[:1].upper() + s[1:]
+
+
+def gorsel_bilgi(sayfalar):
+    """{'hijyenlab-site/ad.webp': {'t': başlık, 'a': alt metin}}: sayfalardaki <img> alt metinlerinden.
+    Dil önekli görsel o dilin sayfasındaki metni, öneksiz görsel Türkçe metni alır. Telefon için küçük
+    kopyalar (-480/-600/-800) kaydedilmez."""
+    altlar = {}
+    for s in sayfalar:
+        h = open(f"{T}/{s['dosya']}", encoding='utf-8').read()
+        for img in re.findall(r'<img\b[^>]*>', h):
+            m = re.search(r'(?<![a-z-])(?:data-)?src="/wp-content/uploads/(hijyenlab-(?:site|yeni-sayfalar|blog))/([^"/]+)"', img)
+            a = re.search(r'alt="([^"]*)"', img)
+            if m and a and a.group(1).strip():
+                altlar.setdefault((m.group(1), m.group(2)), {}).setdefault(s['dil'], html.unescape(a.group(1)).strip())
+    out = {}
+    for k, kl in GORSEL_KLASOR.items():
+        adlar = sorted(os.listdir(f'{T}/{kl}'))
+        for ad in adlar:
+            if not re.search(r'\.(webp|jpe?g|png)$', ad):
+                continue
+            kok = re.sub(r'-(?:480|600|800)(\.[a-z]+)$', r'\1', ad)
+            if kok != ad and any(x.startswith(kok.rsplit('.', 1)[0]) and x != ad for x in adlar):
+                continue
+            dil = ad[:2] if re.match(r'^(?:en|de|fr|es|ru|ro|ar|el|bg|it)-', ad) else 'tr'
+            v = altlar.get((k, ad), {})
+            alt = v.get(dil) or v.get('tr') or ''
+            baslik = alt or insan_adi(ad)
+            out[f'{k}/{ad}'] = {'t': baslik[:180], 'a': alt or baslik[:180]}
+    out['hijyenlab-site/hijyenlab-logo-kobalt.png'] = {'t': 'HijyenLab logosu', 'a': 'HijyenLab logosu'}
+    return out
+
+
 # zip: eklenti kodu + veri
 with zipfile.ZipFile(OUT, 'w', zipfile.ZIP_DEFLATED) as z:
     for f in sorted(glob.glob(KAYNAK + '/**/*', recursive=True)):
@@ -122,6 +171,8 @@ with zipfile.ZipFile(OUT, 'w', zipfile.ZIP_DEFLATED) as z:
     for f in ana_gorsel:
         assert os.path.basename(f) not in ('hijyenlab-paylasim-1200x630.jpg', 'hijyenlab-paylasim-1200x630-en.jpg', 'hijyenlab-logo-kobalt.svg', 'hijyenlab-logo-kobalt.png'), f
         z.write(f, 'hijyenlab-kurulum/veri/gorseller/hijyenlab-site/' + os.path.basename(f))
+    # 12.12.2026: Ortam Kütüphanesi için görsel başlık ve alt metinleri (eklenti Hazırlıkta okur)
+    z.writestr('hijyenlab-kurulum/veri/gorsel-bilgi.json', json.dumps(gorsel_bilgi(sayfalar), ensure_ascii=False, indent=0))
     for f in ['hijyenlab-baslik-kodu.html', 'llms.txt', 'hijyenlab-form-eposta.php']:
         z.write(f'{T}/{f}', 'hijyenlab-kurulum/veri/' + f)
 print(OUT, say, 'ana sayfa görseli:', len(ana_gorsel), round(os.path.getsize(OUT) / 1e6, 1), 'MB')
