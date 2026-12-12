@@ -4,6 +4,8 @@ SÜRE (gerçekçi):
   - Atölye ve Cloudflare: 2–3 gün (çoğu DNS bekleme). Siteden ÖNCE başlar: aşağıdaki 0. bölüm.
   - Sitenin kendisi: yaklaşık 1 iş günü (deneme sitesinde prova, kurulum, 11 dilin menüsü, GTM, testler).
   Önerilen takvim: yayından 2 gün önce 0. bölüm · 1 gün önce 1. bölüm · yayın günü 2. bölüm · ertesi gün 3. bölüm.
+  Yayın tarihini ve saatini, yayın günü nöbetçisini (WhatsApp, atölye paneli ve info@ e-postasını izleyecek kişi)
+  HijyenLab ile birlikte belirleyin. Yayını mesai saatinde, hafta içi (cuma hariç) yapın.
 
 Size gereken dosyalar: hijyenlab-kurulum.zip (WordPress eklentisi, yaklaşık 21 MB) ve bu talimat.
 Yardımcı listeler (bu pakette): MENU_LISTESI.txt, YONLENDIRME_LISTESI.txt, YAYIN_GUNU_TEST_LISTESI.txt,
@@ -79,10 +81,15 @@ düğmesine BASMAYIN: düğme kurulumu yapar ve siteyi aynı anda yayına alır,
   1.7 The7 alt bilgi: "© 2022" yılını güncelleyin. WPML → Dize çevirisi: alt bilgi ve üst menü metinleri için
       el, bg, it dillerini doldurun (yoksa Yunanca sayfada Türkçe alt bilgi çıkar).
   1.8 Google Etiket Yöneticisi (GTM-N2ZGRNSZ) — HAZIRLAYIN AMA YAYIMLAMAYIN (yayın günü, 2.6):
-      a) GA4 (G-YTYTTW115Q) tek yerden yüklenmeli. Yeni başlık kodu GA4'ü çerez iznine göre kendisi yükler.
-         Bu yüzden: sayfa başlığına elle eklenmiş eski gtag bloğunu (The7 özel başlık kodu ya da başlık eklentisi)
-         yayın günü kaldırın; aynı yerdeki google-site-verification satırını SİLMEYİN (Search Console doğrulaması).
-         GTM'deki GA4 "Google etiketi"ni (G-YTYTTW115Q) duraklatın.
+      a) GA4 (G-YTYTTW115Q) TEK YERDEN yüklenmeli. Hangi yoldan yükleneceğine siz karar verin; iki yol da olur:
+         YOL 1 (başlık kodu): Yeni başlık kodu GA4'ü çerez iznine göre kendisi yükler. Sayfa başlığına elle
+           eklenmiş eski gtag bloğunu (The7 özel başlık kodu ya da başlık eklentisi) yayın günü kaldırın ve
+           GTM'deki GA4 "Google etiketi"ni (G-YTYTTW115Q) duraklatın. GTM yalnız Google Ads için kalır.
+         YOL 2 (GTM): GA4 GTM'den yüklenir. Başlık kodundaki GA4 yüklemesini kapatın (eklenti ayarı ya da
+           başlık kodundaki GA4 satırı), eski gtag bloğunu kaldırın. GTM'deki GA4 etiketi çerez iznine bağlı
+           çalışmalı (Consent Mode: analytics_storage); hl_* olayları dataLayer'dan GA4 etkinliğine aktarılmalı.
+         Her iki yolda da: aynı yerdeki google-site-verification satırını SİLMEYİN (Search Console doğrulaması).
+         Kontrol: GA4 DebugView'da her sayfa görüntülemesi TEK kez görünmeli.
       b) Google Ads dönüşümleri (AW-16857503124) eski siteye bağlı (Joinchat, callto, WPForms). Yeni tetikleyiciler
          (tür: Özel etkinlik):
            WhatsApp dönüşümü  → etkinlik adı hl_whatsapp|hl_numune|hl_yazili_teklif ("Normal ifade" işaretli)
@@ -94,7 +101,8 @@ düğmesine BASMAYIN: düğme kurulumu yapar ve siteyi aynı anda yayına alır,
   1.9 GA4 → Yönetici:
       - Özel tanımlar → Özel boyut oluştur (kapsam: Etkinlik): bolum, dil, metin, urun, adim, yontem, icerik, hedef.
       - Veri saklama → 14 ay.
-      - Veri akışı → Etiketleme ayarları → İç trafiği tanımla: ofis IP'si; Veri filtreleri → "İç trafik" etkin.
+      - Veri akışı → Etiketleme ayarları → İç trafiği tanımla: ofis IP'si (ofis IP adresini HijyenLab ile birlikte
+        belirleyin); Veri filtreleri → "İç trafik" etkin.
       - Not: yeni kod GA4'ü ancak ziyaretçi çereze izin verince yükler. Yayından sonra oturum sayısı belirgin
         düşer; bu hata değildir. Yayın gününe GA4'te bir not ekleyin.
   1.10 DENEME SİTESİNDE PROVA (ŞART): Barındırma panelindeki "Staging" ya da "WP Staging" ile kopyada 2.1–2.5
