@@ -122,6 +122,19 @@ Bu adımlardan emin değilseniz atlayın: bildirim kapalı kalır, site ve panel
 
 Gönderimle kendiliğinden yayın olmaz.
 
+### Yeni göç varsa önce yedek (ör. `0009_lead_quote_code`)
+
+İş akışı göçü yayından hemen önce uzak D1'e uygular ve geri almaz. `drizzle/` altında yeni bir `.sql` dosyası geldiyse (en son `0009_lead_quote_code.sql`: talebe teklif kodu ve ön teklif tutarı sütunları ile kod indeksi) yayını başlatmadan **önce** canlı veritabanının yedeğini alın:
+
+```sh
+npx wrangler d1 export hijyenlab-atolye --remote --output yedek-$(date +%Y%m%d-%H%M).sql
+npx wrangler d1 time-travel info hijyenlab-atolye
+```
+
+- İkinci komutun verdiği zamanı not edin; geri dönüş `wrangler d1 time-travel restore` ile yapılır.
+- Yedek dosyası müşteri talepleri (kişisel veri) içerir: depoya, sohbete veya ortak klasöre koymayın.
+- `0009` yalnız sütun ve indeks ekler; eski talepler aynen kalır, kodları boştur. Ayrıntı: `docs/YEDEK_VE_GOC.md`.
+
 ## 7. Yayın sonrası denetim
 
 - `https://atolye.hijyenlab.com/?lang=tr` ve `?lang=en` açılıyor mu?

@@ -649,6 +649,12 @@ globalThis.getHijyenLabSummaryHelpContext=function(){
  return {printMode:isUnprinted()?'unprinted':'printed',product:currentProduct().label,business:String($('customerName')?.value||'').trim().slice(0,80),quantity,fragrance:fragranceSnapshot()?.id==='other'?'Diğer':fragranceSnapshot()?.label||'',totalLine:Number.isFinite(latest.subtotal)?quoteTotalLabel(latest)+': '+money(latest.subtotal):'',plateLine:latest.plateUnknown?'Klişe bedeli: teknik inceleme sonrası eklenir':Number.isFinite(latest.plate)?'Klişe bedeli: '+money(latest.plate):'',shippingLine:Number.isFinite(latest.shipping)?'Kargo: '+money(latest.shipping):''};
 };
 
+// Ön teklif tutarı (kuruş, KDV hariç) ve klişenin dahil olup olmadığı: yalnız açık talep gönderiminde teklif koduyla birlikte
+// (visitor-requests.js). Görsel, kişisel veri veya satır ayrıntısı içermez; yurt dışında TL fiyat olmadığı için null.
+globalThis.getHijyenLabQuoteTotalSnapshot=function(){
+ if(globalThis.HLI18n?.abroad===true||!globalThis.getHijyenLabSummaryHelpContext()||!latest||!Number.isFinite(latest.subtotal))return null;
+ const totalKurus=Math.round(latest.subtotal);return Number.isSafeInteger(totalKurus)&&totalKurus>0?{totalKurus,plateIncluded:!latest.plateUnknown}:null;
+};
 // Explicit request payload only; never called for analytics and never includes source images or prices.
 globalThis.getHijyenLabLeadRequestContext=function(kind){
  if(!['complete','contact_request'].includes(kind))return null;

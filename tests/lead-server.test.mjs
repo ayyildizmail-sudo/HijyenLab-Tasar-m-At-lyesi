@@ -242,3 +242,34 @@ test('durable per-address limiter blocks with 429; missing or failing binding ne
  api.resetIpLimit?.();
 });
 
+
+// Teklif kodu (0009): yalnız HL-XXXXXX biçimi kaydedilir, geçersiz kod talebi reddettirmez (NULL);
+// ön teklif tutarı yalnız Türkiye tam talebinde; panelde yalnız sahip kodla arar, biçim sıkıdır.
+test('quote code is stored only in strict form, invalid code becomes null; owner searches leads by code',async()=>{
+ api.resetIpLimit?.();const db=database(),list=q=>api.handleAdminLeads(req('/api/admin/leads'+q,undefined,'GET'),env,db,owner,now);
+ const good=lead({quoteCode:'HL-AB23CD',quoteTotal:{totalKurus:1234567,plateIncluded:false}}),bad=lead({quoteCode:'HL-AB1OCD'}),weird=lead({quoteCode:{x:1},quoteTotal:{totalKurus:-5,plateIncluded:true}}),none=lead();
+ const partial=lead({kind:'contact_request',quoteCode:'HL-ZZ99ZZ',quoteTotal:{totalKurus:500,plateIncluded:true}});
+ for(const p of [good,bad,weird,none,partial])assert.equal(api.validateLead(p),true);
+ assert.equal(api.validateLead(lead({quoteCodeX:'HL-AB23CD'})),false,'bilinmeyen alan yine reddedilir');
+ for(const p of [good,bad,weird,none,partial])await expect(await ingest(db,p),201);
+ const rows=Object.fromEntries(db.sql.prepare('SELECT id,quote_code,quote_json FROM leads').all().map(r=>[r.id,r]));
+ assert.equal(rows[good.requestId].quote_code,'HL-AB23CD');assert.deepEqual(JSON.parse(rows[good.requestId].quote_json),{totalKurus:1234567,plateIncluded:false});
+ for(const p of [bad,weird,none])assert.equal(rows[p.requestId].quote_code,null);
+ assert.equal(rows[weird.requestId].quote_json,null);assert.equal(rows[partial.requestId].quote_code,'HL-ZZ99ZZ');assert.equal(rows[partial.requestId].quote_json,null,'kısmi talepte tutar yok');
+ const found=await expect(await list('?code=hl-ab23cd'),200);assert.deepEqual(found.items.map(x=>x.id),[good.requestId]);
+ assert.equal(found.items[0].quoteCode,'HL-AB23CD');assert.deepEqual(found.items[0].quoteTotal,{totalKurus:1234567,plateIncluded:false});
+ assert.deepEqual((await expect(await list('?code=HL-AB23CD&status=closed'),200)).items,[]);
+ assert.deepEqual((await expect(await list('?code=HL-QQQQQQ'),200)).items,[]);
+ for(const q of ['?code=HL-AB1OCD','?code=','?code=AB23CD','?code=HL-AB23CD&code=HL-AB23CD',"?code=HL-AB23CD'--"])await expect(await list(q),400);
+ const all=await expect(await list(''),200);assert.equal(all.items.find(x=>x.id===none.requestId).quoteCode,null);assert.equal(all.items.find(x=>x.id===none.requestId).quoteTotal,null);
+ // Yabancı talepte kod kaydedilir, TL tutar yok sayılır.
+ const f=foreign({quoteCode:'HL-FFFFFF',quoteTotal:{totalKurus:100,plateIncluded:true}});assert.equal(api.validateLead(f),true);await expect(await ingest(db,f),201);
+ assert.deepEqual({...db.sql.prepare('SELECT quote_code,quote_json FROM leads WHERE id=?').get(f.requestId)},{quote_code:'HL-FFFFFF',quote_json:null});
+ // Sahip olmayan kodla arayamaz; müşteri tarafında kodla sorgu ucu yoktur.
+ await expect(await api.handleAdminLeads(req('/api/admin/leads?code=HL-AB23CD',undefined,'GET'),env,db,{userId:'outsider'},now),403);
+ await expect(await api.handleAdminLeads(req('/api/admin/leads?code=HL-AB23CD',undefined,'GET'),env,db,null,now),401);
+ // Veritabanı kısıtı da biçimi korur.
+ assert.throws(()=>db.sql.prepare("UPDATE leads SET quote_code='HL-abcdef' WHERE id=?").run(good.requestId),/CHECK/);
+ assert.throws(()=>db.sql.prepare("UPDATE leads SET quote_json='{' WHERE id=?").run(good.requestId),/CHECK/);
+ api.resetIpLimit?.();
+});
