@@ -67,3 +67,18 @@ Talep formu ilk günden açık olacağı için canlı veritabanında (D1) müşt
 
 - Göç yarıda hata verirse tablo karışık durumda kalabilir (bunun olmayacağı doğrulanmadı). Bu durumda yeni kod yayına alınmaz; yedekten geri dönülür.
 - Göç başarılı ama veri eksik görünürse: platform geri sarma (yol 1) ya da kaydedilen dosyalardan elle geri yükleme.
+
+## 0009 göçü: teklif kodu (`0009_lead_quote_code.sql`)
+
+- Ne ekler: `leads` tablosuna boş olabilen `quote_code` (yalnız `HL-` + 6 karakter, I/O/0/1 yok) ve `quote_json` (müşteri ekranındaki ön teklif tutarı, kuruş, KDV hariç; klişe dahil mi) sütunları, `leads_quote_code_idx` indeksi.
+- Tabloyu yeniden kurmaz (yalnız `ALTER TABLE … ADD` ve `CREATE INDEX`). Eski talepler, durum geçmişi ve analitik değişmez; eski taleplerde kod boştur.
+- Logo ya da görsel kaydedilmez. Kodla müşteriye açık sorgu yoktur; kod yalnız yönetim panelinde aranır.
+- Denendi: `tests/migration-data-preservation.test.mjs` (0000–0008 uygulanmış, örnek veri dolu kopyada 0009; veriler birebir aynı, bütünlük temiz, kısıt ve indeks çalışıyor) ve yerel `wrangler d1 migrations apply --local`. Gerçek canlı veriyle denenmedi.
+
+Canlıya çıkış sırası:
+
+1. **Yedek al:** `npx wrangler d1 export hijyenlab-atolye --remote --output yedek-<tarih>.sql` ve `npx wrangler d1 time-travel info hijyenlab-atolye` çıktısındaki zamanı not et.
+2. **Yayın iş akışını çalıştır:** göçü uygular, sonra kodu yayına alır.
+3. **Kontrol et:** panelde eski talepler görünüyor mu; yeni bir talepte “Kod: HL-…” rozeti çıkıyor mu; “Teklif koduyla ara” bu talebi buluyor mu.
+
+Geri dönüş: eski kod yeni sütunları okumaz, bu yüzden yalnız kodu geri almak yeterlidir. Veri bozulursa `wrangler d1 time-travel restore hijyenlab-atolye --timestamp <göç-öncesi-zaman>` ya da alınan yedek.

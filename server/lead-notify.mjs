@@ -43,6 +43,8 @@ export function summarize(lead, id, now) {
     'Ürün: ' + product + (lead.productId ? ' (' + lead.productId + ')' : ''),
     'Baskı: ' + (lead.printMode === 'unprinted' ? 'Baskısız' : 'Logolu / baskılı'),
   ];
+  // Teklif kodu kişisel veri değildir; panelde bu kodla aranır. Yalnız sıkı biçime uyan kod yazılır.
+  if (typeof lead.quoteCode === 'string' && /^HL-[A-HJ-NP-Z2-9]{6}$/.test(lead.quoteCode)) lines.push('Teklif kodu: ' + lead.quoteCode);
   // Görselsiz fiyat akışı: yalnız beyan türü, zemin ve renk sayısı (kişisel veri değil).
   const d = lead.design;
   if (d && d.source === 'declared') lines.push('Tasarım: Görsel yok · müşteri renk beyanı (' + (d.ground === 'colored' ? 'renkli' : 'beyaz') + ' zemin, ' + Number(d.inkCount) + ' renk)');

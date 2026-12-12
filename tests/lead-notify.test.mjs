@@ -77,6 +77,9 @@ test('yurt dışı talebi koli ve dil ile özetlenir', () => {
 test('Türkiye özel koku alt sınırı e-postada ürüne göre yazılır (Oshibori 10.000, diğerleri 20.000)', () => {
   assert.ok(summarize(lead({ quantity: 20000, fragrance: null, customFragrance: 'X' }), 'x', now).lines.includes('Özel koku istendi (en az 20.000 adet)'));
   assert.ok(summarize(lead({ productId: 'OSHIBORI', quantity: 10000, fragrance: null, customFragrance: 'X' }), 'x', now).lines.includes('Özel koku istendi (en az 10.000 adet)'));
+  // Teklif kodu kişisel veri değildir; yalnız sıkı biçimdeki kod e-postaya yazılır.
+  assert.ok(summarize(lead({ quoteCode: 'HL-AB23CD' }), 'x', now).lines.includes('Teklif kodu: HL-AB23CD'));
+  for (const bad of ['HL-AB1OCD', 'hl-ab23cd', 'HL-AB23CD\nBcc: x', null]) assert.ok(!summarize(lead({ quoteCode: bad }), 'x', now).lines.some(l => l.startsWith('Teklif kodu')));
 });
 
 test('gönderim hatası ya da yavaşlık talep kaydını bozmaz', async () => {

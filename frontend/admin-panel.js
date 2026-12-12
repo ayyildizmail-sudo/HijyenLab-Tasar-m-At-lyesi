@@ -18,6 +18,14 @@
     if (market && !lead.fragrance) return 'Özel koku: ' + market + ' (en az ' + customPallets(lead.productId) + ' palet = ' + customPallets(lead.productId) * 36 + ' koli)';
     return FRAGRANCES[lead.fragrance] || lead.fragrance;
   }
+  // Teklif kodu (frontend/reorder.js): HL- ve 6 karakter (I, O, 0, 1 yok). Arama büyük/küçük harf ve boşluk tolere eder.
+  const QUOTE_CODE = /^HL-[A-HJ-NP-Z2-9]{6}$/;
+  function normalizeCode(value) { const code = String(value || '').trim().toUpperCase(); return QUOTE_CODE.test(code) ? code : null; }
+  // Müşteri ekranındaki ön teklif (kuruş, KDV hariç). Sunucu doğrulamaz; yalnız bilgi amaçlıdır.
+  function quoteTotalText(total) {
+    if (!total || !Number.isSafeInteger(total.totalKurus) || total.totalKurus < 1) return null;
+    return (total.totalKurus / 100).toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' TL ' + (total.plateIncluded === false ? '(KDV ve klişe hariç)' : '(KDV hariç)') + ' · müşteri ekranındaki ön teklif, doğrulanmadı';
+  }
   const STAGES = Object.freeze({ visit: 'Ölçümlü ziyaret', design_started: 'Tasarım başlatıldı', design_ready: 'Tasarım hazır aşamasına ulaşıldı', fragrance_selected: 'Koku seçildi', quote_viewed: 'Teklif görüntülendi' });
   function text(value) { return value === null || value === undefined || value === '' ? 'Belirtilmedi' : String(value); }
   function count(value) { return Number.isSafeInteger(value) && value >= 0 ? value.toLocaleString('tr-TR') : '—'; }
@@ -29,10 +37,10 @@
   function mount(doc) {
     if (!doc.getElementById('adminApp')) return null;
     const $ = id => doc.getElementById(id);
-    let rows = [], nextOffset = null, generation = 0, updating = false, fetching = false;
+    let rows = [], nextOffset = null, generation = 0, updating = false, fetching = false, activeCode = null;
     function node(tag, content, className) { const element = doc.createElement(tag); if (content !== undefined) element.textContent = content; if (className) element.className = className; return element; }
     function status(message) { $('adminStatus').textContent = message; }
-    function controls() { $('adminRefresh').disabled = updating || fetching; $('adminStatusFilter').disabled = updating || fetching; $('adminLoadMore').disabled = updating || fetching; $('adminLoadMore').hidden = nextOffset === null; }
+    function controls() { $('adminRefresh').disabled = updating || fetching; $('adminStatusFilter').disabled = updating || fetching; if ($('adminCodeSubmit')) { $('adminCodeSubmit').disabled = updating || fetching; $('adminCodeClear').disabled = updating || fetching; $('adminCodeClear').hidden = !activeCode; } $('adminLoadMore').disabled = updating || fetching; $('adminLoadMore').hidden = nextOffset === null; }
     function clearPrivate() { rows = []; nextOffset = null; $('adminLeads').replaceChildren(); $('adminStats').replaceChildren(); controls(); }
     async function request(path, options = {}) {
       const controller = new AbortController(), timer = root.setTimeout(() => controller.abort(), 15000);
@@ -67,17 +75,18 @@
     }
     function renderLeads() {
       const host = $('adminLeads'); host.replaceChildren();
-      if (!rows.length) { host.append(node('p', 'Bu görünümde henüz talep yok.', 'adminEmpty')); return; }
+      if (!rows.length) { host.append(node('p', activeCode ? activeCode + ' koduyla eşleşen talep yok.' : 'Bu görünümde henüz talep yok.', 'adminEmpty')); return; }
       for (const lead of rows) {
         const article = node('article', undefined, 'adminLead'), heading = node('div', undefined, 'adminLeadHeader');
         heading.append(node('h3', text(lead.contact?.companyName || lead.contact?.contactName)), node('span', STATUS[lead.status] || 'Bilinmeyen durum', 'adminBadge'));
         heading.append(node('span', { printed: 'Baskılı', unprinted: 'Baskısız' }[lead.printMode] || 'Baskı seçimi belirtilmedi', 'adminBadge'));
         heading.append(node('span', 'Dil: ' + (LANGUAGES[lead.lang] || 'Türkçe'), 'adminBadge'));
         // Aynı telefon/e-postadan 24 saatte 3'ten fazla gelen talep: kaydedilir, e-posta bildirimi gitmez.
+        if (typeof lead.quoteCode === 'string' && QUOTE_CODE.test(lead.quoteCode)) heading.append(node('span', 'Kod: ' + lead.quoteCode, 'adminBadge adminBadgeCode'));
         if (lead.isRepeat === true) { const badge = node('span', 'Tekrar', 'adminBadge adminBadgeRepeat'); badge.title = 'Aynı telefon veya e-postayla 24 saatte 3’ten fazla talep geldi. Bu talep için bildirim e-postası gönderilmedi.'; heading.append(badge); }
         article.append(heading, node('p', (lead.kind === 'contact_request' ? 'İletişim isteği · kısmi bilgi' : lead.kind === 'complete' ? 'Tam talep' : 'Talep') + ' · ' + date(lead.createdAt), 'adminHint'));
         const details = node('dl');
-        const values = [['Baskı seçimi', { printed: 'Baskılı', unprinted: 'Baskısız' }[lead.printMode]], ['Yetkili kişi', lead.contact?.contactName], ['Telefon', lead.contact?.phone], ['E-posta', lead.contact?.email], ...(lead.market ? [['Ülke', countryName(lead.market.country)], ['Koli', lead.market.cartons + ' koli (yurt dışı: en az 1 palet = 36 koli, ürünler karışık olabilir)'], ...(lead.market.customFragrance ? [['Özel koku', lead.market.customFragrance]] : [])] : []), ['İl / ilçe', [lead.contact?.province, lead.contact?.district].filter(Boolean).join(' / ')], ['Ürün', PRODUCTS[lead.productId] || lead.productId], ['Adet', lead.quantity === null ? null : lead.quantity], ['Koku', fragranceText(lead)], ...(Number.isSafeInteger(lead.heaterQuantity) && lead.heaterQuantity > 0 ? [['Isıtıcı dolap talebi', lead.heaterQuantity + ' adet BM41 (RTD-23A) (teklif toplamına dahil değil)']] : [])];
+        const values = [['Teklif kodu', typeof lead.quoteCode === 'string' && QUOTE_CODE.test(lead.quoteCode) ? lead.quoteCode : 'Yok (kod gönderilmedi)'], ...(quoteTotalText(lead.quoteTotal) ? [['Ön teklif', quoteTotalText(lead.quoteTotal)]] : []), ['Baskı seçimi', { printed: 'Baskılı', unprinted: 'Baskısız' }[lead.printMode]], ['Yetkili kişi', lead.contact?.contactName], ['Telefon', lead.contact?.phone], ['E-posta', lead.contact?.email], ...(lead.market ? [['Ülke', countryName(lead.market.country)], ['Koli', lead.market.cartons + ' koli (yurt dışı: en az 1 palet = 36 koli, ürünler karışık olabilir)'], ...(lead.market.customFragrance ? [['Özel koku', lead.market.customFragrance]] : [])] : []), ['İl / ilçe', [lead.contact?.province, lead.contact?.district].filter(Boolean).join(' / ')], ['Ürün', PRODUCTS[lead.productId] || lead.productId], ['Adet', lead.quantity === null ? null : lead.quantity], ['Koku', fragranceText(lead)], ...(Number.isSafeInteger(lead.heaterQuantity) && lead.heaterQuantity > 0 ? [['Isıtıcı dolap talebi', lead.heaterQuantity + ' adet BM41 (RTD-23A) (teklif toplamına dahil değil)']] : [])];
         for (const [label, value] of values) details.append(node('dt', label), node('dd', text(value)));
         article.append(details, node('p', 'Talep no: ' + text(lead.id) + ' · Saklama sonu: ' + date(lead.expiresAt), 'adminHint'));
         if (lead.printMode === 'unprinted') article.append(node('p', 'Baskısız; klişe uygulanmaz', 'adminNotice'));
@@ -121,20 +130,31 @@
       fetching = true; const ticket = ++generation; controls(); status('Yükleniyor…');
       try {
         const filter = $('adminStatusFilter').value, offset = append ? nextOffset : 0;
-        const query = '?offset=' + offset + '&limit=25' + (STATUS[filter] ? '&status=' + encodeURIComponent(filter) : '');
+        const query = '?offset=' + offset + '&limit=25' + (STATUS[filter] ? '&status=' + encodeURIComponent(filter) : '') + (activeCode ? '&code=' + encodeURIComponent(activeCode) : '');
         const [leads, stats] = await Promise.all([request('/api/admin/leads' + query), append ? Promise.resolve(null) : request('/api/admin/stats?days=30')]);
         if (ticket !== generation) return;
         if (!Array.isArray(leads.items) || !(leads.nextOffset === null || Number.isSafeInteger(leads.nextOffset) && leads.nextOffset > offset)) throw new Error('Invalid response');
         rows = append ? [...rows, ...leads.items.filter(item => !rows.some(existing => existing.id === item.id))] : leads.items;
-        nextOffset = leads.nextOffset; renderLeads(); if (stats) renderStats(stats); status(rows.length + ' talep gösteriliyor.');
+        nextOffset = leads.nextOffset; renderLeads(); if (stats) renderStats(stats); status(rows.length + ' talep gösteriliyor.' + (activeCode ? ' Arama: ' + activeCode : ''));
       } catch (error) { if (ticket === generation) { clearPrivate(); failure(error); } }
       finally { if (ticket === generation) { fetching = false; controls(); } }
+    }
+    if ($('adminCodeForm')) {
+      $('adminCodeForm').onsubmit = event => {
+        event.preventDefault(); if (updating || fetching) return;
+        const raw = $('adminCodeSearch').value.trim();
+        if (!raw) { activeCode = null; load(); return; }
+        const code = normalizeCode(raw);
+        if (!code) { status('Teklif kodu HL- ile başlar ve 6 karakter içerir (ör. HL-AB23CD).'); return; }
+        activeCode = code; $('adminCodeSearch').value = code; load();
+      };
+      $('adminCodeClear').onclick = () => { if (updating || fetching) return; activeCode = null; $('adminCodeSearch').value = ''; load(); };
     }
     $('adminRefresh').onclick = () => load(); $('adminStatusFilter').onchange = () => load(); $('adminLoadMore').onclick = () => load(true);
     load();
     return Object.freeze({ load });
   }
-  const api = Object.freeze({ STATUS, PRODUCTS, FRAGRANCES, STAGES, text, count, date, mount });
+  const api = Object.freeze({ STATUS, PRODUCTS, FRAGRANCES, STAGES, text, count, date, normalizeCode, quoteTotalText, mount });
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else { root.HijyenLabAdminPanel = api; if (root.document.readyState === 'loading') root.document.addEventListener('DOMContentLoaded', () => mount(root.document), { once: true }); else mount(root.document); }
 })(typeof window !== 'undefined' ? window : globalThis);

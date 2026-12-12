@@ -2435,5 +2435,29 @@
   "Οι συσκευασίες στην εικόνα είναι ενδεικτικές. Η τιμή του θερμαντήρα είναι σε δολάρια ΗΠΑ (USD)· το ποσό σε TL υπολογίζεται με την τιμή πώλησης της Κεντρικής Τράπεζας της Τουρκίας την ημέρα της παραγγελίας.",
   "Опаковките на изображението са илюстративни. Цената на нагревателя е в щатски долари (USD); сумата в TL се изчислява по курс продава на Централната банка на Турция в деня на поръчката.",
   "Le confezioni nell’immagine sono illustrative. Il prezzo dello scaldasalviette è in dollari USA (USD); l’importo in TL viene calcolato al cambio di vendita della Banca centrale turca nel giorno dell’ordine."
+ ],
+ "Ön teklif (KDV hariç):": [
+  "Preliminary quote (excl. VAT):",
+  "Vorläufiges Angebot (ohne MwSt.):",
+  "Devis préliminaire (hors TVA) :",
+  "Presupuesto preliminar (sin IVA):",
+  "Предварительное предложение (без НДС):",
+  "Ofertă preliminară (fără TVA):",
+  "عرض سعر مبدئي (دون ضريبة القيمة المضافة):",
+  "Προκαταρκτική προσφορά (χωρίς ΦΠΑ):",
+  "Предварителна оферта (без ДДС):",
+  "Preventivo preliminare (IVA esclusa):"
+ ],
+ "Ön teklif (KDV ve klişe hariç):": [
+  "Preliminary quote (excl. VAT and printing plate):",
+  "Vorläufiges Angebot (ohne MwSt. und Druckplatte):",
+  "Devis préliminaire (hors TVA et cliché) :",
+  "Presupuesto preliminar (sin IVA ni plancha):",
+  "Предварительное предложение (без НДС и печатной формы):",
+  "Ofertă preliminară (fără TVA și clișeu):",
+  "عرض سعر مبدئي (دون ضريبة القيمة المضافة ولوح الطباعة):",
+  "Προκαταρκτική προσφορά (χωρίς ΦΠΑ και κλισέ):",
+  "Предварителна оферта (без ДДС и печатна форма):",
+  "Preventivo preliminare (IVA e cliché esclusi):"
  ]
 }

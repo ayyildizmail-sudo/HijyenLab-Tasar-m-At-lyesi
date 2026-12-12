@@ -192,3 +192,36 @@ test('owner panel shows ground Pantone code and original ink count of an adapted
  const dl=row.children.find(n=>n.tagName==='details').children.find(n=>n.tagName==='dl').children.map(n=>n.textContent);
  assert.equal(dl[dl.indexOf('Zemin Pantone kodu')+1],'286 C');assert.equal(dl[dl.indexOf('Özgün logo renk sayısı')+1],'4 renk (önizleme için uyarlandı)');
 });
+// Teklif kodu (0009): talep penceresi kodu ve ekrandaki ön teklif tutarını gönderir; görsel yok. Panel kodla arar ve kodu gösterir.
+test('lead dialog sends quote code and on-screen quote total; owner panel searches by code and shows it',async()=>{
+ const f=fixture(),sent=[];const context={...partial(),kind:'complete',productId:'BM12',quantity:10000,fragrance:'lemon',design:{source:'declared',ground:'white',inkCount:1},contact:{...partial().contact,companyName:'Test işletme'}};
+ let code='HL-AB23CD';
+ const {api}=load('visitor-requests.js',{HijyenLabReorder:{code:()=>code},getHijyenLabQuoteTotalSnapshot:()=>({totalKurus:1234567,plateIncluded:false}),getHijyenLabLeadRequestContext:()=>context,fetch:async(path,opts)=>{const b=JSON.parse(opts.body);sent.push(b);return ok({accepted:true,requestId:b.requestId});}});
+ api.mount(f.doc,{leadEnabled:true});f.get('requestComplete').onclick();
+ const preview=f.get('requestPreview').textContent;assert.match(preview,/Teklif kodu: HL-AB23CD/);assert.match(preview,/Ön teklif \(KDV ve klişe hariç\): 12\.345,67 TL/);
+ f.get('requestConsent').checked=true;await f.get('requestSend').onclick();
+ assert.equal(sent[0].quoteCode,'HL-AB23CD');assert.deepEqual(sent[0].quoteTotal,{totalKurus:1234567,plateIncluded:false});assert(!/data:image|base64/.test(JSON.stringify(sent[0])));
+ // Geçersiz kod ya da yurt dışı: kod gönderilmez / TL tutar gönderilmez.
+ code='HL-AB1OCD';assert.deepEqual(JSON.parse(JSON.stringify(api.quoteExtras('complete'))),{quoteTotal:{totalKurus:1234567,plateIncluded:false}});
+ assert.deepEqual(JSON.parse(JSON.stringify(api.quoteExtras('contact_request'))),{});
+ const abroad=load('visitor-requests.js',{HLI18n:{abroad:true},HijyenLabReorder:{code:()=>'HL-AB23CD'},getHijyenLabQuoteTotalSnapshot:()=>({totalKurus:5,plateIncluded:true})}).api;
+ assert.deepEqual(JSON.parse(JSON.stringify(abroad.quoteExtras('complete'))),{quoteCode:'HL-AB23CD'});
+ // Panel: kod sütunu ve kodla arama.
+ const g=fixture(true),paths=[];for(const id of ['adminCodeForm','adminCodeSearch','adminCodeSubmit','adminCodeClear'])g.doc.getElementById('adminApp').append(Object.assign(new Element('div'),{id}));
+ const panel=load('admin-panel.js',{fetch:async(path)=>{paths.push(path);return ok(path.includes('/stats')?stats:{items:path.includes('code=')?[{...lead(),quoteCode:'HL-AB23CD',quoteTotal:{totalKurus:1234567,plateIncluded:false}}]:[{...lead(),quoteCode:'HL-AB23CD'},{...lead(),id:'old'}],nextOffset:null});}}).api;
+ panel.mount(g.doc);await tick();const [withCode,old]=g.get('adminLeads').children;const badges=a=>a.children[0].children.map(n=>n.textContent);const dl=a=>a.children.find(n=>n.tagName==='dl').children.map(n=>n.textContent);
+ assert(badges(withCode).includes('Kod: HL-AB23CD'));assert.equal(badges(withCode)[1],'Yeni','durum rozeti yerinde kalır');assert.equal(dl(withCode)[1],'HL-AB23CD');assert.equal(dl(old)[1],'Yok (kod gönderilmedi)');
+ g.get('adminCodeSearch').value='  hl-ab1ocd ';g.get('adminCodeForm').onsubmit({preventDefault(){}});await tick();assert.match(g.get('adminStatus').textContent,/HL- ile başlar/);assert(!paths.some(p=>p.includes('code=')),'geçersiz kodla istek atılmaz');
+ g.get('adminCodeSearch').value=' hl-ab23cd ';g.get('adminCodeForm').onsubmit({preventDefault(){}});await tick();
+ assert(paths.some(p=>p.startsWith('/api/admin/leads?')&&p.includes('&code=HL-AB23CD')));assert.equal(g.get('adminCodeSearch').value,'HL-AB23CD');assert.equal(g.get('adminCodeClear').hidden,false);
+ const [hit]=g.get('adminLeads').children;assert.equal(g.get('adminLeads').children.length,1);assert.equal(dl(hit)[3],'12.345,67 TL (KDV ve klişe hariç) · müşteri ekranındaki ön teklif, doğrulanmadı');assert.match(g.get('adminStatus').textContent,/Arama: HL-AB23CD/);
+ g.get('adminCodeClear').onclick();await tick();assert.equal(g.get('adminCodeClear').hidden,true);assert(!paths.at(-1).includes('code=')&&!paths.at(-2).includes('code='));
+ assert.equal(panel.normalizeCode('hl-zz99zz'),'HL-ZZ99ZZ');assert.equal(panel.normalizeCode('HL-ZZ99Z'),null);assert.equal(panel.quoteTotalText(null),null);
+});
+test('quote total snapshot: only current Turkish summary, integer kuruş, plate flag; null abroad or without summary',()=>{
+ const source=fs.readFileSync('frontend/app.js','utf8'),start=source.indexOf('globalThis.getHijyenLabQuoteTotalSnapshot=function'),end=source.indexOf('// Explicit request payload',start);
+ const run=(latest,summary=true,abroad=false)=>{const sandbox={latest,HLI18n:{abroad},getHijyenLabSummaryHelpContext:()=>summary?{quantity:1}:null};sandbox.globalThis=sandbox;vm.runInNewContext('var latest=this.latest;'+source.slice(start,end),sandbox);return sandbox.getHijyenLabQuoteTotalSnapshot();};
+ assert.deepEqual({...run({subtotal:1234567.4,plateUnknown:true})},{totalKurus:1234567,plateIncluded:false});
+ assert.deepEqual({...run({subtotal:500,plateUnknown:false})},{totalKurus:500,plateIncluded:true});
+ assert.equal(run({subtotal:500},false),null);assert.equal(run({subtotal:500},true,true),null);assert.equal(run(null),null);assert.equal(run({subtotal:NaN}),null);assert.equal(run({subtotal:0}),null);
+});
