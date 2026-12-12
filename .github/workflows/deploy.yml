@@ -74,13 +74,14 @@ jobs:
       - name: Derleme
         # Logo kapısı bir üst adımda koştu; burada yalnız dosyalar hazırlanıp derlenir.
         run: node scripts/prepare-legacy-frontend.mjs --preview-only && node scripts/run-framework.mjs build
-      - name: Veritabanı göçleri (uzak D1)
+      - name: Veritabanı yedeği ve göçleri (uzak D1)
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
           node scripts/cloudflare-config.mjs
-          npx wrangler d1 migrations apply "${HL_D1_DATABASE_NAME:-hijyenlab-atolye}" --remote --config wrangler.migrations.json
+          # Zorunlu yedek: Time Travel geri dönüş noktası alınamazsa göç uygulanmaz ve yayın durur (docs/YEDEK_VE_GOC.md).
+          node scripts/d1-guvenli-goc.mjs "${HL_D1_DATABASE_NAME:-hijyenlab-atolye}" --config wrangler.migrations.json
       - name: Yayın
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}

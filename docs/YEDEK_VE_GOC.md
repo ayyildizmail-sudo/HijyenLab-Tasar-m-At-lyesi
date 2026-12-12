@@ -1,4 +1,32 @@
-# Veritabanı yedeği ve 0004/0005 göçü
+# Veritabanı yedeği ve göçler
+
+## Kural: yedeksiz göç yok (12 Aralık 2026, site sahibi kararı)
+
+Canlı veritabanına (D1) göç **yalnız** `scripts/d1-guvenli-goc.mjs` ile uygulanır. Doğrudan
+`wrangler d1 migrations apply --remote` kullanılmaz.
+
+Betik sırası:
+1. Bekleyen göç yoksa hiçbir şey yapmaz.
+2. Cloudflare D1 **Time Travel** geri dönüş noktasını (bookmark) alır ve günlüğe yazar. Alamazsa göç **uygulanmaz**, betik hata verir ve yayın durur.
+3. `--export <dosya>` verilirse tam dışa aktarma da alır. Dosya oluşmaz ya da boşsa göç **uygulanmaz**.
+4. Göçleri uygular. Hata olursa geri dönüş komutunu yazar; yeni kod yayına alınmaz.
+
+- Otomatik yayın (`.github/workflows/deploy.yml`) bu betiği kullanır. Burada yalnız geri dönüş noktası alınır; tam dışa aktarma kişisel veri içerdiği için GitHub'a yüklenmez.
+- Elle göç (web yöneticisi): `node scripts/d1-guvenli-goc.mjs hijyenlab-atolye --config wrangler.migrations.json --export yedek-<tarih>.sql`. Dosya kişisel veri içerir: depoya, sohbete veya ortak klasöre konmaz.
+- Test: `tests/d1-guvenli-goc.test.mjs` (yedek alınamazsa göç komutunun hiç çalışmadığını denetler).
+
+## Geri dönüş (yayından sonra sorun çıkarsa)
+
+1. Yayın günlüğünde ya da betik çıktısında "Yedek (geri dönüş noktası) alındı: …" satırını bulun.
+2. `npx wrangler d1 time-travel restore hijyenlab-atolye --bookmark <bookmark> --config wrangler.migrations.json`
+3. Önceki kod sürümünü yeniden yayına alın (Cloudflare panelinde Workers → Deployments → önceki sürüm → Rollback), çünkü yeni kod yeni sütunları bekleyebilir.
+4. Panelde eski taleplerin göründüğünü, yeni talebin kaydolduğunu kontrol edin.
+- Time Travel geri dönüşü son 30 gün içindeki noktalara yapılabilir (Cloudflare'in yayımladığı süre; ücretsiz planda 7 gün olabilir — hesapta `wrangler d1 time-travel info` ile doğrulayın).
+- Geri dönüş, o noktadan sonra gelen talepleri de siler. Önce `--export` ile o anki hâli ayrıca alın.
+
+---
+
+## Geçmiş: 0004/0005 göçü
 
 Talep formu ilk günden açık olacağı için canlı veritabanında (D1) müşteri talepleri birikir.
 `0004` göçü talep tablosunu yeniden kurar. Bu yüzden canlıya göçten **önce** yedek alınır.
