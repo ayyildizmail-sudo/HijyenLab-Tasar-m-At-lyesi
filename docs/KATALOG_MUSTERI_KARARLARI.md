@@ -36,3 +36,9 @@ Sarıhan Fresh (restoran), Orkun Group (şirketler)
 - **Kuaför ve berber:** mail gider, referans adı yazılmaz; yerine "Türkiye'nin önde gelen kuaför ve güzellik merkezleri için ... üretiyoruz" denir. Kuaför sektör sayfası olduğu gibi kalır
 - **Toptancı ve ajans:** Hilton, Çırağan Palace Kempinski, Sahan, Novikov, Akbank, İstanbul Büyükşehir Belediyesi
 - WhatsApp mesajında referans adı yok
+
+## 12 Aralık 2026 — 30 ekip incelemesi sonrası müşteri kararları
+- CE rozeti kalır: firmanın gerçek CE belgesi var (müşteri beyanı).
+- hijyenlab.com'daki WhatsApp düğmesi sitede kalır; WhatsApp yalnız panel ve materyallerden çıkarıldı.
+- "Geri dönüştürülebilir ürünler" ifadesi kalır: tedarikçi belgesi var (müşteri beyanı).
+- Logo izinleri: yazılı izinler var / müşteri tamamlayacak; logolar materyallerde kalır.
