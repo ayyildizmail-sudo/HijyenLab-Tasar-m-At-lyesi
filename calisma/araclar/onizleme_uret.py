@@ -121,6 +121,48 @@ def ortak(t):
     return baglantilar(t)
 
 
+# 12.12.2026: önizleme üst menüsüne gerçek sitedeki gibi "Ürünler" açılır menüsü (6 ürün sayfası) + "Blog" (MENU_LISTESI.txt'ten).
+def _menu_listesi():
+    m, L = {}, None
+    for satir in open(T + '/MENU_LISTESI.txt', encoding='utf-8'):
+        b = re.match(r'== ([A-Z]{2}) ', satir)
+        if b:
+            L = b.group(1).lower(); m[L] = {'urun': [], 'blog': None}; continue
+        if not L:
+            continue
+        u = re.match(r'\s+└ (.+?)\s+→\s+(/\S*/)', satir)
+        if u:
+            m[L]['urun'].append((u.group(1), u.group(2))); continue
+        g = re.match(r'(\S.*?)\s+→\s+(/(?:[a-z]{2}/)?blog/)', satir)
+        if g:
+            m[L]['blog'] = (g.group(1), g.group(2))
+    return m
+
+
+MENU = _menu_listesi()
+MENU_CSS = ('<style id="hl-onz-menu">.u-urun div{right:auto;left:0;min-width:250px}[dir=rtl] .u-urun div{left:auto;right:0}'
+            '.u-urun summary{border:0!important;font-size:17px!important;padding:8px 12px!important}'
+            '.u-mob div a.u-alt{padding-left:24px;font-size:15px}[dir=rtl] .u-mob div a.u-alt{padding-left:10px;padding-right:24px}</style>')
+
+
+def urun_menusu(b, L):
+    """Üst menüde ilk öğeyi (Ürünler) açılır menüye çevirir, ardından Blog ekler; telefon menüsüne de ekler. Tekrar çalıştırmak güvenli."""
+    if 'u-urun' in b or L not in MENU or not MENU[L]['urun']:
+        return b
+    h = b.find('</header>')
+    bas, son = b[:h], b[h:]
+    u = ''.join('<a href="' + P + 'sayfa' + y + '">' + _esc(a) + '</a>' for a, y in MENU[L]['urun'])
+    bl = MENU[L]['blog']
+    blog = ('<a href="' + P + 'sayfa' + bl[1] + '">' + _esc(bl[0]) + '</a>') if bl else ''
+    bas = re.sub(r'(<nav class="u-menu">)<a href="#[^"]*">([^<]*)</a>',
+                 lambda m: m.group(1) + '<details class="u-dil u-urun"><summary>' + m.group(2) + ' ▾</summary><div>' + u + '</div></details>' + blog,
+                 bas, 1)
+    ua = ''.join('<a class="u-alt" href="' + P + 'sayfa' + y + '">' + _esc(a) + '</a>' for a, y in MENU[L]['urun'])
+    bas = re.sub(r'(<details class="u-mob">.*?<div>)(<a href="#[^"]*">[^<]*</a>)',
+                 lambda m: m.group(1) + m.group(2) + ua + blog, bas, 1, re.S)
+    return bas + MENU_CSS + son
+
+
 def kabuk(L):
     """Mevcut önizleme ana sayfasından doctype…üst menü stili; göreli adresler mutlak yapılır."""
     yol = W + '/' + ana_yol(L) + 'index.html'
@@ -135,6 +177,7 @@ def kabuk(L):
         h = b.find('</header>')
         b = re.sub(r'(<a href="([^"]*)bg/"[^>]*lang="bg">Български</a>)', lambda m: m.group(1) + '<a href="' + m.group(2) + 'it/"' + (' aria-current="page"' if L == 'it' else '') + ' lang="it">Italiano</a>', b[:h]) + b[h:]
     b = re.sub(r'<style id="hl-d7-mobil">[\s\S]*?</style>\n?', '', b)  # yalnız ana sayfa gövdesinde olmalı
+    b = urun_menusu(b, L)
     d = b.find('<!doctype')
     h = b.find('</header>')
     e = b.find('</style>', h) + len('</style>')
