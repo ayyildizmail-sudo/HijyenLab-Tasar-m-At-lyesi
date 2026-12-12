@@ -1,6 +1,8 @@
 import handler from "vinext/server/fetch-handler";
 import { runWithConnectorBinding } from "../lib/connector-context";
 import type { ConnectorBinding } from "../lib/connector-contract.mjs";
+import { EmailMessage } from "cloudflare:email";
+import { dailyLeadCheck } from "../server/lead-monitor.mjs";
 
 const worker = {
   fetch(request: Request, env: Cloudflare.Env, ctx: ExecutionContext<{ CONNECTORS?: ConnectorBinding }>) {
@@ -24,6 +26,16 @@ const worker = {
       };
     }
     return runWithConnectorBinding(binding, () => handler.fetch(request, env, ctx));
+  },
+  // Canlı izleme (Cron Trigger, vite.config.ts → triggers.crons): her gün Türkiye 18:07'de son 24 saatteki
+  // teklif taleplerini sayar; hiç yoksa ya da veritabanına ulaşılamıyorsa NOTIFY_TO adresine e-posta gider.
+  // Bildirim yapılandırılmamışsa sessizce atlanır; hata worker'ı düşürmez.
+  scheduled(controller: ScheduledController, env: Cloudflare.Env, ctx: ExecutionContext) {
+    ctx.waitUntil(
+      dailyLeadCheck(env, controller.scheduledTime || Date.now(), { EmailMessage })
+        .then((result) => console.log("izleme: gunluk kontrol", JSON.stringify(result)))
+        .catch(() => undefined),
+    );
   },
 };
 
