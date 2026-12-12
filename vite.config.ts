@@ -32,6 +32,9 @@ const ownDeployConfig = ownCloudflare
       ...(process.env.HL_NOTIFY_TO
         ? { send_email: [{ name: "NOTIFY_EMAIL", destination_address: process.env.HL_NOTIFY_TO }] }
         : {}),
+      // Canlı izleme: günlük kontrol her gün Türkiye 18:07 = UTC 15:07 (worker/index.ts → scheduled,
+      // server/lead-monitor.mjs → DAILY_CRON ile aynı olmalı). Bildirim kapalıysa kontrol sessizce atlanır.
+      triggers: { crons: ["7 15 * * *"] },
       vars: {
         HOSTING: "own-cloudflare",
         LEAD_COLLECTION_ENABLED: process.env.HL_LEAD_COLLECTION_ENABLED || "true",

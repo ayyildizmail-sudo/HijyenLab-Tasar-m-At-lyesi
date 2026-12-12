@@ -107,6 +107,76 @@ Bu adımlardan emin değilseniz atlayın: bildirim kapalı kalır, site ve panel
 
 İkisi boş bırakılırsa bildirim kapalıdır; talepler yine panelde görünür.
 
+## 5b. Canlı izleme (e-posta)
+
+Sitenin çalıştığını kendiliğinden denetler ve sorun görünce ürün sahibine e-posta atar. Ayrı bir ayar gerekmez: 5a'daki bildirim (`HL_NOTIFY_TO`, `HL_NOTIFY_FROM`) açıksa izleme de açıktır, aynı adrese gider. Bildirim kapalıysa izleme sessizce atlanır; site etkilenmez.
+
+İki tür uyarı vardır. E-postalarda kişisel veri yoktur (ad, telefon, e-posta, adres, görsel yok); yalnız durum, sayı, saat ve panel bağlantısı bulunur.
+
+| Uyarı | Ne zaman | Konu satırı |
+|---|---|---|
+| Günlük kontrol | Her gün Türkiye saatiyle 18:07'de, son 24 saatte hiç teklif talebi yoksa | `Atölye izleme · Bugün hiç teklif talebi gelmedi` |
+| Günlük kontrol | Aynı kontrolde veritabanına ulaşılamazsa | `Atölye izleme · Veritabanına ulaşılamadı` |
+| Hata anında | Bir teklif talebi sunucu hatasıyla kaydedilemezse (en çok saatte bir) | `Atölye izleme · Teklif talebi kaydedilemedi` |
+
+Hız sınırı (çok sık gönderim) ve eksik/yanlış doldurulmuş form uyarı göndermez; bunlar sunucu hatası değildir.
+
+**Alıcı adresi:** uyarılar `HL_NOTIFY_TO` adresine gider (5a). Adresi değiştirmek için GitHub Variables'ta `HL_NOTIFY_TO`'yu değiştirin, yeni adresi Email Routing → Destination addresses'te doğrulayın ve yeniden yayınlayın (bölüm 6).
+
+### Günlük kontrolün açıldığını doğrulama
+
+Günlük kontrol bir Cloudflare **Cron Trigger**'dır. Yayın sırasında kendiliğinden eklenir (`vite.config.ts` → `triggers.crons`), elle bir şey açmanız gerekmez.
+
+1. Cloudflare → Workers & Pages → `hijyenlab-atolye` → **Settings → Triggers** (bazı ekranlarda "Trigger Events") bölümüne girin.
+2. **Cron Triggers** altında `7 15 * * *` görünmeli. Saat UTC'dir: 15:07 UTC = Türkiye 18:07.
+3. Bir gün sonra aynı Worker'ın **Logs / Cron Events** ekranında 15:07 UTC'de bir çalışma görülür. Talep gelmişse e-posta gitmez; bu normaldir.
+
+Cron Trigger'ı panelden silerseniz bir sonraki yayında yeniden eklenir. Kalıcı kapatmak için web yöneticisi `vite.config.ts`'teki `triggers` satırını kaldırmalıdır.
+
+### Elle deneme (yerel bilgisayarda, canlıya dokunmadan)
+
+Web yöneticisi günlük kontrolü kendi bilgisayarında elle tetikleyebilir. Bu, canlı siteye, gerçek veritabanına ve gerçek e-postaya dokunmaz: e-posta gönderilmez, yerelde `.eml` dosyasına yazılır. Aşağıdaki kimlik ve adresler sahtedir; yalnız yerelde kullanılır.
+
+1. Yerel derleme (bildirim açık, sahte değerlerle):
+
+```bash
+HL_DEPLOY=cloudflare HL_D1_DATABASE_ID=00000000-0000-4000-8000-000000000001 \
+HL_NOTIFY_TO=sahip@example.com HL_NOTIFY_FROM=atolye@example.com \
+HL_ADMIN_USER_IDS='["sahip@example.com"]' npm run build
+```
+
+2. Yerel veritabanını hazırlayın:
+
+```bash
+HL_D1_DATABASE_ID=00000000-0000-4000-8000-000000000001 node scripts/cloudflare-config.mjs
+npx wrangler d1 migrations apply hijyenlab-atolye --local --config wrangler.migrations.json --persist-to .wrangler/izleme
+```
+
+3. Yerel sunucuyu zamanlanmış görev denemesi açık başlatın. Wrangler'ın yerel sürümünde statik dosya (assets) ayarı açıkken zamanlanmış görev denemesi hata veriyor (`DataCloneError ... ScheduledController`); bu yalnız yereldeki bir sorundur. Bu yüzden deneme için assets'siz bir kopya kullanılır:
+
+```bash
+node -e 'const f=require("fs"),c=JSON.parse(f.readFileSync("dist/server/wrangler.json","utf8"));delete c.assets;f.writeFileSync("dist/server/wrangler.izleme.json",JSON.stringify(c))'
+npx wrangler dev --config dist/server/wrangler.izleme.json --local --persist-to .wrangler/izleme --port 8787 --test-scheduled
+```
+
+4. Başka bir terminalde kontrolü tetikleyin:
+
+```bash
+curl "http://127.0.0.1:8787/cdn-cgi/handler/scheduled?cron=7+15+*+*+*"
+```
+
+(Eski Wrangler sürümlerinde adres `http://127.0.0.1:8787/__scheduled?cron=7+15+*+*+*` idi; bu projedeki Wrangler 4 sürümünde `/cdn-cgi/handler/scheduled` kullanılır.)
+
+Beklenen: `curl` `ok` yazar. Wrangler ekranında `send_email binding called with the following message:` satırının altında e-postanın yazıldığı `.eml` dosyasının yolu ve `izleme: gunluk kontrol {"state":"no_leads","mail":"sent"}` görünür. Yerel veritabanında son 24 saatte talep varsa `{"state":"ok","count":1}` yazar ve e-posta oluşmaz. Veritabanı bozuksa `{"state":"db_unreachable","mail":"sent"}` yazar.
+
+Canlıda elle tetikleme gerekmez; doğrulama için yukarıdaki Triggers ve Logs ekranları yeterlidir.
+
+### Sınırlar
+
+- "Saatte en çok bir" hata e-postası en iyi çabayla uygulanır: işaret Cloudflare önbelleğinde (Cache API) ve Worker belleğinde bir saat tutulur. Önbellek her veri merkezinde ayrıdır ve erken silinebilir; geçici `workers.dev` adresinde önbellek çalışmayabilir. Bu yüzden nadiren aynı saat içinde birkaç uyarı gelebilir.
+- Günlük kontrol yalnız "hiç talep yok" ve "veritabanına ulaşılamadı" durumlarını bildirir. Site tamamen kapalıysa Worker da çalışmayacağından e-posta gelmeyebilir; uzun süre hiç e-posta ve talep görmüyorsanız siteyi elle açıp deneyin.
+- Talep toplama kapalıysa (`HL_LEAD_COLLECTION_ENABLED=false`) günlük kontrol çalışmaz.
+
 ## 6. Yayın
 
 1. Actions → **Cloudflare yayını** → Run workflow yolunu izleyin.

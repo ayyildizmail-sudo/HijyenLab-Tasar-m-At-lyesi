@@ -21,13 +21,13 @@ export function notifyConfigured(env = {}) {
     && EMAIL.test(env.NOTIFY_FROM || '') && EMAIL.test(env.NOTIFY_TO || '');
 }
 
-function b64(text) {
+export function b64(text) {
   const bytes = new TextEncoder().encode(text);
   let bin = '';
   for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
   return btoa(bin);
 }
-const wrap = s => s.replace(/.{1,76}/g, '$&\r\n');
+export const wrap = s => s.replace(/.{1,76}/g, '$&\r\n');
 const istanbul = now => new Intl.DateTimeFormat('tr-TR', { timeZone: 'Europe/Istanbul', dateStyle: 'medium', timeStyle: 'short' }).format(new Date(now));
 const n = v => new Intl.NumberFormat('tr-TR').format(v);
 
