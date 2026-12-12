@@ -82,7 +82,7 @@
       el('div', { class: 'priceRow' }, unitLabel, usdOut),
       el('div', { class: 'priceRow' }, freightLabel, freightOut),
       el('div', { class: 'priceRow total' }, el('span', {}, 'Toplam'), totalOut),
-      el('p', { class: 'hint' }, 'Havluyla birlikte alırsanız ısıtıcı adet başına 324 $ + KDV (%10 indirim). TL tutarı siparişte teyit edilir. Bu ön teklif 15 gün geçerlidir.')));
+      el('p', { class: 'hint' }, 'Havluyla birlikte alırsanız ısıtıcı adet başına 324 $ + KDV (%10 indirim). Isıtıcı fiyatı ABD doları (USD) üzerindendir; TL karşılığı sipariş günü TCMB döviz satış kuruyla hesaplanır. Bu ön teklif 15 gün geçerlidir.')));
     const [company, companyInput] = field('heaterProductCompany', 'İşletme adı', 'text', 'organization');
     const [name, nameInput] = field('heaterProductName', 'İlgili kişi', 'text', 'name');
     const [phone, phoneInput] = field('heaterProductPhone', 'Telefon', 'tel', 'tel');
@@ -148,7 +148,7 @@
     row('Kargo · ' + t.quantity + ' × 350 TL', group(t.freightTl) + ' TL + KDV');
     row('Toplam', group(t.usd) + ' $ + ' + group(t.freightTl) + ' TL + KDV', true);
     g.fillStyle = '#127a46'; g.font = font('bold', 24); g.fillText('Havluyla birlikte alırsanız ısıtıcı adet başına 324 $ + KDV (%10 indirim).', 70, y); y += 40;
-    g.fillStyle = '#5f6b76'; g.font = font('', 22); g.fillText('TL tutarı siparişte teyit edilir. Sipariş ve ödeme bu ekranda alınmaz.', 70, y); y += 50;
+    g.fillStyle = '#5f6b76'; g.font = font('', 22); g.fillText('Isıtıcı fiyatı ABD doları (USD) üzerindendir; TL karşılığı sipariş günü TCMB döviz satış kuruyla hesaplanır.', 70, y, 1260); y += 34; g.fillText('Sipariş ve ödeme bu ekranda alınmaz.', 70, y, 1260); y += 50;
     const who = [['İşletme', c.company], ['İlgili kişi', c.name], ['Telefon', c.phone]].filter(([, v]) => clean(v)).map(([k, v]) => k + ': ' + clean(v));
     g.fillStyle = '#0b2286'; g.font = font('', 24); for (const line of who) { g.fillText(line, 70, y); y += 36; }
     g.fillStyle = '#5f6b76'; g.font = font('', 22); g.fillText('HijyenLab · ' + EMAIL + ' · ' + (root.HijyenLabContactHelp?.CONTACT.display || ''), 70, 1200);
