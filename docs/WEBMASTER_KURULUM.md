@@ -1,10 +1,10 @@
 Merhaba,
 
-hijyenlab.com hostingimize (cPanel) bir web uygulaması kurmamız gerekiyor. Uygulamanın dosyaları, mail ekine sığması için 5 parça ZIP olarak ekte:
-  HijyenLab_Satis_Asistani_Kurulum_Parca1_5.zip  -> uygulamanın tüm kodu + çalışması için gereken dosyalar (incelemek için yalnız bu yeterli; testler bu parçayla tek başına geçer)
-  HijyenLab_Satis_Asistani_Kurulum_Parca2_5.zip … Parca5_5.zip  -> tanıtım görselleri, İngilizce PDF'ler ve videolar
-  (Sitede/sosyal medyada yayınlanacak video: tanitim/video/HijyenLab_tanitim.mp4, dikey 1080x1920, 36 sn; kapak görseli: tanitim/video/HijyenLab_tanitim_kapak.jpg. Pakette ayrıca HijyenLab_kucuk_paketten_buyuk_havlu.mp4 var; o eski sürümdür, yayınlamayın.)
-Beşini de aynı klasöre açın; hepsi aynı hijyenlab-satis-asistani/ klasörünün içine yerleşir, birbirinin üzerine yazmaz.
+hijyenlab.com hostingimize (cPanel) bir web uygulaması kurmamız gerekiyor. Uygulamanın dosyaları, mail ekine sığması için 4 parça ZIP olarak ekte:
+  HijyenLab_Satis_Asistani_Kurulum_Parca1_4.zip  -> uygulamanın tüm kodu + çalışması için gereken dosyalar (incelemek için yalnız bu yeterli; testler bu parçayla tek başına geçer)
+  HijyenLab_Satis_Asistani_Kurulum_Parca2_4.zip … Parca4_4.zip  -> tanıtım görselleri, İngilizce PDF'ler ve tanıtım videosu
+  (Sitede/sosyal medyada yayınlanacak video: tanitim/video/HijyenLab_tanitim.mp4, dikey 1080x1920, 40 sn; kapak görseli: tanitim/video/HijyenLab_tanitim_kapak.jpg. Sitede daha önceki bir tanıtım videosu varsa bununla değiştirin.)
+Dördünü de aynı klasöre açın; hepsi aynı hijyenlab-satis-asistani/ klasörünün içine yerleşir, birbirinin üzerine yazmaz.
 (Not: Gmail .js uzantılı dosya içeren ZIP'leri engellediği için tanitim/ klasöründeki 4 yardımcı betik pdf_olustur.js.txt, referans_pdf.js.txt, sektor_pdf.js.txt ve araclar/video_animasyon.js.txt adıyla konuldu. Bunlar yalnız katalog PDF'lerini ve tanıtım videosunu yeniden üretmek içindir; satış asistanı bunları kullanmaz, kurulumda bir şey yapmanız gerekmez.) Aşağıda uygulamanın ne olduğunu, sizden neler istediğimizi ve sorabileceğiniz soruların cevaplarını yazdım.
 
 Ayrıca hijyenlab.com sitesi için ayrı bir düzeltme listesi var: 1. parçadaki SITE_DUZELTMELERI.md dosyası (bozuk "[fpd]" logo aracı, metin düzeltmeleri, katalog indirme düğmesi). Kurulumdan bağımsızdır; uygun olduğunuzda yapabilirsiniz.
@@ -24,7 +24,7 @@ Ayrıca hijyenlab.com sitesi için ayrı bir düzeltme listesi var: 1. parçadak
 - Python paketleri: satis-asistani/requirements.txt (anthropic, flask, requests, python-dotenv, pydantic, dnspython, pillow, numpy, scipy, pytest).
 - Node.js, PHP, Docker, root yetkisi GEREKMEZ.
 - Ayarlar: satis-asistani/.env dosyası (örnek: .env.example). Şifreler yalnız bu dosyada durur.
-- Disk: kurulum yaklaşık 60 MB + Python paketleri (~250 MB). Bellek: istek başına az; arka planda sürekli çalışan süreç yok (saatlik cron dışında).
+- Disk: kurulum yaklaşık 55 MB + Python paketleri (~250 MB). Bellek: istek başına az; arka planda sürekli çalışan süreç yok (saatlik cron dışında).
 
 Klasör yapısı (ZIP açılınca):
   hijyenlab-satis-asistani/

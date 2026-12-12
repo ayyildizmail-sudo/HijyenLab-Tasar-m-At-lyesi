@@ -15,6 +15,7 @@ CIKTI = KOK / "kurulum"
 ON = "hijyenlab-satis-asistani/"
 SINIR = 14 * 1024 * 1024
 YASAK = (".env", "satis.db", "/ekler/", "__pycache__", ".pyc", "/yedekler/")
+YASAK += ("HijyenLab_kucuk_paketten_buyuk_havlu.mp4",)   # eski video: müşteri kararıyla pakette yok
 
 
 def dosyalar():

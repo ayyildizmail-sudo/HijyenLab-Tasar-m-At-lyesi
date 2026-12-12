@@ -63,7 +63,7 @@ async function tamVideo() {
     const hedef = 'I=-14:TP=-2:LRA=11';
     const olc = spawnSync('ffmpeg', ['-hide_banner', '-i', muzik, '-af', `loudnorm=${hedef}:print_format=json`, '-f', 'null', '-'], { encoding: 'utf8' });
     const m = JSON.parse(olc.stderr.slice(olc.stderr.lastIndexOf('{')));
-    const af = `loudnorm=${hedef}:linear=true:measured_I=${m.input_i}:measured_TP=${m.input_tp}:measured_LRA=${m.input_lra}:measured_thresh=${m.input_thresh}:offset=${m.target_offset},alimiter=limit=0.79:level=false`;
+    const af = `loudnorm=${hedef}:linear=true:measured_I=${m.input_i}:measured_TP=${m.input_tp}:measured_LRA=${m.input_lra}:measured_thresh=${m.input_thresh}:offset=${m.target_offset},alimiter=limit=0.72:level=false`;
     spawnSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', sessiz, '-i', muzik, '-map', '0:v', '-map', '1:a',
       '-af', af, '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-shortest',
       '-movflags', '+faststart', cikti], { stdio: 'inherit' });

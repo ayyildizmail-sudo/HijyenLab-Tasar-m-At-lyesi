@@ -58,14 +58,14 @@
 <section class="sahne acik-zemin" id="s3">
   <div class="abs ust-etiket" id="s3et" style="left:90px;top:290px">Kumaş gibi yumuşak</div>
   <h2 class="abs" id="s3h" style="left:90px;right:90px;top:340px;font-size:92px;line-height:1.05;color:var(--laci)">Küçük paketten<br>büyük havlu</h2>
-  <img class="abs" id="s3paket" src="../varliklar/bos_mockup/bm12-front.png" style="left:90px;top:680px;width:330px;filter:drop-shadow(0 18px 24px rgba(11,53,88,.18))" alt="">
-  <div class="abs" id="s3pyazi" style="left:90px;top:850px;width:330px;text-align:center;font-size:34px;font-weight:600;color:#4a5f7a">Paket 17 cm</div>
-  <div class="abs" id="s3havlu" style="left:480px;top:570px;width:392px;height:470px;border-radius:14px;background:#fff url(../gorseller/doku_nonwoven.jpg) center/cover;box-shadow:0 22px 50px rgba(11,53,88,.18);transform-origin:left center"></div>
-  <div class="abs" id="s3yatay" style="left:480px;top:1060px;width:392px;height:6px;background:var(--mavi);transform-origin:left center"></div>
-  <div class="abs" id="s3dikey" style="left:895px;top:570px;width:6px;height:470px;background:var(--mavi);transform-origin:center top"></div>
-  <div class="abs" id="s3en" style="left:480px;width:392px;top:1072px;text-align:center;font-size:46px;font-weight:800;color:var(--laci)">25 cm</div>
-  <div class="abs" id="s3boy" style="left:845px;top:780px;font-size:46px;font-weight:800;color:var(--laci);transform:rotate(-90deg);transform-origin:center"></div>
-  <div class="abs" id="s3maddeler" style="left:90px;right:90px;top:1140px;font-size:36px;line-height:1.35;color:#2a3f5c">
+  <img class="abs" id="s3paket" src="../varliklar/bos_mockup/bm12-front.png" style="left:90px;top:655px;width:330px;filter:drop-shadow(0 18px 24px rgba(11,53,88,.18))" alt="">
+  <div class="abs" id="s3pyazi" style="left:90px;top:825px;width:330px;text-align:center;font-size:34px;font-weight:600;color:#4a5f7a">Paket 17 cm</div>
+  <div class="abs" id="s3havlu" style="left:480px;top:545px;width:392px;height:470px;border-radius:14px;background:#fff url(../gorseller/doku_nonwoven.jpg) center/cover;box-shadow:0 22px 50px rgba(11,53,88,.18);transform-origin:left center"></div>
+  <div class="abs" id="s3yatay" style="left:480px;top:1035px;width:392px;height:6px;background:var(--mavi);transform-origin:left center"></div>
+  <div class="abs" id="s3dikey" style="left:895px;top:545px;width:6px;height:470px;background:var(--mavi);transform-origin:center top"></div>
+  <div class="abs" id="s3en" style="left:480px;width:392px;top:1047px;text-align:center;font-size:46px;font-weight:800;color:var(--laci)">25 cm</div>
+  <div class="abs" id="s3boy" style="left:845px;top:755px;font-size:46px;font-weight:800;color:var(--laci);transform:rotate(-90deg);transform-origin:center"></div>
+  <div class="abs" id="s3maddeler" style="left:90px;right:130px;top:1112px;font-size:34px;line-height:1.3;color:#2a3f5c">
     <div id="s3m1">✓ Yırtılmaz, tüy bırakmaz</div>
     <div id="s3m2">✓ Sıkınca su damlamaz</div>
     <div id="s3m3">✓ Tek tek paketli, üzerinde logonuz</div>
@@ -95,8 +95,8 @@
 <section class="sahne acik-zemin" id="s5">
   <div class="abs ust-etiket" id="s5et" style="left:90px;top:290px">Referanslarımız</div>
   <h2 class="abs" id="s5h" style="left:90px;right:90px;top:340px;font-size:86px;line-height:1.05;color:var(--laci)">Müşterilerimiz için<br>ürettiklerimiz</h2>
-  <div class="abs" id="s5izgara" style="left:60px;top:580px;width:960px;display:grid;grid-template-columns:repeat(4,1fr);gap:18px 16px"></div>
-  <div class="abs" id="s5alt" style="left:90px;right:90px;top:1160px;text-align:center;font-size:30px;color:#4a5f7a">Oteller · restoranlar · şirketler · kamu kurumları<br><span style="font-size:24px">Logolar müşterilerimizin izniyle kullanılmıştır.</span></div>
+  <div class="abs" id="s5izgara" style="left:90px;top:550px;width:850px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px 20px"></div>
+  <div class="abs" id="s5alt" style="left:90px;right:140px;top:1162px;text-align:center;font-size:32px;color:#4a5f7a;line-height:1.3">Oteller · restoranlar · şirketler · kamu kurumları<br><span style="font-size:30px">Logolar müşterilerimizin izniyle kullanılmıştır.</span></div>
 </section>
 
 <!-- 6. SİPARİŞ ADIMLARI -->
@@ -123,7 +123,7 @@
 </section>
 
 <script>
-const REF = ["ciragan","fourseasons","hilton","marriott","sheraton","swissotel","mandarin","movenpick","rixos","novikov","akbank","ibb"];
+const REF = ["ciragan","fourseasons","hilton","mandarin","movenpick","rixos","novikov","akbank","ibb"];
 document.getElementById("s5izgara").innerHTML = REF.map(a =>
   `<div class="kart" style="padding:10px;opacity:0"><img class="carp" src="../varliklar/cesitler/${a}_katli.jpg" style="width:100%;display:block"></div>`).join("");
 const ADIM = [["Logonuzu mail ile gönderin", "info@hijyenlab.com"], ["En geç 2 saatte ücretsiz görsel", "Ürününüz, logonuzla"],
@@ -153,8 +153,8 @@ function gir(el, t, a, d = .6, dy = 60) {             // aşağıdan kayarak bel
 }
 
 // sahne zamanları: [başlangıç, bitiş]
-const S = { s1: [0, 4.35], s2: [3.8, 10.15], s3: [9.6, 15.55], s4: [15, 20.55], s5: [20, 25.55], s6: [25, 30.55], s7: [30, 36] };
-const SURE = 36, GECIS = .55;
+const S = { s1: [0, 4.35], s2: [3.8, 11.15], s3: [10.6, 16.55], s4: [16, 21.55], s5: [21, 26.55], s6: [26, 31.55], s7: [31, 40] };
+const SURE = 40, GECIS = .55;
 
 function render(t) {
   for (const [id, [a, b]] of Object.entries(S)) {
@@ -205,9 +205,8 @@ const SAHNE = {
     $("s3havlu").style.transform = `scaleX(${.25 + .75 * a1}) scaleY(${.28 + .72 * a2})`;
     $("s3yatay").style.transform = `scaleX(${cikis(ilerle(t, 2.6, 3.1))})`;
     $("s3dikey").style.transform = `scaleY(${cikis(ilerle(t, 2.8, 3.3))})`;
-    const say = ilerle(t, 2.7, 3.4);
-    $("s3en").textContent = Math.round(25 * say) + " cm"; $("s3en").style.opacity = say > 0 ? 1 : 0;
-    $("s3boy").textContent = Math.round(30 * ilerle(t, 2.9, 3.6)) + " cm"; $("s3boy").style.opacity = t > 2.9 ? 1 : 0;
+    $("s3en").textContent = "25 cm"; $("s3en").style.opacity = cikis(ilerle(t, 2.7, 3.2));
+    $("s3boy").textContent = "30 cm"; $("s3boy").style.opacity = cikis(ilerle(t, 2.9, 3.4));
     ["s3m1", "s3m2", "s3m3"].forEach((id, i) => gir($(id), t, 3.5 + i * .35, .5, 30));
   },
   s4(t) {
