@@ -4,7 +4,9 @@
  */
 (function (root) {
   'use strict';
-  let showDifferentProductDraft = null, activeDraftGuard = null, showAttachNote = null, draftKind = 'yardim';
+  let showDifferentProductDraft = null, activeDraftGuard = null, showAttachNote = null, draftKind = 'yardim', summaryHandler = null;
+  // experience-ui.js teklif ekranındaki ana düğmenin işleyicisini buraya bağlar (köşedeki simge aynı yolu kullanır).
+  function setSummaryHandler(fn) { summaryHandler = typeof fn === 'function' ? fn : null; }
   function summaryContext() {
     let context;
     try { context = root.getHijyenLabSummaryHelpContext?.(); } catch { return null; }
@@ -213,6 +215,9 @@
       return {...context,printInkCount:policy?.blocked&&Number.isSafeInteger(policy.count)&&policy.count>0&&policy.count<=12?policy.count:null,printInkUncertain:policy?.blocked===true&&policy.count===null};
     };
     wa.onclick = () => {
+      // Teklif ekranında köşedeki WhatsApp simgesi de teklifli mesajı açar (ana düğmeyle aynı yol: telefonda paylaş, bilgisayarda JPG + taslak).
+      const summary = doc.getElementById('summary');
+      if (summaryHandler && summary && !summary.hidden && summaryContext() && summaryHandler() !== false) return;
       const message=buildMessage(helpContext());
       if(showDifferentProductDraft(message))activeDraftGuard=()=>buildMessage(helpContext())===message;
     };
@@ -249,7 +254,7 @@
     if (root.ResizeObserver) new root.ResizeObserver(measure).observe(bar);
     updateViewport();
   }
-  const api = Object.freeze({ CONTACT, links, messageLink, buildMessage, differentProductMessage, openDifferentProductDraft, summaryDraftText, openSummaryDraft, openInstitutionDraft, openDeclaredQuoteDraft, mount });
+  const api = Object.freeze({ CONTACT, links, messageLink, buildMessage, differentProductMessage, openDifferentProductDraft, summaryDraftText, openSummaryDraft, setSummaryHandler, openInstitutionDraft, openDeclaredQuoteDraft, mount });
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else {
     root.HijyenLabContactHelp = api;

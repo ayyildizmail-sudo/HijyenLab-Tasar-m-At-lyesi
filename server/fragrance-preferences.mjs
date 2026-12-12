@@ -47,7 +47,24 @@ async function boundedJson(request) {
   for (const chunk of chunks) { data.set(chunk, offset); offset += chunk.length; }
   return JSON.parse(new TextDecoder('utf-8', {fatal: true}).decode(data));
 }
-export async function handleFragrancePreferences(request, db) {
+// Koku tercihi yazma sınırı (denetim maddesi 3): adres başına 10 dakikada en çok 30 yazma (bellek içi ilk fren)
+// ve varsa kalıcı Cloudflare bağlaması env.FRAGRANCE_RL. Okuma (GET) sınırsızdır.
+export const FRAGRANCE_WINDOW_MS = 10 * 60 * 1000, FRAGRANCE_MAX = 30;
+const fragranceHits = new Map();
+export function fragranceAllowed(ip, now = Date.now()) {
+  if (!ip) return true;
+  if (fragranceHits.size > 5000) for (const [k, v] of fragranceHits) if (v.every(ts => now - ts >= FRAGRANCE_WINDOW_MS)) fragranceHits.delete(k);
+  const hits = (fragranceHits.get(ip) || []).filter(ts => now - ts < FRAGRANCE_WINDOW_MS);
+  if (hits.length >= FRAGRANCE_MAX) { fragranceHits.set(ip, hits); return false; }
+  hits.push(now); fragranceHits.set(ip, hits); return true;
+}
+export function resetFragranceLimit() { fragranceHits.clear(); }
+async function durableAllowed(limiter, key) {
+  if (!limiter || typeof limiter.limit !== 'function' || !key) return true;
+  try { const r = await limiter.limit({key: String(key)}); return !r || r.success !== false; } catch { return true; }
+}
+/** @param {Request} request @param {any} db @param {{limit(o:{key:string}):Promise<{success:boolean}>}|null} [limiter] @param {number} [now] */
+export async function handleFragrancePreferences(request, db, limiter = null, now = Date.now()) {
   const url = new URL(request.url);
   if (request.method === 'GET' && (url.searchParams.get('productFamily') !== 'towels' || [...url.searchParams.keys()].length !== 1)) return json({error: 'invalid_product_family'}, 400);
   if (request.method === 'POST' && url.search) return json({error: 'invalid_request'}, 400);
@@ -60,6 +77,8 @@ export async function handleFragrancePreferences(request, db) {
     const origin = request.headers.get('origin');
     const fetchSite = request.headers.get('sec-fetch-site');
     if (origin !== url.origin || (fetchSite && fetchSite !== 'same-origin')) return json({error: 'origin_not_allowed'}, 403);
+    const ip = request.headers.get('cf-connecting-ip');
+    if (!fragranceAllowed(ip, now) || !(await durableAllowed(limiter, ip))) return json({error: 'rate_limited'}, 429);
     if (!/^application\/json(?:\s*;\s*charset=utf-8)?$/i.test(request.headers.get('content-type') || '')) return json({error:'unsupported_media_type'},415);
     try { preference = await boundedJson(request); } catch { return json({error:'invalid_request'},400); }
     if (!preference || Array.isArray(preference) || typeof preference !== 'object' ||

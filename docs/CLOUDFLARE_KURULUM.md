@@ -52,15 +52,21 @@ Not: Uygulama Access imzasını kendisi de doğrular. Biri Access'i atlayıp sah
 
 ## 4a. Talep formunu sahte trafiğe karşı koruma (zorunlu)
 
-Uygulamanın kendi sınırı var (aynı IP'den 10 dakikada en çok 5 talep, genel olarak dakikada en çok 20 talep). Çok sayıda farklı IP'den gelen sahte trafik genel sınırı doldurursa gerçek müşteriler bir süre talep gönderemez; ekranda WhatsApp seçeneği gösterilir. Bunu önlemek için Cloudflare'de bir hız kuralı açın:
+Uygulamada üç katman var:
+- **Kalıcı adres sınırı (kendiliğinden kurulur):** Yayınla birlikte Cloudflare'in hız sınırı özelliği açılır. Aynı adresten talep için dakikada en çok 5, koku seçimi için dakikada en çok 20 istek kabul edilir. Ayrıca bir şey yapmanız gerekmez.
+- **Sel durumunda kilitlenme yok:** Dakikada 20'den fazla talep gelirse talepler yine kaydedilir, ama panelde "tekrar" rozetiyle görünür ve bildirim e-postası gitmez. Yalnız dakikada 200'ü aşan aşırı selde yeni talep geçici olarak reddedilir; müşteriye WhatsApp seçeneği gösterilir.
+- **Cloudflare güvenlik kuralı (bir kez elle açılır):** Saldırı uygulamaya ulaşmadan durdurulur.
+
+Cloudflare kuralını açmak için:
 
 1. Cloudflare → hijyenlab.com → Security → WAF → **Rate limiting rules** → Create rule.
-2. Eşleşme: **URI Path** equals `/api/leads` **ve** **Request Method** equals `POST`. (Alan adı kısıtlamak için ayrıca Hostname equals `atolye.hijyenlab.com`.)
-3. Sayım: **IP** başına. Planınızın izin verdiği en uzun süreyi seçin; ücretsiz planda 10 saniyede 2 istek uygundur. Ücretli planda 10 dakikada 5 istek önerilir.
-4. Eylem: **Block**; süre: planın izin verdiği en uzun süre.
-5. Kaydedin. Ardından Security → Events ekranında kuralın göründüğünü kontrol edin.
+2. Kural adı: `atolye-talep-siniri`.
+3. Eşleşme: **Request Method** equals `POST` **ve** **URI Path** is in `/api/leads`, `/api/fragrance-preferences`, `/api/analytics`. (Alan adını kısıtlamak için ayrıca Hostname equals `atolye.hijyenlab.com`.)
+4. Sayım: **IP** başına. Ücretsiz planda 10 saniyede 2 istek; ücretli planda 10 dakikada 10 istek önerilir.
+5. Eylem: **Block**; süre: planın izin verdiği en uzun süre.
+6. Kaydedin. Ardından Security → Events ekranında kuralın göründüğünü kontrol edin.
 
-Bu kural yalnız talep gönderimini sınırlar; sayfaların açılmasını etkilemez.
+Bu kural yalnız gönderimleri sınırlar; sayfaların açılmasını etkilemez.
 
 ## 5. GitHub ayarları
 

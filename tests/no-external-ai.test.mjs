@@ -39,3 +39,16 @@ test('logo arama uç noktası (Google Vision) kaldırıldı', () => {
   assert.throws(() => statSync(path.join(root, 'app/api/logo-source-search/route.ts')));
   assert.throws(() => statSync(path.join(root, 'server/logo-source-search.mjs')));
 });
+
+// Denetim maddesi 2: kaldırılan logo arama/onarma istemcisi geri gelmesin; atölye yükleme sırasında görseli hiçbir uca göndermez.
+test('frontend has no logo search/restoration client or promise to search for a logo', () => {
+  const dir = path.join(root, 'frontend');
+  const files = readdirSync(dir).filter(f => f.endsWith('.js') || f.endsWith('.html'));
+  for (const name of ['logo-restoration.js', 'logo-source-discovery.js']) assert.ok(!files.includes(name), name);
+  for (const f of files) {
+    const text = readFileSync(path.join(dir, f), 'utf8');
+    assert.doesNotMatch(text, /\/api\/logo-/, f);
+    assert.doesNotMatch(text, /logo kaynağı aran/, f);
+  }
+});
+

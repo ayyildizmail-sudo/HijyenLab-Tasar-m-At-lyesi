@@ -2,22 +2,6 @@
  * Legacy masking algorithms remain bounded and separately named in the result contract. */
 const processingSession=ProcessingSession.create({bindQuoteDesign:true});globalThis.processingSession=processingSession;
 let processingContext=null;const sourceIdentityCache=new WeakMap();
-globalThis.HijyenLabRestorationClient=globalThis.LogoRestoration?.create({fetcher:(...args)=>fetch(...args),notify:()=>status('Logonuz temizleniyor ve netleştiriliyor…')});
-globalThis.HijyenLabSourceDiscoveryClient=globalThis.LogoSourceDiscovery?.create({
- fetcher:(...args)=>fetch(...args),
- encode:async file=>{
-  if(!['image/png','image/jpeg'].includes(file.type))return null;
-  const bitmap=await createImageBitmap(file);
-  try{
-   UploadFormat.dimensions(bitmap.width,bitmap.height);
-   const canvas=document.createElement('canvas'),scale=Math.min(1,960/Math.max(bitmap.width,bitmap.height));
-   canvas.width=Math.max(1,Math.round(bitmap.width*scale));canvas.height=Math.max(1,Math.round(bitmap.height*scale));
-   const context=canvas.getContext('2d');context.fillStyle='#ffffff';context.fillRect(0,0,canvas.width,canvas.height);context.drawImage(bitmap,0,0,canvas.width,canvas.height);
-   return await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',.88));
-  }finally{bitmap.close();}
- },
- notify:result=>{state.logoSourceDiscovery=result;if(result.status==='searching')status('Daha net logo kaynağı aranıyor; görselin küçük bir kopyası arama hizmetine gönderiliyor.');else if(result.status==='candidates')status('Alternatif logo kaynakları bulundu; marka eşleşmesi henüz doğrulanmadı.');else if(result.status==='no_match')status('Daha net bir logo kaynağı bulunamadı.');else if(result.status==='unavailable')status('Logo kaynağı araması tamamlanamadı.');}
-});
 
 function frameOfContext(){return processingSession.getState().frame;}
 function captureSourcePackageGround(img){
@@ -68,7 +52,7 @@ function clearResetUploadSource(){
  $('pdfPages')?.replaceChildren();$('photoCandidates')?.replaceChildren();
  for(const id of ['originalReference','whiteCarrierOriginal','whiteCarrierProposed','brandRegionOriginal','brandRegionExtracted'])$(id)?.removeAttribute?.('src');
 }
-function cancelCurrentProcessing(reason='cancel'){globalThis.HijyenLabRestorationClient?.cancel();globalThis.HijyenLabSourceDiscoveryClient?.cancel();state.logoSourceDiscovery=null;state.flexoVectorPreview=null;globalThis.HijyenLabJourneyMotion?.reset();globalThis.ReferenceRecovery?.clear();if(reason==='reset')clearResetUploadSource();loading++;if(globalThis.processingSession)processingSession.cancel();processingContext=null;state.designProcessing=false;state.extractionApprovalRequired=!!(state.logo||state.photoLayout);approvedDesignFingerprint=null;invalidateQuote();disposePdf();if(typeof printInkKey!=='undefined')printInkKey=null;}
+function cancelCurrentProcessing(reason='cancel'){state.flexoVectorPreview=null;globalThis.HijyenLabJourneyMotion?.reset();globalThis.ReferenceRecovery?.clear();if(reason==='reset')clearResetUploadSource();loading++;if(globalThis.processingSession)processingSession.cancel();processingContext=null;state.designProcessing=false;state.extractionApprovalRequired=!!(state.logo||state.photoLayout);approvedDesignFingerprint=null;invalidateQuote();disposePdf();if(typeof printInkKey!=='undefined')printInkKey=null;}
 async function sourceIdentity(file,bytes){if(!globalThis.crypto?.subtle)throw Error('Bu tarayıcıda güvenli dosya kontrolü kullanılamıyor. Uygulamayı HTTPS üzerinden açın.');if(sourceIdentityCache.has(file))return sourceIdentityCache.get(file);const digest=await crypto.subtle.digest('SHA-256',bytes),sha256=Array.from(new Uint8Array(digest),x=>x.toString(16).padStart(2,'0')).join('');const identity={name:file.name,mime:file.type||'unknown',byteLength:file.size,sha256,identityBasis:'exact-uploaded-file-bytes; local-only'};sourceIdentityCache.set(file,identity);return identity;}
 // Reviewed reference artwork keyed by exact input bytes, never by a guessed name.
 const reviewedLogo02={filename:'reviewed-logo-02.png',version:'019d602ad28b',ground:'#742c40'};
@@ -134,59 +118,6 @@ async function recoverVerifiedMenuLogo(identity,token,file){
  return true;
  }finally{image.close();}
 }
-async function recoverGeneratedLogo(identity,token,file){
- if(!globalThis.HijyenLabRestorationClient||!['image/png','image/jpeg'].includes(file.type))return false;
- const ticket=loading,current=()=>processingSession.isCurrent(token)&&ticket===loading;
- // Preserve native transparency instead of generating replacement artwork.
- if(file.type==='image/png'){
-  const native=await createImageBitmap(file);
-  try{
-   if(!current())return false;
-   const scan=document.createElement('canvas'),scale=Math.min(1,256/Math.max(native.width,native.height));
-   scan.width=Math.max(1,Math.round(native.width*scale));scan.height=Math.max(1,Math.round(native.height*scale));
-   const ctx=scan.getContext('2d',{willReadFrequently:true});ctx.drawImage(native,0,0,scan.width,scan.height);
-   const pixels=ctx.getImageData(0,0,scan.width,scan.height).data;
-   for(let i=3;i<pixels.length;i+=4)if(pixels[i]<250)return false;
-  }finally{native.close();}
- }
- if(!current())return false;
- const result=await globalThis.HijyenLabRestorationClient.restore({file,identity,current});
- if(!result||!current())return false;
- const bitmap=await createImageBitmap(result.blob);
- try{
-  if(!current())return false;
-  UploadFormat.dimensions(bitmap.width,bitmap.height);
-  if(bitmap.width*bitmap.height>4000000)return false;
-  const c=document.createElement('canvas');c.width=bitmap.width;c.height=bitmap.height;
-  const ctx=c.getContext('2d',{willReadFrequently:true});ctx.drawImage(bitmap,0,0);
-  const data=ctx.getImageData(0,0,c.width,c.height).data;
-  let x0=c.width,y0=c.height,x1=-1,y1=-1,transparent=0,visible=0;
-  for(let y=0;y<c.height;y++)for(let x=0;x<c.width;x++){
-   const alpha=data[(y*c.width+x)*4+3];
-   if(alpha<8)transparent++;
-   if(alpha>16){visible++;x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x);y1=Math.max(y1,y);}
-  }
-  // A white rectangle or a fully transparent/near-empty reply is not a logo layer.
-  if(transparent<c.width*c.height*.1||visible<64||x0<2||y0<2||x1>=c.width-2||y1>=c.height-2)return false;
-  const out=document.createElement('canvas');out.width=x1-x0+5;out.height=y1-y0+5;
-  out.getContext('2d').drawImage(c,x0,y0,x1-x0+1,y1-y0+1,2,2,x1-x0+1,y1-y0+1);
-  const blob=await new Promise(resolve=>out.toBlob(resolve,'image/png'));
-  if(!blob||!current())return false;
-  // Retain the original input coordinate frame; generated geometry has no source ROI.
-  const source=await createImageBitmap(file);try{if(!current())return false;recordDecodedFrame(source);}finally{source.close();}
-  if(!current())return false;
-  await logoFileHandler({target:{files:[new File([blob],'netlestirilmis-logo.png',{type:'image/png'})],value:''}});
-  if(!processingSession.isCurrent(token)||loading!==ticket+1||state.designBlocked||!state.logo)return false;
-  state.sourceKind='ai-logo-reconstruction';state.nativeContentReviewRequired=true;state.extractionApprovalRequired=true;state.extractionApproximate=true;
-  stageProcessingResult('ai-logo-reconstruction','1',null,{
-   maskBasis:'Generated alpha; no source-coordinate extraction mask exists.',
-   transforms:['original-upload','server-image-edit','transparent-output-check','alpha-bounds','aspect-safe-fit'],
-   limitations:['AI reconstruction may change glyphs; visual review required.','Not source-pixel extraction, SVG or certified ink separation.'],
-   extra:{contentReviewRequired:true,reconstruction:true,semanticFidelity:'unverified',printSeparation:'unverified'}
-  });
-  return true;
- }finally{bitmap.close();}
-}
 async function recoverIlluminatedSign(identity,token,file){
  if(!globalThis.IlluminatedSign||!['image/jpeg','image/png'].includes(file.type)||typeof createImageBitmap!=='function')return false;
  const ticket=loading;
@@ -230,9 +161,8 @@ async function recoverIlluminatedSign(identity,token,file){
 }
 const reviewedArtworkUnavailable='Onaylı tasarım yüklenemedi. Aynı dosyayı yeniden yükleyin.';
 async function routeUploadedFile(file,mode='auto'){
- globalThis.HijyenLabRestorationClient?.cancel();
  if(!file||(typeof isUnprinted==='function'&&isUnprinted()))return;
- globalThis.HijyenLabSourceDiscoveryClient?.cancel();state.logoSourceDiscovery=null;state.flexoVectorPreview=null;
+ state.flexoVectorPreview=null;
  if(state.quoteSource==='source-reference'){
   state.sourcePhoto=null;state.sourceKind=null;state.referenceInkDeclaration=null;photoImg=null;
  }
@@ -280,7 +210,6 @@ async function routeUploadedFile(file,mode='auto'){
    if(!recovered&&['auto','photo','logo'].includes(mode)){
     recovered=await recoverIlluminatedSign(identity,token,normalized);
     if(!processingSession.isCurrent(token))return;
-    if(!recovered)recovered=await recoverGeneratedLogo(identity,token,normalized);
    }
    if(!processingSession.isCurrent(token))return;
    if(!recovered)await routeImageCandidate(normalized,mode);
@@ -299,11 +228,6 @@ async function routeUploadedFile(file,mode='auto'){
   showDesignIssue();
   if(context.reviewedUnavailable){if($('designError'))$('designError').textContent=reviewedArtworkUnavailable;status(reviewedArtworkUnavailable);}
  }
- }
- if(globalThis.HijyenLabSourceDiscoveryClient&&processingContext===context&&processingSession.isCurrent(token)&&!contentSafetyError()){
-  const live=processingSession.getState(),frame=live.frame;
-  const needed=!verifiedLogoReferences.get(live.source?.sha256)?.restoration&&!['verified-package-artwork','verified-menu-preview'].includes(state.sourceKind)&&(live.status==='needs-selection'||state.designBlocked||state.extractionSourceLimited||state.extractionApproximate||state.nativeContentReviewRequired||!!(frame&&Math.min(frame.width,frame.height)<256));
-  void globalThis.HijyenLabSourceDiscoveryClient?.discover({identity:live.source?.sha256,file,current:()=>processingContext===context&&processingSession.isCurrent(token),needed});
  }
  }}
 }

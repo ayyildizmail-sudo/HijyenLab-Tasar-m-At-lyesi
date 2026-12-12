@@ -167,7 +167,7 @@ test('foreign lead is stored with language and market; panel lists them; Turkish
 
 // Denetim Y1: aynı telefonla 24 saatte 3'ten fazla talep reddedilmez; "tekrar" olarak kaydedilir.
 // Genel tavan (dakikada 20) ve adres freni (10 dakikada 5) yerinde kalır.
-test('same phone over 3 per day is stored as repeat, other phones and later days are not; global cap still 429',async()=>{
+test('same phone over 3 per day is stored as repeat, other phones and later days are not; flood is stored quietly, hard cap 429',async()=>{
  api.resetIpLimit?.();const db=database(),phone='+90 555 222 33 44',ids=[];
  for(let i=0;i<5;i++){const p=lead({contact:{...lead().contact,phone}});ids.push(p.requestId);await expect(await api.handleLeadIngest(req('/api/leads',p),env,db,now+i),201);}
  const other=lead({contact:{...lead().contact,phone:'+90 555 222 33 45'}});await expect(await api.handleLeadIngest(req('/api/leads',other),env,db,now+5),201);
@@ -178,10 +178,16 @@ test('same phone over 3 per day is stored as repeat, other phones and later days
  // Aynı talebin yeniden gönderimi yeni kayıt açmaz ve hâlâ 200 döner.
  const replay=db.sql.prepare('SELECT COUNT(*) n FROM leads').get().n;
  const hooks=[];const r=await productionApi.handleLeadIngest(req('/api/leads',lead({contact:{...lead().contact,phone}})),env,db,now+30,testModeration,{onCreated:(v,id,t,meta)=>hooks.push(meta)});assert.equal(r.status,201);assert.deepEqual(hooks,[{repeat:true}]);assert.equal(db.sql.prepare('SELECT COUNT(*) n FROM leads').get().n,replay+1);
- // Genel tavan: aynı dakikada 20 kayıt varken 21. talep 429.
+ // Denetim maddesi 3: dakikada 20'den sonra gerçek müşteri kilitlenmez; talep kaydedilir ama "tekrar/şüpheli" işaretlenir (e-posta gitmez).
  const cap=database();for(let i=0;i<20;i++)await expect(await api.handleLeadIngest(req('/api/leads',lead({contact:{...lead().contact,phone:'+90 555 300 00 '+String(10+i)}})),env,cap,now),201);
- await expect(await api.handleLeadIngest(req('/api/leads',lead({contact:{...lead().contact,phone:'+90 555 399 99 99'}})),env,cap,now),429);
- assert.equal(api.GLOBAL_PER_MINUTE,20);assert.equal(api.PHONE_REPEAT_AFTER,3);assert.equal(api.IP_MAX,5);
+ const late=lead({contact:{...lead().contact,phone:'+90 555 399 99 99'}});await expect(await api.handleLeadIngest(req('/api/leads',late),env,cap,now),201);
+ assert.equal(cap.sql.prepare('SELECT is_repeat FROM leads WHERE id=?').get(late.requestId).is_repeat,1);
+ // Yalnız aşırı selde (dakikada 200) 429.
+ const hard=database(),seed=lead();await expect(await api.handleLeadIngest(req('/api/leads',seed),env,hard,now),201);
+ const cols=hard.sql.prepare('PRAGMA table_info(leads)').all().map(c=>c.name).filter(c=>c!=='id');
+ for(let i=1;i<api.GLOBAL_HARD_PER_MINUTE;i++)hard.sql.prepare(`INSERT INTO leads (id,${cols.join(',')}) SELECT ?,${cols.join(',')} FROM leads WHERE id=?`).run('00000000-0000-4000-8000-'+String(i).padStart(12,'0'),seed.requestId);
+ await expect(await api.handleLeadIngest(req('/api/leads',lead()),env,hard,now),429);
+ assert.equal(api.GLOBAL_PER_MINUTE,20);assert.equal(api.GLOBAL_HARD_PER_MINUTE,200);assert.equal(api.PHONE_REPEAT_AFTER,3);assert.equal(api.IP_MAX,5);
 });
 
 // Denetim Y3: Türkiye talebinde özel koku ("Diğer") için isteğe bağlı customFragrance (en çok 60 karakter).
@@ -223,3 +229,16 @@ test('declared (no image) design: exact shape, 1–3 inks, colored ground minimu
  const list=await expect(await api.handleAdminLeads(req('/api/admin/leads',undefined,'GET'),env,db,owner,now),200);
  assert.deepEqual(list.items.find(x=>x.id===p.requestId).design,{source:'declared',ground:'colored',inkCount:3});
 });
+
+// Denetim maddesi 3: kalıcı adres sınırı (Workers Rate Limiting bağlaması env.LEADS_RL).
+test('durable per-address limiter blocks with 429; missing or failing binding never blocks a customer',async()=>{
+ api.resetIpLimit?.();const db=database();
+ const withIp=(p,ip)=>{const r=req('/api/leads',p);r.headers.set('cf-connecting-ip',ip);return r;};
+ const keys=[];const limiter={async limit({key}){keys.push(key);return {success:key!=='192.0.2.9'};}};
+ await expect(await api.handleLeadIngest(withIp(lead(),'192.0.2.9'),{...env,LEADS_RL:limiter},db,now),429);
+ await expect(await api.handleLeadIngest(withIp(lead(),'192.0.2.10'),{...env,LEADS_RL:limiter},db,now),201);
+ await expect(await api.handleLeadIngest(withIp(lead(),'192.0.2.11'),{...env,LEADS_RL:{async limit(){throw new Error('x');}}},db,now),201);
+ assert.deepEqual(keys,['192.0.2.9','192.0.2.10']);
+ api.resetIpLimit?.();
+});
+

@@ -53,6 +53,11 @@ const localBindingConfig = {
   main: "./worker/index.ts",
   // This app collects preferences, not request telemetry.
   observability: { enabled: false },
+  // Kalıcı, adres başına hız sınırı (Workers Rate Limiting): talep 60 sn'de 5, koku tercihi 60 sn'de 20.
+  ratelimits: [
+    { name: "LEADS_RL", namespace_id: "1001", simple: { limit: 5, period: 60 as const } },
+    { name: "FRAGRANCE_RL", namespace_id: "1002", simple: { limit: 20, period: 60 as const } },
+  ],
   compatibility_flags: ["nodejs_compat"],
   d1_databases: d1
     ? [

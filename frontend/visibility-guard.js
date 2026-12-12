@@ -88,9 +88,17 @@
     input.dispatchEvent(new root.Event('input', { bubbles: true }));
     input.dispatchEvent(new root.Event('change', { bubbles: true }));
   }
+  // Logo bulunamadıysa onay düğmesi gizlenir (basınca hiçbir şey olmayan çıkmaz yol olmasın); yerine iki net eylem çıkar.
+  function markNoLogo(on) {
+    const body = doc.body; if (!body) return;
+    if (body.classList.contains('hlNoLogo') !== on) body.classList.toggle('hlNoLogo', on);
+    const line = doc.getElementById('status');
+    if (on && line && ['Logo yüklendi.', root.HLI18n?.t?.('Logo yüklendi.')].includes(line.textContent.trim())) line.textContent = 'Logo bulunamadı.';
+  }
   function show(v) {
     const b = ensureBanner();
     b.replaceChildren();
+    markNoLogo(!!(v && v.invisible && v.empty));
     if (!v || (!v.invisible && !v.small)) { b.hidden = true; b.className = ''; return; }
     const p = doc.createElement('p');
     if (v.invisible) {
@@ -99,6 +107,14 @@
         ? 'Görselde basılacak bir logo bulunamadı. Lütfen logonuzun olduğu başka bir görsel yükleyin ya da WhatsApp’tan bize gönderin.'
         : 'Logonuz seçili ambalaj zemin rengiyle aynı renkte olduğu için ambalajda görünmüyor. Devam etmeden önce zemin rengini ya da logo rengini değiştirin.';
       b.append(p);
+      if (v.empty) {
+        const row = doc.createElement('div'); row.className = 'visibilityActions';
+        const again = doc.createElement('button'); again.type = 'button'; again.id = 'noLogoUpload'; again.className = 'primary'; again.textContent = 'Başka görsel yükle';
+        again.addEventListener('click', () => doc.getElementById('unifiedUpload')?.click());
+        const send = doc.createElement('button'); send.type = 'button'; send.id = 'noLogoWhatsApp'; send.className = 'outline'; send.textContent = 'WhatsApp’tan gönderin, ekibimiz hazırlasın';
+        send.addEventListener('click', () => doc.getElementById('contactWhatsApp')?.click());
+        row.append(again, send); b.append(row);
+      }
       if (!v.empty && v.suggest) {
         const fix = doc.createElement('button'); fix.type = 'button'; fix.className = 'primary'; fix.textContent = 'Zemini ' + v.suggest[1].toLocaleLowerCase('tr') + ' yap';
         fix.addEventListener('click', () => setGround(v.suggest[0]));
@@ -114,6 +130,7 @@
   async function check() {
     const s = printedLogo();
     if (!s) { verdict = null; lastKey = ''; show(null); return; }
+    if (doc.getElementById('design')?.hidden) markNoLogo(false);
     const key = s.logo.length + ':' + s.logo.slice(-64) + '|' + s.bg + '|' + (s.recolorApplied ? s.color : '');
     if (key === lastKey) return;
     lastKey = key;

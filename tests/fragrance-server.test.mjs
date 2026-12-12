@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { DatabaseSync } from 'node:sqlite';
 import { randomUUID } from 'node:crypto';
 import { readdirSync, readFileSync } from 'node:fs';
-import { handleFragrancePreferences, aggregatePayload, SEED } from '../server/fragrance-preferences.mjs';
+import { handleFragrancePreferences, aggregatePayload, SEED, FRAGRANCE_MAX, resetFragranceLimit } from '../server/fragrance-preferences.mjs';
 const origin = 'https://example.chatgpt.site';
 function database() {
   const sql = new DatabaseSync(':memory:');
@@ -95,3 +95,18 @@ test('migration DML guard rejects real writes but allows foreign-key actions',()
  for(const sql of ['INSERT INTO fragrance_preferences VALUES (1);','INSERT OR REPLACE INTO fragrance_preferences VALUES (1);','REPLACE INTO fragrance_preferences VALUES (1);','UPDATE fragrance_preferences SET revision=0;','DELETE FROM fragrance_preferences;']) assert.match(sql,dml);
  assert.doesNotMatch('FOREIGN KEY (lead_id) REFERENCES leads(id) ON UPDATE no action ON DELETE cascade',dml);
 });
+
+// Denetim maddesi 3: koku tercihi yazma ucu adres başına sınırlı; bir adres engellenince diğerleri etkilenmez.
+test('fragrance writes are rate limited per address; durable limiter honoured; reads stay open', async()=>{
+ resetFragranceLimit();const db=database(),now=1800000000000;
+ const from=(ip)=>{const r=post(randomUUID(),'lemon');r.headers.set('cf-connecting-ip',ip);return r;};
+ for(let i=0;i<FRAGRANCE_MAX;i++)assert.equal((await handleFragrancePreferences(from('198.51.100.1'),db,null,now+i)).status,200);
+ assert.equal((await handleFragrancePreferences(from('198.51.100.1'),db,null,now+100)).status,429);
+ assert.equal((await handleFragrancePreferences(from('198.51.100.2'),db,null,now+100)).status,200,'başka adres engellenmez');
+ assert.equal((await handleFragrancePreferences(get(),db,null,now+100)).status,200,'okuma sınırsız');
+ const blocked={async limit(){return {success:false};}},broken={async limit(){throw new Error('x');}};
+ assert.equal((await handleFragrancePreferences(from('198.51.100.3'),db,blocked,now)).status,429);
+ assert.equal((await handleFragrancePreferences(from('198.51.100.4'),db,broken,now)).status,200,'bağlama hatası müşteriyi engellemez');
+ resetFragranceLimit();
+});
+

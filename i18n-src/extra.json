@@ -2327,5 +2327,53 @@
   "Το αίτημά σας για {n} θερμαντήρα(ες) υγρών πετσετών προστέθηκε στο αίτημα προσφοράς. Η τιμή θα αναφέρεται στην προσφορά.",
   "Заявката ви за {n} бр. нагревател за мокри кърпи е добавена към запитването за оферта. Цената ще бъде посочена в офертата.",
   "La vostra richiesta di {n} riscaldatore/i per salviette è stata aggiunta alla richiesta di preventivo. Il prezzo verrà indicato nel preventivo."
+ ],
+ "Başka görsel yükle": [
+  "Upload another image",
+  "Anderes Bild hochladen",
+  "Importer une autre image",
+  "Subir otra imagen",
+  "Загрузить другое изображение",
+  "Încărcați altă imagine",
+  "تحميل صورة أخرى",
+  "Ανεβάστε άλλη εικόνα",
+  "Качете друго изображение",
+  "Caricate un’altra immagine"
+ ],
+ "WhatsApp’tan gönderin, ekibimiz hazırlasın": [
+  "Send it via WhatsApp and our team will prepare it",
+  "Per WhatsApp senden – unser Team bereitet es vor",
+  "Envoyez-la par WhatsApp, notre équipe la prépare",
+  "Envíela por WhatsApp y nuestro equipo la preparará",
+  "Отправьте в WhatsApp — наша команда подготовит",
+  "Trimiteți-o pe WhatsApp, echipa noastră o pregătește",
+  "أرسلوها عبر واتساب وسيجهزها فريقنا",
+  "Στείλτε τη στο WhatsApp, η ομάδα μας θα την ετοιμάσει",
+  "Изпратете я в WhatsApp, нашият екип ще я подготви",
+  "Inviatela su WhatsApp, la prepara il nostro team"
+ ],
+ "Logo bulunamadı.": [
+  "No logo found.",
+  "Kein Logo gefunden.",
+  "Aucun logo trouvé.",
+  "No se encontró ningún logotipo.",
+  "Логотип не найден.",
+  "Nu a fost găsit niciun logo.",
+  "لم يتم العثور على شعار.",
+  "Δεν βρέθηκε λογότυπο.",
+  "Не е открито лого.",
+  "Nessun logo trovato."
+ ],
+ "Bu bir görsel önizlemedir; baskı dosyası ayrıca hazırlanır.": [
+  "This is a visual preview; the print file is prepared separately.",
+  "Dies ist eine Bildvorschau; die Druckdatei wird gesondert erstellt.",
+  "Ceci est un rendu visuel ; le fichier d’impression est préparé séparément.",
+  "Esto es una vista previa visual; el archivo de impresión se prepara por separado.",
+  "Это визуальный предпросмотр; файл для печати готовится отдельно.",
+  "Aceasta este o previzualizare vizuală; fișierul de tipar se pregătește separat.",
+  "هذه معاينة مرئية؛ ويُعدّ ملف الطباعة بشكل منفصل.",
+  "Πρόκειται για οπτική προεπισκόπηση· το αρχείο εκτύπωσης ετοιμάζεται χωριστά.",
+  "Това е визуален преглед; файлът за печат се подготвя отделно.",
+  "Questa è un’anteprima visiva; il file di stampa viene preparato separatamente."
  ]
 }

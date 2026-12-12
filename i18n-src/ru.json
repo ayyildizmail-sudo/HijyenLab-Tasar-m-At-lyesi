@@ -1723,5 +1723,9 @@
  "Ekibimiz teklif kodunu önceki tasarımınızla eşleştirir. Fiyat ve minimum adet güncel listeye göre teyit edilir.": "Наша команда сопоставит код предложения с вашим прежним дизайном. Цена и минимальное количество подтверждаются по актуальному прайсу.",
  "Teklif görseli bilgisayarınıza indirildi (HijyenLab-On-Teklif.jpg). WhatsApp açılınca ataç (📎) simgesine basıp bu dosyayı ekleyin, sonra Gönder’e basın.": "Изображение предложения загружено на ваш компьютер (HijyenLab-On-Teklif.jpg). Когда откроется WhatsApp, нажмите на скрепку (📎), прикрепите этот файл и нажмите «Отправить».",
  "Bilgisayarda: teklif görseli (JPG) iner ve mesaj açılır. WhatsApp’ta ataç (📎) ile indirilen JPG’yi ekleyip Gönder’e basın.": "На компьютере: изображение предложения (JPG) загружается, и открывается сообщение. В WhatsApp прикрепите JPG скрепкой (📎) и нажмите «Отправить».",
- "{n} adet ısıtıcı talebiniz teklif isteğinize eklendi. Fiyatı teklifte bildirilir.": "Ваш запрос на {n} шт. подогревателя влажных полотенец добавлен в запрос предложения. Цена будет указана в предложении."
+ "{n} adet ısıtıcı talebiniz teklif isteğinize eklendi. Fiyatı teklifte bildirilir.": "Ваш запрос на {n} шт. подогревателя влажных полотенец добавлен в запрос предложения. Цена будет указана в предложении.",
+ "Başka görsel yükle": "Загрузить другое изображение",
+ "WhatsApp’tan gönderin, ekibimiz hazırlasın": "Отправьте в WhatsApp — наша команда подготовит",
+ "Logo bulunamadı.": "Логотип не найден.",
+ "Bu bir görsel önizlemedir; baskı dosyası ayrıca hazırlanır.": "Это визуальный предпросмотр; файл для печати готовится отдельно."
 }

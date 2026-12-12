@@ -1723,5 +1723,9 @@
  "Ekibimiz teklif kodunu önceki tasarımınızla eşleştirir. Fiyat ve minimum adet güncel listeye göre teyit edilir.": "Nuestro equipo asociará el código de presupuesto con su diseño anterior. El precio y la cantidad mínima se confirman según la lista vigente.",
  "Teklif görseli bilgisayarınıza indirildi (HijyenLab-On-Teklif.jpg). WhatsApp açılınca ataç (📎) simgesine basıp bu dosyayı ekleyin, sonra Gönder’e basın.": "La imagen del presupuesto se ha descargado en su ordenador (HijyenLab-On-Teklif.jpg). Cuando se abra WhatsApp, pulse el clip (📎), adjunte este archivo y después pulse Enviar.",
  "Bilgisayarda: teklif görseli (JPG) iner ve mesaj açılır. WhatsApp’ta ataç (📎) ile indirilen JPG’yi ekleyip Gönder’e basın.": "En el ordenador: se descarga la imagen del presupuesto (JPG) y se abre el mensaje. En WhatsApp, adjunte el JPG con el clip (📎) y pulse Enviar.",
- "{n} adet ısıtıcı talebiniz teklif isteğinize eklendi. Fiyatı teklifte bildirilir.": "Su solicitud de {n} calentador(es) de toallas húmedas se ha añadido a su solicitud de presupuesto. El precio se indicará en el presupuesto."
+ "{n} adet ısıtıcı talebiniz teklif isteğinize eklendi. Fiyatı teklifte bildirilir.": "Su solicitud de {n} calentador(es) de toallas húmedas se ha añadido a su solicitud de presupuesto. El precio se indicará en el presupuesto.",
+ "Başka görsel yükle": "Subir otra imagen",
+ "WhatsApp’tan gönderin, ekibimiz hazırlasın": "Envíela por WhatsApp y nuestro equipo la preparará",
+ "Logo bulunamadı.": "No se encontró ningún logotipo.",
+ "Bu bir görsel önizlemedir; baskı dosyası ayrıca hazırlanır.": "Esto es una vista previa visual; el archivo de impresión se prepara por separado."
 }
