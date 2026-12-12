@@ -1,20 +1,20 @@
-/* Direct contact only: no widget, analytics, personal form reads, or automatic send.
+/* Direct contact only: no widget, analytics, or automatic send. The only form value used is the business name the customer typed (summary context).
  * Format: https://faq.whatsapp.com/5913398998672934
  * Small-viewport unfixing: https://www.w3.org/WAI/WCAG21/Techniques/css/C34
  */
 (function (root) {
   'use strict';
-  let showDifferentProductDraft = null, activeDraftGuard = null;
+  let showDifferentProductDraft = null, activeDraftGuard = null, showAttachNote = null, draftKind = 'yardim';
   function summaryContext() {
     let context;
     try { context = root.getHijyenLabSummaryHelpContext?.(); } catch { return null; }
     if (!context || typeof context.product !== 'string' || !context.product.trim() || typeof context.fragrance !== 'string' || !context.fragrance.trim() || !Number.isSafeInteger(context.quantity) || context.quantity <= 0 || context.quantity > 1000000) return null;
     const line = v => typeof v === 'string' ? v.replace(/[\r\n\t]+/g, ' ').trim().slice(0, 120) : '';
-    return { printMode: ['printed', 'unprinted'].includes(context.printMode) ? context.printMode : null, product: context.product.trim().slice(0, 140), quantity: context.quantity, fragrance: context.fragrance.trim().slice(0, 140), price: [line(context.plateLine), line(context.shippingLine), line(context.totalLine)].filter(Boolean) };
+    return { printMode: ['printed', 'unprinted'].includes(context.printMode) ? context.printMode : null, product: context.product.trim().slice(0, 140), quantity: context.quantity, fragrance: context.fragrance.trim().slice(0, 140), business: line(context.business).slice(0, 80), price: [line(context.plateLine), line(context.shippingLine), line(context.totalLine)].filter(Boolean) };
   }
   function reorderLine() {
     let code = null; try { code = root.HijyenLabReorder?.code?.(); } catch { code = null; }
-    return typeof code === 'string' && /^HL-[A-HJ-NP-Z2-9]{6}$/.test(code) ? '\nSipariş kodu: ' + code : '';
+    return typeof code === 'string' && /^HL-[A-HJ-NP-Z2-9]{6}$/.test(code) ? '\nTeklif kodu: ' + code : '';
   }
   function heaterLine() {
     try { const h = root.HijyenLabHeaterOffer; return h ? h.requestLine(root.selectedProductId) : ''; } catch { return ''; }
@@ -23,13 +23,16 @@
   function summaryDraftText() {
     const context = summaryContext();
     if (!context) return null;
-    return (context.printMode === 'unprinted' ? 'Merhaba, baskısız ürün teklifini görüşmek istiyorum.\nBaskısız; klişe uygulanmaz.' : 'Merhaba, bu tasarımı görüşmek istiyorum.') + '\nÜrün: ' + context.product + '\nAdet: ' + (Number.isFinite(Number(context.quantity)) ? Number(context.quantity).toLocaleString('tr-TR') : context.quantity) + '\nKoku: ' + context.fragrance + (context.price.length ? '\n' + context.price.join('\n') + '\nBu ön teklif 15 gün geçerlidir.' : '') + reorderLine() + heaterLine();
+    return (context.printMode === 'unprinted' ? 'Merhaba, baskısız ürün teklifini görüşmek istiyorum.\nBaskısız; klişe uygulanmaz.' : 'Merhaba, bu tasarımı görüşmek istiyorum.') + (context.business ? '\nİşletme: ' + context.business : '') + '\nÜrün: ' + context.product + '\nAdet: ' + (Number.isFinite(Number(context.quantity)) ? Number(context.quantity).toLocaleString('tr-TR') : context.quantity) + '\nKoku: ' + context.fragrance + (context.price.length ? '\n' + context.price.join('\n') + '\nBu ön teklif 15 gün geçerlidir.' : '') + reorderLine() + heaterLine();
   }
-  function openSummaryDraft() {
+  // options.attachNote: bilgisayarda teklif JPG'si indirildi; WhatsApp'ta elle eklenmesi pencerede açıkça anlatılır.
+  function openSummaryDraft(options) {
     const context = summaryContext(), text = summaryDraftText();
     if (!context || !text || !showDifferentProductDraft) return false;
     const key = JSON.stringify(context);
     if (!showDifferentProductDraft(text)) return false;
+    draftKind = 'teklif';
+    if (options && options.attachNote && showAttachNote) showAttachNote();
     activeDraftGuard = () => { const fresh = summaryContext(); return !!fresh && JSON.stringify(fresh) === key; };
     return true;
   }
@@ -162,7 +165,10 @@
     const returnNote = doc.createElement('p');
     returnNote.textContent = 'Uygulamaya dönmek için bu sekmeyi açık tutun. Sayfa yenilenirse taslağınız kaybolabilir.';
     buttons.append(cancel, proceed);
-    dialog.append(heading, draftNote, label, draft, buttons, returnNote);
+    const attachNote = doc.createElement('p'); attachNote.id = 'contactAttachNote'; attachNote.className = 'notice'; attachNote.hidden = true;
+    attachNote.textContent = 'Teklif görseli bilgisayarınıza indirildi (HijyenLab-On-Teklif.jpg). WhatsApp açılınca ataç (📎) simgesine basıp bu dosyayı ekleyin, sonra Gönder’e basın.';
+    showAttachNote = () => { attachNote.hidden = false; };
+    dialog.append(heading, attachNote, draftNote, label, draft, buttons, returnNote);
     doc.body.append(dialog);
     const syncDraft = () => {
       const text = draft.value.trim();
@@ -184,13 +190,14 @@
       }
       syncDraft();
       if (!draft.value.trim()) { event.preventDefault(); draft.focus(); return; }
+      try { root.HijyenLabAtolyeEvents?.send('hl_atolye_whatsapp', { hl_icerik: draftKind, hl_yontem: 'mesaj' }); } catch { /* ölçüm isteğe bağlı */ }
       closeDraft();
     };
     showDifferentProductDraft = message => {
       // Never stack dialogs or overwrite an in-progress draft on repeated activation.
       if (dialog.open || doc.querySelector?.('dialog[open]')) return false;
       returnFocus = doc.activeElement?.focus ? doc.activeElement : wa;
-      activeDraftGuard = null; freshnessError.hidden = true;
+      activeDraftGuard = null; freshnessError.hidden = true; attachNote.hidden = true; draftKind = 'yardim';
       // Taslak seçili dilde gösterilir (TEXTAREA içeriğine DOM çevirici dokunmaz); gönderimde yeniden çevrilmez.
       draft.value = translateMessage(message);
       syncDraft();

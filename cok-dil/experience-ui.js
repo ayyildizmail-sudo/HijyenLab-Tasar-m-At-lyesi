@@ -66,16 +66,21 @@
     discuss.onclick = () => {
       // Telefonda (dokunmatik + dosya paylaşımı destekli) teklif JPG'si ve mesaj tek adımda paylaş menüsüne verilir.
       const shared = shareQuote(doc);
-      if (shared) { discussionError.hidden = true; shared.then(result => { if (result === 'unsupported') fallback(); }); return; }
+      if (shared) { discussionError.hidden = true; shared.then(result => { if (result === 'shared') { try { root.HijyenLabAtolyeEvents?.send('hl_atolye_whatsapp', { hl_icerik: 'teklif', hl_yontem: 'sistem' }); } catch { /* ölçüm isteğe bağlı */ } } if (result === 'unsupported') fallback(); }); return; }
       fallback();
     };
     const fallback = () => {
-      const opened = root.HijyenLabContactHelp?.openSummaryDraft?.() === true;
+      // Bilgisayarda (dosya paylaşımı yok) teklif JPG'si önce indirilir; pencere ataçla eklemeyi anlatır.
+      const download = !canShareFiles() && doc.getElementById('downloadQuote');
+      const ready = !!download && !download.disabled;
+      const opened = root.HijyenLabContactHelp?.openSummaryDraft?.({ attachNote: ready }) === true;
+      if (opened && ready) { try { download.click(); } catch { /* Elle indirme düğmesi yerinde kalır. */ } }
       discussionError.hidden = opened;
       if (!opened) discussionError.textContent = 'Tasarım değişmiş olabilir. Teklif önizlemesini yeniden oluşturun.';
     };
     discussion.append(discuss, note, discussionError);
-    if (summaryPanel) { const back = doc.getElementById('summaryBack'); if (back) back.before(discussion); else summaryPanel.append(discussion); }
+    // Tek ana düğme toplamın hemen altında; diğer eylemler (kod, indir, ekibe gönder, düzenle) ikincil olarak altta kalır.
+    if (summaryPanel) { const total = doc.getElementById('finalDetails'), back = doc.getElementById('summaryBack'); if (total) total.after(discussion); else if (back) back.before(discussion); else summaryPanel.append(discussion); }
     const visible = id => { const el = doc.getElementById(id); return !!el && !el.hidden; };
     function sync() {
       const current = stepFromPanels(visible);

@@ -29,7 +29,7 @@
   function fromHash(hash) { const m = /^#tekrar=([A-Za-z0-9_-]{10,800})$/.exec(hash || ''); return m ? decode(m[1]) : null; }
 
   function message(order, quantity) {
-    return ['Merhaba, tekrar sipariş vermek istiyorum.', 'Sipariş kodu: ' + order.c, 'Ürün: ' + (order.m === 'unprinted' ? 'Baskısız · ' : '') + order.l,
+    return ['Merhaba, tekrar sipariş vermek istiyorum.', 'Teklif kodu: ' + order.c, 'Ürün: ' + (order.m === 'unprinted' ? 'Baskısız · ' : '') + order.l,
       'Koku: ' + (order.f || 'Belirtilmedi'), 'Adet: ' + quantity.toLocaleString('tr-TR'), 'Önceki adet: ' + order.q.toLocaleString('tr-TR')].join('\n');
   }
 
@@ -52,7 +52,7 @@
     const summary = doc.getElementById('summary');
     if (summary && !doc.getElementById('reorderPanel')) {
       const panel = doc.createElement('section'); panel.id = 'reorderPanel'; panel.hidden = true;
-      const h = doc.createElement('h2'); h.textContent = 'Tekrar sipariş kodunuz';
+      const h = doc.createElement('h2'); h.textContent = 'Teklif kodunuz';
       const codeEl = doc.createElement('p'); codeEl.id = 'reorderCode';
       const p = doc.createElement('p'); p.className = 'hint'; p.textContent = 'Bu bağlantıyı saklayın. Aynı ürünü tekrar istediğinizde bağlantıyı açın, sadece adedi yazın.';
       const row = doc.createElement('div'); row.className = 'reorderRow';
@@ -64,7 +64,7 @@
         catch { input.select(); done.textContent = 'Bağlantıyı seçtik; uzun basıp kopyalayabilirsiniz.'; }
       });
       row.append(input, copy); panel.append(h, codeEl, p, row, done);
-      (doc.getElementById('finalDetails') || summary.firstChild).after(panel);
+      (doc.getElementById('summaryDiscussion') || doc.getElementById('finalDetails') || summary.firstChild).after(panel);
       const sync = () => {
         let ctx = null; try { ctx = root.getHijyenLabSummaryHelpContext?.(); } catch { ctx = null; }
         const pid = root.selectedProductId;
@@ -99,7 +99,7 @@
     label.append(qty);
     const error = doc.createElement('p'); error.id = 'reorderError'; error.setAttribute('role', 'alert'); error.hidden = true;
     const send = doc.createElement('button'); send.type = 'button'; send.className = 'primary'; send.textContent = 'WhatsApp ile tekrar sipariş ver';
-    const note = doc.createElement('small'); note.textContent = 'Ekibimiz sipariş kodunu önceki tasarımınızla eşleştirir. Fiyat ve minimum adet güncel listeye göre teyit edilir.';
+    const note = doc.createElement('small'); note.textContent = 'Ekibimiz teklif kodunu önceki tasarımınızla eşleştirir. Fiyat ve minimum adet güncel listeye göre teyit edilir.';
     send.addEventListener('click', () => {
       const n = Number(qty.value);
       if (!Number.isSafeInteger(n) || n < 1 || n > 1000000) { error.textContent = 'Geçerli bir adet yazın.'; error.hidden = false; qty.focus(); return; }

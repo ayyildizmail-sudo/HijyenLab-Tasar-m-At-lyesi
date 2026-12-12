@@ -84,15 +84,25 @@
         return;
       }
       error.hidden = true;
+      try { root.HijyenLabAtolyeEvents?.send('hl_atolye_numune'); } catch { /* ölçüm isteğe bağlı */ }
       root.open(link(input), '_blank', 'noopener');
     });
     const opener = doc.createElement('button'); opener.type = 'button'; opener.id = 'sampleOpener'; opener.className = 'linkButton';
     opener.textContent = 'Önce ürünü görmek ister misiniz? Ücretsiz numune isteyin';
     opener.addEventListener('click', () => { box.open = true; box.scrollIntoView({ behavior: 'smooth', block: 'start' }); doc.getElementById('sampleName').focus({ preventScroll: true }); });
     doc.getElementById('welcomeDelivery')?.after(opener);
+    // Ana siteden doğrudan numune formu: ?numune=1 (ya da #numune) ile form açık gelir ve görünür alana kaydırılır.
+    if (wantsSample(root.location)) {
+      box.open = true;
+      const show = () => box.scrollIntoView({ block: 'start' });
+      if (doc.readyState === 'complete') root.setTimeout(show, 0); else root.addEventListener('load', show, { once: true });
+    }
+  }
+  function wantsSample(loc) {
+    try { return !!loc && (new URLSearchParams(loc.search || '').get('numune') === '1' || loc.hash === '#numune'); } catch { return false; }
   }
 
-  const api = { PRODUCTS, SCENTS, validate, message, link, mount };
+  const api = { PRODUCTS, SCENTS, validate, message, link, mount, wantsSample };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else {
     root.HijyenLabSampleRequest = api;

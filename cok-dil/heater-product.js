@@ -9,7 +9,7 @@
   'use strict';
   const ID = 'BM41';
   const MODEL = 'RTD-23A';
-  const NAME = 'Islak havlu ısıtıcı dolap BM41 (RTD-23A)';
+  const NAME = 'Islak havlu ısıtıcısı BM41 (RTD-23A)';
   const MAX_QUANTITY = 20;
   const UNIT_USD = 360;
   const TOWEL_USD = 324;
@@ -29,7 +29,7 @@
   // Türkiye WhatsApp mesajı (Türkçe; müşteri kendisi gönderir).
   function turkishMessage(quantity, contact) {
     const t = totals(quantity), c = contact || {};
-    const lines = ['Merhaba, ısıtıcı dolap için teklif almak istiyorum.', 'Ürün: ' + NAME, 'Adet: ' + t.quantity,
+    const lines = ['Merhaba, ıslak havlu ısıtıcısı için teklif almak istiyorum.', 'Ürün: ' + NAME, 'Adet: ' + t.quantity,
       'Ön fiyat: ' + group(t.usd) + ' $ + KDV (' + t.quantity + ' × ' + UNIT_USD + ' $)', 'Havluyla birlikte alırsam: adet başına ' + TOWEL_USD + ' $ + KDV (%10 indirim)', 'Kargo: ' + group(t.freightTl) + ' TL + KDV (' + t.quantity + ' × ' + FREIGHT_TL + ' TL)'];
     for (const [label, value] of [['İşletme', c.company], ['İlgili kişi', c.name], ['Telefon', c.phone]]) { const v = clean(value); if (v) lines.push(label + ': ' + v); }
     return lines.join('\n');
@@ -37,7 +37,7 @@
   // Yurt dışı talep mesajı (fiyatsız). Satırlar seçili dile çevrilir (HLI18n.message).
   function foreignMessage(quantity, contact) {
     const n = clampQuantity(quantity), c = contact || {};
-    const lines = ['Merhaba, ısıtıcı dolap için teklif almak istiyorum.', 'Ürün: ' + NAME, 'Adet: ' + n];
+    const lines = ['Merhaba, ıslak havlu ısıtıcısı için teklif almak istiyorum.', 'Ürün: ' + NAME, 'Adet: ' + n];
     for (const [label, value] of [['Firma', c.company], ['Ülke', c.country], ['E-posta', c.email]]) { const v = clean(value); if (v) lines.push(label + ': ' + v); }
     return lines.join('\n');
   }
@@ -64,7 +64,7 @@
   const back = el('button', { type: 'button', class: 'back heaterBack', id: 'heaterProductBack' }, '← Islak havlu ve mendil ürünleri');
   const product = el('article', { class: 'heaterProductCard' },
     // %10 indirim etiketi fotoğrafın köşesinde ve fiyatın yanında (11 Aralık 2026 kullanıcı isteği).
-    el('div', { class: 'heaterPhoto' }, el('img', { src: 'assets/isitici-rtd23a.jpg', alt: 'Islak havlu ısıtıcı dolap BM41 (RTD-23A), içinde ambalajlı ıslak havlular', width: 900, height: 602 }), el('span', { class: 'heaterBadge' }, '%10 İNDİRİM')),
+    el('div', { class: 'heaterPhoto' }, el('img', { src: 'assets/isitici-rtd23a.jpg', alt: 'Islak havlu ısıtıcısı BM41 (RTD-23A), içinde ambalajlı ıslak havlular', width: 900, height: 602 }), el('span', { class: 'heaterBadge' }, '%10 İNDİRİM')),
     el('h1', { id: 'heaterProductTitle' }, NAME),
     foreign ? null : el('p', { class: 'heaterUnit' }, '360 $ + KDV / adet'),
     el('div', { class: 'heaterDeal' }, el('span', { class: 'heaterDealTag' }, '%10 İNDİRİM'), foreign ? el('strong', {}, 'Havluyla birlikte alırsanız ısıtıcıda %10 indirim') : el('span', { class: 'heaterDealText' }, el('small', {}, 'Havluyla birlikte'), el('strong', {}, '324 $ + KDV / adet'))),
@@ -119,7 +119,7 @@
       if (help) action.href = help.messageLink(turkishMessage(quantity, contact()), { translated: true });
     } else {
       const text = msg(foreignMessage(quantity, contact()));
-      action.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(tr('Isıtıcı dolap teklif talebi') + ' · BM41 (RTD-23A)') + '&body=' + encodeURIComponent(text);
+      action.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(tr('Isıtıcı teklif talebi') + ' · BM41 (RTD-23A)') + '&body=' + encodeURIComponent(text);
       const wa = doc.getElementById('heaterProductWhatsapp');
       if (wa && help) wa.href = help.messageLink(text, { translated: true });
     }
@@ -138,7 +138,7 @@
     const g = canvas.getContext('2d'), font = (w, s) => w + ' ' + s + 'px Blinker, Arial, sans-serif';
     g.fillStyle = '#fff'; g.fillRect(0, 0, 1400, 1240); g.fillStyle = '#1638c4'; g.fillRect(0, 0, 1400, 28);
     g.drawImage(brand, 70, 70, 280, 280 * brand.height / brand.width);
-    g.fillStyle = '#0b2286'; g.font = font('bold', 46); g.fillText('Isıtıcı dolap ön teklifi', 70, 250);
+    g.fillStyle = '#0b2286'; g.font = font('bold', 46); g.fillText('Islak havlu ısıtıcısı ön teklifi', 70, 250);
     g.fillStyle = '#5f6b76'; g.font = font('', 24); g.fillText(new Date().toLocaleDateString('tr-TR') + ' · Bu ön teklif 15 gün geçerlidir.', 70, 292);
     g.drawImage(photo, 70, 340, 560, 560 * photo.height / photo.width);
     let y = 380; g.fillStyle = '#0b2286'; g.font = font('bold', 32); g.fillText(NAME, 670, y, 660);
@@ -178,7 +178,7 @@
   back.onclick = () => { close(); root.scrollTo?.(0, 0); };
 
   // Ürün listesine ekle; başka ürün seçilince (liste, ana site komutu, öneri) ısıtıcı ekranı kapanır.
-  if (select && !select.querySelector('option[value="' + ID + '"]')) { select.append(el('option', { value: ID }, 'Islak havlu ısıtıcı dolap BM41')); }
+  if (select && !select.querySelector('option[value="' + ID + '"]')) { select.append(el('option', { value: ID }, 'Islak havlu ısıtıcısı BM41')); }
   if (select) { const original = select.onchange; select.onchange = e => { if (select.value === ID) { open(); return; } close(); return original?.call(select, e); }; }
   if (typeof root.selectProduct === 'function') { const original = root.selectProduct; root.selectProduct = function (id) { if (id === ID) return open(); close(); return original.apply(this, arguments); }; }
   (doc.querySelector('main > header') || doc.querySelector('main')?.firstChild)?.after(section);

@@ -9,7 +9,7 @@
     model: 'RTD-23A',
     // Ad biçimi (site sahibi kararı 11 Aralık 2026): ana kod BM41, model kodu parantez içinde.
     name: 'BM41 (RTD-23A)',
-    title: 'İsteğe bağlı: Islak havlu ısıtıcı dolap BM41 (RTD-23A)',
+    title: 'İsteğe bağlı: Islak havlu ısıtıcısı BM41 (RTD-23A)',
     image: 'assets/isitici-rtd23a.jpg',
     listUsd: 360,
     towelUsd: 324,
@@ -32,7 +32,7 @@
   function setRequested(n) { const v = Number.isSafeInteger(n) ? Math.max(0, Math.min(MAX_QUANTITY, n)) : 0; const changed = v !== requested; requested = v; return changed; }
   function requestedQuantity(productId) { return applies(productId) ? requested : 0; }
   // Line added to the customer's WhatsApp message; empty when nothing was requested.
-  function requestLine(productId) { const n = requestedQuantity(productId); return n ? '\nEk ürün talebi: Isıtıcı dolap ' + OFFER.name + ' × ' + n + ' adet (havluyla birlikte 324 $ + KDV / adet, %10 indirimli; liste fiyatı 360 $ + KDV; kargo adet başına 350 TL + KDV; teklif toplamına dahil değil; havlularla aynı sevkiyatta)' : ''; }
+  function requestLine(productId) { const n = requestedQuantity(productId); return n ? '\nEk ürün talebi: Islak havlu ısıtıcısı ' + OFFER.name + ' × ' + n + ' adet (havluyla birlikte 324 $ + KDV / adet, %10 indirimli; liste fiyatı 360 $ + KDV; kargo adet başına 350 TL + KDV; teklif toplamına dahil değil; havlularla aynı sevkiyatta)' : ''; }
   function applies(productId) { return typeof productId === 'string' && productId.length > 0 && !EXCLUDED_PRODUCTS.includes(productId); }
 
   const QUOTE_HEIGHT = 470;
@@ -55,14 +55,14 @@
     let ly = y + 172; for (const line of OFFER.specs) { c.fillText('• ' + line, tx, ly, tw); ly += 36; }
     c.fillStyle = '#334a66'; c.fillText('• ' + OFFER.delivery, tx, ly, tw); ly += 36;
     c.fillStyle = '#647796'; c.font = '18px Blinker, Arial, sans-serif'; c.fillText(OFFER.note, tx, ly + 4, tw);
-    if (requested) { c.fillStyle = '#127a46'; c.font = 'bold 22px Blinker, Arial, sans-serif'; c.fillText('✓ Müşteri talebi: ' + requested + ' adet ısıtıcı dolap (toplama dahil değil)', tx, ly + 40, tw); }
+    if (requested) { c.fillStyle = '#127a46'; c.font = 'bold 22px Blinker, Arial, sans-serif'; c.fillText('✓ Müşteri talebi: ' + requested + ' adet ısıtıcı (toplama dahil değil)', tx, ly + 40, tw); }
     c.restore();
     return QUOTE_HEIGHT;
   }
 
   function buildBlock(doc) {
     const box = doc.createElement('section'); box.id = 'heaterOffer'; box.hidden = true;
-    const img = doc.createElement('img'); img.src = OFFER.image; img.alt = 'Islak havlu ısıtıcı dolap BM41 (RTD-23A), içinde ambalajlı ıslak havlular'; img.loading = 'lazy'; img.width = 900; img.height = 602;
+    const img = doc.createElement('img'); img.src = OFFER.image; img.alt = 'Islak havlu ısıtıcısı BM41 (RTD-23A), içinde ambalajlı ıslak havlular'; img.loading = 'lazy'; img.width = 900; img.height = 602;
     const badge = doc.createElement('span'); badge.className = 'heaterBadge'; badge.textContent = '%10 İNDİRİM';
     const photo = doc.createElement('div'); photo.className = 'heaterPhoto'; photo.append(img, badge);
     const body = doc.createElement('div');
@@ -87,10 +87,12 @@
     body.append(h, ...(foreign ? [] : [price]), foreignNote, ex, ul, note, ask); box.append(photo, body);
     const refresh = changed => {
       add.hidden = requested > 0; picked.hidden = requested === 0;
-      said.textContent = requested ? (root.HLI18n ? root.HLI18n.t('{n} adet ısıtıcı talebiniz WhatsApp mesajınıza ve teklif görseline eklendi. Toplam tutara dahil değildir.', { n: root.HLI18n.number(requested) }) : requested + ' adet ısıtıcı talebiniz WhatsApp mesajınıza ve teklif görseline eklendi. Toplam tutara dahil değildir.') : '';
+      // Yurt dışında toplam ve teklif görseli yok: talep, teklif isteğine eklenir; fiyat teklifte bildirilir.
+      const saidKey = foreign ? '{n} adet ısıtıcı talebiniz teklif isteğinize eklendi. Fiyatı teklifte bildirilir.' : '{n} adet ısıtıcı talebiniz WhatsApp mesajınıza ve teklif görseline eklendi. Toplam tutara dahil değildir.';
+      said.textContent = requested ? (root.HLI18n ? root.HLI18n.t(saidKey, { n: root.HLI18n.number(requested) }) : saidKey.replace('{n}', requested)) : '';
       if (changed && typeof root.renderQuoteSafely === 'function' && !doc.getElementById('summary')?.hidden) root.renderQuoteSafely();
     };
-    add.addEventListener('click', () => { qty.value = '1'; refresh(setRequested(1)); qty.focus(); });
+    add.addEventListener('click', () => { qty.value = '1'; refresh(setRequested(1)); qty.focus(); try { root.HijyenLabAtolyeEvents?.send('hl_atolye_isitici'); } catch { /* ölçüm isteğe bağlı */ } });
     remove.addEventListener('click', () => refresh(setRequested(0)));
     qty.addEventListener('change', () => { const n = Math.round(Number(qty.value)); const v = Number.isFinite(n) && n >= 1 ? Math.min(MAX_QUANTITY, n) : 1; qty.value = String(v); refresh(setRequested(v)); });
     box.refreshHeater = () => refresh(false);

@@ -641,7 +641,7 @@ globalThis.getHijyenLabHelpContext=function(){
 globalThis.getHijyenLabSummaryHelpContext=function(){
  if((typeof printPolicyError==='function'&&printPolicyError())||$('summary').hidden||!latest||!globalThis.currentRenderedQuoteToken||!processingSession.isQuoteCurrent(globalThis.currentRenderedQuoteToken,makeQuoteSnapshot())||designIssue()||!fragranceReady()||!rearQuoteReady())return null;
  const quantity=Number($('qty').value);if(!Number.isSafeInteger(quantity)||quantity<1)return null;
- return {printMode:isUnprinted()?'unprinted':'printed',product:currentProduct().label,quantity,fragrance:fragranceSnapshot()?.id==='other'?'Diğer':fragranceSnapshot()?.label||'',totalLine:Number.isFinite(latest.subtotal)?quoteTotalLabel(latest)+': '+money(latest.subtotal):'',plateLine:latest.plateUnknown?'Klişe bedeli: teknik inceleme sonrası eklenir':Number.isFinite(latest.plate)?'Klişe bedeli: '+money(latest.plate):'',shippingLine:Number.isFinite(latest.shipping)?'Kargo: '+money(latest.shipping):''};
+ return {printMode:isUnprinted()?'unprinted':'printed',product:currentProduct().label,business:String($('customerName')?.value||'').trim().slice(0,80),quantity,fragrance:fragranceSnapshot()?.id==='other'?'Diğer':fragranceSnapshot()?.label||'',totalLine:Number.isFinite(latest.subtotal)?quoteTotalLabel(latest)+': '+money(latest.subtotal):'',plateLine:latest.plateUnknown?'Klişe bedeli: teknik inceleme sonrası eklenir':Number.isFinite(latest.plate)?'Klişe bedeli: '+money(latest.plate):'',shippingLine:Number.isFinite(latest.shipping)?'Kargo: '+money(latest.shipping):''};
 };
 
 // Explicit request payload only; never called for analytics and never includes source images or prices.

@@ -1,7 +1,9 @@
 /* Atölye, hijyenlab.com sayfasına iframe ile gömülüyken üst sayfaya ölçüm olayı bildirir (GA'yı üst sayfa yükler).
    Biçim: window.parent.postMessage({type:'hl_atolye', event, params}, hedefOrigin)
    - Yalnız iframe içindeyken (window.parent !== window) ve üst sayfa https://www.hijyenlab.com veya https://hijyenlab.com ise.
-   - Olaylar: hl_atolye_logo, hl_atolye_urun (params.hl_urun), hl_atolye_teklif (params.hl_adim).
+   - Olaylar: hl_atolye_logo, hl_atolye_urun (params.hl_urun), hl_atolye_teklif (params.hl_adim), hl_atolye_paylas (hl_yontem, hl_icerik),
+     hl_atolye_isitici (teklife ısıtıcı eklendi), hl_atolye_numune (numune formu WhatsApp'a gönderildi),
+     hl_atolye_whatsapp (WhatsApp'a geçildi; params.hl_icerik: teklif | yardim, params.hl_yontem: mesaj | sistem).
    - Her olayda params.hl_dil. Kişisel veri (ad, telefon, e-posta, dosya adı, logo) hiçbir zaman yok: parametreler izin listesinden.
    Ters yön (ana site → atölye): {type:'hl_site', komut:'urun', urun:'BM545'} gelirse ürün, tasarım korunarak değişir;
    yanıt {type:'hl_atolye', event:'hl_atolye_urun_hazir', params:{hl_dil, hl_urun, hl_sonuc:'tamam'|'gecersiz'}} mesajı gönderenin origin'ine gider.
@@ -15,7 +17,7 @@
   'use strict';
   const TYPE = 'hl_atolye';
   const ORIGINS = Object.freeze(['https://www.hijyenlab.com', 'https://hijyenlab.com']);
-  const EVENTS = Object.freeze(['hl_atolye_logo', 'hl_atolye_urun', 'hl_atolye_teklif', 'hl_atolye_paylas']);
+  const EVENTS = Object.freeze(['hl_atolye_logo', 'hl_atolye_urun', 'hl_atolye_teklif', 'hl_atolye_paylas', 'hl_atolye_isitici', 'hl_atolye_numune', 'hl_atolye_whatsapp']);
   const LANGS = Object.freeze(['tr', 'en', 'de', 'fr', 'es', 'ru', 'ro', 'ar', 'el', 'bg', 'it']);
   // Katalog ürünleri + BM41 ısıtıcı dolap (logo gerekmez; heater-product.js açar, ürün kataloğunda değildir).
   const PRODUCTS = Object.freeze(['BM12', 'BM11', 'BM13', 'BM15', 'BM545', 'BM21', 'OSHIBORI'].concat('BM41'));
@@ -23,6 +25,8 @@
   // İndirme/paylaşma ölçümü: yöntem ve içerik (tasarım görseli ya da teklif görseli). Görselin kendisi hiçbir zaman gönderilmez.
   const SHARE_METHODS = Object.freeze(['png', 'pdf', 'sistem', 'whatsapp', 'eposta', 'baglanti']);
   const SHARE_CONTENT = Object.freeze(['tasarim', 'teklif']);
+  const WHATSAPP_CONTENT = Object.freeze(['teklif', 'yardim']);
+  const WHATSAPP_METHODS = Object.freeze(['mesaj', 'sistem']);
   function originOf(value) { try { return new URL(String(value)).origin; } catch { return null; } }
   // Doğrudan üst çerçevenin origin'i: önce ancestorOrigins[0] (Chromium/Safari), yoksa document.referrer.
   function targetOrigin(referrer, ancestorOrigins) {
@@ -44,6 +48,10 @@
       if (!params || !SHARE_METHODS.includes(params.hl_yontem)) return null;
       out.hl_yontem = params.hl_yontem;
       out.hl_icerik = SHARE_CONTENT.includes(params.hl_icerik) ? params.hl_icerik : 'tasarim';
+    }
+    if (event === 'hl_atolye_whatsapp') {
+      out.hl_icerik = params && WHATSAPP_CONTENT.includes(params.hl_icerik) ? params.hl_icerik : 'yardim';
+      out.hl_yontem = params && WHATSAPP_METHODS.includes(params.hl_yontem) ? params.hl_yontem : 'mesaj';
     }
     return { type: TYPE, event, params: out };
   }
@@ -129,7 +137,7 @@
     win.addEventListener('message', onMessage);
     return onMessage;
   }
-  const api = { TYPE, ORIGINS, EVENTS, SHARE_METHODS, SHARE_CONTENT, PRODUCTS, PREVIEW_ORIGIN, HEIGHT_STEP, HEIGHT_INTERVAL, targetOrigin, parentOrigin, payload, commandOrigins, siteCommand, heightMessage, heightReporter, designMessage, designWatcher, listen, create };
+  const api = { TYPE, ORIGINS, EVENTS, SHARE_METHODS, SHARE_CONTENT, WHATSAPP_CONTENT, WHATSAPP_METHODS, PRODUCTS, PREVIEW_ORIGIN, HEIGHT_STEP, HEIGHT_INTERVAL, targetOrigin, parentOrigin, payload, commandOrigins, siteCommand, heightMessage, heightReporter, designMessage, designWatcher, listen, create };
   if (typeof module !== 'undefined' && module.exports) { module.exports = api; return; }
   const events = create(root);
   root.HijyenLabAtolyeEvents = Object.freeze({ ...api, send: events.send });
