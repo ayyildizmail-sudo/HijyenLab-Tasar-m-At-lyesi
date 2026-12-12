@@ -20,6 +20,13 @@ test('yd sürümü: fiyatsız katalog, fiyatsız sözlük, Türkçe yok', () => 
       const s = fs.readFileSync(path.join(out, 'i18n', f), 'utf8');
       assert.doesNotMatch(s, /\d[\d.,]*\s*(TL\b|₺)/, f);
     }
+    // Kaynakta da sayılı fiyat yok: gizli "Birim fiyatlar" metni, ısıtıcı yorumları (360 $ / 324 $ / 350 TL).
+    assert.doesNotMatch(html, /\d[\d.,]*\s*(TL\b|₺|\$|USD\b|€)/);
+    for (const f of ['heater-product.js', 'heater-offer.js', 'app.js', 'product-ui.js', 'unprinted-ui.js', 'customer-focus.js']) {
+      const s = fs.readFileSync(path.join(out, f), 'utf8');
+      assert.doesNotMatch(s, /\d[\d.,]*\s*(TL\b|₺|\$(?!\{)|USD\b|€)/, f);
+      assert.doesNotMatch(s, /\b(360|324|350)\b[^\n]{0,4}(\$|TL)/, f);
+    }
     const i18n = fs.readFileSync(path.join(out, 'i18n', 'i18n.js'), 'utf8');
     assert.match(i18n, /ydBuild && picked === 'tr' \? 'en' : picked/);
   } finally { fs.rmSync(out, { recursive: true, force: true }); }

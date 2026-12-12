@@ -46,6 +46,20 @@ for (const f of files) {
   if (t !== s) await writeFile(path, t);
 }
 
+// Kaynakta kalan fiyat izleri: JS yorumları (satır başındaki /* … */ ve // satırları) silinir;
+// index.html'deki gizli fiyat metinleri (ör. "Birim fiyatlar: … TL/adet") sayısız hâle getirilir.
+const NUMERIC_PRICE = /\d[\d.,]*\s*(?:TL\b|₺|\$(?!\{)|USD\b|€)/;
+for (const f of files) {
+  const path = join(out, f);
+  const s = await readFile(path, 'utf8');
+  const t = s.replace(/^[ \t]*\/\*[\s\S]*?\*\/[ \t]*\n?/gm, '').replace(/^[ \t]*\/\/.*\n?/gm, '');
+  if (t !== s) {
+    try { new Function(t.replace(/^\s*(?:import|export)\b.*$/gm, '')); } catch (error) { throw new Error(f + ': yorum temizliği sözdizimini bozdu: ' + error.message); }
+    await writeFile(path, t);
+  }
+}
+await edit('index.html', s => s.replace(/>([^<]*)</g, (m, text) => '>' + text.replace(/\d[\d.,]*\s*(TL\b|₺|\$|USD\b|€)/g, '— $1') + '<'));
+
 // Sözlükler: fiyat içeren girdiler çıkarılır.
 let removed = 0;
 for (const f of (await readdir(join(out, 'i18n'))).filter(f => /^[a-z]{2}\.js$/.test(f))) {
@@ -62,4 +76,17 @@ for (const f of (await readdir(join(out, 'i18n'))).filter(f => /^[a-z]{2}\.js$/.
 const catalog = await readFile(join(out, 'product-catalog.js'), 'utf8');
 const left = [...catalog.matchAll(/make\('([A-Z0-9]+)',[^;]*?,(\d+),(\d+),\d+,\d+\)/g)].filter(m => m[2] !== '0' || m[3] !== '0').map(m => m[1]);
 if (left.length) throw new Error('Katalogda fiyat kaldı: ' + left.join(', '));
+// Kalıntı denetimi: vendor dışı tüm JS/HTML/CSS'te sayılı fiyat (2,90 TL, 360 $, 1.000 TL …) kalmamalı.
+const leaks = [];
+async function scan(dir) {
+  for (const entry of await readdir(dir, { withFileTypes: true })) {
+    const path = join(dir, entry.name);
+    if (entry.isDirectory()) { if (entry.name !== 'vendor' && entry.name !== 'i18n' && entry.name !== 'models') await scan(path); continue; }
+    if (!/\.(js|html|css)$/.test(entry.name)) continue;
+    const m = (await readFile(path, 'utf8')).match(NUMERIC_PRICE);
+    if (m) leaks.push(path + ': ' + m[0]);
+  }
+}
+await scan(out);
+if (leaks.length) throw new Error('yd paketinde fiyat kaldı:\n' + leaks.join('\n'));
 console.log('yd sürümü hazır: ' + out + ' · sözlükten çıkarılan fiyat girdisi: ' + removed);
