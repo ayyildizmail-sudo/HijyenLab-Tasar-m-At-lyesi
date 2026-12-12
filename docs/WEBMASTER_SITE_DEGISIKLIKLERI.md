@@ -2,7 +2,9 @@
 
 Tarih: 10 Aralık 2026. Siteyi biz değiştirmedik; aşağıdakiler 10 Aralık 2026'da sitenin Türkçe ve İngilizce
 ana sayfasında okunan metinlere göre hazırlandı. Satış maillerinde ve katalogda kullandığımız bilgilerle site
-aynı şeyi söylesin diye istiyoruz. Öncelik sırasıyla:
+aynı şeyi söylesin diye istiyoruz. 
+**Bu düzeltmeleri sitenin bütün dil sürümlerinde (Türkçe, İngilizce ve diğer dillerde) uygulayın;**
+çeviremediğiniz bir bölümü o dilde kaldırın. Öncelik sırasıyla:
 
 ## 1. Bozuk görünen bölüm (öncelikli)
 
@@ -19,6 +21,7 @@ aynı şeyi söylesin diye istiyoruz. Öncelik sırasıyla:
 - **"KISA BİR SÜRE İÇİN KARGO ÜCRETSİZ!"** (üst bant). Güncel koşulumuz: kargo koli başına ücretlendirilir,
   Bodrum teslimatlarında ücret alınmaz; yalnız **numune** kargosu bizden. Öneri:
   "ÜCRETSİZ NUMUNE, KARGO BİZDEN" ya da bandı kaldırın.
+  Aynı ifade sayfanın paylaşım açıklamasında da (Yoast SEO / og:description) geçiyor; oradan da çıkarın.
 - **"60gr/m2"** (ürün özellikleri, iki yerde; İngilizce sayfada da). Nonwoven ürünlerde gramaj yazmıyoruz.
   Bu satırı kaldırın.
 - **"30x25cm"** tek ölçü gibi duruyor. Güncel ölçüler: rulo 25×25, 25×30, 30×30, 30×35 cm; katlı 20×25 cm;

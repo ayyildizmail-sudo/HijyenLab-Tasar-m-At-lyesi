@@ -167,7 +167,7 @@ METIN = {
         cagri="Logonuzu gönderin, işletmenize özel görseli en geç 2 saat içinde ücretsiz hazırlayalım.",
         cip="ÜCRETSİZ",
         kosul='<b class="iki">Ücretsiz:</b> numune, kargo bizden · <b class="iki">Ücretli:</b> denemek için baskısız tek koli, '
-              'fiyatı teklifle · Geri dönüştürülebilir ürünler<br>Üretim süresi onaydan sonra yaklaşık 25 gün, tekrar siparişte 20&nbsp;gün',
+              'fiyatı teklifle · Geri dönüştürülebilir ürünler<br>Üretim süresi onaydan sonra yaklaşık 25 gün, tekrar siparişte yaklaşık 20&nbsp;gün',
         tel="0 (542) 569 98 69", qr="hijyenlab.com QR kodu",
         ornek="Üstteki marka adları örnek tasarımdır; alttakiler müşterilerimizdir (izinle).",
         izin="Görsellerdeki logolar müşterilerimize aittir (izinle).",
@@ -179,7 +179,7 @@ METIN = {
         cagri="Send us your logo and we'll prepare a visual for your business within 2 hours, free of charge.",
         cip="FREE",
         kosul='<b class="iki">Free:</b> samples, shipping on us · <b class="iki">Paid:</b> one plain trial carton, '
-              'price on quotation · Recyclable products<br>Lead time about 25 days after approval, 20&nbsp;days for repeat orders',
+              'price on quotation · Recyclable products<br>Lead time about 25 days after approval, repeats about 20&nbsp;days',
         tel="+90 542 569 98 69", qr="hijyenlab.com QR code",
         ornek="Brand names on the top row are sample designs; those below are our customers (with permission).",
         izin="Logos shown belong to our customers (with permission).",

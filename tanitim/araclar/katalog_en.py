@@ -151,7 +151,7 @@ CEVIRI = [
     ("Logolar müşterilerimizin izniyle kullanılmıştır; markalar sahiplerine aittir.", "Logos used with our customers' permission; trademarks belong to their owners."),
     # 6. Arka kapak
     ("Logonuzu gönderin,<br>ürününüzü size gösterelim.", "Send us your logo,<br>we'll show you your product."),
-    ("<b>Ücretsiz:</b> en geç 2 saat içinde logolu ürün görseli ve kumaş numunesi, kargo bizden.", "<b>Free:</b> a product visual with your logo within 2 hours, plus a fabric sample, shipping on us."),
+    ("<b>Ücretsiz:</b> en geç 2 saat içinde logolu ürün görseli · kumaş numunesi, kargo bizden.", "<b>Free:</b> a product visual with your logo within 2 hours · a fabric sample, shipping on us."),
     ("Logonuzu ve ilgilendiğiniz ürünü iletin; ambalaj görselinizi ve size özel teklifinizi hazırlayalım.", "Send your logo and the product you're interested in; we'll prepare your pack visual and a quote."),
     ("<b>Telefon</b><a href=\"tel:+905425699869\">0 (542) 569 98 69</a>", "<b>Phone</b><a href=\"tel:+905425699869\">+90 542 569 98 69</a>"),
     ("<b>E-posta</b>", "<b>E-mail</b>"),

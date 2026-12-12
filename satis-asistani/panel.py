@@ -109,7 +109,7 @@ def giris():
         if len(_HATALI_GIRIS) >= 5:
             flash("Çok sayıda hatalı deneme. 5 dakika sonra tekrar deneyin.")
             return render_template("giris.html"), 429
-        if secrets.compare_digest(request.form.get("sifre", ""), AYAR.panel_sifresi):
+        if secrets.compare_digest(request.form.get("sifre", "").encode("utf-8"), AYAR.panel_sifresi.encode("utf-8")):
             session.clear()                      # oturum sabitleme saldırısına karşı yeni oturum
             session["csrf"] = secrets.token_hex(16)
             session["giris"] = True

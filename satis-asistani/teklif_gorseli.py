@@ -164,7 +164,7 @@ def html_olustur(v: dict, x: list[dict]) -> str:
     ab = f'<div class="ab">{e(v["alt_baslik"])}</div>' if v.get("alt_baslik") else ""
     sure = 20 if all(s["s"].tekrar_siparis for s in x) else 25
     alt = (f'<div class="g"><div><b>KOKU</b>{e(v.get("koku") or KOKULAR)}</div><div><b>ÜRETİM SÜRESİ</b>Grafik onayı '
-           f've ön ödeme sonrası {sure} gün.</div><div><b>ÖDEME</b>{ODEME}</div></div>'
+           f've ön ödeme sonrası yaklaşık {sure} gün.</div><div><b>ÖDEME</b>{ODEME}</div></div>'
            '<div class="n">Aynı grafikle tekrar siparişte klişe bedeli alınmaz.</div>')
     ft = ('<div class="ft">İKA Kurumsal Tedarik Hizmetleri Ltd. Şti.<br>'
           'hijyenlab.com · info@hijyenlab.com · 0 (542) 569 98 69</div>')

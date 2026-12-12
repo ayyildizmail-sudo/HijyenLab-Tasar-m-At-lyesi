@@ -283,6 +283,15 @@ def test_panel_giris_deneme_siniri(monkeypatch):
     assert c.post("/giris", data={"sifre": "test-sifre"}).status_code == 429
 
 
+def test_panel_turkce_karakterli_sifre(monkeypatch):
+    import panel
+    monkeypatch.setattr(panel, "_HATALI_GIRIS", [])
+    monkeypatch.setattr(panel, "AYAR", dataclasses.replace(panel.AYAR, panel_sifresi="Güçlü-Şifre-İ"))
+    c = panel.app.test_client()
+    assert c.post("/giris", data={"sifre": "yanlış-ğü"}).status_code == 200      # 500 değil
+    assert c.post("/giris", data={"sifre": "Güçlü-Şifre-İ"}).status_code == 302
+
+
 def test_panel_varsayilan_sifreyle_acilmaz(monkeypatch):
     import panel
     monkeypatch.setattr(panel, "AYAR", dataclasses.replace(panel.AYAR, panel_sifresi="degistirin"))

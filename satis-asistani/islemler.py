@@ -423,7 +423,7 @@ def taslak_gonder(taslak_id: int, konu: str | None = None, metin: str | None = N
     with vt.baglanti() as con:
         t = con.execute("SELECT * FROM taslak WHERE id=?", (taslak_id,)).fetchone()
         if not t or t["durum"] != "onay_bekliyor":
-            return "Bu taslak zaten işlenmiş."
+            return "Bu taslak zaten işleniyor veya gönderildi."
         konu, metin = konu or t["konu"], metin or t["metin"]
         tanitim = t["tur"] in SOGUK_TURLER
         musteri = con.execute("SELECT * FROM musteri WHERE id=?", (t["musteri_id"],)).fetchone() if t["musteri_id"] else None

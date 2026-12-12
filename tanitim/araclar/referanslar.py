@@ -44,8 +44,8 @@ h2 span{font-size:8.5pt;font-weight:400;color:#4a5f7a}
 figure{text-align:center}figure img{width:100%;display:block}.g3 img{aspect-ratio:1.6;object-fit:cover}.g4 img{aspect-ratio:1.7;object-fit:contain}
 figcaption{font-size:7.6pt;font-weight:600;color:#0b3558;line-height:1.2;margin-top:.3mm}
 .alt{position:absolute;left:0;right:0;bottom:0;background:#0b3558;color:#eaf2fa;padding:4mm 16mm;display:flex;justify-content:space-between;align-items:center;font-size:9pt}
-.alt b{color:#fff;font-size:10pt;white-space:nowrap}.alt span:last-child{white-space:nowrap}.not{position:absolute;left:16mm;right:16mm;bottom:21mm;font-size:7pt;color:#4a5f7a}
-.alt{gap:6mm}.alt a{color:inherit;text-decoration:none}.alt .qr{display:flex;align-items:center;gap:3mm}.alt .qr img{width:12mm;height:12mm}
+.alt b{color:#fff;font-size:10pt}.alt .qr>span{white-space:nowrap}.not{position:absolute;left:16mm;right:16mm;bottom:21mm;font-size:7pt;color:#4a5f7a}
+.alt{gap:6mm}.alt a{color:inherit;text-decoration:none}.alt .qr{display:flex;align-items:center;gap:3mm}.alt .qr img{width:15mm;height:15mm;background:#fff;padding:1.6mm;border-radius:1mm;display:block}.alt{padding:3mm 12mm 3mm 16mm}
 .vaka{display:grid;grid-template-columns:62mm 1fr;gap:6mm;align-items:center;border:1px solid #c6d9ec;border-radius:3mm;padding:5mm 6mm;margin-top:6mm;background:#f6f9fc}
 .vaka img{width:100%;display:block}.vaka small{font-size:8pt;font-weight:600;color:#29537B;text-transform:uppercase;letter-spacing:.08em}
 .vaka h3{font-size:15pt;color:#0b3558;margin:1mm 0 2mm}.vaka p{font-size:10pt;line-height:1.45;color:#2a3f5c}.vaka p+p{margin-top:1.5mm}
@@ -75,7 +75,7 @@ VAKALAR = [  # Hakan Bey teyidi, 10 Aralık 2026. Rakam yazılmaz.
 ALT = ('<div class="alt"><span><b>Logonuzu gönderin; görseli en geç 2 saatte, ücretsiz.</b></span>'
        '<span class="qr"><span><a href="tel:+905425699869">0 (542) 569 98 69</a> · '
        '<a href="mailto:info@hijyenlab.com">info@hijyenlab.com</a> · <a href="https://hijyenlab.com">hijyenlab.com</a></span>'
-       '<a href="https://hijyenlab.com"><img src="varliklar/qr_hijyenlab_beyaz.svg" alt="hijyenlab.com QR kodu"></a></span></div>')
+       '<a href="https://hijyenlab.com"><img src="varliklar/qr_hijyenlab.svg" alt="hijyenlab.com QR kodu"></a></span></div>')
 
 
 def vaka_karti(sektor, ad, gorsel, urun, kullanim):

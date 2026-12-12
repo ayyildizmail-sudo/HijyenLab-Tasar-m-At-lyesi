@@ -47,7 +47,10 @@ def main(arg: list[str]) -> None:
             print(vt.mukerrerleri_birlestir(con), "mükerrer kayıt birleştirildi")
     elif komut == "otomatik":
         import yedek
-        yedek.gunluk_yedek()
+        try:
+            yedek.gunluk_yedek()
+        except Exception as h:      # yedek hatası diğer işleri durdurmasın
+            print("Yedek: HATA:", h)
         for ad, is_ in (("Gelen kutusu", islemler.gelen_kutusunu_isle),
                         ("Hatırlatma", islemler.hatirlatma_taslaklari_olustur),
                         ("Teklif takibi", islemler.teklif_takip_taslaklari_olustur)):
@@ -55,6 +58,8 @@ def main(arg: list[str]) -> None:
                 print(ad + ":", is_())
             except vt.IsMesgul as h:   # aynı iş panelde çalışıyorsa bu sefer atlanır
                 print(ad + ":", h)
+            except Exception as h:     # ör. şifreler henüz girilmemişse; sonraki iş yine çalışır
+                print(ad + ": HATA:", h)
     elif komut == "deneme-sifirla":
         with vt.baglanti() as con:
             print(vt.deneme_kayitlarini_sifirla(con), "işletme yeniden 'yeni' yapıldı")
