@@ -1,13 +1,13 @@
 <!doctype html>
 <html><head><meta charset="utf-8">
-<style>
-  html,body{margin:0;padding:0;background:#163a63;overflow:hidden}
-  body{font-family:'Inter',sans-serif;color:#fff}
-  #stage{position:relative;overflow:hidden;background:radial-gradient(120% 80% at 50% 40%,#2a5f9a 0%,#1d4b80 45%,#123358 100%)}
+<link rel='stylesheet' href='assets/blinker.css'><style>
+  html,body{margin:0;padding:0;background:#0b2286;overflow:hidden}
+  body{font-family:'Blinker',sans-serif;color:#fff}
+  #stage{position:relative;overflow:hidden;background:radial-gradient(120% 80% at 50% 40%,#2f55d9 0%,#1638c4 45%,#0b2286 100%)}
   #core{position:absolute;width:1080px;height:1080px;left:50%;top:50%;transform:translate(-50%,-50%)}
   .abs{position:absolute}
   .t{position:absolute;left:0;right:0;text-align:center;font-weight:800;letter-spacing:-0.02em;line-height:1.05}
-  .sub{font-weight:600;color:#cfe3ff}
+  .sub{font-weight:600;color:#c9f0ff}
   /* sign photo */
   #photo{z-index:5;left:260px;top:330px;width:560px;height:420px;border-radius:14px;
     background:linear-gradient(160deg,#6b5a4c,#3f342c 60%,#2b231e);box-shadow:0 30px 60px rgba(0,0,0,.45);transform-origin:50% 50%}
@@ -20,21 +20,21 @@
   #sign .n{font-family:'DejaVu Serif',serif;font-weight:700;font-size:86px;color:#5b3a29;letter-spacing:.04em;line-height:1}
   #sign .s{font-size:26px;font-weight:700;color:#8a5a3c;letter-spacing:.32em;margin-top:14px}
   .chip{position:absolute;display:flex;align-items:center;gap:14px;font-size:34px;font-weight:700;
-    background:#ffffff;color:#1d4b80;border-radius:999px;padding:14px 28px 14px 18px;box-shadow:0 10px 24px rgba(0,0,0,.25)}
+    background:#ffffff;color:#1638c4;border-radius:999px;padding:14px 28px 14px 18px;box-shadow:0 10px 24px rgba(0,0,0,.25)}
   .chip svg{width:34px;height:34px}
   /* package */
   
   /* steps */
   .step{position:absolute;width:300px;text-align:center}
-  .step .c{width:120px;height:120px;border-radius:50%;background:#fff;color:#1d4b80;font-size:64px;font-weight:800;
+  .step .c{width:120px;height:120px;border-radius:50%;background:#fff;color:#1638c4;font-size:64px;font-weight:800;
     display:flex;align-items:center;justify-content:center;margin:0 auto 22px}
   .step .l{font-size:40px;font-weight:700;line-height:1.15}
-  .arrow{position:absolute;top:470px;width:60px;height:6px;background:#cfe3ff;border-radius:3px}
+  .arrow{position:absolute;top:470px;width:60px;height:6px;background:#c9f0ff;border-radius:3px}
   /* wordmark */
   #wm{left:50%;top:330px;transform:translateX(-50%)}
-  #wm .a{font-size:150px;font-weight:900;letter-spacing:.02em;line-height:.9}
+  #wm .a{font-size:150px;font-weight:800;letter-spacing:.02em;line-height:.9}
   #wm .b{font-size:56px;font-weight:800;letter-spacing:.5em;margin-top:6px;padding-left:.5em}
-  .pill{display:inline-block;background:#fff;color:#1d4b80;font-weight:800;border-radius:999px;padding:20px 44px;font-size:44px}
+  .pill{display:inline-block;background:#fff;color:#1638c4;font-weight:800;border-radius:999px;padding:20px 44px;font-size:44px}
 </style></head>
 <body>
 <div id="stage">
@@ -52,9 +52,9 @@
     <div id="brick"></div>
     <div id="sign"><div class="n">ÖRNEK</div><div class="s">KAFE &amp; PASTANE</div></div>
   </div>
-  <div class="chip" id="c1" style="left:120px;top:830px"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="#1d4b80" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Açı düzeltildi</div>
-  <div class="chip" id="c2" style="left:560px;top:830px"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="#1d4b80" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Renkler korundu</div>
-  <div class="chip" id="c3" style="left:290px;top:930px"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="#1d4b80" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Yazı yeniden çizildi</div>
+  <div class="chip" id="c1" style="left:120px;top:830px"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="#1638c4" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Açı düzeltildi</div>
+  <div class="chip" id="c2" style="left:560px;top:830px"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="#1638c4" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Renkler korundu</div>
+  <div class="chip" id="c3" style="left:290px;top:930px"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="#1638c4" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Yazı yeniden çizildi</div>
   <!-- S4 -->
   <img id="pack" class="abs" src="assets/bm12.png" style="left:90px;top:336px;width:900px;filter:drop-shadow(0 30px 40px rgba(0,0,0,.35))">
   

@@ -1,13 +1,13 @@
 <!doctype html>
 <html><head><meta charset="utf-8">
-<style>
-  html,body{margin:0;padding:0;background:#163a63;overflow:hidden}
-  body{font-family:'Inter',sans-serif;color:#fff}
-  #stage{position:relative;overflow:hidden;background:radial-gradient(120% 80% at 50% 40%,#2a5f9a 0%,#1d4b80 45%,#123358 100%)}
+<link rel='stylesheet' href='assets/blinker.css'><style>
+  html,body{margin:0;padding:0;background:#173f46;overflow:hidden}
+  body{font-family:'Blinker',sans-serif;color:#fff}
+  #stage{position:relative;overflow:hidden;background:radial-gradient(120% 80% at 50% 40%,#3a8a8d 0%,#28686b 45%,#173f46 100%)}
   #core{position:absolute;width:1080px;height:1080px;left:50%;top:50%;transform:translate(-50%,-50%)}
   .abs{position:absolute}
   .t{position:absolute;left:0;right:0;text-align:center;font-weight:800;letter-spacing:-0.02em;line-height:1.05}
-  .sub{font-weight:600;color:#cfe3ff}
+  .sub{font-weight:600;color:#b9ecee}
   .panel{position:absolute;top:290px;width:470px;height:540px;border-radius:28px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 2px rgba(255,255,255,.18)}
   .lbl{position:absolute;top:250px;width:470px;text-align:center}
   .lbl span{display:inline-block;font-weight:800;font-size:36px;letter-spacing:.14em;border-radius:999px;padding:12px 30px}
@@ -21,9 +21,9 @@
   .sign .bar{width:250px;height:8px;background:#c0392b;border-radius:4px;margin:16px 0 12px}
   .sign .s{font-size:30px;font-weight:800;color:#c0392b;letter-spacing:.34em;padding-left:.34em}
   .step{position:absolute;left:560px;width:470px;top:860px;text-align:center}
-  .step span{display:inline-flex;align-items:center;gap:12px;background:#fff;color:#1d4b80;font-weight:800;font-size:34px;border-radius:999px;padding:14px 28px}
+  .step span{display:inline-flex;align-items:center;gap:12px;background:#fff;color:#28686b;font-weight:800;font-size:34px;border-radius:999px;padding:14px 28px}
   .step svg{width:32px;height:32px}
-  .pill{display:inline-block;background:#fff;color:#1d4b80;font-weight:800;border-radius:999px;padding:20px 44px;font-size:44px}
+  .pill{display:inline-block;background:#fff;color:#28686b;font-weight:800;border-radius:999px;padding:20px 44px;font-size:44px}
 </style></head>
 <body>
 <div id="stage">
@@ -33,14 +33,14 @@
   <div class="t" id="title" style="top:120px;font-size:72px">Aynı tabela, iki sonuç</div>
   <div class="panel" id="pL" style="left:45px"></div>
   <div class="panel" id="pR" style="left:565px"></div>
-  <div class="lbl" id="lL" style="left:45px"><span style="background:#0e2a4a;color:#cfe3ff">ÖNCE</span></div>
-  <div class="lbl" id="lR" style="left:565px"><span style="background:#fff;color:#1d4b80">SONRA</span></div>
+  <div class="lbl" id="lL" style="left:45px"><span style="background:#0f3036;color:#b9ecee">ÖNCE</span></div>
+  <div class="lbl" id="lR" style="left:565px"><span style="background:#fff;color:#28686b">SONRA</span></div>
   <img id="pack" class="abs" src="assets/bm12.png" style="left:90px;top:336px;width:900px;filter:drop-shadow(0 30px 40px rgba(0,0,0,.35))">
   <div class="card" id="cL"><div class="brick"></div><div class="sign"><div class="n">ÖRNEK</div><div class="bar"></div><div class="s">LOKANTA</div></div></div>
   <div class="card" id="cR"><div class="brick"></div><div class="sign"><div class="n">ÖRNEK</div><div class="bar"></div><div class="s">LOKANTA</div></div></div>
-  <div class="step" id="k1"><span><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="#1d4b80" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Açı düzeltildi</span></div>
-  <div class="step" id="k2"><span><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="#1d4b80" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Renkler korundu</span></div>
-  <div class="step" id="k3"><span><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="#1d4b80" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Yazı yeniden çizildi</span></div>
+  <div class="step" id="k1"><span><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="#28686b" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Açı düzeltildi</span></div>
+  <div class="step" id="k2"><span><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="#28686b" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Renkler korundu</span></div>
+  <div class="step" id="k3"><span><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="#28686b" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Yazı yeniden çizildi</span></div>
   <div class="t" id="t2" style="top:150px;font-size:96px">Baskıya hazır.</div>
   <div class="t sub" id="t3" style="top:840px;font-size:46px">Ücretsiz, en geç 2 saatte</div>
   <img id="wm" class="abs" src="assets/logo-white.png" style="left:50%;width:760px;top:330px">
