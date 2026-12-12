@@ -96,7 +96,7 @@ düğmesine BASMAYIN: düğme kurulumu yapar ve siteyi aynı anda yayına alır,
          Kontrol: GA4 DebugView'da her sayfa görüntülemesi TEK kez görünmeli.
       b) Google Ads dönüşümleri (AW-16857503124) eski siteye bağlı (Joinchat, callto, WPForms). Yeni tetikleyiciler
          (tür: Özel etkinlik):
-           WhatsApp dönüşümü  → etkinlik adı hl_whatsapp|hl_numune|hl_yazili_teklif ("Normal ifade" işaretli)
+           WhatsApp dönüşümü  → etkinlik adı hl_whatsapp|hl_numune|hl_yazili_teklif|hl_atolye_numune ("Normal ifade" işaretli)
            Form dönüşümü      → hl_form
            Telefon dönüşümü   → hl_telefon
          Google Ads'te yeni bir dönüşüm açın: "Atölye talebi" → GTM tetikleyicisi hl_atolye_talep.
@@ -181,9 +181,13 @@ Sorunda: Araçlar → HijyenLab Kurulum → "Sonuç" kutusunun ekran görüntüs
 3. YAYINDAN 1 GÜN SONRA
 -----------------------
   3.1 GA4 → Yönetici → Etkinlikler: hl_form, hl_numune, hl_whatsapp, hl_telefon, hl_eposta, hl_atolye,
-      hl_yazili_teklif ve hl_atolye_talep → "Önemli etkinlik" (olaylar ilk tıklamadan sonra listede görünür).
-      hl_atolye_talep atölyeden gelen gerçek taleptir. hl_atolye_logo, hl_atolye_urun, hl_atolye_teklif,
-      hl_atolye_paylas kendiliğinden gelir; işaretlemeyin.
+      hl_yazili_teklif, hl_atolye_talep, hl_atolye_numune ve hl_atolye_whatsapp → "Önemli etkinlik" (olaylar ilk
+      tıklamadan sonra listede görünür).
+      hl_atolye_talep atölyeden gelen gerçek taleptir. hl_atolye_numune: atölyedeki numune formu gönderildi.
+      hl_atolye_whatsapp: atölyeden WhatsApp'a geçildi (icerik: teklif ya da yardim; yontem: mesaj ya da sistem).
+      hl_atolye_whatsapp Google Ads'e eklenmez (teklif talebi hl_atolye_talep ile zaten sayılır).
+      hl_atolye_logo, hl_atolye_urun, hl_atolye_teklif, hl_atolye_paylas, hl_atolye_isitici (ısıtıcı eklendi)
+      kendiliğinden gelir; işaretlemeyin.
   3.2 Google Ads → Dönüşümler: "kayıt yok" ya da "etkin değil" uyarısı olmamalı.
   3.3 Paylaşım önizlemelerini yenileyin: Facebook Paylaşım Hata Ayıklayıcı (developers.facebook.com/tools/debug)
       ve LinkedIn Post Inspector (linkedin.com/post-inspector): 11 ana sayfa → "Yeniden kazı / Inspect".

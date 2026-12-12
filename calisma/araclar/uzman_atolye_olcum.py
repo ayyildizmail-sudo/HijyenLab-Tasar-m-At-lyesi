@@ -91,9 +91,9 @@ ESKI_HASH = "if(location.hash==='#hl-atolye-uygulama')ac();"
 YENI_HASH = "if(location.hash==='#hl-atolye-uygulama'){var q=null;try{q=new URLSearchParams(location.search).get('urun');}catch(x){}ac(q);}"
 
 DINLE = ("<script>/* ATÖLYE ÖLÇÜM (09.12.2026): atölye iframe'inden gelen olaylar; yalnız atolye.hijyenlab.com kabul edilir, kişisel veri yok. "
-         "Olaylar: hl_atolye_logo, hl_atolye_urun, hl_atolye_teklif, hl_atolye_talep, hl_atolye_paylas */\n"
+         "Olaylar: hl_atolye_logo, hl_atolye_urun, hl_atolye_teklif, hl_atolye_talep, hl_atolye_paylas, hl_atolye_isitici, hl_atolye_numune, hl_atolye_whatsapp */\n"
          "(function(){if(window.hl_atolye_olcum)return;window.hl_atolye_olcum=1;window.dataLayer=window.dataLayer||[];"
-         "var IZIN={hl_atolye_logo:1,hl_atolye_urun:1,hl_atolye_teklif:1,hl_atolye_paylas:1},ALAN={hl_dil:1,hl_urun:1,hl_adim:1,hl_yontem:1,hl_icerik:1};"
+         "var IZIN={hl_atolye_logo:1,hl_atolye_urun:1,hl_atolye_teklif:1,hl_atolye_paylas:1,hl_atolye_isitici:1,hl_atolye_numune:1,hl_atolye_whatsapp:1},ALAN={hl_dil:1,hl_urun:1,hl_adim:1,hl_yontem:1,hl_icerik:1};"
          "function g(){window.dataLayer.push(arguments);}"
          "function yaz(ad,p){var q={},d={event:ad};for(var k in p){q[k.replace(/^hl_/,'')]=p[k];d[k]=p[k];}g('event',ad,q);window.dataLayer.push(d);}"
          "window.addEventListener('message',function(e){if(e.origin!=='https://atolye.hijyenlab.com')return;var m=e.data;"
@@ -113,6 +113,11 @@ def isle(t, L):
     if 'window.hl_atolye_olcum' in t and 'hl_atolye_paylas:1' not in t:
         # eski dinleyici: yenisiyle değiştir
         t = re.sub(r'<script>/\* ATÖLYE ÖLÇÜM \(09\.12\.2026\).*?</script>\n?', '', t, count=1, flags=re.S)
+    # 12.12.2026: atölyenin yeni olayları (ısıtıcı, numune, WhatsApp) izin listesine
+    t = t.replace("var IZIN={hl_atolye_logo:1,hl_atolye_urun:1,hl_atolye_teklif:1,hl_atolye_paylas:1},",
+                  "var IZIN={hl_atolye_logo:1,hl_atolye_urun:1,hl_atolye_teklif:1,hl_atolye_paylas:1,hl_atolye_isitici:1,hl_atolye_numune:1,hl_atolye_whatsapp:1},")
+    t = t.replace('hl_atolye_talep, hl_atolye_paylas */\n(function(){if(window.hl_atolye_olcum)',
+                  'hl_atolye_talep, hl_atolye_paylas, hl_atolye_isitici, hl_atolye_numune, hl_atolye_whatsapp */\n(function(){if(window.hl_atolye_olcum)')
     t = t.replace(V5A_AC, YENI_AC).replace(V4_AC, YENI_AC).replace(V3_AC, YENI_AC).replace(V2_AC, YENI_AC).replace(ESKI_YENI_AC, YENI_AC).replace(ARA_AC, YENI_AC).replace(ESKI_AC, YENI_AC).replace(ESKI_TIK, YENI_TIK).replace(ESKI_BAS, YENI_BAS).replace(ESKI_HASH, YENI_HASH)
     # 10.12: atölye paylaş menüsü (web-share) ve bağlantı kopyalama için
     t = re.sub(r'(<iframe class="hl-cerceve"[^>]*?) allow="clipboard-write"', r'\1 allow="web-share; clipboard-write"', t)
@@ -128,6 +133,7 @@ def isle(t, L):
             t = t[:i] + j + t[i:]
     t = t.replace('hl_tekrar_siparis, hl_yazili_teklif, hl_dil_secimi */',
                   'hl_tekrar_siparis, hl_yazili_teklif, hl_dil_secimi; atölye içi: hl_atolye_logo, hl_atolye_urun, hl_atolye_teklif, hl_atolye_talep, hl_atolye_paylas */')
+    t = t.replace('hl_atolye_talep, hl_atolye_paylas */', 'hl_atolye_talep, hl_atolye_paylas, hl_atolye_isitici, hl_atolye_numune, hl_atolye_whatsapp */')
     return t
 
 

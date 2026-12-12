@@ -444,6 +444,7 @@ function g(){window.dataLayer.push(arguments);}
 function gonder(ad,el){var b=el&&el.closest?el.closest('section'):null;var bo=b?(b.id||(b.className||'').split(' ')[0]):'',dl=document.documentElement.lang||'',mt=((el&&el.textContent)||'').trim().slice(0,60);g('event',ad,{bolum:bo,dil:dl,metin:mt});window.dataLayer.push({event:ad,hl_bolum:b?(b.id||(b.className||'').split(' ')[0]):'',hl_dil:document.documentElement.lang||'',hl_metin:((el&&el.textContent)||'').trim().slice(0,60)});}
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a,button');if(!a)return;var h=a.getAttribute('href')||'',t=decodeURIComponent(h).toLowerCase();
 if(a.closest('.hl-dil')){gonder('hl_dil_secimi',a);return;}
+if(a.hasAttribute('data-hl-numune')||a.hasAttribute('data-numune')){gonder('hl_numune',a);return;}
 if(h.indexOf('wa.me/')>-1){gonder(t.indexOf('numune')>-1||t.indexOf('sample')>-1||a.closest('#ucretsiz-numune')?'hl_numune':a.closest('.hl-kurumsal')?'hl_yazili_teklif':(a.closest('.hl-tkr,.hl-tekrar')||t.indexOf('tekrar')>-1)?'hl_tekrar_siparis':'hl_whatsapp',a);return;}
 if(h.indexOf('#ucretsiz-numune')>-1){gonder('hl_numune',a);return;}if(h.indexOf('mailto:')===0){gonder('hl_eposta',a);return;}
 if(h.indexOf('tel:')===0){gonder('hl_telefon',a);return;}
@@ -800,8 +801,8 @@ b.addEventListener('click',function(){var d=k.classList.toggle('durdu');b.setAtt
   </div>
   <!-- WEBMASTER: Atölye aşağıdaki iframe ile gelir (data-src, ?lang=it). Atölye adresi değişirse yalnızca data-src ve "tam ekran" bağlantısındaki adresi değiştirin. -->
   <script>document.documentElement.setAttribute('data-hl-onay',"Il vostro progetto nel laboratorio verrà cancellato. Ricominciare con questo prodotto?");</script>
-<script>/* ATÖLYE ÖLÇÜM (09.12.2026): atölye iframe'inden gelen olaylar; yalnız atolye.hijyenlab.com kabul edilir, kişisel veri yok. Olaylar: hl_atolye_logo, hl_atolye_urun, hl_atolye_teklif, hl_atolye_talep, hl_atolye_paylas */
-(function(){if(window.hl_atolye_olcum)return;window.hl_atolye_olcum=1;window.dataLayer=window.dataLayer||[];var IZIN={hl_atolye_logo:1,hl_atolye_urun:1,hl_atolye_teklif:1,hl_atolye_paylas:1},ALAN={hl_dil:1,hl_urun:1,hl_adim:1,hl_yontem:1,hl_icerik:1};function g(){window.dataLayer.push(arguments);}function yaz(ad,p){var q={},d={event:ad};for(var k in p){q[k.replace(/^hl_/,'')]=p[k];d[k]=p[k];}g('event',ad,q);window.dataLayer.push(d);}window.addEventListener('message',function(e){if(e.origin!=='https://atolye.hijyenlab.com')return;var m=e.data;if(!m||m.type!=='hl_atolye'||!IZIN[m.event])return;var p={},s=m.params||{};for(var k in s){if(ALAN[k]&&(typeof s[k]==='string'||typeof s[k]==='number'))p[k]=String(s[k]).slice(0,40);}if(m.event==='hl_atolye_logo')window.hl_atolye_logo_var=1;yaz(m.event,p);if(m.event==='hl_atolye_teklif'&&p.hl_adim==='talep')yaz('hl_atolye_talep',p);});})();
+<script>/* ATÖLYE ÖLÇÜM (09.12.2026): atölye iframe'inden gelen olaylar; yalnız atolye.hijyenlab.com kabul edilir, kişisel veri yok. Olaylar: hl_atolye_logo, hl_atolye_urun, hl_atolye_teklif, hl_atolye_talep, hl_atolye_paylas, hl_atolye_isitici, hl_atolye_numune, hl_atolye_whatsapp */
+(function(){if(window.hl_atolye_olcum)return;window.hl_atolye_olcum=1;window.dataLayer=window.dataLayer||[];var IZIN={hl_atolye_logo:1,hl_atolye_urun:1,hl_atolye_teklif:1,hl_atolye_paylas:1,hl_atolye_isitici:1,hl_atolye_numune:1,hl_atolye_whatsapp:1},ALAN={hl_dil:1,hl_urun:1,hl_adim:1,hl_yontem:1,hl_icerik:1};function g(){window.dataLayer.push(arguments);}function yaz(ad,p){var q={},d={event:ad};for(var k in p){q[k.replace(/^hl_/,'')]=p[k];d[k]=p[k];}g('event',ad,q);window.dataLayer.push(d);}window.addEventListener('message',function(e){if(e.origin!=='https://atolye.hijyenlab.com')return;var m=e.data;if(!m||m.type!=='hl_atolye'||!IZIN[m.event])return;var p={},s=m.params||{};for(var k in s){if(ALAN[k]&&(typeof s[k]==='string'||typeof s[k]==='number'))p[k]=String(s[k]).slice(0,40);}if(m.event==='hl_atolye_logo')window.hl_atolye_logo_var=1;yaz(m.event,p);if(m.event==='hl_atolye_teklif'&&p.hl_adim==='talep')yaz('hl_atolye_talep',p);});})();
 </script>
 <div class="hl-uygulama" id="hl-atolye-uygulama">
     <button type="button" class="hl-baslat"><span class="hl-baslat-i" aria-hidden="true">▶</span><b>Avviate il Design Studio</b><small>La vostra confezione in tre passaggi</small></button>
@@ -816,7 +817,7 @@ b.addEventListener('click',function(){var d=k.classList.toggle('durdu');b.setAtt
 (function(){var k=document.getElementById('hl-atolye-uygulama');if(!k)return;var f=k.querySelector('iframe'),b=k.querySelector('.hl-baslat');
 var su='',bek=null,ali=null;window.addEventListener('message',function(e){if(!f||e.source!==f.contentWindow)return;var m=e.data;if(!m||m.type!=='hl_atolye')return;var p=m.params||{};if(m.event==='hl_atolye_yukseklik'){var y=parseInt(p.yukseklik,10);if(!(y>=400))return;f.style.height='';f.style.minHeight='';var c=f.offsetHeight,h=Math.max(320,Math.min(y,c));if(c&&h<c){f.style.height=h+'px';f.style.minHeight='0';}return;}if(m.event==='hl_atolye_tasarim'){window.hl_atolye_tasarim=p.hl_var===true;return;}if(m.event==='hl_atolye_urun_alindi'){if(ali)ali();return;}if(bek&&m.event==='hl_atolye_urun_hazir'){var x=bek;bek=null;ali=null;x(p);}});function ac(u){if(!f)return;var k=(u&&/^[A-Za-z0-9]+$/.test(u))?u.toUpperCase():'',s=f.getAttribute('data-src')+(k?'&urun='+k:''),o=f.getAttribute('src');if(!o){su=k;f.setAttribute('src',s);f.hidden=false;if(b)b.remove();return;}if(!k||k===su)return;var bitti=0,z;function eski(){if(bitti)return;bitti=1;bek=null;ali=null;clearTimeout(z);var d=(typeof window.hl_atolye_tasarim==='boolean')?window.hl_atolye_tasarim:!!window.hl_atolye_logo_var;if(d&&!window.confirm(document.documentElement.getAttribute('data-hl-onay')||'OK?'))return;window.hl_atolye_logo_var=0;window.hl_atolye_tasarim=false;su=k;f.style.height='';f.style.minHeight='';f.setAttribute('src',s);}bek=function(p){if(bitti)return;if(p.hl_sonuc==='tamam'){bitti=1;clearTimeout(z);su=k;}else eski();};ali=function(){if(bitti)return;clearTimeout(z);z=setTimeout(eski,6000);};try{f.contentWindow.postMessage({type:'hl_site',komut:'urun',urun:k},new URL(o,location.href).origin);}catch(x){}z=setTimeout(eski,800);}
 if(b)b.addEventListener('click',function(){ac();});
-document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href="#hl-atolye-uygulama"]');if(a)ac(a.getAttribute('data-urun'));});
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href="#hl-atolye-uygulama"]');if(!a)return;if(a.hasAttribute('data-hl-numune')){if(f&&!f.getAttribute('src')){su='';f.setAttribute('src',f.getAttribute('data-src')+'&numune=1');f.hidden=false;if(b)b.remove();}return;}ac(a.getAttribute('data-urun'));});
 if(location.hash==='#hl-atolye-uygulama'){var q=null;try{q=new URLSearchParams(location.search).get('urun');}catch(x){}ac(q);}
 /* Telefonda atölye ekranı kaplayınca parmak atölyenin içinde kalır; altta "Sayfaya devam et" düğmesi çıkar ve sayfanın devamına geçirir */
 var d=document.querySelector('.hl-devam'),y=document.querySelector('.hl-at .hl-yardim');
@@ -925,6 +926,7 @@ d.addEventListener('click',function(){var h=(y||k).getBoundingClientRect().top+w
 .hl-nm .hl-b svg{width:22px;height:22px}
 .hl-nm .hl-wa{background:#0f7a3e;color:#fff}.hl-nm .hl-wa:hover{background:#1fb857}
 .hl-nm .hl-form{background:#fff;color:var(--lac);border:2px solid var(--lac)}.hl-nm .hl-form:hover{background:var(--lac);color:#fff}
+.hl-nm .hl-nm-eposta{margin:14px 0 0;font-size:16px;line-height:1.4}.hl-nm .hl-nm-eposta a{color:var(--lac);text-decoration:underline;text-underline-offset:3px}.hl-nm .hl-nm-eposta a:hover{text-decoration-thickness:2px}
 .hl-nm .hl-sahne{position:relative}
 .hl-nm .hl-tepsi{position:relative;background:linear-gradient(150deg,#ecd6ae,#dcbc88);border-radius:26px;padding:22px;box-shadow:0 30px 50px rgba(22,56,196,.16)}
 .hl-nm .hl-tepsi-ic{background:linear-gradient(150deg,#e2c595,#d4b07a);border-radius:16px;box-shadow:inset 0 6px 16px rgba(110,70,20,.28);padding:26px 18px;display:grid;grid-template-columns:1fr 1fr;gap:14px 10px;align-items:center;justify-items:center}
@@ -948,8 +950,9 @@ d.addEventListener('click',function(){var h=(y||k).getBoundingClientRect().top+w
       <li><span><b>Consegna a domicilio:</b> spediamo la scatola dei campioni al vostro indirizzo; la spedizione è a carico del cliente.</span></li>
     </ol>
     <div class="hl-butonlar">
-      <a class="hl-b hl-form" href="#contact" data-numune="1">Richiedete campioni gratuiti</a>
+      <a class="hl-b hl-form" href="#hl-atolye-uygulama" data-hl-numune="1">Richiedete campioni gratuiti</a>
     </div>
+    <p class="hl-nm-eposta"><a href="#contact" data-numune="1">oppure richiedeteli via e-mail</a></p>
   </div>
   <div class="hl-sahne" aria-hidden="true">
     <div class="hl-tepsi"><div class="hl-tepsi-ic">

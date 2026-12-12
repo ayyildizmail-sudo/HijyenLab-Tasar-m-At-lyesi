@@ -52,7 +52,7 @@
   <div class="ust"><span>Guide</span>Reading time: 4 minutes · <span class="hl-yazar">HijyenLab production team</span> · <time datetime="2026-12-06">6 December 2026</time></div>
   <h1>A guide to wet wipe and wet towel sizes</h1>
   <p class="giris">When asking for a quote, the first question that often comes up is "Which size?" That is because a wet towel has two different sizes: the size of the pack you hold in your hand, and the unfolded size of the towel inside. Keeping the two apart is the first step to getting the right quote.</p>
-  <figure class="kapak c"><img src="/wp-content/uploads/hijyenlab-blog/en-rolled-wet-towel-pack-actual-size.webp" alt="" width="745" height="420" fetchpriority="high" decoding="async"></figure>
+  <figure class="kapak c"><img src="/wp-content/uploads/hijyenlab-blog/en-custom-printed-rolled-wet-towel-white-and-coloured.webp" alt="" width="924" height="241" fetchpriority="high" decoding="async"></figure>
   <h2>Why are the pack size and the unfolded size different?</h2>
   <p>Wet towels are rolled or folded before they are packed. So the pack is small, while the towel you take out of it is much larger. For example, a rolled wet towel comes as a 25×30 cm towel in a 17 cm pack.</p>
   <p>This distinction matters when you compare quotes. If one supplier lists the pack size and another the unfolded towel size, the two products may look the same when they are not. That is why we recommend asking separately for both the inner (unfolded) size and the outer pack size. The sizes on our product pages are the sizes of the unfolded towel.</p>
@@ -136,6 +136,7 @@ function g(){window.dataLayer.push(arguments);}
 function gonder(ad,el){var b=el&&el.closest?el.closest('section'):null;var bo=b?(b.id||(b.className||'').split(' ')[0]):'',dl=document.documentElement.lang||'',mt=((el&&el.textContent)||'').trim().slice(0,60);g('event',ad,{bolum:bo,dil:dl,metin:mt});window.dataLayer.push({event:ad,hl_bolum:b?(b.id||(b.className||'').split(' ')[0]):'',hl_dil:document.documentElement.lang||'',hl_metin:((el&&el.textContent)||'').trim().slice(0,60)});}
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a,button');if(!a)return;var h=a.getAttribute('href')||'',t=decodeURIComponent(h).toLowerCase();
 if(a.closest('.hl-dil')){gonder('hl_dil_secimi',a);return;}
+if(a.hasAttribute('data-hl-numune')||a.hasAttribute('data-numune')){gonder('hl_numune',a);return;}
 if(h.indexOf('wa.me/')>-1){gonder(t.indexOf('numune')>-1||t.indexOf('sample')>-1||a.closest('#ucretsiz-numune')?'hl_numune':a.closest('.hl-kurumsal')?'hl_yazili_teklif':(a.closest('.hl-tkr,.hl-tekrar')||t.indexOf('tekrar')>-1)?'hl_tekrar_siparis':'hl_whatsapp',a);return;}
 if(h.indexOf('#ucretsiz-numune')>-1){gonder('hl_numune',a);return;}if(h.indexOf('mailto:')===0){gonder('hl_eposta',a);return;}
 if(h.indexOf('tel:')===0){gonder('hl_telefon',a);return;}
