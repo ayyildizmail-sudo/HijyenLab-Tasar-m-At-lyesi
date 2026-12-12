@@ -7,7 +7,7 @@ SÜRE (gerçekçi):
   Yayın tarihini ve saatini, yayın günü nöbetçisini (WhatsApp, atölye paneli ve info@ e-postasını izleyecek kişi)
   HijyenLab ile birlikte belirleyin. Yayını mesai saatinde, hafta içi (cuma hariç) yapın.
 
-Size gereken dosyalar: hijyenlab-kurulum.zip (WordPress eklentisi, yaklaşık 21 MB) ve bu talimat.
+Size gereken dosyalar: hijyenlab-kurulum.zip (WordPress eklentisi, yaklaşık 31 MB) ve bu talimat.
 Yardımcı listeler (bu pakette): MENU_LISTESI.txt, YONLENDIRME_LISTESI.txt, YAYIN_GUNU_TEST_LISTESI.txt,
 ATOLYE_CLOUDFLARE_KURULUM.md. yedek-elle-kurulum/ yalnızca eklenti kullanılamazsa içindir; arsiv/ KULLANILMAZ
 (içindeki belgeler eskidir, GEÇERSİZ).
@@ -123,7 +123,7 @@ düğmesine BASMAYIN: düğme kurulumu yapar ve siteyi aynı anda yayına alır,
 
   2.2 EKLENTİYİ YÜKLEYİN (≈ 5 dk)
       Eklentiler → Yeni ekle → Eklenti yükle → hijyenlab-kurulum.zip → Şimdi kur → Etkinleştir.
-      Dosya yaklaşık 21 MB'tır. "Dosya çok büyük" hatası çıkarsa: zip'i bilgisayarda açın, hijyenlab-kurulum
+      Dosya yaklaşık 31 MB'tır (sunucunun yükleme sınırı en az 64 MB olmalı). "Dosya çok büyük" hatası çıkarsa: zip'i bilgisayarda açın, hijyenlab-kurulum
       klasörünü FTP ile /wp-content/plugins/ içine yükleyin, sonra Eklentiler sayfasında "Etkinleştir".
 
   2.3 DÜĞMEYE BASIN (≈ 15–25 dk, bekleme)
