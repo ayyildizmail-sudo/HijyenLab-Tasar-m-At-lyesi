@@ -11,6 +11,9 @@ const fixtures = [
   'tests/fixtures/screenshot-artwork/source.jpeg',
   'tests/fixtures/composite-screenshot/source.jpeg',
   'tests/fixtures/technical-frame/source.jpeg',
+  'tests/fixtures/flat-jpeg-two-ink.jpg',
+  'tests/fixtures/padded-artwork/oceanprime-source.jpeg',
+  'tests/fixtures/jpeg-flat-logo/otel-logo.jpg',
 ];
 const suites = [
   'tests/flexo-vector.test.cjs',
@@ -73,6 +76,7 @@ const suites = [
   'tests/flexo-single-family-gradient.test.cjs',
   'tests/proposal-palette-pricing.test.cjs',
   'tests/flexo-jpeg-boundary.test.cjs',
+  'tests/jpeg-flat-logo.test.cjs',
   'tests/adapted-photo-proposal.test.cjs',
   'tests/experiments/packet-grouping.test.cjs',
   'tests/front-approval-boundary.test.cjs',

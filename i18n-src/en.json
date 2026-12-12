@@ -1727,5 +1727,6 @@
  "Başka görsel yükle": "Upload another image",
  "WhatsApp’tan gönderin, ekibimiz hazırlasın": "Send it via WhatsApp and our team will prepare it",
  "Logo bulunamadı.": "No logo found.",
- "Bu bir görsel önizlemedir; baskı dosyası ayrıca hazırlanır.": "This is a visual preview; the print file is prepared separately."
+ "Bu bir görsel önizlemedir; baskı dosyası ayrıca hazırlanır.": "This is a visual preview; the print file is prepared separately.",
+ "Tek renkli çizimin ince çizgilerindeki gri tonlar aynı mürekkebin kenar tonlarıdır; yaklaşık klişe hesabı, baskı ayrımı garantisi değildir.": "The grey tones in the thin lines of a single-colour drawing are edge tints of the same ink; this is an approximate plate estimate, not a guaranteed colour separation."
 }

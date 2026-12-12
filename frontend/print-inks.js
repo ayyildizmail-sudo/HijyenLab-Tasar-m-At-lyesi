@@ -97,6 +97,27 @@ function hasContinuousRamp(data,width,height,alphaOnly=false){
  return false;
 }
 
+// Single-ink line art (black drawing on white) at low resolution or as JPEG:
+// thin strokes become gray tints that pass the 4-neighbour stability test, so a
+// one-plate drawing looked like four inks. Only a fully neutral artwork qualifies,
+// with exactly one cluster that has solid 3x3 cores and every other cluster
+// coreless AND on that ink's own tint ramp to white. A gray with any solid core
+// (a real second gray ink) or any chroma keeps the ordinary estimate.
+function neutralSingleInk(data,width,height,clusters){
+ if(clusters.length<2||clusters.some(k=>Math.max(...k.color)-Math.min(...k.color)>18))return null;
+ for(let i=0;i<data.length;i+=4){if(data[i+3]<220)continue;const c=[data[i],data[i+1],data[i+2]];if(!white(c)&&Math.max(...c)-Math.min(...c)>18)return null;}
+ const support=clusters.map(()=>0);
+ for(let y=1;y<height-1;y++)for(let x=1;x<width-1;x++){
+  const i=(y*width+x)*4,c=[data[i],data[i+1],data[i+2]];if(data[i+3]<220||white(c))continue;
+  let core=true;for(let dy=-1;dy<=1&&core;dy++)for(let dx=-1;dx<=1&&core;dx++){const j=((y+dy)*width+x+dx)*4;if(data[j+3]<220||dist(c,[data[j],data[j+1],data[j+2]])>12)core=false;}
+  if(!core)continue;let best=-1,delta=48;clusters.forEach((k,n)=>{const d=dist(c,k.color);if(d<delta){best=n;delta=d;}});if(best>=0)support[best]++;
+ }
+ const cored=clusters.filter((_,n)=>support[n]>0);if(cored.length!==1)return null;
+ const ink=cored[0].color;if(Math.max(...ink)>=120||support[clusters.indexOf(cored[0])]<12)return null;
+ const toWhite=c=>{const v=ink.map(n=>255-n),den=v.reduce((n,x)=>n+x*x,0),t=Math.max(0,Math.min(1,v.reduce((n,x,k)=>n+x*(c[k]-ink[k]),0)/den));return dist(c,ink.map((n,k)=>n+t*v[k]));};
+ if(clusters.some(k=>k!==cored[0]&&toWhite(k.color)>24))return null;
+ return {ink,evidence:{coreSupport:support,coredClusters:1,tintClusters:clusters.length-1}};
+}
 function estimateRgb(data,width,height,options={}){
  const palette=[],explicitColors=[],add=(c,explicit=false)=>{if(!c||(explicit?c.every(v=>v===255):white(c)))return;const exact=explicitColors.some(p=>dist(p,c)===0),differentExplicit=explicitColors.some(p=>dist(p,c)>0&&dist(p,c)<48);if(!exact&&((explicit&&differentExplicit)||!palette.some(p=>dist(p,c)<48)))palette.push(c);if(explicit&&!exact)explicitColors.push(c);};
  const background=rgb(options.background),text=rgb(options.textColor),recolor=rgb(options.recolor);
@@ -131,6 +152,8 @@ function estimateRgb(data,width,height,options={}){
  const ramp=opacityRamp||(!recolor&&hasContinuousRamp(data,width,height));
  let uncertain=ramp||palette.length>6||(!recolor&&unresolved>Math.max(8,visible*.002))||palette.some(c=>Math.min(...c)>210&&Math.max(...c)-Math.min(...c)<18)||(!recolor&&dominantCoverage<.88)||(!recolor&&stable>0&&unexplained/stable>.06)||(!recolor&&visibleNonWhite>20&&stable===0);
  if(!ramp&&options.acceptedArtwork===true&&!recolor&&data&&data.length===width*height*4){
+  const neutral=!text&&(!background||white(background))?neutralSingleInk(data,width,height,clusters):null;
+  if(neutral)return {contentEvidence:{content:'flat-colors',basis:'neutral-single-ink-tints',physicalInksConfirmed:false},count:1,visibleNonWhite,colors:[hex(neutral.ink)],uncertain:false,method:'accepted-artwork-neutral-single-ink',evidence:neutral.evidence,reason:'Tek renkli çizimin ince çizgilerindeki gri tonlar aynı mürekkebin kenar tonlarıdır; yaklaşık klişe hesabı, baskı ayrımı garantisi değildir.'};
   const resolved=(uncertain?artworkCorePalette(data,width,height,clusters):null)||artworkCorePalette(data,width,height,clusters,2,true)||artworkCorePalette(data,width,height,clusters,1,false,true);
   // Cleanup cannot turn an already-certain over-limit palette into a payable
   // in-limit count. Proximity alone cannot distinguish a real fourth thin ink.
