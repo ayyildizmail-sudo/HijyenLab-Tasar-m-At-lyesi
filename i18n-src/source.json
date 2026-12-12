@@ -1235,9 +1235,6 @@
  "Ek yazı ve yazı rengi": [
   "rear-preview.js"
  ],
- "Ek ürün talebi: Isıtıcı dolap": [
-  "heater-offer.js"
- ],
  "Ekibimiz sipariş kodunu önceki tasarımınızla eşleştirir. Fiyat ve minimum adet güncel listeye göre teyit edilir.": [
   "reorder.js"
  ],
@@ -3821,9 +3818,6 @@
  "adet · Baskılı Oshibori": [
   "app.js"
  ],
- "adet ısıtıcı dolap (toplama dahil değil)": [
-  "heater-offer.js"
- ],
  "adet ısıtıcı talebiniz WhatsApp mesajınıza ve teklif görseline eklendi. Toplam tutara dahil değildir.": [
   "heater-offer.js"
  ],
@@ -4855,7 +4849,6 @@
  "Merhaba, paket fotoğrafımdaki logonun temiz olarak hazırlanmasını istiyorum. Fotoğrafı bu mesaja ekliyorum.": [],
  "Logo doğru görünmüyor mu?": [],
  "← Islak havlu ve mendil ürünleri": [],
- "Islak havlu ısıtıcı dolap": [],
  "Görseldeki paketler temsilidir.": [],
  "Kaç adet?": [],
  "En çok 20 adet": [],
@@ -4867,21 +4860,34 @@
  "Fiyat ve kargo ülkenize göre ekibimizce bildirilir.": [],
  "E-posta ile teklif iste": [],
  "WhatsApp ile teklif iste": [],
- "Isıtıcı dolap teklif talebi": [],
- "Merhaba, ısıtıcı dolap için teklif almak istiyorum.": [],
  "Havluyla birlikte 324 $ + KDV (%10 indirim) · Kargo: adet başına 350 TL + KDV": [],
  "Havluyla birlikte alırsanız ısıtıcıda %10 indirim": [],
  "adet (havluyla birlikte 324 $ + KDV / adet, %10 indirimli; liste fiyatı 360 $ + KDV; kargo adet başına 350 TL + KDV; teklif toplamına dahil değil; havlularla aynı sevkiyatta)": [],
- "Islak havlu ısıtıcı dolap BM41 (RTD-23A), içinde ambalajlı ıslak havlular": [],
- "Isıtıcı dolap BM41 (RTD-23A):": [],
- "İsteğe bağlı: Islak havlu ısıtıcı dolap BM41 (RTD-23A)": [],
- "Islak havlu ısıtıcı dolap BM41 (RTD-23A)": [],
  "60–70 ambalajlı ıslak havlu alır, yaklaşık 70–80°C’de sıcak tutar": [],
  "%10 İNDİRİM": [],
  "Havluyla birlikte": [],
- "Islak havlu ısıtıcı dolap BM41": [],
  "Türkiye içi teslim fiyatıdır · TL · KDV hariç": [],
  "Türkiye içi teslim · TL · KDV hariç": [],
  "23 litre · 200 W · 220–230 V, 50/60 Hz": [],
- "{n} adet ısıtıcı talebiniz WhatsApp mesajınıza ve teklif görseline eklendi. Toplam tutara dahil değildir.": []
+ "{n} adet ısıtıcı talebiniz WhatsApp mesajınıza ve teklif görseline eklendi. Toplam tutara dahil değildir.": [],
+ "Ek ürün talebi: Islak havlu ısıtıcısı": [
+  "heater-offer.js"
+ ],
+ "adet ısıtıcı (toplama dahil değil)": [
+  "heater-offer.js"
+ ],
+ "Islak havlu ısıtıcısı": [],
+ "Isıtıcı teklif talebi": [],
+ "Merhaba, ıslak havlu ısıtıcısı için teklif almak istiyorum.": [],
+ "Islak havlu ısıtıcısı BM41 (RTD-23A), içinde ambalajlı ıslak havlular": [],
+ "Islak havlu ısıtıcısı BM41 (RTD-23A):": [],
+ "İsteğe bağlı: Islak havlu ısıtıcısı BM41 (RTD-23A)": [],
+ "Islak havlu ısıtıcısı BM41 (RTD-23A)": [],
+ "Islak havlu ısıtıcısı BM41": [],
+ "Teklif kodunuz": [],
+ "Teklif kodu:": [],
+ "Ekibimiz teklif kodunu önceki tasarımınızla eşleştirir. Fiyat ve minimum adet güncel listeye göre teyit edilir.": [],
+ "Teklif görseli bilgisayarınıza indirildi (HijyenLab-On-Teklif.jpg). WhatsApp açılınca ataç (📎) simgesine basıp bu dosyayı ekleyin, sonra Gönder’e basın.": [],
+ "Bilgisayarda: teklif görseli (JPG) iner ve mesaj açılır. WhatsApp’ta ataç (📎) ile indirilen JPG’yi ekleyip Gönder’e basın.": [],
+ "{n} adet ısıtıcı talebiniz teklif isteğinize eklendi. Fiyatı teklifte bildirilir.": []
 }

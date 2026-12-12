@@ -334,7 +334,7 @@
   "يمكنكم الاطلاع على كيفية معالجة بياناتكم",
   "Μπορείτε να διαβάσετε πώς επεξεργαζόμαστε τα δεδομένα σας",
   "Можете да прочетете как се обработват данните Ви",
-  "Può leggere come vengono trattati i Suoi dati"
+  "Potete leggere come vengono trattati i vostri dati"
  ],
  "okuyabilirsiniz.": [
   ".",
@@ -418,7 +418,7 @@
   "تعذّر التحقق من الخلفية المختارة في مسودتكم السابقة؛ وحُفظت كاقتراح. يمكنكم إعادة اختيار لون العبوة إن شئتم.",
   "Το φόντο της προηγούμενης πρόχειρης εργασίας σας δεν επαληθεύτηκε· κρατήθηκε ως πρόταση. Μπορείτε να επιλέξετε ξανά το χρώμα της συσκευασίας.",
   "Фонът от предишната ви чернова не можа да бъде потвърден; запазен е като предложение. Можете да изберете отново цвета на опаковката.",
-  "Non è stato possibile verificare lo sfondo scelto nella bozza precedente; è stato conservato come suggerimento. Puoi scegliere di nuovo il colore della confezione."
+  "Non è stato possibile verificare lo sfondo scelto nella bozza precedente; è stato conservato come suggerimento. Potete scegliere di nuovo il colore della confezione."
  ],
  "Önerilen renk:": [
   "Suggested colour:",
@@ -442,7 +442,7 @@
   "نتلقى حاليًا عددًا كبيرًا من الطلبات، لذلك تعذّر حفظ طلبكم. يمكنكم إرسال بياناتكم فورًا عبر WhatsApp.",
   "Αυτή τη στιγμή λαμβάνουμε πολλά αιτήματα· το αίτημά σας δεν αποθηκεύτηκε. Μπορείτε να στείλετε αμέσως τα στοιχεία σας μέσω WhatsApp.",
   "В момента получаваме много запитвания и вашето запитване не беше записано. Можете веднага да изпратите данните си през WhatsApp.",
-  "Al momento riceviamo molte richieste; non è stato possibile salvare la sua richiesta. Può inviarci subito i suoi dati tramite WhatsApp."
+  "Al momento riceviamo molte richieste; non è stato possibile salvare la vostra richiesta. Potete inviarci subito i vostri dati tramite WhatsApp."
  ],
  "WhatsApp ile devam et": [
   "Continue on WhatsApp",
@@ -478,7 +478,7 @@
   "يرجى التحقق من العطر الخاص (60 حرفًا كحد أقصى).",
   "Ελέγξτε το ειδικό άρωμα (έως 60 χαρακτήρες).",
   "Проверете специалния аромат (до 60 знака).",
-  "Controlli la fragranza personalizzata (massimo 60 caratteri)."
+  "Controllate la fragranza personalizzata (massimo 60 caratteri)."
  ],
  "Özel koku için en az 20.000 adet seçin.": [
   "For a custom fragrance, choose at least 20,000 units.",
@@ -490,7 +490,7 @@
   "للعطر الخاص، اختاروا 20,000 قطعة على الأقل.",
   "Για ειδικό άρωμα, επιλέξτε τουλάχιστον 20.000 τεμάχια.",
   "За специален аромат изберете поне 20 000 броя.",
-  "Per una fragranza personalizzata, scelga almeno 20.000 pezzi."
+  "Per una fragranza personalizzata, scegliete almeno 20.000 pezzi."
  ],
  "Görsel yok · müşteri renk beyanı": [
   "No image · customer colour declaration",
@@ -514,7 +514,7 @@
   "إجمالي ألوان الطباعة (حسب تصريحكم):",
   "Σύνολο χρωμάτων εκτύπωσης (δήλωσή σας):",
   "Общо печатни цветове (по ваши данни):",
-  "Totale colori di stampa (sua dichiarazione):"
+  "Totale colori di stampa (vostra dichiarazione):"
  ],
  "Zemin Pantone rengi klişe hesabına dahil edildi.": [
   "The Pantone background colour is included in the plate count.",
@@ -562,7 +562,7 @@
   "لم يتطابق رمز Pantone للخلفية مع قائمة الألوان التقريبية لدينا؛ سيُحدَّد كليشيه الخلفية ولم يُدرج في السعر بعد. إذا كنت تعرف عدد الكليشيهات فيمكنك اختياره.",
   "Ο κωδικός Pantone του φόντου δεν βρέθηκε στον κατά προσέγγιση κατάλογο χρωμάτων· το κλισέ φόντου θα καθοριστεί και δεν περιλαμβάνεται ακόμη στην τιμή. Αν γνωρίζετε τον αριθμό των κλισέ, μπορείτε να τον επιλέξετε.",
   "Кодът Pantone на фона не съвпадна с нашия приблизителен списък с цветове; клишето за фона ще бъде определено и още не е включено в цената. Ако знаете броя на клишетата, можете да го изберете.",
-  "Il codice Pantone dello sfondo non corrisponde al nostro elenco approssimativo di colori; il cliché dello sfondo sarà determinato e non è ancora incluso nel prezzo. Se conosci il numero di cliché, puoi selezionarlo."
+  "Il codice Pantone dello sfondo non corrisponde al nostro elenco approssimativo di colori; il cliché dello sfondo sarà determinato e non è ancora incluso nel prezzo. Se conoscete il numero di cliché, potete selezionarlo."
  ],
  "Logo ve yazı: {#} renk. Zemin Pantone kodu yaklaşık renk listesinde eşleşmedi; zemin klişesi belirlenecek ve fiyata henüz dahil değil. Klişe sayısını biliyorsanız seçebilirsiniz.": [
   "Logo and text: {#} colours. The background Pantone code did not match our approximate colour list; the background plate will be determined and is not yet included in the price. If you know the number of plates, you can select it.",
@@ -574,7 +574,7 @@
   "الشعار والنص: {#} ألوان. لم يتطابق رمز Pantone للخلفية مع قائمة الألوان التقريبية لدينا؛ سيُحدَّد كليشيه الخلفية ولم يُدرج في السعر بعد. إذا كنت تعرف عدد الكليشيهات فيمكنك اختياره.",
   "Λογότυπο και κείμενο: {#} χρώματα. Ο κωδικός Pantone του φόντου δεν βρέθηκε στον κατά προσέγγιση κατάλογο χρωμάτων· το κλισέ φόντου θα καθοριστεί και δεν περιλαμβάνεται ακόμη στην τιμή. Αν γνωρίζετε τον αριθμό των κλισέ, μπορείτε να τον επιλέξετε.",
   "Лого и текст: {#} цвята. Кодът Pantone на фона не съвпадна с нашия приблизителен списък с цветове; клишето за фона ще бъде определено и още не е включено в цената. Ако знаете броя на клишетата, можете да го изберете.",
-  "Logo e testo: {#} colori. Il codice Pantone dello sfondo non corrisponde al nostro elenco approssimativo di colori; il cliché dello sfondo sarà determinato e non è ancora incluso nel prezzo. Se conosci il numero di cliché, puoi selezionarlo."
+  "Logo e testo: {#} colori. Il codice Pantone dello sfondo non corrisponde al nostro elenco approssimativo di colori; il cliché dello sfondo sarà determinato e non è ancora incluso nel prezzo. Se conoscete il numero di cliché, potete selezionarlo."
  ],
  "Zemin Pantone kodu eşleşmedi; zemin klişesi belirlenecek. Bu ara toplam klişeyi içermez, kesin toplam değildir": [
   "Background Pantone code not matched; the background plate will be determined. This subtotal excludes plates and is not a final total",
@@ -778,7 +778,7 @@
   "أُعدّت المعاينة والسعر بهذه الألوان. إذا كان يجب الحفاظ على الألوان الأصلية فتواصل معنا قبل الموافقة.",
   "Η προεπισκόπηση και η τιμή ετοιμάστηκαν με αυτά τα χρώματα. Αν πρέπει να διατηρηθούν τα αρχικά χρώματα, μιλήστε μαζί μας πριν την έγκριση.",
   "Прегледът и цената са изготвени с тези цветове. Ако оригиналните цветове трябва да се запазят, свържете се с нас преди одобрение.",
-  "L'anteprima e il prezzo sono stati preparati con questi colori. Se i colori originali devono essere mantenuti, parlane con noi prima di approvare."
+  "L'anteprima e il prezzo sono stati preparati con questi colori. Se i colori originali devono essere mantenuti, parlatene con noi prima di approvare."
  ],
  "Özgün {#} renk için görüşelim": [
   "Let's talk about the original {#} colours",
@@ -886,7 +886,7 @@
   "أُعدّت المعاينة بهذه الألوان. إذا كان يجب الحفاظ على الألوان الأصلية فتواصل معنا قبل الموافقة.",
   "Η προεπισκόπηση ετοιμάστηκε με αυτά τα χρώματα. Αν πρέπει να διατηρηθούν τα αρχικά χρώματα, μιλήστε μαζί μας πριν την έγκριση.",
   "Прегледът е изготвен с тези цветове. Ако оригиналните цветове трябва да се запазят, свържете се с нас преди одобрение.",
-  "L'anteprima è stata preparata con questi colori. Se i colori originali devono essere mantenuti, parlane con noi prima di approvare."
+  "L'anteprima è stata preparata con questi colori. Se i colori originali devono essere mantenuti, parlatene con noi prima di approvare."
  ],
  "Fotoğraftaki yazıları okumak için ek dosya gerekiyor": [
   "An extra file is needed to read the text in your photo",
@@ -922,7 +922,7 @@
   "يبدو أنك تستخدم بيانات الجوال أو وضع توفير البيانات؛ ننصحك بالتخطي.",
   "Φαίνεται ότι χρησιμοποιείτε δεδομένα κινητής ή εξοικονόμηση δεδομένων· προτείνουμε παράλειψη.",
   "Изглежда използвате мобилни данни или пестене на данни; препоръчваме да пропуснете.",
-  "Sembra che tu stia usando dati mobili o il risparmio dati; ti consigliamo di saltare."
+  "Sembra che stiate usando dati mobili o il risparmio dati; vi consigliamo di saltare."
  ],
  "Atlarsanız fotoğraf modelsiz, daha basit yöntemle işlenir.": [
   "If you skip, the photo is processed with a simpler method without the model.",
@@ -982,7 +982,7 @@
   "يمكنك طلب عرض سعر دون صورة أو مراسلتنا عبر واتساب.",
   "Μπορείτε να ζητήσετε προσφορά χωρίς εικόνα ή να μας γράψετε στο WhatsApp.",
   "Можете да поискате оферта без изображение или да ни пишете в WhatsApp.",
-  "Puoi richiedere un preventivo senza immagine o scriverci su WhatsApp."
+  "Potete richiedere un preventivo senza immagine o scriverci su WhatsApp."
  ],
  "WhatsApp’tan yazın": [
   "Message us on WhatsApp",
@@ -1186,7 +1186,7 @@
   "يُرجى اختيار ولاية التسليم.",
   "Επιλέξτε την επαρχία παράδοσης.",
   "Моля, изберете провинция за доставка.",
-  "Selezioni la provincia di consegna."
+  "Selezionate la provincia di consegna."
  ],
  "Lütfen Muğla için teslimat ilçenizi seçin.": [
   "Please select your delivery district in Muğla.",
@@ -1198,7 +1198,7 @@
   "يُرجى اختيار منطقة التسليم في Muğla.",
   "Επιλέξτε την περιοχή παράδοσης στη Muğla.",
   "Моля, изберете район за доставка в Muğla.",
-  "Selezioni il distretto di consegna a Muğla."
+  "Selezionate il distretto di consegna a Muğla."
  ],
  "En az {#} adet • beyaz zemin": [
   "Min. {#} pcs • white background",
@@ -1342,7 +1342,7 @@
   "هذه الكمية أقل من باليت واحد (36 كرتونة). يمكنك دمجها مع منتجات أخرى على الباليت نفسه أو زيادة عدد الكراتين.",
   "Η ποσότητα είναι κάτω από 1 παλέτα (36 κιβώτια). Μπορείτε να τη συνδυάσετε με άλλα προϊόντα στην ίδια παλέτα ή να αυξήσετε τον αριθμό των κιβωτίων.",
   "Това количество е под 1 палет (36 кашона). Можете да го комбинирате с други продукти на същия палет или да увеличите броя на кашоните.",
-  "Questa quantità è inferiore a 1 pallet (36 cartoni). Può combinarla con altri prodotti sullo stesso pallet o aumentare il numero di cartoni."
+  "Questa quantità è inferiore a 1 pallet (36 cartoni). Potete combinarla con altri prodotti sullo stesso pallet o aumentare il numero di cartoni."
  ],
  "↷ Yinele": [
   "↷ Redo",
@@ -1450,7 +1450,7 @@
   "تم تنزيل الصورة. أرفقها برسالة واتساب.",
   "Η εικόνα λήφθηκε. Επισυνάψτε τη στο μήνυμα WhatsApp.",
   "Изображението е изтеглено. Прикачете го към съобщението в WhatsApp.",
-  "Immagine scaricata. Allegala al messaggio WhatsApp."
+  "Immagine scaricata. Allegatela al messaggio WhatsApp."
  ],
  "Görsel indirildi. E-postaya ekleyin.": [
   "Image downloaded. Attach it to your email.",
@@ -1462,7 +1462,7 @@
   "تم تنزيل الصورة. أرفقها بالبريد الإلكتروني.",
   "Η εικόνα λήφθηκε. Επισυνάψτε τη στο email.",
   "Изображението е изтеглено. Прикачете го към имейла.",
-  "Immagine scaricata. Allegala all'e-mail."
+  "Immagine scaricata. Allegatela all'e-mail."
  ],
  "Atölye bağlantısı kopyalandı. Bağlantı tasarımı içermez; görseli ayrıca ekleyin.": [
   "Studio link copied. The link does not include the design; attach the image separately.",
@@ -1522,7 +1522,7 @@
   "يتم تنزيل الصورة على جهازك وتقوم أنت بإرفاقها بالرسالة. الرابط لا يتضمن التصميم.",
   "Η εικόνα λαμβάνεται στη συσκευή σας· την επισυνάπτετε εσείς στο μήνυμα. Ο σύνδεσμος δεν περιέχει το σχέδιο.",
   "Изображението се изтегля на устройството ви; вие го прикачвате към съобщението. Връзката не съдържа дизайна.",
-  "L'immagine viene scaricata sul dispositivo; la alleghi tu al messaggio. Il link non contiene il design."
+  "L'immagine viene scaricata sul dispositivo; siete voi ad allegarla al messaggio. Il link non contiene il design."
  ],
  "Tasarımı indirin veya ekibinizle paylaşın": [
   "Download the design or share it with your team",
@@ -1534,7 +1534,7 @@
   "نزّل التصميم أو شاركه مع فريقك",
   "Κατεβάστε το σχέδιο ή μοιραστείτε το με την ομάδα σας",
   "Изтеглете дизайна или го споделете с екипа си",
-  "Scarica il design o condividilo con il tuo team"
+  "Scaricate il design o condividetelo con il vostro team"
  ],
  "PNG indir": [
   "Download PNG",
@@ -1606,7 +1606,7 @@
   "حدّد مكان شعارك",
   "Επιλέξτε πού βρίσκεται το λογότυπό σας",
   "Изберете къде е логото ви",
-  "Seleziona dove si trova il tuo logo"
+  "Selezionate dove si trova il vostro logo"
  ],
  "Fotoğrafta logonuzun ve marka yazılarınızın çevresine parmağınızla bir kutu çizin. Masa, el ve ambalaj kenarları dışarıda kalsın.": [
   "Draw a box with your finger around your logo and brand text in the photo. Leave the table, hands and pack edges outside.",
@@ -1654,7 +1654,7 @@
   "المنطقة المحددة",
   "Η επιλογή σας",
   "Избраната зона",
-  "La tua selezione"
+  "La vostra selezione"
  ],
  "Ayrılan tasarım": [
   "Extracted design",
@@ -1738,7 +1738,7 @@
   "يمكنك أيضًا تضييق التحديد والمحاولة مجددًا.",
   "Μπορείτε επίσης να περιορίσετε την επιλογή και να ξαναδοκιμάσετε.",
   "Можете и да стесните избора и да опитате отново.",
-  "Puoi anche restringere la selezione e riprovare."
+  "Potete anche restringere la selezione e riprovare."
  ],
  "← Vazgeç": [
   "← Cancel",
@@ -1798,7 +1798,7 @@
   "تم استخراج التصميم من الصورة. قارنه بالأصل.",
   "Το σχέδιο εξήχθη από τη φωτογραφία. Συγκρίνετέ το με την πηγή.",
   "Дизайнът е извлечен от снимката. Сравнете го с източника.",
-  "Il design è stato estratto dalla foto. Confrontalo con l'originale."
+  "Il design è stato estratto dalla foto. Confrontatelo con l'originale."
  ],
  "Fotoğraftan ayrılan logo ambalajda. Tüm harfleri ve parçaları kontrol edip onaylayın.": [
   "The logo extracted from the photo is on the pack. Check all letters and parts, then approve.",
@@ -1834,7 +1834,7 @@
   "تعذّر فتح الصورة. أعد تحميلها بصيغة PNG أو JPG.",
   "Η φωτογραφία δεν άνοιξε. Ανεβάστε την ξανά ως PNG ή JPG.",
   "Снимката не можа да се отвори. Качете я отново като PNG или JPG.",
-  "Impossibile aprire la foto. Ricaricala come PNG o JPG."
+  "Impossibile aprire la foto. Ricaricatela come PNG o JPG."
  ],
  "Bu bir fotoğraf. Logonuzun çevresine parmağınızla bir kutu çizin.": [
   "This is a photo. Draw a box around your logo with your finger.",
@@ -1908,18 +1908,6 @@
   "← Мокри кърпи и салфетки",
   "← Salviette e fazzoletti umidificati"
  ],
- "Islak havlu ısıtıcı dolap": [
-  "Wet towel warmer cabinet",
-  "Heißtuchwärmer",
-  "Armoire chauffe-serviettes humides",
-  "Armario calientatoallas húmedas",
-  "Шкаф-нагреватель для влажных полотенец",
-  "Dulap de încălzire pentru prosoape umede",
-  "خزانة تسخين المناشف المبللة",
-  "Θερμαντική ντουλάπα για υγρές πετσέτες",
-  "Шкаф за затопляне на мокри кърпи",
-  "Armadietto scaldasalviette umide"
- ],
  "Görseldeki paketler temsilidir.": [
   "The packs shown are for illustration.",
   "Die abgebildeten Packungen dienen nur zur Veranschaulichung.",
@@ -1959,14 +1947,14 @@
  "Isıtıcı adedi": [
   "Number of warmers",
   "Anzahl der Wärmeschränke",
-  "Nombre d'armoires",
-  "Número de armarios",
-  "Количество шкафов",
-  "Număr de dulapuri",
-  "عدد الخزائن",
-  "Αριθμός ντουλαπών",
-  "Брой шкафове",
-  "Numero di armadietti"
+  "Nombre de réchauffeurs",
+  "Número de calentadores",
+  "Количество подогревателей",
+  "Număr de încălzitoare",
+  "عدد أجهزة التسخين",
+  "Αριθμός θερμαντήρων",
+  "Брой нагреватели",
+  "Numero di riscaldatori"
  ],
  "Azalt": [
   "Decrease",
@@ -2014,7 +2002,7 @@
   "بياناتك",
   "Τα στοιχεία σας",
   "Вашите данни",
-  "I suoi dati"
+  "I vostri dati"
  ],
  "Fiyat ve kargo ülkenize göre ekibimizce bildirilir.": [
   "Our team will quote the price and shipping for your country.",
@@ -2026,7 +2014,7 @@
   "سيُبلغك فريقنا بالسعر وتكلفة الشحن إلى بلدك.",
   "Η τιμή και τα μεταφορικά για τη χώρα σας θα σας γνωστοποιηθούν από την ομάδα μας.",
   "Цената и доставката за вашата страна ще ви съобщи нашият екип.",
-  "Prezzo e spedizione per il suo paese le saranno comunicati dal nostro team."
+  "Prezzo e spedizione per il vostro paese vi saranno comunicati dal nostro team."
  ],
  "E-posta ile teklif iste": [
   "Request a quote by e-mail",
@@ -2052,30 +2040,6 @@
   "Поискайте оферта в WhatsApp",
   "Richiedi un preventivo su WhatsApp"
  ],
- "Isıtıcı dolap teklif talebi": [
-  "Warmer cabinet quote request",
-  "Angebotsanfrage Wärmeschrank",
-  "Demande de devis armoire chauffante",
-  "Solicitud de presupuesto de armario calentador",
-  "Запрос предложения на шкаф-нагреватель",
-  "Cerere de ofertă dulap de încălzire",
-  "طلب عرض سعر لخزانة التسخين",
-  "Αίτημα προσφοράς για θερμαντική ντουλάπα",
-  "Запитване за оферта за шкаф за затопляне",
-  "Richiesta di preventivo armadietto scaldante"
- ],
- "Merhaba, ısıtıcı dolap için teklif almak istiyorum.": [
-  "Hello, I would like a quote for the warmer cabinet.",
-  "Hallo, ich hätte gern ein Angebot für den Wärmeschrank.",
-  "Bonjour, je souhaite un devis pour l'armoire chauffante.",
-  "Hola, quisiera un presupuesto para el armario calentador.",
-  "Здравствуйте, хочу получить предложение на шкаф-нагреватель.",
-  "Bună ziua, aș dori o ofertă pentru dulapul de încălzire.",
-  "مرحبًا، أود الحصول على عرض سعر لخزانة التسخين.",
-  "Γεια σας, θα ήθελα προσφορά για τη θερμαντική ντουλάπα.",
-  "Здравейте, бих искал оферта за шкафа за затопляне.",
-  "Buongiorno, vorrei un preventivo per l'armadietto scaldante."
- ],
  "Havluyla birlikte 324 $ + KDV (%10 indirim) · Kargo: adet başına 350 TL + KDV": [
   "With towels 324 $ + VAT (10% discount) · Shipping: 350 TL + VAT per unit",
   "Mit Tüchern 324 $ zzgl. MwSt. (10 % Rabatt) · Versand: 350 TL zzgl. MwSt. pro Stück",
@@ -2090,15 +2054,15 @@
  ],
  "Havluyla birlikte alırsanız ısıtıcıda %10 indirim": [
   "10% off the warmer when ordered with towels",
-  "10 % Rabatt auf den Wärmeschrank bei Bestellung mit Tüchern",
-  "10 % de remise sur l'armoire chauffante si commandée avec des serviettes",
-  "10 % de descuento en el armario calentador si lo pide con toallitas",
-  "Скидка 10 % на шкаф-нагреватель при заказе вместе с полотенцами",
-  "Reducere de 10% la dulapul de încălzire dacă îl comandați împreună cu prosoapele",
-  "خصم 10% على خزانة التسخين عند طلبها مع المناشف",
-  "Έκπτωση 10% στη θερμαντική ντουλάπα αν την παραγγείλετε μαζί με πετσέτες",
-  "10% отстъпка за шкафа за затопляне при поръчка заедно с кърпи",
-  "Sconto del 10% sull'armadietto scaldante se ordinato con le salviette"
+  "10 % Rabatt auf den Heißtuchwärmer bei Bestellung mit Tüchern",
+  "10 % de remise sur le réchauffeur si commandé avec des serviettes",
+  "10 % de descuento en el calentador si lo pide con toallitas",
+  "Скидка 10 % на подогреватель при заказе вместе с полотенцами",
+  "Reducere de 10% la încălzitor dacă îl comandați împreună cu șervețelele",
+  "خصم 10% على جهاز التسخين عند طلبه مع المناشف",
+  "Έκπτωση 10% στον θερμαντήρα αν τον παραγγείλετε μαζί με πετσέτες",
+  "10% отстъпка за нагревателя при поръчка заедно с кърпи",
+  "Sconto del 10% sul riscaldatore se ordinato con le salviette"
  ],
  "adet (havluyla birlikte 324 $ + KDV / adet, %10 indirimli; liste fiyatı 360 $ + KDV; kargo adet başına 350 TL + KDV; teklif toplamına dahil değil; havlularla aynı sevkiyatta)": [
   "pcs (with towels 324 $ + VAT per unit, 10% discount; list price 360 $ + VAT; shipping 350 TL + VAT per unit; not included in the quote total; shipped together with the towels)",
@@ -2111,54 +2075,6 @@
   "τεμ. (μαζί με πετσέτες 324 $ + ΦΠΑ/τεμ., έκπτωση 10%· τιμή καταλόγου 360 $ + ΦΠΑ· μεταφορικά 350 TL + ΦΠΑ ανά τεμάχιο· δεν περιλαμβάνεται στο σύνολο της προσφοράς· αποστέλλεται μαζί με τις πετσέτες)",
   "бр. (с кърпи 324 $ + ДДС/бр., 10% отстъпка; цена по ценоразпис 360 $ + ДДС; доставка 350 TL + ДДС на брой; не е включено в общата сума на офертата; изпраща се заедно с кърпите)",
   "pz. (con le salviette 324 $ + IVA/pz., sconto 10%; prezzo di listino 360 $ + IVA; spedizione 350 TL + IVA a pezzo; non incluso nel totale del preventivo; spedito insieme alle salviette)"
- ],
- "Islak havlu ısıtıcı dolap BM41 (RTD-23A), içinde ambalajlı ıslak havlular": [
-  "Wet towel warmer cabinet BM41 (RTD-23A), with packed wet towels inside",
-  "Heißtuchwärmer BM41 (RTD-23A) mit verpackten Feuchttüchern",
-  "Chauffe-serviettes BM41 (RTD-23A), contenant des serviettes humides emballées",
-  "Armario calentador de toallas húmedas BM41 (RTD-23A), con toallas húmedas envasadas en su interior",
-  "Шкаф-подогреватель для влажных полотенец BM41 (RTD-23A) с влажными полотенцами в упаковке внутри",
-  "Dulap încălzitor pentru șervețele umede BM41 (RTD-23A), cu șervețele umede ambalate în interior",
-  "خزانة تسخين المناشف المبللة BM41 (RTD-23A)، وبداخلها مناشف مبللة مغلّفة",
-  "Θερμαντήρας υγρών πετσετών BM41 (RTD-23A), με συσκευασμένες υγρές πετσέτες στο εσωτερικό",
-  "Шкаф нагревател за мокри кърпи BM41 (RTD-23A) с мокри кърпи в опаковка",
-  "Scaldasalviette BM41 (RTD-23A) con salviette umidificate confezionate all’interno"
- ],
- "Isıtıcı dolap BM41 (RTD-23A):": [
-  "Towel warmer cabinet BM41 (RTD-23A):",
-  "Heißtuchwärmer BM41 (RTD-23A):",
-  "Chauffe-serviettes BM41 (RTD-23A) :",
-  "Armario calentador BM41 (RTD-23A):",
-  "Шкаф-подогреватель BM41 (RTD-23A):",
-  "Dulap încălzitor BM41 (RTD-23A):",
-  "خزانة التسخين BM41 (RTD-23A):",
-  "Θερμαντήρας πετσετών BM41 (RTD-23A):",
-  "Шкаф нагревател BM41 (RTD-23A):",
-  "Scaldasalviette BM41 (RTD-23A):"
- ],
- "İsteğe bağlı: Islak havlu ısıtıcı dolap BM41 (RTD-23A)": [
-  "Optional: Wet towel warmer cabinet BM41 (RTD-23A)",
-  "Optional: Heißtuchwärmer BM41 (RTD-23A)",
-  "En option : chauffe-serviettes BM41 (RTD-23A)",
-  "Opcional: armario calentador de toallas húmedas BM41 (RTD-23A)",
-  "По желанию: шкаф-подогреватель для влажных полотенец BM41 (RTD-23A)",
-  "Opțional: dulap încălzitor pentru șervețele umede BM41 (RTD-23A)",
-  "اختياري: خزانة تسخين المناشف المبللة BM41 (RTD-23A)",
-  "Προαιρετικά: θερμαντήρας υγρών πετσετών BM41 (RTD-23A)",
-  "По желание: шкаф нагревател за мокри кърпи BM41 (RTD-23A)",
-  "Facoltativo: scaldasalviette BM41 (RTD-23A) per salviette umidificate"
- ],
- "Islak havlu ısıtıcı dolap BM41 (RTD-23A)": [
-  "Wet towel warmer cabinet BM41 (RTD-23A)",
-  "Heißtuchwärmer BM41 (RTD-23A)",
-  "Armoire chauffe-serviettes humides BM41 (RTD-23A)",
-  "Armario calientatoallas húmedas BM41 (RTD-23A)",
-  "Шкаф-нагреватель для влажных полотенец BM41 (RTD-23A)",
-  "Dulap de încălzire pentru prosoape umede BM41 (RTD-23A)",
-  "خزانة تسخين المناشف المبللة BM41 (RTD-23A)",
-  "Θερμαντική ντουλάπα για υγρές πετσέτες BM41 (RTD-23A)",
-  "Шкаф за затопляне на мокри кърпи BM41 (RTD-23A)",
-  "Armadietto scaldasalviette umide BM41 (RTD-23A)"
  ],
  "60–70 ambalajlı ıslak havlu alır, yaklaşık 70–80°C’de sıcak tutar": [
   "Holds 60–70 packed wet towels and keeps them hot at about 70–80°C",
@@ -2195,18 +2111,6 @@
   "Μαζί με πετσέτες",
   "С кърпи",
   "Con le salviette"
- ],
- "Islak havlu ısıtıcı dolap BM41": [
-  "Wet towel warmer cabinet BM41",
-  "Heißtuchwärmer BM41",
-  "Armoire chauffe-serviettes humides BM41",
-  "Armario calientatoallas húmedas BM41",
-  "Шкаф-нагреватель для влажных полотенец BM41",
-  "Dulap de încălzire pentru prosoape umede BM41",
-  "خزانة تسخين المناشف المبللة BM41",
-  "Θερμαντική ντουλάπα για υγρές πετσέτες BM41",
-  "Шкаф за затопляне на мокри кърпи BM41",
-  "Armadietto scaldasalviette umide BM41"
  ],
  "Türkiye içi teslim fiyatıdır · TL · KDV hariç": [
   "Price for delivery within Türkiye · TL · excl. VAT",
@@ -2245,15 +2149,183 @@
   "23 litri · 200 W · 220–230 V, 50/60 Hz"
  ],
  "{n} adet ısıtıcı talebiniz WhatsApp mesajınıza ve teklif görseline eklendi. Toplam tutara dahil değildir.": [
-  "Your request for {n} BM41 warmer cabinet(s) has been added to your WhatsApp message and quote image. It is not included in the total.",
+  "Your request for {n} hot towel warmer(s) has been added to your WhatsApp message and quote image. It is not included in the total.",
   "Ihre Anfrage für {n} Heißtuchwärmer wurde Ihrer WhatsApp-Nachricht und dem Angebotsbild hinzugefügt. Nicht in der Summe enthalten.",
-  "Votre demande de {n} armoire(s) chauffe-serviettes BM41 a été ajoutée à votre message WhatsApp et à l’image du devis. Non incluse dans le total.",
-  "Su solicitud de {n} armario(s) calentador(es) BM41 se ha añadido a su mensaje de WhatsApp y a la imagen del presupuesto. No está incluida en el total.",
-  "Ваш запрос на {n} шт. нагревателя добавлен в сообщение WhatsApp и изображение предложения. В итоговую сумму не входит.",
-  "Solicitarea dvs. pentru {n} încălzitor(e) a fost adăugată în mesajul WhatsApp și în imaginea ofertei. Nu este inclusă în total.",
-  "تمت إضافة طلبكم لعدد {n} من أجهزة التسخين إلى رسالة واتساب وصورة العرض. غير مشمول في الإجمالي.",
-  "Το αίτημά σας για {n} θερμαντήρα(ες) προστέθηκε στο μήνυμα WhatsApp και στην εικόνα της προσφοράς. Δεν περιλαμβάνεται στο σύνολο.",
-  "Заявката ви за {n} бр. нагревател е добавена към съобщението в WhatsApp и изображението на офертата. Не е включена в общата сума.",
-  "La sua richiesta di {n} armadietto/i scaldasalviette BM41 è stata aggiunta al messaggio WhatsApp e all’immagine del preventivo. Non è inclusa nel totale."
+  "Votre demande de {n} réchauffeur(s) de serviettes chaudes a été ajoutée à votre message WhatsApp et à l’image du devis. Non incluse dans le total.",
+  "Su solicitud de {n} calentador(es) de toallas húmedas se ha añadido a su mensaje de WhatsApp y a la imagen del presupuesto. No está incluida en el total.",
+  "Ваш запрос на {n} шт. подогревателя влажных полотенец добавлен в сообщение WhatsApp и изображение предложения. В итоговую сумму не входит.",
+  "Solicitarea dvs. pentru {n} încălzitor(e) de șervețele umede a fost adăugată în mesajul WhatsApp și în imaginea ofertei. Nu este inclusă în total.",
+  "تمت إضافة طلبكم لعدد {n} من أجهزة تسخين المناشف إلى رسالة واتساب وصورة العرض. غير مشمول في الإجمالي.",
+  "Το αίτημά σας για {n} θερμαντήρα(ες) υγρών πετσετών προστέθηκε στο μήνυμα WhatsApp και στην εικόνα της προσφοράς. Δεν περιλαμβάνεται στο σύνολο.",
+  "Заявката ви за {n} бр. нагревател за мокри кърпи е добавена към съобщението в WhatsApp и изображението на офертата. Не е включена в общата сума.",
+  "La vostra richiesta di {n} riscaldatore/i per salviette è stata aggiunta al messaggio WhatsApp e all’immagine del preventivo. Non è inclusa nel totale."
+ ],
+ "Islak havlu ısıtıcısı": [
+  "Hot towel warmer",
+  "Heißtuchwärmer",
+  "Réchauffeur de serviettes chaudes",
+  "Calentador de toallas húmedas",
+  "Подогреватель влажных полотенец",
+  "Încălzitor de șervețele umede",
+  "جهاز تسخين المناشف",
+  "Θερμαντήρας υγρών πετσετών",
+  "Нагревател за мокри кърпи",
+  "Riscaldatore per salviette"
+ ],
+ "Isıtıcı teklif talebi": [
+  "Hot towel warmer quote request",
+  "Angebotsanfrage Heißtuchwärmer",
+  "Demande de devis réchauffeur de serviettes chaudes",
+  "Solicitud de presupuesto de calentador de toallas húmedas",
+  "Запрос предложения на подогреватель влажных полотенец",
+  "Cerere de ofertă încălzitor de șervețele umede",
+  "طلب عرض سعر لجهاز تسخين المناشف",
+  "Αίτημα προσφοράς για θερμαντήρα υγρών πετσετών",
+  "Запитване за оферта за нагревател за мокри кърпи",
+  "Richiesta di preventivo riscaldatore per salviette"
+ ],
+ "Merhaba, ıslak havlu ısıtıcısı için teklif almak istiyorum.": [
+  "Hello, I would like a quote for the hot towel warmer.",
+  "Hallo, ich hätte gern ein Angebot für den Heißtuchwärmer.",
+  "Bonjour, je souhaite un devis pour le réchauffeur de serviettes chaudes.",
+  "Hola, quisiera un presupuesto para el calentador de toallas húmedas.",
+  "Здравствуйте, хочу получить предложение на подогреватель влажных полотенец.",
+  "Bună ziua, aș dori o ofertă pentru încălzitorul de șervețele umede.",
+  "مرحبًا، أود الحصول على عرض سعر لجهاز تسخين المناشف.",
+  "Γεια σας, θα ήθελα προσφορά για τον θερμαντήρα υγρών πετσετών.",
+  "Здравейте, бих искал оферта за нагревателя за мокри кърпи.",
+  "Buongiorno, vorrei un preventivo per il riscaldatore per salviette."
+ ],
+ "Islak havlu ısıtıcısı BM41 (RTD-23A), içinde ambalajlı ıslak havlular": [
+  "Hot towel warmer BM41 (RTD-23A), with packed wet towels inside",
+  "Heißtuchwärmer BM41 (RTD-23A) mit verpackten Feuchttüchern",
+  "Réchauffeur de serviettes chaudes BM41 (RTD-23A), contenant des serviettes humides emballées",
+  "Calentador de toallas húmedas BM41 (RTD-23A), con toallas húmedas envasadas en su interior",
+  "Подогреватель влажных полотенец BM41 (RTD-23A) с влажными полотенцами в упаковке внутри",
+  "Încălzitor de șervețele umede BM41 (RTD-23A), cu șervețele umede ambalate în interior",
+  "جهاز تسخين المناشف BM41 (RTD-23A)، وبداخله مناشف مبللة مغلّفة",
+  "Θερμαντήρας υγρών πετσετών BM41 (RTD-23A), με συσκευασμένες υγρές πετσέτες στο εσωτερικό",
+  "Нагревател за мокри кърпи BM41 (RTD-23A) с мокри кърпи в опаковка",
+  "Riscaldatore per salviette BM41 (RTD-23A) con salviette confezionate all’interno"
+ ],
+ "Islak havlu ısıtıcısı BM41 (RTD-23A):": [
+  "Hot towel warmer BM41 (RTD-23A):",
+  "Heißtuchwärmer BM41 (RTD-23A):",
+  "Réchauffeur de serviettes chaudes BM41 (RTD-23A) :",
+  "Calentador de toallas húmedas BM41 (RTD-23A):",
+  "Подогреватель влажных полотенец BM41 (RTD-23A):",
+  "Încălzitor de șervețele umede BM41 (RTD-23A):",
+  "جهاز تسخين المناشف BM41 (RTD-23A):",
+  "Θερμαντήρας υγρών πετσετών BM41 (RTD-23A):",
+  "Нагревател за мокри кърпи BM41 (RTD-23A):",
+  "Riscaldatore per salviette BM41 (RTD-23A):"
+ ],
+ "İsteğe bağlı: Islak havlu ısıtıcısı BM41 (RTD-23A)": [
+  "Optional: hot towel warmer BM41 (RTD-23A)",
+  "Optional: Heißtuchwärmer BM41 (RTD-23A)",
+  "En option : réchauffeur de serviettes chaudes BM41 (RTD-23A)",
+  "Opcional: calentador de toallas húmedas BM41 (RTD-23A)",
+  "По желанию: подогреватель влажных полотенец BM41 (RTD-23A)",
+  "Opțional: încălzitor de șervețele umede BM41 (RTD-23A)",
+  "اختياري: جهاز تسخين المناشف BM41 (RTD-23A)",
+  "Προαιρετικά: θερμαντήρας υγρών πετσετών BM41 (RTD-23A)",
+  "По желание: нагревател за мокри кърпи BM41 (RTD-23A)",
+  "Facoltativo: riscaldatore per salviette BM41 (RTD-23A)"
+ ],
+ "Islak havlu ısıtıcısı BM41 (RTD-23A)": [
+  "Hot towel warmer BM41 (RTD-23A)",
+  "Heißtuchwärmer BM41 (RTD-23A)",
+  "Réchauffeur de serviettes chaudes BM41 (RTD-23A)",
+  "Calentador de toallas húmedas BM41 (RTD-23A)",
+  "Подогреватель влажных полотенец BM41 (RTD-23A)",
+  "Încălzitor de șervețele umede BM41 (RTD-23A)",
+  "جهاز تسخين المناشف BM41 (RTD-23A)",
+  "Θερμαντήρας υγρών πετσετών BM41 (RTD-23A)",
+  "Нагревател за мокри кърпи BM41 (RTD-23A)",
+  "Riscaldatore per salviette BM41 (RTD-23A)"
+ ],
+ "Islak havlu ısıtıcısı BM41": [
+  "Hot towel warmer BM41",
+  "Heißtuchwärmer BM41",
+  "Réchauffeur de serviettes chaudes BM41",
+  "Calentador de toallas húmedas BM41",
+  "Подогреватель влажных полотенец BM41",
+  "Încălzitor de șervețele umede BM41",
+  "جهاز تسخين المناشف BM41",
+  "Θερμαντήρας υγρών πετσετών BM41",
+  "Нагревател за мокри кърпи BM41",
+  "Riscaldatore per salviette BM41"
+ ],
+ "Teklif kodunuz": [
+  "Your quote code",
+  "Ihr Angebotscode",
+  "Votre code de devis",
+  "Su código de presupuesto",
+  "Ваш код предложения",
+  "Codul ofertei dvs.",
+  "رمز عرضكم",
+  "Ο κωδικός της προσφοράς σας",
+  "Вашият код на офертата",
+  "Il vostro codice preventivo"
+ ],
+ "Teklif kodu:": [
+  "Quote code:",
+  "Angebotscode:",
+  "Code de devis :",
+  "Código de presupuesto:",
+  "Код предложения:",
+  "Codul ofertei:",
+  "رمز العرض:",
+  "Κωδικός προσφοράς:",
+  "Код на офертата:",
+  "Codice preventivo:"
+ ],
+ "Ekibimiz teklif kodunu önceki tasarımınızla eşleştirir. Fiyat ve minimum adet güncel listeye göre teyit edilir.": [
+  "Our team will match the quote code to your previous design. The price and minimum quantity will be confirmed according to the current list.",
+  "Unser Team ordnet den Angebotscode Ihrem bisherigen Design zu. Preis und Mindestmenge werden nach der aktuellen Liste bestätigt.",
+  "Notre équipe associe le code de devis à votre design précédent. Le prix et la quantité minimale sont confirmés selon la liste en vigueur.",
+  "Nuestro equipo asociará el código de presupuesto con su diseño anterior. El precio y la cantidad mínima se confirman según la lista vigente.",
+  "Наша команда сопоставит код предложения с вашим прежним дизайном. Цена и минимальное количество подтверждаются по актуальному прайсу.",
+  "Echipa noastră asociază codul ofertei cu designul dvs. anterior. Prețul și cantitatea minimă se confirmă conform listei actuale.",
+  "يطابق فريقنا رمز العرض مع تصميمكم السابق. يتم تأكيد السعر والحد الأدنى للكمية وفق القائمة الحالية.",
+  "Η ομάδα μας αντιστοιχίζει τον κωδικό προσφοράς με το προηγούμενο σχέδιό σας. Η τιμή και η ελάχιστη ποσότητα επιβεβαιώνονται βάσει του τρέχοντος τιμοκαταλόγου.",
+  "Нашият екип свързва кода на офертата с предишния ви дизайн. Цената и минималното количество се потвърждават по актуалния списък.",
+  "Il nostro team abbinerà il codice preventivo al vostro design precedente. Prezzo e quantità minima vengono confermati in base al listino in vigore."
+ ],
+ "Teklif görseli bilgisayarınıza indirildi (HijyenLab-On-Teklif.jpg). WhatsApp açılınca ataç (📎) simgesine basıp bu dosyayı ekleyin, sonra Gönder’e basın.": [
+  "The quote image has been downloaded to your computer (HijyenLab-On-Teklif.jpg). When WhatsApp opens, click the paperclip (📎) icon, attach this file, then press Send.",
+  "Das Angebotsbild wurde auf Ihren Computer heruntergeladen (HijyenLab-On-Teklif.jpg). Klicken Sie in WhatsApp auf die Büroklammer (📎), hängen Sie diese Datei an und tippen Sie dann auf Senden.",
+  "L’image du devis a été téléchargée sur votre ordinateur (HijyenLab-On-Teklif.jpg). Dans WhatsApp, cliquez sur le trombone (📎), joignez ce fichier, puis appuyez sur Envoyer.",
+  "La imagen del presupuesto se ha descargado en su ordenador (HijyenLab-On-Teklif.jpg). Cuando se abra WhatsApp, pulse el clip (📎), adjunte este archivo y después pulse Enviar.",
+  "Изображение предложения загружено на ваш компьютер (HijyenLab-On-Teklif.jpg). Когда откроется WhatsApp, нажмите на скрепку (📎), прикрепите этот файл и нажмите «Отправить».",
+  "Imaginea ofertei a fost descărcată pe computer (HijyenLab-On-Teklif.jpg). Când se deschide WhatsApp, apăsați agrafa (📎), atașați acest fișier, apoi apăsați Trimite.",
+  "تم تنزيل صورة العرض على جهاز الكمبيوتر (HijyenLab-On-Teklif.jpg). عند فتح واتساب اضغطوا على رمز المشبك (📎) وأرفقوا هذا الملف ثم اضغطوا إرسال.",
+  "Η εικόνα της προσφοράς κατέβηκε στον υπολογιστή σας (HijyenLab-On-Teklif.jpg). Όταν ανοίξει το WhatsApp, πατήστε τον συνδετήρα (📎), επισυνάψτε αυτό το αρχείο και πατήστε Αποστολή.",
+  "Изображението на офертата е изтеглено на компютъра ви (HijyenLab-On-Teklif.jpg). Когато WhatsApp се отвори, натиснете кламера (📎), прикачете този файл и натиснете Изпрати.",
+  "L’immagine del preventivo è stata scaricata sul vostro computer (HijyenLab-On-Teklif.jpg). Quando si apre WhatsApp, cliccate sulla graffetta (📎), allegate questo file e poi premete Invia."
+ ],
+ "Bilgisayarda: teklif görseli (JPG) iner ve mesaj açılır. WhatsApp’ta ataç (📎) ile indirilen JPG’yi ekleyip Gönder’e basın.": [
+  "On a computer: the quote image (JPG) is downloaded and the message opens. In WhatsApp, attach the downloaded JPG with the paperclip (📎) and press Send.",
+  "Am Computer: Das Angebotsbild (JPG) wird heruntergeladen und die Nachricht geöffnet. Hängen Sie in WhatsApp das JPG mit der Büroklammer (📎) an und tippen Sie auf Senden.",
+  "Sur ordinateur : l’image du devis (JPG) est téléchargée et le message s’ouvre. Dans WhatsApp, joignez le JPG avec le trombone (📎) et appuyez sur Envoyer.",
+  "En el ordenador: se descarga la imagen del presupuesto (JPG) y se abre el mensaje. En WhatsApp, adjunte el JPG con el clip (📎) y pulse Enviar.",
+  "На компьютере: изображение предложения (JPG) загружается, и открывается сообщение. В WhatsApp прикрепите JPG скрепкой (📎) и нажмите «Отправить».",
+  "Pe computer: imaginea ofertei (JPG) se descarcă și se deschide mesajul. În WhatsApp atașați JPG-ul cu agrafa (📎) și apăsați Trimite.",
+  "على الكمبيوتر: يتم تنزيل صورة العرض (JPG) ويُفتح الرسالة. في واتساب أرفقوا ملف JPG بالمشبك (📎) واضغطوا إرسال.",
+  "Σε υπολογιστή: η εικόνα της προσφοράς (JPG) κατεβαίνει και ανοίγει το μήνυμα. Στο WhatsApp επισυνάψτε το JPG με τον συνδετήρα (📎) και πατήστε Αποστολή.",
+  "На компютър: изображението на офертата (JPG) се изтегля и съобщението се отваря. В WhatsApp прикачете JPG файла с кламера (📎) и натиснете Изпрати.",
+  "Sul computer: l’immagine del preventivo (JPG) viene scaricata e si apre il messaggio. In WhatsApp allegate il JPG con la graffetta (📎) e premete Invia."
+ ],
+ "{n} adet ısıtıcı talebiniz teklif isteğinize eklendi. Fiyatı teklifte bildirilir.": [
+  "Your request for {n} hot towel warmer(s) has been added to your quote request. The price will be given in the quote.",
+  "Ihre Anfrage für {n} Heißtuchwärmer wurde Ihrer Angebotsanfrage hinzugefügt. Den Preis nennen wir im Angebot.",
+  "Votre demande de {n} réchauffeur(s) de serviettes chaudes a été ajoutée à votre demande de devis. Le prix sera indiqué dans le devis.",
+  "Su solicitud de {n} calentador(es) de toallas húmedas se ha añadido a su solicitud de presupuesto. El precio se indicará en el presupuesto.",
+  "Ваш запрос на {n} шт. подогревателя влажных полотенец добавлен в запрос предложения. Цена будет указана в предложении.",
+  "Solicitarea dvs. pentru {n} încălzitor(e) de șervețele umede a fost adăugată la cererea de ofertă. Prețul va fi comunicat în ofertă.",
+  "تمت إضافة طلبكم لعدد {n} من أجهزة تسخين المناشف إلى طلب العرض. سيُذكر السعر في العرض.",
+  "Το αίτημά σας για {n} θερμαντήρα(ες) υγρών πετσετών προστέθηκε στο αίτημα προσφοράς. Η τιμή θα αναφέρεται στην προσφορά.",
+  "Заявката ви за {n} бр. нагревател за мокри кърпи е добавена към запитването за оферта. Цената ще бъде посочена в офертата.",
+  "La vostra richiesta di {n} riscaldatore/i per salviette è stata aggiunta alla richiesta di preventivo. Il prezzo verrà indicato nel preventivo."
  ]
 }

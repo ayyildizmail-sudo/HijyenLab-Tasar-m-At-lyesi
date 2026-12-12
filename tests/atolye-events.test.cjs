@@ -16,7 +16,12 @@ test('payload is an allowlist: hl_dil always; hl_urun only for known products; P
   assert.deepEqual(ev.payload('hl_atolye_teklif', { hl_adim: 'talep', contact: 'x' }, 'zz'), { type: 'hl_atolye', event: 'hl_atolye_teklif', params: { hl_dil: 'tr', hl_adim: 'talep' } });
   assert.deepEqual(ev.payload('hl_atolye_teklif', { hl_adim: '05001234567' }, 'en').params, { hl_dil: 'en' });
   assert.equal(ev.payload('page_view', {}, 'tr'), null);
-  assert.deepEqual([...ev.EVENTS], ['hl_atolye_logo', 'hl_atolye_urun', 'hl_atolye_teklif', 'hl_atolye_paylas']);
+  assert.deepEqual([...ev.EVENTS], ['hl_atolye_logo', 'hl_atolye_urun', 'hl_atolye_teklif', 'hl_atolye_paylas', 'hl_atolye_isitici', 'hl_atolye_numune', 'hl_atolye_whatsapp']);
+  // Site isteği: ısıtıcı ekleme, numune talebi, WhatsApp'a geçiş. Yalnız izin listesindeki değerler; kişisel veri düşer.
+  assert.deepEqual(ev.payload('hl_atolye_isitici', { adet: 3, phone: '0500' }, 'it'), { type: 'hl_atolye', event: 'hl_atolye_isitici', params: { hl_dil: 'it' } });
+  assert.deepEqual(ev.payload('hl_atolye_numune', { name: 'Ayşe', address: 'x' }, 'tr'), { type: 'hl_atolye', event: 'hl_atolye_numune', params: { hl_dil: 'tr' } });
+  assert.deepEqual(ev.payload('hl_atolye_whatsapp', { hl_icerik: 'teklif', hl_yontem: 'sistem', text: 'Merhaba' }, 'tr'), { type: 'hl_atolye', event: 'hl_atolye_whatsapp', params: { hl_dil: 'tr', hl_icerik: 'teklif', hl_yontem: 'sistem' } });
+  assert.deepEqual(ev.payload('hl_atolye_whatsapp', { hl_icerik: 'Lezzet Kebap', hl_yontem: 'x' }, 'tr'), { type: 'hl_atolye', event: 'hl_atolye_whatsapp', params: { hl_dil: 'tr', hl_icerik: 'yardim', hl_yontem: 'mesaj' } });
 });
 function win({ framed = true, referrer = 'https://www.hijyenlab.com/de/', ancestors, lang = 'de' } = {}) {
   const sent = [], w = { document: { referrer }, location: { ancestorOrigins: ancestors }, HLI18n: { lang } };

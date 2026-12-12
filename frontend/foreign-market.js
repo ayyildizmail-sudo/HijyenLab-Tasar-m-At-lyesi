@@ -138,7 +138,7 @@
     const lines = [t('Merhaba, fiyat teklifi almak istiyorum.'), t('Ürün:') + ' ' + productLabel() + ' · ' + (unprinted() ? t('Baskısız') : t('Logolu / Baskılı'))];
     if (Number.isSafeInteger(n) && n > 0) lines.push(t('Koli sayısı:') + ' ' + fmt(n) + (size ? ' (' + fmt(n * size) + ' ' + t('adet') + ')' : ''));
     if (custom) lines.push(t('Özel koku:') + ' ' + custom); else if (f?.label) lines.push(t('Koku:') + ' ' + t(f.label));
-    if (heater) lines.push(t('Isıtıcı dolap BM41 (RTD-23A):') + ' ' + fmt(heater) + ' ' + t('adet'));
+    if (heater) lines.push(t('Islak havlu ısıtıcısı BM41 (RTD-23A):') + ' ' + fmt(heater) + ' ' + t('adet'));
     if (c?.country.value) lines.push(t('Ülke:') + ' ' + countryName(c.country.value));
     if (c?.company.value.trim()) lines.push(t('Firma:') + ' ' + c.company.value.trim());
     if (c?.name.value.trim()) lines.push(t('Ad:') + ' ' + c.name.value.trim());

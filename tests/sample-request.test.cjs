@@ -17,3 +17,10 @@ assert(!/adet|miktar/i.test(m),'no quantity promise');
 assert.equal(S.message({...ok,name:'A\nB  C'}).split('\n')[1],'Ad soyad: A B C','control chars flattened');
 assert(S.link(ok).startsWith('https://wa.me/905425699869?text='));
 console.log('PASS sample request: validation, allowlisted products/scents, no quantity promise, WhatsApp link.');
+// ?numune=1 veya #numune → form açık gelir (ana site bağlantısı).
+assert.equal(S.wantsSample({ search: '?numune=1', hash: '' }), true);
+assert.equal(S.wantsSample({ search: '?lang=de&numune=1', hash: '' }), true);
+assert.equal(S.wantsSample({ search: '', hash: '#numune' }), true);
+assert.equal(S.wantsSample({ search: '?numune=0', hash: '' }), false);
+assert.equal(S.wantsSample({ search: '', hash: '' }), false);
+console.log('PASS sample request deep link: ?numune=1 / #numune opens the form.');
