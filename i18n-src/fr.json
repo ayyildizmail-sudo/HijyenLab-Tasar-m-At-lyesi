@@ -1727,5 +1727,6 @@
  "Başka görsel yükle": "Importer une autre image",
  "WhatsApp’tan gönderin, ekibimiz hazırlasın": "Envoyez-la par WhatsApp, notre équipe la prépare",
  "Logo bulunamadı.": "Aucun logo trouvé.",
- "Bu bir görsel önizlemedir; baskı dosyası ayrıca hazırlanır.": "Ceci est un rendu visuel ; le fichier d’impression est préparé séparément."
+ "Bu bir görsel önizlemedir; baskı dosyası ayrıca hazırlanır.": "Ceci est un rendu visuel ; le fichier d’impression est préparé séparément.",
+ "Tek renkli çizimin ince çizgilerindeki gri tonlar aynı mürekkebin kenar tonlarıdır; yaklaşık klişe hesabı, baskı ayrımı garantisi değildir.": "Les tons gris des traits fins d’un dessin monochrome sont des nuances de bord de la même encre ; il s’agit d’une estimation approximative des clichés, pas d’une séparation des couleurs garantie."
 }

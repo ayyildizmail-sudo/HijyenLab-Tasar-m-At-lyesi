@@ -7,6 +7,7 @@ const chroma=c=>Math.max(...c)-Math.min(...c);
 const neutral=c=>chroma(c)<18||Math.max(...c)<45;
 const distance=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]);
 const hex=c=>'#'+c.map(v=>v.toString(16).padStart(2,'0')).join('');
+const jpegWhite=c=>Math.min(...c)>=247&&chroma(c)<=6;
 // This is a complete-source adapter, not a segmenter: disconnected lettering,
 // dots and holes are retained. White carrier evidence and graphics/texture
 // checks replace the former single-connected-component veto.
@@ -55,6 +56,29 @@ function sourceEvidence(data,w,h){
  for(let head=0;head<tail;head++){
   const p=queue[head],x=p%w,y=Math.floor(p/w);
   for(const q of [x>0?p-1:-1,x<w-1?p+1:-1,y>0?p-w:-1,y<h-1?p+w:-1])if(q>=0&&!substrate[q]&&candidate[q]){substrate[q]=1;queue[tail++]=q;}
+ }
+ // JPEG: a white knockout inside ink (white letters or a white stripe in a
+ // colored band) decodes as near-white with chroma bleed from the adjacent ink
+ // (4:2:0 subsampling keeps luma, smears color): e.g. 232/254/255 beside blue.
+ // A near-white region by luma that touches an inner white knockout, or whose own
+ // dominant tone is JPEG white, is the white film showing through, not a pale
+ // ink. Protected pale text/cores and anything with real color depth stay ink.
+ const protectedSet=new Uint8Array(n);for(const p of protectedPale)protectedSet[p]=1;
+ const whiteish=p=>{const i=p*4;if(data[i+3]!==255||substrate[p]||protectedSet[p])return false;const c=[data[i],data[i+1],data[i+2]];return .299*c[0]+.587*c[1]+.114*c[2]>=240&&distance(c,[255,255,255])<=40;};
+ // Only knockouts inside the artwork count: the outer carrier is excluded, so
+ // the pale end of a gradient that fades into the outer white is never erased.
+ const exterior=new Uint8Array(n),outer=[];
+ for(let p=0;p<n;p++){const x=p%w,y=Math.floor(p/w);if(substrate[p]&&(x===0||y===0||x===w-1||y===h-1)){exterior[p]=1;outer.push(p);}}
+ for(let head=0;head<outer.length;head++){const p=outer[head],x=p%w,y=Math.floor(p/w);for(const q of [x>0?p-1:-1,x<w-1?p+1:-1,y>0?p-w:-1,y<h-1?p+w:-1])if(q>=0&&substrate[q]&&!exterior[q]){exterior[q]=1;outer.push(q);}}
+ const enclosedSeen=new Uint8Array(n);
+ for(let start=0;start<n;start++){
+  if(enclosedSeen[start]||!whiteish(start))continue;
+  const component=[start],tones=new Map();let mode=0,modeKey=0,touchesWhite=false;enclosedSeen[start]=1;
+  for(let head=0;head<component.length;head++){
+   const p=component[head],i=p*4,x=p%w,y=Math.floor(p/w),key=data[i]*65536+data[i+1]*256+data[i+2],count=(tones.get(key)||0)+1;tones.set(key,count);if(count>mode){mode=count;modeKey=key;}
+   for(const q of [x>0?p-1:-1,x<w-1?p+1:-1,y>0?p-w:-1,y<h-1?p+w:-1]){if(q<0)continue;if(substrate[q]){if(!exterior[q])touchesWhite=true;}else if(!enclosedSeen[q]&&whiteish(q)){enclosedSeen[q]=1;component.push(q);}}
+  }
+  if(touchesWhite||jpegWhite([modeKey>>16,(modeKey>>8)&255,modeKey&255]))for(const p of component)substrate[p]=1;
  }
  let total=0,minX=w,minY=h,maxX=0,maxY=0;
  for(let p=0;p<n;p++)if(!substrate[p]&&data[p*4+3]){const x=p%w,y=Math.floor(p/w);total++;minX=Math.min(minX,x);maxX=Math.max(maxX,x);minY=Math.min(minY,y);maxY=Math.max(maxY,y);}

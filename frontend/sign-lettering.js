@@ -225,9 +225,12 @@ function finish(found,img,w,h,createCanvas,letters,parts,weight,target){
  const word=wordWithSpaces(found.row,addDiacritics(found,letters,parts,w,h,img)),color=balancedColor(img,found),out=renderWord(word,weight,color,createCanvas);
  if(!out)return {ok:false,reason:'render-failed'};
  const rx0=Math.min(...found.row.map(c=>c.x0)),rx1=Math.max(...found.row.map(c=>c.x1)),ry0=Math.min(...found.row.map(c=>c.y0)),ry1=Math.max(...found.row.map(c=>c.y1));
- const coverage=((rx1-rx0+1)*(ry1-ry0+1))/(w*h),seen=new Set();
- for(let y=0;y<h;y+=3)for(let x=0;x<w;x+=3){if(x>=rx0&&x<=rx1&&y>=ry0&&y<=ry1)continue;const i=(y*w+x)*4;seen.add((img.data[i]>>5)<<6|(img.data[i+1]>>5)<<3|(img.data[i+2]>>5));}
- return {ok:true,word,weight,color,strokeRatio:target,letters,canvas:out,coverage,sceneColors:seen.size,method:'local-sign-lettering-v1'};
+ const coverage=((rx1-rx0+1)*(ry1-ry0+1))/(w*h),seen=new Map();let samples=0;
+ for(let y=0;y<h;y+=3)for(let x=0;x<w;x+=3){if(x>=rx0&&x<=rx1&&y>=ry0&&y<=ry1)continue;const i=(y*w+x)*4,key=(img.data[i]>>5)<<6|(img.data[i+1]>>5)<<3|(img.data[i+2]>>5);seen.set(key,(seen.get(key)||0)+1);samples++;}
+ // JPEG sıkıştırma gürültüsü düz bir logoda da onlarca seyrek renk kutusu üretir; sahne fotoğrafını ayıran,
+ // örneklerin en az %1'ini taşıyan renk aileleridir (ölçüm: tabela/sahne fotoğrafları 9–13, düz logo JPEG'leri 2–5).
+ const sceneColorFamilies=[...seen.values()].filter(n=>n>=samples*.01).length;
+ return {ok:true,word,weight,color,strokeRatio:target,letters,canvas:out,coverage,sceneColors:seen.size,sceneColorFamilies,method:'local-sign-lettering-v1'};
 }
 // İkinci okuyucu (isteğe bağlı): harf şablonları emin olamazsa, satır yerel metin tanıma modeliyle okunur (tarayıcıda; dışarı gönderilmez).
 // Okunan harf sayısı satırdaki harf parçası sayısıyla birebir tutmalı ve okuma güveni yüksek olmalı; Türkçe işaretler yine geometriden.

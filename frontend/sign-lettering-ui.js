@@ -27,11 +27,16 @@ function placementFailed(){
  return !!state.designBlocked&&!state.logo&&!state.photoLayout&&(!!state.screenSelectionRequired||!!root.ReferenceRecovery?.eligible?.(state));
 }
 // Kamera fotoğrafı yanlışlıkla hazır logo sayılıp sahnenin tamamı ambalaja kondu mu? (yalnız JPEG/HEIC fotoğraflar)
+// Ürün fotoğrafı yoluyla aynı ölçüt: görsel düz çizim olarak tanındıysa (çerçeve/panel kesiti, düz renk önerisi, teknik çizim)
+// yalnız JPEG olduğu için sahne sayılmaz; aksi halde düz logo JPEG'lerinde gereksiz 25 MB model sorusu çıkıyordu.
 function photoTakenAsLogo(file){
- return !state.designProcessing&&!state.textDesign&&!state.logoDesign&&!!state.logo&&!state.photoLayout&&/^image\/(jpeg|heic|heif)$/i.test(file?.type||'');
+ const method=state.processingResult?.method||'native-logo';
+ return method==='native-logo'&&!state.technicalSheetDetected&&!state.designProcessing&&!state.textDesign&&!state.logoDesign&&!!state.logo&&!state.photoLayout&&/^image\/(jpeg|heic|heif)$/i.test(file?.type||'');
 }
 // Sahne fotoğrafında yazı görüntünün küçük bir kısmıdır ve arka plan çok renklidir; düz zeminli logo dosyasında değildir
-const looksLikeScene=result=>result.coverage<.25&&result.sceneColors>=25; // ölçüm: fotoğraflar ≥38, düz zeminli logolar ≤15
+// JPEG gürültüsü düz logoda da çok sayıda seyrek renk üretir (ör. otel logosu: 28 renk kutusu, yalnız 2 renk ailesi);
+// bu yüzden sahne kararı ayrıca belirgin renk ailesi sayısına bakar (ölçüm: tabela fotoğrafları 9–13, düz logo JPEG'leri 2–5).
+const looksLikeScene=result=>result.coverage<.25&&result.sceneColors>=25&&!(result.sceneColorFamilies<7); // ölçüm: fotoğraflar ≥38, düz zeminli logolar ≤15
 function decode(file){
  if(typeof createImageBitmap==='function')return createImageBitmap(file);
  return new Promise((resolve,reject)=>{const url=URL.createObjectURL(file),img=new Image();img.onload=()=>{URL.revokeObjectURL(url);resolve(img);};img.onerror=()=>{URL.revokeObjectURL(url);reject(new Error('decode'));};img.src=url;});
@@ -76,6 +81,8 @@ async function attempt(){
   if(result.ok&&sceneOk(result)&&(!coordinated||result.otherRows===0)){
    if(still()&&await place(file,result)){states.set(file,'placed');return;}
    states.set(file,'failed');return;}
+  // Hazır logo sanılan JPEG'in yazısı okundu ama çevresi sahne değil (düz logo): yerel model indirme sorusu ve OCR denemesi yapılmaz.
+  if(misread&&result.ok&&!looksLikeScene(result)){states.set(file,'failed');return;}
   deferred.set(file,{result:result.ok&&sceneOk(result)?result:null,misread});states.set(file,'deferred');
   // ürün fotoğrafı yolu bu dosya için çalışmayacaksa yedek hemen denenir
   if(!root.HijyenLabProductPhotoUI?.wants?.(file))setTimeout(()=>fallback(file),0);
