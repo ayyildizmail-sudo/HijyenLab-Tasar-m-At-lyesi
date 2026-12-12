@@ -46,6 +46,9 @@ def logolu(ad: str, cikti: str, zemin=None, logo: Path | None = None):
 def main():
     CIKTI.mkdir(parents=True, exist_ok=True)
     M.mock(M.paket(URUN), None, CIKTI / "rulo_bos.png", 0, seffaf=True)
+    # kumaş: doku fotoğrafının yalnız iç kısmı (beyaz kenar ve fotoğraftaki gölge alınmaz; gölge videoda verilir)
+    Image.open(KOK / "gorseller" / "doku_nonwoven.jpg").convert("RGB").crop((150, 180, 1170, 1200)).save(
+        CIKTI / "kumas.jpg", quality=92)
     logolu("novikov", "novikov_beyaz.png", zemin=(255, 255, 255),
            logo=renkle(LOGO / "novikov.png", NOVIKOV_KIRMIZI, "novikov_kirmizi_logo"))
     logolu("novikov", "novikov_renkli.png")
@@ -53,7 +56,7 @@ def main():
         logolu(ad, f"ref_{ad}.png")
     for f in list(CIKTI.glob("_*.png")) + list(CIKTI.glob("*.zemin.png")) + list((KOK / "varliklar" / "cesitler").glob("_*_koyu.png")):
         f.unlink()
-    boy = {Image.open(f).size for f in CIKTI.glob("*.png")}
+    boy = {Image.open(f).size for f in CIKTI.glob("*.png")}  # paketler aynı boyda olmalı
     print("hazır:", len(list(CIKTI.glob("*.png"))), "görsel, boyutlar:", boy)
 
 
