@@ -1,3 +1,8 @@
+*** GEÇERSİZ (ARŞİV) · 12.12.2026 ***
+Bu liste eskidir; uygulamayın. Güncel yol: WEBMASTER_TALIMATI.txt (paketin kökü).
+Form e-posta kodu artık kurulum eklentisinin içinde gelir (WPCode'a PHP yapıştırılmaz).
+Cloudflare'de WordPress ve e-posta kayıtları "DNS only" (gri bulut) kalır: WEBMASTER_TALIMATI.txt 0. bölüm.
+
 HijyenLab · SUNUCU İHTİYAÇ LİSTESİ (webmaster / sunucu yöneticisi için)
 =====================================================================
 İki iş var: A) Tasarım Atölyesi'ni atolye.hijyenlab.com adresinde yayına almak, B) İletişim formunun e-postaya da gitmesi.
@@ -51,13 +56,15 @@ Hedef: Ziyaretçi formu doldurunca talep info@hijyenlab.com'a e-posta olarak gel
 Gerekenler (WordPress tarafında, sunucu kurmadan)
  1. "WP Mail SMTP" eklentisi kurulup şirket e-posta hesabıyla (info@hijyenlab.com) bağlanmalı.
     Test e-postası gelmeli. (Bu yapılmazsa WordPress e-postaları spam'e düşer ya da hiç gitmez.)
- 2. WPCode → Yeni ekle → tür: PHP → "Her yerde çalıştır": hijyenlab-form-eposta.php dosyasını yapıştırın
-    (dosya pakette hazır; ana sayfadaki form bu adrese zaten gönderiyor). Formu alan küçük bir adres açar: /wp-json/hijyenlab/v1/talep
-    - Spam koruması: gizli tuzak alanı ve aynı IP'den dakikada en fazla 3 gönderim.
+ 2. Form kodu (hijyenlab-form-eposta.php) kurulum eklentisiyle kendiliğinden gelir; WPCode'a yapıştırmayın.
+    Formu alan adres: /wp-json/hijyenlab/v1/talep
+    - Spam koruması: gizli tuzak alanı; aynı IP'den 10 dakikada en fazla 5 gönderim; bütün site için günde en fazla
+      150 gönderim; 3 saniyeden hızlı gönderilen form sessizce "tamam" der ama e-posta göndermez.
     - Kişisel veri veritabanına yazılmaz, yalnızca e-posta gönderilir.
  3. hijyenlab.com alan adına SPF ve DKIM kayıtları (e-posta sağlayıcısının verdiği değerler).
 
 Kabul kontrolü
  - Ana sayfadaki formdan deneme gönderimi → info@hijyenlab.com'a 1 dakika içinde e-posta.
- - Gizli pencerede 4 kez üst üste gönderim → 4.'sü reddedilir.
+ - Her gönderimden önce en az 3 saniye bekleyin. Aynı bilgisayardan 10 dakika içinde 6 kez gönderim → 6.'sı
+   reddedilir ("çok fazla deneme"); ilk 5'i e-posta olarak gelir.
  - WhatsApp düğmesi eskisi gibi çalışır.

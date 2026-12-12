@@ -1,0 +1,64 @@
+HijyenLab · Yayın günü test listesi (11 dil)
+============================================
+Ne zaman: WEBMASTER_TALIMATI 2.8 (kurulum, menü, GTM ve önbellek temizliğinden sonra).
+Nasıl: gizli pencere; önce telefon (gerçek telefon ya da 390 px genişlik), sonra bilgisayar (1440 px).
+Her satıra ✅ / ❌ ve kısa not yazın. ❌ olan satır yayın sorumlusuna gider; geri dönüş kuralı: WEBMASTER_TALIMATI 5.1.
+Adresler: TR https://www.hijyenlab.com/ · diğerleri /en/ /de/ /fr/ /es/ /ru/ /ro/ /ar/ /el/ /bg/ /it/
+
+A. HER DİLDE (11 dil × 2 ekran)
+  1. Ana sayfa açılıyor; dil seçici aynı sayfanın o dildeki hâline gidiyor (ürün sayfasında da).
+  2. Çerez şeridi çıkıyor. "Reddet" → tarayıcının Ağ sekmesinde googletagmanager.com/gtag/js isteği YOK.
+     "Kabul et" → istek VAR. Alt bilgideki "Çerez ayarları" şeridi yeniden açıyor.
+  3. Menü: "Ürünler" altında 6 sayfa, her biri açılıyor; telefonda ve klavyeyle (Tab, Enter) alt menü açılıyor.
+     "Blog" açılıyor ve 21 kart var. "Fiyat alın" atölye kutusuna iniyor.
+  4. Atölye: "başlat" → atölye 5 saniye içinde açılıyor.
+     - TR: fiyat görünüyor.
+     - Diğer 10 dil: TL, KDV, il/ilçe HİÇBİR yerde yok; teklif isteği formu çıkıyor.
+     - AR: sağdan sola, taşma yok.
+     - Telefonda "Sayfaya devam et" düğmesi çalışıyor.
+  5. Atölyeden deneme talebi (yalnız TR, EN, AR, EL'de) → yönetim panelinde dil etiketiyle görünüyor;
+     GA4 DebugView'da hl_atolye_talep var.
+  6. Form (yalnız TR, EN, AR'de): alanları doldurun, EN AZ 3 SANİYE bekleyin, gönderin → WhatsApp dolu mesajla
+     açılıyor; 1 dakika içinde info@hijyenlab.com'a e-posta geliyor (konu: "Web sitesi formu (EN): ...").
+     Not: 10 dakika içinde aynı bilgisayardan 6. gönderim reddedilir; bu koruma, hata değil.
+  7. WhatsApp, e-posta ve telefon bağlantıları çalışıyor. Telefon numarası yalnız TR'de üstte görünüyor.
+  8. Sayfa kaynağı (sağ tık → Sayfa kaynağını görüntüle):
+     - başlık ve açıklama Yoast'taki gibi;
+     - rel="canonical" sayfanın kendi adresi (ör. /en/ → https://www.hijyenlab.com/en/);
+     - hreflang: 11 dil + x-default (→ /en/) = 12 satır;
+     - <meta name="robots"> içinde "noindex" YOK;
+     - <h1 bir kez geçiyor; <html lang="..."> doğru dil (Arapçada dir="rtl");
+     - viewport satırında maximum-scale ve user-scalable=0 YOK;
+     - G-YTYTTW115Q tek kez yükleniyor (eski gtag bloğu kalmamış);
+     - "KARGO ÜCRETSİZ" yazısı YOK.
+  9. Görsellerde kırık yok; sayfa yana kaymıyor; The7 yükleme ekranı ve tema "yukarı çık" düğmesi yok; tek alt bilgi.
+ 10. Bir ürün sayfası ve bir blog yazısı: The7 sayfa başlığı ikinci kez çıkmıyor; alt bilgi o dilde ve güncel yıl.
+ 11. GA4 DebugView: hl_dil_secimi, hl_whatsapp, hl_eposta olayları doğru "dil" değeriyle geliyor.
+     GTM Önizleme: WhatsApp, form ve telefon tıklamasında Ads dönüşümü tetikleniyor.
+ 12. Paylaşım kartı: Facebook Paylaşım Hata Ayıklayıcı'da o dilin görseli ve başlığı görünüyor.
+
+B. DİLE ÖZEL
+  - TR: atölyede fiyat ve en az sipariş adetleri; menüde "Belgeler" adı.
+  - EL: /el/ Yunanca ana sayfayı açıyor (el.png görseline gitmiyor); Yunanca menü ve alt bilgi var.
+  - RU, BG, EL: Commissioner yazı tipi yükleniyor (Ağ sekmesi), Kiril ve Yunan harfleri düzgün.
+  - AR: menü, çerez şeridi, form ve atölye sağdan sola.
+  - IT: başlıklar ve menü İtalyanca.
+  - DE, FR, ES, IT, RO, EL, BG, EN: alt bilgideki "Impressum / Legal notice" bağlantısı ana sayfada doğru yeri açıyor.
+
+C. SİTE GENELİ (bir kez)
+  - Ayarlar → Okuma: "Arama motorlarının bu siteyi dizine eklemesini engelle" kutusu boş.
+  - hijyenlab.com ve http://www.hijyenlab.com → tek adımda https://www.hijyenlab.com/ (301).
+  - /olmayan-xyz/ ve /de/olmayan-xyz/ → 404 (ana sayfaya gitmiyor).
+  - YONLENDIRME_LISTESI.txt'teki her eski adres → doğru yeni sayfa (301).
+  - /test-anasayfa/ → 404.
+  - /robots.txt tek "User-agent: *" grubu ve Sitemap satırı; /llms.txt açılıyor;
+    /sitemap_index.xml 11 dilin sayfalarını (yaklaşık 319 adres; /el/, /bg/, /it/ dahil) içeriyor.
+  - Kurulum "Sonuç" kutusunda ⚠️ ya da ❌ satırı kalmamış.
+  - Rich Results Test (search.google.com/test/rich-results): ana sayfa, bir ürün sayfası, bir blog yazısı.
+    Ürün sayfasında "offers eksik / geçersiz öğe" çıkması beklenir (fiyat sitede yazılmıyor); düzeltmeyin.
+  - https://atolye.hijyenlab.com/admin → Cloudflare Access giriş ekranı;
+    node scripts/admin-spoof-check.mjs https://atolye.hijyenlab.com → GEÇTİ.
+  - Dışarıdan info@hijyenlab.com'a bir e-posta atın → geliyor.
+  - PageSpeed (pagespeed.web.dev, telefon): TR, EN, AR ana sayfa; önbellek dolduktan sonra.
+  - Search Console: site haritası gönderildi; 11 ana sayfa için "URL denetimi → Dizine eklenmesini iste".
+  - Kesintisiz çalışma izleyicileri kuruldu (WEBMASTER_TALIMATI 4.1) ve deneme uyarısı telefona geldi.

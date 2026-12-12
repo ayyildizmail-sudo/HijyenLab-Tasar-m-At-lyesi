@@ -1,0 +1,49 @@
+HijyenLab · Yönlendirme listesi (eski adres → yeni adres)
+=========================================================
+Ne zaman: yayından 1 gün önce (WEBMASTER_TALIMATI 1.2). 404 eklentisi ANCAK bunlar bittikten sonra, yayın günü
+kapatılır (2.4). Sıra önemlidir: önce yönlendirmeler, sonra "All 404 Redirect to Homepage" kapanır.
+Araç: "Redirection" eklentisi (Eklentiler → Yeni ekle → Redirection → kur, etkinleştir). Her kural "301".
+
+A. ESKİ ADRESLERİ TOPLAYIN (≈ 30 dk)
+  1. Search Console → Sayfalar → "Dizine eklenmiş" → Dışa aktar (CSV).
+  2. Search Console → Performans → Sayfalar (son 16 ay) → Dışa aktar.
+  3. GA4 → Raporlar → Etkileşim → Açılış sayfası (son 14 ay ya da tutulan en uzun süre) → Dışa aktar.
+  4. Google Ads'te ve basılı malzemede (katalog, QR kod) kullanılan adresler varsa onları da ekleyin.
+  Bu listelerde olup aşağıdaki yeni adreslerden biri OLMAYAN her adres için bir kural yazın.
+
+B. CANLI SİTE HARİTASINDAKİ 8 ADRES (12.12.2026'da okundu)
+  Bunlar her dilin eski ana sayfa adresidir. Kurulumdan sonra her biri o dilin ana sayfasına gitmeli.
+  Yayın günü deneyin; 301 ile doğru yere gitmiyorsa Redirection'a kural ekleyin.
+    /                                              → /            (aynı kalır)
+    /en/hijyenlab-wet-roll-towel-hot-towel/        → /en/
+    /de/hijyenlab-wet-roll-towel-hot-towel/        → /de/
+    /fr/hijyenlab-wet-roll-towel-hot-towel/        → /fr/
+    /es/hijyenlab-toalla-fria-caliente/            → /es/
+    /ru/hijyenlab-rulo-islak-havlu-sicak-havlu/    → /ru/
+    /ro/hijyenlab-wet-roll-towel-hot-towel/        → /ro/
+    /ar/hijyenlab-wet-roll-towel-hot-towel/        → /ar/
+
+C. A'DAN ÇIKAN ADRESLER İÇİN KURAL
+  Eski ürün ya da konu adresi → yeni sitede aynı konunun sayfası. Yeni adresler MENU_LISTESI.txt'te.
+  Örnekler (Türkçe; diğer dillerde aynı mantık, o dilin adresiyle):
+    eski rulo / ıslak havlu sayfası          → /rulo-islak-havlu/
+    eski katlı havlu sayfası                 → /katli-islak-havlu/
+    eski ıslak mendil / logolu mendil        → /logolu-islak-mendil/
+    eski oshibori sayfası                    → /oshibori/
+    eski ısıtıcı / makine sayfası            → /islak-havlu-isiticisi/
+    eski sıcak havlu / soğuk havlu sayfası   → /sicak-soguk-havlu-servisi/
+    eski iletişim sayfası                    → /#iletisim
+    eski hakkımızda / sertifika sayfası      → /#sertifikalar
+    karşılığı olmayan eski sayfa             → kural YAZMAYIN (404 vermesi doğrudur; ana sayfaya yönlendirmeyin)
+  Not: yeni sayfa adresleri kurulumdan sonra açılır. Kuralları bir gün önce yazmak sorun değildir; o adresler
+  yayına kadar ana siteyi etkilemez.
+
+D. DİĞER
+  - Sayfalar → "test-anasayfa" (/test-anasayfa/) → Taslağa alın. Yayında 404 vermeli.
+  - /el/ : Yunanca etkinleşince açın. Görsele (el.png) gidiyorsa WEBMASTER_TALIMATI 2.4'teki çözüm.
+  - hijyenlab.com ve http:// adresleri tek adımda https://www.hijyenlab.com/ adresine 301 vermeli.
+
+E. YAYIN GÜNÜ KONTROLÜ (404 eklentisi kapandıktan sonra)
+  - /olmayan-bir-adres-xyz/ ve /de/olmayan-bir-adres-xyz/ → 404 sayfası (ana sayfaya gitmemeli).
+  - B ve C listesindeki her adres → 301 → doğru yeni sayfa.
+  - 1 hafta sonra: Redirection → 404 kayıtları. Çok ziyaret alan bir 404 varsa kural ekleyin.

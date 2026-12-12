@@ -1,7 +1,9 @@
 HijyenLab · Site yenileme · ELLE KURULUM (YEDEK YÖNTEM)
 =======================================================
 YALNIZCA "HijyenLab Kurulum" eklentisi bir sebeple kullanılamazsa bu dosyayı izleyin (35–50 saat sürer).
-Normal yol: paketin kökündeki WEBMASTER_TALIMATI.txt (eklentiyle ≈ 1 saat).
+Normal yol: paketin kökündeki WEBMASTER_TALIMATI.txt (eklentiyle ≈ 1 iş günü).
+WEBMASTER_TALIMATI.txt'teki 0. ve 1. bölüm (Cloudflare gri bulut, yönlendirmeler, GTM, WPML, önbellek, yapay zekâ
+eklentilerini kapatma) ve 5. bölüm (geri dönüş) bu yolda da AYNEN geçerlidir.
 Aşağıdaki klasör adları bu klasörün (yedek-elle-kurulum/) içindekilerdir. arsiv/ klasöründen hiçbir şey yapıştırmayın.
 
 PAKET (HijyenLab_Webmaster_Paketi.zip)
@@ -45,13 +47,17 @@ AŞAMA 1 · HAZIRLIK, BÜTÜN SİTE (≈ 3–4 saat, 1. gün)
       Kontrol: hijyenlab.com/en/ → sağ tık → Sayfa kaynağı → "canonical" arayın → https://www.hijyenlab.com/en/ yazmalı.
   1.3 YENİ DİLLER: YUNANCA, BULGARCA, İTALYANCA
       WPML → Diller → "Dil ekle/kaldır" → Ελληνικά, Български, Italiano → Kaydet. Adres biçimi: /el/, /bg/, /it/.
-  1.4 GÖRSELLER (iki klasör; klasörleri siz oluşturun)
+  1.4 GÖRSELLER VE YAZI TİPLERİ (üç klasör; klasörleri siz oluşturun)
       3-yeni-sayfalar/gorseller/ içindeki BÜTÜN dosyalar → /wp-content/uploads/hijyenlab-yeni-sayfalar/
       4-blog/gorseller/ içindeki BÜTÜN dosyalar        → /wp-content/uploads/hijyenlab-blog/
+      Ana sayfa görselleri, logo, paylaşım görselleri ve yazı tipleri: paketin kökündeki hijyenlab-kurulum.zip'i
+      bilgisayarda açın → hijyenlab-kurulum/veri/gorseller/hijyenlab-site/ içindeki BÜTÜN dosyalar
+                                                    → /wp-content/uploads/hijyenlab-site/
       Kontrol: şu iki adres tarayıcıda açılmalı:
         https://www.hijyenlab.com/wp-content/uploads/hijyenlab-yeni-sayfalar/oshibori-tabak-yesil-cay.webp
         https://www.hijyenlab.com/wp-content/uploads/hijyenlab-blog/logolu-rulo-islak-havlu-beyaz-renkli.webp
-      (Ana sayfa görselleri sunucuya yüklenmez; dosyaların içinde yazan adresten gelir.)
+        https://www.hijyenlab.com/wp-content/uploads/hijyenlab-site/hijyenlab-logo-kobalt.svg
+      (Ana sayfalar görsellerini bu üçüncü klasörden alır; yüklenmezse ana sayfada görseller kırık çıkar.)
   1.5 llms.txt: 5-site-dosyalari/llms.txt dosyasını sitenin kök dizinine yükleyin
       (adres https://www.hijyenlab.com/llms.txt olmalı).
 
@@ -98,7 +104,7 @@ AŞAMA 5 · TEMA VE SİTE AYARLARI (≈ 3 saat; Türkçe ana sayfa yayına girdi
   5.5 Telefonda yakınlaştırma açık olsun: sayfa kaynağında <meta name="viewport" content="width=device-width,
       initial-scale=1"> görünmeli; "maximum-scale=1, user-scalable=0" OLMAMALI (The7 → General / Responsiveness).
   5.6 Yazı tipleri: Blinker ve Commissioner (RU/BG/EL) paketle gelir; eklenti dosyaları
-      /wp-content/uploads/hijyenlab-site/ klasörüne koyar, başlık kodu oradan yükler. Google Fonts ya da "OMGF"
+      /wp-content/uploads/hijyenlab-site/ klasöründedir (1.4), başlık kodu oradan yükler. Google Fonts ya da "OMGF"
       gerekmez. Temanın/Elementor'un Google Fonts çağrısını kapatın (Elementor → Ayarlar → Gelişmiş → Google
       Fonts "Kapalı"), Blinker iki kez yüklenmesin.
   5.7 Üst menüdeki telefon simgesi: "callto:00905425699869" yerine "tel:+905425699869", aria-label "Telefonla arayın".
@@ -122,7 +128,7 @@ AŞAMA 5 · TEMA VE SİTE AYARLARI (≈ 3 saat; Türkçe ana sayfa yayına girdi
          en: "Legal notice"         → https://www.hijyenlab.com/en/#impressum
        Kontrol: bağlantıya tıklayınca ana sayfada gizlilik penceresi Impressum bölümünde açılmalı.
   5.11 Yoast → Ayarlar → Site temsili: "Kuruluş", ad HijyenLab. Diğer profiller: https://www.instagram.com/hijyenlab/,
-       https://x.com/hijyenlab, LinkedIn şirket sayfası (açılınca).
+       https://x.com/hijyenlab (hesabın şirkete ait olduğu teyit edilince), LinkedIn şirket sayfası (açılınca).
 
 
 AŞAMA 6 · SON KONTROL (≈ 2 saat) VE 4 HAFTA SONRA
@@ -143,29 +149,20 @@ AŞAMA 6 · SON KONTROL (≈ 2 saat) VE 4 HAFTA SONRA
   hl_atolye_talep'i "Önemli etkinlik" olarak işaretleyin.
 
 
-EK A · TASARIM ATÖLYESİ'Nİ KENDİ SUNUCUMUZDA AÇMAK (isteğe bağlı, ayrı iş)
-  Şu an atölye GitHub'daki deneme sürümünden gösteriliyor; fiyat hesaplanıyor ama talep kaydı ve e-posta kapalı.
-  - Uygulama: Cloudflare Workers (Vite + React 19, "vinext"), veritabanı Cloudflare D1 (Drizzle migration'ları
-    drizzle/0000–0003). Node 24 (en az 22.13), npm 11: npm ci → npm run test:server → npm run build.
-  - Önerilen adres: atolye.hijyenlab.com (önce test-atolye.hijyenlab.com). Ana WordPress sitesine dokunulmaz.
-  - Gerekenler: Cloudflare hesabı (başlangıçta ücretsiz plan), DNS'te tasarim alt alanı kaydı (şirket sahibi
-    onaylar), "hijyenlab-atolye" D1 veritabanı ve migration'lar, ortam değişkenleri LEAD_COLLECTION_ENABLED=true,
-    ANALYTICS_ENABLED=true, LEAD_RETENTION_DAYS=365 (şirket karar verir), ANALYTICS_RETENTION_DAYS=90,
-    ADMIN_USER_IDS=..., gerekirse LOGO_VISION_API_KEY=...; sunucunun https://www.tcmb.gov.tr/kurlar/today.xml
-    adresine erişimi (Oshibori dolar kuru); bildirim e-postası için bir gönderim servisi (Resend, Postmark,
-    Mailgun) ve hijyenlab.com'a SPF/DKIM kaydı.
-  - Yayından önce yazılım tarafında bizim düzelteceklerimiz: drizzle/0003 yalnızca 3 ürünü kabul ediyor (7 ürün
-    açılacak); iki sekmede aynı anda tasarımda ilk taslak kayboluyor; testlerin Node 24 ile tekrarı.
-  - Kabul: adres açılıyor, logo yükleniyor, fiyat görünüyor; teklif yönetim panelinde ve info@hijyenlab.com'da;
-    7 ürünün hepsinde kayıt başarılı; gerçek iPhone (Safari) ve Android (Chrome) denemesi yapıldı.
+EK A · TASARIM ATÖLYESİ (atolye.hijyenlab.com)
+  Eski bilgiler kaldırıldı. Atölye şirketin kendi Cloudflare hesabında çalışır ve siteden ÖNCE kurulur:
+  WEBMASTER_TALIMATI.txt 0. bölüm ve ATOLYE_CLOUDFLARE_KURULUM.md. Atölye hiçbir yapay zekâ servisine bağlı değildir;
+  ek bir anahtar gerekmez.
 
 EK B · İLETİŞİM FORMUNUN E-POSTAYA DA GİTMESİ (isteğe bağlı, ≈ 1 saat)
   Şu an form WhatsApp'ı dolu mesajla açar. E-posta için:
   1. "WP Mail SMTP" eklentisi → info@hijyenlab.com hesabıyla bağlayın → test e-postası gelmeli.
   2. WPCode → Yeni ekle → tür: PHP → "Her yerde çalıştır" → 5-site-dosyalari/hijyenlab-form-eposta.php dosyasının
-     tamamı. Formun gönderdiği adres hazır olur: /wp-json/hijyenlab/v1/talep (tuzak alan ve aynı IP'den dakikada
-     en fazla 3 gönderim koruması var; kişisel veri veritabanına yazılmaz).
+     tamamı. Formun gönderdiği adres hazır olur: /wp-json/hijyenlab/v1/talep (tuzak alan; aynı IP'den 10 dakikada
+     en fazla 5, bütün site için günde en fazla 150 gönderim; 3 saniyeden hızlı gönderim sessizce "tamam" der ama
+     e-posta gitmez; kişisel veri veritabanına yazılmaz).
   3. hijyenlab.com'a SPF ve DKIM kayıtları (e-posta sağlayıcısının verdiği değerler).
-  Kabul: formdan deneme → 1 dakika içinde e-posta; 4 kez üst üste gönderimde 4.'sü reddedilir; WhatsApp eskisi gibi.
+  Kabul: en az 3 sn bekleyip formdan deneme → 1 dakika içinde e-posta; 10 dakikada 6. gönderim reddedilir;
+  WhatsApp eskisi gibi.
 
 Sorunda: hangi aşama, hangi dil ve hangi sayfa olduğunu ekran görüntüsüyle bize yazın.

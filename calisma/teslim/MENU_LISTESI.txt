@@ -1,10 +1,11 @@
 HijyenLab · Menü listesi (11 dil)
-Nereye: Görünüm → Menüler (WPML: her dilin menüsü ayrı). Talimat adım 4.5.
+Nereye: Görünüm → Menüler (WPML: her dilin menüsü ayrı). Talimat adım 2.5.
+"Ürünler" üst öğesinin adresi dile göre değişir: tr, ru, ro → #urunler; en, de, fr, es, ar, el, bg, it → #product.
 Düzen: "Ürünler" üst öğesinin altında 6 ürün sayfası (bu sırayla) → ayrı "Blog" öğesi → sağ üstte "Fiyat alın" düğmesi.
 "Fiyat alın" bağlantısı o dilin ana sayfasındaki teklif bölümüne gider (#hl-atolye-uygulama). Menüdeki diğer öğeler aynen kalır.
 
 == TR · Türkçe ==
-Ürünler   (üst öğe; bağlantı: /#urunler ya da "#" — tıklanınca alt menü açılır)
+Ürünler   (üst öğe; bağlantı: /#urunler — "#" YAZMAYIN; telefonda ve klavyeyle alt menü açılmalı)
    └ Rulo ıslak havlu   →   /rulo-islak-havlu/
    └ Katlı ıslak havlu   →   /katli-islak-havlu/
    └ Logolu ıslak mendil   →   /logolu-islak-mendil/
@@ -15,7 +16,7 @@ Blog   →   /blog/
 Fiyat alın   →   /#hl-atolye-uygulama   (menünün en sağında; The7 → Theme Options → Header → "Button" alanına da yazılabilir)
 
 == EN · English ==
-Products   (üst öğe; bağlantı: /en/#urunler ya da "#" — tıklanınca alt menü açılır)
+Products   (üst öğe; bağlantı: /en/#product — "#" YAZMAYIN; telefonda ve klavyeyle alt menü açılmalı)
    └ Rolled wet towels   →   /en/roll-wet-towels/
    └ Folded wet towels   →   /en/folded-wet-towels/
    └ Custom-printed wet wipes   →   /en/custom-printed-wet-wipes/
@@ -26,7 +27,7 @@ Blog   →   /en/blog/
 Get a quote   →   /en/#hl-atolye-uygulama   (menünün en sağında; The7 → Theme Options → Header → "Button" alanına da yazılabilir)
 
 == DE · Deutsch ==
-Produkte   (üst öğe; bağlantı: /de/#urunler ya da "#" — tıklanınca alt menü açılır)
+Produkte   (üst öğe; bağlantı: /de/#product — "#" YAZMAYIN; telefonda ve klavyeyle alt menü açılmalı)
    └ Gerollte Feuchttücher   →   /de/feuchte-rolltuecher/
    └ Gefaltete Feuchttücher   →   /de/gefaltete-feuchttuecher/
    └ Erfrischungstücher mit Logo   →   /de/erfrischungstuecher-mit-logo/
@@ -37,7 +38,7 @@ Blog   →   /de/blog/
 Angebot anfordern   →   /de/#hl-atolye-uygulama   (menünün en sağında; The7 → Theme Options → Header → "Button" alanına da yazılabilir)
 
 == FR · Français ==
-Produits   (üst öğe; bağlantı: /fr/#urunler ya da "#" — tıklanınca alt menü açılır)
+Produits   (üst öğe; bağlantı: /fr/#product — "#" YAZMAYIN; telefonda ve klavyeyle alt menü açılmalı)
    └ Serviettes humides roulées   →   /fr/serviettes-humides-rouleau/
    └ Serviettes humides pliées   →   /fr/serviettes-humides-pliees/
    └ Lingettes personnalisées   →   /fr/lingettes-personnalisees/
@@ -48,7 +49,7 @@ Blog   →   /fr/blog/
 Demander un devis   →   /fr/#hl-atolye-uygulama   (menünün en sağında; The7 → Theme Options → Header → "Button" alanına da yazılabilir)
 
 == ES · Español ==
-Productos   (üst öğe; bağlantı: /es/#urunler ya da "#" — tıklanınca alt menü açılır)
+Productos   (üst öğe; bağlantı: /es/#product — "#" YAZMAYIN; telefonda ve klavyeyle alt menü açılmalı)
    └ Toallas húmedas enrolladas   →   /es/toallas-humedas-rollo/
    └ Toallas húmedas plegadas   →   /es/toallas-humedas-plegadas/
    └ Toallitas húmedas con logotipo   →   /es/toallitas-humedas-personalizadas/
@@ -59,7 +60,7 @@ Blog   →   /es/blog/
 Pedir presupuesto   →   /es/#hl-atolye-uygulama   (menünün en sağında; The7 → Theme Options → Header → "Button" alanına da yazılabilir)
 
 == RU · Русский ==
-Продукция   (üst öğe; bağlantı: /ru/#urunler ya da "#" — tıklanınca alt menü açılır)
+Продукция   (üst öğe; bağlantı: /ru/#urunler — "#" YAZMAYIN; telefonda ve klavyeyle alt menü açılmalı)
    └ Свёрнутые влажные полотенца   →   /ru/rulonnye-vlazhnye-polotenca/
    └ Сложенные влажные полотенца   →   /ru/slozhennye-vlazhnye-polotenca/
    └ Влажные салфетки с логотипом   →   /ru/vlazhnye-salfetki-s-logotipom/
@@ -70,7 +71,7 @@ Pedir presupuesto   →   /es/#hl-atolye-uygulama   (menünün en sağında; The
 Узнать цену   →   /ru/#hl-atolye-uygulama   (menünün en sağında; The7 → Theme Options → Header → "Button" alanına da yazılabilir)
 
 == RO · Română ==
-Produse   (üst öğe; bağlantı: /ro/#urunler ya da "#" — tıklanınca alt menü açılır)
+Produse   (üst öğe; bağlantı: /ro/#urunler — "#" YAZMAYIN; telefonda ve klavyeyle alt menü açılmalı)
    └ Șervețele umede rulate   →   /ro/servetele-umede-rulou/
    └ Șervețele umede pliate   →   /ro/servetele-umede-pliate/
    └ Șervețele umede cu logo   →   /ro/servetele-umede-personalizate/
@@ -81,7 +82,7 @@ Blog   →   /ro/blog/
 Cereți ofertă   →   /ro/#hl-atolye-uygulama   (menünün en sağında; The7 → Theme Options → Header → "Button" alanına da yazılabilir)
 
 == AR · العربية ==
-المنتجات   (üst öğe; bağlantı: /ar/#urunler ya da "#" — tıklanınca alt menü açılır)
+المنتجات   (üst öğe; bağlantı: /ar/#product — "#" YAZMAYIN; telefonda ve klavyeyle alt menü açılmalı)
    └ مناشف مبللة ملفوفة   →   /ar/roll-wet-towels/
    └ مناشف مبللة مطوية   →   /ar/folded-wet-towels/
    └ مناديل مبللة بشعاركم   →   /ar/custom-wet-wipes/
@@ -92,7 +93,7 @@ Cereți ofertă   →   /ro/#hl-atolye-uygulama   (menünün en sağında; The7 
 اطلبوا عرض سعر   →   /ar/#hl-atolye-uygulama   (menünün en sağında; The7 → Theme Options → Header → "Button" alanına da yazılabilir)
 
 == EL · Ελληνικά ==
-Προϊόντα   (üst öğe; bağlantı: /el/#urunler ya da "#" — tıklanınca alt menü açılır)
+Προϊόντα   (üst öğe; bağlantı: /el/#product — "#" YAZMAYIN; telefonda ve klavyeyle alt menü açılmalı)
    └ Τυλιγμένες υγρές πετσέτες   →   /el/ygres-petsetes-rolo/
    └ Διπλωμένες υγρές πετσέτες   →   /el/diplomenes-ygres-petsetes/
    └ Υγρά μαντηλάκια με λογότυπο   →   /el/ygra-mantilakia-me-logotypo/
@@ -103,7 +104,7 @@ Blog   →   /el/blog/
 Ζητήστε προσφορά   →   /el/#hl-atolye-uygulama   (menünün en sağında; The7 → Theme Options → Header → "Button" alanına da yazılabilir)
 
 == BG · Български ==
-Продукти   (üst öğe; bağlantı: /bg/#urunler ya da "#" — tıklanınca alt menü açılır)
+Продукти   (üst öğe; bağlantı: /bg/#product — "#" YAZMAYIN; telefonda ve klavyeyle alt menü açılmalı)
    └ Навити мокри кърпи   →   /bg/naviti-mokri-karpi/
    └ Сгънати мокри кърпи   →   /bg/sganati-mokri-karpi/
    └ Мокри кърпички с лого   →   /bg/mokri-karpichki-s-logo/
@@ -114,7 +115,7 @@ Blog   →   /el/blog/
 Поискайте оферта   →   /bg/#hl-atolye-uygulama   (menünün en sağında; The7 → Theme Options → Header → "Button" alanına da yazılabilir)
 
 == IT · Italiano ==
-Prodotti   (üst öğe; bağlantı: /it/#urunler ya da "#" — tıklanınca alt menü açılır)
+Prodotti   (üst öğe; bağlantı: /it/#product — "#" YAZMAYIN; telefonda ve klavyeyle alt menü açılmalı)
    └ Salviette arrotolate   →   /it/salviette-rinfrescanti-in-rotolo/
    └ Salviette piegate   →   /it/salviette-rinfrescanti-piegate/
    └ Salviettine personalizzate   →   /it/salviettine-umidificate-personalizzate/

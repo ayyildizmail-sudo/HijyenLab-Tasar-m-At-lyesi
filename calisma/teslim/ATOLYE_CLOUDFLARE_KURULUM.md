@@ -9,8 +9,16 @@ Uygulama hiçbir yapay zekâ servisini çağırmaz. Görseller müşterinin tara
 1. Cloudflare hesabı açın ya da mevcut hesabı kullanın. Ücretsiz plan yeterlidir.
 2. `hijyenlab.com` alanını Cloudflare'e ekleyin (Websites → Add a site).
    - Alan adının DNS'i başka yerdeyse Cloudflare iki ad sunucusu verir. Bunları alan adı firmasında tanımlayın.
-   - Önce mevcut tüm DNS kayıtlarının (web sitesi, e-posta/MX, SPF, DKIM) Cloudflare'e doğru aktarıldığını kontrol edin.
+   - Geçişten önce cPanel → DNS bölgesindeki bütün kayıtların ekran görüntüsünü alın ve dışarıdan `info@hijyenlab.com` adresine bir deneme e-postası atın.
+   - Mevcut tüm DNS kayıtlarının (web sitesi, e-posta/MX, SPF, DKIM) Cloudflare'e doğru aktarıldığını tek tek karşılaştırın.
    - WordPress sitesinin kayıtlarını değiştirmeyin.
+   - **Gri bulut (DNS only):** `hijyenlab.com`, `www`, `mail`, `ftp`, `cpanel`, `webmail`, `autodiscover`, MX ve bütün e-posta kayıtları proxy KAPALI kalır. Yalnız atölye Cloudflare üzerinden çalışır.
+     - Sebep: proxy açılırsa e-posta durabilir. Ayrıca sitenin form kodu ziyaretçi IP'sini Cloudflare'in `CF-Connecting-IP` başlığından okumuyor; proxy açılırsa herkes aynı IP gibi görünür ve form sınırı yanlış kişilere takılır. Bu kod güncellenene kadar WordPress kayıtları gri bulut kalır.
+   - SSL/TLS modu: **Full (strict)** ("Flexible" sonsuz yönlendirme döngüsü yapar).
+   - Scrape Shield → **Email Address Obfuscation: kapalı**. Speed → **Rocket Loader: kapalı**.
+   - Önerilir: DMARC kaydı `_dmarc` TXT `v=DMARC1; p=none`.
+   - Ad sunucusu değiştikten sonra dışarıdan `info@hijyenlab.com` adresine yeniden deneme e-postası atın; gelmeli.
+   - Bu geçiş geri alınmaz (ad sunucusunu geri çevirmek yine 1–2 gün sürer). Siteden en az 2 gün önce başlayın.
 3. Atölye için alt alan önerisi: `atolye.hijyenlab.com`. Kaydı elle açmayın; 5. adımda otomatik oluşur.
 
 ## 2. Veritabanı (D1)
@@ -73,8 +81,13 @@ Settings → Environments → `production` ortamını oluşturun. "Required revi
 
 ## 6. Yayın
 
+Önce atölye ekibine teyit ettirin:
+
+- Yayın dalı `yayin/hazirlik`, son sürüm `75eda0d2` ya da daha yeni; bu daldaki son test çalıştırması yeşil.
+- "Cloudflare yayını" iş akışı (`deploy.yml`) deponun **varsayılan dalında** da var. GitHub, elle başlatılan iş akışlarını yalnız varsayılan daldan gösterir; yoksa Actions listesinde düğme görünmez.
+
 1. Actions → **Cloudflare yayını** → Run workflow yolunu izleyin.
-2. Dal olarak onaylanmış yayın dalını seçin.
+2. Dal olarak `yayin/hazirlik` dalını seçin.
 3. Onay kutusuna `YAYINLA` yazın.
 
 İş akışı şunları yapar:
@@ -93,13 +106,21 @@ Gönderimle kendiliğinden yayın olmaz.
 - `https://atolye.hijyenlab.com/admin` adresi giriş yapmadan Cloudflare Access ekranına yönleniyor mu?
 - Doğru e-postayla kod girildiğinde panel açılıyor mu? Başka bir e-postaya kod gönderilmemeli.
 - Panel güvenlik betiği: `node scripts/admin-spoof-check.mjs https://atolye.hijyenlab.com`. Sahte kimlik başlıklarıyla panel ve yönetici API'lerinin kapalı kaldığını denetler.
+- Ölçüm olayları yalnız `https://atolye.hijyenlab.com` kaynağından kabul edilir; geçici bir workers.dev adresiyle GA4'e olay düşmez.
+- İsteğe bağlı: atölye sayfalarının aramada ayrıca çıkmaması istenirse yanıt başlığına `X-Robots-Tag: noindex` eklenebilir (atölye ekibinin kararı).
 - WordPress sayfalarındaki iframe adresleri pakette hazırdır: Türkçe `https://atolye.hijyenlab.com/?lang=tr`, yabancı diller `https://atolye.hijyenlab.com/yd/?lang=<dil>`. Alan adı farklı olursa yalnız alan adını değiştirin; `/yd/` ve `?lang=` aynı kalır.
 
 ## Saklama süreleri
 
-KVKK metniyle uyumlu varsayılanlar:
+Varsayılanlar:
 
 - talep kayıtları 365 gün;
 - kullanım ölçümü kapalı (açılırsa 30 gün; en fazla 90).
 
-Değiştirmek için `HL_LEAD_RETENTION_DAYS` ve `HL_ANALYTICS_RETENTION_DAYS` değişkenlerini kullanın. KVKK metnindeki sürelerin üstüne çıkmayın.
+Değiştirmek için `HL_LEAD_RETENTION_DAYS` ve `HL_ANALYTICS_RETENTION_DAYS` değişkenlerini kullanın. Değiştirmeden önce şirkete sorun.
+
+## Yayın sonrası izleme
+
+- 5 dakikada bir kesintisiz çalışma denetimi: `https://atolye.hijyenlab.com/?lang=tr` ve `https://atolye.hijyenlab.com/yd/?lang=en` (WEBMASTER_TALIMATI 4.1).
+- Cloudflare → Workers → Metrikler: hata oranı.
+- D1 yedeği haftalık: atölye deposundaki `docs/YEDEK_VE_GOC.md`.

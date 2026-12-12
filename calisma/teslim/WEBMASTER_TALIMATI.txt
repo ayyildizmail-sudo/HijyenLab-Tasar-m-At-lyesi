@@ -1,105 +1,228 @@
 HijyenLab · Site yenileme · WEBMASTER TALİMATI
 ==============================================
-TOPLAM SÜRE: yaklaşık 1 saat (yarısı bekleme). Tek oturumda biter.
+SÜRE (gerçekçi):
+  - Atölye ve Cloudflare: 2–3 gün (çoğu DNS bekleme). Siteden ÖNCE başlar: aşağıdaki 0. bölüm.
+  - Sitenin kendisi: yaklaşık 1 iş günü (deneme sitesinde prova, kurulum, 11 dilin menüsü, GTM, testler).
+  Önerilen takvim: yayından 2 gün önce 0. bölüm · 1 gün önce 1. bölüm · yayın günü 2. bölüm · ertesi gün 3. bölüm.
 
-Paketin içinde size gereken TEK dosya: hijyenlab-kurulum.zip (bir WordPress eklentisi).
-Eklenti bütün işi kendisi yapar:
-  - 11 dilde (tr en de fr es ru ro ar el bg it) 6 ürün sayfası, blog sayfası ve 21 blog yazısı: 308 sayfa
+Size gereken dosyalar: hijyenlab-kurulum.zip (WordPress eklentisi, yaklaşık 21 MB) ve bu talimat.
+Yardımcı listeler (bu pakette): MENU_LISTESI.txt, YONLENDIRME_LISTESI.txt, YAYIN_GUNU_TEST_LISTESI.txt,
+ATOLYE_CLOUDFLARE_KURULUM.md. yedek-elle-kurulum/ yalnızca eklenti kullanılamazsa içindir; arsiv/ KULLANILMAZ
+(içindeki belgeler eskidir, GEÇERSİZ).
+
+Eklenti şunları kendisi yapar:
+  - 11 dilde (tr en de fr es ru ro ar el bg it) 6 ürün sayfası, blog sayfası ve 21 blog yazısı
   - 11 dilin ana sayfası (eskisi yedeklenir)
-  - Doğru adresler, Yoast başlık / açıklama / paylaşım görseli, WPML dil bağlantıları, görseller
-    (ana sayfa görselleri dahil: /wp-content/uploads/hijyenlab-site/)
+  - Doğru adresler, Yoast başlık / açıklama / paylaşım görseli, WPML dil bağlantıları, görseller ve yazı tipleri
+    (/wp-content/uploads/hijyenlab-site/, hijyenlab-yeni-sayfalar/, hijyenlab-blog/)
   - Çerez izni + Google Analytics (başlık kodu; WPCode gerekmez), yabancı ana sayfalardaki canonical hatası
   - Yeni diller (Yunanca, Bulgarca, İtalyanca) WPML'de etkinleşir
-  - Joinchat ve eski çerez eklentisi kapanır (sayfadaki onay kutularıyla; istemediğinizin işaretini kaldırın);
-    eski "KARGO ÜCRETSİZ" yazısı silinir; hreflang x-default İngilizce sayfaya bağlanır
-  - robots.txt, llms.txt, telefonda yakınlaştırma, tel: bağlantısı, Impressum bağlantısı, form → e-posta kodu
-  - Önbellek temizliği; en sonda her sayfayı tek tek açıp kontrol eder ve sonucu yazar
-yedek-elle-kurulum/ klasörü yalnızca eklenti kullanılamazsa içindir; arsiv/ kullanılmaz.
+  - Joinchat ve eski çerez eklentisi kapanır (onay kutularıyla); eski "KARGO ÜCRETSİZ" yazısı silinir;
+    hreflang x-default İngilizce sayfaya bağlanır
+  - robots.txt, llms.txt, telefonda yakınlaştırma, tel: bağlantısı, form → e-posta kodu
+  - Önbellek temizliği; en sonda her sayfayı açıp kontrol eder ve sonucu yazar
+
+YAYIN SORUMLUSU: yayın günü karar veren tek kişi belli olsun (geri dönüş kararı onundur, bkz. 5. bölüm).
+Yayın saati: düşük trafik saati (sabah erken). Kurulum 15–25 dk sürer; bu sırada bazı diller yeni, bazıları eski
+görünür.
 
 
-0. ÖNERİ: ÖNCE DENEME SİTESİNDE (staging)
-   Barındırma panelinde "Staging" varsa ya da "WP Staging" eklentisiyle sitenin kopyasını açın, 2–3. adımları
-   önce orada yapın ve sonucu gözle kontrol edin. Sorun yoksa canlıda tekrarlayın.
+0. YAYINDAN 2 GÜN ÖNCE · CLOUDFLARE VE TASARIM ATÖLYESİ (ŞART)
+--------------------------------------------------------------
+Türkçe ana sayfadaki atölye kutusu https://atolye.hijyenlab.com/?lang=tr adresini açar (fiyatlı Türkçe atölye).
+10 yabancı dil https://atolye.hijyenlab.com/yd/?lang=<dil> adresini açar (fiyatsız; Türkiye fiyatı içermez).
+Paketteki sayfalarda bu adresler hazırdır; değiştirmeyin. Bu adresler açılmadan 2. bölümdeki "Hepsini kur"
+düğmesine BASMAYIN: düğme kurulumu yapar ve siteyi aynı anda yayına alır, arada gizli bir adım yoktur.
 
-1. YEDEK (≈ 20 dk)
-   Sitenin ve veritabanının tam yedeğini alın (UpdraftPlus ya da barındırma paneli).
+  0.1 Önce bize sorun: atölye kodu yayın dalında (yayin/hazirlik, son sürüm 75eda0d2 ya da daha yeni) ve
+      "Cloudflare yayını" iş akışı deponun VARSAYILAN dalında görünüyor mu? (GitHub, elle başlatılan iş
+      akışını yalnız varsayılan daldan gösterir. Görünmüyorsa atölye ekibi düzeltir.)
+  0.2 Cloudflare'e geçmeden önce: cPanel → DNS bölgesindeki BÜTÜN kayıtların ekran görüntüsünü alın.
+      Dışarıdan info@hijyenlab.com'a bir deneme e-postası atın, geldiğini görün.
+  0.3 hijyenlab.com alanını Cloudflare'e alın (adım adım: ATOLYE_CLOUDFLARE_KURULUM.md). Kayıtları cPanel'dekiyle
+      tek tek karşılaştırın. Şu kayıtlar "DNS only" (GRİ BULUT) olmalı, turuncu DEĞİL:
+        hijyenlab.com, www, mail, ftp, cpanel, webmail, autodiscover, MX ve bütün e-posta kayıtları (SPF, DKIM).
+      Yalnız atölye Cloudflare'de çalışır. Sebep: proxy açılırsa e-posta durabilir, form koruması herkesi aynı IP
+      sanar (form kodu Cloudflare'in gerçek ziyaretçi IP başlığını okumuyor). Bu kod güncellenene kadar WordPress
+      kayıtları gri bulut kalır.
+  0.4 Cloudflare ayarları: SSL/TLS → "Full (strict)". Scrape Shield → "Email Address Obfuscation" KAPALI.
+      Speed → "Rocket Loader" KAPALI.
+  0.5 İsteğe bağlı ama önerilir: DMARC kaydı ekleyin: _dmarc TXT "v=DMARC1; p=none".
+  0.6 Ad sunucusu değişince tekrar dışarıdan info@hijyenlab.com'a deneme e-postası atın → gelmeli.
+      Formdan giden e-postalar için WP Mail SMTP bağlı olmalı (Ayarlar → WP Mail SMTP → test e-postası).
+  0.7 D1, API anahtarı, panel girişi (Cloudflare Access), GitHub ayarları, "Cloudflare yayını" (dal: yayin/hazirlik).
+      atolye alt adresinin DNS kaydını elle açmayın; yayın sırasında oluşur.
+  0.8 Kabul: https://atolye.hijyenlab.com/?lang=tr ve https://atolye.hijyenlab.com/yd/?lang=en açılıyor;
+      /admin giriş istemeden açılmıyor; node scripts/admin-spoof-check.mjs https://atolye.hijyenlab.com → GEÇTİ.
+  Not: Atölye yalnız www.hijyenlab.com ve hijyenlab.com içinde açılır; deneme sitesinde kutu boş görünür, bu
+  normaldir (deneme adresini bize yazarsanız geçici izin eklenir). Önbellek/güvenlik eklentileri iframe'i
+  engellememeli. Cloudflare'e geçiş geri alınmaz (ad sunucusunu geri çevirmek yine 1–2 gün); kalıcı sayın.
 
-2. EKLENTİYİ YÜKLEYİN (≈ 5 dk)
-   Eklentiler → Yeni ekle → Eklenti yükle → hijyenlab-kurulum.zip → Şimdi kur → Etkinleştir.
-   Dosya 15 MB'tır. "Dosya çok büyük" hatası çıkarsa: zip'i bilgisayarda açın, hijyenlab-kurulum klasörünü FTP ile
-   /wp-content/plugins/ içine yükleyin, sonra Eklentiler sayfasında "Etkinleştir".
 
-3. DÜĞMEYE BASIN (≈ 15–25 dk, bekleme)
-   Araçlar → HijyenLab Kurulum.
-   a) "Ön kontrol" listesinde ❌ varsa önce onu düzeltin. Her satır ne yapılacağını söyler
-      (ör. Ayarlar → Kalıcı bağlantılar → "Yazı adı").
-   b) Düğmenin üstündeki kutulara bakın: işaretli eklentiler (çerez eklentisi, Joinchat) kapatılır.
-      Çerez eklentisi YouTube / Facebook pikseli gibi başka kodları da yönetiyorsa işaretini kaldırın.
-      Sonra "Hepsini kur" düğmesine basın. Sekmeyi kapatmayın; bitince "Bitti" özeti çıkar.
-      Yarıda kesilirse yeniden basın: yarım kalan sayfalar taslak olarak bekler ve tamamlanır.
-   c) ⚠️ ya da ❌ satırı varsa yazanı yapın, sonra tablodaki o dilin düğmesine yeniden basın.
-      Bir düğmeye ikinci kez basmak hiçbir şeyi çoğaltmaz, yalnızca günceller. Elle düzenlediğiniz sayfalara
-      dokunmaz ("elle değiştirilmiş, dokunulmadı" yazar).
-   Sorun çıkarsa: aynı sayfanın altındaki "Her şeyi geri al". Kurulan sayfalar çöp kutusuna gider, ana sayfalar,
-   kapatılan eklentiler, WPCode kodu, site sloganı, Yoast ayarları, canonical değerleri, WPML dilleri ve hreflang
-   ayarı, robots.txt ve llms.txt kurulumdan önceki hâline döner. Bunun dışındaki her şey için: 1. adımdaki yedek.
+1. YAYINDAN 1 GÜN ÖNCE · HAZIRLIK (canlı sitede, yaklaşık 3 saat)
+-----------------------------------------------------------------
+  1.1 Not alın (geri dönüş için): her dilin menüsünün ekran görüntüsü; GTM'deki yayında olan sürüm numarası;
+      The7 logo ayarı.
+  1.2 Yönlendirmeler: YONLENDIRME_LISTESI.txt'teki adımlar. Search Console ve GA4'ten eski adresleri dışa aktarın,
+      "Redirection" eklentisiyle 301 kurun. 404 eklentisini henüz KAPATMAYIN (yayın günü, 2.4).
+      Sayfalar → "test-anasayfa" → Taslağa alın.
+  1.3 Yapay zekâ bağlantıları kapalı olsun (site hiçbir yapay zekâ servisine bağlı çalışmaz):
+      - Eklentiler: "MCP Adapter" (adres /wp-json/mcp/mcp-adapter-default-server) ve "Elementor MCP Composer"
+        → Devre dışı bırak.
+      - Elementor → Ayarlar → AI özelliği → Kapalı.
+  1.4 WP Fastest Cache: "Combine JS" ve "Render Blocking JS" KAPALI (ilk hafta yalnız HTML önbelleği ve
+      sıkıştırma açık). Reklam parametreleri: ?gclid=deneme ve ?utm_source=deneme ile açılan sayfa normal açılmalı;
+      önbellek bunlar için ayrı kopya tutuyorsa ya da eski sayfa gösteriyorsa bize yazın.
+  1.5 WPML → Ayarlar → Çeviri modu: "Yalnız seçtiklerimi çevir" (otomatik çeviri KAPALI). Açık kalırsa WPML
+      kurulumdan sonra kendi çevirilerini başlatır, sayfalar çakışır.
+  1.6 Elementor → Ayarlar → Gelişmiş → Google Fonts → Kapalı (yazı tipleri sitenin kendisinden gelir).
+  1.7 The7 alt bilgi: "© 2022" yılını güncelleyin. WPML → Dize çevirisi: alt bilgi ve üst menü metinleri için
+      el, bg, it dillerini doldurun (yoksa Yunanca sayfada Türkçe alt bilgi çıkar).
+  1.8 Google Etiket Yöneticisi (GTM-N2ZGRNSZ) — HAZIRLAYIN AMA YAYIMLAMAYIN (yayın günü, 2.6):
+      a) GA4 (G-YTYTTW115Q) tek yerden yüklenmeli. Yeni başlık kodu GA4'ü çerez iznine göre kendisi yükler.
+         Bu yüzden: sayfa başlığına elle eklenmiş eski gtag bloğunu (The7 özel başlık kodu ya da başlık eklentisi)
+         yayın günü kaldırın; aynı yerdeki google-site-verification satırını SİLMEYİN (Search Console doğrulaması).
+         GTM'deki GA4 "Google etiketi"ni (G-YTYTTW115Q) duraklatın.
+      b) Google Ads dönüşümleri (AW-16857503124) eski siteye bağlı (Joinchat, callto, WPForms). Yeni tetikleyiciler
+         (tür: Özel etkinlik):
+           WhatsApp dönüşümü  → etkinlik adı hl_whatsapp|hl_numune|hl_yazili_teklif ("Normal ifade" işaretli)
+           Form dönüşümü      → hl_form
+           Telefon dönüşümü   → hl_telefon
+         Google Ads'te yeni bir dönüşüm açın: "Atölye talebi" → GTM tetikleyicisi hl_atolye_talep.
+      c) GTM'deki eski GA4 etkinlik etiketleri ("Telefon Buton Tıklama", "Telefon Tıklama Form", "WhatsApp Button"
+         vb.) yeni hl_* olaylarıyla aynı şeyi sayar: duraklatın.
+  1.9 GA4 → Yönetici:
+      - Özel tanımlar → Özel boyut oluştur (kapsam: Etkinlik): bolum, dil, metin, urun, adim, yontem, icerik, hedef.
+      - Veri saklama → 14 ay.
+      - Veri akışı → Etiketleme ayarları → İç trafiği tanımla: ofis IP'si; Veri filtreleri → "İç trafik" etkin.
+      - Not: yeni kod GA4'ü ancak ziyaretçi çereze izin verince yükler. Yayından sonra oturum sayısı belirgin
+        düşer; bu hata değildir. Yayın gününe GA4'te bir not ekleyin.
+  1.10 DENEME SİTESİNDE PROVA (ŞART): Barındırma panelindeki "Staging" ya da "WP Staging" ile kopyada 2.1–2.5
+      adımlarını yapın:
+      - Deneme sitesinde GA4 ölçümü olmasın (deneme trafiği gerçek veriye karışmasın): GA4 yalnız çerez izni
+        verilince yüklenir, bu yüzden deneme sitesinde çerez şeridinde her zaman "Reddet" deyin. Kopyada GTM
+        varsa onu da kapatın (ya da GTM'de deneme adresi için tetikleyici istisnası koyun).
+      - The7 görünümünü karşılaştırın: canlı ve deneme ana sayfası, bir ürün sayfası, bir blog yazısı (telefon ve
+        bilgisayar). Sayfa başlığı iki kez çıkmamalı, yükleme ekranı ve tema "yukarı çık" düğmesi görünmemeli.
+      - "Ürünler" menüsünü klavyeyle (Tab ve Enter) ve telefonda deneyin: alt menü açılmalı, 6 sayfa tıklanmalı.
+      - Yedekten geri yüklemeyi bir kez deneyin.
+      Atölye kutusu deneme sitesinde boş görünür; bu normaldir.
 
-4. ELLE YAPILACAK 6 KÜÇÜK İŞ (≈ 30 dk)
-   4.0 404 yönlendirmesi: canlı sitede olmayan her adres ana sayfaya 301 ile gidiyor (Google'da "soft 404").
-       Bunu yapan "All 404 Redirect to Homepage" eklentisi: Eklentiler → All 404 Redirect to Homepage →
-       Devre dışı bırak. (Kontrol adımı da bunu ⚠️ ile bildirir; eklenti kendisi kapatmaz.)
-       Deneme: hijyenlab.com/olmayan-bir-adres-xyz/ → hata sayfası gelmeli, ana sayfaya gitmemeli.
-   4.1 Logo: The7 → Theme Options → Header → Logo (Retina dahil) ve Görünüm → Özelleştir → Site simgesi.
-       Dosya sunucuda hazır: /wp-content/uploads/hijyenlab-site/hijyenlab-logo-kobalt.svg (yedek: .png).
-       Alt bilgideki beyaz logo aynı kalır.
-   4.2 Göz kontrolü: gizli pencerede hijyenlab.com, hijyenlab.com/en/ ve hijyenlab.com/blog/ açın. Altta çerez
-       şeridi çıkmalı, "Kabul et" deyince kaybolmalı. Aynısını telefonda da yapın.
-   4.3 Search Console → Site haritaları → sitemap_index.xml → Gönder.
-   4.4 GA4 → Yönetici → Etkinlikler: hl_form, hl_numune, hl_whatsapp, hl_telefon, hl_eposta, hl_atolye,
-       hl_yazili_teklif ve hl_atolye_talep → "Önemli etkinlik" olarak işaretleyin
-       (etkinlikler ilk tıklamadan sonra listede görünür; ertesi gün de yapılabilir).
-       hl_atolye_talep, atölyeden gelen gerçek taleptir. Atölye içindeki diğer adımlar (hl_atolye_logo,
-       hl_atolye_urun, hl_atolye_teklif, hl_atolye_paylas) kendiliğinden gelir; işaretlemeyin.
-   4.5 Menü (11 dil, ≈ 15 dk): Görünüm → Menüler → üst menüde (WPML'de her dil ayrı menü):
-       "Ürünler" üst öğesinin altına 6 ürün sayfası (rulo, katlı, ıslak mendil, oshibori, ısıtıcı,
-       sıcak/soğuk servis), ayrı bir "Blog" öğesi ve en sağda "Fiyat alın" öğesi ekleyin. Her dilin adları
-       ve adresleri MENU_LISTESI.txt dosyasında (bu pakette). Menüdeki diğer öğeler aynen kalır.
-       Deneme: hijyenlab.com ve hijyenlab.com/en/ → Ürünler'in altında 6 sayfa açılmalı.
-       Türkçe menüde "Sertifikalar" öğesinin adını "Belgeler" yapın (adres aynı kalır: /#sertifikalar).
-       Diğer dillerdeki menü adları değişmez.
 
-Bitti. Sorunda: Araçlar → HijyenLab Kurulum → "Sonuç" kutusunun ekran görüntüsünü bize gönderin.
+2. YAYIN GÜNÜ (yaklaşık 4–5 saat, düşük trafik saatinde başlayın)
+-----------------------------------------------------------------
+  2.1 YEDEK (≈ 20 dk): sitenin ve veritabanının tam yedeği (UpdraftPlus ya da barındırma paneli).
+
+  2.2 EKLENTİYİ YÜKLEYİN (≈ 5 dk)
+      Eklentiler → Yeni ekle → Eklenti yükle → hijyenlab-kurulum.zip → Şimdi kur → Etkinleştir.
+      Dosya yaklaşık 21 MB'tır. "Dosya çok büyük" hatası çıkarsa: zip'i bilgisayarda açın, hijyenlab-kurulum
+      klasörünü FTP ile /wp-content/plugins/ içine yükleyin, sonra Eklentiler sayfasında "Etkinleştir".
+
+  2.3 DÜĞMEYE BASIN (≈ 15–25 dk, bekleme)
+      Araçlar → HijyenLab Kurulum.
+      a) "Ön kontrol" listesinde ❌ VE ⚠️ satırlarının hepsini önce düzeltin (ör. "JS birleştir" ⚠️ ise 1.4).
+         Her satır ne yapılacağını söyler.
+      b) Düğmenin üstündeki kutulara bakın: işaretli eklentiler (çerez eklentisi, Joinchat) kapatılır.
+         Çerez eklentisi YouTube / Facebook pikseli gibi başka kodları da yönetiyorsa işaretini kaldırın.
+         Sonra "Hepsini kur". Sekmeyi kapatmayın; bitince "Bitti" özeti çıkar.
+         Yarıda kesilirse yeniden basın: yarım kalan sayfalar taslak olarak bekler ve tamamlanır.
+      c) Sonuçta ⚠️ ya da ❌ varsa yazanı yapın, sonra o dilin düğmesine yeniden basın. İkinci kez basmak hiçbir
+         şeyi çoğaltmaz, yalnız günceller; elle düzenlediğiniz sayfalara dokunmaz.
+
+  2.4 404 EKLENTİSİ (yönlendirmeler 1.2'de kurulduysa): Eklentiler → "All 404 Redirect to Homepage" →
+      Devre dışı bırak. Deneme: hijyenlab.com/olmayan-bir-adres-xyz/ → hata sayfası (ana sayfaya gitmemeli).
+      /el/ adresini açın: görsele (el.png) gidiyorsa Yoast → Ayarlar → Gelişmiş → Ortam sayfaları →
+      "Ortam sayfalarını etkinleştir" KAPALI olsun ya da Ortam Kütüphanesi'nde el.png'nin kısa adını (slug)
+      değiştirin (ör. el-ikon). Sonra /el/ Yunanca ana sayfayı açmalı.
+
+  2.5 LOGO VE MENÜ
+      - Logo: The7 → Theme Options → Header → Logo (Retina dahil) ve Görünüm → Özelleştir → Site simgesi.
+        Dosya sunucuda hazır: /wp-content/uploads/hijyenlab-site/hijyenlab-logo-kobalt.svg (yedek: .png).
+        Alt bilgideki beyaz logo aynı kalır.
+      - Menü (11 dil, ≈ 1,5–2 saat): Görünüm → Menüler (WPML'de her dil ayrı). "Ürünler" üst öğesi, altında 6 ürün
+        sayfası, ayrı "Blog" öğesi, en sağda "Fiyat alın". Adlar ve adresler: MENU_LISTESI.txt.
+        "Ürünler" üst öğesinin bağlantısı "#" OLMASIN; listede yazan çapa adresi olsun (ör. /#urunler, /en/#product).
+        Türkçe menüde "Sertifikalar" → "Belgeler" (adres aynı: /#sertifikalar).
+
+  2.6 GTM: 1.8'de hazırlanan değişiklikleri Önizleme ile deneyin (WhatsApp, form, telefon, atölye talebi
+      tıklamalarında Ads dönüşümleri tetiklenmeli), sonra Gönder → Yayınla. Eski gtag bloğunu şimdi kaldırın
+      (google-site-verification satırı kalsın). GA4 → DebugView'da hl_* olayları doğru "dil" değeriyle görünmeli.
+
+  2.7 ÖNBELLEK: WP Fastest Cache → "Tüm önbelleği sil" ve "Mobil önbelleği sil". Cloudflare'de bir şey
+      temizlemeye gerek yok (WordPress gri bulutta).
+
+  2.8 TEST: YAYIN_GUNU_TEST_LISTESI.txt (11 dil, telefon ve bilgisayar). Form denemesinde formu en az 3 saniye
+      sonra gönderin (daha hızlı gönderim sessizce "tamam" der ama e-posta gitmez; bu koruma, hata değil).
+
+  2.9 SEARCH CONSOLE
+      - Ayarlar → Okuma: "Arama motorlarının bu siteyi dizine eklemesini engelle" kutusu BOŞ.
+      - Mümkünse "Alan adı" mülkü ekleyin (www, kök ve atolye alt adresini birlikte kapsar).
+      - Site haritaları → sitemap_index.xml → Gönder.
+      - URL denetimi → "Dizine eklenmesini iste": 11 ana sayfa ve birkaç ürün sayfası.
+      - Bing Web Yöneticisi Araçları'na Search Console'dan içe aktarın.
+
+Sorunda: Araçlar → HijyenLab Kurulum → "Sonuç" kutusunun ekran görüntüsünü bize gönderin.
+
+
+3. YAYINDAN 1 GÜN SONRA
+-----------------------
+  3.1 GA4 → Yönetici → Etkinlikler: hl_form, hl_numune, hl_whatsapp, hl_telefon, hl_eposta, hl_atolye,
+      hl_yazili_teklif ve hl_atolye_talep → "Önemli etkinlik" (olaylar ilk tıklamadan sonra listede görünür).
+      hl_atolye_talep atölyeden gelen gerçek taleptir. hl_atolye_logo, hl_atolye_urun, hl_atolye_teklif,
+      hl_atolye_paylas kendiliğinden gelir; işaretlemeyin.
+  3.2 Google Ads → Dönüşümler: "kayıt yok" ya da "etkin değil" uyarısı olmamalı.
+  3.3 Paylaşım önizlemelerini yenileyin: Facebook Paylaşım Hata Ayıklayıcı (developers.facebook.com/tools/debug)
+      ve LinkedIn Post Inspector (linkedin.com/post-inspector): 11 ana sayfa → "Yeniden kazı / Inspect".
+
+
+4. İZLEME
+---------
+  4.1 Kesintisiz çalışma izleyicisi (UptimeRobot ya da Better Stack, ücretsiz), 5 dakikada bir, uyarı e-posta ve
+      telefona:
+        https://www.hijyenlab.com/            (sayfada "hl-atolye-uygulama" metni aransın)
+        https://www.hijyenlab.com/en/
+        https://www.hijyenlab.com/ar/
+        https://atolye.hijyenlab.com/?lang=tr
+        https://atolye.hijyenlab.com/yd/?lang=en
+        https://www.hijyenlab.com/wp-json/hijyenlab/v1   (form ucunun çalıştığını gösterir)
+      SSL ve alan adı bitiş tarihi uyarılarını da açın.
+  4.2 İlk 2 saat: GA4 Gerçek zamanlı'da hl_* olayları; info@ adresine form e-postası; atölye panelinde deneme talebi.
+  4.3 İlk hafta her gün: GA4'te hl_form, hl_whatsapp, hl_atolye_talep sayıları; Ads dönüşümleri.
+  4.4 Her hafta: Search Console → Sayfalar (404, "yönlendirmeli sayfa", "Google başka bir standart seçti").
+      28 gün sonra: "Core Web Vitals" raporu.
+  4.5 Atölye: Cloudflare → Workers → Metrikler (hata oranı); D1 yedeği haftalık (atölye deposu docs/YEDEK_VE_GOC.md).
+  4.6 Search Console'da ürün sayfaları için "geçersiz öğe" (Ürün; "offers" eksik) görünebilir. Fiyat sitede
+      yazılmadığı için BEKLENEN bir durumdur; düzeltmeye çalışmayın.
+
+
+5. GERİ DÖNÜŞ
+-------------
+  5.1 KARAR KURALI (yayın sorumlusu, 15 dakika içinde). Şunlardan biri varsa geri dönülür:
+      - Türkçe ya da İngilizce ana sayfa açılmıyor veya düzeni bozuk;
+      - form ya da WhatsApp çalışmıyor;
+      - 3 ya da daha fazla dilde atölye kutusu boş;
+      - e-posta gelmiyor.
+      Tek dilde küçük bir sorun geri dönüş sebebi değildir; o dil düzeltilir.
+  5.2 1. SEVİYE (birkaç dakika): Araçlar → HijyenLab Kurulum → "Her şeyi geri al". Kurulan sayfalar çöp kutusuna
+      gider; ana sayfalar, kapatılan eklentiler, WPCode kodu, site sloganı, Yoast ayarları, canonical değerleri,
+      WPML dilleri ve hreflang ayarı, robots.txt ve llms.txt eski hâline döner.
+      BU DÜĞMENİN GERİ ALMADIKLARI (elle yapın):
+        - 404 eklentisi: "All 404 Redirect to Homepage" eklentisini yeniden etkinleştirin.
+        - Menüler: eklenen öğeleri silin (1.1'deki ekran görüntülerine göre), yoksa çöpteki sayfalara bağlantı kalır.
+        - Logo: 1.1'deki eski logo ayarına dönün.
+        - GTM: Sürümler → 1.1'de not edilen sürüm → Yayınla. Eski gtag bloğunu geri koyun.
+        - Önbellek: WP Fastest Cache → Tüm önbelleği sil + Mobil önbelleği sil.
+        - Yönlendirmeler (Redirection) ve WPML/Elementor/önbellek ayar değişiklikleri kalabilir; zararsızdır.
+        - Cloudflare ve atölye geri alınmaz (kalıcı altyapı).
+  5.3 2. SEVİYE: 2.1'deki yedekten tam geri yükleme. Atölye talepleri ayrı veritabanında (Cloudflare D1) durur,
+      bundan etkilenmez.
 
 
 İSTEĞE BAĞLI (acelesi yok)
   - Slider Revolution: yeni ana sayfalar kullanmıyor. Başka sayfada kullanılmıyorsa devre dışı bırakın.
-  - Form e-postası: form şu an WhatsApp'ı dolu mesajla açar; e-posta kodu eklentide hazır. E-postaların spam'e
-    düşmemesi için "WP Mail SMTP" eklentisini info@hijyenlab.com hesabıyla bağlayın ve hijyenlab.com'a SPF/DKIM
-    kayıtlarını girin. Deneme: formdan gönderin → 1 dakika içinde e-posta gelmeli.
-  - Yazı tipleri: Blinker ve Commissioner (Rusça, Bulgarca, Yunanca) eklentiyle sitenin kendisinden yüklenir;
-    "OMGF" ya da Google Fonts gerekmez. Temanın/Elementor'un Google Fonts çağrısını kapatın (çift yükleme olmasın).
-  - 28 gün sonra: Search Console → "Sayfalar" ve "Core Web Vitals" raporları.
-  - Search Console'da ürün sayfaları için "fiyat (offers) eksik" uyarısı çıkabilir: fiyat sitede yazılmadığı için
-    normaldir, düzeltmeye çalışmayın.
+  - Yandex Web Yöneticisi'ne site haritası.
   - LinkedIn şirket sayfası ve Google İşletme Profili açılınca: adreslerini bize iletin; alt bilgiye, iletişim
-    bölümüne ("Haritada görün") ve başlık kodundaki şirket bilgisine (sameAs) ekleyelim.
+    bölümüne ve başlık kodundaki şirket bilgisine (sameAs) ekleyelim.
   - Eklenti kurulumdan sonra etkin kalmalı (başlık kodu ve küçük düzeltmeler ondan gelir). Silmeyin.
-
-
-EK A · TASARIM ATÖLYESİ: atolye.hijyenlab.com (YAYINDAN ÖNCE ŞART)
-  Türkçe ana sayfadaki atölye kutusu https://atolye.hijyenlab.com/?lang=tr adresini açar (fiyatlı Türkçe atölye).
-  10 yabancı dil sayfası https://atolye.hijyenlab.com/yd/?lang=<dil> adresini açar (fiyatsız yurt dışı atölyesi;
-  Türkiye fiyatlarını içermez). Paketteki sayfalarda bu adresler hazır yazılıdır; değiştirmeyin.
-  Bu adresler çalışmadan site yayına alınmamalı (kutu boş kalır).
-  - ÖNCE: kuruluma başlamadan önce atölye kodunun yayın dalına alındığını bize sorarak teyit edin.
-  - Atölye şirketin KENDİ Cloudflare hesabında çalışır (Workers + D1, ücretsiz plan yeterli).
-  - Adım adım kurulum: ATOLYE_CLOUDFLARE_KURULUM.md (bu pakette). Özetle: hijyenlab.com alanını Cloudflare'e
-    alın (mevcut web sitesi, MX/SPF/DKIM kayıtları AYNEN korunur), D1 veritabanı, API anahtarı, panel girişi
-    (Cloudflare Access), GitHub ayarları ve "Cloudflare yayını" iş akışı.
-  - atolye alt adresi için DNS kaydını elle açmayın; yayın sırasında Cloudflare kendisi oluşturur.
-  - Alan adının ad sunucusu değişikliği 48 saate kadar sürebilir: siteyi beklemeden hemen başlayın.
-  - Atölye yalnızca www.hijyenlab.com ve hijyenlab.com içinde açılır; deneme sitesinde (staging) kutu boş
-    görünür, bu normaldir. Deneme adresini bize yazarsanız geçici izin ekleriz.
-  - Önbellek/güvenlik eklentileri (WP Rocket, Wordfence vb.) iframe'i engellememeli.
 
 Sorunda: hangi adım ve hangi dil olduğunu ekran görüntüsüyle bize yazın.
