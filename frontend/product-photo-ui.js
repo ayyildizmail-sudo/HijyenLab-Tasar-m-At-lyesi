@@ -16,6 +16,11 @@ if(!root.HijyenLabPhotoBusy){let count=0;const bar=document.createElement('div')
  const st=document.createElement('style');st.textContent='body.photoBusy #referenceRecovery>h2,body.photoBusy #referenceRecovery>p{display:none!important}body.photoBusy #status{visibility:hidden}';document.head.append(st);
  root.HijyenLabPhotoBusy=Object.freeze({on(){count++;bar.hidden=false;document.body.classList.add('photoBusy');},off(){count=Math.max(0,count-1);if(!count){bar.hidden=true;document.body.classList.remove('photoBusy');}},active:()=>count>0});}
 const busy=root.HijyenLabPhotoBusy;
+// F13-1: gerçek adım bilgisi + adımlar arasında ana iş parçacığını bırakma (photo-progress.js yoksa yalnız eski şerit)
+const pause=()=>busy.yield?busy.yield():Promise.resolve();
+// süre bütçeli bırakma (sık döngüler için): son bırakmadan beri 80 ms'den az çalışıldıysa beklemez (null)
+let lastBreath=0;const breathe=()=>{if(!busy.yield||typeof performance==='undefined')return null;const now=performance.now();if(now-lastBreath<80)return null;return busy.yield().then(()=>{lastBreath=performance.now();});};
+const step=async(x,label)=>{busy.step?.('photo',x,busy.PHOTO_STEPS,label);await pause();};
 const currentFile=()=>typeof lastUploadedFile==='undefined'?null:lastUploadedFile;
 function syncFailure(){const gate=root.HijyenLabModelGate;if(!gate?.failureVisible())return;const c=currentFile();if(state.logo||state.photoLayout||!c||c!==gate.failureFor())gate.clearFailure();}
 function syncNote(){if(!noteFor)return;const c=currentFile();if((c&&c.name!==noteFor)||state.removed){note.hidden=true;note.textContent='';noteFor=null;}}
@@ -31,7 +36,7 @@ function orientationModel(){
  if(!modelPromise)modelPromise=(async()=>{
   const ort=await runtime();if(!ort)return null;
   const session=await ort.InferenceSession.create(new URL('models/ppocr-mobile-v2-cls.onnx',document.baseURI).href,{executionProviders:['wasm']});
-  return async tensors=>{const out=[];for(const t of tensors){const r=await session.run({[session.inputNames[0]]:new ort.Tensor('float32',t,[1,3,48,192])});out.push(r[session.outputNames[0]].data[0]);}return out;};
+  return async tensors=>{const out=[];for(const t of tensors){await pause();const r=await session.run({[session.inputNames[0]]:new ort.Tensor('float32',t,[1,3,48,192])});out.push(r[session.outputNames[0]].data[0]);}return out;};
  })().catch(error=>{lastError='orientation-model:'+String(error?.message||error);return null;});
  return modelPromise;
 }
@@ -50,7 +55,8 @@ function recognizer(){
   const [session,keysText]=await Promise.all([ort.InferenceSession.create(new URL('models/ppocr-v3-rec.onnx',document.baseURI).href,{executionProviders:['wasm']}),fetch(new URL('models/ppocr-v3-rec-keys.txt',document.baseURI).href).then(r=>{if(!r.ok)throw new Error('keys');return r.text();})]);
   const keys=['blank',...keysText.split('\n'),' '];
   const recognize=async(tensor,width)=>{const r=await session.run({[session.inputNames[0]]:new ort.Tensor('float32',tensor,[1,3,48,width])});const o=r[session.outputNames[0]];return {probs:o.data,T:o.dims[1],C:o.dims[2],keys};};
-  return {recognize,TR};
+  // her satır okunmadan önce tarayıcıya bir kare verilir (uzun tek donma yerine kısa parçalar)
+  return {recognize:async(tensor,width)=>{await pause();return recognize(tensor,width);},TR};
  })().catch(error=>{lastError='text-model:'+String(error?.message||error);return null;});
  return recPromise;
 }
@@ -65,7 +71,7 @@ function redrawFonts(){
 async function textRedrawKit(){
  const rk=await recognizer();if(!rk)return null;const TR=rk.TR;
  const createCanvas=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c;};
- return {recognize:rk.recognize,createCanvas,redrawText:{...TR,redraw:async opts=>{const loaded=await redrawFonts();if(!loaded.length)return {replaced:0,lines:[]};return TR.redraw({...opts,fonts:opts.fonts?opts.fonts.filter(f=>loaded.includes(f)):loaded});}}};
+ return {recognize:rk.recognize,createCanvas,redrawText:{...TR,redraw:async opts=>{const loaded=await redrawFonts();if(!loaded.length)return {replaced:0,lines:[]};return TR.redraw({...opts,pause:breathe,fonts:opts.fonts?opts.fonts.filter(f=>loaded.includes(f)):loaded});}}};
 }
 const MISREAD_MIN_SCORE=.2;
 // Kamera fotoğrafı yanlışlıkla hazır logo sayılıp sahnenin tamamı ambalaja konduysa (yalnız JPEG/HEIC fotoğraflar)
@@ -97,13 +103,16 @@ async function attempt(){
  const stillValid=()=>failed?placementFailed():photoTakenAsLogo(currentFile());
  tried.add(file);claimed.add(file);running=true;let placed=false,declined=false;busy.on();
  try{
-  const image=await decode(file),max=2048,s=Math.min(1,max/Math.max(image.width,image.height)),c=document.createElement('canvas');c.width=Math.round(image.width*s);c.height=Math.round(image.height*s);
+  await step(2,'Baskı yüzeyi aranıyor.');
+  const image=await decode(root.HijyenLabOriginalSource?.(file)||file),max=2048,s=Math.min(1,max/Math.max(image.width,image.height)),c=document.createElement('canvas');c.width=Math.round(image.width*s);c.height=Math.round(image.height*s);
   const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(image,0,0,c.width,c.height);if(typeof image.close==='function')image.close();
   const same=()=>{const x=currentFile();return !!x&&(x===file||(x.name===file.name&&x.size===file.size));};if(!same()||!stillValid())return;
   // Logo sanılan fotoğraf: içinde belirgin, dikdörtgen, görselden küçük bir baskılı yüzey yoksa dokunma (düz logo dosyaları)
   if(misread){const sf=root.ProductPhoto.findSurface(g.getImageData(0,0,c.width,c.height).data,c.width,c.height).best;if(!sf||sf.score<MISREAD_MIN_SCORE||sf.rectangularity<.8||sf.area>.75)return;}
-  const [classify,kit]=await Promise.all([orientationModel(),textRedrawKit()]);if(!same()||!stillValid())return;
-  const result=await root.ProductPhoto.extract(g.getImageData(0,0,c.width,c.height).data,c.width,c.height,{classify,...(kit||{})});lastResult=result;
+  await pause();const [classify,kit]=await Promise.all([orientationModel(),textRedrawKit()]);if(!same()||!stillValid())return;
+  await step(3,'Baskı düzleştiriliyor.');
+  const progress=async stage=>{if(stage==='clean')await step(4,'Yazılar okunuyor ve temizleniyor.');else await pause();};
+  const result=await root.ProductPhoto.extract(g.getImageData(0,0,c.width,c.height).data,c.width,c.height,{classify,...(kit||{}),progress});lastResult=result;
   if(!result.ok||!same()||!stillValid())return;
   let out=document.createElement('canvas');out.width=result.image.w;out.height=result.image.h;out.getContext('2d').putImageData(new ImageData(result.image.data,result.image.w,result.image.h),0,0);
   // Güven kademesi: emin → doğrudan; kararsız → müşteriye tek dokunuşla sor; emin değil → hiçbir şey koyma (mevcut davranış)
@@ -116,6 +125,7 @@ async function attempt(){
   if(!auto){const choice=await ask(out);if(!same()||!stillValid())return;if(!choice){declined=true;return;}out=choice;}
   const blob=await new Promise(resolve=>out.toBlob(resolve,'image/png'));if(!blob||!same())return;
   const generated=new File([blob],PREFIX+Date.now().toString(36)+'.png',{type:'image/png'});tried.add(generated);
+  await step(5,'Sonuç ambalaja yerleştiriliyor.');if(!same())return;
   root.HijyenLabProductPhoto={source:'local-product-photo-v1',palette:result.palette,surface:result.surface,quarterTurns:result.quarterTurns,orientationSource:result.orientationSource};
   await routeUploadedFile(generated,'logo');placed=true;
   const mine=()=>currentFile()?.name===generated.name;

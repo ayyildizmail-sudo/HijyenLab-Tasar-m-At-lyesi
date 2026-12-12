@@ -1734,5 +1734,16 @@
  "Fotoğraftaki kâğıt rengi beyaz ambalaj olarak alındı. İsterseniz rengini değiştirebilirsiniz.": "Die Papierfarbe im Foto wurde als weiße Verpackung übernommen. Sie können die Farbe bei Bedarf ändern.",
  "Görseldeki paketler temsilidir. Isıtıcı fiyatı ABD doları (USD) üzerindendir; TL karşılığı sipariş günü TCMB döviz satış kuruyla hesaplanır.": "Die Packungen im Bild sind beispielhaft. Der Preis des Wärmers gilt in US-Dollar (USD); der TL-Betrag wird zum Devisenverkaufskurs der türkischen Zentralbank am Bestelltag berechnet.",
  "Ön teklif (KDV hariç):": "Vorläufiges Angebot (ohne MwSt.):",
- "Ön teklif (KDV ve klişe hariç):": "Vorläufiges Angebot (ohne MwSt. und Druckplatte):"
+ "Ön teklif (KDV ve klişe hariç):": "Vorläufiges Angebot (ohne MwSt. und Druckplatte):",
+ "Görsel işleniyor… adım {#}/{#}": "Bild wird verarbeitet… Schritt {#}/{#}",
+ "Fotoğraf işleniyor… adım {#}/{#}": "Foto wird verarbeitet… Schritt {#}/{#}",
+ "Görsel hazırlanıyor.": "Bild wird vorbereitet.",
+ "Kenarlar ve zemin inceleniyor.": "Ränder und Hintergrund werden geprüft.",
+ "Logo ve zemin ayrılıyor.": "Logo und Hintergrund werden getrennt.",
+ "Baskı renkleri sayılıyor.": "Druckfarben werden gezählt.",
+ "Logo ve yazı aranıyor.": "Logo und Text werden gesucht.",
+ "Baskı yüzeyi aranıyor.": "Bedruckte Fläche wird gesucht.",
+ "Baskı düzleştiriliyor.": "Druck wird begradigt.",
+ "Yazılar okunuyor ve temizleniyor.": "Text wird gelesen und bereinigt.",
+ "Sonuç ambalaja yerleştiriliyor.": "Ergebnis wird auf die Verpackung gesetzt."
 }

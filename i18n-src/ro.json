@@ -1734,5 +1734,16 @@
  "Fotoğraftaki kâğıt rengi beyaz ambalaj olarak alındı. İsterseniz rengini değiştirebilirsiniz.": "Culoarea hârtiei din fotografie a fost considerată ambalaj alb. Puteți schimba culoarea dacă doriți.",
  "Görseldeki paketler temsilidir. Isıtıcı fiyatı ABD doları (USD) üzerindendir; TL karşılığı sipariş günü TCMB döviz satış kuruyla hesaplanır.": "Pachetele din imagine sunt ilustrative. Prețul încălzitorului este în dolari SUA (USD); suma în TL se calculează la cursul de vânzare al Băncii Centrale a Turciei din ziua comenzii.",
  "Ön teklif (KDV hariç):": "Ofertă preliminară (fără TVA):",
- "Ön teklif (KDV ve klişe hariç):": "Ofertă preliminară (fără TVA și clișeu):"
+ "Ön teklif (KDV ve klişe hariç):": "Ofertă preliminară (fără TVA și clișeu):",
+ "Görsel işleniyor… adım {#}/{#}": "Se procesează imaginea… pasul {#}/{#}",
+ "Fotoğraf işleniyor… adım {#}/{#}": "Se procesează fotografia… pasul {#}/{#}",
+ "Görsel hazırlanıyor.": "Se pregătește imaginea.",
+ "Kenarlar ve zemin inceleniyor.": "Se verifică marginile și fundalul.",
+ "Logo ve zemin ayrılıyor.": "Se separă logoul de fundal.",
+ "Baskı renkleri sayılıyor.": "Se numără culorile de tipar.",
+ "Logo ve yazı aranıyor.": "Se caută logoul și textul.",
+ "Baskı yüzeyi aranıyor.": "Se caută suprafața imprimată.",
+ "Baskı düzleştiriliyor.": "Se îndreaptă imprimarea.",
+ "Yazılar okunuyor ve temizleniyor.": "Se citește și se curăță textul.",
+ "Sonuç ambalaja yerleştiriliyor.": "Se plasează rezultatul pe ambalaj."
 }

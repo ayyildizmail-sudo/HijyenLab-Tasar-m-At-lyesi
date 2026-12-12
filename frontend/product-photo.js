@@ -687,16 +687,20 @@ function annotatedPrint(data,w,h){const N=w*h,red=new Uint8Array(N),lum=new Floa
  let out;if(VT2){try{const vr=VT2.render([{field:F,color:col}],cw,ch,W2,H2,{minArea:3,tol:.5});out={data:vr.data,w:W2,h:H2,svg:vr.svg,vector:true};}catch(e){}}
  if(!out){const d=new Uint8ClampedArray(cw*ch*4);for(let i=0;i<cw*ch;i++){d[i*4]=col[0];d[i*4+1]=col[1];d[i*4+2]=col[2];d[i*4+3]=F[i]>.5?255:0;}out={data:d,w:cw,h:ch};}
  return {ok:true,svg:out.svg||null,vector:!!out.vector,annotated:true,confidence:.5,glyphFraction:1,glyphFractionRaw:1,image:out,palette:['#'+col.map(v=>v.toString(16).padStart(2,'0')).join('')],surface:'#ffffff',quarterTurns:0,orientationSource:'annotation',method:'local-annotated-print',diagnostics:[{annotated:true,marks:marks.length}]};}
-async function extract(data,w,h,{classify=null,candidates=3,recognize=null,createCanvas=null,redrawText=null}={}){
+async function extract(data,w,h,{classify=null,candidates=3,recognize=null,createCanvas=null,redrawText=null,progress=null}={}){
+ // progress (isteğe bağlı, tarayıcı): ağır adımlar arasında çağrılır; ana iş parçacığını bırakıp ilerleme göstermek içindir, sonucu değiştirmez
+ const stage=async name=>{if(progress)await progress(name);};
  // Sonuç girdi boyutuna bağlı olmasın: her zaman en uzun kenarı en çok 2048 piksel olan görüntüde çalış (tarayıcı = test)
  {const d=downscale(data,w,h,2048);data=d.data;w=d.w;h=d.h;}
  {const an=annotatedPrint(data,w,h);if(an)return an;}
+ await stage('surface');
  const found=findSurface(data,w,h);if(!found.best)return {ok:false,reason:'surface-not-found'};
  const tried=[];let pool=found.candidates.slice(0,candidates);
  if(found.best&&found.best.area<.97){const top=found.best,inner=rectify(data,w,h,top.quad,1100),sub=findSurface(inner.data,inner.w,inner.h);
   if(sub.best&&sub.best.area<.8){const H=homography([[0,0],[inner.w,0],[inner.w,inner.h],[0,inner.h]],top.quad);const map=([x,y])=>{const d=H[6]*x+H[7]*y+1;return [(H[0]*x+H[1]*y+H[2])/d,(H[3]*x+H[4]*y+H[5])/d];};
    pool=pool.concat(sub.candidates.slice(0,2).map(c=>({...c,score:c.score*Math.min(1,top.score*2.2)*.85,quad:c.quad.map(map),nested:true})));}}
  for(let cand of pool){
+  await stage('candidate');
   let rect=rectify(data,w,h,cand.quad);let surface=surfaceColor(rect.data,rect.w,rect.h);const lum=.3*surface[0]+.59*surface[1]+.11*surface[2];
   let dark=lum<80,flat=dark?rect:flatten(rect,surface),mask=cleanInk(dark?inkMaskLightOnDark(flat):inkMask(flat,surface),rect.w,rect.h);let ink=0;for(const v of mask)ink+=v;
   // Koyu tabela/neon: yazı/ışık seçilen alanın bir-iki kenarına dayanıyorsa (spot ışığı alanı daraltmış) alan o yönde genişletilir.
@@ -709,11 +713,13 @@ async function extract(data,w,h,{classify=null,candidates=3,recognize=null,creat
     if(Q.some(p=>p[0]<0||p[1]<0||p[0]>w||p[1]>h))break;
     cand={...cand,quad:Q};rect=rectify(data,w,h,Q);surface=surfaceColor(rect.data,rect.w,rect.h);flat=rect;mask=cleanInk(inkMaskLightOnDark(flat),rect.w,rect.h);ink=0;for(const v of mask)ink+=v;}}
   // Kenar çizgileriyle köşe iyileştirme (yalnız açık renkli yüzeylerde: peçete, paket, kartvizit)
+  await stage('candidate');
   if(!dark&&ink>0){let mx=0,my=0;for(let i=0;i<mask.length;i++)if(mask[i]){mx+=i%rect.w;my+=(i/rect.w)|0;}mx/=ink;my/=ink;
    const Hm=homography([[0,0],[rect.w,0],[rect.w,rect.h],[0,rect.h]],cand.quad),dd=Hm[6]*mx+Hm[7]*my+1,center=[(Hm[0]*mx+Hm[1]*my+Hm[2])/dd,(Hm[3]*mx+Hm[4]*my+Hm[5])/dd];
    const ref=refineQuad(data,w,h,cand.quad,center);
    if(ref){cand={...cand,quad:ref.quad,refined:ref};rect=rectify(data,w,h,cand.quad);surface=surfaceColor(rect.data,rect.w,rect.h);flat=flatten(rect,surface);mask=cleanInk(inkMask(flat,surface),rect.w,rect.h);ink=0;for(const v of mask)ink+=v;}}
   const inkFrac=ink/(rect.w*rect.h);if(inkFrac<.004||inkFrac>.6){tried.push({reason:'ink-out-of-range',inkFrac});continue;}
+  await stage('candidate');
   const o=orientation(mask,rect.w,rect.h);let q=o.quarterTurns,source='geometry',confidence=0;
   if(classify){const P=[];const turns=[o.base,o.base+2];for(const turn of turns){const img=rotateRGBA(flat,turn),mm=rotateMask(mask,rect.w,rect.h,turn).m,gl=glyphLines(mm,img.w,img.h).slice(0,8);if(!gl.length){P.push(null);continue;}
     const items=gl.map(l=>({...clsTensor(img,l.box),weight:Math.max(.5,l.count-2)**1.5*l.height}));const probs=await classify(items.map(i=>i.tensor));let s=0,wt=0;probs.forEach((p,i)=>{s+=p*items[i].weight;wt+=items[i].weight;});P.push(wt?s/wt:null);}
@@ -727,12 +733,13 @@ async function extract(data,w,h,{classify=null,candidates=3,recognize=null,creat
   tried.push({cand,rect,flat,mask,surface,q,source,inkFrac,quality,diag:{refined:cand.refined?+cand.refined.support.toFixed(2):null,nested:!!cand.nested,quad:cand.quad.map(p=>p.map(Math.round)),glyphFrac:+glyphFrac.toFixed(2),glyphLines:gls.length,score:+cand.score.toFixed(3),lines,maxShare:+maxShare.toFixed(2),confidence:+confidence.toFixed(2),surface:surface.map(v=>v|0).join(',')}});
  }
  const ok=tried.filter(t=>t.quality!=null).sort((a,b)=>b.quality-a.quality);if(!ok.length)return {ok:false,reason:'no-usable-surface',tried:tried.map(t=>t.reason)};
+ await stage('clean');
  {let {cand,rect,flat,mask,surface,q,source,inkFrac,quality}=ok[0];
   // küçük kaynak: seçilen yüzey daha yüksek çözünürlükte yeniden düzleştirilir (ince/küçük yazılar kopmasın, birbirine yapışmasın)
   // koyu tabela: yoğun ışıltı/spot ışığı yerel zemini şişirip harf kaybettirebilir; geniş komşuluklu zeminle yeniden ayrılır, daha çok harf veriyorsa kullanılır
   if(.3*surface[0]+.59*surface[1]+.11*surface[2]<80){const m2=cleanInk(inkMaskLightOnDark(flat,true),rect.w,rect.h),gN=m=>glyphLines(m,rect.w,rect.h).filter(l=>l.count>=3).reduce((t,l)=>t+l.count,0);if(gN(m2)>gN(mask)+1)mask=m2;}
   if(Math.max(rect.w,rect.h)<1100&&.3*surface[0]+.59*surface[1]+.11*surface[2]>=140){const r2=rectify(data,w,h,cand.quad,1400,2.5);if(Math.max(r2.w,r2.h)>Math.max(rect.w,rect.h)*1.2){const s2=surfaceColor(r2.data,r2.w,r2.h),f2=flatten(r2,s2),m2=cleanInk(inkMask(f2,s2),r2.w,r2.h);let n2=0;for(const v of m2)n2+=v;if(n2>0){rect=r2;surface=s2;flat=f2;mask=m2;}}}
-  globalThis.__frontal=null;const img0=rotateRGBA(flat,q),mm0=rotateMask(mask,rect.w,rect.h,q),mmA={...mm0,m:brandGroup(dropOutliers(mm0.m,mm0.w,mm0.h,inkContrast(img0,surface),img0),mm0.w,mm0.h)},view0=frontalChoose(img0,mmA),viewU=await uprightView(view0,classify),dw=dewarpLines(viewU.img,viewU.mask),view=dw?{...viewU,img:dw.img,mask:dw.mask}:viewU,img=view.img,mm=view.mask,core=boxErode(mm.m,mm.w,mm.h,1);let coreN=0;for(const v of core)coreN+=v;const pal=palette(img,coreN>200?core:mm.m);// Koyu zemin üzerindeki açık baskı (tabela, neon): yüzey rengi de tasarımın parçasıdır; düz, tam kaplayan zeminle çizilir
+  globalThis.__frontal=null;const img0=rotateRGBA(flat,q),mm0=rotateMask(mask,rect.w,rect.h,q),mmA={...mm0,m:brandGroup(dropOutliers(mm0.m,mm0.w,mm0.h,inkContrast(img0,surface),img0),mm0.w,mm0.h)},view0=(await stage('frontal'),frontalChoose(img0,mmA)),viewU=await uprightView(view0,classify),dw=(await stage('dewarp'),dewarpLines(viewU.img,viewU.mask)),view=dw?{...viewU,img:dw.img,mask:dw.mask}:viewU,img=view.img,mm=view.mask,core=boxErode(mm.m,mm.w,mm.h,1);let coreN=0;for(const v of core)coreN+=v;const pal=palette(img,coreN>200?core:mm.m);// Koyu zemin üzerindeki açık baskı (tabela, neon): yüzey rengi de tasarımın parçasıdır; düz, tam kaplayan zeminle çizilir
   const lumS=.3*surface[0]+.59*surface[1]+.11*surface[2],lumInk=pal.length?Math.max(...pal.map(p=>p[0]))*2.55:0,lightOnDark=lumS<110&&lumInk>lumS+40;
   // Parlama/aşınma onarımı: harf gövdelerindeki küçük delik ve çatlaklar kapatılır, harfe değmeyen ufak lekeler atılır
   // Parlama/aşınma onarımı — yalnız yazı satırlarının içinde ve her satırın kendi harf boyuna göre:
@@ -762,6 +769,7 @@ async function extract(data,w,h,{classify=null,candidates=3,recognize=null,creat
   // (koyu mürekkep koyu kalır). Renkli zemin (kraft, renkli poşet) ve koyu zeminde renklere dokunulmaz.
   const showRgb=(()=>{const sl=.3*surface[0]+.59*surface[1]+.11*surface[2];const rg=Math.max(...surface)-Math.min(...surface),cool=surface[2]>=surface[0]&&surface[2]>=surface[1];if(lightOnDark||sl<140||rg>(cool?55:35))return null; /* gölgedeki beyaz film mavimsi görünür */const k=10;
    return pal.map(labToRgb).map(c=>c.map((v,q)=>Math.max(0,Math.min(255,Math.round((v-k)/Math.max(30,surface[q]-k)*255)))));})();
+  await stage('render');
   const out=renderClean(img,repair.mask,surface.map(Math.round),pal,2000,lightOnDark,repair.solid,showRgb);if(!out)return {ok:false,reason:'empty'};
   const veryDark=.3*surface[0]+.59*surface[1]+.11*surface[2]<70; // gerçek koyu tabela/neon (gri ambalaj zemini değil)
   const outlineFixed=lightOnDark?(veryDark?removeGlow(out,pal.map(labToRgb),surface.map(Math.round)):0):restoreOutline(out,showRgb||pal.map(labToRgb));

@@ -1734,5 +1734,16 @@
  "Fotoğraftaki kâğıt rengi beyaz ambalaj olarak alındı. İsterseniz rengini değiştirebilirsiniz.": "The paper colour in the photo was taken as white packaging. You can change the colour if you wish.",
  "Görseldeki paketler temsilidir. Isıtıcı fiyatı ABD doları (USD) üzerindendir; TL karşılığı sipariş günü TCMB döviz satış kuruyla hesaplanır.": "The packs in the image are illustrative. The heater price is in US dollars (USD); the TL amount is calculated at the CBRT selling rate on the order date.",
  "Ön teklif (KDV hariç):": "Preliminary quote (excl. VAT):",
- "Ön teklif (KDV ve klişe hariç):": "Preliminary quote (excl. VAT and printing plate):"
+ "Ön teklif (KDV ve klişe hariç):": "Preliminary quote (excl. VAT and printing plate):",
+ "Görsel işleniyor… adım {#}/{#}": "Processing image… step {#}/{#}",
+ "Fotoğraf işleniyor… adım {#}/{#}": "Processing photo… step {#}/{#}",
+ "Görsel hazırlanıyor.": "Preparing the image.",
+ "Kenarlar ve zemin inceleniyor.": "Checking edges and background.",
+ "Logo ve zemin ayrılıyor.": "Separating logo and background.",
+ "Baskı renkleri sayılıyor.": "Counting print colours.",
+ "Logo ve yazı aranıyor.": "Looking for the logo and text.",
+ "Baskı yüzeyi aranıyor.": "Looking for the printed surface.",
+ "Baskı düzleştiriliyor.": "Straightening the print.",
+ "Yazılar okunuyor ve temizleniyor.": "Reading and cleaning up the text.",
+ "Sonuç ambalaja yerleştiriliyor.": "Placing the result on the package."
 }

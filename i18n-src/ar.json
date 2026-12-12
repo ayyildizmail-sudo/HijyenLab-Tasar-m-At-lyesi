@@ -1734,5 +1734,16 @@
  "Fotoğraftaki kâğıt rengi beyaz ambalaj olarak alındı. İsterseniz rengini değiştirebilirsiniz.": "تم اعتبار لون الورق في الصورة عبوة بيضاء. يمكنكم تغيير اللون إذا رغبتم.",
  "Görseldeki paketler temsilidir. Isıtıcı fiyatı ABD doları (USD) üzerindendir; TL karşılığı sipariş günü TCMB döviz satış kuruyla hesaplanır.": "العبوات في الصورة توضيحية. سعر جهاز التسخين بالدولار الأمريكي (USD)؛ ويُحسب المبلغ بالليرة التركية وفق سعر البيع للبنك المركزي التركي في يوم الطلب.",
  "Ön teklif (KDV hariç):": "عرض سعر مبدئي (دون ضريبة القيمة المضافة):",
- "Ön teklif (KDV ve klişe hariç):": "عرض سعر مبدئي (دون ضريبة القيمة المضافة ولوح الطباعة):"
+ "Ön teklif (KDV ve klişe hariç):": "عرض سعر مبدئي (دون ضريبة القيمة المضافة ولوح الطباعة):",
+ "Görsel işleniyor… adım {#}/{#}": "جارٍ معالجة الصورة… الخطوة {#}/{#}",
+ "Fotoğraf işleniyor… adım {#}/{#}": "جارٍ معالجة الصورة الفوتوغرافية… الخطوة {#}/{#}",
+ "Görsel hazırlanıyor.": "جارٍ تجهيز الصورة.",
+ "Kenarlar ve zemin inceleniyor.": "جارٍ فحص الحواف والخلفية.",
+ "Logo ve zemin ayrılıyor.": "جارٍ فصل الشعار عن الخلفية.",
+ "Baskı renkleri sayılıyor.": "جارٍ عدّ ألوان الطباعة.",
+ "Logo ve yazı aranıyor.": "جارٍ البحث عن الشعار والنص.",
+ "Baskı yüzeyi aranıyor.": "جارٍ البحث عن السطح المطبوع.",
+ "Baskı düzleştiriliyor.": "جارٍ تسوية الطباعة.",
+ "Yazılar okunuyor ve temizleniyor.": "جارٍ قراءة النص وتنظيفه.",
+ "Sonuç ambalaja yerleştiriliyor.": "جارٍ وضع النتيجة على العبوة."
 }

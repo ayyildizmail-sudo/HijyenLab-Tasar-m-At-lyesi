@@ -57,7 +57,9 @@ function dil(a,W,H){const o=new Uint8Array(W*H);for(let y=0;y<H;y++)for(let x=0;
 function compCount(mk,W,H,minN,maxH){const {comps}=PP._internal.components(mk,W,H);return comps.filter(c=>c.n>=minN&&(c.box[3]-c.box[1])<maxH).length;}
 function iou(a,b,W,H){const da=dil(a,W,H),db=dil(b,W,H);let na=0,nb=0,ta=0,tb=0;for(let k=0;k<a.length;k++){if(a[k]){na++;if(db[k])ta++;}if(b[k]){nb++;if(da[k])tb++;}}const p=nb?tb/nb:0,r=na?ta/na:0;return p+r?2*p*r/(p+r):0;}
 // ana fonksiyon
-async function redraw({img,mask,out,palette,drawPalette=null,relaxed=false,surface,opaqueGround,recognize,createCanvas,fonts=FONTS}){
+// pause (isteğe bağlı, tarayıcı): yazı tipi denemeleri arasında ana iş parçacığını bırakmak için; null dönerse beklenmez. Sonucu değiştirmez.
+async function redraw({img,mask,out,palette,drawPalette=null,relaxed=false,surface,opaqueGround,recognize,createCanvas,fonts=FONTS,pause=null}){
+ const breathe=async()=>{const w=pause&&pause();if(w)await w;};
  if(!recognize||!createCanvas||!out)return {replaced:0,lines:[]};
  const {w,h}=mask,m=mask.m;let maxLineH=0;const {lab,comps:allComps}=PP._internal.components(m,w,h),lines=PP.glyphLines(m,w,h).filter(l=>l.count>=2&&l.height>=10),report=[];for(const l of lines)maxLineH=Math.max(maxLineH,l.height);
  const [bx0,by0,bx1,by1]=out.box,k=out.w/(bx1-bx0);
@@ -257,7 +259,7 @@ async function redraw({img,mask,out,palette,drawPalette=null,relaxed=false,surfa
   else if(markSafe){const g=geomText.join('');cands.length=0;const sp=[...spaceSet].sort((a,b)=>a-b);let t='',k=0;[...g].forEach((ch,q)=>{if(sp.includes(q))t+=' ';t+=ch;});cands.push(t);}
   for(const cand of glyphCands){const glyphs=[...cand];if(glyphs.length!==clusters.length||glyphs.length<2)continue;
    const big=200,base=(()=>{const b=clusters.map(c=>c.y1).sort((a,b)=>a-b);return b[b.length>>1];})(),capH=(()=>{const hs=clusters.filter((c,q)=>/[A-ZÇĞİÖŞÜ0-9bdfhklt]/.test(glyphs[q])).map(c=>c.y1-c.y0);hs.sort((a,b)=>a-b);return hs.length?hs[hs.length>>1]:lh;})();
-   for(const f of fonts){const mc=createCanvas(10,10).getContext('2d');mc.font=`${big}px "${f.family}"`;const refH=mc.measureText('H').actualBoundingBoxAscent;if(!(refH>0))continue;const sc=capH/refH;
+   for(const f of fonts){await breathe();const mc=createCanvas(10,10).getContext('2d');mc.font=`${big}px "${f.family}"`;const refH=mc.measureText('H').actualBoundingBoxAscent;if(!(refH>0))continue;const sc=capH/refH;
     const items=glyphs.map((ch,q)=>{const mm2=mc.measureText(ch),cx=(clusters[q].x0+clusters[q].x1)/2,cw2=(mm2.actualBoundingBoxLeft+mm2.actualBoundingBoxRight)*sc;return {ch,cx,cw2,left:mm2.actualBoundingBoxLeft,right:mm2.actualBoundingBoxRight,box:clusters[q]};});
     // genişlik uyumu: harf genişlikleri fotoğraftakine yakın olmalı (yazı tipi seçimini yönlendirir)
     const wr=items.map(it=>Math.log(Math.max(1,it.cw2)/Math.max(1,it.box.x1-it.box.x0)));const wmed=wr.slice().sort((a,b)=>a-b)[wr.length>>1];if(Math.abs(wmed)>.55)continue;const hx=Math.exp(-Math.max(-.4,Math.min(.4,wmed)));
@@ -283,12 +285,12 @@ async function redraw({img,mask,out,palette,drawPalette=null,relaxed=false,surfa
   const segBox=([a,b])=>{let t=LM.h,bt=-1,l=b,rr=a;for(let y=0;y<LM.h;y++)for(let x=a;x<b;x++)if(LM.m[y*LM.w+x]){if(y<t)t=y;if(y>bt)bt=y;if(x<l)l=x;if(x>rr)rr=x;}return bt<0?null:[l,t,rr+1,bt+1];};
   for(const cand of cands){const words=cand.split(' ').filter(Boolean);if(words.length!==segs.length||words.length<2)continue;const boxes=segs.map(segBox);if(boxes.some(b=>!b))continue;
    // satırın ortak üst/alt sınırı (büyük harf yüksekliği tutarlı kalsın)
-   for(const f of fonts){const parts=[];let ok=true;for(let q=0;q<words.length;q++){const B=boxes[q],R=renderText(createCanvas,f,words[q],B[2]-B[0],B[3]-B[1]);if(!R||Math.abs(Math.log(R.sx/R.sy))>.45){ok=false;break;}parts.push({R,B});}if(!ok)continue;
+   for(const f of fonts){await breathe();const parts=[];let ok=true;for(let q=0;q<words.length;q++){const B=boxes[q],R=renderText(createCanvas,f,words[q],B[2]-B[0],B[3]-B[1]);if(!R||Math.abs(Math.log(R.sx/R.sy))>.45){ok=false;break;}parts.push({R,B});}if(!ok)continue;
     const draw=(g,ox,oy,kk)=>{for(const {R,B} of parts)R.draw(g,ox+B[0]*kk,oy+B[1]*kk,R.sx*kk,R.sy*kk);};
     const tm=maskOf(createCanvas,LM.w,LM.h,g=>draw(g,0,0,1)),pen=inkPen(tm)+parts.reduce((a,p)=>a+Math.max(0,Math.abs(Math.log(p.R.sx/p.R.sy))-.2),0)/parts.length*.3,cdw=ccPen(tm),sc=iou(tm,LM.m,LM.w,LM.h)-pen-(cdw>1?1:cdw*.05);
     const markCount=(cand.match(/[ŞşÇçĞğÖöÜüİ]/g)||[]).length,adj=sc-markCount*.012;if(!best||adj>best.adj)best={s:sc,adj,f,text:cand,draw};}}
   // kelime kelime, fotoğraftaki kelime sınırlarına ve taban/büyük harf çizgisine oturtma (harf işaretleri yukarıda kanıtlandı)
-  let bestLay=null;if(LAY){for(const f of fonts){const mc=createCanvas(10,10).getContext('2d'),big=200;mc.font=`${big}px "${f.family}"`;const H0=mc.measureText('H').actualBoundingBoxAscent,x0h=mc.measureText('x').actualBoundingBoxAscent;if(!(H0>0))continue;
+  let bestLay=null;if(LAY){for(const f of fonts){await breathe();const mc=createCanvas(10,10).getContext('2d'),big=200;mc.font=`${big}px "${f.family}"`;const H0=mc.measureText('H').actualBoundingBoxAscent,x0h=mc.measureText('x').actualBoundingBoxAscent;if(!(H0>0))continue;
     const sv=LAY.capRef!=null?(LAY.baseRef-LAY.capRef)/H0:(LAY.baseRef-LAY.xRef)/x0h;if(!(sv>0))continue;let pen=0;const parts=[];
     LAY.words.forEach((wd,k)=>{const [xa,xb]=LAY.segX[k],mw=mc.measureText(wd),L=mw.actualBoundingBoxLeft,Wn=L+mw.actualBoundingBoxRight,hx=(xb-xa)/Math.max(1,Wn*sv);pen+=Math.max(0,Math.abs(Math.log(hx))-.15);if(Math.abs(Math.log(hx))>.3)pen+=9;parts.push({wd,xa,L,hx});});
     pen=pen/LAY.words.length*.4;
@@ -299,7 +301,7 @@ async function redraw({img,mask,out,palette,drawPalette=null,relaxed=false,surfa
     const drawP=PS=>(g,ox,oy,kk)=>{g.save();g.font=`${big}px "${f.family}"`;g.textBaseline='alphabetic';g.textAlign='left';for(const P of PS){g.save();g.translate(ox+(P.xa+P.L*sv*P.hx-ext[0])*kk,oy+(LAY.baseRef-ext[1])*kk);g.scale(sv*P.hx*kk,sv*kk);g.fillText(P.wd,0,0);g.restore();}g.restore();},draw=drawP(parts);
     const tm=maskOf(createCanvas,LM.w,LM.h,g=>drawP(fitParts)(g,0,0,1)),sc=iou(tm,LM.m,LM.w,LM.h)-pen-inkPen(tm);if(!bestLay||sc>bestLay.s)bestLay={s:sc,adj:sc,f,text:LAY.text,draw,mode:'layout'};}
    if(bestLay&&(!best||bestLay.s>=best.s-.03))best=bestLay;}
-  if(lineModeOk)for(const cand of cands)for(const f of fonts){const R=renderText(createCanvas,f,cand,IW,IH);if(!R)continue;if(Math.abs(Math.log(R.sx/R.sy))>.7)continue;
+  if(lineModeOk)for(const cand of cands)for(const f of fonts){await breathe();const R=renderText(createCanvas,f,cand,IW,IH);if(!R)continue;if(Math.abs(Math.log(R.sx/R.sy))>.7)continue;
    const tm=maskOf(createCanvas,LM.w,LM.h,g=>R.draw(g,ix0,iy0,R.sx,R.sy)),cdl=ccPen(tm);const s=iou(tm,LM.m,LM.w,LM.h)-inkPen(tm)-Math.max(0,Math.abs(Math.log(R.sx/R.sy))-.25)*.3-(cdl>1?1:cdl*.05)-.04;const adj2=s-((cand.match(/[ŞşÇçĞğÖöÜüİ]/g)||[]).length)*.004;if(!best||adj2>(best.adj??best.s))best={s,adj:adj2,f,R,text:cand,draw:(g,ox,oy,kk)=>R.draw(g,ox+ix0*kk,oy+iy0*kk,R.sx*kk,R.sy*kk)};}
   // harf eşleşmesi ve Türkçe işaretler kesinse (metin doğru), yazı tipi benzerliği için eşik biraz daha esnek
   // metin kesinse harf harf yerleştirme tercih edilir (aralıklar fotoğraftakiyle birebir)

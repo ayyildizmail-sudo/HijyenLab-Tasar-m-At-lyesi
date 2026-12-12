@@ -1734,5 +1734,16 @@
  "Fotoğraftaki kâğıt rengi beyaz ambalaj olarak alındı. İsterseniz rengini değiştirebilirsiniz.": "Цветът на хартията на снимката е приет за бяла опаковка. Можете да смените цвета, ако желаете.",
  "Görseldeki paketler temsilidir. Isıtıcı fiyatı ABD doları (USD) üzerindendir; TL karşılığı sipariş günü TCMB döviz satış kuruyla hesaplanır.": "Опаковките на изображението са илюстративни. Цената на нагревателя е в щатски долари (USD); сумата в TL се изчислява по курс продава на Централната банка на Турция в деня на поръчката.",
  "Ön teklif (KDV hariç):": "Предварителна оферта (без ДДС):",
- "Ön teklif (KDV ve klişe hariç):": "Предварителна оферта (без ДДС и печатна форма):"
+ "Ön teklif (KDV ve klişe hariç):": "Предварителна оферта (без ДДС и печатна форма):",
+ "Görsel işleniyor… adım {#}/{#}": "Обработка на изображението… стъпка {#}/{#}",
+ "Fotoğraf işleniyor… adım {#}/{#}": "Обработка на снимката… стъпка {#}/{#}",
+ "Görsel hazırlanıyor.": "Подготовка на изображението.",
+ "Kenarlar ve zemin inceleniyor.": "Проверка на краищата и фона.",
+ "Logo ve zemin ayrılıyor.": "Отделяне на логото от фона.",
+ "Baskı renkleri sayılıyor.": "Преброяване на цветовете за печат.",
+ "Logo ve yazı aranıyor.": "Търсене на логото и текста.",
+ "Baskı yüzeyi aranıyor.": "Търсене на отпечатаната повърхност.",
+ "Baskı düzleştiriliyor.": "Изправяне на отпечатъка.",
+ "Yazılar okunuyor ve temizleniyor.": "Разчитане и почистване на текста.",
+ "Sonuç ambalaja yerleştiriliyor.": "Поставяне на резултата върху опаковката."
 }

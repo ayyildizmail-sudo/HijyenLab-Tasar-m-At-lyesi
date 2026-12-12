@@ -1734,5 +1734,16 @@
  "Fotoğraftaki kâğıt rengi beyaz ambalaj olarak alındı. İsterseniz rengini değiştirebilirsiniz.": "Το χρώμα του χαρτιού στη φωτογραφία λήφθηκε ως λευκή συσκευασία. Μπορείτε να αλλάξετε το χρώμα αν θέλετε.",
  "Görseldeki paketler temsilidir. Isıtıcı fiyatı ABD doları (USD) üzerindendir; TL karşılığı sipariş günü TCMB döviz satış kuruyla hesaplanır.": "Οι συσκευασίες στην εικόνα είναι ενδεικτικές. Η τιμή του θερμαντήρα είναι σε δολάρια ΗΠΑ (USD)· το ποσό σε TL υπολογίζεται με την τιμή πώλησης της Κεντρικής Τράπεζας της Τουρκίας την ημέρα της παραγγελίας.",
  "Ön teklif (KDV hariç):": "Προκαταρκτική προσφορά (χωρίς ΦΠΑ):",
- "Ön teklif (KDV ve klişe hariç):": "Προκαταρκτική προσφορά (χωρίς ΦΠΑ και κλισέ):"
+ "Ön teklif (KDV ve klişe hariç):": "Προκαταρκτική προσφορά (χωρίς ΦΠΑ και κλισέ):",
+ "Görsel işleniyor… adım {#}/{#}": "Επεξεργασία εικόνας… βήμα {#}/{#}",
+ "Fotoğraf işleniyor… adım {#}/{#}": "Επεξεργασία φωτογραφίας… βήμα {#}/{#}",
+ "Görsel hazırlanıyor.": "Προετοιμασία εικόνας.",
+ "Kenarlar ve zemin inceleniyor.": "Έλεγχος άκρων και φόντου.",
+ "Logo ve zemin ayrılıyor.": "Διαχωρισμός λογότυπου και φόντου.",
+ "Baskı renkleri sayılıyor.": "Καταμέτρηση χρωμάτων εκτύπωσης.",
+ "Logo ve yazı aranıyor.": "Αναζήτηση λογότυπου και κειμένου.",
+ "Baskı yüzeyi aranıyor.": "Αναζήτηση της τυπωμένης επιφάνειας.",
+ "Baskı düzleştiriliyor.": "Ίσιωμα της εκτύπωσης.",
+ "Yazılar okunuyor ve temizleniyor.": "Ανάγνωση και καθαρισμός κειμένου.",
+ "Sonuç ambalaja yerleştiriliyor.": "Τοποθέτηση του αποτελέσματος στη συσκευασία."
 }
