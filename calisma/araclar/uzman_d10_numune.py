@@ -24,8 +24,13 @@ CSS_YER = '.hl-nm .hl-form{background:#fff;color:var(--lac);border:2px solid var
 # Atölye yükleyicisi: numune düğmesi atölyeyi &numune=1 ile açar (zaten açıksa yalnız atölyeye iner)
 TIK_ESKI = "document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href=\"#hl-atolye-uygulama\"]');if(a)ac(a.getAttribute('data-urun'));});"
 TIK_YENI = ("document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href=\"#hl-atolye-uygulama\"]');if(!a)return;"
-            "if(a.hasAttribute('data-hl-numune')){if(f&&!f.getAttribute('src')){su='';f.setAttribute('src',f.getAttribute('data-src')+'&numune=1');f.hidden=false;if(b)b.remove();}return;}"
+            "if(a.hasAttribute('data-hl-numune')){if(!f)return;var o=f.getAttribute('src');if(!o){su='';f.setAttribute('src',f.getAttribute('data-src')+'&numune=1');f.hidden=false;if(b)b.remove();}"
+            "else{try{f.contentWindow.postMessage({type:'hl_site',komut:'numune'},new URL(o,location.href).origin);}catch(x){}}return;}"
             "ac(a.getAttribute('data-urun'));});")
+# 12.12.2026 ilk sürüm (atölye açıksa yalnız iner); yenisiyle değişir
+TIK_V1 = ("document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href=\"#hl-atolye-uygulama\"]');if(!a)return;"
+          "if(a.hasAttribute('data-hl-numune')){if(f&&!f.getAttribute('src')){su='';f.setAttribute('src',f.getAttribute('data-src')+'&numune=1');f.hidden=false;if(b)b.remove();}return;}"
+          "ac(a.getAttribute('data-urun'));});")
 # GA: numune düğmesi ve e-posta bağlantısı hl_numune (atölye açılışı olarak sayılmasın)
 GA_ESKI = "if(a.closest('.hl-dil')){gonder('hl_dil_secimi',a);return;}"
 GA_YENI = GA_ESKI + "\nif(a.hasAttribute('data-hl-numune')||a.hasAttribute('data-numune')){gonder('hl_numune',a);return;}"
@@ -51,7 +56,7 @@ def isle(t, L):
 def kodlar(t):
     """Atölye yükleyicisi ve ölçüm kodu (başlık kodu dahil her kopyada)"""
     if TIK_YENI not in t:
-        t = t.replace(TIK_ESKI, TIK_YENI)
+        t = t.replace(TIK_V1, TIK_YENI).replace(TIK_ESKI, TIK_YENI)
     if GA_YENI not in t:
         t = t.replace(GA_ESKI, GA_YENI, 1)
     return t
@@ -102,7 +107,7 @@ def uygula(T, yaz, ekler):
                 yaz(f, blog_kapak(o, m.group(1), T), o)
                 o = open(f, encoding='utf-8').read()
         if 'data-numune="1"' not in o:
-            if GA_ESKI in o or TIK_ESKI in o:
+            if GA_ESKI in o or TIK_ESKI in o or TIK_V1 in o:
                 yaz(f, kodlar(o), o)
             continue
         L = dil(o)
