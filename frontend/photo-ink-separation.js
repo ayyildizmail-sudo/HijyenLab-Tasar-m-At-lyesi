@@ -168,6 +168,38 @@
   }
 
   // 8-bağlantılı bileşenler; kırıntılar ve kenara değen ince düz çizgiler silinir.
+  // Kenardan giren kama: çerçeveye giren arka plan parçası (ör. etiketin altındaki duvar şeridi). Bileşen bir
+  // kenara yaslanır, o kenar boyunca her sütunda/satırda kenara kadar kesintisiz uzanır ve kalınlığı bir uçtan
+  // öbür uca belirgin artar (kama). Sabit kalınlıklı alt çizgi ya da kenara değen harf bu tanıma girmez.
+  function removeBorderWedges(label, w, h) {
+    const N = w * h, comp = new Int32Array(N).fill(-1), stack = new Int32Array(N);
+    let removed = 0, id = 0;
+    for (let s = 0; s < N; s++) {
+      if (!label[s] || comp[s] >= 0) continue;
+      const members = []; let top = 0; stack[top++] = s; comp[s] = id;
+      while (top) {
+        const p = stack[--top], x = p % w, y = (p - x) / w; members.push(p);
+        for (const q of [x > 0 ? p - 1 : -1, x < w - 1 ? p + 1 : -1, y > 0 ? p - w : -1, y < h - 1 ? p + w : -1]) if (q >= 0 && label[q] && comp[q] < 0) { comp[q] = id; stack[top++] = q; }
+      }
+      const me = id++;
+      if (members.length < 20) continue;
+      // Dört kenar için: kenar boyunca her konumda kenardan içeri kesintisiz koşu uzunluğu.
+      const sides = [
+        { len: w, run: i => { let k = 0; while (k < h && comp[(h - 1 - k) * w + i] === me) k++; return k; } },
+        { len: w, run: i => { let k = 0; while (k < h && comp[k * w + i] === me) k++; return k; } },
+        { len: h, run: i => { let k = 0; while (k < w && comp[i * w + w - 1 - k] === me) k++; return k; } },
+        { len: h, run: i => { let k = 0; while (k < w && comp[i * w + k] === me) k++; return k; } },
+      ];
+      for (const sd of sides) {
+        const runs = []; let covered = 0;
+        for (let i = 0; i < sd.len; i++) { const r = sd.run(i); if (r) { runs.push(r); covered += r; } }
+        if (runs.length < sd.len * 0.2 || covered < members.length * 0.9) continue;
+        const sorted = runs.slice().sort((a, b) => a - b), lo = sorted[Math.floor(sorted.length * 0.1)], hi = sorted[Math.floor(sorted.length * 0.9)];
+        if (hi >= 3 * Math.max(1, lo) && hi <= Math.min(w, h) * 0.25) { for (const p of members) label[p] = 0; removed++; break; }
+      }
+    }
+    return removed;
+  }
   function removeSpecksAndEdgeLines(label, w, h) {
     const N = w * h, comp = new Int32Array(N).fill(-1), stack = new Int32Array(N), short = Math.min(w, h);
     const minArea = Math.max(4, Math.round(N * 0.00002)), lineThick = Math.max(3, short * 0.025);
@@ -396,7 +428,9 @@
       const drop = nl < 0.15 * all ? LIGHT : nd < 0.15 * all ? DARK : 0;
       if (drop) { clean = Uint8Array.from(clean, l => (l === drop ? 0 : l)); polarity = drop === LIGHT ? 'dark' : 'light'; }
     }
+    const beforeEdges = Uint8Array.from(clean);
     const removed = removeSpecksAndEdgeLines(clean, w, h);
+    removed.borderWedges = removeBorderWedges(clean, w, h);
     removed.closedNotches = closeNotches(clean, w, h, K, Math.max(1, Math.round(Math.min(w, h) * LIMITS.closeShare)));
     removed.filledHoles = fillSmallHoles(clean, w, h, Math.max(6, Math.round(N * LIMITS.holeShare)));
     removed.droppedParts = dropTinyParts(clean, w, h, LIMITS.partShare);
@@ -474,6 +508,15 @@
     const box = [x0, y0, x1 + 1, y1 + 1];
     // Düzeltilmiş kesitin sonucu ancak aynı logo çıkarsa kullanılır: aynı renk sayısı, aynı kutupluluk,
     // mürekkep payı ±%35 içinde. Aksi halde (ör. beyaz yazı kayboldu) düzeltme bırakılır.
+    // Döndürmeden önce kenardan giren parçalar (çizgi, kama, benek) zemin rengine boyanır: döndürülen kesitte
+    // artık kenara değmeyecekleri için ikinci geçişte logo sanılmasınlar.
+    let fixData = null;
+    const cleaned = () => {
+      if (fixData) return fixData;
+      fixData = Uint8ClampedArray.from(data);
+      for (let p = 0; p < N; p++) if (beforeEdges[p] && !clean[p]) { fixData[4 * p] = groundRgb[0]; fixData[4 * p + 1] = groundRgb[1]; fixData[4 * p + 2] = groundRgb[2]; }
+      return fixData;
+    };
     const sameLogo = r2 => r2.ok && r2.inks.length === used.length && r2.quality.polarity === polarity &&
       Math.abs(r2.quality.coverage - quality.coverage) <= 0.35 * quality.coverage && r2.reasons.length <= reasons.length;
     // Yatık çekim: logo 0.8°–15° yatıksa kesit o açı kadar döndürülür ve bir kez yeniden ayrıştırılır.
@@ -481,7 +524,7 @@
       const sk = estimateSkew(clean, w, h);
       quality.skew = sk;
       if (Math.abs(sk.angle) >= LIMITS.skewMin && sk.gain >= LIMITS.skewGain) {
-        const rot = rotateRgba(data, w, h, -sk.angle, groundRgb);
+        const rot = rotateRgba(cleaned(), w, h, -sk.angle, groundRgb);
         const again = separate(rot.data, rot.width, rot.height, { ...options, deskew: false });
         if (sameLogo(again)) { again.quality.skew = { ...sk, applied: true }; return again; }
       }
@@ -492,7 +535,7 @@
       const pe = estimatePerspective(clean, w, h);
       quality.perspective = pe;
       if (pe.gx || pe.gy) {
-        const wr = warpPerspective(data, w, h, pe.gx, pe.gy, groundRgb);
+        const wr = warpPerspective(cleaned(), w, h, pe.gx, pe.gy, groundRgb);
         const again = separate(wr.data, wr.width, wr.height, { ...options, deskew: false, perspective: false });
         if (sameLogo(again)) { again.quality.perspective = { ...pe, applied: true }; if (quality.skew) again.quality.skew = quality.skew; return again; }
       }
@@ -758,6 +801,6 @@
     return Math.round(medianOf(widths, widths.length) * 100) / 100;
   }
 
-  const api = { LIMITS, separate, smoothUpscale, photoUpscale, estimateSkew, rotateRgba, estimatePerspective, warpPerspective, valleyThreshold, hueClusters, localGround, modeFilter, removeSpecksAndEdgeLines, vivid, edgeTransition };
+  const api = { LIMITS, separate, smoothUpscale, photoUpscale, estimateSkew, rotateRgba, estimatePerspective, warpPerspective, removeBorderWedges, valleyThreshold, hueClusters, localGround, modeFilter, removeSpecksAndEdgeLines, vivid, edgeTransition };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.PhotoInkSeparation = api;
 })(typeof window !== 'undefined' ? window : globalThis);

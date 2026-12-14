@@ -257,3 +257,20 @@ console.log('ok photo-ink-separation ek: yatıklık düzeltme');
   assert.equal(S.estimatePerspective(m, r.width, r.height).gy, 0, 'düzeltmeden sonra yaklaşan dikey kalmamalı');
 }
 console.log('ok photo-ink-separation ek: perspektif düzeltme');
+
+// Kenardan giren kama (çerçeveye giren duvar parçası) silinir; kenara değen sabit kalınlıklı alt çizgi kalır.
+{
+  const W = 400, H = 160, paper = [236, 234, 230], navy = [40, 50, 120];
+  const word = (x, y) => inRect(x, y, 40, 30, 360, 50) || (inRect(x, y, 40, 50, 360, 110) && (x % 40) < 14);
+  const wedge = (x, y) => x > 200 && y >= H - 1 - (x - 200) * 0.06;          // sağa doğru kalınlaşan alt kama
+  const a = scene(W, H, (x, y) => (word(x, y) || wedge(x, y)) ? [navy, 1] : [paper, 0], { light: false, noise: 4 });
+  const ra = S.separate(a.data, W, H, { deskew: false, perspective: false });
+  assert.equal(ra.quality.borderWedges, 1, 'kama silinmeli');
+  assert.equal(ra.data[4 * ((H - 2) * W + W - 5) + 3], 0, 'köşede mürekkep kalmamalı');
+  const under = (x, y) => inRect(x, y, 40, H - 8, 360, H);                    // kenara değen sabit alt çizgi
+  const b = scene(W, H, (x, y) => (word(x, y) || under(x, y)) ? [navy, 1] : [paper, 0], { light: false, noise: 4 });
+  const rb = S.separate(b.data, W, H, { deskew: false, perspective: false });
+  assert.equal(rb.quality.borderWedges, 0, 'alt çizgi kama sayılmamalı');
+  assert.ok(rb.data[4 * ((H - 3) * W + 200) + 3] > 0, 'alt çizgi kalmalı');
+}
+console.log('ok photo-ink-separation ek: kenar kaması');
