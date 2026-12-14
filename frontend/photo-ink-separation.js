@@ -26,6 +26,11 @@
     partShare: 0.0001,     // toplam mürekkebin on binde birinden küçük kopuk parça kırıntıdır
     darkTintSat: 5,         // koyu mürekkebin bir renge katılması için ortanca renklilik
     sliverShare: 0.006,    // renkliye yapışık koyu parçanın en çok kalınlığı (kesit kısa kenarının binde 6'sı)
+    skewMin: 0.8,          // bu açının altındaki yatıklık düzeltilmez (derece)
+    skewGain: 1.02,        // izdüşüm keskinliği en az bu oranda artmalı (düz logoyu döndürmemek için)
+    perspMin: 0.03,        // perspektif katsayısı bunun altındaysa düzeltilmez
+    perspMax: 0.35,        // en çok bu kadar düzeltilir
+    perspT: 8,             // eğilimin belirginliği (gürültüye oranı) en az bu olmalı
     smoothLong: 2400,      // yumuşatılmış çıktının hedef uzun kenarı (piksel; en çok 4 kat büyütme)
     smoothRadius: 0.6,     // yumuşatma yarıçapı (özgün piksel cinsinden, kutu bulanıklığı ×3)
     holeShare: 0.0004,     // kesitin binde 0.4'ünden küçük kapalı boşluk parlama deliğidir, doldurulur
@@ -467,11 +472,123 @@
     const out = new Uint8ClampedArray(N * 4);
     for (let p = 0; p < N; p++) { const l = clean[p]; if (!l) continue; const c = paint[l]; out[4 * p] = c[0]; out[4 * p + 1] = c[1]; out[4 * p + 2] = c[2]; out[4 * p + 3] = 255; }
     const box = [x0, y0, x1 + 1, y1 + 1];
+    // Düzeltilmiş kesitin sonucu ancak aynı logo çıkarsa kullanılır: aynı renk sayısı, aynı kutupluluk,
+    // mürekkep payı ±%35 içinde. Aksi halde (ör. beyaz yazı kayboldu) düzeltme bırakılır.
+    const sameLogo = r2 => r2.ok && r2.inks.length === used.length && r2.quality.polarity === polarity &&
+      Math.abs(r2.quality.coverage - quality.coverage) <= 0.35 * quality.coverage && r2.reasons.length <= reasons.length;
+    // Yatık çekim: logo 0.8°–15° yatıksa kesit o açı kadar döndürülür ve bir kez yeniden ayrıştırılır.
+    if (options.deskew !== false) {
+      const sk = estimateSkew(clean, w, h);
+      quality.skew = sk;
+      if (Math.abs(sk.angle) >= LIMITS.skewMin && sk.gain >= LIMITS.skewGain) {
+        const rot = rotateRgba(data, w, h, -sk.angle, groundRgb);
+        const again = separate(rot.data, rot.width, rot.height, { ...options, deskew: false });
+        if (sameLogo(again)) { again.quality.skew = { ...sk, applied: true }; return again; }
+      }
+    }
+    // Yandan çekim (perspektif): dikey kenarlar birbirine yaklaşıyor ya da yatay kenarlar açılıyorsa kesit
+    // düzeltilir ve bir kez yeniden ayrıştırılır. Eğik (italik) yazı bozulmasın diye kayma düzeltilmez.
+    if (options.perspective !== false) {
+      const pe = estimatePerspective(clean, w, h);
+      quality.perspective = pe;
+      if (pe.gx || pe.gy) {
+        const wr = warpPerspective(data, w, h, pe.gx, pe.gy, groundRgb);
+        const again = separate(wr.data, wr.width, wr.height, { ...options, deskew: false, perspective: false });
+        if (sameLogo(again)) { again.quality.perspective = { ...pe, applied: true }; if (quality.skew) again.quality.skew = quality.skew; return again; }
+      }
+    }
     if (options.smooth) {
       const sm = photoUpscale(data, w, h, clean, K, paint, groundRgb, options.targetLong || LIMITS.smoothLong);
       return { ...base, ok: true, reason: base.reliable ? null : reasons[0], width: sm.width, height: sm.height, scale: sm.scale, data: sm.data, box: box.map(v => v * sm.scale) };
     }
     return { ...base, ok: true, reason: base.reliable ? null : reasons[0], data: out, box };
+  }
+
+  // Yatıklık ölçümü: mürekkep piksellerinin yatay ve dikey izdüşümleri en keskin (satır/sütunlar en dolu)
+  // olduğu açı aranır (−15°…15°). Yazı tabanı ve dik çizgiler doğru açıda tek satırda toplanır.
+  // gain: o açıdaki keskinliğin 0°'ye oranı; düz logoda 1 çıkar.
+  function estimateSkew(label, w, h) {
+    let n = 0; for (let p = 0; p < w * h; p++) if (label[p]) n++;
+    if (n < 50) return { angle: 0, gain: 1 };
+    const step = Math.max(1, Math.round(Math.sqrt(n / 40000))), pts = [];
+    for (let y = 0; y < h; y += step) for (let x = 0; x < w; x += step) if (label[y * w + x]) pts.push(x - w / 2, y - h / 2);
+    const m = pts.length / 2, R = Math.ceil(Math.hypot(w, h) / 2) + 2, H1 = new Float64Array(2 * R + 1), H2 = new Float64Array(2 * R + 1);
+    const score = a => {
+      const r = a * Math.PI / 180, c = Math.cos(r), sn = Math.sin(r); H1.fill(0); H2.fill(0);
+      for (let i = 0; i < m; i++) { const x = pts[2 * i], y = pts[2 * i + 1]; H1[Math.round(-x * sn + y * c) + R]++; H2[Math.round(x * c + y * sn) + R]++; }
+      let q = 0; for (let k = 0; k < H1.length; k++) q += H1[k] * H1[k] + H2[k] * H2[k]; return q;
+    };
+    const s0 = score(0); let best = 0, bs = s0;
+    for (let a = -15; a <= 15; a += 0.5) { const v = score(a); if (v > bs) { bs = v; best = a; } }
+    const c0 = best; for (let a = c0 - 0.4; a <= c0 + 0.41; a += 0.1) { const v = score(a); if (v > bs) { bs = v; best = a; } }
+    return { angle: Math.round(best * 10) / 10, gain: Math.round(bs / s0 * 1000) / 1000 };
+  }
+  // Döndürme (çift doğrusal); taşan köşeler zemin rengiyle dolar. Çıktı döndürülmüş resmin tamamını kapsar.
+  function rotateRgba(data, w, h, deg, fill) {
+    const r = deg * Math.PI / 180, c = Math.cos(r), s = Math.sin(r);
+    const W = Math.ceil(Math.abs(w * c) + Math.abs(h * s)), H = Math.ceil(Math.abs(w * s) + Math.abs(h * c));
+    const out = new Uint8ClampedArray(W * H * 4), cx = w / 2, cy = h / 2, CX = W / 2, CY = H / 2;
+    for (let Y = 0; Y < H; Y++) for (let X = 0; X < W; X++) {
+      const dx = X + 0.5 - CX, dy = Y + 0.5 - CY, sx = dx * c + dy * s + cx - 0.5, sy = -dx * s + dy * c + cy - 0.5, P = 4 * (Y * W + X);
+      if (sx < 0 || sy < 0 || sx > w - 1 || sy > h - 1) { out[P] = fill[0]; out[P + 1] = fill[1]; out[P + 2] = fill[2]; out[P + 3] = 255; continue; }
+      const x0 = Math.floor(sx), y0 = Math.floor(sy), x1 = Math.min(w - 1, x0 + 1), y1 = Math.min(h - 1, y0 + 1), tx = sx - x0, ty = sy - y0;
+      for (let k = 0; k < 4; k++) {
+        const a = data[4 * (y0 * w + x0) + k], b = data[4 * (y0 * w + x1) + k], cc = data[4 * (y1 * w + x0) + k], d = data[4 * (y1 * w + x1) + k];
+        out[P + k] = (a * (1 - tx) + b * tx) * (1 - ty) + (cc * (1 - tx) + d * tx) * ty;
+      }
+    }
+    return { data: out, width: W, height: H };
+  }
+
+  // Perspektif ölçümü: yatay kenarların eğimi dikey konuma göre, dikey kenarların eğimi yatay konuma göre
+  // doğrusal değişiyorsa (çizgiler birbirine yaklaşıyorsa) logo yandan çekilmiştir. Eğimin konuma göre değişimi
+  // (b) doğrudan düzeltme katsayısıdır; yeterince örnek ve belirgin eğilim (t) yoksa düzeltilmez.
+  function estimatePerspective(label, w, h) {
+    const N = w * h, S = Math.max(w, h) / 2, m = new Float32Array(N);
+    for (let p = 0; p < N; p++) m[p] = label[p] ? 1 : 0;
+    const blur = a => { const o = new Float32Array(N); for (let y = 1; y < h - 1; y++) for (let x = 1; x < w - 1; x++) { let q = 0; for (let j = -1; j <= 1; j++) for (let i = -1; i <= 1; i++) q += a[(y + j) * w + x + i]; o[y * w + x] = q / 9; } return o; };
+    const b = blur(blur(m)), Hs = [], Vs = [];
+    for (let y = 2; y < h - 2; y++) for (let x = 2; x < w - 2; x++) {
+      const p = y * w + x, v = b[p]; if (v < 0.2 || v > 0.8) continue;
+      const gx = b[p + 1] - b[p - 1], gy = b[p + w] - b[p - w], g = Math.hypot(gx, gy); if (g < 0.15) continue;
+      if (Math.abs(gy) > Math.abs(gx) * 2.75) Hs.push((y - h / 2) / S, -gx / gy, g);
+      else if (Math.abs(gx) > Math.abs(gy) * 2.75) Vs.push((x - w / 2) / S, -gy / gx, g);
+    }
+    const fit = A => {
+      const n = A.length / 3; if (n < 150) return null;
+      let sw = 0, sx = 0, sy = 0, sxx = 0, sxy = 0;
+      for (let i = 0; i < n; i++) { const x = A[3 * i], y = A[3 * i + 1], k = A[3 * i + 2]; sw += k; sx += k * x; sy += k * y; sxx += k * x * x; sxy += k * x * y; }
+      const vx = sxx / sw - (sx / sw) ** 2; if (vx < 1e-3) return null;
+      const bb = (sxy / sw - (sx / sw) * (sy / sw)) / vx, a = sy / sw - bb * sx / sw;
+      let se = 0; for (let i = 0; i < n; i++) { const r = A[3 * i + 1] - a - bb * A[3 * i]; se += A[3 * i + 2] * r * r; }
+      const sd = Math.sqrt(se / sw / vx / n);
+      return { b: bb, t: Math.abs(bb) / (sd || 1e-9), n };
+    };
+    const fh = fit(Hs), fv = fit(Vs);
+    const take = f => f && f.t >= LIMITS.perspT && Math.abs(f.b) >= LIMITS.perspMin ? Math.max(-LIMITS.perspMax, Math.min(LIMITS.perspMax, f.b)) : 0;
+    const r3 = v => Math.round(v * 1000) / 1000;
+    return { gx: r3(take(fh)), gy: r3(take(fv)), tH: fh ? r3(fh.t) : 0, tV: fv ? r3(fv.t) : 0, bH: fh ? r3(fh.b) : 0, bV: fv ? r3(fv.b) : 0 };
+  }
+  // Perspektif düzeltme: (x, y) → (x, y) / (1 + gx·x + gy·y), merkezli ve max(w,h)/2 ile ölçekli koordinatlarda.
+  // Ters eşleme kapalı biçimdedir: d = 1 / (1 − gx·x' − gy·y'), (x, y) = (x', y')·d. Taşan köşeler zemin rengi.
+  function warpPerspective(data, w, h, gx, gy, fill) {
+    const S = Math.max(w, h) / 2, cx = w / 2, cy = h / 2;
+    const fwd = (x, y) => { const u = (x - cx) / S, v = (y - cy) / S, d = 1 + gx * u + gy * v; return [u / d, v / d]; };
+    let u0 = Infinity, v0 = Infinity, u1 = -Infinity, v1 = -Infinity;
+    for (const [x, y] of [[0, 0], [w, 0], [0, h], [w, h]]) { const [u, v] = fwd(x, y); u0 = Math.min(u0, u); u1 = Math.max(u1, u); v0 = Math.min(v0, v); v1 = Math.max(v1, v); }
+    const W = Math.max(8, Math.min(2 * w, Math.round((u1 - u0) * S))), H = Math.max(8, Math.min(2 * h, Math.round((v1 - v0) * S)));
+    const sxs = (u1 - u0) / W, sys = (v1 - v0) / H, out = new Uint8ClampedArray(W * H * 4);
+    for (let Y = 0; Y < H; Y++) for (let X = 0; X < W; X++) {
+      const up = u0 + (X + 0.5) * sxs, vp = v0 + (Y + 0.5) * sys, den = 1 - gx * up - gy * vp, P = 4 * (Y * W + X);
+      const sx = den > 0.05 ? up / den * S + cx - 0.5 : -1, sy = den > 0.05 ? vp / den * S + cy - 0.5 : -1;
+      if (sx < 0 || sy < 0 || sx > w - 1 || sy > h - 1) { out[P] = fill[0]; out[P + 1] = fill[1]; out[P + 2] = fill[2]; out[P + 3] = 255; continue; }
+      const x0 = Math.floor(sx), y0 = Math.floor(sy), x1 = Math.min(w - 1, x0 + 1), y1 = Math.min(h - 1, y0 + 1), tx = sx - x0, ty = sy - y0;
+      for (let k = 0; k < 4; k++) {
+        const a = data[4 * (y0 * w + x0) + k], bb = data[4 * (y0 * w + x1) + k], c = data[4 * (y1 * w + x0) + k], d = data[4 * (y1 * w + x1) + k];
+        out[P + k] = (a * (1 - tx) + bb * tx) * (1 - ty) + (c * (1 - tx) + d * tx) * ty;
+      }
+    }
+    return { data: out, width: W, height: H };
   }
 
   // Fotoğraftan kenar: hangi pikselin hangi mürekkep olduğunu etiket haritası söyler, ama kenarın tam yeri
@@ -641,6 +758,6 @@
     return Math.round(medianOf(widths, widths.length) * 100) / 100;
   }
 
-  const api = { LIMITS, separate, smoothUpscale, photoUpscale, valleyThreshold, hueClusters, localGround, modeFilter, removeSpecksAndEdgeLines, vivid, edgeTransition };
+  const api = { LIMITS, separate, smoothUpscale, photoUpscale, estimateSkew, rotateRgba, estimatePerspective, warpPerspective, valleyThreshold, hueClusters, localGround, modeFilter, removeSpecksAndEdgeLines, vivid, edgeTransition };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.PhotoInkSeparation = api;
 })(typeof window !== 'undefined' ? window : globalThis);

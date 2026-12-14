@@ -228,3 +228,32 @@ console.log('ok photo-ink-separation ek: yumuşatma + lacivert');
   assert.ok(alphaAt(100, 80) === 255 && alphaAt(10, 10) === 0, 'iç dolu, dış boş');
 }
 console.log('ok photo-ink-separation ek: fotoğraftan kenar');
+
+// Yatık çekim: 4° yatık yazı bloğu düzeltilir; düz logo döndürülmez.
+{
+  const W = 360, H = 160, paper = [236, 234, 230], navy = [40, 50, 120];
+  const sc = scene(W, H, (x, y) => (inRect(x, y, 40, 50, 320, 70) || (inRect(x, y, 40, 90, 320, 110) && (x % 24) < 16)) ? [navy, 1] : [paper, 0], { light: false, noise: 4 });
+  const straight = S.separate(sc.data, W, H);
+  assert.ok(!(straight.quality.skew && straight.quality.skew.applied), 'düz logo döndürülmemeli: ' + JSON.stringify(straight.quality.skew));
+  const tilted = S.rotateRgba(sc.data, W, H, 4, paper);
+  const r = S.separate(tilted.data, tilted.width, tilted.height);
+  assert.ok(r.quality.skew && r.quality.skew.applied && Math.abs(Math.abs(r.quality.skew.angle) - 4) <= 0.3, 'yatıklık düzeltilmeli: ' + JSON.stringify(r.quality.skew));
+  const m = new Uint8Array(r.width * r.height); for (let p = 0; p < m.length; p++) m[p] = r.data[4 * p + 3] > 0;
+  assert.ok(Math.abs(S.estimateSkew(m, r.width, r.height).angle) <= 0.3, 'düzeltmeden sonra yatıklık kalmamalı');
+}
+console.log('ok photo-ink-separation ek: yatıklık düzeltme');
+
+// Yandan çekim (perspektif): dikey çizgileri birbirine yaklaşan blok yazı düzeltilir; düz yazıya dokunulmaz.
+{
+  const W = 400, H = 200, paper = [236, 234, 230], navy = [40, 50, 120];
+  const sc = scene(W, H, (x, y) => (inRect(x, y, 30, 40, 370, 60) || inRect(x, y, 30, 140, 370, 160) || (inRect(x, y, 30, 60, 370, 140) && (x % 40) < 14)) ? [navy, 1] : [paper, 0], { light: false, noise: 4 });
+  const straight = S.separate(sc.data, W, H);
+  assert.ok(!(straight.quality.perspective && straight.quality.perspective.applied), 'düz yazı perspektif düzeltilmemeli: ' + JSON.stringify(straight.quality.perspective));
+  const bent = S.warpPerspective(sc.data, W, H, 0, -0.15, paper);
+  const r = S.separate(bent.data, bent.width, bent.height);
+  assert.ok(r.quality.perspective && r.quality.perspective.applied && Math.abs(r.quality.perspective.gy - 0.15) <= 0.05, 'perspektif düzeltilmeli: ' + JSON.stringify(r.quality.perspective));
+  assert.equal(r.inks.length, 1);
+  const m = new Uint8Array(r.width * r.height); for (let p = 0; p < m.length; p++) m[p] = r.data[4 * p + 3] > 0;
+  assert.equal(S.estimatePerspective(m, r.width, r.height).gy, 0, 'düzeltmeden sonra yaklaşan dikey kalmamalı');
+}
+console.log('ok photo-ink-separation ek: perspektif düzeltme');
