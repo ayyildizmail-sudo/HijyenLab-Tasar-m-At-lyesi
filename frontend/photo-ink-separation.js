@@ -25,9 +25,14 @@
     closeShare: 0.004,     // çentik kapama yarıçapı: kesitin kısa kenarının binde 4'ü
     partShare: 0.0001,     // toplam mürekkebin on binde birinden küçük kopuk parça kırıntıdır
     darkTintSat: 5,         // koyu mürekkebin bir renge katılması için ortanca renklilik
+    darkTintHue: 30,       // ve ton farkı (derece); ince koyu yazı fotoğrafta mürekkebinden biraz kayık tonda çıkar
     sliverShare: 0.006,    // renkliye yapışık koyu parçanın en çok kalınlığı (kesit kısa kenarının binde 6'sı)
     skewMin: 0.8,          // bu açının altındaki yatıklık düzeltilmez (derece)
     skewGain: 1.015,        // izdüşüm keskinliği en az bu oranda artmalı (düz logoyu döndürmemek için)
+    lineMin: 0.6,          // satır hizalama: satırın kalan eğimi bu açının altındaysa dokunulmaz (derece)
+    lineMax: 8,            // bundan eğik satır tasarım sayılır, dokunulmaz
+    lineFit: 0.06,         // harf altlarının düz çizgiden ortanca sapması (harf yüksekliğine oranla)
+    lineBow: 0.04,         // satır ortasının uçlara göre bombesi (harf yüksekliğine oranla); kavisli yazı geçemez
     perspMin: 0.03,        // perspektif katsayısı bunun altındaysa düzeltilmez
     perspMax: 0.35,        // en çok bu kadar düzeltilir
     perspT: 8,             // eğilimin belirginliği (gürültüye oranı) en az bu olmalı
@@ -453,7 +458,7 @@
           // siyaha yakın çıkar) ve renklilik taşıyorsa, o mürekkebin koyu kaydıdır: ona katılır.
           const med = c => { const a = []; for (let p = 0; p < N; p += 1) if (clean[p] === DARK) a.push(data[4 * p + c]); return medianOf(a, a.length); };
           const dm = [med(0), med(1), med(2)], dSat = Math.max(...dm) - Math.min(...dm), dHue = hueOf(dm[0], dm[1], dm[2]);
-          let tint = -1, bd = LIMITS.tintHue;
+          let tint = -1, bd = LIMITS.darkTintHue;
           // Yalnız koyu renkli mürekkebe (lacivert, koyu yeşil, bordo) katılır; turuncu/kırmızı yanındaki gerçek siyah korunur.
           const darkInk = l => { const a = []; for (let p = 0; p < N; p += 3) if (clean[p] === l) a.push(Math.max(data[4 * p], data[4 * p + 1], data[4 * p + 2])); return a.length && medianOf(a, a.length) * gain < 0.55 * 255; };
           for (let l = 1; l < DARK; l++) { if (!inkCount[l]) continue; const d = hueDist(dHue, inkHue[l - 1]); if (d <= bd) { bd = d; tint = l; } }
@@ -543,11 +548,101 @@
         if (sameLogo(again)) { again.quality.perspective = { ...pe, applied: true }; if (quality.skew) again.quality.skew = quality.skew; return again; }
       }
     }
+    // Kavisli yüzey: satırlar farklı açıyla eğikse her satır ayrı hizalanır (bir kez).
+    if (options.lines !== false) {
+      const al = alignTextLines(clean, w, h);
+      if (al) {
+        const again = separate(shiftComponents(cleaned(), w, h, al, groundRgb), w, h, { ...options, deskew: false, perspective: false, lines: false });
+        if (sameLogo(again)) { again.quality.lines = true; if (quality.skew) again.quality.skew = quality.skew; if (quality.perspective) again.quality.perspective = quality.perspective; return again; }
+      }
+    }
     if (options.smooth) {
       const sm = photoUpscale(data, w, h, clean, K, paint, groundRgb, options.targetLong || LIMITS.smoothLong);
       return { ...base, ok: true, reason: base.reliable ? null : reasons[0], width: sm.width, height: sm.height, scale: sm.scale, data: sm.data, box: box.map(v => v * sm.scale) };
     }
     return { ...base, ok: true, reason: base.reliable ? null : reasons[0], data: out, box };
+  }
+
+  // Satır hizalama: kavisli yüzeyden (şişe, bardak) çekilen fotoğrafta her yazı satırı farklı açıyla eğik çıkar;
+  // tek açıyla döndürme hepsini düzeltemez. Benzer boydaki harflerden oluşan, alt çizgisi DÜZ ama eğik satırların
+  // harfleri dikeyde kaydırılarak hizalanır. Kavisli (tasarım gereği eğri) yazılar, büyük şekiller dokunulmaz.
+  // Dönüş: her bileşen için dikey kayma (piksel) ya da hiçbir satır uygun değilse null.
+  function alignTextLines(label, w, h) {
+    const N = w * h, comp = new Int32Array(N).fill(-1), comps = [], stack = new Int32Array(N);
+    for (let p0 = 0; p0 < N; p0++) {
+      if (!label[p0] || comp[p0] >= 0) continue;
+      const id = comps.length; let sp = 0, n = 0, x0 = w, x1 = -1, y0 = h, y1 = -1, sx = 0;
+      stack[sp++] = p0; comp[p0] = id;
+      while (sp) {
+        const p = stack[--sp], x = p % w, y = (p - x) / w; n++; sx += x;
+        if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y;
+        for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+          const xx = x + dx, yy = y + dy; if (xx < 0 || yy < 0 || xx >= w || yy >= h) continue;
+          const q = yy * w + xx; if (label[q] && comp[q] < 0) { comp[q] = id; stack[sp++] = q; }
+        }
+      }
+      comps.push({ id, n, x0, x1, y0, y1, cx: sx / n, hh: y1 - y0 + 1, line: -1 });
+    }
+    const cand = comps.filter(c => c.hh >= 6 && c.n >= 15).sort((a, b) => (a.y0 + a.y1) - (b.y0 + b.y1));
+    if (cand.length < 4) return null;
+    // Satır kümeleri: dikey örtüşmesi iki boyun büyüğünün yarısını aşan parçalar aynı satırdadır
+    // (büyük şekil küçük harfle, ince yazı iri yazıyla aynı satıra girmez).
+    const lines = [];
+    for (const c of cand) {
+      let best = null, bo = 0;
+      for (const L of lines) { const ov = Math.min(c.y1, L.y1) - Math.max(c.y0, L.y0); const o = ov / Math.max(c.hh, L.y1 - L.y0 + 1); if (o > 0.5 && o > bo) { bo = o; best = L; } }
+      if (best) { best.m.push(c); best.y0 = medianOf(best.m.map(m => m.y0), best.m.length); best.y1 = medianOf(best.m.map(m => m.y1), best.m.length); }
+      else lines.push({ m: [c], y0: c.y0, y1: c.y1 });
+    }
+    for (const L of lines) { const lh0 = medianOf(L.m.map(c => c.hh), L.m.length); L.m = L.m.filter(c => c.hh >= 0.6 * lh0 && c.hh <= 1.6 * lh0); }
+    const shift = new Float64Array(comps.length); let any = false;
+    for (const L of lines) {
+      const m = L.m; if (m.length < 4) continue;
+      const lh = medianOf(m.map(c => c.hh), m.length), xs = m.map(c => c.cx), span = Math.max(...m.map(c => c.x1)) - Math.min(...m.map(c => c.x0));
+      if (span < 3 * lh) continue;
+      // Theil–Sen eğimi: harf altları (p, y gibi kuyruklu harfler aykırı değer olarak elenir).
+      const sl = []; for (let i = 0; i < m.length; i++) for (let j = i + 1; j < m.length; j++) if (Math.abs(xs[j] - xs[i]) > lh * 0.5) sl.push((m[j].y1 - m[i].y1) / (xs[j] - xs[i]));
+      if (sl.length < 3) continue;
+      const slope = medianOf(sl, sl.length), ang = Math.abs(Math.atan(slope) * 180 / Math.PI);
+      const res = m.map(c => c.y1 - slope * c.cx), b = medianOf(res, res.length);
+      const dev = medianOf(res.map(r => Math.abs(r - b)), res.length);
+      if (ang < LIMITS.lineMin || ang > LIMITS.lineMax || dev > LIMITS.lineFit * lh) continue;
+      // Kavis denetimi: harfler soldan sağa üçe bölünür; ortadaki üçte birin sapması uçlarınkinden belirgin
+      // farklıysa satır bilerek kavisli tasarlanmıştır (yay biçimli yazı), hizalanmaz.
+      const ord = m.map((c, i) => [c.cx, res[i] - b]).sort((u, v) => u[0] - v[0]), k3 = Math.max(1, Math.floor(ord.length / 3));
+      const outer = ord.slice(0, k3).concat(ord.slice(ord.length - k3)).map(v => v[1]), mid = ord.slice(k3, ord.length - k3).map(v => v[1]);
+      if (!mid.length || Math.abs(medianOf(mid, mid.length) - medianOf(outer, outer.length)) > LIMITS.lineBow * lh) continue;
+      const xm = (Math.min(...xs) + Math.max(...xs)) / 2, x0 = Math.min(...m.map(c => c.x0)), x1 = Math.max(...m.map(c => c.x1));
+      // Satırın harfleri ve hemen üstündeki/altındaki küçük işaretler (ü noktası, şapka) birlikte kayar.
+      for (const c of comps) {
+        if (c.hh > 1.6 * lh || c.cx < x0 || c.cx > x1) continue;
+        const inLine = m.includes(c) || (c.hh < 0.6 * lh && c.y1 >= L.y0 - 0.9 * lh && c.y0 <= L.y1 + 0.3 * lh);
+        if (!inLine) continue;
+        shift[c.id] = -slope * (c.cx - xm); if (Math.abs(shift[c.id]) >= 0.5) any = true;
+      }
+    }
+    return any ? { comp, shift } : null;
+  }
+
+  // alignTextLines sonucunu fotoğrafa uygular: her bileşen çevresindeki 2 piksellik kenar halkasıyla birlikte
+  // dikeyde kaydırılır, boşalan yer zemin rengiyle doldurulur.
+  function shiftComponents(data, w, h, al, fill) {
+    const N = w * h, out = Uint8ClampedArray.from(data), owner = new Int32Array(N).fill(-1), R = 2;
+    for (let p = 0; p < N; p++) {
+      const c = al.comp[p]; if (c < 0 || !Math.round(al.shift[c])) continue;
+      const x = p % w, y = (p - x) / w;
+      for (let dy = -R; dy <= R; dy++) for (let dx = -R; dx <= R; dx++) {
+        const xx = x + dx, yy = y + dy; if (xx < 0 || yy < 0 || xx >= w || yy >= h) continue;
+        const q = yy * w + xx; if (al.comp[q] < 0 || al.comp[q] === c) owner[q] = c;
+      }
+    }
+    for (let p = 0; p < N; p++) if (owner[p] >= 0) { out[4 * p] = fill[0]; out[4 * p + 1] = fill[1]; out[4 * p + 2] = fill[2]; }
+    for (let p = 0; p < N; p++) {
+      const c = owner[p]; if (c < 0) continue;
+      const x = p % w, y = (p - x) / w, ny = y + Math.round(al.shift[c]); if (ny < 0 || ny >= h) continue;
+      const q = ny * w + x; out[4 * q] = data[4 * p]; out[4 * q + 1] = data[4 * p + 1]; out[4 * q + 2] = data[4 * p + 2];
+    }
+    return out;
   }
 
   // Yatıklık ölçümü: mürekkep piksellerinin yatay ve dikey izdüşümleri en keskin (satır/sütunlar en dolu)
@@ -804,6 +899,6 @@
     return Math.round(medianOf(widths, widths.length) * 100) / 100;
   }
 
-  const api = { LIMITS, separate, smoothUpscale, photoUpscale, estimateSkew, rotateRgba, estimatePerspective, warpPerspective, removeBorderWedges, valleyThreshold, hueClusters, localGround, modeFilter, removeSpecksAndEdgeLines, vivid, edgeTransition };
+  const api = { LIMITS, separate, smoothUpscale, photoUpscale, estimateSkew, rotateRgba, estimatePerspective, warpPerspective, removeBorderWedges, alignTextLines, shiftComponents, valleyThreshold, hueClusters, localGround, modeFilter, removeSpecksAndEdgeLines, vivid, edgeTransition };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.PhotoInkSeparation = api;
 })(typeof window !== 'undefined' ? window : globalThis);

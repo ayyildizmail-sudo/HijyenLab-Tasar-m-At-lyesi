@@ -243,6 +243,19 @@ console.log('ok photo-ink-separation ek: fotoğraftan kenar');
 }
 console.log('ok photo-ink-separation ek: yatıklık düzeltme');
 
+// Kavisli yüzey: düz ama 2° eğik harf satırı hizalanır; yay biçimli (tasarım) satıra ve büyük şekle dokunulmaz.
+{
+  const W = 400, H = 200;
+  const mk = (yOf) => { const lab = new Uint8Array(W * H); for (let i = 0; i < 8; i++) { const x0 = 30 + i * 40, yb = Math.round(yOf(x0 + 12)); for (let y = yb - 24; y < yb; y++) for (let x = x0; x < x0 + 24; x++) lab[y * W + x] = 1; } for (let y = 10; y < 190; y++) for (let x = 360; x < 380; x++) lab[y * W + x] = 1; return lab; };
+  const tilt = S.alignTextLines(mk(x => 100 + Math.tan(2 * Math.PI / 180) * x), W, H);
+  assert.ok(tilt, 'eğik satır hizalanmalı');
+  const bar = tilt.comp[100 * W + 370]; assert.strictEqual(tilt.shift[bar], 0, 'büyük şekil kaymamalı');
+  const arc = S.alignTextLines(mk(x => 120 - 0.00015 * (x - 170) * (x - 170) + 0.03 * x), W, H);
+  assert.ok(arc === null, 'kavisli satır hizalanmamalı');
+  assert.ok(S.alignTextLines(mk(() => 100), W, H) === null, 'düz satıra dokunulmamalı');
+}
+console.log('ok photo-ink-separation ek: satır hizalama');
+
 // Yandan çekim (perspektif): dikey çizgileri birbirine yaklaşan blok yazı düzeltilir; düz yazıya dokunulmaz.
 {
   const W = 400, H = 200, paper = [236, 234, 230], navy = [40, 50, 120];
