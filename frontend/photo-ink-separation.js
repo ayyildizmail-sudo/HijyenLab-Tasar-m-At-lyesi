@@ -27,7 +27,7 @@
     darkTintSat: 5,         // koyu mürekkebin bir renge katılması için ortanca renklilik
     sliverShare: 0.006,    // renkliye yapışık koyu parçanın en çok kalınlığı (kesit kısa kenarının binde 6'sı)
     skewMin: 0.8,          // bu açının altındaki yatıklık düzeltilmez (derece)
-    skewGain: 1.02,        // izdüşüm keskinliği en az bu oranda artmalı (düz logoyu döndürmemek için)
+    skewGain: 1.015,        // izdüşüm keskinliği en az bu oranda artmalı (düz logoyu döndürmemek için)
     perspMin: 0.03,        // perspektif katsayısı bunun altındaysa düzeltilmez
     perspMax: 0.35,        // en çok bu kadar düzeltilir
     perspT: 8,             // eğilimin belirginliği (gürültüye oranı) en az bu olmalı
@@ -518,7 +518,10 @@
       return fixData;
     };
     const sameLogo = r2 => r2.ok && r2.inks.length === used.length && r2.quality.polarity === polarity &&
-      Math.abs(r2.quality.coverage - quality.coverage) <= 0.35 * quality.coverage && r2.reasons.length <= reasons.length;
+      r2.reasons.length <= reasons.length && (Math.abs(r2.quality.coverage - quality.coverage) <= 0.35 * quality.coverage ||
+      // Düzeltme bir sorun uyarısını kaldırdıysa (ör. bulanık), eğik çekimde kaybolan ince parçalar geri gelmiş
+      // demektir: mürekkep payının %75'e kadar artmasına izin verilir.
+      (r2.reasons.length < reasons.length && r2.quality.coverage > quality.coverage && r2.quality.coverage <= 1.75 * quality.coverage));
     // Yatık çekim: logo 0.8°–15° yatıksa kesit o açı kadar döndürülür ve bir kez yeniden ayrıştırılır.
     if (options.deskew !== false) {
       const sk = estimateSkew(clean, w, h);
