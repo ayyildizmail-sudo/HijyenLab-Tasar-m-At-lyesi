@@ -1745,5 +1745,22 @@
  "Baskı yüzeyi aranıyor.": "جارٍ البحث عن السطح المطبوع.",
  "Baskı düzleştiriliyor.": "جارٍ تسوية الطباعة.",
  "Yazılar okunuyor ve temizleniyor.": "جارٍ قراءة النص وتنظيفه.",
- "Sonuç ambalaja yerleştiriliyor.": "جارٍ وضع النتيجة على العبوة."
+ "Sonuç ambalaja yerleştiriliyor.": "جارٍ وضع النتيجة على العبوة.",
+ "Çerçevedeki renkler ayrılıyor…": "جارٍ فصل الألوان داخل الإطار…",
+ "Fotoğraftan ayrılan logo": "الشعار المفصول من الصورة",
+ "Logonuz bu çerçevenin içinde mi?": "هل شعارك داخل هذا الإطار؟",
+ "Köşeleri sürükleyerek çerçeveyi yalnız logonuzun etrafına getirin. Adres, telefon gibi yazıları dışarıda bırakın.": "اسحب الزوايا ليحيط الإطار بشعارك فقط. اترك النصوص مثل العنوان والهاتف خارجه.",
+ "↻ Döndür": "↻ تدوير",
+ "Fotoğraf net değil — tasarımcımız hazırlasın": "الصورة غير واضحة — دع مصممنا يجهزه",
+ "Logonuz böyle mi görünüyor?": "هل يبدو شعارك هكذا؟",
+ "Tüm harfler ve parçalar duruyor mu kontrol edin. Bu bir önizlemedir; baskı dosyası ekibimizce ayrıca hazırlanır.": "تحقق من وجود جميع الحروف والأجزاء. هذه معاينة؛ يُعدّ فريقنا ملف الطباعة بشكل منفصل.",
+ "Çerçeveyi düzelt": "عدّل الإطار",
+ "Evet": "نعم",
+ "Logonuzu tasarımcımız hazırlasın": "دع مصممنا يجهّز شعارك",
+ "Bu fotoğraftan logonuzu güvenle ayıramadık. Yanlış bir görünüm ve fiyat göstermemek için logonuzu tasarımcımız hazırlasın.": "لم نتمكن من فصل شعارك من هذه الصورة بشكل موثوق. حتى لا نعرض عليك معاينة وسعرًا خاطئين، دع مصممنا يجهّز شعارك.",
+ "Logo çerçevesi. Ok tuşlarıyla taşıyın.": "إطار الشعار. حرّكه بمفاتيح الأسهم.",
+ "Sol üst köşe": "الزاوية العلوية اليسرى",
+ "Sağ üst köşe": "الزاوية العلوية اليمنى",
+ "Sol alt köşe": "الزاوية السفلية اليسرى",
+ "Sağ alt köşe": "الزاوية السفلية اليمنى"
 }

@@ -1745,5 +1745,22 @@
  "Baskı yüzeyi aranıyor.": "Looking for the printed surface.",
  "Baskı düzleştiriliyor.": "Straightening the print.",
  "Yazılar okunuyor ve temizleniyor.": "Reading and cleaning up the text.",
- "Sonuç ambalaja yerleştiriliyor.": "Placing the result on the package."
+ "Sonuç ambalaja yerleştiriliyor.": "Placing the result on the package.",
+ "Çerçevedeki renkler ayrılıyor…": "Separating the colours inside the frame…",
+ "Fotoğraftan ayrılan logo": "Logo separated from the photo",
+ "Logonuz bu çerçevenin içinde mi?": "Is your logo inside this frame?",
+ "Köşeleri sürükleyerek çerçeveyi yalnız logonuzun etrafına getirin. Adres, telefon gibi yazıları dışarıda bırakın.": "Drag the corners so the frame fits only around your logo. Leave text such as the address and phone number outside.",
+ "↻ Döndür": "↻ Rotate",
+ "Fotoğraf net değil — tasarımcımız hazırlasın": "Photo not clear — let our designer prepare it",
+ "Logonuz böyle mi görünüyor?": "Does your logo look like this?",
+ "Tüm harfler ve parçalar duruyor mu kontrol edin. Bu bir önizlemedir; baskı dosyası ekibimizce ayrıca hazırlanır.": "Check that all letters and parts are there. This is a preview; our team prepares the print file separately.",
+ "Çerçeveyi düzelt": "Adjust the frame",
+ "Evet": "Yes",
+ "Logonuzu tasarımcımız hazırlasın": "Let our designer prepare your logo",
+ "Bu fotoğraftan logonuzu güvenle ayıramadık. Yanlış bir görünüm ve fiyat göstermemek için logonuzu tasarımcımız hazırlasın.": "We could not reliably separate your logo from this photo. So that we do not show you a wrong preview and price, let our designer prepare your logo.",
+ "Logo çerçevesi. Ok tuşlarıyla taşıyın.": "Logo frame. Move it with the arrow keys.",
+ "Sol üst köşe": "Top left corner",
+ "Sağ üst köşe": "Top right corner",
+ "Sol alt köşe": "Bottom left corner",
+ "Sağ alt köşe": "Bottom right corner"
 }

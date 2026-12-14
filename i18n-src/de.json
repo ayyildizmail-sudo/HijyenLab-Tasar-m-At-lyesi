@@ -1745,5 +1745,22 @@
  "Baskı yüzeyi aranıyor.": "Bedruckte Fläche wird gesucht.",
  "Baskı düzleştiriliyor.": "Druck wird begradigt.",
  "Yazılar okunuyor ve temizleniyor.": "Text wird gelesen und bereinigt.",
- "Sonuç ambalaja yerleştiriliyor.": "Ergebnis wird auf die Verpackung gesetzt."
+ "Sonuç ambalaja yerleştiriliyor.": "Ergebnis wird auf die Verpackung gesetzt.",
+ "Çerçevedeki renkler ayrılıyor…": "Die Farben im Rahmen werden getrennt…",
+ "Fotoğraftan ayrılan logo": "Aus dem Foto getrenntes Logo",
+ "Logonuz bu çerçevenin içinde mi?": "Ist Ihr Logo in diesem Rahmen?",
+ "Köşeleri sürükleyerek çerçeveyi yalnız logonuzun etrafına getirin. Adres, telefon gibi yazıları dışarıda bırakın.": "Ziehen Sie die Ecken, bis der Rahmen nur Ihr Logo umschließt. Lassen Sie Texte wie Adresse und Telefonnummer draußen.",
+ "↻ Döndür": "↻ Drehen",
+ "Fotoğraf net değil — tasarımcımız hazırlasın": "Foto nicht scharf – unser Designer bereitet es vor",
+ "Logonuz böyle mi görünüyor?": "Sieht Ihr Logo so aus?",
+ "Tüm harfler ve parçalar duruyor mu kontrol edin. Bu bir önizlemedir; baskı dosyası ekibimizce ayrıca hazırlanır.": "Prüfen Sie, ob alle Buchstaben und Teile vorhanden sind. Dies ist eine Vorschau; die Druckdatei erstellt unser Team separat.",
+ "Çerçeveyi düzelt": "Rahmen anpassen",
+ "Evet": "Ja",
+ "Logonuzu tasarımcımız hazırlasın": "Lassen Sie Ihr Logo von unserem Designer vorbereiten",
+ "Bu fotoğraftan logonuzu güvenle ayıramadık. Yanlış bir görünüm ve fiyat göstermemek için logonuzu tasarımcımız hazırlasın.": "Wir konnten Ihr Logo aus diesem Foto nicht zuverlässig trennen. Damit wir Ihnen keine falsche Ansicht und keinen falschen Preis zeigen, lassen Sie Ihr Logo von unserem Designer vorbereiten.",
+ "Logo çerçevesi. Ok tuşlarıyla taşıyın.": "Logo-Rahmen. Mit den Pfeiltasten verschieben.",
+ "Sol üst köşe": "Obere linke Ecke",
+ "Sağ üst köşe": "Obere rechte Ecke",
+ "Sol alt köşe": "Untere linke Ecke",
+ "Sağ alt köşe": "Untere rechte Ecke"
 }

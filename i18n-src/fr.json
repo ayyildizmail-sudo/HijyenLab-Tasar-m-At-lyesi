@@ -1745,5 +1745,22 @@
  "Baskı yüzeyi aranıyor.": "Recherche de la surface imprimée.",
  "Baskı düzleştiriliyor.": "Redressement de l’impression.",
  "Yazılar okunuyor ve temizleniyor.": "Lecture et nettoyage du texte.",
- "Sonuç ambalaja yerleştiriliyor.": "Placement du résultat sur l’emballage."
+ "Sonuç ambalaja yerleştiriliyor.": "Placement du résultat sur l’emballage.",
+ "Çerçevedeki renkler ayrılıyor…": "Séparation des couleurs dans le cadre…",
+ "Fotoğraftan ayrılan logo": "Logo extrait de la photo",
+ "Logonuz bu çerçevenin içinde mi?": "Votre logo est-il dans ce cadre ?",
+ "Köşeleri sürükleyerek çerçeveyi yalnız logonuzun etrafına getirin. Adres, telefon gibi yazıları dışarıda bırakın.": "Faites glisser les coins pour que le cadre entoure uniquement votre logo. Laissez à l'extérieur les textes comme l'adresse et le téléphone.",
+ "↻ Döndür": "↻ Pivoter",
+ "Fotoğraf net değil — tasarımcımız hazırlasın": "Photo pas nette — laissez notre graphiste le préparer",
+ "Logonuz böyle mi görünüyor?": "Votre logo ressemble-t-il à ceci ?",
+ "Tüm harfler ve parçalar duruyor mu kontrol edin. Bu bir önizlemedir; baskı dosyası ekibimizce ayrıca hazırlanır.": "Vérifiez que toutes les lettres et tous les éléments sont présents. Ceci est un aperçu ; notre équipe prépare le fichier d'impression séparément.",
+ "Çerçeveyi düzelt": "Ajuster le cadre",
+ "Evet": "Oui",
+ "Logonuzu tasarımcımız hazırlasın": "Laissez notre graphiste préparer votre logo",
+ "Bu fotoğraftan logonuzu güvenle ayıramadık. Yanlış bir görünüm ve fiyat göstermemek için logonuzu tasarımcımız hazırlasın.": "Nous n'avons pas pu extraire votre logo de cette photo de manière fiable. Pour ne pas vous montrer un aperçu et un prix erronés, laissez notre graphiste préparer votre logo.",
+ "Logo çerçevesi. Ok tuşlarıyla taşıyın.": "Cadre du logo. Déplacez-le avec les flèches du clavier.",
+ "Sol üst köşe": "Coin supérieur gauche",
+ "Sağ üst köşe": "Coin supérieur droit",
+ "Sol alt köşe": "Coin inférieur gauche",
+ "Sağ alt köşe": "Coin inférieur droit"
 }

@@ -291,7 +291,7 @@ let lastUploadedFile=null,selectedPdfLogoFile=null;
 const photoSourceFiles=new WeakSet();
 const logoFileHandler=$('upload').onchange,photoFileHandler=$('photoUpload').onchange;
 async function routeImageCandidate(file,mode='auto'){
- if(!file)return;
+ if(!file)return;const ingressMode=mode;
  let textureOnlyProposal=false;
  if(photoSourceFiles.has(file)&&['logo','artwork'].includes(mode)){status('Bu dosya ürün fotoğrafı olarak tanındı. Etiketini değiştirerek ambalajın tamamını basamayız; temiz logo dosyasını ayrıca yükleyin.');return;}
  if(file.size>8*1024*1024){status('Dosya en fazla 8 MB olmalı.');return;}
@@ -317,7 +317,9 @@ else if(mode==='auto'){const priorPhotoEvidence=!cleanNativeSurface&&(detection.
  if(mode==='logo')return logoFileHandler({target:{files:[file],value:''}});
  // Texture alone remains an overridable review hint. Ready flat graphics are
  // classified before this branch; physical-photo routing keeps its safety lock.
- if(mode==='photo'&&!textureOnlyProposal)photoSourceFiles.add(file);
+ if(mode==='photo'&&!textureOnlyProposal){photoSourceFiles.add(file);
+  // Fotoğraf (14 Aralık 2026): logonun yeri tahmin edilmez; müşteri çerçeveyi kendisi seçer (package-photo-ui.js).
+  if(ingressMode==='auto'&&globalThis.PackagePhotoUI?.claimPhoto?.(file))return;}
  photoKind=mode==='artwork'?'artwork':'photo';return photoFileHandler({target:{files:[file],value:''}});
 }
 $('unifiedUpload').onchange=async e=>{const file=e.target.files[0];e.target.value='';await routeUploadedFile(file);};

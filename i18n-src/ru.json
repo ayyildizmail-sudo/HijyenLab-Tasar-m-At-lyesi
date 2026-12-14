@@ -1745,5 +1745,22 @@
  "Baskı yüzeyi aranıyor.": "Поиск поверхности с печатью.",
  "Baskı düzleştiriliyor.": "Выравнивание печати.",
  "Yazılar okunuyor ve temizleniyor.": "Распознавание и очистка текста.",
- "Sonuç ambalaja yerleştiriliyor.": "Размещение результата на упаковке."
+ "Sonuç ambalaja yerleştiriliyor.": "Размещение результата на упаковке.",
+ "Çerçevedeki renkler ayrılıyor…": "Разделяем цвета внутри рамки…",
+ "Fotoğraftan ayrılan logo": "Логотип, выделенный из фото",
+ "Logonuz bu çerçevenin içinde mi?": "Ваш логотип внутри этой рамки?",
+ "Köşeleri sürükleyerek çerçeveyi yalnız logonuzun etrafına getirin. Adres, telefon gibi yazıları dışarıda bırakın.": "Перетащите углы, чтобы рамка охватывала только ваш логотип. Оставьте снаружи такие надписи, как адрес и телефон.",
+ "↻ Döndür": "↻ Повернуть",
+ "Fotoğraf net değil — tasarımcımız hazırlasın": "Фото нечёткое — пусть подготовит наш дизайнер",
+ "Logonuz böyle mi görünüyor?": "Ваш логотип выглядит так?",
+ "Tüm harfler ve parçalar duruyor mu kontrol edin. Bu bir önizlemedir; baskı dosyası ekibimizce ayrıca hazırlanır.": "Проверьте, что все буквы и элементы на месте. Это предварительный просмотр; файл для печати наша команда готовит отдельно.",
+ "Çerçeveyi düzelt": "Поправить рамку",
+ "Evet": "Да",
+ "Logonuzu tasarımcımız hazırlasın": "Пусть ваш логотип подготовит наш дизайнер",
+ "Bu fotoğraftan logonuzu güvenle ayıramadık. Yanlış bir görünüm ve fiyat göstermemek için logonuzu tasarımcımız hazırlasın.": "Нам не удалось надёжно выделить логотип из этого фото. Чтобы не показывать неверный вид и цену, пусть ваш логотип подготовит наш дизайнер.",
+ "Logo çerçevesi. Ok tuşlarıyla taşıyın.": "Рамка логотипа. Перемещайте клавишами со стрелками.",
+ "Sol üst köşe": "Левый верхний угол",
+ "Sağ üst köşe": "Правый верхний угол",
+ "Sol alt köşe": "Левый нижний угол",
+ "Sağ alt köşe": "Правый нижний угол"
 }

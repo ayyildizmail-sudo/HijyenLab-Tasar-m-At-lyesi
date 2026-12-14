@@ -1745,5 +1745,22 @@
  "Baskı yüzeyi aranıyor.": "Se caută suprafața imprimată.",
  "Baskı düzleştiriliyor.": "Se îndreaptă imprimarea.",
  "Yazılar okunuyor ve temizleniyor.": "Se citește și se curăță textul.",
- "Sonuç ambalaja yerleştiriliyor.": "Se plasează rezultatul pe ambalaj."
+ "Sonuç ambalaja yerleştiriliyor.": "Se plasează rezultatul pe ambalaj.",
+ "Çerçevedeki renkler ayrılıyor…": "Se separă culorile din cadru…",
+ "Fotoğraftan ayrılan logo": "Logo separat din fotografie",
+ "Logonuz bu çerçevenin içinde mi?": "Logoul dumneavoastră este în acest cadru?",
+ "Köşeleri sürükleyerek çerçeveyi yalnız logonuzun etrafına getirin. Adres, telefon gibi yazıları dışarıda bırakın.": "Trageți de colțuri astfel încât cadrul să cuprindă doar logoul. Lăsați în afară textele precum adresa și telefonul.",
+ "↻ Döndür": "↻ Rotiți",
+ "Fotoğraf net değil — tasarımcımız hazırlasın": "Fotografia nu este clară — lăsați designerul nostru să o pregătească",
+ "Logonuz böyle mi görünüyor?": "Logoul dumneavoastră arată așa?",
+ "Tüm harfler ve parçalar duruyor mu kontrol edin. Bu bir önizlemedir; baskı dosyası ekibimizce ayrıca hazırlanır.": "Verificați dacă toate literele și elementele sunt prezente. Aceasta este o previzualizare; fișierul de tipar este pregătit separat de echipa noastră.",
+ "Çerçeveyi düzelt": "Ajustați cadrul",
+ "Evet": "Da",
+ "Logonuzu tasarımcımız hazırlasın": "Lăsați designerul nostru să vă pregătească logoul",
+ "Bu fotoğraftan logonuzu güvenle ayıramadık. Yanlış bir görünüm ve fiyat göstermemek için logonuzu tasarımcımız hazırlasın.": "Nu am putut separa în mod sigur logoul din această fotografie. Pentru a nu vă arăta o previzualizare și un preț greșite, lăsați designerul nostru să vă pregătească logoul.",
+ "Logo çerçevesi. Ok tuşlarıyla taşıyın.": "Cadrul logoului. Mutați-l cu tastele săgeți.",
+ "Sol üst köşe": "Colțul din stânga sus",
+ "Sağ üst köşe": "Colțul din dreapta sus",
+ "Sol alt köşe": "Colțul din stânga jos",
+ "Sağ alt köşe": "Colțul din dreapta jos"
 }

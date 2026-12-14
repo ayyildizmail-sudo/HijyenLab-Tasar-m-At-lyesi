@@ -1,0 +1,344 @@
+/* Çerçevelenmiş fotoğraf kesitinden düz renkli logo (14 Aralık 2026 kararı).
+   Müşteri fotoğrafta logonun çevresine çerçeveyi kendisi koyar; bu modül yalnız o kesiti işler.
+   Yapay zekâ, model, yazı tanıma (OCR) ve dış servis yoktur; her adım belirlenimlidir (aynı giriş → aynı çıkış):
+   1) Renkli mürekkep: doygunluğu (max−min) yüksek pikseller ton histogramında en çok 3 kümeye ayrılır.
+      Kesitin kenarını ve çoğunluğunu kaplayan renk kümesi zemindir (ör. kırmızı kamyon kapısı), mürekkep sayılmaz.
+   2) Renksiz mürekkep: yerel zemin parlaklığı (blok yüksek yüzdeliği → genişletme → yumuşatma) tahmin edilir;
+      zeminden belirgin koyu pikseller koyu mürekkep, koyu zeminde belirgin açık pikseller açık mürekkep olur.
+   3) 3×3 çoğunluk süzgeci, küçük kırıntıların ve kesit kenarına değen ince düz çizgilerin silinmesi.
+   4) Her mürekkep tek düz renge boyanır; geri kalan her şey şeffaftır.
+   5) Güven denetimi: 3'ten çok mürekkep, çok az ya da çok fazla mürekkep, bulanık kenar → fiyat gösterilmez,
+      tasarımcıya yönlendirilir. Yanlış logo sessizce gösterilmez. */
+(function (root) {
+  'use strict';
+  const LIMITS = Object.freeze({
+    satInk: 50,            // "açıkça renkli" piksel: max−min
+    lumDelta: 55,          // zeminden bu kadar koyu/açık renksiz piksel mürekkeptir
+    maxInks: 3,
+    minCoverage: 0.01,     // kesitin %1'inden az mürekkep: güvenilmez
+    maxCoverage: 0.7,      // kesitin %70'inden çok mürekkep: zemin ayrılamadı
+    maxEdgeWidth: 4.5,     // kenar geçişi (piksel, medyan): daha genişse bulanık
+    minSide: 40            // kesitin kısa kenarı (piksel)
+  });
+  const DARK_RGB = [25, 25, 25], LIGHT_RGB = [255, 255, 255];
+
+  const hex = rgb => '#' + rgb.map(v => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0')).join('');
+  function medianOf(arr, n) { if (!n) return 0; const s = Float64Array.from(arr.subarray ? arr.subarray(0, n) : arr.slice(0, n)).sort(); return s[n >> 1]; }
+
+  // Ton (derece) — doygun pikseller için.
+  function hueOf(r, g, b) {
+    const mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn;
+    if (!d) return 0;
+    let h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4;
+    h *= 60; return h < 0 ? h + 360 : h;
+  }
+
+  // Yerel zemin parlaklığı: B×B bloklarda yüzdelik → R blok genişletme (max veya min) → 2 kez 3×3 ortalama → çift doğrusal.
+  // Yüksek yüzdelik (koyu mürekkep için) küçük parlama lekelerinden etkilenmez; genişletme kalın harflerin içini de zemine bağlar.
+  function localGround(lum, w, h, bright, skip) {
+    const short = Math.min(w, h), B = Math.max(4, Math.round(short / 30)), bw = Math.ceil(w / B), bh = Math.ceil(h / B);
+    const blk = new Float32Array(bw * bh), hist = new Uint32Array(256), q = bright ? 0.9 : 0.1;
+    for (let by = 0; by < bh; by++) for (let bx = 0; bx < bw; bx++) {
+      hist.fill(0); let n = 0;
+      for (let y = by * B; y < Math.min(h, by * B + B); y++) for (let x = bx * B; x < Math.min(w, bx * B + B); x++) { if (skip && skip[y * w + x]) continue; hist[lum[y * w + x] | 0]++; n++; }
+      // Yalnız renkli mürekkep olan blok: genişletmede etkisiz değer (komşu blok belirler).
+      if (!n) { blk[by * bw + bx] = bright ? 0 : 255; continue; }
+      const target = q * (n - 1); let acc = 0, v = 0;
+      for (; v < 255; v++) { acc += hist[v]; if (acc > target) break; }
+      blk[by * bw + bx] = v;
+    }
+    const R = Math.max(1, Math.round(short / 3 / B));
+    let cur = new Float32Array(bw * bh);
+    // Ayrılabilir genişletme (önce yatay, sonra dikey).
+    const tmp = new Float32Array(bw * bh);
+    for (let y = 0; y < bh; y++) for (let x = 0; x < bw; x++) {
+      let m = bright ? 0 : 255;
+      for (let d = -R; d <= R; d++) { const xx = x + d; if (xx < 0 || xx >= bw) continue; const v = blk[y * bw + xx]; m = bright ? Math.max(m, v) : Math.min(m, v); }
+      tmp[y * bw + x] = m;
+    }
+    for (let y = 0; y < bh; y++) for (let x = 0; x < bw; x++) {
+      let m = bright ? 0 : 255;
+      for (let d = -R; d <= R; d++) { const yy = y + d; if (yy < 0 || yy >= bh) continue; const v = tmp[yy * bw + x]; m = bright ? Math.max(m, v) : Math.min(m, v); }
+      cur[y * bw + x] = m;
+    }
+    for (let pass = 0; pass < 2; pass++) {
+      const next = new Float32Array(bw * bh);
+      for (let y = 0; y < bh; y++) for (let x = 0; x < bw; x++) {
+        let s = 0, n = 0;
+        for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const yy = y + dy, xx = x + dx; if (yy >= 0 && yy < bh && xx >= 0 && xx < bw) { s += cur[yy * bw + xx]; n++; } }
+        next[y * bw + x] = s / n;
+      }
+      cur = next;
+    }
+    const out = new Float32Array(w * h);
+    for (let y = 0; y < h; y++) {
+      const fy = Math.min(bh - 1, Math.max(0, (y + 0.5) / B - 0.5)), y0 = Math.floor(fy), y1 = Math.min(bh - 1, y0 + 1), ty = fy - y0;
+      for (let x = 0; x < w; x++) {
+        const fx = Math.min(bw - 1, Math.max(0, (x + 0.5) / B - 0.5)), x0 = Math.floor(fx), x1 = Math.min(bw - 1, x0 + 1), tx = fx - x0;
+        out[y * w + x] = (cur[y0 * bw + x0] * (1 - tx) + cur[y0 * bw + x1] * tx) * (1 - ty) + (cur[y1 * bw + x0] * (1 - tx) + cur[y1 * bw + x1] * tx) * ty;
+      }
+    }
+    return out;
+  }
+
+  // Ton histogramından en çok birkaç küme: dairesel yumuşatma, tepe → iki yandaki vadiye kadar.
+  function hueClusters(hues, n, minCount) {
+    const hist = new Float64Array(36);
+    for (let i = 0; i < n; i++) hist[Math.min(35, (hues[i] / 10) | 0)]++;
+    const sm = new Float64Array(36);
+    for (let i = 0; i < 36; i++) sm[i] = (hist[(i + 35) % 36] + 2 * hist[i] + hist[(i + 1) % 36]) / 4;
+    const owner = new Int8Array(36).fill(-1), clusters = [];
+    const peaks = [];
+    for (let i = 0; i < 36; i++) if (sm[i] > 0 && sm[i] >= sm[(i + 35) % 36] && sm[i] > sm[(i + 1) % 36]) peaks.push(i);
+    peaks.sort((a, b) => sm[b] - sm[a]);
+    for (const p of peaks) {
+      if (owner[p] >= 0) continue;
+      const id = clusters.length, bins = [p]; owner[p] = id;
+      for (const dir of [-1, 1]) {
+        let i = p, prev = sm[p];
+        for (let step = 0; step < 17; step++) {
+          const j = (i + dir + 36) % 36;
+          if (owner[j] >= 0 || sm[j] > prev || sm[j] === 0) break;
+          owner[j] = id; bins.push(j); prev = sm[j]; i = j;
+        }
+      }
+      let count = 0; for (const b of bins) count += hist[b];
+      clusters.push({ id, bins, count });
+    }
+    const keep = clusters.filter(c => c.count >= minCount).sort((a, b) => b.count - a.count);
+    return { owner, clusters: keep };
+  }
+
+  // Oran histogramında (0–1.2, 60 kutu) 0.25–0.75 arasındaki en derin vadi; mürekkep tarafı en az %0.3 olmalı.
+  function valleyThreshold(skip, N, ratio) {
+    const BINS = 60, hist = new Float64Array(BINS); let n = 0;
+    for (let p = 0; p < N; p++) { if (skip[p]) continue; hist[Math.min(BINS - 1, Math.max(0, (ratio(p) / 1.2 * BINS) | 0))]++; n++; }
+    if (!n) return 0;
+    const sm = new Float64Array(BINS);
+    for (let i = 0; i < BINS; i++) { let s = 0, k = 0; for (let d = -2; d <= 2; d++) { const j = i + d; if (j >= 0 && j < BINS) { s += hist[j]; k++; } } sm[i] = s / k; }
+    const lo = Math.round(0.25 / 1.2 * BINS), hi = Math.round(0.75 / 1.2 * BINS);
+    let best = -1; for (let i = lo; i <= hi; i++) if (best < 0 || sm[i] < sm[best]) best = i;
+    let below = 0; for (let i = 0; i < best; i++) below += hist[i];
+    let peakAbove = 0; for (let i = best; i < BINS; i++) peakAbove = Math.max(peakAbove, sm[i]);
+    // Gerçek vadi: zemin tepesinin %15'inden sığ değil ve altında mürekkep var.
+    if (below < 0.003 * n || sm[best] > 0.15 * peakAbove) return 0;
+    return (best + 0.5) / BINS * 1.2;
+  }
+
+  // r yarıçaplı çoğunluk süzgeci (integral görüntülerle).
+  function modeFilter(label, w, h, K, r = 1) {
+    const W = w + 1, sums = [];
+    for (let k = 0; k < K; k++) {
+      const s = new Int32Array(W * (h + 1));
+      for (let y = 0; y < h; y++) { let row = 0; for (let x = 0; x < w; x++) { row += label[y * w + x] === k ? 1 : 0; s[(y + 1) * W + x + 1] = s[y * W + x + 1] + row; } }
+      sums.push(s);
+    }
+    const out = new Uint8Array(w * h);
+    for (let y = 0; y < h; y++) {
+      const ya = Math.max(0, y - r), yb = Math.min(h, y + r + 1);
+      for (let x = 0; x < w; x++) {
+        const xa = Math.max(0, x - r), xb = Math.min(w, x + r + 1);
+        let best = label[y * w + x], bestN = -1;
+        for (let k = 0; k < K; k++) { const s = sums[k], c = s[yb * W + xb] - s[ya * W + xb] - s[yb * W + xa] + s[ya * W + xa]; if (c > bestN || (c === bestN && k === label[y * w + x])) { bestN = c; best = k; } }
+        out[y * w + x] = best;
+      }
+    }
+    return out;
+  }
+
+  // 8-bağlantılı bileşenler; kırıntılar ve kenara değen ince düz çizgiler silinir.
+  function removeSpecksAndEdgeLines(label, w, h) {
+    const N = w * h, comp = new Int32Array(N).fill(-1), stack = new Int32Array(N), short = Math.min(w, h);
+    const minArea = Math.max(4, Math.round(N * 0.00002)), lineThick = Math.max(3, short * 0.025);
+    let removedSpecks = 0, removedLines = 0, id = 0;
+    for (let s = 0; s < N; s++) {
+      if (!label[s] || comp[s] >= 0) continue;
+      let top = 0, area = 0, x0 = w, y0 = h, x1 = -1, y1 = -1;
+      stack[top++] = s; comp[s] = id;
+      const members = [];
+      while (top) {
+        const p = stack[--top], x = p % w, y = (p - x) / w; members.push(p); area++;
+        if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y;
+        for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+          const xx = x + dx, yy = y + dy; if (xx < 0 || yy < 0 || xx >= w || yy >= h) continue;
+          const q = yy * w + xx; if (label[q] && comp[q] < 0) { comp[q] = id; stack[top++] = q; }
+        }
+      }
+      id++;
+      const bw = x1 - x0 + 1, bh = y1 - y0 + 1, len = Math.max(bw, bh), thick = area / len;
+      const touches = x0 === 0 || y0 === 0 || x1 === w - 1 || y1 === h - 1;
+      const edgeLine = touches && thick <= lineThick && (bw >= 0.15 * w || bh >= 0.15 * h || area < N * 0.0015);
+      if (area < minArea || edgeLine) { for (const p of members) label[p] = 0; if (edgeLine) removedLines++; else removedSpecks++; }
+    }
+    return { removedSpecks, removedLines };
+  }
+
+  // Fotoğraf rengini baskı rengine yaklaştırır: ton korunur, soluk/karanlık kayıt hafifçe canlandırılır.
+  function vivid(rgb) {
+    const [r, g, b] = rgb, mx = Math.max(r, g, b), mn = Math.min(r, g, b);
+    if (mx <= 0) return [0, 0, 0];
+    const h = hueOf(r, g, b), s0 = (mx - mn) / mx, v0 = mx / 255;
+    const s = Math.min(1, s0 * 1.15 + 0.05), v = Math.max(v0, 0.82);
+    const c = v * s, x = c * (1 - Math.abs(((h / 60) % 2) - 1)), m = v - c;
+    const [rr, gg, bb] = h < 60 ? [c, x, 0] : h < 120 ? [x, c, 0] : h < 180 ? [0, c, x] : h < 240 ? [0, x, c] : h < 300 ? [x, 0, c] : [c, 0, x];
+    return [rr, gg, bb].map(t => Math.round(255 * (t + m)));
+  }
+
+  // "Açıkça renkli" piksel: mutlak doygunluk yüksek ya da (koyu lacivert gibi) parlaklığına göre belirgin doygun.
+  const chromatic = (mx, sat) => mx > 45 && (sat > LIMITS.satInk || (sat >= 25 && sat > 0.45 * mx));
+
+  function separate(data, w, h) {
+    if (!data || data.length !== w * h * 4 || w < 8 || h < 8) return { ok: false, reliable: false, reason: 'size', reasons: ['size'] };
+    const N = w * h, lum = new Float32Array(N), hue = new Float32Array(N), chromCand = new Uint8Array(N);
+    for (let p = 0; p < N; p++) {
+      const r = data[4 * p], g = data[4 * p + 1], b = data[4 * p + 2], mx = Math.max(r, g, b), mn = Math.min(r, g, b);
+      lum[p] = (r + g + b) / 3; hue[p] = hueOf(r, g, b); chromCand[p] = chromatic(mx, mx - mn) ? 1 : 0;
+    }
+    const margin = Math.max(2, Math.round(Math.min(w, h) * 0.04));
+    const border = p => { const x = p % w, y = (p - x) / w; return x < margin || y < margin || x >= w - margin || y >= h - margin; };
+    // 1) Renkli mürekkep kümeleri (ton histogramı).
+    const chromIdx = new Int32Array(N), chromHue = new Float32Array(N); let nc = 0;
+    for (let p = 0; p < N; p++) if (chromCand[p]) { chromIdx[nc] = p; chromHue[nc++] = hue[p]; }
+    const { owner, clusters } = hueClusters(chromHue, nc, Math.max(20, N * 0.003));
+    const clusterOf = new Int8Array(N).fill(-1);
+    for (let i = 0; i < nc; i++) { const o = owner[Math.min(35, (chromHue[i] / 10) | 0)], c = clusters.findIndex(k => k.id === o); if (c >= 0) clusterOf[chromIdx[i]] = c; }
+    // Zemin olan renk kümesi: kesit kenarının yarısından çoğunu ya da kesitin %55'inden çoğunu kaplar.
+    let borderN = 0; const borderShare = new Float64Array(clusters.length), share = new Float64Array(clusters.length);
+    for (let p = 0; p < N; p++) { const c = clusterOf[p]; if (c >= 0) share[c]++; if (border(p)) { borderN++; if (c >= 0) borderShare[c]++; } }
+    // Ayrıca kenarın ortanca rengine çok yakın (ör. soluk lavanta etiket; gürültüyle eşiğin iki yanına düşer) küme de zemindir.
+    const borderRgb = [[], [], []], clusterRgb = clusters.map(() => [[], [], []]);
+    for (let p = 0; p < N; p += 2) {
+      const c = clusterOf[p];
+      if (border(p)) for (let k = 0; k < 3; k++) borderRgb[k].push(data[4 * p + k]);
+      if (c >= 0) for (let k = 0; k < 3; k++) clusterRgb[c][k].push(data[4 * p + k]);
+    }
+    const bMed = borderRgb.map(a => medianOf(a, a.length));
+    const groundCluster = clusters.findIndex((c, i) => {
+      if (borderShare[i] / borderN > 0.5 || share[i] / N > 0.55) return true;
+      const m = clusterRgb[i].map(a => medianOf(a, a.length));
+      return borderShare[i] / borderN > 0.15 && Math.hypot(m[0] - bMed[0], m[1] - bMed[1], m[2] - bMed[2]) < 40;
+    });
+    // 2) Renksiz mürekkep: yerel zemine göre koyu ve açık adaylar.
+    const chromInk = new Uint8Array(N);
+    for (let p = 0; p < N; p++) chromInk[p] = clusterOf[p] >= 0 && clusterOf[p] !== groundCluster ? 1 : 0;
+    const hi = localGround(lum, w, h, true, chromInk), lo = localGround(lum, w, h, false, chromInk);
+    // Eşik: renksiz piksellerde (zemine göre) oran histogramındaki vadi. Mürekkep ile zemin arasında boşluk vardır;
+    // gölge ve JPEG gürültüsü zeminin tarafında kalır. Vadi bulunamazsa zeminden 55 birim (karanlık zeminde %38).
+    const darkRatio = p => lum[p] / Math.max(1, hi[p]), lightRatio = p => (255 - lum[p]) / Math.max(1, 255 - lo[p]);
+    const tDark = valleyThreshold(chromInk, N, darkRatio), tLight = valleyThreshold(chromInk, N, lightRatio);
+    const isDark = p => hi[p] - lum[p] > 20 && (tDark ? darkRatio(p) < tDark : lum[p] < hi[p] - Math.min(LIMITS.lumDelta, 0.38 * hi[p]));
+    const isLight = p => lum[p] - lo[p] > 20 && (tLight ? lightRatio(p) < tLight : lum[p] > lo[p] + Math.min(LIMITS.lumDelta, 0.38 * (255 - lo[p])));
+    let darkN = 0, lightN = 0; const bl = [];
+    for (let p = 0; p < N; p++) {
+      if (chromInk[p]) continue;
+      if (isDark(p)) darkN++;
+      if (isLight(p)) lightN++;
+      if (border(p)) bl.push(lum[p]);
+    }
+    // Orta tonlu zeminde (ör. mavi etikette beyaz ve siyah yazı) iki yönde de gerçek vadi varsa ikisi de alınır.
+    const borderLum = bl.length ? medianOf(bl, bl.length) : 128;
+    // Zemin kutbu: açık kenarda (≥150) koyu mürekkep, çok karanlık kenarda (≤35) açık mürekkep; arada mürekkep
+    // azınlıktır: daha az aday piksel veren yön seçilir (az pozlanmış gri plakadaki siyah yazı gibi).
+    // Bir yönde anlamlı aday yoksa (kesitin %0.5'inden az) öbür yön seçilir.
+    const dSig = darkN >= 0.005 * N, lSig = lightN >= 0.005 * N;
+    let polarity = borderLum >= 150 ? 'dark' : borderLum <= 35 ? 'light'
+      : dSig !== lSig ? (dSig ? 'dark' : 'light') : (darkN <= lightN ? 'dark' : 'light');
+    if (borderLum > 70 && borderLum < 150 && tDark && tLight && darkN >= 0.005 * N && lightN >= 0.005 * N && darkN + lightN < 0.6 * N) polarity = 'both';
+    const wantDark = polarity !== 'light', wantLight = polarity !== 'dark';
+    // 3) Etiketler: 0 zemin, 1..k renk kümeleri, sonra koyu ve açık renksiz mürekkep.
+    const inkClusters = clusters.map((c, i) => i).filter(i => i !== groundCluster).slice(0, LIMITS.maxInks);
+    const DARK = inkClusters.length + 1, LIGHT = DARK + 1, K = LIGHT + 1, label = new Uint8Array(N);
+    for (let p = 0; p < N; p++) {
+      const c = clusterOf[p], k = c >= 0 ? inkClusters.indexOf(c) : -1;
+      if (k >= 0) label[p] = k + 1;
+      else if (wantDark && isDark(p)) label[p] = DARK;
+      else if (wantLight && isLight(p)) label[p] = LIGHT;
+    }
+    let clean = modeFilter(label, w, h, K, 1);
+    // Az sayıda açık (veya iki yönlü durumda koyu) piksel mürekkep değil, parlama/yansıma ya da kesite giren
+    // başka bir nesnedir: toplam mürekkebin %15'inden azsa atılır.
+    if (polarity === 'both') {
+      let nd = 0, nl = 0, all = 0;
+      for (let p = 0; p < N; p++) { const l = clean[p]; if (!l) continue; all++; if (l === DARK) nd++; else if (l === LIGHT) nl++; }
+      const drop = nl < 0.15 * all ? LIGHT : nd < 0.15 * all ? DARK : 0;
+      if (drop) { clean = Uint8Array.from(clean, l => (l === drop ? 0 : l)); polarity = drop === LIGHT ? 'dark' : 'light'; }
+    }
+    const removed = removeSpecksAndEdgeLines(clean, w, h);
+    // 4) Renkler: kümenin piksellerinin medyanı → canlandırma. Birbirine çok yakın renkler birleşir.
+    const counts = new Float64Array(K), sums = Array.from({ length: K }, () => [[], [], []]), groundSum = [[], [], []];
+    for (let p = 0; p < N; p++) {
+      const l = clean[p];
+      if (!l) { if (p % 3 === 0) for (let c = 0; c < 3; c++) groundSum[c].push(data[4 * p + c]); continue; }
+      counts[l]++;
+      if (l < DARK && label[p] === l) for (let c = 0; c < 3; c++) sums[l][c].push(data[4 * p + c]);
+    }
+    const paint = [];
+    for (let l = 1; l < K; l++) {
+      if (l === DARK) { paint[l] = DARK_RGB; continue; }
+      if (l === LIGHT) { paint[l] = LIGHT_RGB; continue; }
+      const s = sums[l], n = s[0].length;
+      paint[l] = vivid(n ? [0, 1, 2].map(c => medianOf(s[c], n)) : [128, 128, 128]);
+    }
+    for (let a = 1; a < DARK; a++) for (let b = a + 1; b < DARK; b++) {
+      if (!counts[a] || !counts[b]) continue;
+      const d = Math.hypot(...[0, 1, 2].map(c => paint[a][c] - paint[b][c]));
+      if (d < 40) { const keep = counts[a] >= counts[b] ? a : b, drop = keep === a ? b : a; for (let p = 0; p < N; p++) if (clean[p] === drop) clean[p] = keep; counts[keep] += counts[drop]; counts[drop] = 0; }
+    }
+    // 5) Güven denetimi.
+    let inkPixels = 0, x0 = w, y0 = h, x1 = -1, y1 = -1;
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (clean[y * w + x]) { inkPixels++; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+    const used = []; for (let l = 1; l < K; l++) if (counts[l] >= Math.max(1, inkPixels * 0.004)) used.push(l);
+    const candidateInks = clusters.length - (groundCluster >= 0 ? 1 : 0) + (counts[DARK] ? 1 : 0) + (counts[LIGHT] ? 1 : 0);
+    const edgeWidth = edgeTransition(data, w, h, clean);
+    const gn = groundSum[0].length, groundRgb = gn ? [0, 1, 2].map(c => medianOf(groundSum[c], gn)) : [255, 255, 255];
+    // Açık (beyaz) mürekkep beyaz ambalajda görünmez: zemin rengi ambalaj zemini olarak önerilir.
+    const lightInk = used.includes(LIGHT), ground = lightInk ? (groundCluster >= 0 ? vivid(groundRgb) : groundRgb) : null;
+    const quality = { coverage: inkPixels / N, inks: used.length, candidateInks, edgeWidth, polarity, borderLum: Math.round(borderLum), groundCluster: groundCluster >= 0, ...removed };
+    const reasons = [];
+    if (Math.min(w, h) < LIMITS.minSide) reasons.push('small');
+    if (candidateInks > LIMITS.maxInks || used.length > LIMITS.maxInks) reasons.push('too-many-inks');
+    if (quality.coverage < LIMITS.minCoverage) reasons.push('little-ink');
+    if (quality.coverage > LIMITS.maxCoverage) reasons.push('too-much-ink');
+    if (edgeWidth === null) reasons.push('low-contrast');
+    else if (edgeWidth > LIMITS.maxEdgeWidth) reasons.push('blurry');
+    if (lightInk && Math.min(...groundRgb) > 200) reasons.push('light-on-light');
+    const inks = used.map(l => hex(paint[l]));
+    const base = { width: w, height: h, inks, quality, reasons, reliable: reasons.length === 0, ground: ground ? hex(ground) : null };
+    if (!inkPixels) return { ...base, ok: false, reliable: false, reason: 'no-ink', reasons: reasons.includes('little-ink') ? reasons : [...reasons, 'little-ink'] };
+    const out = new Uint8ClampedArray(N * 4);
+    for (let p = 0; p < N; p++) { const l = clean[p]; if (!l) continue; const c = paint[l]; out[4 * p] = c[0]; out[4 * p + 1] = c[1]; out[4 * p + 2] = c[2]; out[4 * p + 3] = 255; }
+    return { ...base, ok: true, reason: base.reliable ? null : reasons[0], data: out, box: [x0, y0, x1 + 1, y1 + 1] };
+  }
+
+  // Bulanıklık: mürekkep kenarındaki renk farkı / renk eğimi ≈ geçiş genişliği (piksel). Keskin baskıda 1–3 piksel.
+  function edgeTransition(data, w, h, clean) {
+    let gr = 0, gg = 0, gb = 0, gn = 0;
+    for (let p = 0; p < w * h; p += 3) if (!clean[p]) { gr += data[4 * p]; gg += data[4 * p + 1]; gb += data[4 * p + 2]; gn++; }
+    if (!gn) return null;
+    const ground = [gr / gn, gg / gn, gb / gn], inkSum = new Map();
+    for (let p = 0; p < w * h; p++) { const l = clean[p]; if (!l) continue; let s = inkSum.get(l); if (!s) inkSum.set(l, s = [0, 0, 0, 0]); s[0] += data[4 * p]; s[1] += data[4 * p + 1]; s[2] += data[4 * p + 2]; s[3]++; }
+    const inkMean = new Map([...inkSum].map(([l, s]) => [l, [s[0] / s[3], s[1] / s[3], s[2] / s[3]]]));
+    const widths = [];
+    const at = (x, y, c) => data[4 * (Math.max(0, Math.min(h - 1, y)) * w + Math.max(0, Math.min(w - 1, x))) + c];
+    for (let y = 2; y < h - 2; y++) for (let x = 2; x < w - 2; x++) {
+      const p = y * w + x, l = clean[p];
+      if (!l || (clean[p - 1] && clean[p + 1] && clean[p - w] && clean[p + w])) continue;
+      const ink = inkMean.get(l), contrast = Math.hypot(ink[0] - ground[0], ink[1] - ground[1], ink[2] - ground[2]);
+      if (contrast < 40) continue;
+      let g2 = 0;
+      for (let c = 0; c < 3; c++) {
+        const gx = (at(x + 1, y - 1, c) + 2 * at(x + 1, y, c) + at(x + 1, y + 1, c) - at(x - 1, y - 1, c) - 2 * at(x - 1, y, c) - at(x - 1, y + 1, c)) / 8;
+        const gy = (at(x - 1, y + 1, c) + 2 * at(x, y + 1, c) + at(x + 1, y + 1, c) - at(x - 1, y - 1, c) - 2 * at(x, y - 1, c) - at(x + 1, y - 1, c)) / 8;
+        g2 += gx * gx + gy * gy;
+      }
+      // Sobel/8 yaklaşık birim türev verir; ±1 pikselde ölçüldüğünden geçiş genişliği ≈ kontrast / eğim.
+      widths.push(contrast / Math.max(1, Math.sqrt(g2)));
+    }
+    // Ölçülebilir kenar yok: mürekkep zeminden yeterince ayrışmıyor (düşük kontrast).
+    if (widths.length < 20) return null;
+    return Math.round(medianOf(widths, widths.length) * 100) / 100;
+  }
+
+  const api = { LIMITS, separate, valleyThreshold, hueClusters, localGround, modeFilter, removeSpecksAndEdgeLines, vivid, edgeTransition };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.PhotoInkSeparation = api;
+})(typeof window !== 'undefined' ? window : globalThis);

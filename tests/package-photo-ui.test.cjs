@@ -1,40 +1,79 @@
-// Fotoğrafta logonun yerini seçme ekranı (11 Aralık 2026 kararı): tek giriş, ekibe yönlendirme, köşeli teknik düzenleyici kapalı.
+// Fotoğrafta logonun çerçevelenmesi (11 Aralık 2026; 14 Aralık 2026'da yenilendi):
+// fotoğrafta logonun yeri tahmin edilmez, müşteri çerçeveyi kendisi koyar; ayrılan logo onaylanınca temiz logo yolundan gider.
 'use strict';
-const assert=require('assert/strict'),fs=require('fs');
-const ui=fs.readFileSync('frontend/package-photo-ui.js','utf8'),app=fs.readFileSync('frontend/app.js','utf8'),html=fs.readFileSync('frontend/index.html','utf8');
-const region=fs.readFileSync('frontend/brand-region-ui.js','utf8');
-// "Logo mu / ürün fotoğrafı mı" ayrımı müşteriye sorulmaz; yerine tek düğme.
-assert.doesNotMatch(app,/\['Bu bir logo','logo'\],\['Bu bir ürün fotoğrafı','photo'\]/);
-assert.match(app,/b\.id='framePackagePhoto'.*Fotoğrafta logonun yerini seçin.*PackagePhotoUI\?\.open\(\)/);
-// Teknik köşe düzenleyicisi müşteriye kapalı kalır.
-assert.match(region,/function technicalRegionEnabled\(\)\{return false;/);
-// Yerleştirilemedi ekranında aynı giriş; temiz ayrılamazsa WhatsApp ile ekibe.
-assert.match(ui,/id = 'recoveryFrame'/);
-assert.match(ui,/if \(!r\.ok\) \{ showTeam\(\); return; \}/);
-assert.match(ui,/help\.messageLink\(TEAM_MESSAGE\)/);
-// Sonuç onay ister ve işlem kaydına kullanıcı seçimi olarak yazılır.
-assert.match(ui,/extractionApprovalRequired: true/);
-assert.match(ui,/stageProcessingResult\('package-photo-frame'/);
-// Kamera fotoğrafında kendiliğinden açılır; özel işlenmiş sonuçlarda (tabela vb.) açılmaz.
-assert.match(ui,/PP\.cameraPhoto\(/);
-assert.match(ui,/return !!state\.logo && !state\.photoLayout && method === 'native-logo';/);
+const assert = require('assert/strict'), fs = require('fs');
+const read = f => fs.readFileSync(f, 'utf8');
+const ui = read('frontend/package-photo-ui.js'), app = read('frontend/app.js'), html = read('frontend/index.html'), css = read('frontend/package-photo.css');
+const sep = read('frontend/photo-ink-separation.js'), frame = read('frontend/photo-frame.js');
+const region = read('frontend/brand-region-ui.js'), product = read('frontend/product-photo-ui.js'), sign = read('frontend/sign-lettering-ui.js');
+
+// Tasarım adımındaki tek giriş ve "yerleştirilemedi" ekranındaki giriş korunur; teknik köşe düzenleyicisi kapalı kalır.
+assert.match(app, /b\.id='framePackagePhoto'.*Fotoğrafta logonun yerini seçin.*PackagePhotoUI\?\.open\(\)/);
+assert.match(region, /function technicalRegionEnabled\(\)\{return false;/);
+assert.match(ui, /id = 'recoveryFrame'/);
+
+// Ekran: başlık, yönerge, 4 köşe tutamacı (erişilebilir ad + klavye), karartılmış dış alan, döndür, devam, tasarımcı bağlantısı.
+assert.match(ui, /<h1>Logonuz bu çerçevenin içinde mi\?<\/h1>/);
+assert.match(ui, /Köşeleri sürükleyerek çerçeveyi yalnız logonuzun etrafına getirin\. Adres, telefon gibi yazıları dışarıda bırakın\./);
+for (const c of ['nw', 'ne', 'sw', 'se']) assert.match(ui, new RegExp("\\['" + c + "', '[^']+'\\]"));
+assert.match(ui, /class="photoFrameHandle" data-corner="/);
+assert.match(ui, /el\.addEventListener\('keydown'/);
+assert.match(ui, /box\.addEventListener\('keydown'/);
+assert.match(ui, /addEventListener\('pointerdown'/);          // fare + dokunma (Pointer Events)
+assert.match(css, /\.photoFrameHandle\{[^}]*width:44px;height:44px/); // dokunma hedefi en az 44 px
+assert.match(css, /touch-action:none/);
+assert.match(ui, /rgba\(8,16,48,\.55\)/);                       // çerçeve dışı karartılır
+assert.match(ui, /id="photoFrameRotate"[^>]*>↻ Döndür</);
+assert.match(ui, /id="photoFrameContinue"[^>]*>Evet, devam et</);
+assert.match(ui, />Fotoğraf net değil — tasarımcımız hazırlasın</);
+assert.match(ui, /help\.messageLink\(t\(TEAM_MESSAGE\)\)/);
+// Başlangıç çerçevesi: ortada %60 (PhotoFrame.DEFAULT_RECT); müşteri her zaman onaylar.
+assert.match(ui, /rect = \{ \.\.\.\(options\.rect \|\| DEFAULT_RECT\) \}/);
+
+// Ayırma: yalnız renk ayrımı (PhotoInkSeparation); yazı tanıma/yeniden çizim ve eski tahmin yolu kullanılmaz.
+assert.match(ui, /SEP\.separate\(sel\.image\.data/);
+const code = s => s.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
+assert.ok(!/PP\.extract\(|TextRedraw|ProductPhoto\.extract|recogni[sz]e|\bocr\b/i.test(code(ui)), 'arayüz yazı tanıma/eski tahmin kullanmamalı');
+assert.ok(!/TextRedraw|recogni[sz]e|\bocr\b|onnx|tesseract|ort\./i.test(code(sep) + code(frame)), 'ayırma çekirdeği model/OCR kullanmamalı');
+// Güvenilmez sonuç: fiyat yok, tasarımcıya yönlendirme; güvenilir sonuç önce "Logonuz böyle mi görünüyor?" ile onaylanır.
+assert.match(ui, /if \(!r\.ok \|\| !r\.reliable\) \{[^}]*view\('team'\)/);
+assert.match(ui, /<h1>Logonuz böyle mi görünüyor\?<\/h1>/);
+assert.match(ui, /id="photoFrameApply"[^>]*>Evet</);
+assert.match(ui, /id="photoFrameAdjust"[^>]*>Çerçeveyi düzelt</);
+// Onaylanan logo temiz logo dosyası gibi olağan yoldan gider (baskı rengi sayımı, ambalaj, fiyat).
+assert.match(ui, /await routeUploadedFile\(chosen\.file, 'logo'\)/);
+
+// Fotoğraf ayrımı: kamera EXIF'i olan JPEG doğrudan; diğerleri uygulamanın kendi fotoğraf kararıyla (routeImageCandidate).
+assert.match(ui, /PP\.cameraPhoto\(/);
+assert.match(app, /const ingressMode=mode;/);
+assert.match(app, /if\(mode==='photo'&&!textureOnlyProposal\)\{photoSourceFiles\.add\(file\);[\s\S]{0,200}if\(ingressMode==='auto'&&globalThis\.PackagePhotoUI\?\.claimPhoto\?\.\(file\)\)return;\}/);
+// Çerçeveye alınan fotoğrafta eski tahmin/yazı okuma yolları çalışmaz.
+for (const src of [product, sign]) assert.match(src, /return root\.PackagePhotoUI\?\.owns\?\.\(f\)\?null:f;/);
+
 // Açıkken model izni ve eski hata kartı ekranı örtmez.
-assert.match(fs.readFileSync('frontend/package-photo.css','utf8'),/body\.photoFrameOpen #modelConsent/);
+assert.match(css, /body\.photoFrameOpen #modelConsent/);
 // Görsel bu cihazda kalır.
-assert.doesNotMatch(ui,/fetch\(|XMLHttpRequest|sendBeacon/);
-// Yükleme sırası: ayırma çekirdeği → arayüz (rota sarmalayıcıları sonra yüklenir).
-const at=s=>html.indexOf(s);
-assert.ok(at('package-photo.js?v=')>0&&at('package-photo-ui.js?v=')>at('processing-lifecycle.js?v=')&&at('package-photo-ui.js?v=')>at('reference-recovery.js?v=')&&at('package-photo-ui.js?v=')>at('logo-design-ui.js?v='));
-// Metinler sözlükte.
-const extra=JSON.parse(fs.readFileSync('i18n-src/extra.json','utf8')),src=JSON.parse(fs.readFileSync('i18n-src/source.json','utf8'));
-const strings=new Set();
-for(const m of ui.matchAll(/\bt\('([^']+)'\)/g))strings.add(m[1]);
-for(const m of ui.matchAll(/t\(rect \? '([^']+)' : '([^']+)'\)|t\(options\.auto \? '([^']+)' : '([^']+)'\)/g))for(const s of m.slice(1))if(s)strings.add(s);
-const markup=ui.slice(ui.indexOf('panel.innerHTML'),ui.indexOf('const design ='));
-for(const m of markup.matchAll(/>([^<>{}']{4,})</g))strings.add(m[1]);
-for(const m of markup.matchAll(/(?:alt|aria-label)="([^"]+)"/g))strings.add(m[1]);
-strings.add('Fotoğrafta logonun yerini seçin');strings.add('Logo doğru görünmüyor mu?');
+for (const src of [ui, sep, frame]) assert.ok(!/fetch\(|XMLHttpRequest|sendBeacon|WebSocket|importScripts/.test(src), 'ağ çağrısı olmamalı');
+
+// Yükleme sırası: çekirdekler → arayüz (rota sarmalayıcıları sonra yüklenir).
+const at = s => html.indexOf(s);
+assert.ok(at('package-photo.js?v=') > 0 && at('photo-frame.js?v=') > 0 && at('photo-ink-separation.js?v=') > 0);
+assert.ok(at('package-photo-ui.js?v=') > at('photo-frame.js?v=') && at('package-photo-ui.js?v=') > at('photo-ink-separation.js?v='));
+assert.ok(at('package-photo-ui.js?v=') > at('processing-lifecycle.js?v=') && at('package-photo-ui.js?v=') > at('reference-recovery.js?v=') && at('package-photo-ui.js?v=') > at('logo-design-ui.js?v='));
+
+// Metinler sözlükte (10 dil).
+const extra = JSON.parse(read('i18n-src/extra.json')), src = JSON.parse(read('i18n-src/source.json'));
+const strings = new Set();
+for (const m of ui.matchAll(/\bt\('([^']{3,})'\)/g)) strings.add(m[1]);
+const markup = ui.slice(ui.indexOf('panel.innerHTML'), ui.indexOf('const design ='));
+for (const m of markup.matchAll(/>([^<>{}']{4,})</g)) strings.add(m[1]);
+for (const m of markup.matchAll(/(?:alt|aria-label)="([^"]+)"/g)) if (!m[1].includes("' + ")) strings.add(m[1]);
+for (const m of ui.matchAll(/\['(?:nw|ne|sw|se)', '([^']+)'\]/g)) strings.add(m[1]);
+strings.add('Fotoğrafta logonun yerini seçin'); strings.add('Logo doğru görünmüyor mu?');
 strings.add(/TEAM_MESSAGE = '([^']+)'/.exec(ui)[1]);
-assert.ok(strings.size>=20,'metin sayısı '+strings.size);
-for(const s of strings)assert.ok(s in extra||s in src,'çevirisi eksik: '+s);
-console.log('package-photo-ui: tamam');
+assert.ok(strings.size >= 20, 'metin sayısı ' + strings.size);
+for (const s of strings) {
+  assert.ok(s in extra || s in src, 'çevirisi eksik: ' + s);
+  if (s in extra) assert.equal(extra[s].length, 10, 'dil sayısı: ' + s);
+}
+console.log('package-photo-ui: tamam (' + strings.size + ' metin)');

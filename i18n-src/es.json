@@ -1745,5 +1745,22 @@
  "Baskı yüzeyi aranıyor.": "Buscando la superficie impresa.",
  "Baskı düzleştiriliyor.": "Enderezando la impresión.",
  "Yazılar okunuyor ve temizleniyor.": "Leyendo y limpiando el texto.",
- "Sonuç ambalaja yerleştiriliyor.": "Colocando el resultado en el envase."
+ "Sonuç ambalaja yerleştiriliyor.": "Colocando el resultado en el envase.",
+ "Çerçevedeki renkler ayrılıyor…": "Separando los colores dentro del marco…",
+ "Fotoğraftan ayrılan logo": "Logotipo separado de la foto",
+ "Logonuz bu çerçevenin içinde mi?": "¿Está su logotipo dentro de este marco?",
+ "Köşeleri sürükleyerek çerçeveyi yalnız logonuzun etrafına getirin. Adres, telefon gibi yazıları dışarıda bırakın.": "Arrastre las esquinas para que el marco rodee solo su logotipo. Deje fuera textos como la dirección y el teléfono.",
+ "↻ Döndür": "↻ Girar",
+ "Fotoğraf net değil — tasarımcımız hazırlasın": "La foto no es nítida: que lo prepare nuestro diseñador",
+ "Logonuz böyle mi görünüyor?": "¿Su logotipo se ve así?",
+ "Tüm harfler ve parçalar duruyor mu kontrol edin. Bu bir önizlemedir; baskı dosyası ekibimizce ayrıca hazırlanır.": "Compruebe que estén todas las letras y partes. Es una vista previa; nuestro equipo prepara el archivo de impresión por separado.",
+ "Çerçeveyi düzelt": "Ajustar el marco",
+ "Evet": "Sí",
+ "Logonuzu tasarımcımız hazırlasın": "Deje que nuestro diseñador prepare su logotipo",
+ "Bu fotoğraftan logonuzu güvenle ayıramadık. Yanlış bir görünüm ve fiyat göstermemek için logonuzu tasarımcımız hazırlasın.": "No pudimos separar su logotipo de esta foto con fiabilidad. Para no mostrarle una vista y un precio incorrectos, deje que nuestro diseñador prepare su logotipo.",
+ "Logo çerçevesi. Ok tuşlarıyla taşıyın.": "Marco del logotipo. Muévalo con las teclas de flecha.",
+ "Sol üst köşe": "Esquina superior izquierda",
+ "Sağ üst köşe": "Esquina superior derecha",
+ "Sol alt köşe": "Esquina inferior izquierda",
+ "Sağ alt köşe": "Esquina inferior derecha"
 }

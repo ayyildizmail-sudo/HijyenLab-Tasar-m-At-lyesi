@@ -1745,5 +1745,22 @@
  "Baskı yüzeyi aranıyor.": "Αναζήτηση της τυπωμένης επιφάνειας.",
  "Baskı düzleştiriliyor.": "Ίσιωμα της εκτύπωσης.",
  "Yazılar okunuyor ve temizleniyor.": "Ανάγνωση και καθαρισμός κειμένου.",
- "Sonuç ambalaja yerleştiriliyor.": "Τοποθέτηση του αποτελέσματος στη συσκευασία."
+ "Sonuç ambalaja yerleştiriliyor.": "Τοποθέτηση του αποτελέσματος στη συσκευασία.",
+ "Çerçevedeki renkler ayrılıyor…": "Διαχωρίζονται τα χρώματα μέσα στο πλαίσιο…",
+ "Fotoğraftan ayrılan logo": "Λογότυπο που διαχωρίστηκε από τη φωτογραφία",
+ "Logonuz bu çerçevenin içinde mi?": "Είναι το λογότυπό σας μέσα σε αυτό το πλαίσιο;",
+ "Köşeleri sürükleyerek çerçeveyi yalnız logonuzun etrafına getirin. Adres, telefon gibi yazıları dışarıda bırakın.": "Σύρετε τις γωνίες ώστε το πλαίσιο να περικλείει μόνο το λογότυπό σας. Αφήστε έξω κείμενα όπως η διεύθυνση και το τηλέφωνο.",
+ "↻ Döndür": "↻ Περιστροφή",
+ "Fotoğraf net değil — tasarımcımız hazırlasın": "Η φωτογραφία δεν είναι καθαρή — αφήστε τον σχεδιαστή μας να το ετοιμάσει",
+ "Logonuz böyle mi görünüyor?": "Έτσι φαίνεται το λογότυπό σας;",
+ "Tüm harfler ve parçalar duruyor mu kontrol edin. Bu bir önizlemedir; baskı dosyası ekibimizce ayrıca hazırlanır.": "Ελέγξτε ότι υπάρχουν όλα τα γράμματα και τα μέρη. Αυτή είναι προεπισκόπηση· το αρχείο εκτύπωσης το ετοιμάζει ξεχωριστά η ομάδα μας.",
+ "Çerçeveyi düzelt": "Διορθώστε το πλαίσιο",
+ "Evet": "Ναι",
+ "Logonuzu tasarımcımız hazırlasın": "Αφήστε τον σχεδιαστή μας να ετοιμάσει το λογότυπό σας",
+ "Bu fotoğraftan logonuzu güvenle ayıramadık. Yanlış bir görünüm ve fiyat göstermemek için logonuzu tasarımcımız hazırlasın.": "Δεν μπορέσαμε να διαχωρίσουμε με αξιοπιστία το λογότυπό σας από αυτή τη φωτογραφία. Για να μη σας δείξουμε λάθος προεπισκόπηση και τιμή, αφήστε τον σχεδιαστή μας να το ετοιμάσει.",
+ "Logo çerçevesi. Ok tuşlarıyla taşıyın.": "Πλαίσιο λογότυπου. Μετακινήστε το με τα βελάκια.",
+ "Sol üst köşe": "Πάνω αριστερή γωνία",
+ "Sağ üst köşe": "Πάνω δεξιά γωνία",
+ "Sol alt köşe": "Κάτω αριστερή γωνία",
+ "Sağ alt köşe": "Κάτω δεξιά γωνία"
 }

@@ -1745,5 +1745,22 @@
  "Baskı yüzeyi aranıyor.": "Търсене на отпечатаната повърхност.",
  "Baskı düzleştiriliyor.": "Изправяне на отпечатъка.",
  "Yazılar okunuyor ve temizleniyor.": "Разчитане и почистване на текста.",
- "Sonuç ambalaja yerleştiriliyor.": "Поставяне на резултата върху опаковката."
+ "Sonuç ambalaja yerleştiriliyor.": "Поставяне на резултата върху опаковката.",
+ "Çerçevedeki renkler ayrılıyor…": "Цветовете в рамката се разделят…",
+ "Fotoğraftan ayrılan logo": "Лого, отделено от снимката",
+ "Logonuz bu çerçevenin içinde mi?": "Логото ви в тази рамка ли е?",
+ "Köşeleri sürükleyerek çerçeveyi yalnız logonuzun etrafına getirin. Adres, telefon gibi yazıları dışarıda bırakın.": "Плъзнете ъглите, така че рамката да обхваща само логото ви. Оставете навън текстове като адрес и телефон.",
+ "↻ Döndür": "↻ Завърти",
+ "Fotoğraf net değil — tasarımcımız hazırlasın": "Снимката не е ясна — нека нашият дизайнер го подготви",
+ "Logonuz böyle mi görünüyor?": "Така ли изглежда логото ви?",
+ "Tüm harfler ve parçalar duruyor mu kontrol edin. Bu bir önizlemedir; baskı dosyası ekibimizce ayrıca hazırlanır.": "Проверете дали всички букви и части са налице. Това е преглед; печатният файл се подготвя отделно от нашия екип.",
+ "Çerçeveyi düzelt": "Коригирай рамката",
+ "Evet": "Да",
+ "Logonuzu tasarımcımız hazırlasın": "Нека нашият дизайнер подготви логото ви",
+ "Bu fotoğraftan logonuzu güvenle ayıramadık. Yanlış bir görünüm ve fiyat göstermemek için logonuzu tasarımcımız hazırlasın.": "Не успяхме надеждно да отделим логото ви от тази снимка. За да не ви покажем грешен изглед и цена, нека нашият дизайнер подготви логото ви.",
+ "Logo çerçevesi. Ok tuşlarıyla taşıyın.": "Рамка на логото. Местете я със стрелките.",
+ "Sol üst köşe": "Горен ляв ъгъл",
+ "Sağ üst köşe": "Горен десен ъгъл",
+ "Sol alt köşe": "Долен ляв ъгъл",
+ "Sağ alt köşe": "Долен десен ъгъл"
 }

@@ -17,7 +17,8 @@ if(!root.HijyenLabPhotoBusy){let count=0;const bar=document.createElement('div')
  const st=document.createElement('style');st.textContent='body.photoBusy #referenceRecovery>h2,body.photoBusy #referenceRecovery>p{display:none!important}body.photoBusy #status{visibility:hidden}';document.head.append(st);
  root.HijyenLabPhotoBusy=Object.freeze({on(){count++;bar.hidden=false;document.body.classList.add('photoBusy');},off(){count=Math.max(0,count-1);if(!count){bar.hidden=true;document.body.classList.remove('photoBusy');}},active:()=>count>0});}
 const busy=root.HijyenLabPhotoBusy;
-const currentFile=()=>typeof lastUploadedFile==='undefined'?null:lastUploadedFile;
+// Çerçeve ekranına (package-photo-ui) giden fotoğrafta tahmin ve yazı okuma çalışmaz; müşteri çerçeveyi kendisi seçer.
+const currentFile=()=>{const f=typeof lastUploadedFile==='undefined'?null:lastUploadedFile;return root.PackagePhotoUI?.owns?.(f)?null:f;};
 function syncNote(){if(!noteFor)return;const current=currentFile();if((current&&current.name!==noteFor)||state.removed){note.hidden=true;note.textContent='';noteFor=null;}}
 
 // Yalnız mevcut akışın vazgeçtiği durumlar: desteklenmeyen fotoğraf veya ekran görüntüsü

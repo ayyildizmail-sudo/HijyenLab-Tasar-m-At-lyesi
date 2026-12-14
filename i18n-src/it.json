@@ -1745,5 +1745,22 @@
  "Baskı yüzeyi aranıyor.": "Ricerca della superficie stampata.",
  "Baskı düzleştiriliyor.": "Raddrizzamento della stampa.",
  "Yazılar okunuyor ve temizleniyor.": "Lettura e pulizia del testo.",
- "Sonuç ambalaja yerleştiriliyor.": "Posizionamento del risultato sulla confezione."
+ "Sonuç ambalaja yerleştiriliyor.": "Posizionamento del risultato sulla confezione.",
+ "Çerçevedeki renkler ayrılıyor…": "Separazione dei colori all'interno della cornice…",
+ "Fotoğraftan ayrılan logo": "Logo separato dalla foto",
+ "Logonuz bu çerçevenin içinde mi?": "Il vostro logo è dentro questa cornice?",
+ "Köşeleri sürükleyerek çerçeveyi yalnız logonuzun etrafına getirin. Adres, telefon gibi yazıları dışarıda bırakın.": "Trascinate gli angoli perché la cornice racchiuda solo il vostro logo. Lasciate fuori testi come indirizzo e telefono.",
+ "↻ Döndür": "↻ Ruotate",
+ "Fotoğraf net değil — tasarımcımız hazırlasın": "Foto non nitida? Lasciate che lo prepari il nostro grafico",
+ "Logonuz böyle mi görünüyor?": "Il vostro logo appare così?",
+ "Tüm harfler ve parçalar duruyor mu kontrol edin. Bu bir önizlemedir; baskı dosyası ekibimizce ayrıca hazırlanır.": "Controllate che ci siano tutte le lettere e le parti. È un'anteprima; il file di stampa viene preparato a parte dal nostro team.",
+ "Çerçeveyi düzelt": "Correggete la cornice",
+ "Evet": "Sì",
+ "Logonuzu tasarımcımız hazırlasın": "Lasciate che il nostro grafico prepari il vostro logo",
+ "Bu fotoğraftan logonuzu güvenle ayıramadık. Yanlış bir görünüm ve fiyat göstermemek için logonuzu tasarımcımız hazırlasın.": "Non siamo riusciti a separare in modo affidabile il vostro logo da questa foto. Per non mostrarvi un'anteprima e un prezzo sbagliati, lasciate che il nostro grafico prepari il vostro logo.",
+ "Logo çerçevesi. Ok tuşlarıyla taşıyın.": "Cornice del logo. Spostatela con i tasti freccia.",
+ "Sol üst köşe": "Angolo in alto a sinistra",
+ "Sağ üst köşe": "Angolo in alto a destra",
+ "Sol alt köşe": "Angolo in basso a sinistra",
+ "Sağ alt köşe": "Angolo in basso a destra"
 }

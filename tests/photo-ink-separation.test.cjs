@@ -1,0 +1,163 @@
+// Çerçevelenmiş fotoğraf kesitinden düz renkli logo (14 Aralık 2026). Müşteri fotoğrafı depoda yok;
+// bütün örnekler burada piksel piksel üretilir (belirlenimli gürültü, ışık düşüşü, gölge).
+'use strict';
+const assert = require('assert/strict');
+const S = require('../frontend/photo-ink-separation.js');
+
+let seed = 11;
+const rnd = () => ((seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648);
+// paint(x, y) → [r, g, b] ve doğruluk etiketi; ışık: soldan sağa düşüş + yumuşak gölge; gürültü ±noise.
+function scene(w, h, paint, { light = true, noise = 10 } = {}) {
+  seed = 11;
+  const data = new Uint8ClampedArray(w * h * 4), truth = new Uint8Array(w * h);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const [rgb, t] = paint(x, y), p = y * w + x;
+    const shade = light ? 0.8 + 0.2 * (x / w) - 0.1 * Math.exp(-(((x - w * 0.3) / (w * 0.2)) ** 2 + ((y - h * 0.4) / (h * 0.3)) ** 2)) : 1;
+    for (let c = 0; c < 3; c++) data[4 * p + c] = rgb[c] * shade + (rnd() - 0.5) * noise;
+    data[4 * p + 3] = 255; truth[p] = t;
+  }
+  return { data, truth, w, h };
+}
+const inRect = (x, y, x0, y0, x1, y1) => x >= x0 && x < x1 && y >= y0 && y < y1;
+const rgbOf = hex => [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16));
+function accuracy(r, truth, N) { let ok = 0; for (let p = 0; p < N; p++) if ((r.data[4 * p + 3] > 0) === (truth[p] > 0)) ok++; return ok / N; }
+
+// 1) USLUPAK benzeri: karanlık (az pozlanmış) gri plaka, mavi çizgili oval, mavi blok harfler, çizgilerin üstünde
+//    koyu harf blokları ve ince siyah yazı. Koyu harfler mavi çizgilerin üstünde de kaybolmamalı.
+{
+  const W = 360, H = 180, plate = [62, 58, 54], blue = [40, 140, 210], black = [18, 18, 20];
+  const sc = scene(W, H, (x, y) => {
+    const stripe = inRect(x, y, 10, 15, 110, 165) && (y % 14) < 8;
+    const dark = inRect(x, y, 20, 60, 45, 120) || inRect(x, y, 60, 60, 85, 120);            // çizgilerin üstündeki koyu harfler
+    const word = (inRect(x, y, 120, 60, 150, 120) || inRect(x, y, 165, 60, 195, 120) || inRect(x, y, 210, 60, 240, 120) || inRect(x, y, 255, 60, 285, 120));
+    const text = inRect(x, y, 120, 135, 330, 150) && (x % 11) < 7;
+    if (dark || text) return [black, 2];
+    if (stripe || word) return [blue, 1];
+    return [plate, 0];
+  });
+  const r = S.separate(sc.data, W, H);
+  assert.equal(r.ok, true, JSON.stringify(r.reasons));
+  assert.equal(r.reliable, true, 'güvenilir olmalı: ' + JSON.stringify(r.quality) + r.reasons);
+  assert.equal(r.inks.length, 2, "iki mürekkep: " + r.inks + JSON.stringify(r.quality));
+  const [b1, b2] = r.inks.map(rgbOf), blueInk = b1[2] > b1[0] ? b1 : b2, darkInk = blueInk === b1 ? b2 : b1;
+  assert.ok(blueInk[2] > 150 && blueInk[0] < 80, 'mavi: ' + r.inks);
+  assert.ok(Math.max(...darkInk) < 60, 'koyu: ' + r.inks);
+  assert.equal(r.quality.polarity, 'dark');
+  assert.ok(accuracy(r, sc.truth, W * H) > 0.97, 'piksel doğruluğu ' + accuracy(r, sc.truth, W * H));
+  // Mavi çizgilerin üstündeki koyu harf blokları (ör. "US") korunur ve koyu boyanır.
+  let darkKept = 0, darkAll = 0;
+  for (let y = 62; y < 118; y++) for (let x = 22; x < 43; x++) { const p = y * W + x; darkAll++; if (r.data[4 * p + 3] && r.data[4 * p] < 60 && r.data[4 * p + 2] < 60) darkKept++; }
+  assert.ok(darkKept / darkAll > 0.95, 'çizgi üstündeki koyu harf ' + (darkKept / darkAll).toFixed(3));
+  // Zemin şeffaf; mürekkep düz renk (her mürekkep pikseli iki renkten biri).
+  const palette = new Set(r.inks);
+  for (let p = 0; p < W * H; p++) if (r.data[4 * p + 3]) assert.ok(palette.has('#' + [0, 1, 2].map(c => r.data[4 * p + c].toString(16).padStart(2, '0')).join('')));
+  assert.equal(r.ground, null, 'koyu mürekkepte zemin plakası yok');
+  // Belirlenimli: aynı giriş → aynı çıkış.
+  const again = S.separate(sc.data, W, H);
+  assert.deepEqual(Buffer.from(again.data), Buffer.from(r.data));
+}
+
+// 2) Kırmızı ambalajda beyaz harfler: kırmızı küme zemindir, harfler açık mürekkep; zemin rengi plaka olarak önerilir.
+{
+  const W = 300, H = 140, red = [200, 30, 40], white = [245, 245, 245];
+  const sc = scene(W, H, (x, y) => ((inRect(x, y, 30, 30, 60, 110) || inRect(x, y, 90, 30, 160, 55) || inRect(x, y, 110, 55, 140, 110) || inRect(x, y, 190, 30, 270, 110) && !inRect(x, y, 215, 55, 245, 85)) ? [white, 1] : [red, 0]));
+  const r = S.separate(sc.data, W, H);
+  assert.equal(r.reliable, true, JSON.stringify(r.quality) + r.reasons);
+  assert.equal(r.quality.groundCluster, true);
+  assert.deepEqual(r.inks, ['#ffffff']);
+  const g = rgbOf(r.ground); assert.ok(g[0] > 180 && g[1] < 80 && g[2] < 80, 'kırmızı zemin: ' + r.ground);
+  assert.ok(accuracy(r, sc.truth, W * H) > 0.97, 'piksel doğruluğu ' + accuracy(r, sc.truth, W * H));
+}
+
+// 3) Siyah tabelada beyaz yazı (renksiz, koyu zemin): kutup tersine döner.
+{
+  const W = 300, H = 120;
+  const sc = scene(W, H, (x, y) => (inRect(x, y, 30, 30, 270, 90) && (x % 30) < 18 ? [[235, 235, 235], 1] : [[25, 27, 30], 0]), { light: false });
+  const r = S.separate(sc.data, W, H);
+  assert.equal(r.quality.polarity, 'light');
+  assert.equal(r.reliable, true, r.reasons.join());
+  assert.deepEqual(r.inks, ['#ffffff']);
+  assert.ok(r.ground && Math.max(...rgbOf(r.ground)) < 60, 'koyu zemin plakası: ' + r.ground);
+  assert.ok(accuracy(r, sc.truth, W * H) > 0.97);
+}
+
+// 4) Orta tonlu (lavanta) etikette hem beyaz hem siyah yazı: iki renksiz mürekkep birlikte.
+{
+  const W = 320, H = 140, ground = [100, 110, 150];
+  const sc = scene(W, H, (x, y) => {
+    if (inRect(x, y, 20, 20, 200, 60) && (x % 16) < 10) return [[250, 250, 250], 1];
+    if (inRect(x, y, 20, 80, 300, 110) && (x % 12) < 7) return [[15, 15, 15], 2];
+    return [ground, 0];
+  }, { light: false });
+  const r = S.separate(sc.data, W, H);
+  assert.equal(r.quality.polarity, 'both', JSON.stringify(r.quality));
+  assert.deepEqual([...r.inks].sort(), ['#191919', '#ffffff']);
+  assert.ok(r.ground, 'açık mürekkep → zemin plakası');
+  assert.ok(accuracy(r, sc.truth, W * H) > 0.97);
+}
+
+// 5) Kırıntılar ve kesit kenarına değen ince düz çizgi silinir; logo kalır.
+{
+  const W = 300, H = 160;
+  const sc = scene(W, H, (x, y) => {
+    if (inRect(x, y, 60, 40, 240, 110) && !inRect(x, y, 90, 60, 210, 90)) return [[20, 20, 20], 1];
+    if (y >= H - 3) return [[20, 20, 20], 0];                                   // alt kenarda ince çizgi (plaka/kutu kenarı)
+    if ((x === 20 && y === 20) || (x === 280 && y === 130) || (x === 150 && y === 140)) return [[20, 20, 20], 0]; // tek piksel kırıntı
+    return [[235, 235, 230], 0];
+  }, { light: false });
+  const r = S.separate(sc.data, W, H);
+  assert.equal(r.reliable, true, r.reasons.join());
+  assert.ok(r.quality.removedLines >= 1, 'kenar çizgisi silinmeli');
+  for (let x = 0; x < W; x++) assert.equal(r.data[4 * ((H - 1) * W + x) + 3], 0, 'alt kenar çizgisi kaldı x=' + x);
+  assert.deepEqual(r.box, [60, 40, 240, 110], 'yalnız logo: ' + r.box);
+}
+
+// 6) Güvenilmez sonuçlar: fiyat gösterilmez (reliable=false, sebep yazılı).
+{
+  // 3'ten çok renk.
+  const W = 320, H = 120, hues = [[220, 30, 30], [30, 160, 40], [30, 60, 220], [240, 200, 20], [200, 40, 200]];
+  const many = scene(W, H, (x, y) => (inRect(x, y, 10, 30, 310, 90) && (x % 64) < 44 ? [hues[(x / 64) | 0], 1] : [[240, 240, 240], 0]), { light: false });
+  const r1 = S.separate(many.data, W, H);
+  assert.equal(r1.reliable, false); assert.ok(r1.reasons.includes('too-many-inks'), r1.reasons.join());
+  // Çok az mürekkep.
+  const tiny = scene(W, H, (x, y) => (inRect(x, y, 150, 55, 158, 62) ? [[20, 20, 20], 1] : [[240, 240, 240], 0]), { light: false });
+  const r2 = S.separate(tiny.data, W, H);
+  assert.equal(r2.reliable, false); assert.ok(r2.reasons.includes('little-ink'), r2.reasons.join());
+  // Kesitin %70'inden çoğu mürekkep.
+  const full = scene(W, H, (x, y) => (inRect(x, y, 12, 8, W - 12, H - 8) && !(inRect(x, y, 100, 50, 110, 60)) ? [[20, 20, 20], 1] : [[240, 240, 240], 0]), { light: false });
+  const r3 = S.separate(full.data, W, H);
+  assert.equal(r3.reliable, false, JSON.stringify(r3.quality)); assert.ok(r3.reasons.includes('too-much-ink'), r3.reasons.join());
+  // Ağır bulanıklık: keskin logo 9×9 kutu süzgeciyle iki kez yumuşatılır.
+  const sharp = scene(W, H, (x, y) => (inRect(x, y, 40, 30, 280, 90) && (x % 40) < 22 ? [[20, 20, 20], 1] : [[240, 240, 240], 0]), { light: false, noise: 0 });
+  let d = sharp.data;
+  for (let pass = 0; pass < 2; pass++) {
+    const o = new Uint8ClampedArray(d.length);
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) for (let c = 0; c < 4; c++) {
+      let s = 0, n = 0; for (let dy = -4; dy <= 4; dy++) for (let dx = -4; dx <= 4; dx++) { const xx = x + dx, yy = y + dy; if (xx >= 0 && yy >= 0 && xx < W && yy < H) { s += d[4 * (yy * W + xx) + c]; n++; } }
+      o[4 * (y * W + x) + c] = s / n;
+    }
+    d = o;
+  }
+  const r4 = S.separate(d, W, H);
+  assert.equal(r4.reliable, false); assert.ok(r4.reasons.includes('blurry'), r4.reasons.join() + ' ' + r4.quality.edgeWidth);
+  // Aynı logo keskinken güvenilir.
+  const r5 = S.separate(sharp.data, W, H);
+  assert.equal(r5.reliable, true, r5.reasons.join() + ' ' + r5.quality.edgeWidth);
+  // Boş kesit (yalnız zemin).
+  const empty = scene(W, H, () => [[200, 200, 200], 0], { light: false });
+  const r6 = S.separate(empty.data, W, H);
+  assert.equal(r6.ok, false); assert.equal(r6.reliable, false);
+  // Bozuk giriş.
+  assert.equal(S.separate(new Uint8ClampedArray(10), 4, 4).ok, false);
+}
+
+// 7) Ton kümeleri: dairesel histogram (kırmızı 355° ile 5° aynı kümede).
+{
+  const hues = new Float32Array(600);
+  for (let i = 0; i < 200; i++) hues[i] = i % 2 ? 356 : 4;
+  for (let i = 200; i < 400; i++) hues[i] = 210;
+  for (let i = 400; i < 600; i++) hues[i] = 120;
+  const { clusters } = S.hueClusters(hues, 600, 50);
+  assert.equal(clusters.length, 3, JSON.stringify(clusters));
+}
+console.log('photo-ink-separation: tamam');

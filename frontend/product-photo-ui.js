@@ -21,7 +21,8 @@ const pause=()=>busy.yield?busy.yield():Promise.resolve();
 // süre bütçeli bırakma (sık döngüler için): son bırakmadan beri 80 ms'den az çalışıldıysa beklemez (null)
 let lastBreath=0;const breathe=()=>{if(!busy.yield||typeof performance==='undefined')return null;const now=performance.now();if(now-lastBreath<80)return null;return busy.yield().then(()=>{lastBreath=performance.now();});};
 const step=async(x,label)=>{busy.step?.('photo',x,busy.PHOTO_STEPS,label);await pause();};
-const currentFile=()=>typeof lastUploadedFile==='undefined'?null:lastUploadedFile;
+// Çerçeve ekranına (package-photo-ui) giden fotoğrafta tahmin ve yazı okuma çalışmaz; müşteri çerçeveyi kendisi seçer.
+const currentFile=()=>{const f=typeof lastUploadedFile==='undefined'?null:lastUploadedFile;return root.PackagePhotoUI?.owns?.(f)?null:f;};
 function syncFailure(){const gate=root.HijyenLabModelGate;if(!gate?.failureVisible())return;const c=currentFile();if(state.logo||state.photoLayout||!c||c!==gate.failureFor())gate.clearFailure();}
 function syncNote(){if(!noteFor)return;const c=currentFile();if((c&&c.name!==noteFor)||state.removed){note.hidden=true;note.textContent='';noteFor=null;}}
 function placementFailed(){
