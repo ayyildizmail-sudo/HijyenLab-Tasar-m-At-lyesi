@@ -212,3 +212,19 @@ console.log('ok photo-ink-separation ek: tek renk gölge birleştirme');
   assert.ok(n && Math.max(...n) < 140, 'lacivert koyu kalmalı: ' + r.inks);
 }
 console.log('ok photo-ink-separation ek: yumuşatma + lacivert');
+
+// Fotoğraftan kenar: küçük kâğıt renkli boşluk (harf içi) açık kalır, mürekkep tonuna kaymış parlama dolar.
+{
+  const W = 300, H = 160, paper = [236, 234, 230], red = [150, 40, 45], glare = [244, 222, 218];
+  const sc = scene(W, H, (x, y) => {
+    if (inRect(x, y, 60, 66, 64, 70)) return [paper, 0];      // küçük harf içi (nötr)
+    if (inRect(x, y, 200, 66, 204, 70)) return [glare, 1];    // parlama (pembe, kâğıt kadar açık)
+    return inRect(x, y, 30, 40, 270, 120) ? [red, 1] : [paper, 0];
+  }, { light: false, noise: 4 });
+  const r = S.separate(sc.data, W, H, { smooth: true }), k = r.scale;
+  const alphaAt = (x, y) => r.data[4 * ((y * k + (k >> 1)) * r.width + x * k + (k >> 1)) + 3];
+  assert.ok(alphaAt(62, 68) < 128, 'harf içi açık kalmalı: ' + alphaAt(62, 68));
+  assert.ok(alphaAt(202, 68) > 200, 'parlama dolmalı: ' + alphaAt(202, 68));
+  assert.ok(alphaAt(100, 80) === 255 && alphaAt(10, 10) === 0, 'iç dolu, dış boş');
+}
+console.log('ok photo-ink-separation ek: fotoğraftan kenar');

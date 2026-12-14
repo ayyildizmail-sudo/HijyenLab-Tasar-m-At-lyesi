@@ -468,10 +468,96 @@
     for (let p = 0; p < N; p++) { const l = clean[p]; if (!l) continue; const c = paint[l]; out[4 * p] = c[0]; out[4 * p + 1] = c[1]; out[4 * p + 2] = c[2]; out[4 * p + 3] = 255; }
     const box = [x0, y0, x1 + 1, y1 + 1];
     if (options.smooth) {
-      const sm = smoothUpscale(clean, w, h, K, paint, options.targetLong || LIMITS.smoothLong);
+      const sm = photoUpscale(data, w, h, clean, K, paint, groundRgb, options.targetLong || LIMITS.smoothLong);
       return { ...base, ok: true, reason: base.reliable ? null : reasons[0], width: sm.width, height: sm.height, scale: sm.scale, data: sm.data, box: box.map(v => v * sm.scale) };
     }
     return { ...base, ok: true, reason: base.reliable ? null : reasons[0], data: out, box };
+  }
+
+  // Fotoğraftan kenar: hangi pikselin hangi mürekkep olduğunu etiket haritası söyler, ama kenarın tam yeri
+  // fotoğrafın kendi renk geçişinden (zemin → mürekkep arasındaki konum, 0..1) alınır. Bu değer büyütülürken
+  // ara noktalarda hesaplanır ve 0.5'te kesilir: piksel basamağı yerine fotoğraftaki gerçek eğri çıkar.
+  // Parlama: etiketin içinde kalan, kâğıt kadar açık ama belirgin biçimde mürekkep rengine kaymış pikseller
+  // mürekkep sayılır; soluk/nötr boşluklar (küçük harflerin içi) fotoğraftaki gibi açık kalır.
+  function photoUpscale(data, w, h, clean, K, paint, groundRgb, targetLong) {
+    const N = w * h, scale = Math.max(1, Math.min(4, Math.round(targetLong / Math.max(w, h)))), W = w * scale, H = h * scale;
+    // Yerel zemin: etiketsiz piksellerin geniş ortalaması (ışık düşüşünü izler).
+    const bw = new Float32Array(N), br = new Float32Array(N), bg = new Float32Array(N), bb = new Float32Array(N);
+    for (let p = 0; p < N; p++) if (!clean[p]) { bw[p] = 1; br[p] = data[4 * p]; bg[p] = data[4 * p + 1]; bb[p] = data[4 * p + 2]; }
+    const R = Math.max(6, Math.round(Math.min(w, h) / 10));
+    const sw = boxBlur(bw, w, h, R), sr = boxBlur(br, w, h, R), sg = boxBlur(bg, w, h, R), sb = boxBlur(bb, w, h, R);
+    const G = new Float32Array(N * 3);
+    for (let p = 0; p < N; p++) {
+      const k = sw[p];
+      if (k > 0.02) { G[3 * p] = sr[p] / k; G[3 * p + 1] = sg[p] / k; G[3 * p + 2] = sb[p] / k; }
+      else { G[3 * p] = groundRgb[0]; G[3 * p + 1] = groundRgb[1]; G[3 * p + 2] = groundRgb[2]; }
+    }
+    // Mürekkebin fotoğraftaki rengi: etiketin iç piksellerinin ortalaması.
+    const ref = Array.from({ length: K }, () => [0, 0, 0, 0]);
+    for (let y = 1; y < h - 1; y++) for (let x = 1; x < w - 1; x++) {
+      const p = y * w + x, l = clean[p];
+      if (!l || clean[p - 1] !== l || clean[p + 1] !== l || clean[p - w] !== l || clean[p + w] !== l) continue;
+      const r0 = ref[l]; r0[0] += data[4 * p]; r0[1] += data[4 * p + 1]; r0[2] += data[4 * p + 2]; r0[3]++;
+    }
+    for (let l = 1; l < K; l++) { const r0 = ref[l]; if (r0[3]) { r0[0] /= r0[3]; r0[1] /= r0[3]; r0[2] /= r0[3]; } else ref[l] = paint[l] ? paint[l].slice() : [0, 0, 0]; }
+    // Aday etiket: mürekkep pikselinin kendisi, zeminde ise 2 piksel içindeki mürekkep.
+    let lab = Uint8Array.from(clean);
+    for (let pass = 0; pass < 2; pass++) {
+      const nx = Uint8Array.from(lab);
+      for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+        const p = y * w + x; if (lab[p]) continue;
+        const n = (x > 0 && lab[p - 1]) || (x < w - 1 && lab[p + 1]) || (y > 0 && lab[p - w]) || (y < h - 1 && lab[p + w]);
+        if (n) nx[p] = n;
+      }
+      lab = nx;
+    }
+    const t = new Float32Array(N);
+    for (let p = 0; p < N; p++) {
+      const l = lab[p]; if (!l) continue;
+      const I = ref[l], gx = G[3 * p], gy = G[3 * p + 1], gz = G[3 * p + 2];
+      const dx = I[0] - gx, dy = I[1] - gy, dz = I[2] - gz, dd = dx * dx + dy * dy + dz * dz;
+      const r = data[4 * p], g = data[4 * p + 1], b = data[4 * p + 2];
+      let v = dd > 1 ? ((r - gx) * dx + (g - gy) * dy + (b - gz) * dz) / dd : (clean[p] ? 1 : 0);
+      v = Math.max(0, Math.min(1, v));
+      if (clean[p] && v < 0.5) {
+        const mx = Math.max(r, g, b), sat = mx - Math.min(r, g, b), gsat = Math.max(gx, gy, gz) - Math.min(gx, gy, gz);
+        const isat = Math.max(...I) - Math.min(...I);
+        // Parlama kâğıt kadar açıktır ve belirgin renk taşır; bulanık küçük harf içi daha soluk ve koyudur, açık kalır.
+        const lum = 0.299 * r + 0.587 * g + 0.114 * b, glum = 0.299 * gx + 0.587 * gy + 0.114 * gz;
+        if (isat >= LIMITS.satInk && lum >= glum - 15 && sat >= gsat + 14 && hueDist(hueOf(r, g, b), hueOf(I[0], I[1], I[2])) <= LIMITS.tintHue) v = 1;
+      }
+      t[p] = v;
+    }
+    // Hafif 1-2-1 süzgeç: JPEG gürültüsünü alır, köşeyi bozmaz.
+    const tt = new Float32Array(N);
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      let acc = 0, ws = 0;
+      for (let j = -1; j <= 1; j++) for (let i = -1; i <= 1; i++) {
+        const X = x + i, Y = y + j; if (X < 0 || Y < 0 || X >= w || Y >= h) continue;
+        const k = (i ? 1 : 2) * (j ? 1 : 2); acc += t[Y * w + X] * k; ws += k;
+      }
+      tt[y * w + x] = acc / ws;
+    }
+    const data2 = new Uint8ClampedArray(W * H * 4);
+    for (let Y = 0; Y < H; Y++) {
+      const fy = Math.min(h - 1, Math.max(0, (Y + 0.5) / scale - 0.5)), y0 = Math.floor(fy), y1 = Math.min(h - 1, y0 + 1), ty = fy - y0;
+      for (let X = 0; X < W; X++) {
+        const fx = Math.min(w - 1, Math.max(0, (X + 0.5) / scale - 0.5)), x0 = Math.floor(fx), x1 = Math.min(w - 1, x0 + 1), tx = fx - x0;
+        const a = tt[y0 * w + x0], b = tt[y0 * w + x1], c = tt[y1 * w + x0], d = tt[y1 * w + x1];
+        const v = (a * (1 - tx) + b * tx) * (1 - ty) + (c * (1 - tx) + d * tx) * ty;
+        if (v <= 0.3) continue;
+        // Kenar genişliği: bir çıktı pikseli kadar yumuşak geçiş.
+        const gxv = ((b - a) * (1 - ty) + (d - c) * ty), gyv = ((c - a) * (1 - tx) + (d - b) * tx);
+        const grad = Math.hypot(gxv, gyv) / scale, al = Math.max(0, Math.min(1, (v - 0.5) / Math.max(grad, 0.02) + 0.5));
+        if (al <= 0) continue;
+        const near = (ty < 0.5 ? (tx < 0.5 ? y0 * w + x0 : y0 * w + x1) : (tx < 0.5 ? y1 * w + x0 : y1 * w + x1));
+        const l = lab[near] || lab[y0 * w + x0] || lab[y0 * w + x1] || lab[y1 * w + x0] || lab[y1 * w + x1];
+        if (!l) continue;
+        const col = paint[l], P = Y * W + X;
+        data2[4 * P] = col[0]; data2[4 * P + 1] = col[1]; data2[4 * P + 2] = col[2]; data2[4 * P + 3] = Math.round(255 * al);
+      }
+    }
+    return { data: data2, width: W, height: H, scale };
   }
 
   // Kenar yumuşatma: her mürekkep maskesi büyütülür (çift doğrusal), bulanıklaştırılır ve 0.5 eşiğinde kesilir.
@@ -555,6 +641,6 @@
     return Math.round(medianOf(widths, widths.length) * 100) / 100;
   }
 
-  const api = { LIMITS, separate, smoothUpscale, valleyThreshold, hueClusters, localGround, modeFilter, removeSpecksAndEdgeLines, vivid, edgeTransition };
+  const api = { LIMITS, separate, smoothUpscale, photoUpscale, valleyThreshold, hueClusters, localGround, modeFilter, removeSpecksAndEdgeLines, vivid, edgeTransition };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.PhotoInkSeparation = api;
 })(typeof window !== 'undefined' ? window : globalThis);
