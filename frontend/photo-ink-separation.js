@@ -22,6 +22,9 @@
     tintHue: 25,           // ve ton farkı (derece)
     shadowMax: 110,        // koyu mürekkebin ortanca en parlak kanalı bundan yüksekse (orta gri) gölge sayılabilir
     shadowShare: 0.15,     // ve toplam mürekkebin %15'inden azsa renkli mürekkebe katılır
+    closeShare: 0.004,     // çentik kapama yarıçapı: kesitin kısa kenarının binde 4'ü
+    partShare: 0.0001,     // toplam mürekkebin on binde birinden küçük kopuk parça kırıntıdır
+    holeShare: 0.0004,     // kesitin binde 0.4'ünden küçük kapalı boşluk parlama deliğidir, doldurulur
     minSide: 40            // kesitin kısa kenarı (piksel)
   });
   const DARK_RGB = [25, 25, 25], LIGHT_RGB = [255, 255, 255];
@@ -182,6 +185,80 @@
     return { removedSpecks, removedLines };
   }
 
+  // Mürekkebin içindeki küçük delikler (parlama, buruşukluk) doldurulur: kesit kenarına değmeyen, tek bir mürekkeple
+  // çevrili ve küçük boşluklar. Harf içi boşluklar (A, O, R gövdesi) bu sınırdan büyüktür, korunur.
+  function fillSmallHoles(label, w, h, maxArea) {
+    const N = w * h, seen = new Uint8Array(N), stack = new Int32Array(N);
+    let filled = 0;
+    for (let s = 0; s < N; s++) {
+      if (label[s] || seen[s]) continue;
+      let top = 0, touches = false, owner = -1, mixed = false; const members = [];
+      stack[top++] = s; seen[s] = 1;
+      while (top) {
+        const p = stack[--top], x = p % w, y = (p - x) / w; members.push(p);
+        if (x === 0 || y === 0 || x === w - 1 || y === h - 1) touches = true;
+        for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+          const xx = x + dx, yy = y + dy; if (xx < 0 || yy < 0 || xx >= w || yy >= h) continue;
+          const q = yy * w + xx, l = label[q];
+          if (l) { if (owner < 0) owner = l; else if (owner !== l) mixed = true; }
+          else if (!seen[q]) { seen[q] = 1; stack[top++] = q; }
+        }
+      }
+      if (touches || mixed || owner < 0 || members.length > maxArea) continue;
+      for (const p of members) label[p] = owner;
+      filled++;
+    }
+    return filled;
+  }
+
+  // Kenar çentiklerini kapatma (morfolojik kapama): her mürekkep r piksel genişletilip daraltılır; yalnız boş pikseller
+  // o mürekkeple dolar. Harf aralıkları 2r'den genişse birleşmez.
+  function boxPass(src, w, h, r, horizontal, wantAll) {
+    const out = new Uint8Array(w * h), lenA = horizontal ? h : w, lenB = horizontal ? w : h;
+    for (let a = 0; a < lenA; a++) {
+      let sum = 0; const at = b => src[horizontal ? a * w + b : b * w + a];
+      for (let b = 0; b < Math.min(r, lenB); b++) sum += at(b);
+      for (let b = 0; b < lenB; b++) {
+        if (b + r < lenB) sum += at(b + r);
+        if (b - r - 1 >= 0) sum -= at(b - r - 1);
+        const span = Math.min(lenB - 1, b + r) - Math.max(0, b - r) + 1;
+        out[horizontal ? a * w + b : b * w + a] = wantAll ? (sum === span ? 1 : 0) : (sum > 0 ? 1 : 0);
+      }
+    }
+    return out;
+  }
+  function closeNotches(label, w, h, K, r) {
+    let added = 0;
+    for (let l = 1; l < K; l++) {
+      const m = new Uint8Array(w * h); let any = false;
+      for (let p = 0; p < w * h; p++) if (label[p] === l) { m[p] = 1; any = true; }
+      if (!any) continue;
+      const dil = boxPass(boxPass(m, w, h, r, true, false), w, h, r, false, false);
+      const clo = boxPass(boxPass(dil, w, h, r, true, true), w, h, r, false, true);
+      for (let p = 0; p < w * h; p++) if (clo[p] && !label[p]) { label[p] = l; added++; }
+    }
+    return added;
+  }
+  // Toplam mürekkebin binde birinden küçük kopuk parçalar kırıntıdır (parlama, toz); atılır.
+  function dropTinyParts(label, w, h, share) {
+    const N = w * h, comp = new Uint8Array(N), stack = new Int32Array(N); let ink = 0, dropped = 0;
+    for (let p = 0; p < N; p++) if (label[p]) ink++;
+    const minArea = Math.max(4, ink * share);
+    for (let s = 0; s < N; s++) {
+      if (!label[s] || comp[s]) continue;
+      let top = 0; const members = []; stack[top++] = s; comp[s] = 1;
+      while (top) {
+        const p = stack[--top], x = p % w, y = (p - x) / w; members.push(p);
+        for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+          const xx = x + dx, yy = y + dy; if (xx < 0 || yy < 0 || xx >= w || yy >= h) continue;
+          const q = yy * w + xx; if (label[q] && !comp[q]) { comp[q] = 1; stack[top++] = q; }
+        }
+      }
+      if (members.length < minArea) { for (const p of members) label[p] = 0; dropped++; }
+    }
+    return dropped;
+  }
+
   // Fotoğraf rengini baskı rengine yaklaştırır: ton korunur, soluk/karanlık kayıt hafifçe canlandırılır.
   function vivid(rgb) {
     const [r, g, b] = rgb, mx = Math.max(r, g, b), mn = Math.min(r, g, b);
@@ -283,6 +360,9 @@
       if (drop) { clean = Uint8Array.from(clean, l => (l === drop ? 0 : l)); polarity = drop === LIGHT ? 'dark' : 'light'; }
     }
     const removed = removeSpecksAndEdgeLines(clean, w, h);
+    removed.closedNotches = closeNotches(clean, w, h, K, Math.max(1, Math.round(Math.min(w, h) * LIMITS.closeShare)));
+    removed.filledHoles = fillSmallHoles(clean, w, h, Math.max(6, Math.round(N * LIMITS.holeShare)));
+    removed.droppedParts = dropTinyParts(clean, w, h, LIMITS.partShare);
     // Renkli mürekkebin yanında az sayıda ve gerçekte siyah olmayan (orta gri) "koyu" piksel, aynı mürekkebin
     // gölgesi/kenarıdır: en büyük renk mürekkebine katılır. Gerçek siyah mürekkep fotoğrafta da belirgin koyudur.
     let darkMax = null;
