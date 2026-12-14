@@ -17,7 +17,11 @@
     maxInks: 3,
     minCoverage: 0.01,     // kesitin %1'inden az mürekkep: güvenilmez
     maxCoverage: 0.7,      // kesitin %70'inden çok mürekkep: zemin ayrılamadı
-    maxEdgeWidth: 4.5,     // kenar geçişi (piksel, medyan): daha genişse bulanık
+    maxEdgeWidth: 7,       // kenar geçişi (piksel, medyan): daha genişse bulanık (4.5 küçük ama net logoları da reddediyordu)
+    tintSat: 12,           // koyu pikselin bir renk kümesine katılması için en az renklilik (max−min)
+    tintHue: 25,           // ve ton farkı (derece)
+    shadowMax: 110,        // koyu mürekkebin ortanca en parlak kanalı bundan yüksekse (orta gri) gölge sayılabilir
+    shadowShare: 0.15,     // ve toplam mürekkebin %15'inden azsa renkli mürekkebe katılır
     minSide: 40            // kesitin kısa kenarı (piksel)
   });
   const DARK_RGB = [25, 25, 25], LIGHT_RGB = [255, 255, 255];
@@ -26,6 +30,11 @@
   function medianOf(arr, n) { if (!n) return 0; const s = Float64Array.from(arr.subarray ? arr.subarray(0, n) : arr.slice(0, n)).sort(); return s[n >> 1]; }
 
   // Ton (derece) — doygun pikseller için.
+  function hueDist(a, b) { const d = Math.abs(a - b) % 360; return d > 180 ? 360 - d : d; }
+  function circularMean(degs) {
+    let x = 0, y = 0; for (const d of degs) { x += Math.cos(d * Math.PI / 180); y += Math.sin(d * Math.PI / 180); }
+    const m = Math.atan2(y, x) * 180 / Math.PI; return m < 0 ? m + 360 : m;
+  }
   function hueOf(r, g, b) {
     const mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn;
     if (!d) return 0;
@@ -248,10 +257,20 @@
     // 3) Etiketler: 0 zemin, 1..k renk kümeleri, sonra koyu ve açık renksiz mürekkep.
     const inkClusters = clusters.map((c, i) => i).filter(i => i !== groundCluster).slice(0, LIMITS.maxInks);
     const DARK = inkClusters.length + 1, LIGHT = DARK + 1, K = LIGHT + 1, label = new Uint8Array(N);
+    // Aynı mürekkebin koyu/gölgeli kısmı (ör. lacivert yazının koyu yeri, altın yazının koyu kenarı) siyah sayılmaz:
+    // hafif renkli ve tonu bir renk kümesine yakın koyu piksel o kümeye katılır. Aksi hâlde tek renk iki renk sayılır.
+    const inkHue = inkClusters.map(i => circularMean(clusters[i].bins.map(b => b * 10 + 5)));
+    const nearInk = p => {
+      const r = data[4 * p], g = data[4 * p + 1], b = data[4 * p + 2], mx = Math.max(r, g, b), sat = mx - Math.min(r, g, b);
+      if (sat < LIMITS.tintSat || sat < 0.08 * mx) return -1;
+      let best = -1, bestD = LIMITS.tintHue;
+      for (let k = 0; k < inkHue.length; k++) { const d = hueDist(hue[p], inkHue[k]); if (d <= bestD) { bestD = d; best = k; } }
+      return best;
+    };
     for (let p = 0; p < N; p++) {
       const c = clusterOf[p], k = c >= 0 ? inkClusters.indexOf(c) : -1;
       if (k >= 0) label[p] = k + 1;
-      else if (wantDark && isDark(p)) label[p] = DARK;
+      else if (wantDark && isDark(p)) { const t = nearInk(p); label[p] = t >= 0 ? t + 1 : DARK; }
       else if (wantLight && isLight(p)) label[p] = LIGHT;
     }
     let clean = modeFilter(label, w, h, K, 1);
@@ -264,6 +283,18 @@
       if (drop) { clean = Uint8Array.from(clean, l => (l === drop ? 0 : l)); polarity = drop === LIGHT ? 'dark' : 'light'; }
     }
     const removed = removeSpecksAndEdgeLines(clean, w, h);
+    // Renkli mürekkebin yanında az sayıda ve gerçekte siyah olmayan (orta gri) "koyu" piksel, aynı mürekkebin
+    // gölgesi/kenarıdır: en büyük renk mürekkebine katılır. Gerçek siyah mürekkep fotoğrafta da belirgin koyudur.
+    let darkMax = null;
+    if (inkClusters.length) {
+      const mxs = [], inkCount = new Float64Array(K);
+      for (let p = 0; p < N; p++) { const l = clean[p]; if (!l) continue; inkCount[l]++; if (l === DARK) mxs.push(Math.max(data[4 * p], data[4 * p + 1], data[4 * p + 2])); }
+      if (mxs.length) {
+        darkMax = medianOf(mxs, mxs.length);
+        let total = 0, big = 1; for (let l = 1; l < DARK; l++) { total += inkCount[l]; if (inkCount[l] > inkCount[big]) big = l; }
+        if (darkMax > LIMITS.shadowMax && mxs.length < LIMITS.shadowShare * (total + mxs.length)) for (let p = 0; p < N; p++) if (clean[p] === DARK) clean[p] = big;
+      }
+    }
     // 4) Renkler: kümenin piksellerinin medyanı → canlandırma. Birbirine çok yakın renkler birleşir.
     const counts = new Float64Array(K), sums = Array.from({ length: K }, () => [[], [], []]), groundSum = [[], [], []];
     for (let p = 0; p < N; p++) {
@@ -293,7 +324,7 @@
     const gn = groundSum[0].length, groundRgb = gn ? [0, 1, 2].map(c => medianOf(groundSum[c], gn)) : [255, 255, 255];
     // Açık (beyaz) mürekkep beyaz ambalajda görünmez: zemin rengi ambalaj zemini olarak önerilir.
     const lightInk = used.includes(LIGHT), ground = lightInk ? (groundCluster >= 0 ? vivid(groundRgb) : groundRgb) : null;
-    const quality = { coverage: inkPixels / N, inks: used.length, candidateInks, edgeWidth, polarity, borderLum: Math.round(borderLum), groundCluster: groundCluster >= 0, ...removed };
+    const quality = { coverage: inkPixels / N, darkMax, inks: used.length, candidateInks, edgeWidth, polarity, borderLum: Math.round(borderLum), groundCluster: groundCluster >= 0, ...removed };
     const reasons = [];
     if (Math.min(w, h) < LIMITS.minSide) reasons.push('small');
     if (candidateInks > LIMITS.maxInks || used.length > LIMITS.maxInks) reasons.push('too-many-inks');

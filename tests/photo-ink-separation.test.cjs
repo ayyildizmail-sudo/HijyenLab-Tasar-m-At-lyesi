@@ -161,3 +161,25 @@ function accuracy(r, truth, N) { let ok = 0; for (let p = 0; p < N; p++) if ((r.
   assert.equal(clusters.length, 3, JSON.stringify(clusters));
 }
 console.log('photo-ink-separation: tamam');
+
+// Tek renk (altın) logo: harflerin koyu/gri kenarı ayrı "siyah" mürekkep sayılmamalı; tek renk ve güvenilir olmalı.
+{
+  const W = 300, H = 140, paper = [236, 236, 232], gold = [196, 150, 90], edge = [150, 140, 128];
+  const sc = scene(W, H, (x, y) => {
+    const core = inRect(x, y, 40, 30, 260, 60) || inRect(x, y, 60, 80, 240, 110);
+    const rim = !core && (inRect(x, y, 38, 28, 262, 62) || inRect(x, y, 58, 78, 242, 112));
+    return core ? [gold, 1] : rim ? [edge, 1] : [paper, 0];
+  });
+  const r = S.separate(sc.data, W, H);
+  assert.equal(r.inks.length, 1, 'altın logo tek renk olmalı: ' + r.inks.join(','));
+  assert.equal(r.reliable, true, 'net tek renk logo güvenilir olmalı: ' + r.reasons.join(','));
+}
+
+// Gerçek siyah yazı renkli mürekkebin yanında kalmalı (gölge birleştirmesi siyahı yutmamalı).
+{
+  const W = 300, H = 140, paper = [236, 236, 232], red = [200, 40, 40], black = [20, 20, 22];
+  const sc = scene(W, H, (x, y) => inRect(x, y, 30, 30, 140, 110) ? [red, 1] : inRect(x, y, 170, 50, 270, 90) ? [black, 2] : [paper, 0]);
+  const r = S.separate(sc.data, W, H);
+  assert.equal(r.inks.length, 2, 'kırmızı + siyah iki renk kalmalı: ' + r.inks.join(','));
+}
+console.log('ok photo-ink-separation ek: tek renk gölge birleştirme');
