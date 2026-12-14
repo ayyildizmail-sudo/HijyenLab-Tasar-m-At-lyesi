@@ -24,6 +24,10 @@
     shadowShare: 0.15,     // ve toplam mürekkebin %15'inden azsa renkli mürekkebe katılır
     closeShare: 0.004,     // çentik kapama yarıçapı: kesitin kısa kenarının binde 4'ü
     partShare: 0.0001,     // toplam mürekkebin on binde birinden küçük kopuk parça kırıntıdır
+    darkTintSat: 5,         // koyu mürekkebin bir renge katılması için ortanca renklilik
+    sliverShare: 0.006,    // renkliye yapışık koyu parçanın en çok kalınlığı (kesit kısa kenarının binde 6'sı)
+    smoothLong: 2400,      // yumuşatılmış çıktının hedef uzun kenarı (piksel; en çok 4 kat büyütme)
+    smoothRadius: 0.6,     // yumuşatma yarıçapı (özgün piksel cinsinden, kutu bulanıklığı ×3)
     holeShare: 0.0004,     // kesitin binde 0.4'ünden küçük kapalı boşluk parlama deliğidir, doldurulur
     minSide: 40            // kesitin kısa kenarı (piksel)
   });
@@ -259,12 +263,40 @@
     return dropped;
   }
 
+  // Renkli harfin kenarına yapışık ince koyu şerit (bulanık kenarın koyu tarafı) ayrı siyah mürekkep değildir:
+  // komşu renkli mürekkebe katılır. Kalın ya da renkliye değmeyen koyu parçalar (gerçek siyah yazı) korunur.
+  function mergeDarkSlivers(label, w, h, DARK, maxThick) {
+    const N = w * h, seen = new Uint8Array(N), stack = new Int32Array(N); let merged = 0;
+    for (let s = 0; s < N; s++) {
+      if (label[s] !== DARK || seen[s]) continue;
+      let top = 0; const members = []; const touch = new Map(); let edge = 0;
+      stack[top++] = s; seen[s] = 1;
+      while (top) {
+        const p = stack[--top], x = p % w, y = (p - x) / w; members.push(p);
+        for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+          const xx = x + dx, yy = y + dy; if (xx < 0 || yy < 0 || xx >= w || yy >= h) continue;
+          const q = yy * w + xx, l = label[q];
+          if (l === DARK) { if (!seen[q]) { seen[q] = 1; stack[top++] = q; } }
+          else { edge++; if (l && l < DARK) touch.set(l, (touch.get(l) || 0) + 1); }
+        }
+      }
+      if (!touch.size) continue;
+      let ink = 0, inkN = 0; for (const [l, n] of touch) if (n > inkN) { ink = l; inkN = n; }
+      // Kalınlık ≈ 2·alan/çevre. Çevrenin yarıdan fazlası renkli mürekkebe değmeli.
+      const thick = 2 * members.length / Math.max(1, edge);
+      if (thick <= maxThick && inkN >= 0.35 * edge) { for (const p of members) label[p] = ink; merged++; }
+    }
+    return merged;
+  }
+
   // Fotoğraf rengini baskı rengine yaklaştırır: ton korunur, soluk/karanlık kayıt hafifçe canlandırılır.
-  function vivid(rgb) {
+  // gain: fotoğrafın pozlama düzeltmesi (açık zeminin beyaza oranı). Koyu renkler (lacivert, bordo) koyu kalır;
+  // eskiden her renk en az %82 parlaklığa çekiliyordu, lacivert açık mavi-mora dönüyordu.
+  function vivid(rgb, gain = 1.25) {
     const [r, g, b] = rgb, mx = Math.max(r, g, b), mn = Math.min(r, g, b);
     if (mx <= 0) return [0, 0, 0];
     const h = hueOf(r, g, b), s0 = (mx - mn) / mx, v0 = mx / 255;
-    const s = Math.min(1, s0 * 1.15 + 0.05), v = Math.max(v0, 0.82);
+    const s = Math.min(1, s0 * 1.15 + 0.05), v1 = v0 * gain, v = v1 >= 0.55 ? Math.max(v1, 0.82) : Math.max(0.12, Math.min(0.6, v1 * 1.1)); // orta/açık renk canlanır, koyu renk koyu kalır
     const c = v * s, x = c * (1 - Math.abs(((h / 60) % 2) - 1)), m = v - c;
     const [rr, gg, bb] = h < 60 ? [c, x, 0] : h < 120 ? [x, c, 0] : h < 180 ? [0, c, x] : h < 240 ? [0, x, c] : h < 300 ? [x, 0, c] : [c, 0, x];
     return [rr, gg, bb].map(t => Math.round(255 * (t + m)));
@@ -273,7 +305,7 @@
   // "Açıkça renkli" piksel: mutlak doygunluk yüksek ya da (koyu lacivert gibi) parlaklığına göre belirgin doygun.
   const chromatic = (mx, sat) => mx > 45 && (sat > LIMITS.satInk || (sat >= 25 && sat > 0.45 * mx));
 
-  function separate(data, w, h) {
+  function separate(data, w, h, options = {}) {
     if (!data || data.length !== w * h * 4 || w < 8 || h < 8) return { ok: false, reliable: false, reason: 'size', reasons: ['size'] };
     const N = w * h, lum = new Float32Array(N), hue = new Float32Array(N), chromCand = new Uint8Array(N);
     for (let p = 0; p < N; p++) {
@@ -363,16 +395,32 @@
     removed.closedNotches = closeNotches(clean, w, h, K, Math.max(1, Math.round(Math.min(w, h) * LIMITS.closeShare)));
     removed.filledHoles = fillSmallHoles(clean, w, h, Math.max(6, Math.round(N * LIMITS.holeShare)));
     removed.droppedParts = dropTinyParts(clean, w, h, LIMITS.partShare);
+    removed.mergedSlivers = mergeDarkSlivers(clean, w, h, DARK, Math.max(2, Math.min(w, h) * LIMITS.sliverShare));
     // Renkli mürekkebin yanında az sayıda ve gerçekte siyah olmayan (orta gri) "koyu" piksel, aynı mürekkebin
     // gölgesi/kenarıdır: en büyük renk mürekkebine katılır. Gerçek siyah mürekkep fotoğrafta da belirgin koyudur.
-    let darkMax = null;
+    // Pozlama: açık zeminde zemin beyaz kabul edilir (ör. gri görünen kâğıt 160 → ×1.5); koyu zeminde sabit.
+    const gain = borderLum >= 120 ? Math.min(1.6, Math.max(1, 240 / borderLum)) : 1.25;
+    let darkMax = null, darkTint = null;
     if (inkClusters.length) {
       const mxs = [], inkCount = new Float64Array(K);
       for (let p = 0; p < N; p++) { const l = clean[p]; if (!l) continue; inkCount[l]++; if (l === DARK) mxs.push(Math.max(data[4 * p], data[4 * p + 1], data[4 * p + 2])); }
       if (mxs.length) {
         darkMax = medianOf(mxs, mxs.length);
         let total = 0, big = 1; for (let l = 1; l < DARK; l++) { total += inkCount[l]; if (inkCount[l] > inkCount[big]) big = l; }
-        if (darkMax > LIMITS.shadowMax && mxs.length < LIMITS.shadowShare * (total + mxs.length)) for (let p = 0; p < N; p++) if (clean[p] === DARK) clean[p] = big;
+        if (darkMax > LIMITS.shadowMax && mxs.length < LIMITS.shadowShare * (total + mxs.length)) {
+          for (let p = 0; p < N; p++) if (clean[p] === DARK) clean[p] = big;
+        } else {
+          // "Koyu" piksellerin ortanca rengi bir renkli mürekkebin tonundaysa (ör. küçük lacivert yazı fotoğrafta
+          // siyaha yakın çıkar) ve renklilik taşıyorsa, o mürekkebin koyu kaydıdır: ona katılır.
+          const med = c => { const a = []; for (let p = 0; p < N; p += 1) if (clean[p] === DARK) a.push(data[4 * p + c]); return medianOf(a, a.length); };
+          const dm = [med(0), med(1), med(2)], dSat = Math.max(...dm) - Math.min(...dm), dHue = hueOf(dm[0], dm[1], dm[2]);
+          let tint = -1, bd = LIMITS.tintHue;
+          // Yalnız koyu renkli mürekkebe (lacivert, koyu yeşil, bordo) katılır; turuncu/kırmızı yanındaki gerçek siyah korunur.
+          const darkInk = l => { const a = []; for (let p = 0; p < N; p += 3) if (clean[p] === l) a.push(Math.max(data[4 * p], data[4 * p + 1], data[4 * p + 2])); return a.length && medianOf(a, a.length) * gain < 0.55 * 255; };
+          for (let l = 1; l < DARK; l++) { if (!inkCount[l]) continue; const d = hueDist(dHue, inkHue[l - 1]); if (d <= bd) { bd = d; tint = l; } }
+          darkTint = { sat: dSat, hue: Math.round(dHue) };
+          if (tint > 0 && dSat >= LIMITS.darkTintSat && darkInk(tint)) for (let p = 0; p < N; p++) if (clean[p] === DARK) clean[p] = tint;
+        }
       }
     }
     // 4) Renkler: kümenin piksellerinin medyanı → canlandırma. Birbirine çok yakın renkler birleşir.
@@ -388,7 +436,7 @@
       if (l === DARK) { paint[l] = DARK_RGB; continue; }
       if (l === LIGHT) { paint[l] = LIGHT_RGB; continue; }
       const s = sums[l], n = s[0].length;
-      paint[l] = vivid(n ? [0, 1, 2].map(c => medianOf(s[c], n)) : [128, 128, 128]);
+      paint[l] = vivid(n ? [0, 1, 2].map(c => medianOf(s[c], n)) : [128, 128, 128], gain);
     }
     for (let a = 1; a < DARK; a++) for (let b = a + 1; b < DARK; b++) {
       if (!counts[a] || !counts[b]) continue;
@@ -404,7 +452,7 @@
     const gn = groundSum[0].length, groundRgb = gn ? [0, 1, 2].map(c => medianOf(groundSum[c], gn)) : [255, 255, 255];
     // Açık (beyaz) mürekkep beyaz ambalajda görünmez: zemin rengi ambalaj zemini olarak önerilir.
     const lightInk = used.includes(LIGHT), ground = lightInk ? (groundCluster >= 0 ? vivid(groundRgb) : groundRgb) : null;
-    const quality = { coverage: inkPixels / N, darkMax, inks: used.length, candidateInks, edgeWidth, polarity, borderLum: Math.round(borderLum), groundCluster: groundCluster >= 0, ...removed };
+    const quality = { coverage: inkPixels / N, darkMax, darkTint, inks: used.length, candidateInks, edgeWidth, polarity, borderLum: Math.round(borderLum), groundCluster: groundCluster >= 0, ...removed };
     const reasons = [];
     if (Math.min(w, h) < LIMITS.minSide) reasons.push('small');
     if (candidateInks > LIMITS.maxInks || used.length > LIMITS.maxInks) reasons.push('too-many-inks');
@@ -418,7 +466,64 @@
     if (!inkPixels) return { ...base, ok: false, reliable: false, reason: 'no-ink', reasons: reasons.includes('little-ink') ? reasons : [...reasons, 'little-ink'] };
     const out = new Uint8ClampedArray(N * 4);
     for (let p = 0; p < N; p++) { const l = clean[p]; if (!l) continue; const c = paint[l]; out[4 * p] = c[0]; out[4 * p + 1] = c[1]; out[4 * p + 2] = c[2]; out[4 * p + 3] = 255; }
-    return { ...base, ok: true, reason: base.reliable ? null : reasons[0], data: out, box: [x0, y0, x1 + 1, y1 + 1] };
+    const box = [x0, y0, x1 + 1, y1 + 1];
+    if (options.smooth) {
+      const sm = smoothUpscale(clean, w, h, K, paint, options.targetLong || LIMITS.smoothLong);
+      return { ...base, ok: true, reason: base.reliable ? null : reasons[0], width: sm.width, height: sm.height, scale: sm.scale, data: sm.data, box: box.map(v => v * sm.scale) };
+    }
+    return { ...base, ok: true, reason: base.reliable ? null : reasons[0], data: out, box };
+  }
+
+  // Kenar yumuşatma: her mürekkep maskesi büyütülür (çift doğrusal), bulanıklaştırılır ve 0.5 eşiğinde kesilir.
+  // Fotoğraftan gelen piksel basamakları ve tırtıklar düzgün eğrilere döner; kenarda yumuşak geçiş (kenar
+  // yumuşatma) bırakılır. Şekil değişmez: eşik ortada olduğundan çizgi kalınlığı korunur.
+  function boxBlur(src, W, H, r) {
+    const tmp = new Float32Array(W * H), out = new Float32Array(W * H), k = 1 / (2 * r + 1);
+    for (let y = 0; y < H; y++) {
+      let acc = 0; const row = y * W;
+      for (let x = -r; x <= r; x++) acc += src[row + Math.min(W - 1, Math.max(0, x))];
+      for (let x = 0; x < W; x++) {
+        tmp[row + x] = acc * k;
+        acc += src[row + Math.min(W - 1, x + r + 1)] - src[row + Math.max(0, x - r)];
+      }
+    }
+    for (let x = 0; x < W; x++) {
+      let acc = 0;
+      for (let y = -r; y <= r; y++) acc += tmp[Math.min(H - 1, Math.max(0, y)) * W + x];
+      for (let y = 0; y < H; y++) {
+        out[y * W + x] = acc * k;
+        acc += tmp[Math.min(H - 1, y + r + 1) * W + x] - tmp[Math.max(0, y - r) * W + x];
+      }
+    }
+    return out;
+  }
+  function smoothUpscale(label, w, h, K, paint, targetLong) {
+    const scale = Math.max(1, Math.min(4, Math.round(targetLong / Math.max(w, h)))), W = w * scale, H = h * scale;
+    const best = new Float32Array(W * H), bestL = new Uint8Array(W * H);
+    const r = Math.max(1, Math.round(scale * LIMITS.smoothRadius));
+    for (let l = 1; l < K; l++) {
+      let any = false; for (let p = 0; p < w * h; p++) if (label[p] === l) { any = true; break; }
+      if (!any) continue;
+      const m = new Float32Array(W * H);
+      for (let Y = 0; Y < H; Y++) {
+        const fy = Math.min(h - 1, Math.max(0, (Y + 0.5) / scale - 0.5)), y0 = Math.floor(fy), y1 = Math.min(h - 1, y0 + 1), ty = fy - y0;
+        for (let X = 0; X < W; X++) {
+          const fx = Math.min(w - 1, Math.max(0, (X + 0.5) / scale - 0.5)), x0 = Math.floor(fx), x1 = Math.min(w - 1, x0 + 1), tx = fx - x0;
+          const a = label[y0 * w + x0] === l, b = label[y0 * w + x1] === l, c = label[y1 * w + x0] === l, d = label[y1 * w + x1] === l;
+          m[Y * W + X] = (a * (1 - tx) + b * tx) * (1 - ty) + (c * (1 - tx) + d * tx) * ty;
+        }
+      }
+      // Üç kutu bulanıklığı ≈ Gauss.
+      const g = boxBlur(boxBlur(boxBlur(m, W, H, r), W, H, r), W, H, r);
+      for (let P = 0; P < W * H; P++) if (g[P] > best[P]) { best[P] = g[P]; bestL[P] = l; }
+    }
+    const data = new Uint8ClampedArray(W * H * 4);
+    for (let P = 0; P < W * H; P++) {
+      const v = best[P]; if (v <= 0.38) continue;
+      const c = paint[bestL[P]], t = Math.min(1, (v - 0.38) / 0.24), a = t * t * (3 - 2 * t);
+      data[4 * P] = c[0]; data[4 * P + 1] = c[1]; data[4 * P + 2] = c[2]; data[4 * P + 3] = Math.round(255 * a);
+    }
+    return { data, width: W, height: H, scale };
   }
 
   // Bulanıklık: mürekkep kenarındaki renk farkı / renk eğimi ≈ geçiş genişliği (piksel). Keskin baskıda 1–3 piksel.
@@ -450,6 +555,6 @@
     return Math.round(medianOf(widths, widths.length) * 100) / 100;
   }
 
-  const api = { LIMITS, separate, valleyThreshold, hueClusters, localGround, modeFilter, removeSpecksAndEdgeLines, vivid, edgeTransition };
+  const api = { LIMITS, separate, smoothUpscale, valleyThreshold, hueClusters, localGround, modeFilter, removeSpecksAndEdgeLines, vivid, edgeTransition };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.PhotoInkSeparation = api;
 })(typeof window !== 'undefined' ? window : globalThis);

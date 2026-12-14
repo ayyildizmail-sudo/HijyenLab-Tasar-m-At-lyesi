@@ -183,3 +183,32 @@ console.log('photo-ink-separation: tamam');
   assert.equal(r.inks.length, 2, 'kırmızı + siyah iki renk kalmalı: ' + r.inks.join(','));
 }
 console.log('ok photo-ink-separation ek: tek renk gölge birleştirme');
+
+// Kenar yumuşatma: smooth seçeneği büyütür, kenarlarda ara saydamlık üretir, düz renkleri ve mürekkep sayısını korur.
+{
+  const W = 300, H = 140, paper = [236, 236, 232], red = [200, 40, 40];
+  const sc = scene(W, H, (x, y) => ((x - 150) ** 2 / 90 ** 2 + (y - 70) ** 2 / 45 ** 2 < 1) ? [red, 1] : [paper, 0]);
+  const flat = S.separate(sc.data, W, H), sm = S.separate(sc.data, W, H, { smooth: true });
+  assert.ok(sm.scale >= 2 && sm.width === W * sm.scale && sm.height === H * sm.scale, 'ölçek ' + sm.scale + ' ' + sm.width + 'x' + sm.height);
+  assert.deepEqual(sm.inks, flat.inks);
+  let partial = 0, solid = 0;
+  for (let p = 0; p < sm.width * sm.height; p++) { const a = sm.data[4 * p + 3]; if (a > 0 && a < 255) partial++; else if (a === 255) solid++; }
+  assert.ok(partial > 100 && solid > partial, 'yumuşak kenar ' + partial + '/' + solid);
+  assert.deepEqual(sm.box, flat.box.map(v => v * sm.scale), 'kutu ölçeklenir');
+}
+
+// Koyu lacivert yazının gölgeli kısmı ayrı "siyah" mürekkep sayılmamalı; turuncu yanındaki gerçek siyah korunmalı.
+{
+  const W = 320, H = 140, paper = [236, 236, 232], navy = [40, 48, 110], navyDark = [26, 27, 36], red = [205, 50, 60];
+  const sc = scene(W, H, (x, y) => {
+    if (inRect(x, y, 20, 30, 120, 110)) return [red, 1];
+    if (inRect(x, y, 150, 30, 300, 70)) return [navy, 2];
+    if (inRect(x, y, 150, 85, 300, 105) && (x % 9) < 5) return [navyDark, 2];
+    return [paper, 0];
+  });
+  const r = S.separate(sc.data, W, H);
+  assert.equal(r.inks.length, 2, 'kırmızı + lacivert iki renk: ' + r.inks.join(',') + ' ' + JSON.stringify(r.quality));
+  const n = r.inks.map(rgbOf).find(c => c[2] > c[0]);
+  assert.ok(n && Math.max(...n) < 140, 'lacivert koyu kalmalı: ' + r.inks);
+}
+console.log('ok photo-ink-separation ek: yumuşatma + lacivert');

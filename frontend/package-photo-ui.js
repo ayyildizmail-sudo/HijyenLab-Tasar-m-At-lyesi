@@ -160,7 +160,7 @@
     $('photoFrameMessage').textContent = t('Çerçevedeki renkler ayrılıyor…');
     try {
       await new Promise(r => (root.requestAnimationFrame || setTimeout)(r));
-      const sel = selectedPixels(), r = SEP.separate(sel.image.data, sel.image.width, sel.image.height);
+      const sel = selectedPixels(), r = SEP.separate(sel.image.data, sel.image.width, sel.image.height, { smooth: true });
       if (op !== operation) return;
       if (!r.ok || !r.reliable) { result = null; track('guvenilmez:' + (r.reasons || [r.reason]).join(',')); view('team'); return; }
       const cut = logoCanvas(r), blob = await new Promise(res => cut.toBlob(res, 'image/png'));
