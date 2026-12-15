@@ -37,7 +37,7 @@ html body section.hl-ek-b.hl-ek-b .yr-iz>.yr-c:nth-last-child(1){order:1}html bo
 /* Numune: fotoğraf tepsisi gizlenir, metin ve düğme kalır */
 html body section.hl-nm.hl-nm .hl-sahne{display:none!important}
 /* Belgeler: rozetler tek sıra kaydırmalı, geri dönüşüm görselleri küçülür */
-html body section.hl-sr.hl-sr .hl-belgeler{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto;gap:10px!important;grid-template-columns:none!important;padding-bottom:6px}
+html body section.hl-sr.hl-sr .hl-belgeler{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto;justify-content:flex-start!important;gap:10px!important;grid-template-columns:none!important;padding-bottom:6px}
 html body section.hl-sr.hl-sr .hl-belgeler>li{flex:0 0 76px!important}
 html body section.hl-sr.hl-sr .hl-cevre-oge img{display:none!important}
 html body section.hl-sr.hl-sr .hl-cevre-oge{min-height:0!important}
@@ -717,3 +717,18 @@ html body .hl-atla{padding-top:13px;padding-bottom:13px}
 
 html body div.hl-alt-k>a{padding-block:13px;margin-block:-13px}@media(max-width:560px){html body div.hl-alt-k>a{padding-block:11px;margin-block:-2px}}@media(max-width:560px){html body nav.hl-alt-k.hl-alt-k a{min-height:44px;margin-block:-2px}}html body .hl-alt-l.hl-alt-l a{padding-block:14px;margin-block:-14px}html body .hl-yeni p a[style*="--lac"],html body .hl-cerez-m a{padding-block:14px}html body .hl-yeni .ilgili a{padding-block:9px;margin-block:-9px}html body .hl-onay{padding-block:7px;margin-block:-7px}html body .hl-cerez-d.hl-cerez-d button{min-height:44px}html body .hl-dil-a.hl-dil-a{min-height:44px;margin-block:-4px}html body .hl-dil-x.hl-dil-x{width:44px;height:44px}body:has(.hl-yz-hazir) .hl-yukari{bottom:calc(92px + env(safe-area-inset-bottom,0px))!important}@media(prefers-reduced-motion:no-preference){body:has(.hl-yz-hazir) .hl-yukari{transition:opacity .25s,transform .25s,visibility .25s,background .2s}}body.hl-cerez-acik .hl-devam{bottom:calc(var(--hl-cerez-h,0px) + 12px)!important}@media(min-width:961px) and (max-height:940px){html body .hl-ac .hl-liste.hl-liste{display:flex;flex-wrap:wrap;gap:0 18px}html body .hl-ac .hl-liste.hl-liste::after{content:"";flex-basis:100%;order:1}html body .hl-ac .hl-liste.hl-liste button:nth-child(n/**/+3){order:2;margin-top:4px}}@media(min-width:961px) and (max-width:1199px) and (max-height:940px){html body .hl-ac .hl-liste.hl-liste button{font-size:16px}}
 html body section.hl-urunler #hl-isitici .hl-govde>p.hl-d7-isk:not(#hl-x1):not(#hl-x2){display:block;color:#a5441c;font-weight:600}@media(max-width:860px){html:has(body.hl-serit-acik:not(.hl-cerez-acik)){scroll-padding-bottom:96px}}@media(min-width:961px){html body .hl-ac a.hl-ikinci:not(#hl-x1):not(#hl-x2){margin-inline-start:0}html body .hl-ac a.hl-fiyat:not(#hl-x1):not(#hl-x2){margin-inline-end:10px}html:not([dir=rtl]) body .hl-ac .hl-asagi:not(#hl-x1):not(#hl-x2){left:calc(50% - 46px)}}@media(max-width:600px){html body section.hl-bka.hl-bka .hl-hat:not(#hl-x1):not(#hl-x2){padding-top:24px!important}html body section.hl-ilb .hl-kartlar .hl-kanal:not(#hl-x1):not(#hl-x2) b{display:block!important;font-size:15px!important;line-height:1.25!important;overflow-wrap:anywhere}html body footer.hl-alt div.hl-alt-k:not(#hl-x1):not(#hl-x2):has(a[href^="tel:"]){display:flex!important;flex-direction:column;align-items:flex-start;gap:6px;margin-top:18px}html body footer.hl-alt div.hl-alt-k:not(#hl-x1):not(#hl-x2):has(a[href^="tel:"])>b{display:block!important}}
+/* 15.12.2026 · Final değerlendirme, yayından önce hatalar (madde 15) — yalnız telefon */
+@media (max-width:600px){
+/* İletişim kartları alt alta, tam genişlik; numara ve e-posta bölünmez; tek zemin, e-posta simgesi kobalt */
+html body .hl-kartlar.hl-kartlar{grid-template-columns:1fr!important;gap:10px!important}
+html body .hl-kartlar .hl-kanal.hl-kanal{flex-direction:row!important;justify-content:flex-start;text-align:start;gap:14px;padding:14px 18px;background:#f4f8ff}
+html body .hl-kartlar .hl-kanal b{white-space:nowrap}
+html body .hl-kartlar .ep-kart .hl-i{background:#1736c4!important}
+/* İlk ekrandaki WhatsApp / e-posta hapları: e-posta bölünmez, genişlik içeriğe göre */
+html body .hl-ilt>a{flex:1 1 auto!important;min-width:0}
+html body .hl-ilt>a b{white-space:nowrap}
+/* Belge rozetleri (madde 1): kaydırmalı şeritte dış halka kesilmesin */
+html body section.hl-sr.hl-sr .hl-belgeler{padding-top:8px!important}
+/* Referanslar: "Kaymayı durdur" başlığın altına, akış içinde */
+html body .hl-ref .hl-dur.hl-dur{position:static!important;margin:14px auto 14px;display:flex;width:max-content}
+}

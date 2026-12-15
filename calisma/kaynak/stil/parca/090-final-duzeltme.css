@@ -1,0 +1,15 @@
+/* 15.12.2026 · Final değerlendirme, yayından önce hatalar (madde 15) — yalnız telefon */
+@media (max-width:600px){
+/* İletişim kartları alt alta, tam genişlik; numara ve e-posta bölünmez; tek zemin, e-posta simgesi kobalt */
+html body .hl-kartlar.hl-kartlar{grid-template-columns:1fr!important;gap:10px!important}
+html body .hl-kartlar .hl-kanal.hl-kanal{flex-direction:row!important;justify-content:flex-start;text-align:start;gap:14px;padding:14px 18px;background:#f4f8ff}
+html body .hl-kartlar .hl-kanal b{white-space:nowrap}
+html body .hl-kartlar .ep-kart .hl-i{background:#1736c4!important}
+/* İlk ekrandaki WhatsApp / e-posta hapları: e-posta bölünmez, genişlik içeriğe göre */
+html body .hl-ilt>a{flex:1 1 auto!important;min-width:0}
+html body .hl-ilt>a b{white-space:nowrap}
+/* Belge rozetleri (madde 1): kaydırmalı şeritte dış halka kesilmesin */
+html body section.hl-sr.hl-sr .hl-belgeler{padding-top:8px!important}
+/* Referanslar: "Kaymayı durdur" başlığın altına, akış içinde */
+html body .hl-ref .hl-dur.hl-dur{position:static!important;margin:14px auto 14px;display:flex;width:max-content}
+}

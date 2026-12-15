@@ -37,7 +37,7 @@ html body section.hl-ek-b.hl-ek-b .yr-iz>.yr-c:nth-last-child(1){order:1}html bo
 /* Numune: fotoğraf tepsisi gizlenir, metin ve düğme kalır */
 html body section.hl-nm.hl-nm .hl-sahne{display:none!important}
 /* Belgeler: rozetler tek sıra kaydırmalı, geri dönüşüm görselleri küçülür */
-html body section.hl-sr.hl-sr .hl-belgeler{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto;gap:10px!important;grid-template-columns:none!important;padding-bottom:6px}
+html body section.hl-sr.hl-sr .hl-belgeler{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto;justify-content:flex-start!important;gap:10px!important;grid-template-columns:none!important;padding-bottom:6px}
 html body section.hl-sr.hl-sr .hl-belgeler>li{flex:0 0 76px!important}
 html body section.hl-sr.hl-sr .hl-cevre-oge img{display:none!important}
 html body section.hl-sr.hl-sr .hl-cevre-oge{min-height:0!important}

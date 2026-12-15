@@ -33,7 +33,8 @@
    "030-d3-gorunum.css",
    "031-d4-dugme.css",
    "032-d5-son.css",
-   "033-d8.css"
+   "033-d8.css",
+   "090-final-duzeltme.css"
   ],
   "ana-bg": [
    "001-d7-mobil.css",
@@ -68,7 +69,8 @@
    "051-d3-gorunum.css",
    "031-d4-dugme.css",
    "032-d5-son.css",
-   "052-d8.css"
+   "052-d8.css",
+   "090-final-duzeltme.css"
   ],
   "ana-de": [
    "001-d7-mobil.css",
@@ -103,7 +105,8 @@
    "051-d3-gorunum.css",
    "031-d4-dugme.css",
    "032-d5-son.css",
-   "052-d8.css"
+   "052-d8.css",
+   "090-final-duzeltme.css"
   ],
   "ana-el": [
    "001-d7-mobil.css",
@@ -138,7 +141,8 @@
    "051-d3-gorunum.css",
    "031-d4-dugme.css",
    "032-d5-son.css",
-   "052-d8.css"
+   "052-d8.css",
+   "090-final-duzeltme.css"
   ],
   "ana-en": [
    "001-d7-mobil.css",
@@ -173,7 +177,8 @@
    "067-d3-gorunum.css",
    "031-d4-dugme.css",
    "032-d5-son.css",
-   "052-d8.css"
+   "052-d8.css",
+   "090-final-duzeltme.css"
   ],
   "ana-es": [
    "001-d7-mobil.css",
@@ -208,7 +213,8 @@
    "030-d3-gorunum.css",
    "031-d4-dugme.css",
    "032-d5-son.css",
-   "052-d8.css"
+   "052-d8.css",
+   "090-final-duzeltme.css"
   ],
   "ana-fr": [
    "001-d7-mobil.css",
@@ -243,7 +249,8 @@
    "067-d3-gorunum.css",
    "031-d4-dugme.css",
    "032-d5-son.css",
-   "052-d8.css"
+   "052-d8.css",
+   "090-final-duzeltme.css"
   ],
   "ana-it": [
    "001-d7-mobil.css",
@@ -278,7 +285,8 @@
    "067-d3-gorunum.css",
    "031-d4-dugme.css",
    "032-d5-son.css",
-   "052-d8.css"
+   "052-d8.css",
+   "090-final-duzeltme.css"
   ],
   "ana-ro": [
    "001-d7-mobil.css",
@@ -313,7 +321,8 @@
    "067-d3-gorunum.css",
    "031-d4-dugme.css",
    "032-d5-son.css",
-   "033-d8.css"
+   "033-d8.css",
+   "090-final-duzeltme.css"
   ],
   "ana-ru": [
    "001-d7-mobil.css",
@@ -348,7 +357,8 @@
    "051-d3-gorunum.css",
    "031-d4-dugme.css",
    "032-d5-son.css",
-   "052-d8.css"
+   "052-d8.css",
+   "090-final-duzeltme.css"
   ],
   "ana-tr": [
    "001-d7-mobil.css",
@@ -383,7 +393,8 @@
    "030-d3-gorunum.css",
    "031-d4-dugme.css",
    "032-d5-son.css",
-   "033-d8.css"
+   "033-d8.css",
+   "090-final-duzeltme.css"
   ],
   "urun-01": [
    "002-kesit.css",
