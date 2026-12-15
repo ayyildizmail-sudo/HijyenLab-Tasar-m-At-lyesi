@@ -10,7 +10,7 @@ main.atelierLayout { max-width: 1080px; padding: 28px 36px 36px; }
 .atelierLayout #journeyProgress li[aria-current=step] { color: #0b2286; text-decoration: none; }
 .atelierLayout #journeyProgress li[aria-current=step]::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #1638c4; }
 #welcomeIntro { text-align: center; max-width: 740px; margin: 32px auto 28px; }
-#welcomeIntro .welcomeEyebrow { margin: 0 0 13px; color: #5f6b76; text-transform: uppercase; letter-spacing: .15em; font-size: 11px; font-weight: 700; }
+#welcomeIntro .welcomeEyebrow { margin: 0 0 13px; color: #5f6b76; text-transform: uppercase; letter-spacing: .15em; font-size: 12px; font-weight: 700; }
 #welcomeTitle { margin: 0; font-size: clamp(29px, 4vw, 44px); letter-spacing: -.01em; line-height: 1.12; font-weight: 700; color: #0b2286; }
 #welcomeDelivery { margin: 8px auto 0; color: #0b2286; font-size: 14px; font-weight: 600; }
 #welcomeIntro .welcomeDescription { max-width: 570px; margin: 16px auto 0; color: #5f6b76; font-size: 16px; line-height: 1.6; }
@@ -26,8 +26,8 @@ main.atelierLayout { max-width: 1080px; padding: 28px 36px 36px; }
 .atelierLayout .preview canvas { display: block; width: 100%; max-height: 390px; object-fit: contain; }
 .atelierLayout .simplePrimary { gap: 12px; margin: 24px auto 14px; }
 .atelierLayout .simplePrimary > label, .atelierLayout .simplePrimary > button { min-height: 54px; font-size: 16px; font-weight: 700; border-radius: 10px; }
-.atelierLayout .focusPrimary, .atelierLayout .simplePrimary > .focusPrimary { background: #0b2286; border-color: #0b2286; color: #fff; box-shadow: 0 5px 14px #0b228612; }
-.atelierLayout .focusPrimary:hover, .atelierLayout .simplePrimary > .focusPrimary:hover { background: #0e1c52; border-color: #0e1c52; color: #fff; }
+.atelierLayout .focusPrimary, .atelierLayout .simplePrimary > .focusPrimary { background: var(--cta, #a8420c); border-color: var(--cta, #a8420c); color: #fff; border-radius: 999px; box-shadow: 0 5px 14px #a8420c1f; }
+.atelierLayout .focusPrimary:hover, .atelierLayout .simplePrimary > .focusPrimary:hover { background: var(--cta-hover, #8f370a); border-color: var(--cta-hover, #8f370a); color: #fff; }
 .atelierLayout .focusSecondary, .atelierLayout .outline { border-radius: 9px; box-shadow: none; }
 .atelierLayout :is(button, label[role=button], summary, select, input, textarea, a):focus-visible { outline: 3px solid #1638c4; outline-offset: 3px; }
 .atelierLayout .simpleDetails, #welcomeDraftOptions { max-width: 780px; margin: 18px auto; font-size: 13px; color: #5f6b76; }
@@ -35,10 +35,10 @@ main.atelierLayout { max-width: 1080px; padding: 28px 36px 36px; }
 #welcomeDraftOptions { border-top: 1px solid #dee5f9; }
 #welcomeDraftOptions .draftPanel { margin: 4px 0 14px; background: #fff; }
 #welcomeUploadHint { text-align: center; margin: 0 auto 16px; color: #5f6b76; font-size: 12px; line-height: 1.7; }
-#welcomeUploadHint small { display: block; color: #5f6b76; font-size: 11px; }
+#welcomeUploadHint small { display: block; color: #5f6b76; font-size: 12px; }
 .atelierLayout.welcomeEmpty #design > h1, .atelierLayout.welcomeEmpty #design > .subtitle, .atelierLayout.welcomeEmpty #next { display: none; }
 .atelierLayout.welcomeEmpty .simplePrimary { max-width: 290px; }
-.atelierLayout.welcomeEmpty #focusUpload { min-height: 56px; background: #0b2286; border-color: #0b2286; color: #fff; }
+.atelierLayout.welcomeEmpty #focusUpload { min-height: 56px; background: var(--cta, #a8420c); border-color: var(--cta, #a8420c); color: #fff; border-radius: 999px; }
 .atelierLayout.welcomeEmpty .simpleDetails { margin-top: 8px; }
 .atelierLayout :is(.rearEditor, .leadFields, .fragranceCard) { border-color: #dee5f9; border-radius: 14px; background: #fff; }
 .atelierLayout :is(#pricing, #summary, #fragrancePanel, #rearPreview) { max-width: 840px; margin-left: auto; margin-right: auto; }
@@ -50,15 +50,15 @@ main.atelierLayout { max-width: 1080px; padding: 28px 36px 36px; }
   .atelierLayout .companyHeader { padding-bottom: 16px; }
   .atelierLayout .companyIdentity { gap: 9px; }
   .atelierLayout #companyLogo { width: 145px; }
-  .atelierLayout .companyInformation strong { font-size: 11px; }
-  .atelierLayout .companyInformation p { font-size: 11px; }
+  .atelierLayout .companyInformation strong { font-size: 12px; }
+  .atelierLayout .companyInformation p { font-size: 12px; }
   .atelierLayout #journeyProgress { margin: 18px 0; }
   #welcomeIntro { margin: 24px auto 22px; }
-  #welcomeIntro .welcomeEyebrow { font-size: 10px; margin-bottom: 12px; }
+  #welcomeIntro .welcomeEyebrow { font-size: 12px; margin-bottom: 12px; }
   #welcomeTitle { font-size: 32px; max-width: 330px; margin: auto; }
   #welcomeIntro .welcomeDescription { font-size: 14px; line-height: 1.5; margin-top: 13px; }
   .atelierLayout .productPicker { padding: 14px; margin: 18px auto; grid-template-columns: minmax(0, 1fr); row-gap: 3px; }
-  .atelierLayout .productPicker > label { font-size: 11px; }
+  .atelierLayout .productPicker > label { font-size: 12px; }
   .atelierLayout .productPicker select { width: 100%; font-size: 15px; }
   .atelierLayout #productAdvisorButton { grid-column: 1; grid-row: 3; justify-self: start; min-height: 36px; padding: 8px 0 0; }
   .atelierLayout .preview { padding: 14px 6px 6px; border-radius: 15px; }

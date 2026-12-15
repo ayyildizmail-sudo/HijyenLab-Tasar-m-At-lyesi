@@ -1,5 +1,3 @@
-// Visible mockup crops only. Original sheets and private provenance are never public assets.
-// web: aynı kırpmanın WebP kopyası (denetim Y5; tarayıcı bunu yükler, açılamazsa PNG). files/hashes kayıpsız PNG asıl kaynaktır.
 globalThis.PrivatePreviewSamples = [
   {
     "id": "example-01",

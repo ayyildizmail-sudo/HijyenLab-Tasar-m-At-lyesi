@@ -1,4 +1,3 @@
-/* Presentation only. Read catalog/state; preserve all native controls and explicit consent. */
 (function (root) {
   'use strict';
   const number = value => value.toLocaleString('tr-TR');
@@ -40,7 +39,6 @@
     const factsTitle = make('summary', '', 'Ürün bilgileri');
     const factLines = [make('p'), make('p'), make('p')]; facts.append(factsTitle, ...factLines);
     picker.append(minimum, expectation, facts);
-    // Move the actual action, not a second upload trigger. Return to its exact original slot after opening.
     const home = make('span', 'personaActionHome'); home.hidden = true; action.before(home);
     const noLogo = make('details', 'personaNoLogo');
     const noLogoTitle = make('summary', '', 'Görsel yüklemeden fiyat al');
@@ -88,9 +86,6 @@
         else { home.after(action); picker.append(facts); }
         previousOpening = opening;
       }
-      // This is the sole owner of CTA/hint ordering. Do not separately force the hint
-      // after action: that would fight the second CTA on every observer delivery.
-      // The same guarded chain converges in opening, editor, reset and restored states.
       if (action.nextElementSibling !== noLogo) action.after(noLogo);
       if (hint && noLogo.nextElementSibling !== hint) noLogo.after(hint);
       hide(noLogo, !opening||!!value.text?.trim()||(typeof rearHasContent==='function'&&rearHasContent())||!!root.MultiLogo?.has('front')||!!root.MultiLogo?.has('rear'));
@@ -100,7 +95,6 @@
       if (draftPromptEligible(value, { seen, consented, hasRestore, mode, designVisible: visible })) { seen = true; hide(prompt, false); }
       if (consented || hasRestore || !visible || mode === 'unprinted' || !meaningfulArtwork(value)) hide(prompt, true);
     }
-    // Existing renderers change captions/visibility after async upload/product work. Equality guards avoid observer loops.
     new root.MutationObserver(sync).observe(main, { subtree: true, childList: true, attributes: true, attributeFilter: ['hidden'] });
     doc.addEventListener('change', sync); doc.addEventListener('input', sync);
     root.addEventListener?.('hijyenlab:print-mode-change', sync);

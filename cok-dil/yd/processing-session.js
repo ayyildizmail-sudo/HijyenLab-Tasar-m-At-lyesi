@@ -1,5 +1,3 @@
-/* eslint-disable @typescript-eslint/no-require-imports -- Dual browser/CommonJS module. */
-/* One local operation/revision authority. No UI, network, persistence or image heuristics. */
 (function(root){'use strict';
 const clone=value=>value===undefined?undefined:JSON.parse(JSON.stringify(value));
 function stable(value){if(value===undefined)return 'undefined';if(typeof value==='number'&&!Number.isFinite(value))return 'number:'+String(value);if(value===null||typeof value!=='object')return JSON.stringify(value);if(Array.isArray(value))return '['+value.map(stable).join(',')+']';return '{'+Object.keys(value).sort().map(k=>JSON.stringify(k)+':'+stable(value[k])).join(',')+'}';}
@@ -8,21 +6,17 @@ function validateBox(box,frame,name='box'){if(!Array.isArray(box)||box.length!==
 function validateCandidate(value,frame,allowUnknown=false){if(!value||typeof value!=='object')throw new TypeError('candidate must be an object');text(value.method,'method');text(value.methodVersion,'methodVersion');if(value.sourceCoordinates!==frame.coordinateFrame)throw new TypeError('candidate coordinate frame mismatch');if(value.box!==null||!allowUnknown)validateBox(value.box,frame);return value;}
 function validateRegions(values,frame,name){if(!Array.isArray(values))throw new TypeError(name+' must be an explicit array');for(const region of values){if(!region||typeof region!=='object')throw new TypeError(name+' entry must be an object');validateBox(region.box,frame,name);text(region.reason,'region reason');}return values;}
 function validateResult(value,frame,source){validateCandidate(value,frame,true);if(!/^[a-f0-9]{64}$/i.test(source.sha256||''))throw new TypeError('source SHA256 must be established before commit');if(!Array.isArray(value.candidates))throw new TypeError('candidates must be an explicit array');for(const candidate of value.candidates)validateCandidate(candidate,frame);validateRegions(value.preservedRegions,frame,'preservedRegions');validateRegions(value.excludedRegions,frame,'excludedRegions');if(value.box!==null&&value.preservedRegions.length===0)throw new TypeError('at least one preserved region is required for known bounds');text(value.maskBasis,'maskBasis');for(const name of ['transformOrder','limitations']){if(!Array.isArray(value[name]))throw new TypeError(name+' must be an explicit array');value[name].forEach(v=>text(v,name));}if(value.box===null&&(!value.limitations.length||value.coordinateStatus!=='unrecorded'))throw new TypeError('unknown source bounds need coordinateStatus unrecorded and explicit limitations');if(value.status!==undefined&&!['ready','needs-selection'].includes(value.status))throw new TypeError('unsupported result status');if(value.transformOrder.length===0)throw new TypeError('transformOrder must describe the processing order');if(Object.prototype.hasOwnProperty.call(value,'confidence')&&typeof value.confidence==='number')throw new TypeError('uncalibrated numeric confidence is not accepted');return value;}
-// FX-derived prices must retain their canonical source/date snapshot on every quote path.
 function productQuoteRulesValid(snapshot){
  if(snapshot?.product!=='OSHIBORI')return true;
  const catalog=typeof module!=='undefined'&&module.exports?require('./product-catalog.js'):root.ProductCatalog;
  return !!catalog?.validRules?.(snapshot.rules)&&snapshot.rules.product==='OSHIBORI'&&snapshot.ruleVersion===snapshot.rules.revision&&snapshot.price?.ruleRevision===snapshot.ruleVersion&&JSON.stringify(snapshot.price.rules)===JSON.stringify(snapshot.rules);
 }
-// A blank catalog product is not artwork and must never manufacture an approval.
 function unprintedQuote(snapshot){
  if(!snapshot||snapshot.printMode!=='unprinted'||snapshot.design!==null||snapshot.rear!==null||String(snapshot.inkCount)!=='0'||snapshot.cliche!=='none'||(snapshot.product==='OSHIBORI'?!['flambau','green_tea','bodrum_mandarin','lemon'].includes(snapshot.fragrance?.id):snapshot.fragrance?.id!==(snapshot.product==='BM21'?'green_tea':'flambau')))return false;
  const units={BM12:400,BM11:400,BM13:400,BM15:500,BM545:625,BM21:1000,OSHIBORI:250}[snapshot.product],quantity=Number(snapshot.quantity);
  return !!units&&Number.isSafeInteger(quantity)&&quantity>=units&&quantity<=1000000&&quantity%units===0;
 }
 function declaredQuote(snapshot){const validator=typeof module!=='undefined'&&module.exports?require('./declared-quote.js'):root.DeclaredQuote;return !!validator?.snapshotValid(snapshot);}
-// Tasarım parmak izindeki ürün kodu. multi-logo-ui.js ön yüzde ek logo varken parmak izini
-// JSON.stringify([taban,ekLogolar]) biçiminde sarar; ürün kodu taban parmak izinin ilk öğesidir.
 function fingerprintProduct(value){let item=JSON.parse(value);for(let depth=0;depth<4&&Array.isArray(item)&&typeof item[0]==='string'&&item[0].startsWith('[');depth++)item=JSON.parse(item[0]);return Array.isArray(item)&&typeof item[0]==='string'?item[0]:null;}
 function create({bindQuoteDesign=false}={}){
  const quoteTokens=new WeakSet();

@@ -1,4 +1,3 @@
-/* Whole-mark rotation from agreeing text-like component baselines; never OCR or ellipse normalization. */
 (function(root){'use strict';
 const E=typeof module!=='undefined'?require('./ink-extraction.js'):root.LocalInkExtraction;
 function rows(data,w,h){const mask=Uint8Array.from({length:w*h},(_,i)=>data[i*4+3]>150?1:0),cs=E.components(mask,w,h).map(p=>{const[x,y,x1,y1]=p.box;return{box:p.box,x:(x+x1)/2,y:(y+y1)/2,b:y1,w:x1-x,h:y1-y,n:p.pts.length}}).filter(p=>p.n>=8&&p.h>=8&&p.h<h*.7&&p.w>p.h*.18&&p.w<p.h*2.5&&p.n/(p.w*p.h)>.07);if(cs.length>160)return [];let rows=[];for(let i=0;i<cs.length;i++)for(let j=i+1;j<cs.length;j++){const a=cs[i],b=cs[j];if(Math.max(a.h,b.h)/Math.min(a.h,b.h)>1.4||Math.abs(a.x-b.x)<Math.max(a.h,b.h)*1.3)continue;const slope=(b.b-a.b)/(b.x-a.x);if(Math.abs(slope)>.65)continue;const members=cs.filter(c=>Math.max(c.h,a.h)/Math.min(c.h,a.h)<1.4&&Math.abs(c.b-a.b-slope*(c.x-a.x))<a.h*.13);if(members.length<3)continue;const span=Math.max(...members.map(p=>p.x))-Math.min(...members.map(p=>p.x));if(span<a.h*2.5)continue;const unique=[...members].sort((a,b)=>a.x-b.x);if(unique.some((p,k)=>k&&p.x-unique[k-1].x<Math.min(p.w,unique[k-1].w)*.5))continue;let n=members.length,mx=members.reduce((s,p)=>s+p.x,0)/n,my=members.reduce((s,p)=>s+p.b,0)/n,sl=members.reduce((s,p)=>s+(p.x-mx)*(p.b-my),0)/members.reduce((s,p)=>s+(p.x-mx)**2,0),res=Math.sqrt(members.reduce((s,p)=>s+(p.b-my-sl*(p.x-mx))**2,0)/n);rows.push({angle:Math.atan(sl)*180/Math.PI,n,res,span,h:a.h,boxes:members.map(p=>p.box)});}return rows.sort((a,b)=>(b.n*3+b.span/b.h-b.res/b.h*10)-(a.n*3+a.span/a.h-a.res/a.h*10))}
@@ -21,8 +20,6 @@ function correct(result){
  for(let y=0;y<oh;y++)for(let x=0;x<ow;x++){const dx=x+.5-ow/2,dy=y+.5-oh/2,sx=c*dx-s*dy+w/2-.5,sy=s*dx+c*dy+h/2-.5,x0=Math.floor(sx),y0=Math.floor(sy),fx=sx-x0,fy=sy-y0;let alpha=0,r=0,g=0,b=0;for(let yy=0;yy<2;yy++)for(let xx=0;xx<2;xx++){const px=x0+xx,py=y0+yy;if(px<0||py<0||px>=w||py>=h)continue;const q=(py*w+px)*4,wt=(xx?fx:1-fx)*(yy?fy:1-fy),a=result.data[q+3]/255*wt;alpha+=a;r+=result.data[q]*a;g+=result.data[q+1]*a;b+=result.data[q+2]*a;}if(alpha){const j=(y*ow+x)*4;out[j]=r/alpha;out[j+1]=g/alpha;out[j+2]=b/alpha;out[j+3]=alpha*255;}}
  return {...result,data:out,width:ow,height:oh,orientation:{...estimateResult,applied:true,correctionDegrees:-estimateResult.degrees},metadata:{...result.metadata,orientation:{...estimateResult,applied:true,correctionDegrees:-estimateResult.degrees},transformOrder:[...(result.metadata?.transformOrder||[]),'whole-mark rotation from agreeing source-row baselines'],limitations:[...(result.metadata?.limitations||[]),...estimateResult.limitations]}};
 }
-// A screenshot can contain an already extracted, but oblique, mark. An oval
-// is not evidence of a circle: retain both axes and correct only measured shear.
 function frameGeometry(data,w,h,options={}){
  if(![w,h].every(n=>Number.isSafeInteger(n)&&n>0)||w*h>4e6||data.length!==w*h*4)return {ok:false,reason:'Invalid or oversized image'};
  let border=0,white=0;for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=(y*w+x)*4;if(data[i+3]!==255)return {ok:false,reason:'Affine screenshot correction requires opaque white substrate'};if(x<2||y<2||x>=w-2||y>=h-2){border++;if(Math.min(data[i],data[i+1],data[i+2])>=245)white++;}}if(white/Math.max(1,border)<.98)return {ok:false,reason:'Affine screenshot correction requires quiet white border'};
@@ -31,12 +28,8 @@ function frameGeometry(data,w,h,options={}){
  const x0=Math.min(...parts.map(p=>p.box[0])),x1=Math.max(...parts.map(p=>p.box[2])),y0=Math.min(...parts.map(p=>p.box[1])),y1=Math.max(...parts.map(p=>p.box[3])),bw=x1-x0,bh=y1-y0;
  const arcs=parts.filter(p=>{const a=p.box[2]-p.box[0],b=p.box[3]-p.box[1];return a>bw*(options.fragments ? .15 : .45)&&b>bh*.13&&b<bh*.48&&p.pts.length/(a*b)<(options.fragments ? .16 : .11);});
  if(!arcs.some(p=>p.box[3]<y0+bh*.48)||!arcs.some(p=>p.box[1]>y0+bh*.52))return {ok:false,reason:'No independent upper and lower frame arcs'};
- // Two separate horizontal rules provide an independent front-on axis. A
- // decorative tilted ellipse without that evidence must remain untouched.
  let ruleParts=parts;
  if(options.fragments){
-  // Join only short, near-collinear rule fragments separated by small gaps.
-  // This is evidence grouping; no source pixel is joined or reconstructed.
   const segments=parts.filter(p=>{const a=p.box[2]-p.box[0],b=p.box[3]-p.box[1];return a>3*b&&b<bh*.035;}).map(p=>({box:p.box.slice()})).sort((a,b)=>a.box[0]-b.box[0]),joined=[];
   for(const p of segments){const b=p.box,q=joined.find(q=>{const a=q.box;return b[0]-a[2]>=0&&b[0]-a[2]<bw*.04&&Math.abs((a[1]+a[3]-b[1]-b[3])/2)<=Math.max(2,bh*.012);});if(q)q.box=[q.box[0],Math.min(q.box[1],b[1]),b[2],Math.max(q.box[3],b[3])];else joined.push(p);}
   ruleParts=joined;
@@ -50,9 +43,6 @@ function frameGeometry(data,w,h,options={}){
  const fit=ps=>{const n=ps.length,mx=ps.reduce((s,p)=>s+p.x,0)/n,my=ps.reduce((s,p)=>s+p.y,0)/n,shear=ps.reduce((s,p)=>s+(p.y-my)*(p.x-mx),0)/ps.reduce((s,p)=>s+(p.y-my)**2,0),residual=Math.sqrt(ps.reduce((s,p)=>s+(p.x-mx-shear*(p.y-my))**2,0)/n);return {mx,my,shear,residual};};
  let fitted=fit(points),retained=points;
  if(options.fragments){
-  // Broken outer/inner strokes can disagree on a minority of scanlines.
-  // Trim at most 20%, then require both distant arc bands and the original
-  // strict residual bound; agreement across intensity thresholds is separate.
   retained=points.slice().sort((a,b)=>Math.abs(a.x-fitted.mx-fitted.shear*(a.y-fitted.my))-Math.abs(b.x-fitted.mx-fitted.shear*(b.y-fitted.my))).slice(0,Math.ceil(points.length*.8));
   if(!retained.some(p=>p.y<y0+bh*.25)||!retained.some(p=>p.y>y0+bh*.75))return {ok:false,reason:'Fragment inliers do not cover both arcs'};
   fitted=fit(retained);
@@ -65,14 +55,10 @@ function correctFrame(result){
  if(result.geometry?.applied||result.metadata?.geometry?.applied)return result;
  const geometry=frameGeometry(result.data,result.width,result.height);if(!geometry.ok||Math.abs(geometry.shear)<.025)return {...result,geometry:{...geometry,applied:false}};
  const w=result.width,h=result.height,k=geometry.shear,pad=Math.ceil(Math.abs(k)*h/2)+2,ow=w+2*pad;if(ow*h>4e6)return {...result,geometry:{ok:false,applied:false,reason:'Affine canvas exceeds budget'}};
- // Inverse affine sampling of the complete source, including every small word
- // and symbol. No component is removed or independently repositioned.
  const out=new Uint8ClampedArray(ow*h*4);out.fill(255);
  for(let y=0;y<h;y++)for(let x=0;x<ow;x++){const sx=x-pad+k*(y-h/2),lo=Math.floor(sx),f=sx-lo,j=(y*ow+x)*4;for(let c=0;c<4;c++){const a=lo>=0&&lo<w?result.data[(y*w+lo)*4+c]:255,b=lo+1>=0&&lo+1<w?result.data[(y*w+lo+1)*4+c]:255;out[j+c]=a*(1-f)+b*f;}}
  return {...result,data:out,width:ow,height:h,geometry:{...geometry,applied:true},metadata:{...result.metadata,geometry:{...geometry,applied:true},transformOrder:[...(result.metadata?.transformOrder||[]),'whole-source affine shear rectification'],limitations:[...(result.metadata?.limitations||[]),...geometry.limitations]}};
 }
-// Photo extractors already supply an alpha matte. White is analysis-only:
-// never bake a white rectangle into the output or discard source alpha/color.
 function correctPhotoFrame(result){
  if(result.geometry?.applied||result.metadata?.geometry?.applied)return result;
  const {data,width:w,height:h}=result;if(![w,h].every(n=>Number.isSafeInteger(n)&&n>0)||w*h>4e6||data?.length!==w*h*4)return {...result,geometry:{ok:false,applied:false,reason:'Invalid or oversized photo matte'}};
@@ -84,9 +70,6 @@ function correctPhotoFrame(result){
  const applied={...geometry,applied:true,status:'corrected',alphaPreserved:true,analysisBasis:'temporary white composite of extracted photo matte'};
  return {...result,data:out,width:ow,height:h,geometry:applied,metadata:{...result.metadata,geometry:applied,transformOrder:[...(result.metadata?.transformOrder||result.metadata?.transforms||[]),'whole-source premultiplied-alpha affine shear rectification'],limitations:[...(result.metadata?.limitations||[]),...geometry.limitations]}};
 }
-// Residual print-plane approximation only after an evidenced carrier transform.
-// Independent cap and baseline supports must converge; parallel intentional tilt
-// and stem/italic slant are not evidence. No horizontal coordinates are changed.
 function correctPrintedPlanes(result,carrier){
  const {data,width:w,height:h}=result;
  if(carrier?.method!=='white-carrier-boundary-planar'||!Array.isArray(carrier.inkRegions)||carrier.inkRegions.length<2)return result;

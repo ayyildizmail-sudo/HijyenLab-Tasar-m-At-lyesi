@@ -1,10 +1,7 @@
-/* Direct contact only: no widget, analytics, or automatic send. The only form value used is the business name the customer typed (summary context).
- * Format: https://faq.whatsapp.com/5913398998672934
- * Small-viewport unfixing: https://www.w3.org/WAI/WCAG21/Techniques/css/C34
- */
 (function (root) {
   'use strict';
-  let showDifferentProductDraft = null, activeDraftGuard = null, showAttachNote = null, draftKind = 'yardim';
+  let showDifferentProductDraft = null, activeDraftGuard = null, showAttachNote = null, draftKind = 'yardim', summaryHandler = null;
+  function setSummaryHandler(fn) { summaryHandler = typeof fn === 'function' ? fn : null; }
   function summaryContext() {
     let context;
     try { context = root.getHijyenLabSummaryHelpContext?.(); } catch { return null; }
@@ -19,13 +16,11 @@
   function heaterLine() {
     try { const h = root.HijyenLabHeaterOffer; return h ? h.requestLine(root.selectedProductId) : ''; } catch { return ''; }
   }
-  // Teklif ekranı mesajı (WhatsApp taslağı ve telefonda paylaş menüsü aynı metni kullanır).
   function summaryDraftText() {
     const context = summaryContext();
     if (!context) return null;
     return (context.printMode === 'unprinted' ? 'Merhaba, baskısız ürün teklifini görüşmek istiyorum.\nBaskısız; klişe uygulanmaz.' : 'Merhaba, bu tasarımı görüşmek istiyorum.') + (context.business ? '\nİşletme: ' + context.business : '') + '\nÜrün: ' + context.product + '\nAdet: ' + (Number.isFinite(Number(context.quantity)) ? Number(context.quantity).toLocaleString('tr-TR') : context.quantity) + '\nKoku: ' + context.fragrance + (context.price.length ? '\n' + context.price.join('\n') + '\nBu ön teklif 15 gün geçerlidir.' : '') + reorderLine() + heaterLine();
   }
-  // options.attachNote: bilgisayarda teklif JPG'si indirildi; WhatsApp'ta elle eklenmesi pencerede açıkça anlatılır.
   function openSummaryDraft(options) {
     const context = summaryContext(), text = summaryDraftText();
     if (!context || !text || !showDifferentProductDraft) return false;
@@ -63,13 +58,11 @@
     telephone: 'tel:' + CONTACT.international
   });
   function translateMessage(message) { return (globalThis.HLI18n ? globalThis.HLI18n.message : String)(message); }
-  // translated:true → metin zaten seçili dilde (ör. müşteriye gösterilen taslak); ikinci kez çevrilmez.
   function messageLink(message, options) {
     const text = options && options.translated === true ? String(message) : translateMessage(message);
     return 'https://wa.me/' + CONTACT.international.slice(1) + '?text=' + encodeURIComponent(text);
   }
   function buildMessage(context = {}) {
-    // Allowlist only; never serialize the provider object or read customer fields.
     const clean = value => typeof value === 'string' ? value.replace(/[\r\n\t]+/g, ' ').trim().slice(0, 140) : '';
     const lines = [CONTACT.message];
     if (context.printMode === 'unprinted') lines.push('Baskı seçimi: Baskısız; klişe uygulanmaz');
@@ -84,7 +77,6 @@
     const heater = heaterLine().trim(); if (heater) lines.push(heater);
     return lines.join('\n');
   }
-  // Local SVG artwork; control labels stay on the button/link, not the decorative icon.
   function contactIcon(doc, kind) {
     const svg = doc.createElementNS('http://www.w3.org/2000/svg', 'svg');
     svg.setAttribute('viewBox', '0 0 24 24');
@@ -194,15 +186,12 @@
       closeDraft();
     };
     showDifferentProductDraft = message => {
-      // Never stack dialogs or overwrite an in-progress draft on repeated activation.
       if (dialog.open || doc.querySelector?.('dialog[open]')) return false;
       returnFocus = doc.activeElement?.focus ? doc.activeElement : wa;
       activeDraftGuard = null; freshnessError.hidden = true; attachNote.hidden = true; draftKind = 'yardim';
-      // Taslak seçili dilde gösterilir (TEXTAREA içeriğine DOM çevirici dokunmaz); gönderimde yeniden çevrilmez.
       draft.value = translateMessage(message);
       syncDraft();
       dialog.showModal();
-      // Read the summary first; do not immediately summon the phone keyboard.
       heading.focus({ preventScroll: true });
       return true;
     };
@@ -213,6 +202,8 @@
       return {...context,printInkCount:policy?.blocked&&Number.isSafeInteger(policy.count)&&policy.count>0&&policy.count<=12?policy.count:null,printInkUncertain:policy?.blocked===true&&policy.count===null};
     };
     wa.onclick = () => {
+      const summary = doc.getElementById('summary');
+      if (summaryHandler && summary && !summary.hidden && summaryContext() && summaryHandler() !== false) return;
       const message=buildMessage(helpContext());
       if(showDifferentProductDraft(message))activeDraftGuard=()=>buildMessage(helpContext())===message;
     };
@@ -231,7 +222,6 @@
     const measure = () => doc.documentElement.style.setProperty('--contact-help-height', Math.ceil(bar.getBoundingClientRect().height) + 'px');
     const updateEditing = () => {
       const active = doc.activeElement;
-      // Unfix while using a field: never float above the mobile keyboard.
       const editing = !!active && (['INPUT', 'TEXTAREA', 'SELECT'].includes(active.tagName) || active.isContentEditable);
       doc.body.classList.toggle('contactHelpEditing', editing);
       measure();
@@ -239,7 +229,6 @@
     doc.addEventListener('focusin', updateEditing);
     doc.addEventListener('focusout', () => root.setTimeout(updateEditing, 0));
     const updateViewport = () => {
-      // visualViewport also catches browser chrome, zoom and software-keyboard height changes.
       const height = root.visualViewport?.height || root.innerHeight;
       doc.body.classList.toggle('contactHelpShortViewport', Number.isFinite(height) && height <= 600);
       measure();
@@ -249,7 +238,7 @@
     if (root.ResizeObserver) new root.ResizeObserver(measure).observe(bar);
     updateViewport();
   }
-  const api = Object.freeze({ CONTACT, links, messageLink, buildMessage, differentProductMessage, openDifferentProductDraft, summaryDraftText, openSummaryDraft, openInstitutionDraft, openDeclaredQuoteDraft, mount });
+  const api = Object.freeze({ CONTACT, links, messageLink, buildMessage, differentProductMessage, openDifferentProductDraft, summaryDraftText, openSummaryDraft, setSummaryHandler, openInstitutionDraft, openDeclaredQuoteDraft, mount });
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else {
     root.HijyenLabContactHelp = api;

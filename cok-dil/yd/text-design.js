@@ -1,4 +1,3 @@
-/* Local text artwork contract. No network, font downloads, storage or price rules. */
 (function(root){'use strict';
 const VERSION='text-design-v1',METHOD='text-created-artwork',INK='#102f59',MAX_TEXT=240;
 const PRODUCTS=Object.freeze(['BM12','BM11','BM13','BM15','BM545','BM21','OSHIBORI']);
@@ -17,8 +16,6 @@ function layout(value,area,measure){
  const d=validate(value);if(!d.text.trim())return {ok:false,error:'Yazıyı girin.'};
  const width=(area.right-area.left)*.86,height=(area.bottom-area.top)*.78;
  if(!(width>0&&height>0)||typeof measure!=='function')throw Error('Yazı alanı kullanılamıyor.');
- // At most three readable lines, broken only at existing spaces. The
- // displayed line join reproduces the exact source text; no case/spelling edits.
  let best=null;
  for(let size=112;size>=56;size-=2){
   const css=font(d.style,size),lines=[];let remaining=d.text;

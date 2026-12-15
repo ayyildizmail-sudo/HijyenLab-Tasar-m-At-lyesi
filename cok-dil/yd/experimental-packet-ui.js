@@ -1,4 +1,3 @@
-/* Explicit local diagnostic only. Never commits artwork or grants approval/pricing. */
 (function(root){'use strict';
 if(new URLSearchParams(root.location.search).get('experimentalPacket')!=='1')return;
 const host=document.getElementById('referenceRecovery');if(!host)return;

@@ -1,5 +1,3 @@
-/* eslint-disable @typescript-eslint/no-require-imports -- Shared legacy browser/Node module. */
-/* Source-derived, explicitly adapted appearance proposal. Not print reconstruction. */
 (function(root){'use strict';
 const node=typeof module!=='undefined',Packet=node?require('./experimental-colored-packet.js'):root.ColoredPacketDiagnostic,Grouping=node?require('./experimental-packet-grouping.js'):root.ExperimentalPacketGrouping;
 function rotate(canvas,turns,make){if(!turns)return canvas;const odd=turns%2,out=make(odd?canvas.height:canvas.width,odd?canvas.width:canvas.height),x=out.getContext('2d');x.translate(out.width/2,out.height/2);x.rotate(turns*Math.PI/2);x.drawImage(canvas,-canvas.width/2,-canvas.height/2);return out;}
@@ -10,8 +8,6 @@ async function prepare(image,make,{trace=()=>{}}={}){
  const sourceAlpha=packet.canvas.getContext('2d').getImageData(0,0,packet.canvas.width,packet.canvas.height).data.reduce((n,v,i)=>n+(i%4===3?v:0),0);const candidates=[];for(const turns of [0,1,2,3]){const frame=rotate(packet.canvas,turns,make),group=Grouping.propose(frame,make);if(group){const alpha=group.canvas.getContext('2d').getImageData(0,0,group.canvas.width,group.canvas.height).data.reduce((n,v,i)=>n+(i%4===3?v:0),0);candidates.push({turns,frame,group,evidence:{...orientationEvidence(group),retainedAlphaFraction:alpha/Math.max(1,sourceAlpha)}});}}
  trace({stage:'group-orientation-candidates',candidates:candidates.map(c=>({turns:c.turns,box:c.group.box,rows:c.group.rows.length,evidence:c.evidence}))});const ranked=candidates.filter(c=>c.evidence.retainedAlphaFraction>.65&&c.evidence.supportRows>0&&c.evidence.score>.25).sort((a,b)=>b.evidence.score-a.evidence.score);if(!ranked.length||(ranked[1]&&ranked[0].evidence.score-ranked[1].evidence.score<.2)){trace({stage:'adaptation-decline',reason:'business-group-orientation-unresolved'});return null;}
  const chosen=ranked[0],group=chosen.group,uncertainCanvas=rotate(packet.uncertainCanvas,chosen.turns,make),uncertainRegions=packet.processing.uncertainRegions.map(r=>({...r,box:rotateBox(r.box.map(v=>v+6),packet.canvas.width,packet.canvas.height,chosen.turns),coordinateFrame:'oriented-rectified-packet-with-padding'}));
- // A neutral region suspected of glare is not allowed to erase pixels inside
- // a retained lettering row. Rectangular blank margins are not text strokes.
  const u=uncertainCanvas.getContext('2d').getImageData(0,0,uncertainCanvas.width,uncertainCanvas.height),rows=group.rows.map(r=>r.box);let overlapping=0;
  for(let y=0;y<u.height;y++)for(let x=0;x<u.width;x++)if(u.data[(y*u.width+x)*4+3]&&rows.some(b=>x>=b[0]&&x<b[2]&&y>=b[1]&&y<b[3]))overlapping++;
  if(overlapping){trace({stage:'adaptation-decline',reason:'uncertain-region-intersects-business-row',pixels:overlapping});return null;}

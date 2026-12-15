@@ -1,4 +1,3 @@
-/* Source-bound small flat wordmark proposal. Original file and customer ground intent remain unchanged. */
 (function(root){'use strict';
 const METHOD='source-lowres-wordmark-proposal-v1';
 const make=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c;};

@@ -1,11 +1,9 @@
-/* One source-to-device raster step. No sharpening, reconstruction or source mutation. */
 (function(root){'use strict';
 const MAX_EDGE=2048,MAX_PIXELS=2097152,ASPECT=1000/610;
 function positive(x,fallback){return Number.isFinite(Number(x))&&Number(x)>0?Number(x):fallback;}
 function plan(cssWidth,cssHeight,dpr,crop){
  if(!Array.isArray(crop)||crop.length!==4||!crop.every(Number.isFinite)||crop[2]<=0||crop[3]<=0)return null;
  const boxW=positive(cssWidth,321),boxH=positive(cssHeight,boxW/ASPECT),w=Math.min(boxW,boxH*ASPECT),h=w/ASPECT,ratio=Math.min(positive(dpr,1),8),fit=Math.min(w/crop[2],h/crop[3]);
- // A high-DPR display cannot recover more detail than the actual source crop.
  const density=Math.min(ratio,1/fit,MAX_EDGE/w,MAX_EDGE/h,Math.sqrt(MAX_PIXELS/(w*h)));
  let width=Math.max(1,Math.round(w*density)),height=Math.max(1,Math.round(h*density));
  const overshoot=Math.max(width/MAX_EDGE,height/MAX_EDGE,Math.sqrt(width*height/MAX_PIXELS),Math.min(width/crop[2],height/crop[3]));

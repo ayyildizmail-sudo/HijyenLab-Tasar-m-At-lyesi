@@ -80,7 +80,7 @@
     const consentLabel = el('label', { className: 'requestConsent', htmlFor: 'fqConsent' }, consent, el('span', { textContent: t('Yukarıdaki bilgilerle talebimin kaydedilmesine ve talebim için benimle iletişime geçilmesine izin veriyorum.') }));
     const privacy = el('p', { className: 'hint' }, el('a', { href: 'kvkk-' + I.lang + '.html', target: '_blank', rel: 'noopener', textContent: t('KVKK Aydınlatma Metni') }));
     const send = el('button', { type: 'button', id: 'fqSend', className: 'primary full', textContent: t('Teklif isteğimi gönder') });
-    const whatsapp = el('a', { id: 'fqWhatsApp', className: 'outline full foreignWhatsApp', target: '_blank', rel: 'noopener', textContent: t('WhatsApp ile sor') });
+    const whatsapp = el('a', { id: 'fqWhatsApp', className: 'outline full foreignWhatsApp waButton', target: '_blank', rel: 'noopener', textContent: t('WhatsApp ile sor') });
     const statusLine = el('p', { id: 'fqStatus', role: 'status' });
     const heaterHost = el('div', { id: 'fqHeater' });
     panel = el('section', { id: 'foreignQuote', className: 'foreignQuote' },
@@ -106,6 +106,8 @@
     send.addEventListener('click', submit);
   }
   function cartonsValue() { const v = Number(panel.controls.cartons.value); return Number.isFinite(v) ? Math.round(v) : NaN; }
+  // Teklif kodu (reorder.js) talebe eklenir; panelde bu kodla aranır. Yurt dışında TL fiyat gönderilmez.
+  function quoteCodeField() { let code = null; try { code = root.HijyenLabReorder?.code?.(); } catch { code = null; } return typeof code === 'string' && /^HL-[A-HJ-NP-Z2-9]{6}$/.test(code) ? { quoteCode: code } : {}; }
   function customFragrance() { const f = fragranceInfo(); return f && f.id === 'other' ? String(f.customName || '').trim() : ''; }
   function sync() {
     if (!panel) return;
@@ -162,7 +164,7 @@
     if (!(await leadEnabled())) { say(t('Talep formu şu anda kullanılamıyor. Lütfen WhatsApp ile bize yazın.')); return; }
     const standard = !custom && base.fragrance ? base.fragrance : null;
     const kind = !custom && standard && (base.printMode === 'unprinted' || base.design) ? 'complete' : 'contact_request';
-    const payload = { requestId: root.crypto.randomUUID(), kind, printMode: base.printMode, consent: { accepted: true, version: 'lead-v1' }, productId: base.productId, quantity: n * size, fragrance: custom ? null : standard, contact: info, design: base.printMode === 'unprinted' ? null : base.design, heaterQuantity: base.heaterQuantity || null, market: { lang: I.lang, country: c.country.value, cartons: n, customFragrance: custom } };
+    const payload = { requestId: root.crypto.randomUUID(), kind, printMode: base.printMode, consent: { accepted: true, version: 'lead-v1' }, productId: base.productId, quantity: n * size, fragrance: custom ? null : standard, contact: info, design: base.printMode === 'unprinted' ? null : base.design, heaterQuantity: base.heaterQuantity || null, ...quoteCodeField(), market: { lang: I.lang, country: c.country.value, cartons: n, customFragrance: custom } };
     c.send.disabled = true; say(t('Talebiniz gönderiliyor…'));
     try {
       const response = await root.fetch('/api/leads', { method: 'POST', credentials: 'same-origin', cache: 'no-store', headers: { 'content-type': 'application/json' }, body: JSON.stringify(payload) });

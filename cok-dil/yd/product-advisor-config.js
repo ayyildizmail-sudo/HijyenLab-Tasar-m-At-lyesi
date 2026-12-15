@@ -1,7 +1,3 @@
-/* Public category labels approved by Hakan Bey, 30 October 2026.
- * Only explicitly approved groups below have mappings. All others remain null.
- * Add categories here as needed; never include private customer names, counts or examples.
- */
 (function (root) {
   'use strict';
   const sharedApprovedMapping = Object.freeze({
@@ -49,7 +45,6 @@
     ['tourism-transport', 'Turizm / ulaşım'],
     ['personal-private-event', 'Kişisel kullanım / özel etkinlik']
   ].map(([id, label]) => Object.freeze({ id, label, mapping: id === 'personal-private-event' ? personalApprovedMapping : ['spa-care-center', 'tourism-transport'].includes(id) ? expandedLargeApprovedMapping : ['automotive-dealer-service', 'company-office-corporate'].includes(id) ? additionalLargeApprovedMapping : id === 'hospital-dental-health' ? healthApprovedMapping : mapped.has(id) ? sharedApprovedMapping : null }));
-  // “Diğer / Emin değilim” is appended by the view, not duplicated in the category data.
   const config = Object.freeze({ categories: Object.freeze(categories) });
   if (typeof module !== 'undefined' && module.exports) module.exports = config;
   else root.HijyenLabProductAdvisorConfig = config;

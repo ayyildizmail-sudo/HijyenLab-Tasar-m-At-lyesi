@@ -1,5 +1,3 @@
-/* Geometric technical-outline proposal, not proof that a border is non-brand art.
- * Original pixels only; all proposals require explicit visual confirmation. */
 (function(root){'use strict';
 function detect(data,w,h){
  if(!data||data.length!==w*h*4||w<100||h<100||w*h>5000000)return null;
@@ -21,7 +19,6 @@ function detect(data,w,h){
   let valid=true,lastL=-1,lastR=w,totalSideRows=0;const maxThickness=Math.max(4,Math.ceil(cw*.018));
   for(let y=edgeBand;y<ch-edgeBand;y++){if(right[y]<0||count[y]>maxThickness*2){valid=false;break;}const l=left[y],r=right[y];if(r-l<bottomSpan*.85||l<lastL-2||r>lastR+2){valid=false;break;}lastL=l;lastR=r;totalSideRows++;}
   if(!valid||totalSideRows<ch*.9)continue;
-  // Every side-row pixel must lie close to its two boundaries, not attached artwork.
   for(const p of c.pixels){const y=Math.floor(p/w)-c.y0,x=p%w;if(y>=edgeBand&&y<ch-edgeBand&&x-left[y]>maxThickness&&right[y]-x>maxThickness){valid=false;break;}}
   if(!valid)continue;if(candidate)return{needsSelection:true,reason:'Birden fazla olası teknik çerçeve var; korunacak alanı seçin.'};candidate={c,left,right};
  }

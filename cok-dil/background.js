@@ -147,5 +147,14 @@ function inspectWhiteGraphic(data,w,h,detection){
  if(count<24||left<2||top<2||right>w-3||bottom>h-3)return false;
  return !inspectSurface(data,w,h,detection).photoLike;
 }
-const api={analyze,edgeMask,assessMaskAgreement,hex,inspectSurface,inspectFlatGraphic,sourceRetention,inspectWhiteGraphic};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.BackgroundAnalysis=api;
+// A ready logo file on a clean white exterior (PNG or JPEG) is not a photographed
+// sign. Same evidence the upload router uses for a clean native surface, limited
+// to a confident white exterior; JPEG noise is absorbed by the flat-graphic checks.
+function inspectWhiteFlatFile(data,w,h){
+ if(data?.length!==w*h*4||w<32||h<32||w*h>160000)return false;
+ const detection=analyze(data,w,h);
+ if(detection.kind!=='white'||!(detection.confidence>=.95)||inspectSurface(data,w,h,detection).photoLike)return false;
+ return inspectFlatGraphic(data,w,h).flatGraphic||inspectWhiteGraphic(data,w,h,detection);
+}
+const api={analyze,edgeMask,assessMaskAgreement,hex,inspectSurface,inspectFlatGraphic,sourceRetention,inspectWhiteGraphic,inspectWhiteFlatFile};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.BackgroundAnalysis=api;
 })(typeof window!=='undefined'?window:globalThis);

@@ -1,4 +1,3 @@
-/* Local quote choice + opt-in anonymous shared preference upsert. No customer/contact data sent. */
 function isWetWipe(){return globalThis.selectedProductId==='BM21';}
 function isOshibori(){return globalThis.selectedProductId==='OSHIBORI';}
 function hasFixedProductFragrance(){return typeof isUnprinted==='function'&&isUnprinted()&&!isOshibori();}
@@ -12,8 +11,6 @@ fragrancePanel.innerHTML='<h1 id="fragranceTitle" tabindex="-1">Hangi kokuyu ter
 $('pricing').before(fragrancePanel);
 const fragranceButtons=new Map();
 for(const item of Fragrance.CHOICES){const label=document.createElement('label');label.className='fragranceCard'+(item.id==='flambau'?' fragranceRecommended':'');const radio=document.createElement('input');radio.type='radio';radio.name='fragrance';radio.value=item.id;const copy=document.createElement('span');copy.className='fragranceCardCopy';const title=document.createElement('strong');const icon=document.createElement('span');icon.className='fragranceIcon';icon.ariaHidden='true';icon.textContent=({flambau:'🌸',green_tea:'🍵',bodrum_mandarin:'🍊',lemon:'🍋'}[item.id]||'');const name=document.createElement('span');name.textContent=item.label;title.append(...(icon.textContent?[icon]:[]),name);copy.append(title);const badge=document.createElement('span');badge.className='fragranceRecommendation';badge.textContent='HijyenLab önerisi';badge.hidden=item.id!==recommendedFragranceId();copy.append(badge);label.append(radio,copy);$('fragranceCards').append(label);fragranceButtons.set(item.id,{radio,label,badge});radio.onchange=()=>{if(hasFixedProductFragrance()||!radio.checked)return;fragranceRequest++;fragranceStatsRequest++;fragranceSending=false;fragranceChoice=item.id;fragranceConfirmed='';fragranceSyncMessage='';invalidateQuote();latest=null;syncFragrance();globalThis.HijyenLabJourneyMotion?.fragrance(label);};}
-// Özel koku alt sınırı ürüne göre (Fragrance.customMinimum / customPallets). Türkiye: adet (Oshibori 10.000, diğerleri 20.000).
-// Yurt dışı (?lang≠tr): palet (Oshibori 1 palet, diğerleri 2 palet; 1 palet = 36 koli) → gizli adet alanında koli × koli içi adet.
 const FRAGRANCE_PALLET_CARTONS=36;
 function fragranceForeign(){return !!globalThis.HLI18n?.abroad;}
 function fragranceProductId(){return globalThis.selectedProductId||'BM12';}
@@ -23,7 +20,6 @@ function customFragranceUnits(){return fragranceForeign()?customFragranceCartons
 function fragranceMinimumQuantity(){return !hasFixedProductFragrance()&&fragranceChoice==='other'?customFragranceUnits():0;}
 function fragranceT(text,vars){const I=globalThis.HLI18n;return I&&typeof I.t==='function'?I.t(text,vars):text.replace(/\{(\w+)\}/g,(m,k)=>vars&&k in vars?vars[k]:m);}
 function fragranceNumber(value){const I=globalThis.HLI18n;return I&&I.foreign&&typeof I.number==='function'?I.number(value):Number(value).toLocaleString('tr-TR');}
-// Müşteriye gösterilen özel koku kuralı metinleri (dile göre: Türkiye adet, yurt dışı koli/palet; 1 palet tekil yazılır).
 function customFragranceText(kind){
  if(fragranceForeign()){const pallets=Fragrance.customPallets(fragranceProductId()),vars={pallets:fragranceNumber(pallets),cartons:fragranceNumber(customFragranceCartons()),units:fragranceNumber(customFragranceCartons()*fragranceBox())},one=pallets===1;
   if(kind==='notice')return fragranceT(one?'Özel koku için en az 1 palet ({cartons} koli = {units} adet) gerekir. Koku adını yazın; koli sayısını teklif isteğinizde seçersiniz.':'Özel koku için en az {pallets} palet ({cartons} koli = {units} adet) gerekir. Koku adını yazın; koli sayısını teklif isteğinizde seçersiniz.',vars);
@@ -72,7 +68,6 @@ $('fragranceContinue').onclick=async()=>{
   fragranceStatsRequest++;fragranceStats=result;fragranceSyncMessage='Koku tercihiniz anonim olarak kaydedildi.';
  }catch(e){
   if(ticket!==fragranceRequest||fragranceChoice!==chosen||fragranceConfirmed!==chosen)return;
-  // İstatistik kaydı alınamadıysa müşteriye iç ayrıntı gösterilmez; seçim zaten korunur.
   fragranceSyncMessage='';
  }
  if(ticket!==fragranceRequest)return;

@@ -1,4 +1,3 @@
-/* Bounded local-emblem fallback. No service calls or semantic text generation. */
 (function(root){'use strict';
 const METHOD='source-independent-emblem-proposal-v2';
 const hex=rgb=>'#'+rgb.map(v=>v.toString(16).padStart(2,'0')).join('');

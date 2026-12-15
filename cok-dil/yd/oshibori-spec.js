@@ -1,7 +1,3 @@
-/* Owner-confirmed product specification, 1 November 2026.
- * Intentionally NOT a ProductCatalog entry: USD conversion requires a fresh TCMB snapshot.
- * This module cannot price, select or submit an incomplete product.
- */
 (function (root) {
   'use strict';
   function freeze(value) {

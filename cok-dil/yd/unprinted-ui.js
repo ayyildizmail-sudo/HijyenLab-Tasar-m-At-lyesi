@@ -1,4 +1,3 @@
-/* Explicit mode switch. Printed source/design stays in memory only while browsing blank products. */
 let printedModeMemory=null;
 const printedDesignHeading=document.querySelector('#design h1').textContent;
 const printedQuoteNote=document.querySelector('.simpleQuoteNote').textContent;
@@ -9,7 +8,6 @@ document.querySelector('.productPicker').append(modePicker);
 const cartonLabel=document.createElement('label');cartonLabel.id='cartonQtyField';cartonLabel.hidden=true;cartonLabel.append('Koli sayısı');const cartonInput=document.createElement('input');cartonInput.id='cartonQty';cartonInput.type='number';cartonInput.min='1';cartonInput.step='1';cartonInput.value='1';cartonLabel.append(cartonInput);$('qty').closest('label').before(cartonLabel);
 const cartonNote=document.createElement('p');cartonNote.id='cartonQtyNote';cartonNote.className='hint';cartonNote.setAttribute('aria-live','polite');cartonLabel.after(cartonNote);
 const maxCartons=()=>Math.floor(productRules().maxQuantity/productRules().unitsPerBox);
-/* Kutudaki sayı ile fiyatlanan adet hep aynı olmalı: geçersiz değer fiyata yansımaz, kutudan çıkınca geçerli koliye düzeltilir. */
 cartonInput.oninput=()=>{const raw=cartonInput.value,n=raw===''?NaN:Number(raw),max=maxCartons();
  if(Number.isInteger(n)&&n>=1&&n<=max){cartonNote.textContent='';state.requestedQuantity=n*productRules().unitsPerBox;invalidateQuote();calculate();return;}
  cartonNote.textContent=Number.isFinite(n)&&n>max?'En fazla '+max.toLocaleString('tr-TR')+' koli seçilebilir.':'Koli sayısı 1 veya daha büyük bir tam sayı olmalıdır.';};

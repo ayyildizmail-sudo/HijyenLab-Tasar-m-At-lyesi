@@ -1,5 +1,3 @@
-/* One finite presentation of a newly applied logo. Never writes artwork pixels,
- * placement, approval or quote state; the real canvas remains the export source. */
 (function(root){'use strict';
 const DURATION=1400;
 const PHASE_EASING='cubic-bezier(.4,0,.2,1)';
@@ -9,8 +7,6 @@ function geometry(plan,x,y,area){
  const corners=[[d.x,d.y],[d.x+d.width,d.y],[d.x+d.width,d.y+d.height],[d.x,d.y+d.height]].map(([a,b])=>({x:x+a*Math.cos(r)-b*Math.sin(r),y:y+a*Math.sin(r)+b*Math.cos(r)}));
  const bounds={left:Math.min(...corners.map(p=>p.x)),right:Math.max(...corners.map(p=>p.x)),top:Math.min(...corners.map(p=>p.y)),bottom:Math.max(...corners.map(p=>p.y))};
  if(bounds.left<area.left-1e-6||bounds.right>area.right+1e-6||bounds.top<area.top-1e-6||bounds.bottom>area.bottom+1e-6)return null;
- // Animate around the visible mark's center, not the package or an asymmetric
- // source anchor. Even a largest-fit mark stays wholly inside its safe rectangle.
  const center={x:(bounds.left+bounds.right)/2,y:(bounds.top+bounds.bottom)/2};
  const room=Math.min((center.x-area.left)/(center.x-bounds.left),(area.right-center.x)/(bounds.right-center.x),(center.y-area.top)/(center.y-bounds.top),(area.bottom-center.y)/(bounds.bottom-center.y));
  return {bounds,center,peak:Math.max(1,Math.min(1.035,room))};
@@ -42,9 +38,6 @@ function create(doc,media,env=root){
  function request(event){
   if(!event?.token||typeof event.current!=='function'||typeof event.render!=='function'||seen.has(event.token))return false;
   reset();queued=event;
-  // Let the successful apply's synchronous refresh/go(1) finish. Those existing
-  // navigation cancellations cannot erase this not-yet-started success response;
-  // a different source, actual navigation, reset or hidden tab fails the guard.
   schedule(()=>{
    if(queued!==event)return;seen.add(event.token);
    const ready=settled=>{
@@ -53,8 +46,6 @@ function create(doc,media,env=root){
     armed=event;
     try{event.render();}catch{cancel();}finally{armed=null;}
    };
-   // A first apply may schedule section focus/smooth scroll for the next frame.
-   // Wait for that controller's observed settlement, not an arbitrary delay.
    const journey=env.HijyenLabResponsiveJourney;
    if(journey?.afterNavigation){const stop=journey.afterNavigation(ready);if(queued===event)stopWaiting=stop;}
    else ready(true);
@@ -76,13 +67,8 @@ function create(doc,media,env=root){
   try{base.getContext('2d').drawImage(asset,0,0);logo.getContext('2d').drawImage(printed,0,0);}catch{return false;}
   clip.append(logo);overlay.append(base,clip);doc.body.append(overlay);
   const opacity=canvas.style.opacity;
-  // Opacity preserves geometry and hit testing, unlike display/visibility. Input
-  // capture cancels this layer before any drag coordinates are interpreted.
   canvas.style.opacity='0';
   let animation;
-  // Show the shrink itself, rather than first appearing already small. One
-  // deliberate shrink/grow/settle is easier to follow; its peak is still the
-  // geometry-capped value and the real computed final placement never changes.
   try{animation=logo.animate([{transform:'scale(1)',offset:0,easing:PHASE_EASING},{transform:'scale(.97)',offset:.28,easing:PHASE_EASING},{transform:`scale(${fit.peak})`,offset:.72,easing:PHASE_EASING},{transform:'scale(1)',offset:1}],{duration:DURATION,easing:'linear',iterations:1});}
   catch{overlay.remove();canvas.style.opacity=opacity;return false;}
   const entry={overlay,canvas,opacity,animation};active=entry;
@@ -91,11 +77,7 @@ function create(doc,media,env=root){
   return true;
  }
  for(const type of ['pointerdown','input','change','keydown','wheel','touchstart'])doc.addEventListener?.(type,reset,{capture:true,passive:true});
- // Programmatic section-heading focus belongs to navigation; editable focus is
- // user work and cancels both pending and visible feedback.
  doc.addEventListener?.('focusin',event=>{if(editing(event.target))reset();},true);
- // Waiting has no fixed overlay yet. The navigation controller owns its scroll;
- // any scroll after capture still removes the fixed layer immediately.
  env.addEventListener?.('scroll',cancel,{capture:true,passive:true});
  for(const type of ['resize','pagehide'])env.addEventListener?.(type,reset,{capture:true,passive:true});
  doc.addEventListener?.('visibilitychange',()=>{if(doc.hidden)reset();});

@@ -1,4 +1,3 @@
-/* Local optional rear design preview; shared front background, no order mutation. */
 function tintRearPixels(data,background){
  if(!/^#[0-9a-f]{6}$/i.test(background))throw Error('Geçerli ambalaj rengi bulunamadı.');
  if(background.toLowerCase()==='#ffffff')return data;
@@ -27,8 +26,6 @@ function rearQuoteImage(){if(typeof isUnprinted==='function'&&isUnprinted())retu
 function rearValidationError(){const safetyError=typeof contentSafetyError==='function'?contentSafetyError('rear'):'';if(safetyError)return safetyError;const policyError=typeof visualPreviewPolicyError==='function'?visualPreviewPolicyError():typeof printPolicyError==='function'?printPolicyError():'';if(policyError)return policyError;if(rearSponsorFailure)return rearSponsorFailure;if(rearSponsorPending)return 'Sponsor logosu ayrıştırılıyor; lütfen bekleyin.';if(rearSponsorReview)return 'Ayrıştırılan sponsor logosunu kontrol edip kullanmayı onaylayın.';const textError=rearTextInkError();if(textError)return textError;if(rearContent.qrEnabled){if(!rearContent.qrUrl.trim())return 'QR kod için menü veya bağlantı adresini yazın.';try{QRPreview.encodeUrl(rearContent.qrUrl);resolvedRearQrInk();}catch(e){return e.message;}}return '';}
 function clearRearContent(){rearPreviewIssue='';const active=document.activeElement;if(rearTextFieldIds.includes(active?.id))active.blur?.();rearInputPending=false;rearComposingFields.clear();rearSponsorOperation++;rearSponsorPending=false;rearSponsorReview=null;rearSponsorPrepared=null;rearSponsorWarning='';rearSponsorFailure='';rearSponsorSource=null;rearSponsorRegion=null;rearSponsorDiagnostics=[];rearSuggestedPrevious=null;rearSponsorImage=null;rearSponsorOriginalImage=null;rearSponsorRecolor='';Object.assign(rearContent,{instagram:'',website:'',phone:'',address:'',extra:'',inkColor:'',qrEnabled:false,qrUrl:'',sponsorName:'',sponsorHash:''});rearRevision++;if(typeof syncPrintInks==='function')syncPrintInks();rearRenderedData=null;rearRenderedRevision=-1;clearTimeout(rearRenderTimer);if($('rearInstagram')){for(const id of rearTextFieldIds)$(id).value='';syncRearFields();}}
 function rearChanged(textInput=false){
- // Commit the literal field value and revoke stale output immediately. Pixel
- // analysis/policy checks and PNG encoding wait until the user leaves editing.
  rearRevision++;rearPreviewGeneration++;rearRenderedData=null;rearRenderedRevision=-1;rearPreviewReady=false;rearInputPending=true;
  invalidateQuote();latest=null;syncRearPreviewStatus();syncRearSkip();
  if(!textInput&&!rearTextEditing()){if(typeof syncPrintInks==='function')syncPrintInks();rearInputPending=false;}
@@ -87,7 +84,6 @@ function syncRearPreviewStatus(ready=false){
  const blocked=!!(rearSponsorPending||rearSponsorReview||rearSponsorFailure||rearPreviewIssue),node=$('rearPreviewStatus');
  node.hidden=!blocked;
  node.textContent=rearSponsorPending?'Logo işleniyor. Önceki arka yüz önizlemesi gizlendi.':rearSponsorReview?'Aşağıdaki logo önerisini kontrol edip “Bu logoyu kullan” düğmesine dokunun.':rearSponsorFailure?'Logo yerleştirilemedi. Önceki arka yüz geçerli değildir. Aşağıdan yeniden deneyin veya logoyu kaldırın.':rearPreviewIssue?'Arka yüz henüz hazır değil. Aşağıdaki uyarıyı kontrol edin; önceki önizleme geçerli değildir.':'';
- // Hide both faces: an old front/back snapshot must not masquerade as the new rear.
  $('rearFlipCard').hidden=blocked;
 }
 function rearRegionError(error){return ['SOURCE_REGION_REQUIRED','SCREEN_REGION_REQUIRED'].includes(error?.code);}
@@ -117,9 +113,6 @@ rearRegionCanvas.onpointercancel=()=>{if(rearSponsorRegion){rearSponsorRegion.dr
 for(const id of ['rearRegionLeft','rearRegionTop','rearRegionRight','rearRegionBottom'])$(id).onchange=()=>{if(!rearSponsorRegion||rearSponsorPending)return;const img=rearSponsorRegion.source.image,w=img.naturalWidth||img.width,h=img.naturalHeight||img.height,values=['rearRegionLeft','rearRegionTop','rearRegionRight','rearRegionBottom'].map(id=>$(id).value);if(values.some(v=>v===''))return;setRearRegionBox(values.map((v,i)=>Math.round(Number(v)*(i%2?h:w)/100)));};
 $('previewRearRegion').onclick=()=>{const region=rearSponsorRegion;if(!region||rearSponsorPending||region.source!==rearSponsorSource)return;const img=region.source.image;if(!rearRegionBox(region.box,img.naturalWidth||img.width,img.naturalHeight||img.height))return;return processRearSponsor(region.source.file,{source:region.source,box:region.box.slice()});};
 $('cancelRearRegion').onclick=()=>{rearSponsorOperation++;rearSponsorRegion=null;rearSponsorPending=false;rearSponsorReview=null;rearSponsorFailure='Alan seçimi iptal edildi. Aynı görselle yeniden deneyebilir veya logoyu kaldırabilirsiniz.';syncRearFields();rearChanged();};
-// Canonical palette work runs only for a newly decoded sponsor, never from an
-// input/refresh handler or on an already approved sponsor. Approval remains the
-// existing original-versus-proposal review, with a current front binding.
 function rearCanonicalPaletteContext(){
  if(typeof approvedFlatPhotoPalette!=='function')return null;
  const front=approvedFlatPhotoPalette(null,0,0);if(front?.inkIdentity!=='verified-rendered-flat-palette')return null;
@@ -151,8 +144,6 @@ function rearCanonicalPixels(data,width,height,context){
  const decline=reason=>({applied:false,reason}),hex=c=>'#'+Array.from(c,v=>v.toString(16).padStart(2,'0')).join(''),rgb=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));
  if(!data||data.length!==width*height*4||!Number.isSafeInteger(width)||!Number.isSafeInteger(height)||width<1||height<1||width*height>4000000)return decline('missing-prepared-pixels');
  const white=(d,i)=>d[i]===255&&d[i+1]===255&&d[i+2]===255,dist=(a,b)=>Math.hypot(...a.map((v,k)=>v-b[k]));
- // Already flat native graphics need no geometric classifier. All opaque color
- // roles, including one-pixel/small disconnected details, participate equally.
  const exact=new Set();for(let i=0;i<data.length;i+=4)if(data[i+3]===255&&!white(data,i)){exact.add(hex(data.subarray(i,i+3)));if(exact.size>3)break;}
  let flat=new Uint8ClampedArray(data),sourceColors=[...exact],simple=sourceColors.length>0&&sourceColors.length<=3;
  if(simple){const colors=sourceColors.map(rgb);for(let i=0;i<data.length;i+=4){if(!data[i+3]||white(data,i))continue;const color=Array.from(data.subarray(i,i+3)),nearest=colors.reduce((a,b)=>dist(color,a)<=dist(color,b)?a:b);if(dist(color,nearest)>(data[i+3]===255?0:Math.ceil(255/data[i+3])+2)){simple=false;break;}flat.set(nearest,i);}}
@@ -172,8 +163,6 @@ function rearCanonicalPixels(data,width,height,context){
    if(exposed.has(a)&&ratio(target[assignment[a]],ground)<(counts[a]<total*.03?3:2))return;
    for(let b=a+1;b<source.length;b++){
     const boundary=edges.has(a+':'+b),same=assignment[a]===assignment[b];
-    // Never collapse foreground/background, or independently colored roles when
-    // a full distinct mapping exists. Near tonal siblings may share one ink.
     if(same&&(boundary||target.length>=source.length||dist(source[a],source[b])>65))return;
     if(boundary&&ratio(target[assignment[a]],target[assignment[b]])<Math.min(3,Math.max(1.3,ratio(source[a],source[b])*.65)))return;
    }
@@ -252,8 +241,6 @@ $('rejectRearSponsor').onclick=()=>$('removeRearSponsor').onclick();
 $('backToFront').onclick=()=>go(1);
 $('retryRearAsset').onclick=()=>showRearPreview();
 $('rearToPrice').onclick=()=>{
- // Previewing newly typed text is not approval of an older rendered image.
- // A truly empty rear has no pixels to approve, including immediately after clearing text.
  if(rearInputPending){const active=document.activeElement;if(rearTextFieldIds.includes(active?.id))active.blur();if(!rearEmptyForSkip()){scheduleRearRefresh(0);return;}}
  if(rearValidationError()){ $('rearEditorError').textContent=rearValidationError();$('rearEditorError').hidden=false;globalThis.HijyenLabResponsiveJourney?.reveal('rearEditorError');return;}if(!rearQuoteReady()||(!rearEmptyForSkip()&&!rearPreviewReady)||rearPreviewFingerprint!==designFingerprint()||!processingSession.isApproved(designFingerprint())||designIssue()){go(1);status('Ön yüz değişti. Yeniden kontrol edip onaylayın.');return;}
  go(2);
@@ -261,15 +248,12 @@ $('rearToPrice').onclick=()=>{
 
 $('skipEmptyRear').onclick=()=>{if(!rearEmptyForSkip())return;$('rearToPrice').onclick();};
 
-// One response after a completed rear edit, never while entering text.
 for(const id of rearTextFieldIds){
  const input=$(id);
  input.addEventListener?.('focus',()=>{globalThis.HijyenLabJourneyMotion?.cancelAll();clearTimeout(rearRenderTimer);if(!rearPreviewReady)rearPreviewGeneration++;});
  input.addEventListener?.('compositionstart',()=>{rearComposingFields.add(id);clearTimeout(rearRenderTimer);});
  input.addEventListener?.('compositionend',()=>{rearComposingFields.delete(id);input.oninput();});
  input.addEventListener?.('blur',()=>{
-  // Let the next focus/input/composition event settle first. Switching directly
-  // between rear fields must not block the next keyboard event with a redraw.
   if(rearInputPending||!rearPreviewReady)scheduleRearRefresh(0);
   else if(!rearPreview.hidden&&rearRenderedRevision===rearRevision)globalThis.HijyenLabJourneyMotion?.rear();
  });

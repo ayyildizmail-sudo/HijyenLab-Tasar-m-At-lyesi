@@ -1,4 +1,3 @@
-/* Bounded, review-only rear photo extraction. No front workflow state or raw-photo fallback. */
 (function(root){'use strict';
 const node=typeof module!=='undefined',W=node?require('./white-carrier.js'):root.WhiteCarrier,L=node?require('./light-surface.js'):root.LightSurface,O=node?require('./mark-orientation.js'):root.MarkOrientation;
 const Shared=node?require('./standard-photo.js'):root.StandardPhoto;
@@ -11,7 +10,6 @@ async function prepare(img,options={}){
  const make=options.createCanvas||((width,height)=>{const c=root.document.createElement('canvas');c.width=width;c.height=height;return c;}),scale=Math.min(1,SCAN_SIZE/Math.max(w,h)),small=make(Math.max(1,Math.round(w*scale)),Math.max(1,Math.round(h*scale)));
  try{
  const sc=small.getContext('2d',{willReadFrequently:true});sc.drawImage(img,0,0,small.width,small.height);const pixels=sc.getImageData(0,0,small.width,small.height).data;
- // Use the same source-resolution group extraction as the front, before localized fallbacks.
  if(Shared&&typeof Shared.prepare==='function'){
   const shared=await Shared.prepare(img,{createCanvas:make});
   if(shared){
@@ -47,9 +45,6 @@ async function prepare(img,options={}){
  throw Error('Fotoğraftan tek ve yeterince belirgin bir logo ayrılamadı. Daha yakın bir marka görseli veya şeffaf logo yükleyin.');
  }catch(error){if(error&&/[çğıöşüÇĞİÖŞÜ]/.test(error.message||''))throw error;throw Error('Fotoğraf işlenemedi. Daha küçük ve net bir logo görseli yükleyin.');}finally{small.width=small.height=1;}
 }
-// Preserve small, locally contrasted source components missed by the strong-ink
-// seed threshold. Only add ORIGINAL RGB pixels, within the established ink group,
-// with neighboring component support; never expand out to page/packet decorations.
 function retainSelectedFineDetails(raw,result,w,h,E){
  const n=w*h,lum=Float32Array.from({length:n},(_,i)=>(raw[i*4]+raw[i*4+1]+raw[i*4+2])/3),radius=Math.max(5,Math.round(Math.min(w,h)*.045)),bg=E.filter(E.filter(lum,w,h,radius),w,h,radius,false),mask=Uint8Array.from(lum,(v,i)=>bg[i]-v>12&&v<215?1:0);
  let x0=w,y0=h,x1=0,y1=0;for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(result.data[(y*w+x)*4+3]>100){x0=Math.min(x0,x);x1=Math.max(x1,x+1);y0=Math.min(y0,y);y1=Math.max(y1,y+1);}
@@ -60,8 +55,6 @@ function retainSelectedFineDetails(raw,result,w,h,E){
  }
  return {restoredPixels,restoredComponents,method:'bounded-source-pixel-fine-detail-retention',limitations:['Small neutral details are preserved only with local contrast and neighboring component evidence; this is not text recognition or a completeness certificate.']};
 }
-// Explicit user selection is authoritative: never run a localized detector that can
-// silently replace a two-brand selection with just one brand. Matte the WHOLE ROI.
 async function prepareSelected(img,options={}){
  const w=img.naturalWidth||img.width,h=img.naturalHeight||img.height;
  if(!Number.isSafeInteger(w)||!Number.isSafeInteger(h)||w<16||h<16||w*h>MAX_ROI_PIXELS)throw Error('Seçilen alanın boyutu uygun değil; en fazla 4 milyon piksel olmalı.');

@@ -1,6 +1,4 @@
 (function(root){'use strict';
-// Geometry only: inputs are visible artwork bounds, not original padded files.
-// A composite image is ONE asset; this module never discovers/splits brands.
 function layoutLogoRow(assets, area, options = {}) {
   if (!Array.isArray(assets) || assets.length < 1 || assets.length > 4) throw new Error('Expected 1–4 assets');
   if (!area || !['x', 'y', 'width', 'height'].every(k => Number.isFinite(area[k])) || area.width <= 0 || area.height <= 0) throw new Error('Invalid safe rectangle');
@@ -18,8 +16,6 @@ function layoutLogoRow(assets, area, options = {}) {
     const opticalScale = asset.opticalScale ?? 1;
     if (![width, height, opticalScale].every(Number.isFinite) || width <= 0 || height <= 0 || opticalScale < .75 || opticalScale > 1.25) throw new Error('Invalid artwork dimensions or optical scale');
     const ratio = width / height;
-    // Common nominal height with bounded optical adjustment. Width caps avoid
-    // a panoramic wordmark consuming the complete row. Never stretch pixels.
     const h = Math.min(area.height * opticalScale, cap / ratio);
     return { id: asset.id, width: h * ratio, height: h, sourceWidth: width, sourceHeight: height, opticalScale };
   });

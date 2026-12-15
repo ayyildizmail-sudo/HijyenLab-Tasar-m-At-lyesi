@@ -1,14 +1,5 @@
-/* Paket / baskı fotoğrafından düz renkli tasarım ayırma (11 Aralık 2026 kararı).
-   Müşteri fotoğrafta logonun yerini çerçeveler; bu modül yalnız o alanı işler. Yapay zekâ ve dış servis yoktur;
-   her adım belirlenimlidir (aynı giriş → aynı çıkış):
-   1) Işık düzeltme: yerel en parlak zemin tahmini ile bölünerek gölge/parlama dengelenir (zemin beyaza çekilir).
-   2) Mürekkep bulma: koyu-renksiz pikseller siyah adayı; doygun pikseller ton (hue) tepelerine göre en fazla 3 renk.
-   3) Ayırma: her renk, CIEDE2000 ile zemine veya en yakın mürekkebe atanır; 5×5 çoğunluk süzgeci kırıntıyı temizler.
-   4) Kalite denetimi: zemin açık olmalı, renk sayısı 1–3, belirsiz piksel oranı ve ortalama renk farkı düşük olmalı.
-   Sonuç önizleme içindir; baskı dosyası değildir. Denetimden geçmeyen fotoğraf için ekip yönlendirmesi yapılır. */
 (function (root) {
   'use strict';
-  // CIEDE2000 ve Lab dönüşümü pantone.js'ten (sayfada önce yüklenir; Node testlerinde globalThis.PantoneApprox tanımlanır).
   const P = root.PantoneApprox;
   const MAX_INKS = 3;
   const LIMITS = Object.freeze({ groundShare: 0.2, minCoverage: 0.002, maxCoverage: 0.8, maxUncertain: 0.06, maxMeanDistance: 10, maxInkSpread: 0.08 });
@@ -22,7 +13,6 @@
   }
   const hex = rgb => '#' + rgb.map(v => v.toString(16).padStart(2, '0')).join('');
 
-  // 1) Işık düzeltme. Bloklarda en parlak kanal → genişletme → yumuşatma → çift doğrusal örnekleme.
   function flatten(data, w, h) {
     const B = Math.max(4, Math.round(Math.max(w, h) / 48)), bw = Math.ceil(w / B), bh = Math.ceil(h / B);
     const blk = new Float32Array(bw * bh);
@@ -65,11 +55,9 @@
     return out;
   }
 
-  // 6 bit/kanal renk anahtarı: aynı renk için Lab ve sınıf bir kez hesaplanır.
   const colorKey = (r, g, b) => ((r >> 2) << 12) | ((g >> 2) << 6) | (b >> 2);
   const median = arr => { if (!arr.length) return 0; const s = Float64Array.from(arr).sort(); return s[s.length >> 1]; };
 
-  // 2) Mürekkep bulma.
   function findInks(samples) {
     const n = samples.length, inks = [];
     const dark = samples.filter(([L, a, b]) => L < 38 && Math.hypot(a, b) < 22);
@@ -91,7 +79,6 @@
     return inks;
   }
 
-  // 3b) 5×5 çoğunluk süzgeci (integral görüntülerle).
   function modeFilter(label, w, h, K, r = 2) {
     const W = w + 1, sums = [];
     for (let k = 0; k < K; k++) {
@@ -159,7 +146,6 @@
     return { ...result, ok: true, data: out, box: [x0, y0, x1 + 1, y1 + 1] };
   }
 
-  // Telefon/kamera fotoğrafı: JPEG içindeki EXIF'te üretici, model veya çekim zamanı etiketi.
   function cameraPhoto(bytes) {
     const u = bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes || []);
     if (u.length < 4 || u[0] !== 0xFF || u[1] !== 0xD8) return false;

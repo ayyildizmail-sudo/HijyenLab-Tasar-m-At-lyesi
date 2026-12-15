@@ -1,4 +1,3 @@
-/* Failed-photo recovery is a separate, local, incomplete estimate. It never approves artwork. */
 (function(root){'use strict';
 function eligible(s){return !!s.sourcePhoto&&s.designBlocked===true&&!s.designProcessing&&!s.logo&&!s.photoLayout&&['unsupported','photo-region','screen'].includes(s.sourceKind);}
 function partialPrice(input,deps){
@@ -7,12 +6,10 @@ function partialPrice(input,deps){
  if(!deps.validFragrance(input.fragrance))throw Error('Lütfen bir koku seçin.');
  if(!['white','color'].includes(input.ground))throw Error('Lütfen zemin fiyat varsayımını seçin.');
  const value=deps.pricing(input.quantity,input.ground==='white'?'#ffffff':'#102f59',input.lead.province,input.lead.district,'new',null,input.rules);
- // Deliberately omit complete total, tax/deposit and zero-valued plate from this contract.
  return {status:'partial-excludes-plate',plateCount:null,plate:null,product:value.base+value.color,shipping:value.shipping,subtotal:value.subtotal,boxes:value.boxes,ruleRevision:value.ruleRevision};
 }
 const api={eligible,partialPrice};if(typeof module!=='undefined'&&module.exports){module.exports=api;return;}
 root.ReferenceRecovery=api;
-// A reference is a source display, never an extracted logo or a print approval.
 const style=document.createElement('style');style.textContent='body.referenceRecoveryActive #uploadRecovery,body.referenceRecoveryActive #designError,body.referenceRecoveryActive .workspace{display:none}#referenceRecovery img{display:block;max-width:100%;max-height:440px;object-fit:contain;margin:12px auto}';document.head.append(style);
 const box=document.createElement('section');box.id='referenceRecovery';box.className='notice light';box.hidden=true;
 box.innerHTML='<h2>Görsel ürüne yerleştirilemedi.</h2><p>Özgün görseliniz korundu.</p><img id="recoverySource" alt="Özgün görsel; ürüne uygulanmadı"><button id="recoveryStart" type="button" class="outline full">Görseli değiştir</button><p class="hint">Bu görselden ambalaj tasarımı oluşturulamadı.</p>';

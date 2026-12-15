@@ -1,4 +1,3 @@
-/* Bounded photographic glyph recoloring proposal. Never modifies source pixels. */
 (function(root){'use strict';
 const hex=c=>'#'+c.map(v=>Math.round(v).toString(16).padStart(2,'0')).join('');
 function hue(r,g,b){const hi=Math.max(r,g,b),lo=Math.min(r,g,b),d=hi-lo;if(!d)return null;return ((hi===r?(g-b)/d:hi===g?(b-r)/d+2:(r-g)/d+4)*60+360)%360;}
@@ -11,9 +10,6 @@ function proposePixels(data,w,h,options={}){
  for(let p=0;p<n;p++){const i=p*4;if(data[i+3]<180)continue;const c=[data[i],data[i+1],data[i+2]],chroma=Math.max(...c)-Math.min(...c);if(c.every(v=>v===255))continue;visible++;if(chroma<=40){neutrals.push(c);continue;}samples.push(c);}
  const histogram=new Map();for(const c of samples){const key=Math.round(hue(...c)/5)*5;histogram.set(key,(histogram.get(key)||0)+1);}samples.sort((a,b)=>(histogram.get(Math.round(hue(...b)/5)*5)||0)-(histogram.get(Math.round(hue(...a)/5)*5)||0));for(const c of samples){const angle=hue(...c);let family=families.find(f=>gap(f.hue,angle)<=28);if(!family){family={hue:angle,samples:[]};families.push(family);}family.samples.push(c);}
  if(!visible||!families.length||!neutrals.length)return decline('chromatic-and-dark-glyphs-required');
- // Browser interpolation may split a tiny semitransparent fringe at the
- // alpha=100 component boundary. Require its existing alpha path to a real
- // dark core; proximity alone never explains a separate gray mark.
  let explainedEdgeIslands=0;
  const edgeIsland=points=>points.length<=4&&points.every(p=>data[p*4+3]<180)&&points.every(p=>{
   const queue=[[p,0]],visited=new Set();
@@ -21,14 +17,8 @@ function proposePixels(data,w,h,options={}){
    const x=q%w,y=Math.floor(q/w);for(const [dx,dy]of [[-1,0],[1,0],[0,-1],[0,1]]){const xx=x+dx,yy=y+dy;if(xx>=0&&xx<w&&yy>=0&&yy<h)queue.push([yy*w+xx,steps+1]);}
   }return false;
  });
- // Do not treat a separate stable gray patch/letter as photographic black.
- // Every substantial alpha-connected neutral mark needs its own dark core.
  for(let p=0;p<n;p++){if(seen[p]||data[p*4+3]<100||[0,1,2].every(k=>data[p*4+k]===255))continue;const stack=[p];seen[p]=1;let size=0,dark=0,colored=0;const core=[],points=[];while(stack.length){const q=stack.pop(),i=q*4,c=[data[i],data[i+1],data[i+2]],chroma=Math.max(...c)-Math.min(...c);size++;points.push(q);if(chroma>40){colored++;if(data[i+3]>=220)core.push(c);}else if(Math.max(...c)<85)dark++;const x=q%w,y=Math.floor(q/w);for(const [dx,dy]of [[-1,0],[1,0],[0,-1],[0,1]]){const xx=x+dx,yy=y+dy,r=yy*w+xx;if(xx>=0&&xx<w&&yy>=0&&yy<h&&!seen[r]&&data[r*4+3]>=100&&![0,1,2].every(k=>data[r*4+k]===255)){seen[r]=1;stack.push(r);}}}if(size>=4&&colored/size<.1&&!dark){if(!edgeIsland(points))return decline('independent-neutral-ink-unresolved');explainedEdgeIslands++;}if(core.length>=16){const mean=[0,1,2].map(k=>core.reduce((v,c)=>v+c[k],0)/core.length),spread=Math.max(...[0,1,2].map(k=>core.reduce((v,c)=>Math.max(v,c[k]),0)-core.reduce((v,c)=>Math.min(v,c[k]),255)));const light=core.map(c=>Math.max(...c)).sort((a,b)=>a-b);componentCores.push({mean,spread,low:light[Math.floor(light.length*.1)],high:light[Math.floor(light.length*.9)]});}}
- // Separate narrow, stable glyph colors are not a single shaded ink merely
- // because their hues agree (e.g. blue/navy or orange/brown). Decline rather
- // than erase a genuine family; native artwork never enters this adapter.
  for(let a=0;a<componentCores.length;a++)for(let b=a+1;b<componentCores.length;b++){const x=componentCores[a],y=componentCores[b];if(((x.spread<=18&&y.spread<=18)||x.low>y.high+8||y.low>x.high+8)&&gap(hue(...x.mean),hue(...y.mean))<=28&&Math.hypot(...x.mean.map((v,k)=>v-y.mean[k]))>35)return decline('independent-same-hue-inks-unresolved');}
- // Hue families are never discarded as minor colors or clamped to fit the press.
  if(families.length+1>3)return decline('distinct-families-over-limit');
  if(families.some(f=>f.samples.length<8))return decline('minor-chromatic-family-unresolved');
  const median=values=>values.sort((a,b)=>a-b)[Math.floor(values.length/2)];

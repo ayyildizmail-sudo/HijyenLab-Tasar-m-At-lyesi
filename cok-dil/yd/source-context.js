@@ -1,6 +1,3 @@
-/* Geometric document/UI context guard, not OCR or a screenshot certainty classifier.
- * Multiple filled control-like panels on a light portrait page require source-region selection.
- * No brand name, caption, hue, device, or source coordinate is assumed. */
 (function(root){'use strict';
 function phoneControls(data,w,h){
  if(!data||data.length!==w*h*4||w<80||h/w<1.5||w*h>400000)return null;
@@ -13,19 +10,14 @@ function phoneControls(data,w,h){
    if((!dark(x,y)||x===right-1)&&start>=0){const end=x,length=end-start,center=(start+end)/2;if(length>=w*.22&&length<=w*.55&&Math.abs(center-w/2)<w*.06&&length>4){const pad=Math.max(2,Math.ceil(w*.02));if(y-pad>=0&&y+pad<h&&!dark(Math.floor(center),y-pad)&&!dark(Math.floor(center),y+pad))home=true;}start=-1;}
   }
  }
- // Independent controls in both top corners corroborate the bottom home bar.
  let left=0,right=0,center=0;for(let y=0;y<Math.ceil(Math.min(h*.045,w*.085));y++)for(let x=0;x<w;x++)if(dark(x,y)){if(x<w*.28)left++;else if(x>w*.68)right++;else center++;}
  if(left<w*h*.0004||right<w*h*.0004||center>(left+right)*2)return null;
- // iOS captures may omit the home indicator. Independent green/blue help
- // controls on a light lower page corroborate the status corners instead.
  let green=0,blue=0,gx=0,bx=0,light=0,total=0;
  for(let y=Math.floor(h*.75);y<h;y++)for(let x=0;x<w;x++){const i=(y*w+x)*4,r=data[i],g=data[i+1],b=data[i+2];if(data[i+3]<240)continue;total++;if(Math.min(r,g,b)>220)light++;if(x>w*.55&&g>120&&g>r*1.4&&g>b*1.15){green++;gx+=x;}if(x>w*.55&&b>120&&b>r*1.5&&b>g*1.15){blue++;bx+=x;}}
  const help=light/Math.max(1,total)>.6&&green>w*h*.0005&&blue>w*h*.0005&&Math.abs(gx/green-bx/blue)>w*.08;
  if(!home&&!help)return null;
  return {needsSelection:true,evidence:home?'phone-controls-and-home-bar':'phone-status-and-help-controls',reason:'Telefon ekranı marka değildir; marka alanı ayrılmadan tasarıma uygulanamaz.',panels:[]};
 }
-// Fixed paired footer controls plus independent status marks identify a mobile
-// design preview. Use shape and saturation so site theme colors can vary.
 function mobilePreviewControls(data,w,h){
  if(h/w<1.7||h/w>2.7)return false;
  let topLeft=0,topRight=0;
@@ -50,8 +42,6 @@ function mobilePreviewControls(data,w,h){
  }
  return pairedRows>h*.028;
 }
-// Baskı/teknik çizim sayfası: ince, pembe-macenta ölçü çizgileri hem yatay hem dikey eksende uzanır
-// (ör. "160 mm" / "140 mm" ölçüleri). Böyle bir sayfanın tamamı logo değildir; marka alanı ayrılmalıdır.
 function technicalSheet(data,w,h){
  if(!data||data.length!==w*h*4||w<120||h<120||w*h>400000)return null;
  const mag=new Uint8Array(w*h);let count=0;

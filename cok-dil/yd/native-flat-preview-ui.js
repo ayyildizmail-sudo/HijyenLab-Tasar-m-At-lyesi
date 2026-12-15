@@ -1,4 +1,3 @@
-/* Derived display canvas only. prepareLogo(), source pixels and ink inference stay original. */
 (function(root){'use strict';
 let cache=new WeakMap(),activeKey=null,last=null;
 const notice=' · Kaynak renkleri korunarak sade fikir önizlemesi';

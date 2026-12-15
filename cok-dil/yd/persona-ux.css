@@ -43,7 +43,7 @@
   .atelierLayout .companyHeader { padding-top: 0; padding-bottom: 8px; }
   .atelierLayout .companyIdentity { gap: 5px; }
   .atelierLayout #companyLogo { width: 132px; }
-  .atelierLayout .companyInformation strong { font-size: 11px; line-height: 1.4; }
+  .atelierLayout .companyInformation strong { font-size: 12px; line-height: 1.4; }
   .atelierLayout .companyInformation p { margin-top: 2px; line-height: 1.4; gap: 4px 14px; }
   .atelierLayout.welcomeEmpty #journeyProgress { margin: 8px 0; }
   .atelierLayout #journeyProgress ol { gap: 8px; font-size: 12px; }

@@ -1,8 +1,3 @@
-/* Bounded package-layout evidence, not a general scene/brand recognizer.
- * A colored rectangle alone is NEVER package evidence. Require an independent
- * sealed-packet silhouette and a second matching layout/packet region.
- * Read-only pixels; no masking, recoloring, or generated brand details. */
-/* eslint-disable @typescript-eslint/no-require-imports -- Shared browser/CommonJS pure pixel module, exercised directly by Node regression tests. */
 (function(root){'use strict';
 const B=typeof module!=='undefined'&&module.exports?require('./background.js'):root.BackgroundAnalysis;
 const distance=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]);
@@ -11,17 +6,11 @@ const hex=a=>'#'+a.map(v=>Math.round(v).toString(16).padStart(2,'0')).join('');
 function foregroundBounds(data,w,h,detection){
  if(!data||data.length!==w*h*4||w<32||h<32||w*h>160000||detection?.kind!=='color'||!/^#[a-f0-9]{6}$/i.test(detection.color||''))return null;
  const rgb=[1,3,5].map(i=>parseInt(detection.color.slice(i,i+2),16));let left=w,top=h,right=0,bottom=0,count=0;
- // Intentionally low threshold: include faint solid details, white holes and
- // antialias fringes. Noise can make this decline; it must never justify deleting
- // pixels. The full original raster remains the drawn source, not this box.
  for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=(y*w+x)*4;if(data[i+3]<250)return null;if(distance([data[i],data[i+1],data[i+2]],rgb)>8){left=Math.min(left,x);right=Math.max(right,x+1);top=Math.min(top,y);bottom=Math.max(bottom,y+1);count++;}}
  if(count<12||count>w*h*.35||left<2||top<2||right>w-2||bottom>h-2||right-left<4||bottom-top<4)return null;
  return {left:Math.max(0,left-2),top:Math.max(0,top-2),right:Math.min(w,right+2),bottom:Math.min(h,bottom+2)};
 }
 function canonicalGroundPalette(data,w,h,estimate,background){
- // One physical role can acquire a one-channel difference between an edge
- // median and a JPEG/core cluster centroid. Alias ONLY that independently
- // supported exterior role; never change pixels, force a count, or merge inks.
  if(!estimate||estimate.uncertain!==false||estimate.method!=='accepted-artwork-core-palette'||estimate.contentEvidence?.content!=='flat-colors'||!Array.isArray(estimate.colors)||estimate.count!==estimate.colors.length||!/^#[a-f0-9]{6}$/i.test(background||'')||!data||data.length!==w*h*4||!Number.isInteger(w)||!Number.isInteger(h)||w<32||h<32||w*h>4000000)return estimate;
  const parse=c=>typeof c==='string'&&/^#[a-f0-9]{6}$/i.test(c)?[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)):null,ground=parse(background),palette=estimate.colors.map(parse);if(palette.some(c=>!c)||Math.min(...ground)>230)return estimate;
  const near=palette.map((c,i)=>({i,delta:distance(c,ground)})).filter(v=>v.delta<=32);if(near.length!==1||near[0].delta===0||near[0].delta>4)return estimate;
@@ -31,11 +20,7 @@ function canonicalGroundPalette(data,w,h,estimate,background){
  const selected=near[0].i,colors=estimate.colors.slice();colors[selected]=background.toLowerCase();
  return {...estimate,colors,sampledColors:estimate.colors.slice(),groundRole:{basis:'source-connected-exterior-core-identity',sampledColor:estimate.colors[selected],canonicalColor:background.toLowerCase(),maxRGBDelta:4,preserveSourcePixels:true,physicalInksConfirmed:false}};
 }
-// An appearance recommendation, NOT evidence of the original package. The
-// normal front-appearance approval and an alternative local-panel view remain
-// authoritative. Only an opaque, flat, edge-to-edge field is eligible.
 function nativeProposal(data,w,h,detection){
- // Halkayla bölünmüş rozet dış zemini "bağlı zemin" oranını düşürür; yalnız bu doğrulanmış durumda oran şartı aranmaz.
  const badgeCandidate=data&&data.length===w*h*4&&detection?.kind==='color'&&detection.connected<.65&&root.FrameTrim?.badgeGround?root.FrameTrim.badgeGround(data,w,h):null;
  if(!data||data.length!==w*h*4||w<32||h<32||w*h>160000||detection?.kind!=='color'||detection.maskAllowed===false||(detection.connected<.65&&!badgeCandidate)||!/^#[a-f0-9]{6}$/i.test(detection.color||''))return null;
  const flat=B.inspectFlatGraphic(data,w,h);if(!flat.flatGraphic)return null;
@@ -51,17 +36,11 @@ function nativeProposal(data,w,h,detection){
    if(x<3||y<3||x>=w-3||y>=h-3){edgeTotal++;if(gap<=40)edgeNear++;}
    if(gap>48){foreground++;if(Math.min(...c)>220&&Math.max(...c)-Math.min(...c)<18)lightMark++;}
   }
-  // Bounded digital light-on-color appearance proposal. No photographic
-  // surface, frame, competing dark marks or arbitrary edge hue is promoted.
   smoothLightMark=edgeNear/Math.max(1,edgeTotal)>=.97&&foreground>=24&&lightMark/foreground>=.98&&foreground/(w*h)<.3;
  }
- // Yuvarlak rozet düz renkli kare zeminin ortasında: kenara bağlı zemin rozeti tamamen çevreler (frame-trim.js).
- // Ambalaj zemini olarak bu renk önerilir; rozet özgün renkleriyle korunur.
  let badgeGround=false;
  if(!strict&&!smoothLightMark&&root.FrameTrim?.badgeGround){const badge=badgeCandidate||root.FrameTrim.badgeGround(data,w,h);if(badge&&distance([1,3,5].map(i=>parseInt(badge.color.slice(i,i+2),16)),rgb)<=24){badgeGround=true;groundEvidence={basis:'badge-exterior-ground',badgeBox:badge.box};}}
  if(!strict&&!smoothLightMark&&!badgeGround){
-  // A separate bounded path for tiny native artwork, NOT a relaxed global
-  // border threshold. Recompute evidence from this frame (not caller metadata).
   const measured=B.analyze(data,w,h);
   if(Math.min(w,h)>=64||w*h>32000||measured.reason!=='coherent-small-flat-ground'||measured.color!==detection.color||measured.connected<.65)return null;
   const sides=[[],[],[],[]],insets=[[],[],[],[]];
@@ -101,7 +80,6 @@ function detect(data,w,h){
   for(const packet of packets){const corroboration=regions.filter(r=>r!==packet&&(r.packet||r.rectangle)&&r.area>=packet.area*.45&&r.area<=packet.area*5&&distance(r.rgb,packet.rgb)<=24);if(corroboration.length)candidates.push({packet,corroboration});}
  }
  if(!candidates.length)return null;
- // Different package colors on one proof are genuinely ambiguous.
  if(candidates.some(c=>distance(c.packet.rgb,candidates[0].packet.rgb)>24))return null;
  const best=candidates.sort((a,b)=>b.packet.area-a.packet.area)[0];
  return {scope:'package',basis:'detected-product-layout',color:hex(best.packet.rgb),verifiedGeometry:true,confidence:'bounded-layout',width:w,height:h,carrierBoxes:[best.packet.box,...best.corroboration.filter(r=>r.packet).map(r=>r.box)],corroboratingRegions:best.corroboration.map(r=>({box:r.box,kind:r.packet?'sealed-packet':'flat-layout',color:hex(r.rgb)})),preserveSourcePixels:true};
@@ -110,18 +88,11 @@ function prepareTechnicalProof(image,createCanvas){
  if(!image||!Number.isInteger(image.width)||!Number.isInteger(image.height)||image.width*image.height>4000000)return null;
  const scale=Math.min(1,640/Math.max(image.width,image.height)),scan=createCanvas(Math.round(image.width*scale),Math.round(image.height*scale)),sc=scan.getContext('2d');sc.drawImage(image,0,0,scan.width,scan.height);
  const sourcePixels=sc.getImageData(0,0,scan.width,scan.height).data,evidence=detect(sourcePixels,scan.width,scan.height);
- // The flat layout is independent document evidence. Two objects in a scene
- // alone are not permission to select one or paste photographic surroundings.
  if(!evidence||!evidence.corroboratingRegions.some(r=>r.kind==='flat-layout'))return null;
  const candidates=[];let uncertain=false;
  for(const carrier of evidence.carrierBoxes){
   const cw=carrier[2]-carrier[0],ch=carrier[3]-carrier[1];
-  // Interior straight body only: exclude seals and exterior gray page/shadow.
-  // Never infer missing marks beyond the body or silently clip touching ink.
   const box=[carrier[0]+cw*.08,carrier[1]+ch*.15,carrier[2]-cw*.08,carrier[3]-ch*.15].map((v,i)=>Math.round(v*(i%2?image.height/scan.height:image.width/scan.width)));
-  // Verify that the chosen straight body does not leave other markings on the
-  // seals/shoulders. The enclosing field determines silhouette interior; gray
-  // document exterior is excluded, but contrasting interior marks are retained.
   const ground=[1,3,5].map(i=>parseInt(evidence.color.slice(i,i+2),16)),scanBox=box.map((v,i)=>v*(i%2?scan.height/image.height:scan.width/image.width));let outsideMarks=0;
   for(let x=carrier[0]+2;x<carrier[2]-2;x++){let top=-1,bottom=-1;for(let y=carrier[1];y<carrier[3];y++){const i=(y*scan.width+x)*4;if(distance([sourcePixels[i],sourcePixels[i+1],sourcePixels[i+2]],ground)<=24){if(top<0)top=y;bottom=y;}}if(top<0)continue;for(let y=top+2;y<bottom-1;y++){if(x>=scanBox[0]&&x<scanBox[2]&&y>=scanBox[1]&&y<scanBox[3])continue;const i=(y*scan.width+x)*4;if(distance([sourcePixels[i],sourcePixels[i+1],sourcePixels[i+2]],ground)>24)outsideMarks++;}}
   if(outsideMarks>4){uncertain=true;continue;}

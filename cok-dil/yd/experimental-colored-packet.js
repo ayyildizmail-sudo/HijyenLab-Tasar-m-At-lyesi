@@ -1,7 +1,3 @@
-/* eslint-disable @typescript-eslint/no-require-imports -- Shared legacy browser/Node diagnostic harness. */
-/* NONRELEASE DIAGNOSTIC: known failed completeness/glare acceptance.
- * Bounded, hue-coherent colored packet with neutral knockouts.
- * No OCR, brand rules, physical-size inference or generated pixels. */
 (function(root){'use strict';
 const node=typeof module!=='undefined',E=node?require('./ink-extraction.js'):root.LocalInkExtraction,P=node?require('./photo.js'):root.PhotoReference;
 const med=a=>a.slice().sort((a,b)=>a-b)[Math.floor(a.length/2)];
@@ -22,8 +18,6 @@ function detect(data,w,h,trace=()=>{},adaptive=false){if(data.length!==w*h*4)ret
  for(const part of E.components(closed,w,h)){if(part.pts.length<w*h*.035)continue;const pb=part.box,pw=pb[2]-pb[0],ph=pb[3]-pb[1];if(pb[0]>2&&pb[1]>2&&pb[2]<w-2&&pb[3]<h-2&&pw/ph>.25&&pw/ph<8&&part.pts.length/(pw*ph)>.7)plausible.push({box:pb,pixels:part.pts.length});const g=geometry(part,w,h);if(!g)continue;if(found.some(v=>Math.hypot(v.quad[0].x-g.quad[0].x,v.quad[0].y-g.quad[0].y)<8))continue;const tones=[[],[],[]];for(const i of part.pts)if(mask[i])for(let k=0;k<3;k++)tones[k].push(data[i*4+k]);found.push({...g,hue,background:tones.map(med),box:part.box});}}
  trace({stage:'hue-carriers',mode:adaptive?'relative-chroma-coherence':'saturated-hue',count:found.length,carriers:found.map(f=>({box:f.box,hue:f.hue}))});if(found.length!==1)return null;const chosenBox=found[0].box;if(plausible.some(p=>{const b=p.box,intersection=Math.max(0,Math.min(b[2],chosenBox[2])-Math.max(b[0],chosenBox[0]))*Math.max(0,Math.min(b[3],chosenBox[3])-Math.max(b[1],chosenBox[1]));return intersection/((b[2]-b[0])*(b[3]-b[1]))<.2;})){trace({stage:'decline',reason:'competing-bounded-color-region'});return null;}
  const f=found[0],q=f.quad,bw=f.box[2]-f.box[0],bh=f.box[3]-f.box[1];
- // Refine hue-mask edges against source transitions. Specular highlights can
- // move a hue threshold inside the film; the outside boundary must be checked.
  const fitEdge=(a,b,vertical)=>{const points=[];for(let t=.15;t<.86;t+=.015){const p={x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t},axis=Math.round(vertical?p.y:p.x),expected=vertical?p.x:p.y,radius=Math.max(4,(vertical?bw:bh)*.08);let best=null;for(let z=Math.round(expected-radius);z<=expected+radius;z++){let l=[0,0,0],r=[0,0,0];for(let off=1;off<=3;off++)for(let k=0;k<3;k++){const x=vertical?z-off:axis,y=vertical?axis:z-off,xx=vertical?z+off:axis,yy=vertical?axis:z+off;if(x<0||y<0||xx>=w||yy>=h)continue;l[k]+=data[(y*w+x)*4+k]/3;r[k]+=data[(yy*w+xx)*4+k]/3;}const score=Math.hypot(...l.map((v,k)=>v-r[k]));if(!best||score>best.score)best={z,score};}if(best&&best.score>40)points.push([axis,best.z]);}return line(points);};
  const top=fitEdge(q[0],q[1],false),bottom=fitEdge(q[3],q[2],false),left=fitEdge(q[0],q[3],true),right=fitEdge(q[1],q[2],true);
  trace({stage:'edge-refinement',edges:{top,bottom,left,right}});if([top,bottom,left,right].some(l=>!l||l.support<.65||l.residual>Math.min(bw,bh)*.025))return null;
@@ -31,8 +25,6 @@ function detect(data,w,h,trace=()=>{},adaptive=false){if(data.length!==w*h*4)ret
 }
 async function diagnosticPreview(img,make,{trace=()=>{},allowAdaptiveCarrier=false}={}){trace({stage:'input',width:img.width,height:img.height});if(!Number.isSafeInteger(img.width)||!Number.isSafeInteger(img.height)||img.width<2||img.height<2||img.width*img.height>4e6)return null;
  const input=make(img.width,img.height),ix=input.getContext('2d');ix.drawImage(img,0,0);const raw=ix.getImageData(0,0,img.width,img.height).data;
- // Fixed bilinear analysis sampling avoids browser-specific canvas downscale
- // kernels changing hue components. Full decoded pixels remain the source.
  const scale=Math.min(1,600/Math.max(img.width,img.height)),small={width:Math.round(img.width*scale),height:Math.round(img.height*scale)},analysis=new Uint8ClampedArray(small.width*small.height*4);
  for(let y=0;y<small.height;y++)for(let x=0;x<small.width;x++){const px=Math.max(0,(x+.5)*img.width/small.width-.5),py=Math.max(0,(y+.5)*img.height/small.height-.5),xx=Math.floor(px),yy=Math.floor(py),x1=Math.min(img.width-1,xx+1),y1=Math.min(img.height-1,yy+1),fx=px-xx,fy=py-yy,j=(y*small.width+x)*4;for(let k=0;k<4;k++)analysis[j+k]=raw[(yy*img.width+xx)*4+k]*(1-fx)*(1-fy)+raw[(yy*img.width+x1)*4+k]*fx*(1-fy)+raw[(y1*img.width+xx)*4+k]*(1-fx)*fy+raw[(y1*img.width+x1)*4+k]*fx*fy;}
  let detection=detect(analysis,small.width,small.height,trace);if(!detection&&allowAdaptiveCarrier)detection=detect(analysis,small.width,small.height,trace,true);if(!detection){trace({stage:'decline',reason:'carrier-geometry'});return null;}

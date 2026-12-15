@@ -1,5 +1,3 @@
-/* Teslim yeri seçimi (yalnız Türkçe atölye): "Türkiye" fiyatlı akış, "Yurt dışı" fiyatsız palet/koli teklif isteği.
- * Yurt dışı seçimi adrese ?teslim=yurtdisi ekleyip sayfayı yeniden açar (HLI18n.abroad); tasarım başlamadan, açılışta sorulur. */
 (function (root) {
   'use strict';
   const PARAM = 'teslim', ABROAD = 'yurtdisi';

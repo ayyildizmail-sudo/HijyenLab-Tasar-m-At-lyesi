@@ -1,4 +1,3 @@
-/* Silent, finite presentation responses. Never reads pixels, prices or customer values. */
 (function (root) {
   'use strict';
   function create(doc, media) {
@@ -74,7 +73,6 @@
       const mainVisible = mainRect && mainRect.top >= 0 && mainRect.top + mainRect.height <= (root.innerHeight || Infinity);
       const source = !mainVisible && local?.style.visibility === 'visible' ? local : main;
       if (!eligible(source)) return;
-      // One bounded bitmap copy per committed color action; no readback or artwork preparation.
       const rect = source.getBoundingClientRect();
       if (!rect.width || !rect.height) return;
       const copy = doc.createElement('canvas');
@@ -104,7 +102,6 @@
       let costs = get('journeyQuoteCosts');
       if (!costs) { costs = doc.createElement('div'); costs.id = 'journeyQuoteCosts'; get('finalDetails').before(costs); }
       costs.replaceChildren();
-      // One primary offer: real current cost rows, including exactly one total.
       for (const row of data.breakdown?.querySelectorAll('.priceRow') || []) {
         const copy = row.cloneNode(true); copy.removeAttribute('id');
         for (const identified of copy.querySelectorAll('[id]')) identified.removeAttribute('id');
@@ -143,11 +140,8 @@
     }
     for (const event of ['pointerdown', 'pointermove']) get('package')?.addEventListener?.(event, e => { if (event === 'pointermove' && !e?.buttons) return; cancelAll(); hideColorPreview(); }, true);
     get('bgPanel')?.addEventListener?.('toggle', () => { if (get('bgPanel').open) colorPreview(); else hideColorPreview(); });
-    // Cancellation only: no values, validation, artwork or layout reads on typing.
     for (const event of ['focusin', 'input']) doc.addEventListener?.(event, e => { if (textField(e.target)) cancelAll(); }, true);
     root.addEventListener?.('pagehide', cancelAll);
-    // Only the fixed-position color copy is invalid during scrolling. DOM-attached
-    // finite feedback follows its target and should survive navigation's own scroll.
     root.addEventListener?.('scroll', () => { if (surface) { cancel(surface); surface?.remove(); surface = null; } }, { capture: true, passive: true });
     root.addEventListener?.('resize', cancelAll);
     doc.addEventListener?.('visibilitychange', () => { if (doc.hidden) cancelAll(); });

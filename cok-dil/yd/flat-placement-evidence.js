@@ -1,4 +1,3 @@
-/* Placement-only flat-raster evidence; never authorizes masks, recolor or ink counts. */
 (function(root){'use strict';
 const B=typeof module!=='undefined'?require('./background.js'):root.BackgroundAnalysis;
 const clamp=v=>Math.max(0,Math.min(1,v));
@@ -25,8 +24,6 @@ function inspectPlacement(data,width,height,{backgroundAnalysis,flatGraphic}={})
  const mean=carrier.reduce((a,b)=>a+b)/3;if(mean>80&&mean<175)return rejected('Insufficient carrier polarity');
  const inverse=mean>=175,pixels=inverse?Uint8ClampedArray.from(data,(v,i)=>i%4===3?v:255-v):data;let result;
  try{result=analyzeCoverage(pixels,width,height);}catch(error){return rejected(error.message);}
- // A separate faint solid ink must not disappear from placement evidence just
- // because a brighter family sets the coverage endpoint. Decline instead.
  for(let y=1;y<height-1;y++)for(let x=1;x<width-1;x++){const a=result.alpha[y*width+x];if(a<.1||a>=.4)continue;let solid=true;for(let dy=-1;dy<=1&&solid;dy++)for(let dx=-1;dx<=1&&solid;dx++)if(Math.abs(result.alpha[(y+dy)*width+x+dx]-a)>.03)solid=false;if(solid)return rejected('Independent faint solid ink may be omitted');}
  const sets=[.4,.5,.6].map(t=>topology(result.alpha,width,height,t));
  if(!sets[1].length||sets.some(a=>a.length!==sets[1].length))return rejected('Unstable foreground component evidence');

@@ -1,7 +1,3 @@
-/* Reorder without an account: the quote summary gets an order code and a link. Opening the link shows the
- * same product, scent and last quantity; the customer changes the quantity and sends a WhatsApp message.
- * The link carries no image and no personal data. The design image is kept on this device only when the
- * customer already turned on draft saving. */
 (function (root) {
   'use strict';
   const PRODUCTS = ['BM12', 'BM11', 'BM13', 'BM15', 'BM545', 'BM21', 'OSHIBORI'];
@@ -98,7 +94,7 @@
     const qty = doc.createElement('input'); qty.id = 'reorderQty'; qty.type = 'number'; qty.min = '1'; qty.max = '1000000'; qty.step = '1'; qty.value = String(order.q); qty.inputMode = 'numeric';
     label.append(qty);
     const error = doc.createElement('p'); error.id = 'reorderError'; error.setAttribute('role', 'alert'); error.hidden = true;
-    const send = doc.createElement('button'); send.type = 'button'; send.className = 'primary'; send.textContent = 'WhatsApp ile tekrar sipariş ver';
+    const send = doc.createElement('button'); send.type = 'button'; send.className = 'primary waButton'; send.textContent = 'WhatsApp ile tekrar sipariş ver';
     const note = doc.createElement('small'); note.textContent = 'Ekibimiz teklif kodunu önceki tasarımınızla eşleştirir. Fiyat ve minimum adet güncel listeye göre teyit edilir.';
     send.addEventListener('click', () => {
       const n = Number(qty.value);

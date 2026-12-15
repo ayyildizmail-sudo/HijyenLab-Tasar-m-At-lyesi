@@ -1,4 +1,3 @@
-/* Quote-only geometry. Crops transparent canvas margins, never changes package artwork. */
 (function(root){'use strict';
 function alphaVisibleBounds(rgba,width,height){
  if(!Number.isSafeInteger(width)||!Number.isSafeInteger(height)||width<=0||height<=0||!rgba||rgba.length!==width*height*4)throw Error('Teklif görselinin piksel verisi geçerli değil.');

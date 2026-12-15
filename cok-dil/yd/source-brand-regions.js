@@ -1,5 +1,3 @@
-/* eslint-disable @typescript-eslint/no-require-imports -- Browser/CommonJS module: Node tests load it with require. */
-/* Independent source-region evidence. Regions are proposals, never semantic or print certification. */
 (function(root){'use strict';
 const node=typeof module!=='undefined',E=node?require('./ink-extraction.js'):root.LocalInkExtraction;
 const VERSION=1;
@@ -44,14 +42,12 @@ function assess({region,candidateBox,source,rendered,sourceIdentity,confirmed=fa
  if(!region||!source||source.width!==region.sourceWidth||source.height!==region.sourceHeight||!sourceIdentity||sourceIdentity!==region.sourceIdentity){result.reason='source-region-identity-or-coordinate-mismatch';return result;}
  if(!Array.isArray(candidateBox)||candidateBox.length!==4){result.reason='candidate-mapping-missing';return result;}
  result.coverage=coverage(region,candidateBox);
- // No source-to-render correspondence means retention stays unknown. Do not substitute a local crop self-test.
  if(rendered&&rendered.width===source.width&&rendered.height===source.height&&rendered.data?.length===source.data.length){
   const {data,width:w}=source,[x0,y0,x1,y1]=region.box,groups=[];const dark=new Uint8Array(w*source.height),color=new Uint8Array(dark.length);
   for(let y=y0;y<y1;y++)for(let x=x0;x<x1;x++){const i=y*w+x,j=i*4,r=data[j],g=data[j+1],b=data[j+2],hi=Math.max(r,g,b),lo=Math.min(r,g,b);if(data[j+3]<220)continue;dark[i]=lum(data,j)<100?1:0;color[i]=hi>80&&(hi-lo)/Math.max(1,hi)>.65?1:0;}
   for(const [role,mask]of [['dark-mark',dark],['chromatic-mark',color]])for(const p of E.components(mask,w,source.height)){if(p.pts.length<4)continue;const retained=p.pts.reduce((n,i)=>n+(rendered.data[i*4+3]>=128?1:0),0);groups.push({role,box:p.box,pixels:p.pts.length,retained,coverage:retained/p.pts.length});}
   result.retention={status:groups.length&&groups.every(g=>g.coverage>=.95)?'retained':'missing',passed:!!groups.length&&groups.every(g=>g.coverage>=.95),groups,basis:'independent-source-dark-and-chromatic-components-alpha-retention',limitations:['Alpha coverage does not verify letter identity, colors, thin pale marks or source legibility.']};
  }
- // Source content inside a frame can still be a menu or multiple logos. Human region confirmation does not certify extraction.
  result.contamination={status:'unknown',passed:false,regionReviewed:!!confirmed,basis:confirmed?'explicit-source-region-review-is-not-independent-contamination-proof':'no-independent-content-classification'};
  result.reason=!result.coverage.passed?'source-region-truncated':!result.retention.passed?'source-mark-retention-unverified':!result.contamination.passed?'source-region-needs-confirmation':'bounded-region-evidence-only';
  return result;

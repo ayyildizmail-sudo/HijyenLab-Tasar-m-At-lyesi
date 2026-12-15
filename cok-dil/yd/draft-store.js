@@ -1,4 +1,3 @@
-/* Opt-in local draft persistence only. No network, prices or approval tokens. Contact inputs require explicit opt-in. */
 (function(root){'use strict';
 const DB_NAME='hijyenlab-local-design-draft-v1',STORE='drafts',KEY='active',OWNER_KEY='active-owner';
 const TTL_MS=7*24*60*60*1000,MAX_FILE_BYTES=8*1024*1024,MAX_TOTAL_BYTES=16*1024*1024,MAX_METADATA_BYTES=65536;
@@ -14,11 +13,8 @@ function exact(value,keys){if(!value||typeof value!=='object'||Array.isArray(val
 function str(value,max){if(typeof value!=='string'||value.length>max)fail('INVALID','Taslak metni sınırı aşıldı.');return value;}
 function number(value,min,max){if(typeof value!=='number'||!Number.isFinite(value)||value<min||value>max)fail('INVALID','Taslak sayısal alanı geçersiz.');return value;}
 function bool(value){if(typeof value!=='boolean')fail('INVALID','Taslak seçimi geçersiz.');return value;}
-// CSS hex case has no visual meaning; canonicalize it before strict tariff comparisons.
 function hex(value,empty=false){if(empty&&value==='')return value;if(typeof value!=='string'||!/^#[0-9a-f]{6}$/i.test(value))fail('INVALID','Taslak rengi geçersiz.');return value.toLowerCase();}
 function topKeys(input){return input?.schemaVersion===6?TOP.concat('printMode','frontExtras','rearExtras','resume','textDesign','logoDesign'):input?.schemaVersion===5?TOP.concat('printMode','frontExtras','rearExtras','resume','textDesign'):input?.schemaVersion===4?TOP.concat('printMode','frontExtras','rearExtras','resume'):input?.schemaVersion===3?TOP.concat('printMode','frontExtras','rearExtras'):input?.schemaVersion===2?TOP.concat('printMode'):TOP;}
-// Legacy 'existing' is accepted only to read old drafts; returned metadata always uses new plates.
-// Validation does not mutate or delete the original stored record.
 function validateResume(input){
  exact(input,['lead','cliche','stage','quoteSource','declaration','fragranceConfirmed','quantityInput','cartonInput','rearTone']);
  exact(input.lead,['customer','contact','phone','province','district']);const lead={};
@@ -34,7 +30,6 @@ function validateV4(input){
  exact(input,topKeys(input));const resume=validateResume(input.resume);
  const quantity=input.design?.requestedQuantity;if(quantity!==null&&(!Number.isInteger(quantity)||quantity<0||quantity>1000000))fail('INVALID','Taslak adedi geçersiz.');
  const base={};for(const key of TOP)base[key]=input[key];base.printMode=input.printMode;
- // Input drafts may be incomplete (below minimum or not a full carton). Current catalog validates at resume, not at storage time.
  base.design={...input.design,requestedQuantity:null};base.schemaVersion=input.printMode==='unprinted'?2:3;
  if(input.printMode==='unprinted'){
   if(!Array.isArray(input.frontExtras)||input.frontExtras.length||!Array.isArray(input.rearExtras)||input.rearExtras.length||resume.quoteSource!=='uploaded-artwork')fail('INVALID','Baskısız taslak baskı içeriği taşıyamaz.');
@@ -52,8 +47,6 @@ function validateV5(input){
  const clean=validateV4(base);let textDesign=null;
  if(textSource!==(input.textDesign!==null))fail('INVALID','Taslak yazı kaynağı geçersiz.');
  if(input.textDesign!==null){
-  // A generated text source is represented by its descriptor, never by raster bytes.
-  // eslint-disable-next-line @typescript-eslint/no-require-imports
   const text=typeof module!=='undefined'&&module.exports?require('./text-design.js'):root.TextDesign;
   try{if(!text||typeof text.validate!=='function')throw Error('Text design unavailable');textDesign=text.validate(input.textDesign);}catch{fail('INVALID','Taslak yazı tasarımı geçersiz.');}
   if(clean.printMode!=='printed'||clean.resume.quoteSource!=='uploaded-artwork'||textDesign.productId!==clean.productId||clean.frontFile!==null||clean.frontName!==''||clean.design.text!=='')fail('INVALID','Yazı taslağı kaynak veya ürün seçimiyle uyuşmuyor.');
@@ -66,7 +59,6 @@ function validateV6(input){
  if(input.textDesign!==null||input.resume?.quoteSource!=='locally-created-logo-artwork'||input.logoDesign===null)fail('INVALID','Taslak logo kaynağı geçersiz.');
  const base={};for(const key of topKeys({schemaVersion:5}))base[key]=input[key];base.schemaVersion=5;base.resume={...input.resume,quoteSource:'uploaded-artwork'};
  const clean=validateV5(base);let logoDesign;
- // eslint-disable-next-line @typescript-eslint/no-require-imports
  const logo=typeof module!=='undefined'&&module.exports?require('./logo-design.js'):root.LogoDesign;
  try{if(!logo||typeof logo.validate!=='function')throw Error('Logo design unavailable');logoDesign=logo.validate(input.logoDesign);}catch{fail('INVALID','Taslak logo tasarımı geçersiz.');}
  if(clean.printMode!=='printed'||logoDesign.productId!==clean.productId||clean.frontFile!==null||clean.frontName!==''||clean.design.text!=='')fail('INVALID','Logo taslağı kaynak veya ürün seçimiyle uyuşmuyor.');
@@ -82,8 +74,6 @@ function validate(input){
  if(input.schemaVersion===3&&input.printMode!=='printed')fail('INVALID','Çok logolu taslak yalnız baskılı tasarımı destekler.');
  if(input.schemaVersion===2&&input.printMode==='unprinted'){
   exact(input.design,['requestedQuantity']);const quantity=input.design.requestedQuantity;
-  // Dual browser/CommonJS module; catalog remains the single source for carton sizes.
-  // eslint-disable-next-line @typescript-eslint/no-require-imports
   const catalog=typeof module!=='undefined'&&module.exports?require('./product-catalog.js'):root.ProductCatalog;const units=catalog.rules(input.productId).unitsPerBox;
   if(quantity!==null&&(!Number.isSafeInteger(quantity)||quantity<units||quantity>1000000||quantity%units!==0))fail('INVALID','Baskısız taslak adedi tam koli olmalıdır.');
   if(input.rear!==null||input.frontFile!==null||input.rearFile!==null||input.frontName!==''||input.rearName!=='')fail('INVALID','Baskısız taslak baskı görseli içeremez.');
@@ -132,7 +122,6 @@ function newWriterId(){try{if(typeof root.crypto?.randomUUID==='function')return
 function validOwner(value){return value&&typeof value==='object'&&typeof value.writer==='string'&&Number.isSafeInteger(value.revision)&&value.revision>0?value:null;}
 function createStore(options={}){
  let idb;try{idb=options.indexedDB===undefined?root.indexedDB:options.indexedDB;}catch{idb=null;}const now=options.now||Date.now;let connection=null;
- // Sekme kimliği ve bu sekmenin en son gördüğü taslak sürümü: başka sekmenin daha yeni taslağı sessizce ezilmez.
  const writerId=typeof options.writerId==='string'&&options.writerId?options.writerId:newWriterId();let lastSeenRevision=0;
  const canCoordinate=idb&&(typeof idb==='object'||typeof idb==='function');let coordination=canCoordinate?coordinators.get(idb):null;if(!coordination){coordination={epoch:0,queue:Promise.resolve()};if(canCoordinate)coordinators.set(idb,coordination);}
  function serial(work){const next=coordination.queue.then(work,work).catch(error=>{throw mapped(error);});coordination.queue=next.catch(()=>{});return next;}

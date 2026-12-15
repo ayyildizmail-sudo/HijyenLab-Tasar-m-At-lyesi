@@ -1,5 +1,3 @@
-/* eslint-disable @typescript-eslint/no-require-imports -- Browser/CommonJS module or Node regression harness. */
-/* White, blank catalogue products; prices always come from ProductCatalog. */
 (function(root){'use strict';
 function validQuantity(q,rules){return Number.isSafeInteger(q)&&q>=rules.unitsPerBox&&q<=rules.maxQuantity&&q%rules.unitsPerBox===0;}
 function maxError(rules){return Error('En fazla '+Math.floor(rules.maxQuantity/rules.unitsPerBox).toLocaleString('tr-TR')+' koli seçilebilir.');}

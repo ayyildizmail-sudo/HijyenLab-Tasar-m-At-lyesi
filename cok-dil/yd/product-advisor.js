@@ -1,7 +1,3 @@
-/* Optional advisor. Empty by default: no sector mapping is an approved recommendation.
- * Activate only with the owner's approved public category/product/reason configuration.
- * Never put customer examples, statistics, prices or private research in this configuration.
- */
 (function (root) {
   'use strict';
   const DEFAULT_CONFIG = Object.freeze({ categories: Object.freeze([]) });
@@ -60,7 +56,6 @@
     const host = doc?.querySelector('.productPicker');
     if (!host || !catalog || doc.getElementById('productAdvisorButton')) return false;
     const data = model(config, catalog.items.map(product => product.id));
-    // Do not expose an advisor whose every path is a dead end.
     if (!data.enabled || data.errors.length) return false;
     const select = adapters.selectProduct || (id => root.selectProduct(id));
     const button = doc.createElement('button');
@@ -111,7 +106,6 @@
         help.textContent = 'WhatsApp’tan sor';
         help.onclick = () => {
           close();
-          // Existing local editable draft opens, not WhatsApp itself. No category is sent.
           const trigger = doc.getElementById('contactWhatsApp');
           if (trigger) trigger.click();
         };
@@ -139,7 +133,6 @@
         choose.textContent = 'Bu ürünü seç'; choose.dataset.advisorProduct = product.id;
         choose.onclick = () => {
           if (!data.canSelect(categories.value, product.id)) return;
-          // Only this explicit action changes the product; reuse all existing safety gates.
           close(); select(product.id);
         };
         card.append(heading, reason, choose); result.append(card);

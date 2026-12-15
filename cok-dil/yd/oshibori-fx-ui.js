@@ -1,4 +1,3 @@
-/* Fetch only on explicit entry to pricing/retry; never on contact-field edits. */
 const oshiboriRatePanel=document.createElement('div');
 oshiboriRatePanel.id='oshiboriRatePanel';oshiboriRatePanel.className='fragrancePriceSummary oshiboriRateSummary';oshiboriRatePanel.hidden=true;
 const oshiboriRateText=document.createElement('p'),oshiboriRateRetry=document.createElement('button');

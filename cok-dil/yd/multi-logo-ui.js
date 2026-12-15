@@ -1,4 +1,3 @@
-/* Optional extra clean logos. Existing primary photo/source selection stays authoritative. */
 (function(root){'use strict';
 const model=MultiLogoModel.create(),panels={},cache={front:null,rear:null};
 const preparePrimary=prepareLogo;
@@ -34,7 +33,6 @@ async function add(side,file,options={}){
   let data;if(info.type==='svg')data=svgSafe(await file.text()).data;else data=await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=()=>reject(Error('Dosya okunamadı.'));r.readAsDataURL(file);});
   if(!model.current(token))return false;
   const image=await loadImage(data);if(!model.current(token))return false;
-  // Never fall back to photographic masking or bypass source-context guards.
   const prepared=await RearLogo.prepare(image,{background:state.bg});if(!model.current(token))return false;
   const identity=await sourceIdentity(file,bytes);if(!model.current(token))return false;
   const estimate=PrintInks.estimate(prepared.data,prepared.width,prepared.height,{acceptedArtwork:true});
@@ -71,7 +69,6 @@ const oldRefresh=refresh;refresh=function(){const result=oldRefresh();sync();ret
 const oldSyncRearFields=syncRearFields;syncRearFields=function(){const result=oldSyncRearFields();sync();return result;};
 const oldFingerprint=designFingerprint;designFingerprint=function(){const base=oldFingerprint();return has('front')?JSON.stringify([base,fingerprint('front')]):base;};
 const oldRearSnapshot=rearQuoteSnapshot;rearQuoteSnapshot=function(){const base=oldRearSnapshot();return base&&has('rear')?{...base,extraLogos:fingerprint('rear')}:base;};
-// Preserve the core preview-only approval contract; extra-logo failures still block.
 const oldIssue=designIssue;designIssue=function(...args){return oldIssue.apply(this,args)||(!isUnprinted()&&!!issue('front'));};
 const oldShowIssue=showDesignIssue;showDesignIssue=function(){if(issue('front')){status(issue('front'));panels.front.panel.scrollIntoView({block:'nearest'});return;}return oldShowIssue();};
 const oldRearValidation=rearValidationError;rearValidationError=function(){return oldRearValidation()||issue('rear');};
@@ -79,11 +76,9 @@ const oldRearReady=rearQuoteReady;rearQuoteReady=function(){return !issue('rear'
 const oldClearRear=clearRearContent;clearRearContent=function(){reset('rear');return oldClearRear();};
 const oldReset=resetDesign;resetDesign=function(){const saved={front:list('front'),rear:list('rear'),rearPrimary:rearContent.sponsorHash};reset('front');reset('rear');const result=oldReset();if(history.length)history[history.length-1].multiLogoHistory=saved;return result;};$('reset').onclick=resetDesign;
 for(const [id,side] of [['remove','front'],['removeRearSponsor','rear']]){const old=$(id).onclick;$(id).onclick=function(...args){const result=old.apply(this,args);changed(side);return result;};}
-// History retains immutable source references, not mutable live array aliases.
 function markMultiLogoHistory(){state.multiLogoHistory={front:list('front'),rear:list('rear'),rearPrimary:rearContent.sponsorHash};}
 const oldRemember=remember;remember=function(){markMultiLogoHistory();return oldRemember();};
 if(typeof snapshotState==='function'){const oldSnapshot=snapshotState;snapshotState=function(){markMultiLogoHistory();return oldSnapshot();};}
-// Geri al ve Yinele aynı sarmalayıcıyı kullanır; ek logoların o anki listesi sıfırlamadan önce alınır ki yinelenebilsin.
 function wrapHistoryButton(id,stack){const old=$(id).onclick;$(id).onclick=async function(event){const list=stack();if(!list.length)return;const target=list[list.length-1],saved=target.multiLogoHistory,current=typeof snapshotState==='function'?snapshotState():(markMultiLogoHistory(),{...state});reset('front');reset('rear');const result=await old.call(this,event,current);if(state===target&&saved){model.restore('front',saved.front);if(saved.rearPrimary===rearContent.sponsorHash)model.restore('rear',saved.rear);changed('front');}sync();return result;};}
 wrapHistoryButton('undo',()=>history);if($('redo'))wrapHistoryButton('redo',()=>future);
 sync();

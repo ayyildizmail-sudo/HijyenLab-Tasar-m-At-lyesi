@@ -24,7 +24,7 @@
       'Cam kapak, iki çıkarılabilir paslanmaz tel sepet'
     ]),
     delivery: 'Teslim: havlu siparişinizle birlikte, tamamı aynı sevkiyatta gönderilir.',
-    note: 'Görseldeki paketler temsilidir. TL tutarı siparişte teyit edilir.'
+    note: 'Görseldeki paketler temsilidir. Isıtıcı fiyatı ABD doları (USD) üzerindendir; TL karşılığı sipariş günü TCMB döviz satış kuruyla hesaplanır.'
   });
   const EXCLUDED_PRODUCTS = Object.freeze(['BM21']);
   const MAX_QUANTITY = 20;
@@ -32,10 +32,10 @@
   function setRequested(n) { const v = Number.isSafeInteger(n) ? Math.max(0, Math.min(MAX_QUANTITY, n)) : 0; const changed = v !== requested; requested = v; return changed; }
   function requestedQuantity(productId) { return applies(productId) ? requested : 0; }
   // Line added to the customer's WhatsApp message; empty when nothing was requested.
-  function requestLine(productId) { const n = requestedQuantity(productId); return n ? '\nEk ürün talebi: Islak havlu ısıtıcısı ' + OFFER.name + ' × ' + n + ' adet (havluyla birlikte 324 $ + KDV / adet, %10 indirimli; liste fiyatı 360 $ + KDV; kargo adet başına 350 TL + KDV; teklif toplamına dahil değil; havlularla aynı sevkiyatta)' : ''; }
+  function requestLine(productId) { const n = requestedQuantity(productId); return n ? '\nEk ürün talebi: Islak havlu ısıtıcısı ' + OFFER.name + ' × ' + n + ' adet (havluyla birlikte 324 $ + KDV / adet, %10 indirimli; liste fiyatı 360 $ + KDV; kargo adet başına 350 TL + KDV; teklif toplamına dahil değil; TL karşılığı sipariş günü TCMB döviz satış kuruyla; havlularla aynı sevkiyatta)' : ''; }
   function applies(productId) { return typeof productId === 'string' && productId.length > 0 && !EXCLUDED_PRODUCTS.includes(productId); }
 
-  const QUOTE_HEIGHT = 470;
+  const QUOTE_HEIGHT = 520;
   // Draws the offer box on the quote canvas; returns the height used.
   function drawQuote(c, image, x, y, width) {
     const h = QUOTE_HEIGHT - 40;
@@ -54,8 +54,15 @@
     c.fillStyle = '#334a66'; c.font = '21px Blinker, Arial, sans-serif';
     let ly = y + 172; for (const line of OFFER.specs) { c.fillText('• ' + line, tx, ly, tw); ly += 36; }
     c.fillStyle = '#334a66'; c.fillText('• ' + OFFER.delivery, tx, ly, tw); ly += 36;
-    c.fillStyle = '#647796'; c.font = '18px Blinker, Arial, sans-serif'; c.fillText(OFFER.note, tx, ly + 4, tw);
-    if (requested) { c.fillStyle = '#127a46'; c.font = 'bold 22px Blinker, Arial, sans-serif'; c.fillText('✓ Müşteri talebi: ' + requested + ' adet ısıtıcı (toplama dahil değil)', tx, ly + 40, tw); }
+    // Not (kur açıklaması dahil) sıkıştırılmadan satırlara bölünür.
+    c.fillStyle = '#647796'; c.font = '18px Blinker, Arial, sans-serif';
+    let line = '', ny = ly + 4;
+    for (const word of OFFER.note.split(' ')) {
+      const next = line ? line + ' ' + word : word;
+      if (line && c.measureText(next).width > tw) { c.fillText(line, tx, ny, tw); ny += 24; line = word; } else line = next;
+    }
+    if (line) c.fillText(line, tx, ny, tw);
+    if (requested) { c.fillStyle = '#127a46'; c.font = 'bold 22px Blinker, Arial, sans-serif'; c.fillText('✓ Müşteri talebi: ' + requested + ' adet ısıtıcı (toplama dahil değil)', tx, ny + 38, tw); }
     c.restore();
     return QUOTE_HEIGHT;
   }

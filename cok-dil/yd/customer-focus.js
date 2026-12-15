@@ -1,8 +1,6 @@
-/* Presentation only: keep existing handlers, values, approvals and commercial rules. */
 (function (root) {
   'use strict';
   function priceChange(before, after) {
-    // Yurt dışında (?lang≠tr) TL fiyat ve Türkiye minimumu gösterilmez.
     if (!before || !after || root.HLI18n?.abroad) return '';
     const parts = [];
     const reason = before.product !== after.product ? 'Ürün seçimi değişti.' : before.ground !== after.ground ? (after.ground === 'white' ? 'Beyaz zemin seçildi.' : 'Renkli / Pantone zemin seçildi.') : '';
@@ -28,7 +26,6 @@
       upload.addEventListener('keydown', event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); get('unifiedUpload')?.click(); } });
     }
     const note = doc.createElement('p'); note.id = 'commercialChange'; note.className = 'commercialChange'; note.setAttribute('role', 'status'); note.setAttribute('aria-live', 'polite'); note.setAttribute('aria-atomic', 'true');
-    // One persistent live region, never inserted repeatedly during input.
     get('journeyProgress')?.after(note);
     let noteBasis = null;
     function wrap(id, title, nodes) {
@@ -51,12 +48,9 @@
     }
     let previousRecovery = '';
     function sync() {
-      // Notices describe a specific commercial snapshot, not the last click forever.
-      // Async upload/accept/reset/restore may finish after the input event's timer.
       if (note.textContent && noteBasis !== JSON.stringify(commercialSnapshot())) {
         note.textContent = ''; noteBasis = null;
       }
-      // Open on newly restored/added content or a newly surfaced recovery state, not on every render.
       for (const [id, used] of [['bgPantoneOptions', !!get('bgPantone')?.value], ['textPantoneOptions', !!get('textPantone')?.value], ['rearAdvancedOptions', !!get('rearQrEnabled')?.checked || !!get('rearSponsorName')?.textContent || !get('rearSponsorReview')?.hidden || !get('rearSponsorWarning')?.hidden]]) {
         const details = get(id); if (!details) continue;
         if (used && details.dataset.used !== 'true') details.open = true;
@@ -76,8 +70,6 @@
       }
       previousRecovery = recovery;
       const stage = ['summary', 'pricing', 'fragrancePanel', 'whiteCarrierPanel', 'photoEditor', 'pdfPicker', 'rearPreview', 'design'].find(id => visible(get(id)));
-      // Contact typing must not prepare/compose artwork just to choose a pricing CTA.
-      // Actual navigation and quote generation retain their full readiness checks.
       const context = { stage, unprinted: root.HijyenLabPrintMode?.get() === 'unprinted', hasDesign: typeof state !== 'undefined' && !!(state.logo || state.photoLayout), blocked: stage === 'design' && typeof designIssue === 'function' && designIssue(), productRetry: visible(get('retryProductAsset')), productReview: visible(get('approveProductLayout')) && !get('approveProductLayout').disabled, inkReview: visible(get('approveInk')), sponsorReview: visible(get('acceptRearSponsor')), rearEmpty: visible(get('skipEmptyRear')) };
       const activeDialog = main.querySelector('dialog[open]');
       const chosen = activeDialog ? [...activeDialog.querySelectorAll('.primary')].find(el => visible(el) && !el.disabled) : get(primaryId(context));
@@ -93,14 +85,11 @@
       const rules = productRules(), white = effectiveBackground() === '#ffffff';
       return { mode: root.HijyenLabPrintMode?.get() || 'printed', product: rules.product, ground: white ? 'white' : 'colored', minimum: white ? rules.minimum.white : rules.minimum.colored, unit: white ? rules.whiteUnitKurus : rules.coloredUnitKurus };
     }
-    // Capture before the existing handler, compare afterwards. No initial-load announcements or network work.
     let changePending = false, changeTicket = 0;
     function userChange(event) {
       if (!event.isTrusted || changePending) return;
       const before = commercialSnapshot(), ticket = ++changeTicket;
       changePending = true;
-      // A macrotask runs after target handlers. Browser capture-listener microtasks
-      // may run before those handlers; coalesce input/change without losing the first basis.
       root.setTimeout(() => {
         if (ticket !== changeTicket) return;
         changePending = false;

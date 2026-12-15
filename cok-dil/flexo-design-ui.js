@@ -18,7 +18,8 @@ async function prepare(current,{allowReferenceRecovery=false,ingressMode='unknow
  // Full pages must never become a flat-ink logo merely by palette reduction.
  if(typeof SourceContext==='undefined'||SourceContext.inspectImage(img))return decline('source-context-excluded');
  const c=document.createElement('canvas');c.width=img.width;c.height=img.height;
- if(c.width*c.height>4000000)return decline('pixel-limit');
+ // Çok büyük fotoğrafın küçük çalışma kopyası (processing-lifecycle) özgün boyutuyla değerlendirilir: önceki davranış aynen kalır.
+ if(c.width*c.height>4000000||(root.HijyenLabWorkingPixels?.(typeof lastUploadedFile==='undefined'?null:lastUploadedFile)||0)>4000000)return decline('pixel-limit');
  const cx=c.getContext('2d',{willReadFrequently:true});cx.drawImage(img,0,0);const before=cx.getImageData(0,0,c.width,c.height);
  const estimate=PrintInks.estimate(before.data,c.width,c.height,{acceptedArtwork:true});
  // Source geometry/texture evidence, not the original ink estimator, decides

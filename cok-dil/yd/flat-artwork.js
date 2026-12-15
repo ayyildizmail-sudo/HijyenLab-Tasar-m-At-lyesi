@@ -1,4 +1,3 @@
-/* Recognize a flat artwork panel inside uniform exterior padding. Not a photo/brand classifier. */
 (function(root){'use strict';
 const B=typeof module!=='undefined'?require('./background.js'):root.BackgroundAnalysis;
 function detect(data,w,h){
@@ -12,14 +11,12 @@ function detect(data,w,h){
  while(left<w&&col(left))left++;while(right>left&&col(right-1))right--;
  const horizontal=top>=h*.025&&h-bottom>=h*.025,vertical=left>=w*.025&&w-right>=w*.025;
  if(!(horizontal||vertical)||bottom-top<h*.2||right-left<w*.2)return null;
- // Never discard a nonuniform transition strip: it may contain a thin logo stroke.
  const uniformRow=y=>{const c=rgb(y*w+left);for(let x=left;x<right;x++)if(dist(rgb(y*w+x),c)>24)return false;return true;};
  const uniformCol=x=>{const c=rgb(top*w+x);for(let y=top;y<bottom;y++)if(dist(rgb(y*w+x),c)>24)return false;return true;};
  if(top&&(!uniformRow(top)||!uniformRow(top+1)))return null;
  if(bottom<h&&(!uniformRow(bottom-1)||!uniformRow(bottom-2)))return null;
  if(left&&(!uniformCol(left)||!uniformCol(left+1)))return null;
  if(right<w&&(!uniformCol(right-1)||!uniformCol(right-2)))return null;
- // Two flat transition pixels are excluded only at detected padding boundaries.
  if(top)top+=2;if(bottom<h)bottom-=2;if(left)left+=2;if(right<w)right-=2;
  const cw=right-left,ch=bottom-top;if(cw<20||ch<20)return null;
  const ratio=Math.min(1,320/Math.max(cw,ch)),sw=Math.max(2,Math.round(cw*ratio)),sh=Math.max(2,Math.round(ch*ratio)),sample=new Uint8ClampedArray(sw*sh*4);

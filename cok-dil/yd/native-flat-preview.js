@@ -1,4 +1,3 @@
-/* Conservative display-only cleanup. Never a palette reducer or source editor. */
 (function(root){'use strict';
 const hex=c=>'#'+c.map(v=>v.toString(16).padStart(2,'0')).join('');
 function clean(data,width,height,palette){
@@ -13,12 +12,10 @@ function clean(data,width,height,palette){
   if(owner<0)continue;let stable=true,uniform=true;
   for(let dy=-1;dy<=1&&stable;dy++)for(let dx=-1;dx<=1&&stable;dx++){const q=(y+dy)*width+x+dx,j=q*4;if(data[j+3]!==255||(data[j]-data[i])**2+(data[j+1]-data[i+1])**2+(data[j+2]-data[i+2])**2>144)stable=false;if(!same(p,q))uniform=false;}
   if(!stable)continue;owners[p]=owner;const color=[data[i],data[i+1],data[i+2]],key=color.join(','),existing=frequencies[owner].get(key);if(existing)existing.count++;else frequencies[owner].set(key,{color,count:1,witness:p});
-  // Preserve exact flat details, including small intentionally different patches.
   if(uniform)for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++)protectedPixels[(y+dy)*width+x+dx]=1;
  }
  const modes=frequencies.map(f=>[...f.values()].sort((a,b)=>b.count-a.count||a.witness-b.witness)[0]);
  if(modes.some(m=>!m||m.count<4)||new Set(modes.map(m=>m.color.join(','))).size!==anchors.length)return decline('all-original-ink-families-not-independently-supported');
- // Preserve coherent thin lines/diagonals instead of mistaking them for JPEG noise.
  for(let p=0;p<pixels;p++){if(owners[p]<0)continue;const x=p%width,y=Math.floor(p/width);for(const [dx,dy]of[[1,0],[0,1],[1,1],[-1,1]]){let line=true;for(let n=1;n<4;n++){const xx=x+dx*n,yy=y+dy*n;if(xx<0||xx>=width||yy>=height||!same(p,yy*width+xx)){line=false;break;}}if(line)for(let n=0;n<4;n++)protectedPixels[(y+dy*n)*width+x+dx*n]=1;}}
  const output=new Uint8ClampedArray(data);let changedPixels=0;
  for(let p=0;p<pixels;p++){if(owners[p]<0||protectedPixels[p])continue;const color=modes[owners[p]].color,i=p*4;if(color.some((v,k)=>Math.abs(v-data[i+k])>3)||color.every((v,k)=>v===data[i+k]))continue;for(let k=0;k<3;k++)output[i+k]=color[k];changedPixels++;}

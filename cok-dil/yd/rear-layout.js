@@ -1,4 +1,3 @@
-/* Rear preview layout only. These source-pixel safe strips are not certified physical print dimensions. */
 (function(root){'use strict';
 const SOURCE=Object.freeze({width:1857,height:847});
 const SAFE=Object.freeze({upper:Object.freeze({x:260,y:165,width:1340,height:200}),lower:Object.freeze({x:260,y:615,width:1340,height:105}),seam:Object.freeze({x:0,y:392,width:1857,height:198})});

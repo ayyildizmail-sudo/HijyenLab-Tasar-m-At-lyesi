@@ -1,10 +1,7 @@
-/* Bounded white-carrier proposals. Physical-domain checks are independent of the output ink mask; no semantic brand recognition. */
 (function(root){'use strict';
 const E=typeof module!=='undefined'?require('./ink-extraction.js'):root.LocalInkExtraction;
 const Orientation=typeof module!=='undefined'?require('./mark-orientation.js'):root.MarkOrientation;
 function fill(mask,w,h){const outside=new Uint8Array(w*h),q=[];function add(i){if(i>=0&&i<w*h&&!mask[i]&&!outside[i]){outside[i]=1;q.push(i);}}for(let x=0;x<w;x++){add(x);add((h-1)*w+x);}for(let y=0;y<h;y++){add(y*w);add(y*w+w-1);}for(let k=0;k<q.length;k++){const i=q[k],x=i%w;add(i-w);add(i+w);if(x)add(i-1);if(x<w-1)add(i+1);}return Uint8Array.from(outside,v=>1-v);}
-// Compare a proposed carrier with compatible source markings, not just its own ROI.
-// A lighting stripe must not turn one glyph from a longer word into a whole logo.
 function sourceGroupCompleteness(data,w,h,inner,comps,domain){
  const chroma=i=>Math.max(data[i*4],data[i*4+1],data[i*4+2])-Math.min(data[i*4],data[i*4+1],data[i*4+2]);
  const vector=i=>{const j=i*4,lo=Math.min(data[j],data[j+1],data[j+2]),c=chroma(i);return [0,1,2].map(k=>(data[j+k]-lo)/c);};
@@ -25,7 +22,6 @@ function propose(data,w,h,sourceWidth=w,sourceHeight=h){
   const color=Uint8Array.from(inner,(v,i)=>{const j=i*4,hi=Math.max(data[j],data[j+1],data[j+2]),lo=Math.min(data[j],data[j+1],data[j+2]);const l=(data[j]+data[j+1]+data[j+2])/3;return v&&((hi-lo>40&&l<210)||l<95)?1:0;});
   const comps=E.components(color,w,h).filter(p=>p.pts.length>=Math.max(3,w*h*.000015));if(!comps.length)continue;
   const broad=Float32Array.from({length:w*h},(_,i)=>{const j=i*4,lo=Math.min(data[j],data[j+1],data[j+2]),hi=Math.max(data[j],data[j+1],data[j+2]);return lo>100&&hi-lo<50?1:0;});const domains=E.components(E.filter(E.filter(broad,w,h,r,false),w,h,r),w,h).filter(p=>p.pts.length>w*h*.03&&p.pts.length<w*h*.8&&p.box[0]>1&&p.box[1]>1&&p.box[2]<w-1&&p.box[3]<h-1);let domain=null;for(const dp of domains){let m=new Uint8Array(w*h);for(const i of dp.pts)m[i]=1;m=fill(m,w,h);const hit=part.pts.reduce((n,i)=>n+m[i],0)/part.pts.length;if(hit>.95){if(domain){domain=null;break;}domain=m;}}const completeness=sourceGroupCompleteness(data,w,h,inner,comps,domain);if(completeness.complete===false){const error=Error('Source marking groups extend beyond the proposed carrier; partial logo rejected');error.code='INCOMPLETE_SOURCE_GROUPS';error.evidence=completeness;throw error;}
-  // Preserve every qualified component; never select a dominant hue or largest logo only.
   const total=comps.reduce((n,p)=>n+p.pts.length,0);if(total<30||total/part.pts.length>.35)continue;
   const x0=Math.min(...comps.map(p=>p.box[0])),y0=Math.min(...comps.map(p=>p.box[1])),x1=Math.max(...comps.map(p=>p.box[2])),y1=Math.max(...comps.map(p=>p.box[3])),pad=Math.max(4,Math.round(Math.max(x1-x0,y1-y0)*.08));
   const box=[Math.max(0,Math.floor((x0-pad)*sourceWidth/w)),Math.max(0,Math.floor((y0-pad)*sourceHeight/h)),Math.min(sourceWidth,Math.ceil((x1+pad)*sourceWidth/w)),Math.min(sourceHeight,Math.ceil((y1+pad)*sourceHeight/h))];
@@ -41,7 +37,6 @@ function extract(data,w,h,candidate){const b=candidate.box,cw=b[2]-b[0],ch=b[3]-
 function extractCrop(raw,cw,ch,candidate){
  const b=candidate.box,supInfo=candidate.carrierSupport,w=supInfo.sourceWidth,h=supInfo.sourceHeight;
  if(![cw,ch,w,h,...b].every(Number.isSafeInteger)||cw<=0||ch<=0||w<=0||h<=0||b[0]<0||b[1]<0||b[2]>w||b[3]>h||cw!==b[2]-b[0]||ch!==b[3]-b[1]||raw.length!==cw*ch*4)throw Error('ROI dimensions or source box mismatch');
- // Source-resolution hysteresis: retain chromatic connected strokes, independent of their darkness.
  const sup=candidate.carrierSupport,support=new Uint8Array(sup.width*sup.height);for(const [y,x0,x1] of sup.runs)for(let x=x0;x<x1;x++)support[y*sup.width+x]=1;const inCarrier=i=>support[Math.min(sup.height-1,Math.floor((b[1]+Math.floor(i/cw))*sup.height/h))*sup.width+Math.min(sup.width-1,Math.floor((b[0]+i%cw)*sup.width/w))];
  const auditSupport=new Uint8Array(sup.width*sup.height);for(const [y,x0,x1] of (sup.unErodedRuns||sup.runs))for(let x=x0;x<x1;x++)auditSupport[y*sup.width+x]=1;const inAudit=i=>auditSupport[Math.min(sup.height-1,Math.floor((b[1]+Math.floor(i/cw))*sup.height/h))*sup.width+Math.min(sup.width-1,Math.floor((b[0]+i%cw)*sup.width/w))];const n=cw*ch,chroma=Float32Array.from({length:n},(_,i)=>Math.max(raw[i*4],raw[i*4+1],raw[i*4+2])-Math.min(raw[i*4],raw[i*4+1],raw[i*4+2])),lum=Float32Array.from({length:n},(_,i)=>(raw[i*4]+raw[i*4+1]+raw[i*4+2])/3),weak=Uint8Array.from(chroma,(c,i)=>inCarrier(i)&&(c>18||lum[i]<130)?1:0),keep=new Uint8Array(n);
  for(const p of E.components(weak,cw,ch))if(p.pts.filter(i=>chroma[i]>40||lum[i]<95).length>=3)for(const i of p.pts)keep[i]=1;
@@ -63,15 +58,11 @@ function orientHeaderSubtitle(result){
  const rows=groups.filter(g=>g.parts.length>=4&&Math.max(...g.parts.map(p=>p.box[2]))-Math.min(...g.parts.map(p=>p.box[0]))>(x1-x0)*.4&&Math.abs(g.cy-my)<mh*2.5);
  if(rows.length!==1)return result;const row=rows[0],rowHeights=row.parts.map(p=>p.box[3]-p.box[1]).sort((a,b)=>a-b),rowSpan=Math.max(...row.parts.map(p=>p.box[2]))-Math.min(...row.parts.map(p=>p.box[0]));if(rowHeights[Math.floor(rowHeights.length/2)]>=mh*.95||rowSpan>=(x1-x0)*.9)return result;const flip=row.cy<my-mh*.65;
  if(!(flip||row.cy>my+mh*.65))return result;
-  // Refine only after independent two-row layout evidence. Regions include
- // disconnected marks; seeds are source colors, never output-shape guesses.
  const strong=Uint8Array.from({length:n},(_,i)=>{const j=i*4;return data[j+3]>150&&(Math.max(data[j],data[j+1],data[j+2])-Math.min(data[j],data[j+1],data[j+2])>40||Math.max(data[j],data[j+1],data[j+2])<130)?1:0;});
  const associations=E.components(strong,w,h).filter(p=>{const xx=(p.box[0]+p.box[2])/2,yy=(p.box[1]+p.box[3])/2-slope*(xx-mx);return p.pts.length>=2&&p.box[0]>=x0-mh*.35&&p.box[2]<=x1+mh*.35&&(Math.abs(yy-my)<mh*.85||Math.abs(yy-row.cy)<mh*.6);});
  const regions=new Uint8Array(n),pad=Math.max(3,Math.ceil(mh*.12));for(const p of associations)for(let y=Math.max(0,p.box[1]-pad);y<Math.min(h,p.box[3]+pad);y++)for(let x=Math.max(0,p.box[0]-pad);x<Math.min(w,p.box[2]+pad);x++)regions[y*w+x]=1;
  const seeds=Uint8Array.from(strong,(v,i)=>v&&regions[i]?1:0),near=E.filter(seeds,w,h,2),cleaned=new Uint8ClampedArray(data.length);let seedCount=0,retainedSeeds=0;
  for(let i=0;i<n;i++){const j=i*4,hi=Math.max(data[j],data[j+1],data[j+2]),lo=Math.min(data[j],data[j+1],data[j+2]);if(seeds[i])seedCount++;if(regions[i]&&near[i]&&data[j+3]&&(seeds[i]||hi-lo>25||hi<175)){cleaned.set(data.subarray(j,j+4),j);if(seeds[i])retainedSeeds++;}}
- // Every chromatic source group already qualified by the physical-domain
- // audit must remain; row cleanup is not permission to drop a colored symbol.
  const chromaticGroups=E.components(Uint8Array.from({length:n},(_,i)=>data[i*4+3]>150&&Math.max(data[i*4],data[i*4+1],data[i*4+2])-Math.min(data[i*4],data[i*4+1],data[i*4+2])>40?1:0),w,h).filter(p=>p.pts.length>=3);
  const groupRetention=chromaticGroups.map(p=>({box:p.box,pixels:p.pts.length,retained:p.pts.filter(i=>cleaned[i*4+3]>=80).length})),neutralRetention=row.parts.map(p=>({box:p.box,pixels:p.pts.length,retained:p.pts.filter(i=>cleaned[i*4+3]>=80).length}));if(groupRetention.some(p=>p.retained/p.pixels<.9)||neutralRetention.some(p=>p.retained/p.pixels<.9))return result;
  result={...result,data:cleaned,metadata:{...result.metadata,rowRefinement:{basis:'independent-header-subtitle-component-regions',coordinateFrame:'deskewed-preview-before-optional-half-turn',regions:associations.map(p=>p.box),seedCount,retainedSeeds,componentRetention:groupRetention,neutralRetention,passed:true,sourceRGBUnchanged:true,edgeGrowthPixels:2},transformOrder:[...(result.metadata?.transformOrder||[]),'source-RGB glyph-region matte with bounded edge growth and post-cleanup component audit']}};

@@ -1,4 +1,3 @@
-/* Local-only URL QR encoding. No API request, tracking redirect, or decorative QR pattern. */
 (function(root){'use strict';
 const MAX_URL_LENGTH=512,QUIET_ZONE=4;
 function normalizeUrl(value){

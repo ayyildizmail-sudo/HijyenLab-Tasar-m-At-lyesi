@@ -1,4 +1,3 @@
-/* Picker-only policy UI. Artwork, original logo colors and plate counts are never edited here. */
 (function(){
  'use strict';
  const byId=id=>document.getElementById(id),hex=value=>typeof value==='string'&&/^#[0-9a-f]{6}$/i.test(value)?value.toLowerCase():null;
@@ -37,7 +36,6 @@
   const f=palette('front'),r=palette('rear');
   renderPanel(front,'front',f,state.textColor,!!state.text?.trim());
   if(byId('textColors'))byId('textColors').hidden=f.capped;
-  // CustomerFocus may wrap Pantone controls after this module initializes.
   if(byId('textPantoneOptions'))byId('textPantoneOptions').hidden=f.capped;
   for(const button of byId('textColors')?.querySelectorAll('[data-color]')||[]){const prohibited=!textColorAllowed(button.dataset.color,'front');button.disabled=prohibited;button.hidden=prohibited;}
   for(const id of ['textCustom','textPantone']){const input=byId(id);if(input){input.disabled=f.capped;const label=input.closest('label');if(label)label.hidden=f.capped;}}
@@ -49,8 +47,6 @@
    select.value=current;select.setAttribute('aria-describedby','rearPrintPolicyNote');renderPanel(rear,'rear',r,current,['instagram','website','phone','address','extra'].some(k=>rearContent[k]?.trim()));
   }
  }
- // Only a new, untouched front text gets a palette default. Restored or explicit
- // fourth inks remain intact, visibly invalid, until the customer chooses a repair.
  byId('text')?.addEventListener('input',()=>{if(state.text?.trim()||explicitFront)return;const p=palette('front');if(p.status!=='estimated')return;const choice=CombinedInks.selectTextInk(p.colors,state.bg);if(choice.ok)state.textColor=choice.color;},true);
  byId('textColors')?.addEventListener('click',event=>{if(event.target.closest('[data-color]'))explicitFront=true;},true);
  for(const id of ['textCustom','textPantone'])byId(id)?.addEventListener('input',()=>{explicitFront=true;},true);

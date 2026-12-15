@@ -1,6 +1,3 @@
-/* Permanent production capability policy. RGB preview samples are not press separations.
- * This module grants no quote, order, producer confirmation or design approval.
- */
 (function(root){'use strict';
 const RULESET='white-opp-three-spot-flat-v1',MAX_SPOT_INKS=3;
 const COLOR=/^#[0-9a-f]{6}$/i,validColor=c=>typeof c==='string'&&COLOR.test(c),white=c=>validColor(c)&&c.toLowerCase()==='#ffffff';
@@ -29,7 +26,6 @@ function evaluate(input={}){
  else if(content==='tram-tint'){
   const p=input.tramProfile,tints=artwork.tints;
   if(!validTramProfile(p,artwork)||!Array.isArray(tints)||!tints.length||!tints.every(t=>t.spotInkId===p.spotInkId&&Number.isFinite(t.coverage)&&t.coverage>=p.approvedTintRange[0]&&t.coverage<=p.approvedTintRange[1])||!physical.inkIds?.includes(p.spotInkId))reasons.push('job-specific-producer-tram-profile-required');
-  // A confirmed limited tram profile is not a general gradient capability.
   reasons.push('partial-tram-requires-production-review');
  }else if(content!=='flat-colors')reasons.push('artwork-print-content-unresolved');
  if(input.sourceRole==='packaging-photo'||input.sourceRole==='mockup')reasons.push('lighting-rgb-is-not-ink-evidence');

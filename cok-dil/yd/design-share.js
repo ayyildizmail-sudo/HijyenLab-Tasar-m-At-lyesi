@@ -1,14 +1,7 @@
-/* Tasarımı indirme ve ekiple paylaşma (10 Aralık 2026 kararı).
-   - PNG ve PDF yalnız bu cihazda hazırlanır; hiçbir yere yüklenmez, sunucuda saklanmaz.
-   - "Ekibime gönder": destekleyen cihazda görselin kendisi sistem paylaş menüsüyle gönderilir.
-     Desteklemeyen cihazda görsel indirilir ve WhatsApp / e-posta hazır bir mesajla açılır.
-   - Atölye bağlantısı tasarımı içermez; yalnız seçili ürünle atölyeyi açar.
-   - Ana siteye ölçüm için hl_atolye_paylas {hl_yontem, hl_icerik} gider (görsel gitmez). */
 (function (root) {
   'use strict';
   const PDF_FOOTER = 'HijyenLab · Görsel önizleme — baskıya hazır değildir';
   const enc = s => new TextEncoder().encode(s);
-  // Tek sayfalık, A4 yatay PDF: sayfaya ortalanmış tek JPEG görsel (DCTDecode). Yazı tipi gömülmez; metin görselin içindedir.
   function buildPdf(jpeg, width, height) {
     const pageW = 842, pageH = 595, margin = 28, scale = Math.min((pageW - 2 * margin) / width, (pageH - 2 * margin) / height);
     const w = +(width * scale).toFixed(2), h = +(height * scale).toFixed(2), x = +((pageW - w) / 2).toFixed(2), y = +((pageH - h) / 2).toFixed(2);
@@ -39,7 +32,6 @@
   }
   function whatsappUrl(text) { return 'https://wa.me/?text=' + encodeURIComponent(text); }
   function mailtoUrl(subject, body) { return 'mailto:?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body); }
-  // Ana sitedeki atölye bölümüne, seçili ürünle gider. Tasarımın kendisi bağlantıda yoktur.
   function atelierLink(lang, product, siteTarget) {
     const base = typeof siteTarget === 'function' ? siteTarget(lang) : 'https://www.hijyenlab.com/';
     const id = /^[A-Z0-9]{2,12}$/.test(String(product || '')) ? product : 'BM12';
@@ -60,7 +52,6 @@
     finally { link.remove(); setTimeout(() => URL.revokeObjectURL(url), 60000); }
   }
   function loadImage(src) { return new Promise((resolve, reject) => { const img = new Image(); img.onload = () => resolve(img); img.onerror = () => reject(Error('Görsel hazırlanamadı.')); img.src = src; }); }
-  // Tasarım görseli + altta dile göre "baskıya hazır değildir" notu (JPEG).
   async function designJpeg() {
     const png = root.imageData(), img = await loadImage(png), band = 96, c = doc.createElement('canvas');
     c.width = img.naturalWidth; c.height = img.naturalHeight + band;
@@ -89,7 +80,6 @@
     try { const j = await designJpeg(); saveBytes(buildPdf(dataUrlBytes(j.dataURL).bytes, j.width, j.height), 'application/pdf', 'HijyenLab-tasarim-onizleme.pdf'); track('pdf', 'tasarim'); say(t('PDF indirme başlatıldı. Baskıya hazır dosya değildir.')); }
     catch (e) { say(e && e.message ? e.message : t('İndirme başlatılamadı. Tarayıcınızın indirme iznini kontrol edip yeniden deneyin.')); }
   }
-  // İçerik: tasarım (dosya oluşturulur) ya da teklif (ekrandaki teklif JPG'si).
   async function sharedFile(content) {
     if (content === 'teklif') {
       const src = doc.getElementById('quoteImage') && doc.getElementById('quoteImage').getAttribute('src');

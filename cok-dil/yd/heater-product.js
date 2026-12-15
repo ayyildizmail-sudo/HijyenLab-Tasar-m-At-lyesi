@@ -1,10 +1,3 @@
-/* Isıtıcı dolap BM41 (RTD-23A) ayrı ürün olarak (11 Aralık 2026 kararı).
-   - Logo yüklemeden açılır: ürün listesinden, ?urun=BM41 bağlantısından ya da ana site komutundan açılır.
-   - Türkiye: 360 $ + KDV / adet; havluyla birlikte %10 indirimli 324 $ + KDV (11 Aralık 2026 site sahibi kararı).
-     Kargo adet başına 350 TL + KDV (indirimsiz). Fiyatlar heater-offer.js ile aynıdır.
-     Teklif WhatsApp mesajı ve bu cihazda hazırlanan JPG görsel olarak alınır.
-   - Yurt dışı: fiyat gösterilmez (yalnız fiyatsız %10 indirim cümlesi); talep e-posta ya da WhatsApp ile iletilir.
-   - Sunucuya hiçbir şey gönderilmez, hiçbir şey saklanmaz. Adet 1–20. */
 (function (root) {
   'use strict';
   const ID = 'BM41';
@@ -26,7 +19,6 @@
   const group = n => n.toLocaleString('tr-TR');
   function totals(quantity) { const n = clampQuantity(quantity); return { quantity: n, usd: n * UNIT_USD, freightTl: n * FREIGHT_TL }; }
   const clean = v => typeof v === 'string' ? v.replace(/[\r\n\t]+/g, ' ').trim().slice(0, 120) : '';
-  // Türkiye WhatsApp mesajı (Türkçe; müşteri kendisi gönderir).
   function turkishMessage(quantity, contact) {
     const t = totals(quantity), c = contact || {};
     const lines = ['Merhaba, ıslak havlu ısıtıcısı için teklif almak istiyorum.', 'Ürün: ' + NAME, 'Adet: ' + t.quantity,
@@ -34,7 +26,6 @@
     for (const [label, value] of [['İşletme', c.company], ['İlgili kişi', c.name], ['Telefon', c.phone]]) { const v = clean(value); if (v) lines.push(label + ': ' + v); }
     return lines.join('\n');
   }
-  // Yurt dışı talep mesajı (fiyatsız). Satırlar seçili dile çevrilir (HLI18n.message).
   function foreignMessage(quantity, contact) {
     const n = clampQuantity(quantity), c = contact || {};
     const lines = ['Merhaba, ıslak havlu ısıtıcısı için teklif almak istiyorum.', 'Ürün: ' + NAME, 'Adet: ' + n];
@@ -63,7 +54,6 @@
   section.setAttribute('aria-labelledby', 'heaterProductTitle');
   const back = el('button', { type: 'button', class: 'back heaterBack', id: 'heaterProductBack' }, '← Islak havlu ve mendil ürünleri');
   const product = el('article', { class: 'heaterProductCard' },
-    // %10 indirim etiketi fotoğrafın köşesinde ve fiyatın yanında (11 Aralık 2026 kullanıcı isteği).
     el('div', { class: 'heaterPhoto' }, el('img', { src: 'assets/isitici-rtd23a.jpg', alt: 'Islak havlu ısıtıcısı BM41 (RTD-23A), içinde ambalajlı ıslak havlular', width: 900, height: 602 }), el('span', { class: 'heaterBadge' }, '%10 İNDİRİM')),
     el('h1', { id: 'heaterProductTitle' }, NAME),
     foreign ? null : el('p', { class: 'heaterUnit' }, '— $ + KDV / adet'),
@@ -82,7 +72,7 @@
       el('div', { class: 'priceRow' }, unitLabel, usdOut),
       el('div', { class: 'priceRow' }, freightLabel, freightOut),
       el('div', { class: 'priceRow total' }, el('span', {}, 'Toplam'), totalOut),
-      el('p', { class: 'hint' }, 'Havluyla birlikte alırsanız ısıtıcı adet başına — $ + KDV (%10 indirim). TL tutarı siparişte teyit edilir. Bu ön teklif 15 gün geçerlidir.')));
+      el('p', { class: 'hint' }, 'Havluyla birlikte alırsanız ısıtıcı adet başına — $ + KDV (%10 indirim). Isıtıcı fiyatı ABD doları (USD) üzerindendir; TL karşılığı sipariş günü TCMB döviz satış kuruyla hesaplanır. Bu ön teklif 15 gün geçerlidir.')));
     const [company, companyInput] = field('heaterProductCompany', 'İşletme adı', 'text', 'organization');
     const [name, nameInput] = field('heaterProductName', 'İlgili kişi', 'text', 'name');
     const [phone, phoneInput] = field('heaterProductPhone', 'Telefon', 'tel', 'tel');
@@ -148,7 +138,7 @@
     row('Kargo · ' + t.quantity + ' × — TL', group(t.freightTl) + ' TL + KDV');
     row('Toplam', group(t.usd) + ' $ + ' + group(t.freightTl) + ' TL + KDV', true);
     g.fillStyle = '#127a46'; g.font = font('bold', 24); g.fillText('Havluyla birlikte alırsanız ısıtıcı adet başına — $ + KDV (%10 indirim).', 70, y); y += 40;
-    g.fillStyle = '#5f6b76'; g.font = font('', 22); g.fillText('TL tutarı siparişte teyit edilir. Sipariş ve ödeme bu ekranda alınmaz.', 70, y); y += 50;
+    g.fillStyle = '#5f6b76'; g.font = font('', 22); g.fillText('Isıtıcı fiyatı ABD doları (USD) üzerindendir; TL karşılığı sipariş günü TCMB döviz satış kuruyla hesaplanır.', 70, y, 1260); y += 34; g.fillText('Sipariş ve ödeme bu ekranda alınmaz.', 70, y, 1260); y += 50;
     const who = [['İşletme', c.company], ['İlgili kişi', c.name], ['Telefon', c.phone]].filter(([, v]) => clean(v)).map(([k, v]) => k + ': ' + clean(v));
     g.fillStyle = '#0b2286'; g.font = font('', 24); for (const line of who) { g.fillText(line, 70, y); y += 36; }
     g.fillStyle = '#5f6b76'; g.font = font('', 22); g.fillText('HijyenLab · ' + EMAIL + ' · ' + (root.HijyenLabContactHelp?.CONTACT.display || ''), 70, 1200);
@@ -177,7 +167,6 @@
   }
   back.onclick = () => { close(); root.scrollTo?.(0, 0); };
 
-  // Ürün listesine ekle; başka ürün seçilince (liste, ana site komutu, öneri) ısıtıcı ekranı kapanır.
   if (select && !select.querySelector('option[value="' + ID + '"]')) { select.append(el('option', { value: ID }, 'Islak havlu ısıtıcısı BM41')); }
   if (select) { const original = select.onchange; select.onchange = e => { if (select.value === ID) { open(); return; } close(); return original?.call(select, e); }; }
   if (typeof root.selectProduct === 'function') { const original = root.selectProduct; root.selectProduct = function (id) { if (id === ID) return open(); close(); return original.apply(this, arguments); }; }

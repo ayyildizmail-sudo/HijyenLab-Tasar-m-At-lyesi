@@ -1,13 +1,7 @@
-/* Optional towel warmer offer shown under every quote except the 7 × 12 wet wipe (BM21).
- * It is never part of the quote total. Facts come from the approved sales-assistant price list
- * (ek_urunler.ISITICI_RTD23A) and its product notes; no warranty, UV or sterilisation claims.
- * 11 Aralık 2026 site sahibi kararı: liste 360 $ + KDV; aynı teklifte havluyla %10 indirim → 324 $ + KDV.
- * İndirim yalnız ısıtıcıya; kargo adet başına 350 TL + KDV değişmez. Bu kutu her zaman havlu teklifinin altındadır. */
 (function (root) {
   'use strict';
   const OFFER = Object.freeze({
     model: 'RTD-23A',
-    // Ad biçimi (site sahibi kararı 11 Aralık 2026): ana kod BM41, model kodu parantez içinde.
     name: 'BM41 (RTD-23A)',
     title: 'İsteğe bağlı: Islak havlu ısıtıcısı BM41 (RTD-23A)',
     image: 'assets/isitici-rtd23a.jpg',
@@ -24,19 +18,17 @@
       'Cam kapak, iki çıkarılabilir paslanmaz tel sepet'
     ]),
     delivery: 'Teslim: havlu siparişinizle birlikte, tamamı aynı sevkiyatta gönderilir.',
-    note: 'Görseldeki paketler temsilidir. TL tutarı siparişte teyit edilir.'
+    note: 'Görseldeki paketler temsilidir. Isıtıcı fiyatı ABD doları (USD) üzerindendir; TL karşılığı sipariş günü TCMB döviz satış kuruyla hesaplanır.'
   });
   const EXCLUDED_PRODUCTS = Object.freeze(['BM21']);
   const MAX_QUANTITY = 20;
   let requested = 0;
   function setRequested(n) { const v = Number.isSafeInteger(n) ? Math.max(0, Math.min(MAX_QUANTITY, n)) : 0; const changed = v !== requested; requested = v; return changed; }
   function requestedQuantity(productId) { return applies(productId) ? requested : 0; }
-  // Line added to the customer's WhatsApp message; empty when nothing was requested.
-  function requestLine(productId) { const n = requestedQuantity(productId); return n ? '\nEk ürün talebi: Islak havlu ısıtıcısı ' + OFFER.name + ' × ' + n + ' adet (havluyla birlikte — $ + KDV / adet, %10 indirimli; liste fiyatı — $ + KDV; kargo adet başına — TL + KDV; teklif toplamına dahil değil; havlularla aynı sevkiyatta)' : ''; }
+  function requestLine(productId) { const n = requestedQuantity(productId); return n ? '\nEk ürün talebi: Islak havlu ısıtıcısı ' + OFFER.name + ' × ' + n + ' adet (havluyla birlikte — $ + KDV / adet, %10 indirimli; liste fiyatı — $ + KDV; kargo adet başına — TL + KDV; teklif toplamına dahil değil; TL karşılığı sipariş günü TCMB döviz satış kuruyla; havlularla aynı sevkiyatta)' : ''; }
   function applies(productId) { return typeof productId === 'string' && productId.length > 0 && !EXCLUDED_PRODUCTS.includes(productId); }
 
-  const QUOTE_HEIGHT = 470;
-  // Draws the offer box on the quote canvas; returns the height used.
+  const QUOTE_HEIGHT = 520;
   function drawQuote(c, image, x, y, width) {
     const h = QUOTE_HEIGHT - 40;
     c.save();
@@ -44,7 +36,6 @@
     c.strokeStyle = '#c6d9ec'; c.lineWidth = 2; c.strokeRect(x - 10, y, width + 20, h);
     const imgW = 380, imgH = Math.min(h - 40, imgW * image.height / image.width);
     c.drawImage(image, x + 10, y + (h - imgH) / 2, imgW, imgH);
-    // %10 indirim etiketi (havlu teklifinde ısıtıcı her zaman indirimli fiyattadır).
     c.save(); c.translate(x + 30, y + (h - imgH) / 2 + 16); c.rotate(-0.07); c.fillStyle = '#e5262b'; c.fillRect(0, 0, 178, 44); c.fillStyle = '#fff'; c.font = 'bold 24px Blinker, Arial, sans-serif'; c.textAlign = 'left'; c.fillText('%10 İNDİRİM', 14, 31); c.restore();
     const tx = x + imgW + 40, tw = width - imgW - 50;
     c.textAlign = 'left'; c.fillStyle = '#071e49'; c.font = 'bold 27px Blinker, Arial, sans-serif'; c.fillText(OFFER.title, tx, y + 50, tw);
@@ -54,8 +45,14 @@
     c.fillStyle = '#334a66'; c.font = '21px Blinker, Arial, sans-serif';
     let ly = y + 172; for (const line of OFFER.specs) { c.fillText('• ' + line, tx, ly, tw); ly += 36; }
     c.fillStyle = '#334a66'; c.fillText('• ' + OFFER.delivery, tx, ly, tw); ly += 36;
-    c.fillStyle = '#647796'; c.font = '18px Blinker, Arial, sans-serif'; c.fillText(OFFER.note, tx, ly + 4, tw);
-    if (requested) { c.fillStyle = '#127a46'; c.font = 'bold 22px Blinker, Arial, sans-serif'; c.fillText('✓ Müşteri talebi: ' + requested + ' adet ısıtıcı (toplama dahil değil)', tx, ly + 40, tw); }
+    c.fillStyle = '#647796'; c.font = '18px Blinker, Arial, sans-serif';
+    let line = '', ny = ly + 4;
+    for (const word of OFFER.note.split(' ')) {
+      const next = line ? line + ' ' + word : word;
+      if (line && c.measureText(next).width > tw) { c.fillText(line, tx, ny, tw); ny += 24; line = word; } else line = next;
+    }
+    if (line) c.fillText(line, tx, ny, tw);
+    if (requested) { c.fillStyle = '#127a46'; c.font = 'bold 22px Blinker, Arial, sans-serif'; c.fillText('✓ Müşteri talebi: ' + requested + ' adet ısıtıcı (toplama dahil değil)', tx, ny + 38, tw); }
     c.restore();
     return QUOTE_HEIGHT;
   }
@@ -81,13 +78,11 @@
     const remove = doc.createElement('button'); remove.type = 'button'; remove.id = 'heaterRemove'; remove.className = 'outline'; remove.textContent = 'Kaldır';
     const said = doc.createElement('p'); said.id = 'heaterStatus'; said.setAttribute('role', 'status');
     picked.append(label, remove); ask.append(add, picked, said);
-    // Yabancı dilde fiyat satırı ve TL notu sayfaya hiç eklenmez (gizli metin olarak da kalmaz).
     const foreign = root.HLI18n?.abroad === true;
     if (foreign) note.textContent = 'Görseldeki paketler temsilidir.';
     body.append(h, ...(foreign ? [] : [price]), foreignNote, ex, ul, note, ask); box.append(photo, body);
     const refresh = changed => {
       add.hidden = requested > 0; picked.hidden = requested === 0;
-      // Yurt dışında toplam ve teklif görseli yok: talep, teklif isteğine eklenir; fiyat teklifte bildirilir.
       const saidKey = foreign ? '{n} adet ısıtıcı talebiniz teklif isteğinize eklendi. Fiyatı teklifte bildirilir.' : '{n} adet ısıtıcı talebiniz WhatsApp mesajınıza ve teklif görseline eklendi. Toplam tutara dahil değildir.';
       said.textContent = requested ? (root.HLI18n ? root.HLI18n.t(saidKey, { n: root.HLI18n.number(requested) }) : saidKey.replace('{n}', requested)) : '';
       if (changed && typeof root.renderQuoteSafely === 'function' && !doc.getElementById('summary')?.hidden) root.renderQuoteSafely();

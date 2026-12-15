@@ -1,5 +1,3 @@
-/* eslint-disable @typescript-eslint/no-require-imports -- Browser/CommonJS module or Node regression harness. */
-/* Verified product choices and commercial rules only; preview geometry is maintained separately. */
 (function(root){'use strict';
 function freeze(value){if(value&&typeof value==='object'&&!Object.isFrozen(value)){for(const child of Object.values(value))freeze(child);Object.freeze(value);}return value;}
 function make(id,label,type,towelDimensions,oppDimensions,frontAsset,backAsset,white,colored,minimum,unitsPerBox){
@@ -24,14 +22,9 @@ const items=freeze([
 function get(id){const item=items.find(item=>item.id===id);if(!item)throw Error('Bu ürün için doğrulanmış ürün ve fiyat kuralı yok.');return item;}
 function rules(id,rate){return id==='OSHIBORI'?oshiboriRules(rate):get(id).priceRules;}
 function validRules(value){try{if(value?.product==='OSHIBORI'&&(!fx?.valid(value.fxSnapshot)||value.fxPending||value.currency!=='TRY'))return false;return JSON.stringify(value)===JSON.stringify(rules(value.product,value.fxSnapshot));}catch{return false;}}
-// Commercial facts used by the request form and the server copy (scripts/sync-commercial-rules.mjs).
-// Unprinted (blank) towels ship with a fixed scent: wet wipes Yeşil çay, towels Flambeau; Oshibori is chosen by the customer.
 const UNPRINTED_FRAGRANCE=freeze({BM12:'flambau',BM11:'flambau',BM13:'flambau',BM15:'flambau',BM545:'flambau',BM21:'green_tea',OSHIBORI:null});
 function commercialSummary(){const ids=items.map(i=>i.id),pick=f=>freeze(Object.fromEntries(ids.map(id=>[id,f(rules(id))])));return freeze({products:freeze(ids.slice()),minimumWhite:pick(r=>r.minimum.white),minimumColored:pick(r=>r.minimum.colored),cartons:pick(r=>r.unitsPerBox),unprintedFragrance:UNPRINTED_FRAGRANCE});}
-// ?urun=<kod>: geçerli ürün kodu (büyük/küçük harf duyarsız) önceden seçilir; geçersiz değer yok sayılır.
 function idFromQuery(search){let value=null;try{value=new URLSearchParams(String(search||'')).get('urun');}catch{return null;}if(typeof value!=='string')return null;const id=value.trim().toUpperCase();return items.some(item=>item.id===id)?id:null;}
-// Tarayıcıda gösterilen ambalaj görselleri WebP (denetim Y5: ~1,3 MB PNG yerine ~50-140 KB; boyut ve saydamlık aynı,
-// saydamlık kayıpsız). PNG asıl kaynak olarak kalır: testler ve ürün geometrisi PNG'yi okur, WebP açılamazsa PNG'ye dönülür.
 const WEB_ASSETS=freeze(Object.fromEntries(['bm12-blank','bm12-back-blank','bm15-front','bm15-back','bm21-soft-satin-blank','bm545-front','bm545-back'].map(n=>['assets/'+n+'.png','assets/'+n+'.webp'])));
 function webAsset(path){return WEB_ASSETS[path]||path;}
 const api=freeze({items,get,rules,validRules,commercialSummary,idFromQuery,webAsset,WEB_ASSETS,defaultId:'BM12'});if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.ProductCatalog=api;

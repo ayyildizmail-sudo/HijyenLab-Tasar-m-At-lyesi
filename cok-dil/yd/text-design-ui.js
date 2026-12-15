@@ -1,4 +1,3 @@
-/* Customer-created front text is a real, source-bound printed artwork, not an upload or AI logo service. */
 (function(root){'use strict';
 let generation=0,timer=null,materialCache=null,renderKey='',busy=false;
 const verified=new Map();
@@ -30,7 +29,6 @@ function blankMaterial(){
  if(ProductGeometry.isStandardRulo(id)){
   const px=100,py=107,pw=1400,ph=636;x.save();x.beginPath();x.moveTo(px,py);x.quadraticCurveTo(px+65,py+20,px+140,py+62);x.bezierCurveTo(px+290,py+53,px+550,py+70,px+700,py+68);x.bezierCurveTo(px+900,py+78,px+1120,py+59,px+1260,py+62);x.quadraticCurveTo(px+1330,py+20,px+pw,py);x.lineTo(px+pw,py+ph);x.quadraticCurveTo(px+1330,py+ph-20,px+1260,py+ph-52);x.bezierCurveTo(px+1100,py+ph-45,px+900,py+ph-53,px+700,py+ph-48);x.bezierCurveTo(px+500,py+ph-55,px+280,py+ph-42,px+140,py+ph-52);x.quadraticCurveTo(px+70,py+ph-18,px,py+ph);x.closePath();x.clip();x.drawImage(packageImage,68,88,1720,684,px,py,pw,ph);x.restore();
  }else{x.save();ProductGeometry.clip(x,id,'front',f.width,f.height,f.x,f.y);const crop=ProductGeometry.get(id).sourceRect;if(crop)x.drawImage(packageImage,crop.x,crop.y,crop.width,crop.height,f.x,f.y,f.width,f.height);else x.drawImage(packageImage,f.x,f.y,f.width,f.height);x.restore();}
- // Product material is cached, including optional tint; never per-key pixel work.
  if(state.bg.toLowerCase()!=='#ffffff'){const pixels=x.getImageData(0,0,640,340),rgb=[1,3,5].map(i=>parseInt(state.bg.slice(i,i+2),16));for(let i=0;i<pixels.data.length;i+=4){if(!pixels.data[i+3])continue;const lum=(pixels.data[i]+pixels.data[i+1]+pixels.data[i+2])/765,c=materialColor(rgb,lum);pixels.data[i]=c[0];pixels.data[i+1]=c[1];pixels.data[i+2]=c[2];}x.putImageData(pixels,0,0);}
  materialCache={key,canvas:c};return c;
 }
@@ -83,7 +81,6 @@ async function commit(value,{quiet=false}={}){
   if(!record||!current())return false;
   state.logo=encoded;logoImg=img;state.removed=false;state.logoName='Yazı tasarımı';state.sourceKind='text-created';state.quoteSource=TextDesign.METHOD;state.bgDetection={kind:'transparent',color:'#ffffff',rgb:[255,255,255],maskAllowed:false};state.removeWhite=false;state.recolor=false;state.recolorApplied=false;state.extractionApproximate=false;state.extractionSourceLimited=false;state.screenSelectionRequired=false;state.nativeContentReviewRequired=false;state.textDesignEditing=false;state.textDesign=d;state.processingResult=record;state.extractionApprovalRequired=true;state.designProcessing=false;state.designBlocked=false;state.productReviewRequired=false;state.rotation=0;state.size=100;state.text='';state.textPending=false;state.textPlaced=false;processedLogo=null;processedKey=null;
   const prepared=prepareLogo(),measurement=visibleLogoMeasurement(prepared).measured,base=VisibleArtwork.plan(measurement,currentPrintArea());if(!base)throw Error('Yazı görünümü boş.');state.size=100/base.scale;
-  // Preserve the exact layout used by the cards, including real glyph ascenders/descenders.
   const original=VisibleArtwork.measure(pixels,img.width,img.height).bounds;state.x=plan.x+(original.left+original.right)/2-img.width/2;state.y=plan.y+(original.top+original.bottom)/2-img.height/2;
   verified.set(sha256,{encoded,sha256,outputPixelSHA256,palette,descriptor:JSON.stringify(d),width:img.width,height:img.height});if(verified.size>35)verified.delete(verified.keys().next().value);
   processingContext.produced=true;processingContext.pending=null;syncProcessingDesign();latest=null;printInkKey=null;invalidateQuote();busy=false;renderKey='';refresh();syncProductReview();sync();if(!quiet){go(1);status('Yazınızı ön yüzde kontrol edin; onayınızdan sonra arka yüze geçebilirsiniz.');}return true;

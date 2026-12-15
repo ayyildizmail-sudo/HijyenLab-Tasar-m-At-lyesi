@@ -1,7 +1,3 @@
-/* Yerel görsel işleme modeli (~25 MB: ONNX çalışma ortamı + yazı tanıma/yön modelleri + yazı tipleri) indirilmeden önce
-   müşteriye sorulur. Hücresel bağlantı veya veri tasarrufu açıksa varsayılan seçenek "Atla"dır.
-   Fotoğraftan tasarım hazırlanamazsa tek, tutarlı bir mesaj gösterilir: "Görsel yüklemeden fiyat al" + WhatsApp.
-   Web worker yok; görsel hiçbir yere gönderilmez; ad, telefon, dosya adı okunmaz. */
 (function (root) {
   'use strict';
   const MODEL_MB = 25;
@@ -18,7 +14,6 @@
     failWhatsApp: 'WhatsApp’tan yazın',
     whatsappMessage: 'Merhaba, fotoğrafımdan ambalaj tasarımı hazırlanamadı. Yardım almak istiyorum.'
   });
-  // navigator.connection: saveData veya type 'cellular' → varsayılan "Atla".
   function prefersSkip(nav) {
     const c = nav && (nav.connection || nav.mozConnection || nav.webkitConnection);
     return !!c && (c.saveData === true || c.type === 'cellular');
@@ -49,12 +44,10 @@
     const download = make('button', 'modelConsentDownload', COPY.download, skipFirst ? 'outline' : 'primary');
     const skip = make('button', 'modelConsentSkip', COPY.skip, skipFirst ? 'primary' : 'outline');
     download.type = skip.type = 'button';
-    // Varsayılan seçenek önce gelir ve odak alır (Enter onu seçer).
     if (skipFirst) actions.append(skip, download); else actions.append(download, skip);
     box.append(title, body, note, skipNote, actions);
     return { box, download, skip };
   }
-  // Karar sayfa oturumu boyunca hatırlanır; aynı anda gelen çağrılar tek soruyu paylaşır.
   function consent() {
     if (decision !== null) return Promise.resolve(decision);
     if (pending) return pending;

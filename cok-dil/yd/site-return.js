@@ -1,6 +1,3 @@
-/* Atölye tam ekranda (iframe dışında) açıldığında üstte "← HijyenLab'a dön" şeridi gösterir.
-   Sitenin içine gömülüyken (iframe) görünmez; o durumda <html> 'hl-embedded' sınıfı alır ve şirket başlığı gizlenir. Bağlantı seçili dile gider:
-   tr → https://www.hijyenlab.com/ , diğer diller → https://www.hijyenlab.com/<dil>/ */
 (function(root){
   var SITE = 'https://www.hijyenlab.com/';
   var LANGS = ['en', 'de', 'fr', 'es', 'ru', 'ro', 'ar', 'el', 'bg', 'it'];
@@ -10,7 +7,6 @@
   }
   if (typeof module !== 'undefined' && module.exports) { module.exports = { target: target, SITE: SITE, LANGS: LANGS }; return; }
   root.HijyenLabSiteReturn = { target: target };
-  // Sitenin içine gömülüyken (iframe) atölyenin kendi şirket başlığı gizlenir; site zaten kendi başlığını gösterir.
   if (root.top !== root) { if (root.document && root.document.documentElement) root.document.documentElement.classList.add('hl-embedded'); return; }
   var doc = root.document;
   function kur(){

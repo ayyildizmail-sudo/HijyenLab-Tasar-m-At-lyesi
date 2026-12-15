@@ -1,5 +1,3 @@
-/* Refine an already detected colored-carrier proposal at source resolution.
- * Not semantic recognition. The bounded two-ink/carrier model is approximate. */
 (function(root){'use strict';
 const MAX_ROI_PIXELS=4000000;
 function validRGB(a){return Array.isArray(a)&&a.length===3&&a.every(v=>Number.isFinite(v)&&v>=0&&v<=255);}
@@ -24,7 +22,6 @@ function refine(data,width,height,p,m){
   const c1=Math.max(0,Math.min(1,(bb*vd-ab*zd)/det)),c2=Math.max(0,Math.min(1,(aa*zd-ab*vd)/det)),alpha=Math.min(1,c1+c2);
   if(alpha<.02)continue;
   let residual=0;for(let k=0;k<3;k++){
-   // Unmatting estimates edge color; opaque source cores remain exact RGB.
    out[j+k]=alpha>=.995?data[j+k]:Math.max(0,Math.min(255,(data[j+k]-bg[k]*(1-alpha))/alpha));
    residual+=(data[j+k]-(bg[k]+c1*v[k]+c2*z[k]))**2;
   }

@@ -1,4 +1,3 @@
-/* TCMB USD selling snapshot. No saved rate, fallback, or mixed-currency arithmetic. */
 (function(root){'use strict';
 let snapshot=null,pending=null;
 function today(now=new Date()){return new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Istanbul',year:'numeric',month:'2-digit',day:'2-digit'}).format(now);}

@@ -1,6 +1,3 @@
-/* Printed-design safety net: a logo that cannot be seen on the chosen package ground (white on white,
- * an empty image) or a source that is too small to print sharply must never pass as a ready design.
- * Pure measurement on the already prepared logo; it never changes brand pixels. */
 (function (root) {
   'use strict';
   const MIN_VISIBLE_PIXELS = 60;      // opaque logo pixels that differ clearly from the ground
@@ -14,7 +11,6 @@
   function lum(rgb) { return rgb.map(v => v / 255).map(v => v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4).reduce((s, v, i) => s + v * [0.2126, 0.7152, 0.0722][i], 0); }
   function ratio(a, b) { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); }
 
-  // data: RGBA bytes of the prepared logo. recolor: optional single ink that replaces every pixel colour.
   function measure(data, ground, recolor) {
     const g = hexRgb(ground) || [255, 255, 255], ink = hexRgb(recolor);
     let opaque = 0, visible = 0, sum = [0, 0, 0];
@@ -28,12 +24,10 @@
     const invisible = visible < MIN_VISIBLE_PIXELS || share < MIN_VISIBLE_SHARE;
     let mean = null;
     if (opaque) { let all = [0, 0, 0], n = 0; for (let i = 0; i < data.length; i += 4) if (data[i + 3] >= 128) { const c = ink || [data[i], data[i + 1], data[i + 2]]; all[0] += c[0]; all[1] += c[1]; all[2] += c[2]; n++; } mean = all.map(v => Math.round(v / n)); }
-    // A flat, fully opaque block (for example a blank white image) has no logo in it at all.
     let flat = false;
     if (mean && opaque > 0.9 * (data.length / 4)) { let varied = 0; for (let i = 0; i < data.length; i += 4) if (data[i + 3] >= 128 && dist([data[i], data[i + 1], data[i + 2]], mean) > DIFF) varied++; flat = varied / opaque < MIN_VISIBLE_SHARE; }
     return { opaque, visible, share, invisible: invisible || flat, empty: opaque < MIN_VISIBLE_PIXELS || flat, mean };
   }
-  // Best contrasting shared package ground for the logo's average colour.
   function suggestGround(mean, current) {
     const cur = hexRgb(current);
     const options = CANDIDATES.filter(([hex]) => !cur || dist(hexRgb(hex), cur) > 30);
@@ -88,9 +82,16 @@
     input.dispatchEvent(new root.Event('input', { bubbles: true }));
     input.dispatchEvent(new root.Event('change', { bubbles: true }));
   }
+  function markNoLogo(on) {
+    const body = doc.body; if (!body) return;
+    if (body.classList.contains('hlNoLogo') !== on) body.classList.toggle('hlNoLogo', on);
+    const line = doc.getElementById('status');
+    if (on && line && ['Logo yüklendi.', root.HLI18n?.t?.('Logo yüklendi.')].includes(line.textContent.trim())) line.textContent = 'Logo bulunamadı.';
+  }
   function show(v) {
     const b = ensureBanner();
     b.replaceChildren();
+    markNoLogo(!!(v && v.invisible && v.empty));
     if (!v || (!v.invisible && !v.small)) { b.hidden = true; b.className = ''; return; }
     const p = doc.createElement('p');
     if (v.invisible) {
@@ -99,6 +100,14 @@
         ? 'Görselde basılacak bir logo bulunamadı. Lütfen logonuzun olduğu başka bir görsel yükleyin ya da WhatsApp’tan bize gönderin.'
         : 'Logonuz seçili ambalaj zemin rengiyle aynı renkte olduğu için ambalajda görünmüyor. Devam etmeden önce zemin rengini ya da logo rengini değiştirin.';
       b.append(p);
+      if (v.empty) {
+        const row = doc.createElement('div'); row.className = 'visibilityActions';
+        const again = doc.createElement('button'); again.type = 'button'; again.id = 'noLogoUpload'; again.className = 'primary'; again.textContent = 'Başka görsel yükle';
+        again.addEventListener('click', () => doc.getElementById('unifiedUpload')?.click());
+        const send = doc.createElement('button'); send.type = 'button'; send.id = 'noLogoWhatsApp'; send.className = 'outline'; send.textContent = 'WhatsApp’tan gönderin, ekibimiz hazırlasın';
+        send.addEventListener('click', () => doc.getElementById('contactWhatsApp')?.click());
+        row.append(again, send); b.append(row);
+      }
       if (!v.empty && v.suggest) {
         const fix = doc.createElement('button'); fix.type = 'button'; fix.className = 'primary'; fix.textContent = 'Zemini ' + v.suggest[1].toLocaleLowerCase('tr') + ' yap';
         fix.addEventListener('click', () => setGround(v.suggest[0]));
@@ -114,6 +123,7 @@
   async function check() {
     const s = printedLogo();
     if (!s) { verdict = null; lastKey = ''; show(null); return; }
+    if (doc.getElementById('design')?.hidden) markNoLogo(false);
     const key = s.logo.length + ':' + s.logo.slice(-64) + '|' + s.bg + '|' + (s.recolorApplied ? s.color : '');
     if (key === lastKey) return;
     lastKey = key;
@@ -125,7 +135,6 @@
     verdict = { ...m, small: size && isSmall(size.w, size.h) ? size : null, suggest: m.invisible ? suggestGround(m.mean, s.bg) : null };
     show(verdict);
   }
-  // Approval is refused while the logo cannot be seen; the warning explains why and how to fix it.
   function guard(event) {
     const t = event.target?.closest?.('#next,#approveInk');
     if (!t || !printedLogo() || !verdict?.invisible) return;
@@ -133,8 +142,6 @@
     event.preventDefault(); event.stopImmediatePropagation();
     show(verdict); banner?.querySelector('button')?.focus(); if (!banner?.querySelector('button')) { banner.tabIndex = -1; banner.focus(); }
   }
-  // Some processing paths finish without refreshing the status line, which then keeps saying
-  // "Görsel hazırlanıyor…" (also to screen readers) although the design is ready.
   const PREPARING = 'Görsel hazırlanıyor…';
   function refreshStaleStatus() {
     const s = typeof state !== 'undefined' ? state : root.state; // eslint-disable-line no-undef

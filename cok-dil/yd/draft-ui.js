@@ -1,4 +1,3 @@
-/* Opt-in, device-only design drafts. Replays validated sources, never persisted approval/quote. */
 (function(root){
 'use strict';
 const DESIGN_KEYS=['bg','color','textColor','text','font','textSize','tx','ty','x','y','size','rotation','recolorApplied','bgPantone','textPantone','requestedQuantity'];
@@ -24,7 +23,6 @@ const panel=document.createElement('section');panel.className='draftPanel';panel
 const anchor=document.querySelector('.productPicker')||$('uploadStart');anchor.before(panel);
 const CONSENT_KEY='hijyenlab-design-draft-optin-v2',LEGACY_KEY='hijyenlab-design-draft-optin-v1';
 let enabled=false,offer=null,restoring=false,generation=0,timer=null,lastKey='',saving=false,dirty=false,initializing=true,firstDirtyAt=0,initialInteraction=false,loadFailed=false,conflict=false,forceNext=false;
-// Cihazdaki taslak açık tasarımla aynıysa true (çıkış uyarısı gerekmez).
 api.isSaved=()=>{if(!enabled||loadFailed||conflict||saving||dirty||restoring||!lastKey)return false;try{return keyOf(snapshot())===lastKey;}catch{return false;}};
 function say(message){if($('draftStatus').textContent!==message)$('draftStatus').textContent=message;}
 function consent(value){enabled=value;$('draftConsent').checked=value;try{if(value)localStorage.setItem(CONSENT_KEY,'yes');else [CONSENT_KEY,LEGACY_KEY].forEach(key=>localStorage.removeItem(key));}catch{/* Current-session consent still works; storage unavailable is reported by save. */}}
@@ -34,7 +32,6 @@ async function save(){
  let payload,key;try{payload=snapshot();key=keyOf(payload);}catch{say('Taslak hazırlanamadı; son değişiklikler kaydedilmedi.');return;}
  if(key===lastKey){dirty=false;firstDirtyAt=0;return;}const ticket=generation;saving=true;dirty=false;firstDirtyAt=0;say('Taslak bu cihazda kaydediliyor…');
  try{await store.save(payload,{force:forceNext});forceNext=false;if(ticket!==generation||!enabled)return;lastKey=key;$('deleteDraft').hidden=false;
- // Commit belongs to this snapshot only. Newer input must never be labelled saved.
  if(keyOf(snapshot())===key){say('Son kaydedilen taslak bu cihazda hazır. Ani kapanmada bu noktadan devam edilir.');}else{dirty=true;say('Yeni değişiklikler henüz kaydedilmedi…');}
  }catch(error){if(ticket!==generation)return;if(error.code==='CONFLICT'){conflict=true;clearTimeout(timer);$('replaceDraft').hidden=false;say('Bu taslak başka bir sekmede değiştirildi. Diğer sekmedeki çalışmanın üzerine yazılmaması için bu sekmedeki değişiklikler kaydedilmedi. Bu sekmedeki çalışmayı saklamak isterseniz "Bu çalışmayı taslak olarak sakla" seçeneğini kullanın; diğer sekmedeki taslağın yerini alır.');return;}say(error.code==='QUOTA'?'Cihazda yer kalmadı; son değişiklikler kaydedilemedi.':'Taslak bu cihazda kaydedilemedi. Açık sayfadaki çalışmanız duruyor; sayfayı kapatırsanız korunmayabilir.');}
  finally{saving=false;if(dirty&&enabled&&!restoring&&!offer)save();}
@@ -56,16 +53,12 @@ async function restore(){if(!offer||restoring)return;const payload=offer,ticket=
  if(payload.resume?.quoteSource==='customer-declared'){state.quoteSource='customer-declared';state.declaration={...payload.resume.declaration};}
  if(payload.resume){
   restoreLeadInputs(payload.resume);
-  // Contact values are restored as plain input values, never markup or implicit submission.
   resumeIntent=payload.resume.stage;rearToneIntent=payload.resume.rearTone;
  }
  if(mode==='printed'&&!payload.textDesign&&!payload.logoDesign&&payload.frontFile)await routeUploadedFile(new File([payload.frontFile],payload.frontName,{type:payload.frontFile.type}));if(ticket!==generation)return;
- // Only validated original inputs above establish the artwork. Saved settings confer no approval.
  Object.assign(state,payload.design);restoreSourceGroundIntent(payload.design);
  if(mode==='printed'&&payload.textDesign){
   if(!root.HijyenLabTextDesignUI||typeof root.HijyenLabTextDesignUI.restore!=='function')throw Error('Yazı tasarımı geri yüklenemiyor.');
-  // Rebuild with the current fonts/product rules, including unfinished editor input.
-  // The generated image must not enter the user-upload pipeline or inherit approval.
   const restored=await root.HijyenLabTextDesignUI.restore(payload.textDesign);if(ticket!==generation)return;if(restored===false)throw Error('Yazı tasarımı yeniden hazırlanamadı.');
  }
  if(mode==='printed'&&payload.logoDesign){
@@ -79,7 +72,6 @@ async function restore(){if(!offer||restoring)return;const payload=offer,ticket=
  resetFragrance();if(payload.fragrance?.id==='other'&&typeof restoreFragrance==='function'){restoreFragrance(payload.fragrance,false);}else if(Fragrance.validId(payload.fragrance)){fragranceChoice=payload.fragrance;fragranceConfirmed=payload.resume?.fragranceConfirmed?payload.fragrance:'';syncFragrance();}
 
  latest=null;invalidateQuote();containLogoPlacement();syncProductReview();refresh();
- // All original sources use current processing. No previous artwork approval is trusted.
  if($('photoEditor').hidden&&$('pdfPicker').hidden)go(1);
  if(payload.resume){
   const target=payload.resume.stage,safe=mode==='unprinted'||payload.resume.quoteSource==='customer-declared';
@@ -90,7 +82,6 @@ async function restore(){if(!offer||restoring)return;const payload=offer,ticket=
     else showLocalFragrance();
    }
   }else if(target==='start'&&!payload.frontFile&&!payload.textDesign&&!payload.logoDesign&&typeof showUploadStart==='function')showUploadStart();
-  // Keep interrupted raw quantity entry rather than pretending it was a valid quote.
   if(payload.resume.quantityInput!==$('qty').value){$('qty').value=payload.resume.quantityInput;latest=null;invalidateQuote();$('breakdown').textContent='Kaydettiğiniz adet tamamlanmamış veya güncel ürün koşullarıyla farklı. Adedi kontrol ederek yeniden hesaplayın.';$('boxes').textContent='';if($('deliveryNote'))$('deliveryNote').textContent='';}
   if($('cartonQty'))$('cartonQty').value=payload.resume.cartonInput;
   if(target==='summary'&&safe&&typeof step==='number'&&step===2&&latest&&validateLead(false))go(3);
@@ -107,7 +98,6 @@ document.addEventListener('change',e=>{if(e.target.id==='unifiedUpload')incoming
 for(const event of ['input','change','pointerup','click'])document.addEventListener(event,e=>{if(panel.contains(e.target))return;if(initializing&&e.isTrusted)initialInteraction=true;if(restoring&&e.isTrusted)cancelRestore();if(e.isTrusted&&e.type==='click')resumeIntent=null;schedule();});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)save();});root.addEventListener('pagehide',save);
 root.addEventListener('storage',e=>{if((e.key===null||[CONSENT_KEY,LEGACY_KEY].includes(e.key))&&e.newValue!=='yes'){remove();}});
-// Catch completed asynchronous extraction and non-input edits; unchanged snapshots never rewrite storage.
 setInterval(()=>{if(enabled&&!restoring&&!offer&&!initializing)save();},2000);
 (async()=>{const initGeneration=generation;let legacyConsent=false;try{enabled=localStorage.getItem(CONSENT_KEY)==='yes';legacyConsent=localStorage.getItem(LEGACY_KEY)==='yes';}catch{}$('draftConsent').checked=enabled;
  try{const loaded=await store.load();if(initGeneration!==generation)return;offer=loaded;

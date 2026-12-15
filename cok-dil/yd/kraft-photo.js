@@ -1,5 +1,3 @@
-/* eslint-disable @typescript-eslint/no-require-imports -- Shared legacy browser/Node regression module. */
-/* Bounded warm-paper/dark-print photo proposal. Source pixels only; no OCR or brand templates. */
 (function(root){'use strict';
 const node=typeof module!=='undefined',E=node?require('./ink-extraction.js'):root.LocalInkExtraction,P=node?require('./photo.js'):root.PhotoReference;
 const median=a=>a.slice().sort((a,b)=>a-b)[Math.floor(a.length/2)];
@@ -10,7 +8,6 @@ function quadFor(part,w,h){
  const edge=[],mask=new Uint8Array(w*h);for(const i of part.pts)mask[i]=1;for(const i of part.pts){const x=i%w,y=Math.floor(i/w);if(!mask[i-1]||!mask[i+1]||!mask[i-w]||!mask[i+w])edge.push({x,y});}
  const boundary=hull(edge),q=boundary.slice();while(q.length>4){let at=-1,best=Infinity;for(let i=0;i<q.length;i++){const area=Math.abs(cross(q[(i+q.length-1)%q.length],q[i],q[(i+1)%q.length]));if(area<best){best=area;at=i;}}q.splice(at,1);}if(q.length!==4)return null;
  const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),lengths=q.map((p,i)=>dist(p,q[(i+1)%4]));let start=lengths[0]+lengths[2]>=lengths[1]+lengths[3]?0:1;
- // Choose the upper long edge, with left-to-right reading-frame direction.
  if((q[start].y+q[(start+1)%4].y)>(q[(start+2)%4].y+q[(start+3)%4].y))start=(start+2)%4;
  let ordered=Array.from({length:4},(_,i)=>q[(start+i)%4]);if(ordered[0].x>ordered[1].x)ordered=[ordered[1],ordered[0],ordered[3],ordered[2]];
  const wide=(dist(ordered[0],ordered[1])+dist(ordered[3],ordered[2]))/2,high=(dist(ordered[0],ordered[3])+dist(ordered[1],ordered[2]))/2,area=Math.abs(ordered.reduce((n,p,i)=>n+p.x*ordered[(i+1)%4].y-p.y*ordered[(i+1)%4].x,0))/2;
@@ -20,8 +17,6 @@ function quadFor(part,w,h){
 }
 function detect(data,w,h,trace=()=>{}){
  if(data.length!==w*h*4||w*h>1e6)return null;
- // Independent substrate evidence: moderately warm, light paper bounded away
- // from the image edge. Dark marks are holes, never the carrier-selection seed.
  const seed=Float32Array.from({length:w*h},(_,i)=>{const j=i*4,r=data[j],g=data[j+1],b=data[j+2];return data[j+3]>250&&(r+g+b)/3>130&&r>b+12&&r-b<95&&g>=b&&r-g<45?1:0;}),closed=E.filter(E.filter(seed,w,h,3),w,h,3,false),parts=E.components(closed,w,h).filter(p=>p.pts.length>w*h*.035&&p.pts.length<w*h*.7),candidates=[];
  for(const part of parts){const geometry=quadFor(part,w,h);if(geometry)candidates.push({...geometry,box:part.box});}trace({stage:'kraft-carriers',count:candidates.length});return candidates.length===1?candidates[0]:null;
 }
@@ -31,7 +26,6 @@ function extract(raw,w,h,trace=()=>{}){
  const foreign=Uint8Array.from(lum,(l,i)=>{const x=i%w,y=Math.floor(i/w),j=i*4,r=raw[j],g=raw[j+1],b=raw[j+2];return x>w*.1&&x<w*.9&&y>h*.06&&y<h*.94&&bg[i]-l>20&&chroma[i]>40&&(b>r+8||g>r+8||r-g>45)?1:0;});if(E.components(foreign,w,h).some(p=>p.pts.length>=8)){trace({stage:'kraft-decline',reason:'incompatible-chromatic-mark'});return null;}
  for(const p of parts){const core=p.pts.reduce((n,i)=>n+strong[i],0);if(core<3)continue;const b=p.box,bw=b[2]-b[0],bh=b[3]-b[1];if(b[0]<w*.06||b[2]>w*.94||b[1]<h*.04||b[3]>h*.96){excluded.push(p);continue;}if(p.pts.length>w*h*.09||bw>w*.55&&bh>h*.3)return null;kept.push(p);}
  const count=kept.reduce((n,p)=>n+p.pts.length,0);trace({stage:'kraft-dark-components',count:kept.length,pixels:count,excluded:excluded.map(p=>({box:p.box,pixels:p.pts.length,borderFraction:p.pts.filter(i=>i%w<w*.09||i%w>w*.91||i/w<h*.06||i/w>h*.94).length/p.pts.length}))});if(kept.length<6||count<w*h*.012||count>w*h*.35)return null;
- // Reject substantial off-axis marks rather than silently trimming a logo.
  if(excluded.some(p=>p.pts.length>count*.025&&p.pts.filter(i=>i%w<w*.09||i%w>w*.91||i/w<h*.06||i/w>h*.94).length/p.pts.length<.97))return null;
  const box=[Math.max(0,Math.min(...kept.map(p=>p.box[0]))-5),Math.max(0,Math.min(...kept.map(p=>p.box[1]))-5),Math.min(w,Math.max(...kept.map(p=>p.box[2]))+5),Math.min(h,Math.max(...kept.map(p=>p.box[3]))+5)],out=new Uint8ClampedArray(raw.length);
  for(const p of kept){const tones=p.pts.filter(i=>strong[i]);const ink=[0,1,2].map(k=>median(tones.map(i=>raw[i*4+k])));for(const i of p.pts){const alpha=Math.max(0,Math.min(1,(bg[i]-lum[i])/Math.max(25,bg[i]-(ink[0]+ink[1]+ink[2])/3)));const j=i*4;out.set(ink,j);out[j+3]=Math.round(alpha*255);}}

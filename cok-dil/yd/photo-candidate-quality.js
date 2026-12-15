@@ -1,8 +1,5 @@
-/* Bounded, local preview checks; never OCR, redraw, or certify physical ink. */
 (function(root){'use strict';
 const VERSION=2,MAX_SIDE=512;
-// Compare only registered crops. Whole-image contrast totals can hide a lost
-// small word or disconnected mark when a much larger symbol survives.
 function lightRegions(source,candidate,ground){
  if(source.width!==candidate.width||source.height!==candidate.height)return null;
  const {width,height}=source,threshold=Math.max(140,(ground[0]+ground[1]+ground[2])/3+55);
@@ -21,7 +18,6 @@ function lightRegions(source,candidate,ground){
    const i=queue[head++],x=i%width,y=Math.floor(i/width);
    x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x);y1=Math.max(y1,y);
    let found=false;
-   // One-pixel tolerance accommodates sampling and alpha-edge changes.
    for(let dy=-1;dy<=1&&!found;dy++)for(let dx=-1;dx<=1;dx++){
     const nx=x+dx,ny=y+dy;
     if(nx>=0&&nx<width&&ny>=0&&ny<height&&light(candidate.data,ny*width+nx)){found=true;break;}
@@ -30,7 +26,6 @@ function lightRegions(source,candidate,ground){
    const neighbors=[y>0?i-width:-1,y+1<height?i+width:-1,x>0?i-1:-1,x+1<width?i+1:-1];
    for(const next of neighbors)if(next>=0&&!visited[next]&&light(source.data,next)){visited[next]=1;queue[tail++]=next;}
   }
-  // Single-pixel noise has no independent completeness claim.
   if(tail>=4)regions.push({box:[x0,y0,x1+1,y1+1],pixels:tail,retention:retained/tail});
  }
  return regions;
@@ -39,7 +34,6 @@ function rgb(value){return /^#[\da-f]{6}$/i.test(value||'')?value.slice(1).match
 function measure(data,width,height,ground){
  if(!data||data.length!==width*height*4||!Number.isInteger(width)||!Number.isInteger(height)||width<1||height<1)throw Error('invalid-quality-pixels');
  let alpha=0,visible=0,light=0,dark=0;const bg=ground||[255,255,255],lum=(bg[0]+bg[1]+bg[2])/3;
- // Exclude only the outer 2% for source/candidate contrast-mass comparison, not visibility.
  let interior=0;for(let y=0;y<height;y++)for(let x=0;x<width;x++){const j=(y*width+x)*4,a=data[j+3]/255,r=data[j],g=data[j+1],b=data[j+2],hi=Math.max(r,g,b),lo=Math.min(r,g,b),l=(r+g+b)/3;alpha+=a;
   if(Math.max(Math.abs(r-bg[0]),Math.abs(g-bg[1]),Math.abs(b-bg[2]))*a>=24)visible+=a;
   if(x>=width*.02&&x<width*.98&&y>=height*.02&&y<height*.98){interior++;if(l>Math.max(140,lum+55)&&hi-lo<55)light+=a;if(l<Math.min(100,lum-55))dark+=a;}
@@ -62,7 +56,6 @@ function assessPixels(candidate,options={}){
  const output=options.rendered?measure(options.rendered.data,options.rendered.width,options.rendered.height,ground):evidence.candidate;evidence.rendered=output;evidence.outputBasis=options.rendered?'actual-processed-artwork-layer':'candidate-layer';
  if(output.alphaFraction<.0001)return reject('empty-rendered-artwork');
  if(output.visibleAlphaFraction<.35||output.visibleFraction<.0001)return reject('insufficient-ground-contrast');
- // Normalize by alpha, not canvas size: legitimate cropping/resizing must not look like loss.
  if(options.rendered&&evidence.candidate.lightFraction/evidence.candidate.alphaFraction>.35&&output.lightFraction/Math.max(output.alphaFraction,.000001)<.15)return reject('rendered-light-content-lost');
  return {accepted:true,reason:'bounded-preview-checks-passed',evidence};
 }
@@ -71,8 +64,6 @@ function assess(original,result,options={}){
  function pixels(image,box){if(!image||!(image.width>0)||!(image.height>0))throw Error('missing-quality-image');const w=box?box[2]-box[0]:image.width,h=box?box[3]-box[1]:image.height,s=Math.min(1,MAX_SIDE/Math.max(w,h)),c=make(Math.max(1,Math.round(w*s)),Math.max(1,Math.round(h*s))),cx=c.getContext('2d',{willReadFrequently:true});try{if(box)cx.drawImage(image,box[0],box[1],w,h,0,0,c.width,c.height);else cx.drawImage(image,0,0,c.width,c.height);return cx.getImageData(0,0,c.width,c.height);}finally{c.width=c.height=1;}}
  try{
   const candidate=pixels(result?.canvas),ground=options.ground||result.background||'#ffffff',p=result.processing||{},box=p.box;
-  // Only compare directly mapped crops. Rectification, selected groups, native content and
-  // white-carrier reconstruction cannot claim this pixel correspondence.
   const direct=!result.whiteCarrier&&p.sourceCoordinates==='browser-decoded'&&Array.isArray(box)&&box.length===4&&box.every(Number.isFinite)&&box[0]>=0&&box[1]>=0&&box[2]<=original?.width&&box[3]<=original?.height&&Math.abs(box[2]-box[0]-result.canvas.width)<=1&&Math.abs(box[3]-box[1]-result.canvas.height)<=1;
   const sourceGround=rgb(result.background),colored=sourceGround&&Math.max(...sourceGround)-Math.min(...sourceGround)>=20;
   return assessPixels(candidate,{ground,source:direct&&colored&&ground===result.background?pixels(original,box):null,rendered:options.renderedCanvas?pixels(options.renderedCanvas):null,sourceIdentity:options.sourceIdentity||p.source||null});

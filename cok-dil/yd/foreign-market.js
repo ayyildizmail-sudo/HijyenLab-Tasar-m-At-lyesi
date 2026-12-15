@@ -1,16 +1,9 @@
-/* Yabancı pazar akışı (?lang≠tr). Türkçede hiçbir şey yapmaz.
- * Kurallar (iş kararı): TL fiyat, KDV, il/ilçe ve Türkiye kargo hesabı gösterilmez; fiyat yerine "teklif iste".
- * En az sipariş 1 palet = 36 koli (ürünler aynı palette karışık olabilir); adet koli ile girilir.
- * Özel koku en az 2 palet (72 koli); Oshibori'de 1 palet (36 koli) (Fragrance.customPallets). Baskılı: üretim 25 gün, nakliye teklifte. Baskısız: 5 günde hazır.
- * Numune ücretsiz, kargo müşteriye ait. Isıtıcı dolap fiyatsız gösterilir. Kur API'si çağrılmaz. */
 (function (root) {
   'use strict';
   const PALLET_CARTONS = 36, CUSTOM_FRAGRANCE_CARTONS = 72, MAX_CARTONS = 2000;
   const WHATSAPP = '905425699869';
   const REGIONS = 'AD AE AF AG AL AM AO AR AT AU AZ BA BB BD BE BF BG BH BI BJ BN BO BR BS BT BW BY BZ CA CD CF CG CH CI CL CM CN CO CR CU CV CY CZ DE DJ DK DM DO DZ EC EE EG ER ES ET FI FJ FR GA GB GD GE GH GM GN GQ GR GT GW GY HK HN HR HT HU ID IE IL IN IQ IR IS IT JM JO JP KE KG KH KM KN KR KW KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MG MK ML MM MN MO MR MT MU MV MW MX MY MZ NA NE NG NI NL NO NP NZ OM PA PE PG PH PK PL PS PT PY QA RO RS RU RW SA SB SC SD SE SG SI SK SL SM SN SO SR SS ST SV SY SZ TD TG TH TJ TL TM TN TO TR TT TW TZ UA UG US UY UZ VA VC VE VN VU WS XK YE ZA ZM ZW'.split(' ');
   const pure = { PALLET_CARTONS, CUSTOM_FRAGRANCE_CARTONS, MAX_CARTONS, REGIONS,
-    // Koli sayısı kuralı; hata yoksa ''. Metinler Türkçe kaynak anahtarlarıdır (HLI18n.t ile çevrilir).
-    // Özel koku alt sınırı (koli): ürüne göre palet × 36 (Oshibori 1 palet, diğerleri 2 palet).
     customCartons(productId) { const pallets = root.Fragrance?.customPallets?.(productId) ?? (productId === 'OSHIBORI' ? 1 : 2); return pallets * PALLET_CARTONS; },
     cartonError(cartons, customFragrance, productId) {
       if (!Number.isSafeInteger(cartons) || cartons < 1 || cartons > MAX_CARTONS) return 'Koli sayısını 1 ile 2.000 arasında bir tam sayı olarak yazın.';
@@ -30,7 +23,6 @@
   const doc = root.document, t = (s, v) => I.t(s, v), $ = id => doc.getElementById(id);
   const fmt = n => I.number(n);
 
-  // Türkiye'ye özel hesaplar devre dışı: TCMB kuru alınmaz, yardım mesajı fiyat taşımaz.
   root.ensureOshiboriRate = function () {};
   root.getHijyenLabSummaryHelpContext = function () { return null; };
 
@@ -47,7 +39,6 @@
     return t('En az sipariş 1 palettir (36 koli). Farklı ürünler aynı palette birleştirilebilir.') + (size ? ' ' + t('{product}: koli içi {carton} adet · 1 palet = {pallet} adet.', { product: productLabel(), carton: fmt(size), pallet: fmt(size * PALLET_CARTONS) }) : '');
   }
 
-  // 1) Açılış: tahmini teslim tarihi ve Türkiye minimumları yerine yurt dışı kuralları.
   function welcome() {
     const delivery = $('welcomeDelivery');
     if (delivery && !$('foreignDelivery')) delivery.after(el('p', { id: 'foreignDelivery', className: 'foreignNote' }));
@@ -57,7 +48,6 @@
     if ($('foreignMinimum')) $('foreignMinimum').textContent = minimumText();
   }
 
-  // 2) Fiyat sayfası yerine teklif isteği.
   let panel = null, sent = false, capabilities = null;
   function field(id, label, input, hint) { input.id = id; const l = el('label', { className: 'foreignField', htmlFor: id }, el('span', { textContent: label })); l.append(input); if (hint) l.append(el('small', { textContent: hint })); return l; }
   function build() {
@@ -80,7 +70,7 @@
     const consentLabel = el('label', { className: 'requestConsent', htmlFor: 'fqConsent' }, consent, el('span', { textContent: t('Yukarıdaki bilgilerle talebimin kaydedilmesine ve talebim için benimle iletişime geçilmesine izin veriyorum.') }));
     const privacy = el('p', { className: 'hint' }, el('a', { href: 'kvkk-' + I.lang + '.html', target: '_blank', rel: 'noopener', textContent: t('KVKK Aydınlatma Metni') }));
     const send = el('button', { type: 'button', id: 'fqSend', className: 'primary full', textContent: t('Teklif isteğimi gönder') });
-    const whatsapp = el('a', { id: 'fqWhatsApp', className: 'outline full foreignWhatsApp', target: '_blank', rel: 'noopener', textContent: t('WhatsApp ile sor') });
+    const whatsapp = el('a', { id: 'fqWhatsApp', className: 'outline full foreignWhatsApp waButton', target: '_blank', rel: 'noopener', textContent: t('WhatsApp ile sor') });
     const statusLine = el('p', { id: 'fqStatus', role: 'status' });
     const heaterHost = el('div', { id: 'fqHeater' });
     panel = el('section', { id: 'foreignQuote', className: 'foreignQuote' },
@@ -106,6 +96,7 @@
     send.addEventListener('click', submit);
   }
   function cartonsValue() { const v = Number(panel.controls.cartons.value); return Number.isFinite(v) ? Math.round(v) : NaN; }
+  function quoteCodeField() { let code = null; try { code = root.HijyenLabReorder?.code?.(); } catch { code = null; } return typeof code === 'string' && /^HL-[A-HJ-NP-Z2-9]{6}$/.test(code) ? { quoteCode: code } : {}; }
   function customFragrance() { const f = fragranceInfo(); return f && f.id === 'other' ? String(f.customName || '').trim() : ''; }
   function sync() {
     if (!panel) return;
@@ -120,12 +111,10 @@
     const count = cartonsValue();
     const pallets = Math.round(count / PALLET_CARTONS * 100) / 100;
     $('fqUnits').textContent = size && Number.isSafeInteger(count) && count > 0 ? t(pallets === 1 ? '{cartons} koli × {carton} adet = {units} adet (1 palet)' : '{cartons} koli × {carton} adet = {units} adet ({pallets} palet)', { cartons: fmt(count), carton: fmt(size), units: fmt(count * size), pallets: fmt(pallets) }) : '';
-    // Koli sayısı yazılırken anında uyarı: geçersiz/özel koku alt sınırı hatası ya da 1 paletin altı bilgisi.
     const typed = String(c.cartons.value).trim() !== '', cartonProblem = typed ? pure.cartonError(count, !!custom, productId()) : '';
     $('fqCartonsWarn').textContent = cartonProblem ? t(cartonProblem) : typed && count >= 1 && count < PALLET_CARTONS ? t('Bu miktar 1 paletin (36 koli) altında. Farklı ürünlerle aynı palette birleştirebilir ya da koli sayısını artırabilirsiniz.') : '';
     c.whatsapp.href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(message());
     c.send.disabled = sent || !c.consent.checked;
-    // Isıtıcı dolap (BM21 hariç), fiyatsız; özet sayfasındaki blok buraya taşınır.
     const heater = $('heaterOffer');
     if (heater && heater.parentElement !== $('fqHeater')) $('fqHeater').append(heater);
     if (heater) heater.hidden = !root.HijyenLabHeaterOffer?.applies(productId());
@@ -162,7 +151,7 @@
     if (!(await leadEnabled())) { say(t('Talep formu şu anda kullanılamıyor. Lütfen WhatsApp ile bize yazın.')); return; }
     const standard = !custom && base.fragrance ? base.fragrance : null;
     const kind = !custom && standard && (base.printMode === 'unprinted' || base.design) ? 'complete' : 'contact_request';
-    const payload = { requestId: root.crypto.randomUUID(), kind, printMode: base.printMode, consent: { accepted: true, version: 'lead-v1' }, productId: base.productId, quantity: n * size, fragrance: custom ? null : standard, contact: info, design: base.printMode === 'unprinted' ? null : base.design, heaterQuantity: base.heaterQuantity || null, market: { lang: I.lang, country: c.country.value, cartons: n, customFragrance: custom } };
+    const payload = { requestId: root.crypto.randomUUID(), kind, printMode: base.printMode, consent: { accepted: true, version: 'lead-v1' }, productId: base.productId, quantity: n * size, fragrance: custom ? null : standard, contact: info, design: base.printMode === 'unprinted' ? null : base.design, heaterQuantity: base.heaterQuantity || null, ...quoteCodeField(), market: { lang: I.lang, country: c.country.value, cartons: n, customFragrance: custom } };
     c.send.disabled = true; say(t('Talebiniz gönderiliyor…'));
     try {
       const response = await root.fetch('/api/leads', { method: 'POST', credentials: 'same-origin', cache: 'no-store', headers: { 'content-type': 'application/json' }, body: JSON.stringify(payload) });
@@ -176,22 +165,16 @@
     } finally { sync(); }
   }
 
-  // 3) Ücretsiz numune: kargo ücreti müşteriye aittir.
   function sample() {
     const form = $('sampleName')?.closest('form,section,dialog,div');
     if (form && !$('foreignSampleNote')) { const note = el('p', { id: 'foreignSampleNote', className: 'foreignNote', textContent: t('Numune ücretsizdir; kargo ücreti alıcıya aittir.') }); const first = form.querySelector('p'); if (first) first.after(note); else form.prepend(note); }
   }
-  // Gizlilik bildirimi bağlantıları dilin kendi sayfasına gider (Türkçe kvkk.html aynen kalır).
   function links() { for (const a of doc.querySelectorAll('a[href="kvkk.html"]')) a.setAttribute('href', 'kvkk-' + I.lang + '.html'); }
-  // Özel koku seçildiyse gizli adet alanı yurt dışı alt sınırına (ürünün özel koku kolisi × koli içi adet) çekilir;
-  // aynı kural (ör. en az 72 koli, Oshibori 36 koli) teklif isteğinde ayrıca uygulanır.
   function customQuantity() { const q = $('qty'), size = cartonSize(); if (!q || !customFragrance() || !size) return; const min = pure.customCartons(productId()) * size; if (Number(q.value) < min) { q.value = String(min); q.dispatchEvent(new root.Event('input', { bubbles: true })); q.dispatchEvent(new root.Event('change', { bubbles: true })); } }
-  // Türkiye fiyat metinleri (birim fiyat, KDV notu, fiyat dökümü) yabancı dilde gizlenmekle kalmaz, sayfadan çıkarılır.
   function scrub() {
     for (const n of doc.querySelectorAll('[data-commercial-prices],[data-commercial-vat],[data-commercial-quantities],#pricing details.priceNotes,#pricing h2 > small,#domesticNote')) n.remove();
     for (const id of ['breakdown', 'deliveryNote']) { const e = $(id); if (e && e.childNodes.length) e.replaceChildren(); }
   }
-  // Türkçe yurt dışı modunda (?teslim=yurtdisi) "fiyat" düğmeleri teklif isteğine döner (yabancı dillerde sözlük aynısını yapar).
   const TR_ABROAD = Object.freeze({ 'Tercihimi onayla ve fiyatı gör': 'Tercihimi onayla ve teklif iste', 'Görsel yüklemeden fiyat al': 'Görsel yüklemeden teklif iste', 'Fiyatı gör →': 'Teklif iste →', 'Fiyatınız': 'Teklif isteğiniz', 'Fiyat / teklif': 'Teklif isteği', 'Merhaba, fiyat teklifi almak istiyorum.': 'Merhaba, yurt dışı teslim için teklif almak istiyorum.' });
   function abroadWording() {
     if (I.lang !== 'tr') return;

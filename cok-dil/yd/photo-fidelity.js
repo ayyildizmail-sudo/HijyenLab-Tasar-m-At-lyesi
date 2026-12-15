@@ -1,4 +1,3 @@
-/* Source-resolution white-carrier preview. Geometry is evidence-based planar approximation, never type reconstruction. */
 (function(root){'use strict';
 const E=typeof module!=='undefined'?require('./ink-extraction.js'):root.LocalInkExtraction;
 const P=typeof module!=='undefined'?require('./photo.js'):root.PhotoReference;
@@ -13,7 +12,6 @@ function carrier(data,w,h,inkBox,sourceW=w,sourceH=h){
  const columns=Array.from({length:w},()=>[]);for(const i of part.pts)columns[i%w].push(Math.floor(i/w));const x0=Math.ceil(part.box[0]+bw*.15),x1=Math.floor(part.box[2]-bw*.15),top=[],bottom=[];
  for(let x=x0;x<=x1;x++){const a=columns[x].sort((a,b)=>a-b);if(a.length<bh*.4)continue;top.push([x,a[Math.floor(a.length*.02)]]);bottom.push([x,a[Math.floor(a.length*.98)]]);}
  const t=line(top),b=line(bottom);if(!t||!b||t.residual>bh*.04||b.residual>bh*.04||Math.abs(t.a-b.a)>.16)return null;
- // Use the central body, not serrated seals; retain original coordinate trace.
  const left=Math.max(part.box[0]+bw*.08,Math.min(inkBox[0]-2,x0)),right=Math.min(part.box[2]-bw*.08,Math.max(inkBox[2]+2,x1));
  const slope=(t.a+b.a)/2, inset=Math.max(1,bh*.025);const corner=(x,edge,offset)=>{const mid=((t.a+b.a)*x+t.b+b.b)/2;const xx=(x+slope*mid-slope*(edge.b+offset))/(1+slope*edge.a);return{x:xx,y:edge.a*xx+edge.b+offset};};const q=[corner(left,t,inset),corner(right,t,inset),corner(right,b,-inset),corner(left,b,-inset)].map(p=>({x:p.x*sourceW/w,y:p.y*sourceH/h}));
  const box=[Math.max(0,Math.floor(Math.min(...q.map(p=>p.x)))),Math.max(0,Math.floor(Math.min(...q.map(p=>p.y)))),Math.min(sourceW,Math.ceil(Math.max(...q.map(p=>p.x)))),Math.min(sourceH,Math.ceil(Math.max(...q.map(p=>p.y))))];
@@ -23,9 +21,6 @@ function carrier(data,w,h,inkBox,sourceW=w,sourceH=h){
 function matte(raw,w,h,options={}){
  const n=w*h,lum=Float32Array.from({length:n},(_,i)=>(raw[i*4]+raw[i*4+1]+raw[i*4+2])/3),r=Math.max(5,Math.round(Math.min(w,h)*.045)),bg=[0,1,2].map(k=>E.filter(E.filter(Float32Array.from(lum,(_,i)=>raw[i*4+k]),w,h,r),w,h,r,false)),near=Float32Array.from(lum,(_,i)=>(bg[0][i]+bg[1][i]+bg[2][i])/3),chroma=Float32Array.from(lum,(_,i)=>Math.max(raw[i*4],raw[i*4+1],raw[i*4+2])-Math.min(raw[i*4],raw[i*4+1],raw[i*4+2]));
  const seeds=Float32Array.from(lum,(v,i)=>(v<105||chroma[i]>45)?1:0),nearSeed=E.filter(seeds,w,h,2),weak=Uint8Array.from(lum,(v,i)=>nearSeed[i]&&(seeds[i]||(near[i]-v>8&&v<215)||(chroma[i]>25&&v<210))?1:0),out=new Uint8ClampedArray(raw.length);let strong=0,retained=0;
- // Thin genuine outlines have repeated local source color even without a
- // 3x3 interior. Keep those pixels; only inconsistent chromatic edge mixtures
- // fall through to the existing substrate/foreground alpha estimate.
  function coherentBand(i){
   const x=i%w,y=Math.floor(i/w),j=i*4;let support=0;
   for(let dy=-3;dy<=3;dy++)for(let dx=-3;dx<=3;dx++){const xx=x+dx,yy=y+dy;if(xx<0||yy<0||xx>=w||yy>=h)continue;const k=(yy*w+xx)*4;if([0,1,2].every(ch=>Math.abs(raw[k+ch]-raw[j+ch])<=5))support++;}
@@ -40,13 +35,8 @@ function matte(raw,w,h,options={}){
  for(let i=0;i<n;i++)if(lum[i]<110){strong++;if(out[i*4+3]>128)retained++;}
  return{data:out,quality:{strongInkPixels:strong,retainedStrongInkPixels:retained,coverage:strong?retained/strong:0},limitations:['Foreground and edge coverage estimated per connected ink component against local white substrate; colors are approximate.','Faint neutral details and shadows can remain ambiguous.']};
 }
-// Only the carrier-qualified planar path supplies source marking regions. A
-// detached low-contrast neutral crease at a carrier edge is not a printed mark.
-// Interior grays and any dark/chromatic component remain untouched.
 function excludeCarrierFragments(data,w,h,c,H,raw,sourceW,sourceH){
  if(!Array.isArray(c.inkRegions)||!c.inkRegions.length)return [];
- // Require continuity into a broad neutral region OUTSIDE the photographed
- // carrier plane. Isolated printed gray marks, even near its edge, do not qualify.
  const exterior=new Uint8Array(sourceW*sourceH),q=c.quad.map(p=>({x:p.x-c.box[0],y:p.y-c.box[1]}));
  const edgeY=(x,a,b)=>a.y+(b.y-a.y)*(x-a.x)/(b.x-a.x);
  const substrate=Uint8Array.from({length:sourceW*sourceH},(_,i)=>{const a=raw.subarray(i*4,i*4+3);return Math.max(...a)<190&&Math.max(...a)-Math.min(...a)<40?1:0;});

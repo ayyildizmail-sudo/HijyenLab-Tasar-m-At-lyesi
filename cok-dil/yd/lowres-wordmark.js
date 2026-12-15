@@ -1,5 +1,3 @@
-/* eslint-disable @typescript-eslint/no-require-imports -- Shared browser/Node image module. */
-/* Bounded two-tone source isocontours. No OCR, substitute font or invented strokes. */
 (function(root){'use strict';
 const node=typeof module!=='undefined',B=node?require('./background.js'):root.BackgroundAnalysis,E=node?require('./ink-extraction.js'):root.LocalInkExtraction;
 const median=a=>a.slice().sort((a,b)=>a-b)[Math.floor(a.length/2)],hex=a=>'#'+a.map(v=>Math.round(v).toString(16).padStart(2,'0')).join('');
@@ -12,7 +10,6 @@ function analyze(data,w,h,trace=()=>{}){
  if(backgroundCount/(w*h)<.65)return reject('insufficient-uniform-native-ground');const foreignParts=E.components(foreign,w,h),edgeWidth=2,interiorForeign=foreignParts.filter(p=>p.pts.length>=2&&!(p.box[2]<=edgeWidth||p.box[0]>=w-edgeWidth||p.box[3]<=edgeWidth||p.box[1]>=h-edgeWidth));if(interiorForeign.length||bad>w*h*.025)return reject('additional-color-family-or-photo');
  const threshold=.32,mask=Uint8Array.from(alpha,(a,i)=>a>=threshold&&residual[i]<=18?1:0),t=topology(mask,w,h),parts=t.components;if(parts.length<2||parts.length>40)return reject('unsupported-component-layout');if(parts.some(p=>p.pts.length<2||p.box[0]<2||p.box[1]<2||p.box[2]>w-2||p.box[3]>h-2))return reject('clipped-or-single-pixel-ambiguity');
  const coverage=parts.reduce((n,p)=>n+p.pts.length,0)/(w*h);if(coverage<.012||coverage>.30)return reject('unsupported-ink-density');const bounds=[Math.min(...parts.map(p=>p.box[0])),Math.min(...parts.map(p=>p.box[1])),Math.max(...parts.map(p=>p.box[2])),Math.max(...parts.map(p=>p.box[3]))],bw=bounds[2]-bounds[0],bh=bounds[3]-bounds[1];if(Math.max(bw,bh)/Math.min(bw,bh)<1.5)return reject('not-an-elongated-wordmark');
- // Broad multi-level fills are not antialias and cannot be collapsed as letters.
  let interior=0,intermediateInterior=0;for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){const i=y*w+x;if(!mask[i])continue;if([i-1,i+1,i-w,i+w].every(j=>mask[j])){interior++;if(alpha[i]<.72)intermediateInterior++;}}if(interior>30&&intermediateInterior/interior>.65)return reject('broad-intermediate-tone-not-antialias');
  trace({stage:'lowres-wordmark-source',background:hex(bg),foreground:hex(fg),sampledForeground,components:parts.length,holes:t.holes,bounds,coverage});return {bg,fg,sampledForeground,neutralLight,alpha,residual,mask,parts,holes:t.holes,bounds,threshold,detection,flat,coverage,foreignBoundaryPixels:bad};
 }

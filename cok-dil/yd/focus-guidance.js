@@ -1,8 +1,6 @@
-/* Screen-only attention guidance. Existing controls, input handlers and artwork stay owned by their modules. */
 (function (root) {
   'use strict';
   const GROUP = 'data-focus-group', ACTIVE = 'data-focus-active', PASSIVE = 'data-focus-passive';
-  // Stable, real containers: descendants added later inherit their existing group's ownership.
   const GROUPS = Object.freeze([
     ['product-context', '#journeyProductContext'],
     ['product', '.productPicker'],
@@ -85,8 +83,6 @@
   function passiveAllowed(node, active, picker) {
     if (!visible(node) || !active || active.contains(node) || node.contains(active)) return false;
     if (node.matches(PROTECTED) || node.querySelector(PROTECTED)) return false;
-    // The current product stays perfectly clear while choosing/changing it. Only
-    // its collapsed, noninteractive description becomes gently secondary later.
     if (node.id === 'journeyProductDescription' && visible(picker)) return false;
     return true;
   }
@@ -108,8 +104,6 @@
     }
     function discover() {
       for (const [name, selector] of GROUPS) for (const node of doc.querySelectorAll(selector)) register(node, name);
-      // Both rearOptional disclosures have different jobs. Resolve the sponsor
-      // container by its real input instead of depending on its sibling index.
       const sponsor = get('rearSponsorUpload')?.closest('details');
       if (sponsor) { register(sponsor, 'rear-sponsor'); if (sponsor.getAttribute(GROUP) !== 'rear-sponsor') sponsor.setAttribute(GROUP, 'rear-sponsor'); }
       for (const node of doc.querySelectorAll(CONTEXTS)) contexts.add(node);
@@ -157,7 +151,6 @@
       const previousStage = stage;
       const nextStage = currentStage(), changed = nextStage !== stage; stage = nextStage;
       const nextOpening = main.classList.contains('welcomeEmpty'), openingChanged = opening !== nextOpening; opening = nextOpening;
-      // A fresh blank welcome is a new start, not the last task's attention state.
       if (opening && stage === 'design' && (openingChanged || (changed && previousStage))) {
         engaged = false; keyboardIntent = false;
         if (active) attr(active, ACTIVE, false);
@@ -167,8 +160,6 @@
       const dialog = activeDialog();
       if (dialog) { activate(dialog); context(); return; }
       const focused = visible(doc.activeElement) ? nearest(doc.activeElement) : null;
-      // Existing native navigation focuses a heading. Keep its useful default
-      // subpanel (e.g. quote contact) rather than framing the entire long section.
       if (focused && editing(doc.activeElement)) activate(focused);
       else if (changed || (stage === 'design' && openingChanged)) activate(defaultGroup(stage));
       else if (preferred && visible(preferred)) activate(preferred);
@@ -184,26 +175,20 @@
     const observer = root.MutationObserver ? new root.MutationObserver(records => {
       let preferred = null, changed = false, additions = false;
       for (const record of records) {
-        // Direct body/main additions only: never observe text/price/field churn.
         if (record.type === 'childList') { additions = true; changed = true; continue; }
         if (record.target === main && record.attributeName === 'class') { changed = true; continue; }
         if (!groups.has(record.target)) continue;
         changed = true;
-        // Becoming eligible is not a request to edit: optional extra logos and
-        // source comparisons must never steal the appearance-review frame.
         if ((record.attributeName === 'open' && record.target.open) || (record.attributeName === 'hidden' && !record.target.hidden && record.target.matches(REVEALED_WORK))) preferred = record.target;
       }
       if (additions) discover();
       if (changed) schedule(preferred);
     }) : null;
     function attention(event) {
-      // Browser focus() also emits trusted focusin: only actual input intent may
-      // start guidance. Hover and initialization must leave the welcome clear.
       if (event.type === 'keydown') {
         if (event.isTrusted && event.key === 'Tab') keyboardIntent = true;
         else if (event.isTrusted && !event.metaKey && !event.ctrlKey && !event.altKey &&
           (event.key === 'Enter' || event.key === ' ' || event.key?.startsWith('Arrow'))) {
-          // Native keyboard activation/selection is deliberate, like a press.
         } else return;
         if (event.key === 'Tab') return;
       }
@@ -217,10 +202,7 @@
         engaged = true; keyboardIntent = false;
       }
       if (event.type === 'focusin' && /^H[1-6]$/.test(event.target?.tagName || '') && STAGES.includes(node?.id)) node = defaultGroup(node.id);
-      // A drifting mouse is not a request to leave a field being edited.
-      // Native focus and an intentional first press can still switch immediately.
       if (event.type === 'pointerover' && editing(doc.activeElement) && nearest(doc.activeElement) !== node) return;
-      // Constant-time fast path for pointer movement inside the same panel.
       if (!node || node === active) return;
       activate(node);
     }
@@ -228,9 +210,6 @@
       node.addEventListener(type, fn, options); listeners.push(() => node.removeEventListener(type, fn, options));
     }
     discover();
-    // Intent checks are constant-time; repeated input causes no writes, layout or bitmap work.
-    // Capture runs before the target action/default so the first tap/keystroke
-    // always acts on an already crisp, fully enabled real control.
     for (const type of ['focusin', 'pointerdown', 'pointerover', 'keydown', 'input', 'change']) listen(doc, type, attention, { capture: true, passive: true });
     listen(doc, 'close', () => sync(), true);
     if (observer) { observer.observe(doc.body, { childList: true }); observer.observe(main, { childList: true, attributes: true, attributeFilter: ['class'] }); }

@@ -1,4 +1,3 @@
-/* Exact flat-ink paths. No raster embedding, invented curves or palette reduction. */
 (function(root){'use strict';
 function trace(data,width,height,{maxPixels=1000000,maxRuns=120000,maxInks=3}={}){
  if(!Number.isSafeInteger(width)||!Number.isSafeInteger(height)||width<1||height<1||width*height>maxPixels||data?.length!==width*height*4)return {ok:false,reason:'pixel-limit-or-invalid-frame'};

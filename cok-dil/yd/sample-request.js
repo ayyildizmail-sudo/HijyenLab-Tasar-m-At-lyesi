@@ -1,5 +1,3 @@
-/* Free sample request: customer fills name, phone, address and interests; the message opens in
- * WhatsApp for the customer to send. Nothing is stored or sent automatically; no quantity is promised. */
 (function (root) {
   'use strict';
   const PRODUCTS = Object.freeze([
@@ -63,7 +61,7 @@
     group('sampleProducts', 'İlgilendiğiniz ürünler', PRODUCTS, 'sampleProduct');
     group('sampleScents', 'Koku tercihiniz (isteğe bağlı)', SCENTS, 'sampleScent');
     const error = doc.createElement('p'); error.id = 'sampleError'; error.setAttribute('role', 'alert'); error.hidden = true;
-    const send = doc.createElement('button'); send.type = 'submit'; send.className = 'primary'; send.textContent = 'WhatsApp ile gönder';
+    const send = doc.createElement('button'); send.type = 'submit'; send.className = 'primary waButton'; send.textContent = 'WhatsApp ile gönder';
     const note = doc.createElement('small'); note.textContent = 'Bilgileriniz kaydedilmez; mesaj WhatsApp\'ta açılır, siz gönderirsiniz.';
     form.append(error, send, note);
     box.append(summary, intro, form);
@@ -90,19 +88,28 @@
     const opener = doc.createElement('button'); opener.type = 'button'; opener.id = 'sampleOpener'; opener.className = 'linkButton';
     opener.textContent = 'Önce ürünü görmek ister misiniz? Ücretsiz numune isteyin';
     opener.addEventListener('click', () => { box.open = true; box.scrollIntoView({ behavior: 'smooth', block: 'start' }); doc.getElementById('sampleName').focus({ preventScroll: true }); });
+    openForm = () => { box.open = true; box.scrollIntoView({ behavior: 'smooth', block: 'start' }); return true; };
     doc.getElementById('welcomeDelivery')?.after(opener);
-    // Ana siteden doğrudan numune formu: ?numune=1 (ya da #numune) ile form açık gelir ve görünür alana kaydırılır.
     if (wantsSample(root.location)) {
       box.open = true;
+      const pre = sampleProduct(root.location);
+      if (pre) for (const c of form.querySelectorAll('input[name=sampleProduct]')) if (c.value === pre) c.checked = true;
       const show = () => box.scrollIntoView({ block: 'start' });
       if (doc.readyState === 'complete') root.setTimeout(show, 0); else root.addEventListener('load', show, { once: true });
     }
   }
+  let openForm = null;
+  function open() { return openForm ? openForm() : false; }
   function wantsSample(loc) {
     try { return !!loc && (new URLSearchParams(loc.search || '').get('numune') === '1' || loc.hash === '#numune'); } catch { return false; }
   }
 
-  const api = { PRODUCTS, SCENTS, validate, message, link, mount, wantsSample };
+  function sampleProduct(loc) {
+    if (!wantsSample(loc)) return '';
+    try { const id = String(new URLSearchParams(loc.search || '').get('urun') || '').trim().toUpperCase(); return PRODUCTS.some(p => p[0] === id) ? id : ''; } catch { return ''; }
+  }
+
+  const api = { PRODUCTS, SCENTS, validate, message, link, mount, wantsSample, sampleProduct, open };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else {
     root.HijyenLabSampleRequest = api;

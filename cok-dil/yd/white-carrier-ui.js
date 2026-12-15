@@ -1,4 +1,3 @@
-/* Candidate review is separate from committed design. No personal/text classification is claimed. */
 let pendingWhiteCarrier=null;
 const whiteCarrierPanel=document.createElement('section');whiteCarrierPanel.id='whiteCarrierPanel';whiteCarrierPanel.hidden=true;
 whiteCarrierPanel.innerHTML='<h1>Kullanılacak logo bu mu?</h1><p class="subtitle">Fotoğraftan önerilen alanı orijinaliyle karşılaştırın.</p><div class="brandRegionCompare"><div><h2>Yüklediğiniz fotoğraf</h2><img id="whiteCarrierOriginal" alt="Yüklenen kaynak fotoğraf"></div><div><h2>Önerilen logo</h2><img id="whiteCarrierProposed" alt="Beyaz zeminde marka alanı önerisi"></div></div><p class="notice light">Yalnız marka ve gerekli yazılar kalmalı. İsim, telefon, ilgisiz yazı veya istemediğiniz başka bir marka varsa bu öneriyi kullanmayın. Tüm harfleri, simgeleri ve yönünü kontrol edin. Bu yöntem beyaz ambalaj önizlemesi içindir; baskı dosyası değildir.</p><button id="acceptWhiteCarrier" class="primary full">Evet, bu logoyu ambalajda göster</button><button id="rejectWhiteCarrier" class="back">Bu alan doğru değil · başka görsel yükle</button>';
@@ -7,7 +6,6 @@ function clearWhiteCarrierProposal(){pendingWhiteCarrier=null;whiteCarrierPanel.
 function showWhiteCarrierProposal(extracted,sourceData){
  const token=processingContext?.token;if(!token||!processingSession.isCurrent(token))return;
  const proposal={extracted,sourceData,token,previewReady:false,originalReady:false};pendingWhiteCarrier=proposal;
- // Never put this unconfirmed candidate or the raw packaging onto the mockup.
  state.logo=null;state.photoLayout=null;state.processingResult=null;state.removed=true;state.sourcePhoto=sourceData;state.sourceKind='candidate';state.designBlocked=false;state.extractionApproximate=false;state.extractionApprovalRequired=true;state.whiteCarrierWhiteOnly=false;logoImg=null;photoImg=null;
  invalidateQuote();refresh();['design','pricing','summary','photoEditor','pdfPicker'].forEach(id=>$(id).hidden=true);whiteCarrierPanel.hidden=false;globalThis.HijyenLabResponsiveJourney?.enter('whiteCarrierPanel');
  const original=$('whiteCarrierOriginal'),preview=$('whiteCarrierProposed'),accept=$('acceptWhiteCarrier');accept.disabled=true;original.removeAttribute('src');preview.removeAttribute('src');const current=()=>pendingWhiteCarrier===proposal&&processingSession.isCurrent(token);const enable=()=>{if(current())accept.disabled=!(proposal.previewReady&&proposal.originalReady);};const fail=()=>{if(current()){proposal.previewReady=false;proposal.originalReady=false;accept.disabled=true;status('Logo önerisi açılamadı; başka bir görsel yükleyin.');}};original.onload=()=>{if(current()&&original.naturalWidth>0){proposal.originalReady=true;enable();}};original.onerror=fail;original.src=sourceData;const reader=new FileReader();reader.onload=()=>{if(!current())return;preview.onload=()=>{if(current()&&preview.naturalWidth>0){proposal.previewReady=true;enable();}};preview.onerror=fail;preview.src=reader.result;};reader.onerror=fail;reader.readAsDataURL(extracted.file);status('Logo alanı önerildi; görüntüler açıldıktan sonra karşılaştırın. Henüz ambalaja uygulanmadı.');
@@ -16,13 +14,11 @@ function automaticWhiteCarrierEligible(extracted){
  const p=extracted?.processing,o=p?.orientation;
  return !!(extracted?.whiteCarrier&&!extracted.sourceLimited&&!extracted.needsRegionSelection&&p?.carrierDomainEvidence?.basis==='independent-bounded-neutral-substrate'&&p.sourceCompleteness?.applicable===true&&p.sourceCompleteness.complete===true&&p.retention?.basis==='independent-uneroded-carrier-support'&&p.retention.passed===true&&p.rowRefinement?.basis==='independent-header-subtitle-component-regions'&&p.rowRefinement.passed===true&&p.rowRefinement.sourceRGBUnchanged===true&&o?.method==='chromatic-header-neutral-subtitle-layout'&&o.chromaticGlyphs>=4&&o.subtitleGlyphs>=4&&p.orientationAmbiguous180===false);
 }
-// Derived PNGs retain their source candidate without replacing the original upload.
 const whiteCarrierFlatSources=new WeakMap();
 function verifyFlatProposalRoundtrip(expected,actual){
  if(expected.length!==actual.length)return false;
  for(let i=0;i<expected.length;i+=4){const a=expected[i+3];if(a!==actual[i+3])return false;if(!a)continue;const white=expected[i]===255&&expected[i+1]===255&&expected[i+2]===255,tolerance=a===255||white?0:Math.ceil(255/a);for(let k=0;k<3;k++)if(Math.abs(expected[i+k]-actual[i+k])>tolerance)return false;}return true;
 }
-// Local QA readout only: reason codes, never source pixels, names or arbitrary errors.
 let flatProposalDiagnosticURL=null;
 function flatProposalDiagnostic(code,artifacts=null){
  if(!['localhost','127.0.0.1','[::1]'].includes(globalThis.location?.hostname))return;
@@ -54,7 +50,6 @@ async function commitWhiteCarrier(proposal,automatic=false){
  const token=proposal?.token,sourceSHA=processingSession.getState?.().source?.sha256||null;
  const current=()=>processingContext?.token===token&&processingSession.isCurrent(token)&&(processingSession.getState?.().source?.sha256||null)===sourceSHA;
  if(!proposal||!current()||automatic&&(!sourceSHA||!automaticWhiteCarrierEligible(proposal.extracted)))return false;
- // White-carrier alpha has no proof for a colored substrate. Never overwrite an explicit customer choice.
  if(state.bgSource==='manual'&&(state.bg?.toLowerCase()!=='#ffffff'||state.bgPantone))return false;
  if(!automatic&&(!proposal.previewReady||!proposal.originalReady||pendingWhiteCarrier!==proposal))return false;
  const manualWhite=state.bgSource==='manual',beforePreparation=loading;

@@ -1,21 +1,12 @@
-/* Adımları (tasarım → arka yüz → koku → teklif → özet) tarayıcı geçmişine yazar: geri tuşu önceki adıma döner.
-   - Adresi değiştirmez (yalnız history.state). İlk adım replaceState ile işaretlenir; ilk adımda geri tuşu önceki sayfaya
-     (iframe içindeyken ana sitenin önceki sayfasına) gider.
-   - Uygulama içi "geri" düğmeleri de geçmişte geri gider (history.go), böylece ileri/geri yığını tarayıcıyla aynı kalır.
-   - Kaydedilmemiş tasarım varken sayfadan çıkışta tarayıcının standart uyarısı (beforeunload). Cihazdaki taslak güncelse
-     ya da teklif talebi gönderildiyse uyarı yok.
-   Not: app.js'teki üst seviye `let history` dizisi window.history'yi gölgeler; burada hep root.history kullanılır. */
 (function (root) {
   'use strict';
   const SCREENS = Object.freeze(['design', 'rear', 'fragrance', 'pricing', 'summary']);
-  // Saf yığın mantığı (test edilir). nav(screen) uygulamada görünen ekran değişince çağrılır.
   function createStack(initial) {
     let stack = [initial], idx = 0;
     return {
       get idx() { return idx; },
       get list() { return stack.slice(); },
       current() { return stack[idx]; },
-      // { op:'none' } | { op:'push', idx } | { op:'go', delta, idx }
       nav(screen) {
         if (screen === stack[idx]) return { op: 'none' };
         const back = stack.lastIndexOf(screen, idx - 1);
@@ -23,7 +14,6 @@
         stack = stack.slice(0, idx + 1); stack.push(screen); idx = stack.length - 1;
         return { op: 'push', idx };
       },
-      // Tarayıcı geri/ileri: hedef dizin (geçmişte kayıtlı). Ekran adı yığında yoksa kayıttan alınır.
       pop(toIdx, screen) {
         if (!Number.isInteger(toIdx) || toIdx < 0) return null;
         if (toIdx >= stack.length) { while (stack.length < toIdx) stack.push(stack[stack.length - 1]); stack[toIdx] = screen; }
@@ -77,7 +67,6 @@
     open(target);
     Promise.resolve().then(() => {
       applying = false;
-      // Ekran açılamadıysa (ör. tasarım sorunu) bu geçmiş kaydı gerçekte görünen ekrana göre düzeltilir.
       const actual = currentScreen();
       if (actual !== target) { stack.replace(actual); write('replaceState', actual, stack.idx); }
     });
@@ -89,7 +78,6 @@
     for (const id of ['design', 'rearPreview', 'fragrancePanel', 'pricing', 'summary']) { const node = el(id); if (node) observer.observe(node, { attributes: true, attributeFilter: ['hidden'] }); }
     root.addEventListener('popstate', onPop);
   }
-  // Çıkış uyarısı.
   function designStarted() { try { return typeof root.hasCustomerDesign === 'function' && !!root.hasCustomerDesign(); } catch { return false; } }
   function needsWarning() {
     if (!designStarted()) { sentWhileDesign = false; return false; }
@@ -100,6 +88,5 @@
   root.addEventListener('beforeunload', e => { if (!needsWarning()) return; e.preventDefault(); e.returnValue = ''; return ''; });
   function markSent() { sentWhileDesign = designStarted(); }
   root.HijyenLabStepHistory = Object.freeze({ ...api, currentScreen, needsWarning, markSent, stack: () => stack && stack.list, index: () => stack && stack.idx });
-  // Taslak geri yükleme ya da yerel durum ilk ekranı değiştirebilir; yükleme bitince başlar.
   if (doc.readyState === 'complete') start(); else root.addEventListener('load', start, { once: true });
 })(typeof window !== 'undefined' ? window : globalThis);

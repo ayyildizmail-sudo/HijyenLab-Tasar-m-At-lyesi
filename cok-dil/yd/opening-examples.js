@@ -1,8 +1,5 @@
-/* Gallery uses reviewed visible source crops only; it never changes customer/design/quote state. */
 (function(root){'use strict';
 const all=root.PrivatePreviewSamples||[];
-// Galeri her zaman seçili ürünün örneklerini gösterir (ürün sahibi kararı, 9 Aralık 2026). Yabancı dilde, o üründe uluslararası
-// markalı örnek (Hilton, Rixos, Swissôtel · 25×30 rulo) varsa yalnız onlar; yoksa ürünün kendi örnekleri.
 const INTERNATIONAL=['example-01','example-03','example-05'];
 const international=()=>!!(root.HLI18n&&root.HLI18n.foreign);
 let previewCovered=false;
@@ -54,7 +51,6 @@ function mount(doc){
  function chooseFace(next){allowFocusedPlay=false;if(face===next){render();schedule();return;}face=next;load();}
  doc.getElementById('sampleFront').onclick=()=>chooseFace('front');doc.getElementById('sampleBack').onclick=()=>chooseFace('back');
  panel.addEventListener('focusin',()=>{focused=true;allowFocusedPlay=false;schedule();});panel.addEventListener('focusout',e=>{focused=contains(e.relatedTarget);allowFocusedPlay=false;schedule();const settle=()=>{focused=contains(doc.activeElement);schedule();};if(root.queueMicrotask)root.queueMicrotask(settle);else Promise.resolve().then(settle);});
- // Touch boundary/compatibility events and sticky CSS :hover must not stop autoplay.
  function hoverEnter(e){if(!hoverCapability?.matches||(root.PointerEvent&&e.pointerType!=='mouse'&&e.pointerType!=='pen'))return;hovered=true;schedule();}
  function hoverLeave(e){if(root.PointerEvent&&e.pointerType!=='mouse'&&e.pointerType!=='pen')return;hovered=false;schedule();}
  if(root.PointerEvent){panel.addEventListener('pointerenter',hoverEnter);panel.addEventListener('pointerleave',hoverLeave);}else{panel.addEventListener('mouseenter',hoverEnter);panel.addEventListener('mouseleave',hoverLeave);}

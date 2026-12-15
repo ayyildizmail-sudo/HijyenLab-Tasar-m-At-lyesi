@@ -17,7 +17,8 @@ if(!root.HijyenLabPhotoBusy){let count=0;const bar=document.createElement('div')
  const st=document.createElement('style');st.textContent='body.photoBusy #referenceRecovery>h2,body.photoBusy #referenceRecovery>p{display:none!important}body.photoBusy #status{visibility:hidden}';document.head.append(st);
  root.HijyenLabPhotoBusy=Object.freeze({on(){count++;bar.hidden=false;document.body.classList.add('photoBusy');},off(){count=Math.max(0,count-1);if(!count){bar.hidden=true;document.body.classList.remove('photoBusy');}},active:()=>count>0});}
 const busy=root.HijyenLabPhotoBusy;
-const currentFile=()=>typeof lastUploadedFile==='undefined'?null:lastUploadedFile;
+// Çerçeve ekranına (package-photo-ui) giden fotoğrafta tahmin ve yazı okuma çalışmaz; müşteri çerçeveyi kendisi seçer.
+const currentFile=()=>{const f=typeof lastUploadedFile==='undefined'?null:lastUploadedFile;return root.PackagePhotoUI?.owns?.(f)?null:f;};
 function syncNote(){if(!noteFor)return;const current=currentFile();if((current&&current.name!==noteFor)||state.removed){note.hidden=true;note.textContent='';noteFor=null;}}
 
 // Yalnız mevcut akışın vazgeçtiği durumlar: desteklenmeyen fotoğraf veya ekran görüntüsü
@@ -27,11 +28,16 @@ function placementFailed(){
  return !!state.designBlocked&&!state.logo&&!state.photoLayout&&(!!state.screenSelectionRequired||!!root.ReferenceRecovery?.eligible?.(state));
 }
 // Kamera fotoğrafı yanlışlıkla hazır logo sayılıp sahnenin tamamı ambalaja kondu mu? (yalnız JPEG/HEIC fotoğraflar)
+// Ürün fotoğrafı yoluyla aynı ölçüt: görsel düz çizim olarak tanındıysa (çerçeve/panel kesiti, düz renk önerisi, teknik çizim)
+// yalnız JPEG olduğu için sahne sayılmaz; aksi halde düz logo JPEG'lerinde gereksiz 25 MB model sorusu çıkıyordu.
 function photoTakenAsLogo(file){
- return !state.designProcessing&&!state.textDesign&&!state.logoDesign&&!!state.logo&&!state.photoLayout&&/^image\/(jpeg|heic|heif)$/i.test(file?.type||'');
+ const method=state.processingResult?.method||'native-logo';
+ return method==='native-logo'&&!state.technicalSheetDetected&&!state.designProcessing&&!state.textDesign&&!state.logoDesign&&!!state.logo&&!state.photoLayout&&/^image\/(jpeg|heic|heif)$/i.test(file?.type||'');
 }
 // Sahne fotoğrafında yazı görüntünün küçük bir kısmıdır ve arka plan çok renklidir; düz zeminli logo dosyasında değildir
-const looksLikeScene=result=>result.coverage<.25&&result.sceneColors>=25; // ölçüm: fotoğraflar ≥38, düz zeminli logolar ≤15
+// JPEG gürültüsü düz logoda da çok sayıda seyrek renk üretir (ör. otel logosu: 28 renk kutusu, yalnız 2 renk ailesi);
+// bu yüzden sahne kararı ayrıca belirgin renk ailesi sayısına bakar (ölçüm: tabela fotoğrafları 9–13, düz logo JPEG'leri 2–5).
+const looksLikeScene=result=>result.coverage<.25&&result.sceneColors>=25&&!(result.sceneColorFamilies<7); // ölçüm: fotoğraflar ≥38, düz zeminli logolar ≤15
 function decode(file){
  if(typeof createImageBitmap==='function')return createImageBitmap(file);
  return new Promise((resolve,reject)=>{const url=URL.createObjectURL(file),img=new Image();img.onload=()=>{URL.revokeObjectURL(url);resolve(img);};img.onerror=()=>{URL.revokeObjectURL(url);reject(new Error('decode'));};img.src=url;});
@@ -67,7 +73,9 @@ async function attempt(){
  try{
   fontsReady=fontsReady||root.SignLettering.loadFonts().catch(()=>false);
   if(!await fontsReady){states.set(file,'failed');return;}
-  const image=await decode(file);
+  // F13-1: şerit "adım 1" olarak boyansın diye ağır şablon okumasından önce bir kare bırakılır
+  busy.step?.('photo',1,busy.PHOTO_STEPS,'Logo ve yazı aranıyor.');if(busy.yield)await busy.yield();
+  const image=await decode(root.HijyenLabOriginalSource?.(file)||file);
   const still=()=>sameAs(file)&&(failed?placementFailed():photoTakenAsLogo(currentFile()));
   if(!still()){states.set(file,'failed');return;}
   const result=root.SignLettering.fromImage(image,{createCanvas:makeCanvas});
@@ -76,6 +84,8 @@ async function attempt(){
   if(result.ok&&sceneOk(result)&&(!coordinated||result.otherRows===0)){
    if(still()&&await place(file,result)){states.set(file,'placed');return;}
    states.set(file,'failed');return;}
+  // Hazır logo sanılan JPEG'in yazısı okundu ama çevresi sahne değil (düz logo): yerel model indirme sorusu ve OCR denemesi yapılmaz.
+  if(misread&&result.ok&&!looksLikeScene(result)){states.set(file,'failed');return;}
   deferred.set(file,{result:result.ok&&sceneOk(result)?result:null,misread});states.set(file,'deferred');
   // ürün fotoğrafı yolu bu dosya için çalışmayacaksa yedek hemen denenir
   if(!root.HijyenLabProductPhotoUI?.wants?.(file))setTimeout(()=>fallback(file),0);
@@ -91,7 +101,7 @@ async function fallback(file){
   if(d?.result){if(await place(file,d.result)){states.set(file,'placed');return true;}return false;}
   const kit=await root.HijyenLabProductPhotoUI?.recognizer?.();if(!kit||!still())return false;
   showBusy(true);shown=true;
-  const image=await decode(file);
+  const image=await decode(root.HijyenLabOriginalSource?.(file)||file);
   const read=async(img,box)=>{const r=kit.TR.recTensor(img,box),out=await kit.recognize(r.tensor,r.width);const ch=kit.TR.ctcDecode(out.probs,out.T,out.C,out.keys);if(!ch.length)return null;return {text:ch.map(c=>c.ch).join(''),conf:ch.reduce((a,c)=>a+c.p,0)/ch.length};};
   const r=await root.SignLettering.fromImageAsync(image,{createCanvas:makeCanvas,read});if(typeof image.close==='function')image.close();
   if(r.ok&&r.reader==='ocr'&&r.otherRows===0&&(!d?.misread||looksLikeScene(r))&&still()&&await place(file,r)){states.set(file,'placed');return true;}

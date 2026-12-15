@@ -1,12 +1,8 @@
-/* Özgün logo renkleri ile önerilen düz renkli önizleme arasındaki renk eşlemesi (denetim Y6).
- * Yalnız ekranda açıklama içindir; fiziksel baskı ayrımı veya Pantone eşlemesi değildir. */
 (function(root){'use strict';
 const hex=c=>'#'+c.map(n=>Math.round(n).toString(16).padStart(2,'0')).join('');
 const parse=v=>typeof v==='string'&&/^#[0-9a-f]{6}$/i.test(v)?[1,3,5].map(i=>parseInt(v.slice(i,i+2),16)):null;
 const distance=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]);
-// Belirgin renk değişimi eşiği (RGB uzaklığı). Küçük ton düzeltmeleri "uyarlama" sayılmaz.
 const CHANGE_THRESHOLD=60;
-// Kaba Türkçe renk adı; emin olunamayan tonlarda boş döner (o zaman yalnız örnek kutucuk + kod gösterilir).
 function colorName(value){
  const c=parse(value);if(!c)return '';
  const [r,g,b]=c.map(v=>v/255),max=Math.max(r,g,b),min=Math.min(r,g,b),l=(max+min)/2,d=max-min,s=d===0?0:d/(1-Math.abs(2*l-1));
@@ -22,7 +18,6 @@ function colorName(value){
  if(h<290)return 'Mor';
  return 'Pembe';
 }
-// Her özgün renk için, o renge yakın özgün piksellerin önizlemede en çok aldığı renk.
 function mapping(original,proposal,width,height,originalColors){
  const colors=(Array.isArray(originalColors)?originalColors:[]).map(parse).filter(Boolean);
  if(!colors.length||!original||!proposal||original.length!==proposal.length||original.length!==width*height*4)return [];
@@ -36,9 +31,6 @@ function mapping(original,proposal,width,height,originalColors){
  }
  return colors.map((c,k)=>{const entries=[...tallies[k].entries()].sort((a,b)=>b[1]-a[1]);return entries.length?{from:hex(c),to:entries[0][0]}:null;}).filter(Boolean);
 }
-// Uyarlama yoksa null. Varsa özgün/önerilen renk sayısı ve gösterilecek değişimler.
-// Değişim: belirgin renk kayması ya da başka bir özgün renkle aynı renge birleştirilen renk
-// (birleşen gruptaki hedefe en yakın renk "korunan" sayılır).
 function summarize(map,originalInkCount,proposedInkCount){
  if(!Array.isArray(map)||!Number.isInteger(originalInkCount)||!Number.isInteger(proposedInkCount))return null;
  const changes=[];
@@ -50,11 +42,9 @@ function summarize(map,originalInkCount,proposedInkCount){
  if(!changes.length&&originalInkCount<=proposedInkCount)return null;
  return {originalInkCount,proposedInkCount,changes:changes.slice(0,8)};
 }
-// "Yeşil #00843D" ya da adı yoksa yalnız "#00843D".
 const label=value=>{const name=colorName(value);return (name?name+' ':'')+String(value).toUpperCase();};
 function changeText(change){return label(change.from)+' → '+label(change.to);}
 function headline(summary){return summary.originalInkCount>summary.proposedInkCount?`Özgün logo ${summary.originalInkCount} renk; teklif ${summary.proposedInkCount} renkle hazırlandı.`:'Logo renklerinden bazıları önizleme için uyarlandı.';}
-// WhatsApp mesajı (kişisel veri içermez).
 function contactMessage(summary,product){
  const lines=['Merhaba, logomu özgün renkleriyle bastırmayı görüşmek istiyorum.'];
  if(typeof product==='string'&&product.trim())lines.push('Ürün: '+product.replace(/[\r\n\t]+/g,' ').trim().slice(0,140));

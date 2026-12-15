@@ -1,4 +1,3 @@
-/* Region preparation only. No OCR, semantic claim, generated pixels or customer templates. */
 (function(root){'use strict';
 const median=a=>{const b=Array.from(a).sort((x,y)=>x-y);return b[Math.floor(b.length/2)];};
 function separate(data,w,h){
@@ -19,7 +18,6 @@ function separate(data,w,h){
  if(retained<12||retained/(w*h)<.002)return{ok:false,reason:'Bu alanda yeterince belirgin logo bulunamadı. Daha net bir kaynak gerekir.'};
  if(retained/(w*h)>.55)return{ok:false,reason:'Alan hâlâ fotoğraf veya dolu yüzey gibi görünüyor. Daha sade bir marka alanı seçin.'};
  if(cut>Math.max(2,retained*.005))return{ok:false,reason:'Baskı seçim kenarına taşıyor. Harfleri kesmemek için alanı biraz genişletin.'};
- // High-contrast chromatic alpha sanity check only; it cannot detect missing, faint or glare-obscured details.
  let chromatic=0,lost=0;for(let i=0;i<w*h;i++){const j=i*4,c=Math.max(data[j],data[j+1],data[j+2])-Math.min(data[j],data[j+1],data[j+2]);if(c>24&&Math.hypot(data[j]-bg[0],data[j+1]-bg[1],data[j+2]-bg[2])>high+5){chromatic++;if(out[j+3]<128)lost++;}}
  if(chromatic&&lost/chromatic>.05)return{ok:false,reason:'Renkli ayrıntı kaybı var; bu çıktı kullanılamaz.'};
  return{ok:true,data:out,background:bg,box:[minX,minY,maxX+1,maxY+1],coverage:retained/(w*h),softFraction:soft/Math.max(1,retained),noise};

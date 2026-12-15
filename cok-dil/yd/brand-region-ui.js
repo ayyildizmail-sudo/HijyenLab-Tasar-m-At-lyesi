@@ -1,4 +1,3 @@
-/* Internal technical region tool only; never a required customer recovery step. */
 function technicalRegionEnabled(){return false; /* Enable only in a separately reviewed internal debug build. */}
 let regionOperation=0,regionSource=null,regionSourceData=null,regionQuad=null,regionResult=null,regionSelected=false,regionDrag=null,regionBusy=false;
 const regionButton=document.createElement('button');regionButton.id='selectBrandRegion';regionButton.className='outline full';regionButton.textContent='Teknik alan düzenleyici';regionButton.hidden=true;document.querySelector('.simplePrimary').before(regionButton);
@@ -35,9 +34,6 @@ $('previewBrandRegion').onclick=async()=>{
   if(!result.ok)throw Error(result.reason);
   const layer=document.createElement('canvas');layer.width=pixels.width;layer.height=pixels.height;layer.getContext('2d').putImageData(new ImageData(result.data,pixels.width,pixels.height),0,0);
   const sourceHex=BackgroundAnalysis.hex(result.background),ground=BrandRegion.suggestBackground(result.background,photoSourceFiles.has(lastUploadedFile));
-  // Explicitly selected, uniform-edge brand ROI only. Preserve original pixels of
-  // its colored local field instead of erasing inverse letters/holes or inventing
-  // a flat field from a table/fabric sample. Never widen back to the source photo.
   const localPanelPreserved=!ground.estimatedWhite&&sourceHex!=='#ffffff';
   const cut=document.createElement('canvas'),b=result.box;
   if(localPanelPreserved){cut.width=rectified.width;cut.height=rectified.height;cut.getContext('2d').drawImage(rectified,0,0);}
@@ -59,12 +55,10 @@ $('cancelBrandRegion').onclick=()=>{cancelRegionEditing();regionOperation++;regi
 const beforeRegionGo=go;go=function(n){if(n!==0)regionPanel.hidden=true;return beforeRegionGo(n);};
 function resetRegionEditor(){regionOperation++;regionBusy=false;regionPanel.hidden=true;regionSource=null;regionResult=null;}
 const beforeRegionSync=syncSimpleUI;syncSimpleUI=function(){beforeRegionSync();regionButton.hidden=!technicalRegionEnabled()||!lastUploadedFile||step!==1;if(!technicalRegionEnabled())regionPanel.hidden=true;if(state.whiteCarrierWhiteOnly){extractionNotice.textContent='Beyaz ambalaj üzerinde marka alanı önerildi. Tüm harfleri, simgeleri ve yönünü kontrol edin. Renkli zemine geçiş bu fotoğraf için desteklenmiyor; özgün logo gerekir.';}else if(state.technicalFrameProposed){extractionNotice.textContent='Dış çizgi hariç marka alanı önerildi. Orijinal görselle karşılaştırın: dış çizgi markanızın bir parçasıysa ve eksikse onaylamayın. Çerçeve, logo ve tüm marka yazıları korunmuşsa tasarımı onaylayın.';}else if(state.screenCropApplied){extractionNotice.textContent='Telefon ekranı kontrolleri ayrılarak marka alanı önerildi. Logo, çerçeve ve tüm marka yazıları korunmuş mu kontrol edin. Kesilmiş veya eksik parçalar tamamlanmaz; eksikse tasarımı onaylamayın.';}else if(state.regionBgSuggestedWhite){extractionNotice.textContent='Fotoğraftaki açık nötr yüzey için beyaz zemin önerildi. Işık etkisiyle gerçek beyaz / krem ayrımı kesin değildir; zemin rengini değiştirebilirsiniz. İnce çizgileri ve yazıları kontrol edin.';}else extractionNotice.textContent='Fotoğraftan ayrılan önizleme: ince çizgileri ve tüm yazıları kontrol edin. Renkler yaklaşık; vektörel veya baskıya hazır dosya değildir.';extractionNotice.textContent+=' Bu yalnız önizlemedir. Baskıya hazırlık çalışması sipariş onayınızdan sonra ayrıca yapılır.';};
-// Any content/layout change invalidates the old visual approval and quote. Contact edits retain their own guard.
 function designFingerprint(){return JSON.stringify([globalThis.selectedProductId||'BM12',state.quoteSource,state.logoDesign,state.logoDesignEditing,state.textDesign,state.textDesignEditing,state.sourcePhoto,state.logo,state.photoLayout,state.bg,state.filmFinish||'',state.bgPantone,state.color,state.recolorApplied,state.removeWhite,state.size,state.rotation,state.x,state.y,state.text,state.textColor,state.textPantone,state.font,state.textSize,state.tx,state.ty,state.removed]);}
 let approvedDesignFingerprint=null;
 const beforeRegionRefresh=refresh;refresh=function(){syncProcessingDesign();return beforeRegionRefresh();};
 approveInk.onclick=()=>{if(!canReviewExtractedArtwork())return;if(state.designProcessing||state.designBlocked||state.extractionSourceLimited){showDesignIssue();return;}if(!approveCurrentDesign())return;state.extractionApprovalRequired=false;refresh();go(2);};
-// Release label is owned by app.js and the single app-release meta.
 
 const technicalCompare=document.createElement('div');technicalCompare.id='technicalCompare';technicalCompare.className='brandRegionCompare';technicalCompare.hidden=true;
 for(const [id,label]of [['technicalOriginal','Yüklediğiniz orijinal'],['technicalProposed','Önerilen marka alanı']]){const box=document.createElement('div'),title=document.createElement('h2'),img=document.createElement('img');title.textContent=label;img.id=id;img.alt=label;box.append(title,img);technicalCompare.append(box);}

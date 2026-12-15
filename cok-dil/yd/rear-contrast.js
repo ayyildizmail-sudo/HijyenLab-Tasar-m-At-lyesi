@@ -1,4 +1,3 @@
-/* Suggest shared package backgrounds; never recolor brand pixels or assign Pantone codes. */
 (function(root){'use strict';
 const candidates=[['#ffffff','Beyaz'],['#f3eee3','Açık krem'],['#e6ebef','Açık gri'],['#17263b','Lacivert'],['#242424','Koyu gri']];
 function luminance(rgb){return rgb.map(v=>v/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((s,v,i)=>s+v*[.2126,.7152,.0722][i],0);}

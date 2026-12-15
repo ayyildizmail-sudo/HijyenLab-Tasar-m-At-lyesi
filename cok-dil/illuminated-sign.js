@@ -19,6 +19,14 @@ function intersect(horizontal,vertical) {
 const luminance=([r,g,b])=>.2126*r+.7152*g+.0722*b;
 const distance=(a,b)=>Math.max(...a.map((n,i)=>Math.abs(n-b[i])));
 const hex=rgb=>'#'+rgb.map(n=>Math.round(n).toString(16).padStart(2,'0')).join('');
+// Fotoğraftaki kâğıt/krem/kırık beyaz yüzey: çok açık (en düşük kanal ≥ 220)
+// ve neredeyse renksiz. Nötr griler en çok 10, sıcak kâğıt tonları (R≥G≥B)
+// en çok 28 birim kanal farkına kadar kabul edilir. Açık mavi, pembe, yeşil
+// veya belirgin açık sarı yüzeyler renkli zemin olarak kalır.
+function paperWhite(rgb) {
+ const [r,g,b]=rgb.map(Math.round),hi=Math.max(r,g,b),lo=Math.min(r,g,b);
+ return lo>=220&&(hi-lo<=10||r>=g&&g>=b&&hi-lo<=28);
+}
 function surfaceColors(pixels) {
  const buckets=new Map();
  for(let i=0;i<pixels.length;i+=4){
@@ -119,6 +127,53 @@ function planarCorners(surface,w,h,photo) {
  const quad=corners.map(p=>({x:p.x/w,y:p.y/h}));
  return photo.valid(quad)?quad:null;
 }
+// Sessiz yazı kaybı kanıtı (OCR yok). İki ölçüt:
+// 1) Kaynak panelde zeminden belirgin ayrışan, fakat tek mürekkep katmanına
+//    alınamayan pikseller (başka renkte ikinci satır ya da alınan harflerin
+//    halesi dışında kalan soluk yazı) bir yazı satırı gibi diziliyorsa.
+// 2) Harf kenarlarındaki geçiş bandı ortalama BLUR_EDGE pikselden genişse
+//    (bulanık fotoğraf). Neon/ışıklı yazının doğal parıltısı bu ölçüte girmez.
+const CONTENT_DELTA=36,OFF_COLOR=22,BLUR_EDGE=3.5;
+function textEvidence(alpha,contrast,offColor,w,h,glow=false) {
+ const r=Math.max(3,Math.round(Math.max(w,h)*.012)),kept=new Uint8Array(w*h),near=new Uint8Array(w*h);
+ let soft=0;
+ for(let p=0;p<alpha.length;p++){if(alpha[p]>=128)kept[p]=1;if(alpha[p]>=25&&alpha[p]<230)soft++;}
+ const row=new Uint8Array(w*h);
+ for(let y=0;y<h;y++){let last=-1e9;for(let x=0;x<w;x++){if(kept[y*w+x])last=x;if(x-last<=r)row[y*w+x]=1;}last=1e9;for(let x=w-1;x>=0;x--){if(kept[y*w+x])last=x;if(last-x<=r)row[y*w+x]=1;}}
+ for(let x=0;x<w;x++){let last=-1e9;for(let y=0;y<h;y++){if(row[y*w+x])last=y;if(y-last<=r)near[y*w+x]=1;}last=1e9;for(let y=h-1;y>=0;y--){if(row[y*w+x])last=y;if(last-y<=r)near[y*w+x]=1;}}
+ const lost=new Uint8Array(w*h);
+ for(let p=0;p<lost.length;p++)if(contrast[p]>=CONTENT_DELTA&&(offColor[p]>=OFF_COLOR||alpha[p]<64&&!near[p]))lost[p]=1;
+ let boundary=0;
+ for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){const p=y*w+x;if(kept[p]&&(!kept[p-1]||!kept[p+1]||!kept[p-w]||!kept[p+w]))boundary++;}
+ const edgeWidth=boundary?Math.round(soft/boundary*100)/100:0,lostLine=lostTextLine(lost,w,h),blurry=!glow&&edgeWidth>=BLUR_EDGE;
+ return {edgeWidth,blurry,lostLine,textCheck:blurry||!!lostLine};
+}
+// Kaybolan piksellerin bir yazı satırı gibi dizilip dizilmediği: en az üç
+// küçük, benzer yükseklikte ve aynı hizada küme. Ambalaj/ışık gölgesi gibi
+// büyük, kenara dayanan lekeler satır sayılmaz.
+function lostTextLine(lost,w,h) {
+ const seen=new Uint8Array(w*h),queue=new Int32Array(w*h),parts=[],mx=Math.round(w*.03),my=Math.round(h*.03);
+ for(let i=0;i<lost.length;i++){
+  if(!lost[i]||seen[i])continue;
+  let end=1,l=w,t=h,r=0,b=0;queue[0]=i;seen[i]=1;
+  for(let j=0;j<end;j++){
+   const p=queue[j],x=p%w,y=(p-x)/w;l=Math.min(l,x);r=Math.max(r,x);t=Math.min(t,y);b=Math.max(b,y);
+   for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const xx=x+dx,yy=y+dy,q=yy*w+xx;if(xx>=0&&yy>=0&&xx<w&&yy<h&&lost[q]&&!seen[q]){seen[q]=1;queue[end++]=q;}}
+  }
+  const bw=r-l+1,bh=b-t+1;
+  if(end<6||bh<Math.max(5,h*.02)||bh>h*.2||bw>w*.2||l<mx||t<my||r>=w-mx||b>=h-my||end>bw*bh*.9)continue;
+  parts.push({l,r,t,b,h:bh,cy:(t+b)/2,area:end});
+ }
+ let best=null;
+ for(const seed of parts){
+  const row=parts.filter(p=>Math.abs(p.cy-seed.cy)<=seed.h*.6&&p.h<=seed.h*2.5&&seed.h<=p.h*2.5).sort((a,b)=>a.l-b.l);
+  // Komşu kümeler arasında makul harf aralığı olan en uzun dizi.
+  let run=[row[0]];const runs=[run];
+  for(let k=1;k<row.length;k++){if(row[k].l-row[k-1].r<=seed.h*3)run.push(row[k]);else runs.push(run=[row[k]]);}
+  for(const r of runs)if(r.length>=3&&(!best||r.length>best.count)){best={count:r.length,box:[r[0].l,Math.min(...r.map(p=>p.t)),r[r.length-1].r+1,Math.max(...r.map(p=>p.b))+1],area:r.reduce((s,p)=>s+p.area,0)};}
+ }
+ return best&&best.box[2]-best.box[0]>=w*.06?best:null;
+}
 function separate(out,surface,inside,screen) {
  const ctx=out.getContext('2d'),frame=ctx.getImageData(0,0,out.width,out.height),d=frame.data;
  const baseLum=luminance(surface.color),threshold=54;
@@ -155,15 +210,17 @@ function separate(out,surface,inside,screen) {
  const vector=ink.map((v,c)=>v-surface.color[c]),norm=vector.reduce((n,v)=>n+v*v,0);
  const refine=baseLum<90&&luminance(ink)-baseLum>100;
  if(norm<3600)return false;
+ const n=out.width*out.height,alpha=new Uint8Array(n),contrast=new Uint8Array(n),offColor=new Uint8Array(n);
  for(let y=0;y<out.height;y++)for(let x=0;x<out.width;x++){
   const i=(y*out.width+x)*4,offset=[0,1,2].map(c=>d[i+c]-surface.color[c]);
   const t=offset.reduce((n,v,c)=>n+v*vector[c],0)/norm;
   const mismatch=Math.max(...offset.map((v,c)=>Math.abs(v-t*vector[c])));
   const a=inside(x,y,1)&&mismatch<55?Math.max(0,Math.min(255,(t-.29)*440)):0;
+  const p=y*out.width+x;alpha[p]=a;contrast[p]=inside(x,y,2)?Math.min(255,Math.max(...offset.map(Math.abs))):0;offColor[p]=Math.min(255,mismatch);
   d.set([...ink,refine?refineNeonInk(a):a],i);
  }
  ctx.putImageData(frame,0,0);
- return {refine};
+ return {refine,evidence:textEvidence(alpha,contrast,offColor,out.width,out.height,refine)};
 }
 // A monotonic coverage curve makes lettering cores solid and reduces the
 // faint edge halo. Keep every supported pixel and every transparent counter.
@@ -235,13 +292,13 @@ function prepare(img,makeCanvas,photo,{screen=false}={}) {
    const isTallDarkPanel=height>=width&&luminance(color)<85;
    const separated=!surface.parts&&separate(out,surface,inside,screen);
    const crispNeon=!!separated?.refine||!separated&&isTallDarkPanel&&separateNeon(out,inside);
-   if(separated||crispNeon)candidates.push({canvas:out,ground:hex(color),quad,box,crispNeon});
+   if(separated||crispNeon)candidates.push({canvas:out,ground:hex(color),paperWhite:paperWhite(color),quad,box,crispNeon,evidence:separated?.evidence||null});
    if(candidates.length>1)return {ambiguous:true};
   }
  }
  return candidates[0]||null;
 }
-const api={prepare,refineNeonInk};
+const api={prepare,refineNeonInk,paperWhite};
 if(typeof module!=='undefined')module.exports=api;
 else root.IlluminatedSign=api;
 })(typeof globalThis!=='undefined'?globalThis:this);

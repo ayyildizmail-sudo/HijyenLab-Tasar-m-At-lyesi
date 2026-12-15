@@ -1,4 +1,3 @@
-/* Customer-approved automatic quote limit. This never changes the detected ink count. */
 (function(root){'use strict';
 const MAX_PRINT_INKS=3;
 const UNCERTAIN_MESSAGE='Bu görselde baskı renklerini üç renk sınırı içinde güvenle doğrulayamadık. Uygun baskı seçenekleri için WhatsApp’tan yazın veya bizi arayın.';

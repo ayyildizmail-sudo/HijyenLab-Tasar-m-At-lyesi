@@ -1,17 +1,12 @@
-/* Rear sponsor artwork only. Source pixels, no front-state access or generated lettering. */
 (function(root){'use strict';
 const B=typeof module!=='undefined'?require('./background.js'):root.BackgroundAnalysis;
 const MAX_PIXELS=4000000,dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]);
 const fail=reason=>({ok:false,reason,reviewRequired:true});
-// Ready dense graphics bypass the physical-carrier matte. Preserve enclosed
-// white letters/rings; only the edge-connected blank outside is transparent.
 function readyGraphic(raw,w,h,b){
  if(b.kind!=='white'||!(b.connected<.4)||w<160||h<160)return null;
  const scale=Math.min(1,240/Math.max(w,h)),sw=Math.round(w*scale),sh=Math.round(h*scale),small=new Uint8ClampedArray(sw*sh*4);
  for(let y=0;y<sh;y++)for(let x=0;x<sw;x++){const j=(Math.min(h-1,Math.floor((y+.5)/scale))*w+Math.min(w-1,Math.floor((x+.5)/scale)))*4;small.set(raw.subarray(j,j+4),(y*sw+x)*4);}
  if(!B.inspectFlatGraphic(small,sw,sh).flatGraphic)return null;
- // A closed outside border may touch the image at a few tangent points. Broad
- // edge-crossing ink is still clipped/ambiguous, not permission to invent it.
  const mask=B.edgeMask(raw,w,h,b.rgb,32).mask;let boundary=0;
  for(let y=0;y<h;y++)for(let x=0;x<w;x++)if((!x||!y||x===w-1||y===h-1)&&!mask[y*w+x])boundary++;
  if(boundary/(2*w+2*h-4)>.12)return null;
@@ -26,12 +21,10 @@ function extractRGBA(raw,w,h){
  if(!native){
   const b=B.analyze(raw,w,h),ready=readyGraphic(raw,w,h,b);if(ready)return ready;if(!['white','color'].includes(b.kind)||b.confidence<.98||b.connected<.4||Math.min(...b.rgb)<210||Math.max(...b.rgb)-Math.min(...b.rgb)>35)return fail('Bu görselden sponsor logosu güvenle ayrılamadı. Şeffaf logo veya düz açık zeminli görsel kullanın.');
   background=b.rgb;method='uniform-light-carrier-source-pixels';
-  // Strong ink palette is evidence of flat art, not a semantic brand classifier.
   const bins=new Map();let strong=0;
   for(let i=0;i<n;i++){const j=i*4,p=Array.from(raw.subarray(j,j+3));if(raw[j+3]<240)return fail('Karışık saydamlık ve zemin birlikte çözümlenemedi.');if(dist(p,background)>65){strong++;const key=p.map(v=>Math.floor(v/32)).join(',');const v=bins.get(key)||{n:0,sum:[0,0,0]};v.n++;p.forEach((c,k)=>v.sum[k]+=c);bins.set(key,v);}}
   const ranked=[...bins.values()].sort((a,b)=>b.n-a.n),dominant=ranked.slice(0,16),concentration=dominant.reduce((s,v)=>s+v.n,0)/Math.max(1,strong);
   if(strong<12||strong/n>.6||concentration<.97)return fail('Fotoğraf dokusu veya belirsiz baskı ayrıştırmayı engelliyor.');
-  // Estimate ink only from locally stable interiors, never the pale antialias ring.
   const interior=new Uint8Array(n),coreBins=new Map();
   for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){const i=y*w+x,j=i*4,p=Array.from(raw.subarray(j,j+3));if(dist(p,background)<=18)continue;
    let stable=true;for(let yy=Math.max(0,y-2);yy<=Math.min(h-1,y+2)&&stable;yy++)for(let xx=Math.max(0,x-2);xx<=Math.min(w-1,x+2);xx++)if(dist(p,raw.subarray((yy*w+xx)*4,(yy*w+xx)*4+3))>12){stable=false;break;}if(!stable)continue;
@@ -48,11 +41,8 @@ function extractRGBA(raw,w,h){
    if(best&&best.a>=.97&&localSupport&&best.r<=65){out[j+3]=255;continue;}
    if(!best||best.r>35||(!localSupport&&(best.a>.1||best.r>14))){uncertain++;continue;}
    const a=best.a;if(a>=.97&&best.r<=14){out[j+3]=255;continue;}if(a<.04){out[j+3]=0;continue;}
-   // Only boundary pixels receive an estimated foreground/coverage pair.
-   // Using supported interior ink avoids retaining JPEG carrier contamination.
    out[j+3]=Math.round(255*a);for(let k=0;k<3;k++)out[j+k]=Math.round(best.ink[k]);
   }
-  // No unexplained opaque pixel is silently passed through as a successful matte.
   if(uncertain)return fail('Bazı kenar veya soluk baskı ayrıntıları güvenle ayrılamadı; daha net logo gerekir.');
   limitations=['Açık ve tekdüze taşıyıcı tahmini; marka anlamı otomatik doğrulanmaz.','Kenar saydamlığı ve kenar rengi fotoğraftan tahmin edilir; kaynakta kaybolmuş ayrıntı geri üretilmez.','Beyaz logo ayrıntıları açık taşıyıcıdan kesin ayırt edilemez; önizlemeyi kaynakla karşılaştırın.'];
  }

@@ -1,8 +1,6 @@
-/* Opening composition only: keep original controls, rendering, values and event handlers. */
 (function(root){
  'use strict';
  const MIN_CANVAS_HEIGHT=100,MAX_CANVAS_HEIGHT=320,CLEARANCE=12,NARROW_QUERY='(max-width: 650px)';
- // Yalnız dar ekran + açılış (henüz tasarım yok) + tasarım bölümü görünür iken sıralama değişir.
  function compactOpening(narrow,opening,designHidden){return !!narrow&&!!opening&&!designHidden;}
  function canvasLimit(viewportHeight,canvasTop,afterCanvas,fixedFooterHeight=0){
   if(![viewportHeight,canvasTop,afterCanvas,fixedFooterHeight].every(Number.isFinite)||viewportHeight<=0)return MAX_CANVAS_HEIGHT;
@@ -13,11 +11,8 @@
   if(!panel||!context||!main||!design||panel.dataset.firstViewportMounted==='true')return null;
   const canvas=panel.querySelector('canvas');if(!canvas)return null;
   panel.dataset.firstViewportMounted='true';
-  // Move once, not on every sample/change. DOM, visual and keyboard order agree.
   const anchor=context.nextElementSibling||null;
   context.before(panel);
-  // Dar ekranda (Y7) açılışta yükleme düğmesi başlığın hemen altında olur: ürün seçimi ve örnek galerisi
-  // tasarım bölümünün arkasına taşınır (DOM, görsel ve klavye sırası yine aynı). Masaüstü ve çalışma adımları değişmez.
   const narrow=typeof root.matchMedia==='function'?root.matchMedia(NARROW_QUERY):null;let compacted=false;
   function arrange(){
    if(!narrow||!anchor||typeof design.after!=='function')return false;

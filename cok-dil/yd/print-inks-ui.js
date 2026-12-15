@@ -1,19 +1,11 @@
-// Estimate printing separations from artwork pixels, never the shaded mockup.
 let printInkKey=null,printInkEstimate=null,printInkManual=false,frontInkStatus="unknown",frontMonochrome=false,frontArtworkInkEstimate=null;
-// A sampled source field and its matching proposed package ground are one ink
-// role, even when JPEG/core sampling differs by one RGB channel. Manual colors
-// and unrelated artwork retain their separate identities.
 function canonicalSourceGroundPalette(estimate,pixels,width,height){const ground=state.groundScope,source=globalThis.processingSession?.getState?.().source?.sha256;if(!source||ground?.sourceIdentity!==source||ground.customerChosen||!(ground.packageGroundProposed||ground.sourceGroundVerified)||state.recolorApplied||state.photoLayout)return estimate;return globalThis.SourcePackageGround?.canonicalGroundPalette?.(pixels,width,height,estimate,state.bg)||estimate;}
 function printInkFingerprint(){const live=typeof processingSession!=='undefined'&&typeof processingSession.getState==='function'?processingSession.getState():null;return JSON.stringify([live&&[live.status,live.operationId,live.designRevision,live.result?.extractionRevision,live.source?.sha256,live.fingerprint,live.approval?.designRevision],state.processingResult?.source?.sha256,state.processingResult?.flatPrintProposal?.actualProposedPalette,state.processingResult?.flatPrintProposal?.proposedInkCount,state.quoteSource,state.sourcePhoto,state.photoQuoteBg,state.logo,state.photoLayout,state.screenCropApplied,state.technicalFrameProposed,state.extractionApproximate,state.extractionApprovalRequired,state.processingResult?.method,state.processingResult?.flatPrintProposal?.outputPixelSHA256,state.removed,state.removeWhite,state.bg,state.bgPantone,state.recolorApplied,state.color,state.textPending?'':state.text,state.textColor,state.textPantone,typeof rearQuoteSnapshot==='function'?rearQuoteSnapshot():null,globalThis.MultiLogo?.fingerprint('front')||null]);}
 let frontInkNoteText='';
-// Klişe sayımındaki zemin: Pantone zemin talebi varsa onun yaklaşık rengi, eşleme yoksa null
-// (CombinedInks bunu "zemin bilinmiyor" sayar; klişe belirlenecek, fiyat klişesiz ara toplam olur).
 function inkGroundColor(){const ground=typeof pantoneGroundInk==='function'?pantoneGroundInk():null;return ground?ground.color:state.bg;}
 function pantoneGroundNote(){const ground=typeof pantoneGroundInk==='function'?pantoneGroundInk():null;if(!ground)return '';return ground.color?'Zemin Pantone rengi klişe hesabına dahil edildi. ':'Zemin Pantone kodu yaklaşık renk listesinde eşleşmedi; zemin klişesi belirlenecek ve fiyata henüz dahil değil. ';}
 function cleanNeutralArtwork(data,w,h){if(!data)return false;let n=0,dark=0,colored=0;for(let i=0;i<data.length;i+=4){if(data[i+3]<220)continue;const r=data[i],g=data[i+1],b=data[i+2];if(Math.min(r,g,b)>238)continue;n++;if(Math.max(r,g,b)-Math.min(r,g,b)>18)colored++;if(Math.max(r,g,b)<120)dark++;}return n>=20&&dark>=10&&colored===0;}
 function neutralArtworkInk(data){const bins=new Map();for(let i=0;i<data.length;i+=4){const rgb=[data[i],data[i+1],data[i+2]];if(data[i+3]<220||Math.max(...rgb)>=120||Math.max(...rgb)-Math.min(...rgb)>18)continue;const color='#'+rgb.map(v=>v.toString(16).padStart(2,'0')).join('');bins.set(color,(bins.get(color)||0)+1);}return [...bins.entries()].sort((a,b)=>b[1]-a[1])[0]?.[0]||null;}
-// Near-white overshoot is not substrate: only tiny components beside verified
-// light-gray solid cores may be JPEG ringing. Lines/patches remain unresolved.
 function paleCoreEdgeRemnants(data,w,h,estimate){
  if(estimate?.uncertain||estimate?.method!=='accepted-artwork-core-palette')return false;
  const anchors=(estimate.colors||[]).map(c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16))).filter(c=>Math.min(...c)>210&&Math.max(...c)<238&&Math.max(...c)-Math.min(...c)<18);
@@ -43,8 +35,6 @@ function stablePaleRun(data,w,h,confirmedWhiteCarrier=false){
   for(const [dx,dy] of [[1,0],[0,1],[1,1],[-1,1]]){
    const points=[0,1,2,3].map(n=>[px+dx*n,py+dy*n]);
    if(!points.every(([xx,yy])=>xx>=0&&xx<w&&yy<h&&pale(yy*w+xx)&&[0,1,2].every(k=>Math.abs(data[(yy*w+xx)*4+k]-data[p*4+k])<=1)))continue;
-   // A confirmed white-matte edge has both transparent carrier and actual
-   // darker ink immediately beside it. Embedded or detached pale lines do not.
    const matteEdge=confirmedWhiteCarrier&&points.every(([x,y])=>{let transparent=false,ink=false;
     for(let sy=-2;sy<=2;sy++)for(let sx=-2;sx<=2;sx++){const xx=x+sx,yy=y+sy;if(xx<0||yy<0||xx>=w||yy>=h)continue;const j=(yy*w+xx)*4;if(data[j+3]===0||(data[j]===255&&data[j+1]===255&&data[j+2]===255))transparent=true;if(data[j+3]>=220&&Math.min(data[j],data[j+1],data[j+2])<238)ink=true;}
     return transparent&&ink;
@@ -59,9 +49,6 @@ function paleForegroundUnresolved(data,w,h,confirmedWhiteCarrier=false,nativeEst
  if(!transparent)return false;
  if(stablePaleRun(data,w,h,confirmedWhiteCarrier))return true;
  if(pale<=8)return false;
- // Native-alpha pale artwork remains unresolved unless verified gray cores
- // spatially explain tiny ringing. Confirmed white carrier permits matte remnants.
- // A stable pale patch is still potential ink, not free white substrate.
  if(!confirmedWhiteCarrier||!w||!h)return !paleCoreEdgeRemnants(data,w,h,nativeEstimate);
  for(let y=2;y<h-2;y++)for(let x=2;x<w-2;x++){
   const i=(y*w+x)*4;if(data[i+3]<220||Math.min(data[i],data[i+1],data[i+2])<238||Math.max(data[i],data[i+1],data[i+2])>=255)continue;
@@ -86,9 +73,6 @@ function acceptedRearInkPalette(prepared){
  }
  if(!rearAnalyzedInkCache.has(prepared)){
   const estimate=PrintInks.estimate(prepared.data,prepared.width,prepared.height,{acceptedArtwork:true});
-  // Only source-verified white background from the ready-graphic path may
-  // explain pale JPEG edge remnants. Native alpha and stable pale ink remain
-  // unresolved; a method name alone is not white-carrier evidence.
   const confirmedWhiteCarrier=prepared.method==='ready-flat-graphic-source-pixels'&&Array.isArray(prepared.background)&&prepared.background.length===3&&prepared.background.every(v=>Number.isFinite(v)&&v>=245&&v<=255)&&Math.max(...prepared.background)-Math.min(...prepared.background)<=12;
   if(paleForegroundUnresolved(prepared.data,prepared.width,prepared.height,confirmedWhiteCarrier,estimate))estimate.uncertain=true;
   rearAnalyzedInkCache.set(prepared,estimate);
@@ -116,16 +100,12 @@ function textColorAllowed(color,side='rear'){
 }
 function currentFlexoProductionPolicy(){
  if(typeof FlexoPolicy==='undefined'||!state.logo||state.removed||state.photoLayout||state.designProcessing||state.designBlocked||state.extractionSourceLimited)return null;
- // Lighting on a photographic extraction is not evidence of an artwork gradient.
  const nativeArtwork=!state.extractionApproximate;
  const content=nativeArtwork?frontArtworkInkEstimate?.contentEvidence?.content||'unknown':'unknown';
  const policy=FlexoPolicy.evaluate({substrate:'white-opp',sourceRole:'original-artwork',inkEvidence:'rgb-estimate',artwork:{content}});
  const adaptationRequired=content==='continuous-gradient';
  return {...policy,content,adaptationRequired,visualPreviewOnly:adaptationRequired,notice:adaptationRequired?'Bu görselin baskı önizlemesi için renk uyarlaması gerekiyor. Sürekli degrade bu üretimde desteklenmiyor; tram yalnız üreticinin bu işe özel doğruladığı sınırlı uygulamalarda değerlendirilebilir.':''};
 }
-// Visual acceptance and unknown press separation are independent. A partial
-// quote is permitted only for the current accepted pixels/source, never stale
-// extraction output or a guessed manual count.
 function referenceInkDeclarationKey(){return JSON.stringify([processingSession.getState().source?.sha256,designFingerprint(),state.photoQuoteBg,typeof rearQuoteSnapshot==='function'?rearQuoteSnapshot():null]);}
 function referenceDeclaredInkCount(){const d=state.referenceInkDeclaration;return d&&d.key===referenceInkDeclarationKey()&&Number.isInteger(d.count)&&d.count>=1&&d.count<=3?d.count:null;}
 function currentReferenceInkReady(){
@@ -137,8 +117,6 @@ function currentReferenceInkReady(){
 function knownExtraInkLimit(estimate){
  if(frontArtworkInkEstimate?.uncertain===false&&Number.isInteger(frontArtworkInkEstimate.count)&&frontArtworkInkEstimate.count>PrintPolicy.MAX_PRINT_INKS)return frontArtworkInkEstimate.count;
  if(estimate?.status==='estimated'&&Number.isInteger(estimate.count)&&estimate.count>PrintPolicy.MAX_PRINT_INKS)return estimate.count;
- // For an unknown photo/reference, its RGB clusters are not known inks. Only
- // separately established rear/additional/text/background inks can cap it.
  const input=rearInkBaseInput();if(frontInkStatus!=='estimated')input.front={status:'estimated',colors:[],monochrome:false};
  if(typeof rearContent!=='undefined'&&['instagram','website','phone','address','extra'].some(k=>rearContent[k].trim())&&rearContent.inkColor)input.rear.textColor=rearContent.inkColor;
  const known=CombinedInks.estimate(input);
@@ -169,9 +147,6 @@ function currentPrintPolicy(){
  return result;
 }
 function printPolicyError(){const policy=currentPrintPolicy();return policy.blocked?policy.reason:'';}
-// A current, accepted idea preview is not approval of separations or pricing.
-// Use the processing authority, never a source-kind label alone, to reject stale
-// outputs left on screen during replacement, failure, cancellation or selection.
 function currentVisualArtworkReady(previewOnly=false){
  if(!state.logo||state.removed||state.photoLayout||typeof logoImg==='undefined'||!logoImg||!(logoImg.width>0&&logoImg.height>0))return false;
  if(state.designProcessing||state.designBlocked||state.extractionSourceLimited||(!previewOnly&&state.extractionApprovalRequired)||state.screenSelectionRequired||state.bgDecisionPending||state.productAssetPending||state.productAssetFailure||state.productReviewRequired||(state.textPending&&state.text?.trim()))return false;
@@ -187,8 +162,6 @@ function currentVisualArtworkReady(previewOnly=false){
 function visualPreviewPolicyError(){
  const policy=currentPrintPolicy();if(!policy.blocked)return '';
  const front=typeof frontArtworkInkEstimate==='undefined'?null:frontArtworkInkEstimate,combined=typeof printInkEstimate==='undefined'?null:printInkEstimate;
- // A provisional photo/shadow cluster count is not confirmed extra ink. Keep
- // its financial block, but do not turn it into a visual-completeness verdict.
  const knownOverLimit=(Number.isInteger(policy.count)&&policy.count>3)||(front?.uncertain===false&&Number.isInteger(front.count)&&front.count>3)||(combined?.uncertain===false&&((Number.isInteger(combined.count)&&combined.count>3)||(combined.colors?.length||0)>3));
  if(!knownOverLimit&&frontInkStatus==='unknown'&&policy.count===null&&currentVisualArtworkReady())return '';
  return policy.reason;
@@ -234,8 +207,6 @@ function combinedRearInkEstimate(){
  const estimate=CombinedInks.estimate(input);
  return decision&&!decision.ok?{...estimate,status:'unknown',count:null,qrColor:null,reason:decision.reason}:estimate;
 }
-// Exact ink identity belongs to the whole rendered union, not only the front.
-// A verified rear proposal remains authoritative after the front is replaced.
 function currentCanonicalInkEstimate(estimate){
  if((typeof isReferencePreview==='function'&&isReferencePreview())||(typeof isDeclaredQuote==='function'&&isDeclaredQuote())||(typeof isUnprinted==='function'&&isUnprinted()))return null;
  const combined=estimate||combinedRearInkEstimate();
@@ -257,17 +228,12 @@ function approvedFlatPhotoPalette(data,w,h,previewOnly=false){
  const proposal=state.processingResult?.flatPrintProposal;
  if(!proposal||!['audited-photo-glyph-flat-proposal-v1','source-flat-flexo-proposal-v1'].includes(proposal.method)||proposal.renderedPixelsVerified!==true||(proposal.originalKnownActualInkCount>3&&proposal.method!=='source-flat-flexo-proposal-v1')||!proposal.alphaUnchanged||!proposal.whiteIsSubstrate||state.recolorApplied||(!previewOnly&&state.extractionApprovalRequired)||!currentVisualArtworkReady(previewOnly)||(!previewOnly&&!processingSession.isApproved(designFingerprint())))return null;
  if(proposal.sourceSHA256!==state.processingResult?.source?.sha256||!['sourcePixelSHA256','outputPixelSHA256'].every(k=>/^[a-f0-9]{64}$/i.test(proposal[k]||'')))return null;
- // A reprocessed emblem revision must not inherit the previous white-field palette or approval.
  if(proposal.adaptationMethod?.startsWith('source-independent-emblem-proposal-')&&(proposal.adaptationMethod!=='source-independent-emblem-proposal-v2'||state.processingResult?.method!==proposal.adaptationMethod))return null;
  const colors=proposal.actualProposedPalette;
  if(!Array.isArray(colors)||colors.length<1||colors.length>3||proposal.proposedInkCount!==colors.length||Array.from(colors).some(c=>!/^#[a-f0-9]{6}$/i.test(c)||c.toLowerCase()==='#ffffff')||new Set(colors.map(c=>c.toLowerCase())).size!==colors.length)return null;
  if(!logoImg||logoImg.width!==proposal.width||logoImg.height!==proposal.height||proposal.width*proposal.height>(proposal.method==='source-flat-flexo-proposal-v1'?4000000:2500000))return null;
  const layer=document.createElement('canvas');layer.width=w=logoImg.width;layer.height=h=logoImg.height;const context=layer.getContext('2d',{willReadFrequently:true});context.drawImage(logoImg,0,0);data=context.getImageData(0,0,w,h).data;
  const rgb=colors.map(c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16))),seen=new Set();
- // Verify the actually drawn prepared artwork, not the old photo estimate.
- // Verify exact opaque ink identity, never an RGB-near match that could swallow
- // a second rendered ink. PNG premultiplication may perturb translucent AA only;
- // each declared ink must have an opaque core in this verified proposal.
  if(!data||data.length!==w*h*4)return null;
  for(let i=0;i<data.length;i+=4){if(data[i+3]!==255||[0,1,2].every(k=>data[i+k]===255))continue;const index=rgb.findIndex(c=>c.every((v,k)=>v===data[i+k]));if(index<0)return null;seen.add(index);}
  if(seen.size!==colors.length)return null;
@@ -277,8 +243,6 @@ function approvedFlatPhotoPalette(data,w,h,previewOnly=false){
 function photographicInkSource(){
  if(state.photoLayout)return true;
  if(!state.extractionApproximate)return false;
- // Screenshot artwork is not necessarily a photo. Only actual photographic
- // extraction routes get this uncertainty; native/screen four-ink cores stay four.
  return ['white-carrier-proposal','screen-product-preview'].includes(state.sourceKind)||[
   'white-carrier-chromatic-and-dark-components','photo-ink-extraction',
   'screen-product-shell-whole-group-matte','screen-product-white-carrier',
@@ -326,7 +290,6 @@ function syncPrintInks(){
  state.inkSelection={status:$('inks').value===''?'unknown':'estimated',estimatedCount:printInkEstimate.count??frontArtworkInkEstimate.count,selectedCount:$('inks').value===''?null:Number($('inks').value),reason:$('inks').value===''?'Photo tones or separation uncertainty; not missing color names.':'Distinct nonwhite palette estimate; not physical press separation.',designKey:key};
  const uncertain=printInkEstimate.uncertain||(!approvedProposal&&(state.extractionApproximate||!!state.photoLayout))||!!state.textPantone,groundNote=pantoneGroundNote();
  $('inkEstimateNote').textContent=($('inks').value===''?(sourceInkUnverified?'Fotoğraf veya ayrıştırılmış önizlemedeki tonların gerçek baskı rengi sayısı henüz doğrulanmadı; klişe bedeli teknik incelemede kesinleşir. ':(state.screenCropApplied||neutralFrameTones)?'Gri tonların ayrı baskı rengi olup olmadığı net değil; klişe bedeli teknik incelemede kesinleşir. ':'Bu görselin klişe sayısı teknik inceleme gerektiriyor. '):approvedProposal?`Onayladığınız öneri: ${printInkEstimate.count} baskı rengi / tahmini klişe. `:`Otomatik tahmin: ${printInkEstimate.count} klişe. `)+(uncertain?'Fotoğraf ve ton geçişleri baskı rengi sayısını belirsiz bırakabilir; teknik incelemede doğrulanır. ':approvedProposal?'Gösterilen düz renkli tasarımdan otomatik hesaplandı. ':'Görselden yaklaşık hesaplandı; gerekirse düzeltebilirsiniz. ')+groundNote+'Renkli zemin dahil, aynı renk bir kez; beyaz hariç. Kesin baskı ayrımı teknik onay gerektirir.';
- // Zemin Pantone kodu eşleşmediyse logo renkleri bilinse bile toplam klişe kesin gösterilmez.
  if($('inks').value===''&&frontInkStatus==='estimated'&&typeof pantoneGroundPending==='function'&&pantoneGroundPending()){const artwork=CombinedInks.estimate({front:{status:frontInkStatus,colors:frontArtworkInkEstimate.colors,inkIdentity:frontArtworkInkEstimate.inkIdentity},background:'#ffffff',frontTextColor:state.text&&!state.textPending?state.textColor:null});$('inkEstimateNote').textContent=(artwork.status==='estimated'?`Logo ve yazı: ${artwork.count} renk. `:'')+'Zemin Pantone kodu yaklaşık renk listesinde eşleşmedi; zemin klişesi belirlenecek ve fiyata henüz dahil değil. Klişe sayısını biliyorsanız seçebilirsiniz.';}
  state.productionCompatibility=currentFlexoProductionPolicy();
  if(state.productionCompatibility?.adaptationRequired)$('inkEstimateNote').textContent=state.productionCompatibility.notice+' '+$('inkEstimateNote').textContent;

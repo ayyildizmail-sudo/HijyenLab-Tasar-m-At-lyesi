@@ -1,4 +1,3 @@
-/* Customer statement, not uploaded artwork or press approval. No storage or network. */
 (function(root){'use strict';
 const VERSION='declared-inks-v1';
 function valid(value){return !!value&&Object.prototype.toString.call(value)==='[object Object]'&&Object.keys(value).sort().join(',')==='count,ground,version'&&value.version===VERSION&&['white','colored'].includes(value.ground)&&Number.isInteger(value.count)&&value.count>=1&&value.count<=3;}

@@ -1,4 +1,3 @@
-/* A source-derived appearance proposal, never certification of the original photo's inks. */
 (function(root){'use strict';
 const METHOD='source-grouped-photo-proposal-v1',hash=async pixels=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',pixels)),v=>v.toString(16).padStart(2,'0')).join('');
 let comparison=null;

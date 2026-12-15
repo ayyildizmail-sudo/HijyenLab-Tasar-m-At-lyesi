@@ -1,4 +1,3 @@
-/* Supplemental source state only. Primary/composite artwork remains one asset. */
 (function(root){'use strict';
 function create(){
  const sides={front:[],rear:[]},epochs={front:0,rear:0};let sequence=0,revision=0;

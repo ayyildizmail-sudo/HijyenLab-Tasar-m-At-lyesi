@@ -1,10 +1,8 @@
-/* Visual composition only: reuse the real preview, upload label and all existing controls. */
 (function (root) {
   'use strict';
   const DELIVERY_DAYS = 25;
   function deliveryDate(now, days = DELIVERY_DAYS) {
     const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + days);
-    // Tarih sayfanın diline göre yazılır (ör. Almanca '5. Januar 2027'); Türkçede '5 Ocak 2027'.
     const locale = (root.HLI18n && root.HLI18n.foreign && root.HLI18n.locale) || 'tr-TR';
     return d.toLocaleDateString(locale, { day: 'numeric', month: 'long', year: 'numeric' });
   }
@@ -28,7 +26,6 @@
     intro.append(eyebrow, title, description, delivery); picker.before(intro);
     const upload = doc.querySelector('.simplePrimary label'), originalUploadText = upload?.textContent;
     const hint = doc.createElement('p'); hint.id = 'welcomeUploadHint'; hint.textContent = 'Görseliniz yoksa renk sayısını belirterek ilerleyin.';
-    const privacy = doc.createElement('small'); privacy.textContent = 'Gerekirse daha net logo kaynağı aranır.'; hint.append(privacy);
     doc.querySelector('.simplePrimary')?.after(hint);
     const draft = doc.getElementById('draftPanel'); let draftOptions = null, draftSummary = null, previousDraftAttention = '';
     if (draft) {

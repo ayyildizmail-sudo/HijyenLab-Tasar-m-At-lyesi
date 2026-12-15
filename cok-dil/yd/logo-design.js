@@ -1,4 +1,3 @@
-/* Original local canvas compositions. No AI, network, uploaded source, price rules or font downloads. */
 (function(root){'use strict';
 const VERSION='logo-design-v1',METHOD='locally-created-logo-artwork',MAX_TEXT=120,MAX_WISH=180;
 const PRODUCTS=Object.freeze(['BM12','BM11','BM13','BM15','BM545','BM21','OSHIBORI']);
@@ -24,7 +23,6 @@ function layout(value,area,measure){
  const d=validate(value);if(!d.name.trim())return {ok:false,error:'Ambalajın üzerine yazılacak ismi girin.'};
  const aw=(area.right-area.left)*.86,ah=(area.bottom-area.top)*.78;if(!(aw>0&&ah>0)||typeof measure!=='function')throw Error('Tasarım alanı kullanılamıyor.');
  const mode=d.style,variant=d.variation%3,colors=colorsFor(d),symbol=wishHint(d).symbol;
- // Different spatial compositions; neither name spelling nor case is changed.
  for(let size=100;size>=42;size-=2){
   const font=`${mode==='name'?700:600} ${size}px ${mode==='badge'?'Georgia, serif':'Arial, sans-serif'}`;
   const icon=mode==='symbol'&&symbol!=='none'?size*1.9:0,gap=icon?size*.5:0,pad=mode==='badge'?size*.55:0;
@@ -38,7 +36,6 @@ function layout(value,area,measure){
 }
 function circle(c,x,y,r){c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fill();}
 function polygon(c,points){c.beginPath();points.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.closePath();c.fill();}
-// These geometric symbols are authored here, not fetched or copied from an icon set.
 function drawSymbol(c,s,x,y,n,variant){
  c.save();c.translate(x,y);c.scale(n*.88,n*.88);
  if(s==='icecream'){polygon(c,[[-.30,.04],[.30,.04],[0,.48]]);circle(c,0,-.18,.29);if(variant===1){circle(c,-.17,-.13,.18);circle(c,.17,-.13,.18);}if(variant===2){c.fillRect(-.31,.02,.62,.07);}}
@@ -60,7 +57,6 @@ function paint(ctx,p,x=p.x,y=p.y){
   if(p.variant===2){circle(ctx,x-w*.65,yy,p.size*.045);circle(ctx,x,yy,p.size*.045);circle(ctx,x+w*.65,yy,p.size*.045);}else ctx.fillRect(x-w/2,yy-p.size*.025,w,p.size*.05);
  }else if(p.style==='symbol'&&p.icon){const iconX=x+(reversed?1:-1)*(p.textWidth+p.gap)/2;drawSymbol(ctx,p.symbol,iconX,y,p.icon,p.variant);}
  else if(p.style==='badge'){
-  // Open corner frames/side brackets leave clear space around all letters.
   const left=x-p.width/2,right=x+p.width/2,top=y-p.height/2,bottom=y+p.height/2,l=p.size*.38,t=p.size*.045;
   if(p.variant===0){for(const xx of [left,right-t]){ctx.fillRect(xx,top,t,p.height);ctx.fillRect(xx===left?left:right-l,top,l,t);ctx.fillRect(xx===left?left:right-l,bottom-t,l,t);}}
   else if(p.variant===1){ctx.fillRect(left,top,p.width,t);ctx.fillRect(left,bottom-t,p.width,t);for(const xx of [left,right-t]){ctx.fillRect(xx,top,t,l);ctx.fillRect(xx,bottom-l,t,l);}}
@@ -68,10 +64,6 @@ function paint(ctx,p,x=p.x,y=p.y){
  }
  ctx.restore();
 }
-// Canonicalize only renderer-owned masks, never imported or arbitrary artwork.
-// Browser source-over math can round RGB when same-ink antialiased paths overlap.
-// Alpha is the geometric coverage; the selected recipe, not rounded mask RGB,
-// supplies each ink identity. Different ink masks must remain disjoint.
 function rasterize(ctx,plan,x,y,createCanvas){
  if(!plan?.ok||typeof createCanvas!=='function'||!ctx?.canvas||!Array.isArray(plan.colors)||plan.colors.length<1||plan.colors.length>2||new Set(plan.colors).size!==plan.colors.length||plan.colors.some(c=>!COLORS.some(v=>v.value===c)))throw Error('Logo görünümü hazırlanamadı.');
  const width=ctx.canvas.width,height=ctx.canvas.height;if(!Number.isSafeInteger(width)||!Number.isSafeInteger(height)||width<1||height<1||width*height>2500000||!Number.isFinite(x)||!Number.isFinite(y))throw Error('Logo görünümü boyutu geçersiz.');

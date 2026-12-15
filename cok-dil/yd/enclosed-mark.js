@@ -1,5 +1,3 @@
-/* eslint-disable @typescript-eslint/no-require-imports -- Browser/CommonJS module: Node tests load it with require. */
-/* Source-supported closed outlines. No name templates or reconstructed strokes. */
 (function(root){'use strict';
 const node=typeof module!=='undefined';
 const E=node?require('./ink-extraction.js'):root.LocalInkExtraction;
@@ -49,7 +47,6 @@ async function prepare(image,{createCanvas}={}){
   const j=i*4,r=original.data[j],g=original.data[j+1],b=original.data[j+2],lum=(r+g+b)/3;
   wall[i]=proposal.polarity==='dark'?lum<110||r>g*1.5&&r>b*1.3&&r-g>40:lum>155&&Math.max(r,g,b)-Math.min(r,g,b)<60;
  }
- // The outline and source pixels alone define the support. No ellipse is drawn.
  let support;
  if(proposal.polarity==='light'){
   const dark=Uint8Array.from({length:cw*ch},(_,i)=>{const j=i*4;return (original.data[j]+original.data[j+1]+original.data[j+2])/3<110?1:0;});

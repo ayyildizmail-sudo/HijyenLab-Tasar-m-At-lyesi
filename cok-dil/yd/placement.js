@@ -1,4 +1,3 @@
-/* Preview-only safety rectangle; does not claim a manufacturer-certified print profile. */
 (function(root){'use strict';
 const AREA=Object.freeze({left:280,right:1320,top:210,bottom:640});
 function bounds(p){if(!p||![p.width,p.height,p.x,p.y,p.rotation].every(Number.isFinite)||p.width<=0||p.height<=0)return null;const a=p.rotation*Math.PI/180,c=Math.abs(Math.cos(a)),s=Math.abs(Math.sin(a)),hx=(p.width*c+p.height*s)/2,hy=(p.width*s+p.height*c)/2;return{left:p.x-hx,right:p.x+hx,top:p.y-hy,bottom:p.y+hy,hx,hy};}

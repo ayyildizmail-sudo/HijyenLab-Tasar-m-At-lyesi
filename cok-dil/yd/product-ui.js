@@ -1,12 +1,9 @@
-/* Product selection preserves source artwork; each package has its own preview geometry and rules. */
 globalThis.selectedProductId='BM12';let productAssetOperation=0;
 function currentProduct(){return ProductCatalog.get(globalThis.selectedProductId||'BM12');}
 function currentPrintArea(){return ProductGeometry.area(globalThis.selectedProductId||'BM12');}
 function renderAlternateProductMaterial(context,image){const id=globalThis.selectedProductId,f=ProductGeometry.frame(id);context.save();ProductGeometry.clip(context,id,'front',f.width,f.height,f.x,f.y);const crop=ProductGeometry.get(id).sourceRect;if(crop)context.drawImage(image,crop.x,crop.y,crop.width,crop.height,f.x,f.y,f.width,f.height);else context.drawImage(image,f.x,f.y,f.width,f.height);context.restore();}
 function drawAlternateProductArtwork(context,image){const material=document.createElement('canvas');material.width=1600;material.height=850;const c=material.getContext('2d');renderAlternateProductMaterial(c,packageImage);if(state.bg.toLowerCase()!=='#ffffff'){const pixels=c.getImageData(0,0,1600,850);tintRearPixels(pixels.data,state.bg);c.putImageData(pixels,0,0);}context.drawImage(material,0,0);const a=currentPrintArea(),fit=Math.min((a.right-a.left)/image.width,(a.bottom-a.top)/image.height);context.drawImage(image,800-image.width*fit/2,(a.top+a.bottom)/2-image.height*fit/2,image.width*fit,image.height*fit);}
 function syncProductLabels(){const p=currentProduct();$('productSelect').value=p.id;for(const n of document.querySelectorAll('[data-product-label]'))n.textContent=p.label;for(const n of document.querySelectorAll('[data-product-dimensions]'))n.textContent=p.type==='mendil'?'7 × 12 cm ambalaj ölçüsüdür. Onaylı boş görsel iki yüzde yaklaşık önizleme olarak kullanılır; baskı payları teknik onay gerektirir.':p.towelDimensions.join(' × ')+' cm havlu ölçüsüdür.'+(p.id==='OSHIBORI'?' %100 pamuk · Havlu başına 15 g · Denizli üretimi.':'')+' Ekran ve baskı renkleri farklı görünebilir.';const r=productRules();for(const n of document.querySelectorAll('[data-commercial-prices]'))n.textContent=r.product==='OSHIBORI'?'Birim fiyat: — USD + KDV; TCMB döviz satış kuru ile TL hesaplanır.':'Birim fiyatlar: beyaz '+money(r.whiteUnitKurus)+'/adet; renkli '+money(r.coloredUnitKurus)+'/adet.';for(const n of document.querySelectorAll('[data-commercial-quantities]'))n.textContent='Beyaz için en az '+r.minimum.white.toLocaleString('tr-TR')+', renkli için en az '+r.minimum.colored.toLocaleString('tr-TR')+' adet. '+cartonContentLabel(r)+'. Yeni klişe renk başına '+money(r.platePerInkKurus)+'.';}
-// Preserve only choices that are valid under the new product's existing rules.
-// This is local carryover, never a new fragrance submission or pricing override.
 function productChoiceCarryover(nextProduct){
  const previous=currentProduct(),rules=nextProduct.priceRules,unprinted=typeof isUnprinted==='function'&&isUnprinted(),q=state.requestedQuantity;
  const ground=typeof effectiveBackground==='function'?effectiveBackground():state.bg?.toLowerCase(),unknownGround=!unprinted&&(state.photoLayout||state.quoteSource==='source-reference')&&state.photoQuoteBg==='unknown',minimum=unprinted?rules.unitsPerBox:unknownGround?Math.min(rules.minimum.white,rules.minimum.colored):ground==='#ffffff'?rules.minimum.white:rules.minimum.colored;
@@ -26,10 +23,8 @@ function syncProductReview(){productReview.hidden=!(state.productReviewRequired|
 $('approveProductLayout').onclick=()=>{if(state.productAssetPending||state.productAssetFailure)return;state.productReviewRequired=false;if(approveCurrentDesign()){state.extractionApprovalRequired=false;syncProductReview();refresh();status('Yeni ürün yerleşimi onaylandı.');go(2);}else{state.productReviewRequired=true;syncProductReview();}};
 $('retryProductAsset').onclick=()=>selectProduct(globalThis.selectedProductId);
 
-// ?urun=BM21 gibi bağlantıdan gelen geçerli ürün önceden seçilir (büyük/küçük harf duyarsız); geçersizse yok sayılır.
 {const wanted=ProductCatalog.idFromQuery(globalThis.location?.search);if(wanted&&wanted!==globalThis.selectedProductId)selectProduct(wanted);}
 
-// Optional public advisor: only explicitly approved category mappings, no automatic selection.
 if (globalThis.HijyenLabProductAdvisor && globalThis.HijyenLabProductAdvisorConfig) {
   globalThis.HijyenLabProductAdvisor.mount(globalThis.HijyenLabProductAdvisorConfig, { selectProduct });
 }
