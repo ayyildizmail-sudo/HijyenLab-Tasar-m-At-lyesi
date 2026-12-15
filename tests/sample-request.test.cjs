@@ -27,3 +27,13 @@ console.log('PASS sample request deep link: ?numune=1 / #numune opens the form.'
 // Ana site komutu için open(): form kurulmadan false.
 assert.equal(S.open(), false);
 assert(require('node:fs').readFileSync('frontend/sample-request.js', 'utf8').includes('openForm = () => { box.open = true;'));
+// ?numune=1&urun=KOD → o ürünün kutusu işaretli gelir; listede olmayan kod ya da numune istenmeyen adres yok sayılır.
+assert.equal(S.sampleProduct({ search: '?numune=1&urun=BM545', hash: '' }), 'BM545');
+assert.equal(S.sampleProduct({ search: '?lang=de&numune=1&urun=oshibori', hash: '' }), 'OSHIBORI');
+assert.equal(S.sampleProduct({ search: '?urun=BM21', hash: '#numune' }), 'BM21');
+assert.equal(S.sampleProduct({ search: '?numune=1&urun=BM41', hash: '' }), '', 'ısıtıcı numune listesinde yok');
+assert.equal(S.sampleProduct({ search: '?numune=1&urun=<x>', hash: '' }), '');
+assert.equal(S.sampleProduct({ search: '?numune=1', hash: '' }), '');
+assert.equal(S.sampleProduct({ search: '?urun=BM12', hash: '' }), '', 'numune istenmiyorsa işaretleme yok');
+assert(require('node:fs').readFileSync('frontend/sample-request.js', 'utf8').includes('const pre = sampleProduct(root.location);'));
+console.log('PASS sample request deep link: ?urun=KOD preselects the product checkbox.');

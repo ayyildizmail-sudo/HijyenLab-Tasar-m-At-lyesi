@@ -96,6 +96,9 @@
     // Ana siteden doğrudan numune formu: ?numune=1 (ya da #numune) ile form açık gelir ve görünür alana kaydırılır.
     if (wantsSample(root.location)) {
       box.open = true;
+      // ?urun=KOD de geldiyse o ürünün kutusu işaretli gelir; numune listesinde olmayan kod (ör. BM41) yok sayılır.
+      const pre = sampleProduct(root.location);
+      if (pre) for (const c of form.querySelectorAll('input[name=sampleProduct]')) if (c.value === pre) c.checked = true;
       const show = () => box.scrollIntoView({ block: 'start' });
       if (doc.readyState === 'complete') root.setTimeout(show, 0); else root.addEventListener('load', show, { once: true });
     }
@@ -106,7 +109,13 @@
     try { return !!loc && (new URLSearchParams(loc.search || '').get('numune') === '1' || loc.hash === '#numune'); } catch { return false; }
   }
 
-  const api = { PRODUCTS, SCENTS, validate, message, link, mount, wantsSample, open };
+  // Numune adresindeki ürün kodu: yalnız numune isteniyorsa ve kod PRODUCTS listesindeyse döner, yoksa ''.
+  function sampleProduct(loc) {
+    if (!wantsSample(loc)) return '';
+    try { const id = String(new URLSearchParams(loc.search || '').get('urun') || '').trim().toUpperCase(); return PRODUCTS.some(p => p[0] === id) ? id : ''; } catch { return ''; }
+  }
+
+  const api = { PRODUCTS, SCENTS, validate, message, link, mount, wantsSample, sampleProduct, open };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else {
     root.HijyenLabSampleRequest = api;
