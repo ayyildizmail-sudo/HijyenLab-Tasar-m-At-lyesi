@@ -1,9 +1,9 @@
 
-.hl-sss{--k:#1638c4;--kk:#0b2286;--buz:#c9f0ff;--buzk:#9fe2ff;font-family:Blinker,HLYedek,"Noto Sans Arabic",Helvetica,Arial,sans-serif;color:#1d2a44;background:#fff;padding:76px 20px 80px}
+.hl-sss{--k:#1638c4;--kk:#0b2286;--buz:#c9f0ff;--buzk:#9fe2ff;font-family:Blinker,"Noto Sans Arabic",Helvetica,Arial,sans-serif;color:#1d2a44;background:#fff;padding:76px 20px 80px}
 .hl-sss *{box-sizing:border-box}
 .hl-sss .hl-ic{max-width:860px;margin:0 auto}
 .hl-sss .hl-etiket{display:inline-block;background:var(--buz);color:var(--kk);font-weight:700;font-size:15px;border-radius:999px;padding:5px 14px;margin-bottom:14px}
-.hl-sss h2{font-family:Blinker,HLYedek,"Noto Sans Arabic",Helvetica,Arial,sans-serif;font-size:48px;line-height:1.05;font-weight:700;color:var(--kk);margin:0 0 28px}
+.hl-sss h2{font-family:Blinker,"Noto Sans Arabic",Helvetica,Arial,sans-serif;font-size:48px;line-height:1.05;font-weight:700;color:var(--kk);margin:0 0 28px}
 .hl-sss .hl-s{border-bottom:1px solid #dfe7f5}
 .hl-sss .hl-s:first-of-type{border-top:1px solid #dfe7f5}
 .hl-sss summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px;padding:14px 4px;cursor:pointer;font-size:19px;font-weight:700;color:var(--kk);overflow-wrap:anywhere}

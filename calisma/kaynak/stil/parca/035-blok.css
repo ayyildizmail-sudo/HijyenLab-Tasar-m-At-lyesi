@@ -1,5 +1,5 @@
 
-.hl-ac{--lac:#1638c4;--koyu:#0a1f7b;--yesil:#c9f0ff;--sure:6.5s;font-family:Commissioner,Blinker,HLYedek,Helvetica,Arial,sans-serif;color:#fff;position:relative;z-index:2;overflow:hidden;
+.hl-ac{--lac:#1638c4;--koyu:#0a1f7b;--yesil:#c9f0ff;--sure:6.5s;font-family:Commissioner,HLYedekK,Blinker,HLYedek,Helvetica,Arial,sans-serif;color:#fff;position:relative;z-index:2;overflow:hidden;
   background:radial-gradient(60% 80% at 8% 10%,rgba(104,126,217,.35),transparent 60%),linear-gradient(160deg,#2948c9 0%,#0a1f7b 70%);padding:60px 28px 64px}
 .hl-ac::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.022) 0 2px,transparent 2px 46px);pointer-events:none}
 .hl-ac *{box-sizing:border-box}
@@ -8,7 +8,7 @@
 .hl-ac .hl-sol{padding-right:64px;position:relative;z-index:3}
 .hl-ac .hl-ust{display:flex;align-items:center;gap:12px;font-size:15px;font-weight:700;letter-spacing:.04em;color:var(--yesil);margin-bottom:18px}
 .hl-ac .hl-ust::before{content:"";width:34px;height:2px;background:var(--yesil)}
-.hl-ac h1 .hl-h1-alt{display:block;font-size:.36em;line-height:1.2;font-weight:600;letter-spacing:0;margin-top:.4em;color:rgba(255,255,255,.92)!important}.hl-ac h1{font-family:Commissioner,Blinker,HLYedek,Helvetica,Arial,sans-serif;font-weight:700;font-size:clamp(50px,5.6vw,84px);line-height:.98;letter-spacing:-.015em;margin:0;color:#fff!important}
+.hl-ac h1 .hl-h1-alt{display:block;font-size:.36em;line-height:1.2;font-weight:600;letter-spacing:0;margin-top:.4em;color:rgba(255,255,255,.92)!important}.hl-ac h1{font-family:Commissioner,HLYedekK,Blinker,HLYedek,Helvetica,Arial,sans-serif;font-weight:700;font-size:clamp(50px,5.6vw,84px);line-height:.98;letter-spacing:-.015em;margin:0;color:#fff!important}
 .hl-ac .hl-alt{font-size:clamp(19px,1.6vw,22px);line-height:1.5;color:#dbe8f4;margin:22px 0 40px;max-width:430px}
 .hl-ac .hl-liste{display:grid;gap:2px;border-left:1px solid rgba(255,255,255,.16)}
 .hl-ac .hl-liste button{all:unset;cursor:pointer;position:relative;display:block;padding:11px 0 11px 22px;font-size:21px;font-weight:700;color:rgba(255,255,255,.42);transition:color .35s}

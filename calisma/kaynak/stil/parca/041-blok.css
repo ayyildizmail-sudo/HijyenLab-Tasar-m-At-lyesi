@@ -1,8 +1,8 @@
 
-:is(.hl-urunler,.hl-ek-u){--hl-lacivert:#1638c4;--hl-koyu:#0b2286;--hl-zemin:#f4f8ff;--hl-cizgi:#dee5f9;--hl-yazi:#383838;--hl-gri:#5f6b76;font-family:Commissioner,Blinker,HLYedek,Helvetica,Arial,sans-serif;color:var(--hl-yazi);padding:72px 20px 80px;background:#fff}
+:is(.hl-urunler,.hl-ek-u){--hl-lacivert:#1638c4;--hl-koyu:#0b2286;--hl-zemin:#f4f8ff;--hl-cizgi:#dee5f9;--hl-yazi:#383838;--hl-gri:#5f6b76;font-family:Commissioner,HLYedekK,Blinker,HLYedek,Helvetica,Arial,sans-serif;color:var(--hl-yazi);padding:72px 20px 80px;background:#fff}
 :is(.hl-urunler,.hl-ek-u) *{box-sizing:border-box}
 :is(.hl-urunler,.hl-ek-u) .hl-ic{max-width:1140px;margin:0 auto}
-:is(.hl-urunler,.hl-ek-u) h2{font-family:Commissioner,Blinker,HLYedek,Helvetica,Arial,sans-serif;font-size:42px;line-height:1.1;font-weight:700;color:var(--hl-lacivert);margin:0 0 12px;text-align:center}
+:is(.hl-urunler,.hl-ek-u) h2{font-family:Commissioner,HLYedekK,Blinker,HLYedek,Helvetica,Arial,sans-serif;font-size:42px;line-height:1.1;font-weight:700;color:var(--hl-lacivert);margin:0 0 12px;text-align:center}
 :is(.hl-urunler,.hl-ek-u) .hl-giris{font-size:20px;line-height:1.5;color:var(--hl-gri);text-align:center;max-width:720px;margin:0 auto 44px}
 :is(.hl-urunler,.hl-ek-u) .hl-izgara{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
 :is(.hl-urunler,.hl-ek-u) .hl-kart{background:var(--hl-zemin);border:1px solid var(--hl-cizgi);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
@@ -14,7 +14,7 @@
 :is(.hl-urunler,.hl-ek-u) .hl-izgara .hl-gorsel img{width:100%;max-width:440px;height:auto;max-height:none}
 :is(.hl-urunler,.hl-ek-u) .hl-govde{padding:22px 24px 26px;display:flex;flex-direction:column;gap:12px;flex:1}
 :is(.hl-urunler,.hl-ek-u) .hl-genis .hl-govde{flex:1 1 48%}
-:is(.hl-urunler,.hl-ek-u) h3{font-family:Commissioner,Blinker,HLYedek,Helvetica,Arial,sans-serif;font-size:26px;line-height:1.15;font-weight:700;color:var(--hl-lacivert);margin:0}
+:is(.hl-urunler,.hl-ek-u) h3{font-family:Commissioner,HLYedekK,Blinker,HLYedek,Helvetica,Arial,sans-serif;font-size:26px;line-height:1.15;font-weight:700;color:var(--hl-lacivert);margin:0}
 :is(.hl-urunler,.hl-ek-u) p{font-size:17px;line-height:1.5;margin:0}
 :is(.hl-urunler,.hl-ek-u) .hl-not{font-size:14px;color:var(--hl-gri)}
 :is(.hl-urunler,.hl-ek-u) .hl-gorsel{position:relative}
