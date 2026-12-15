@@ -143,3 +143,35 @@ test('site → atölye numune komutu: form açılır, hl_atolye_numune_acildi d�
   const src = fs.readFileSync('frontend/atolye-events.js', 'utf8');
   assert(src.includes('root.HijyenLabSampleRequest.open()'));
 });
+test('açılış: hl_atolye_hazir mesajı (GA olayı değil); odak görünen ilk başlığa, yalnız odak boştayken', () => {
+  assert.deepEqual(ev.readyMessage('de'), { type: 'hl_atolye', event: 'hl_atolye_hazir', params: { hl_dil: 'de' } });
+  assert.deepEqual(ev.readyMessage('zz').params, { hl_dil: 'tr' });
+  assert(!ev.EVENTS.includes('hl_atolye_hazir'));
+  function el(id, visible) {
+    const attrs = {};
+    return { id, getClientRects: () => (visible ? [1] : []), hasAttribute: n => n in attrs, setAttribute: (n, v) => { attrs[n] = v; }, attrs, focus() { doc.activeElement = this; } };
+  }
+  let doc;
+  function makeDoc(welcome, heads) {
+    doc = { body: {}, documentElement: {}, getElementById: id => (id === 'welcomeTitle' ? welcome : null), querySelectorAll: () => heads };
+    doc.activeElement = doc.body; return doc;
+  }
+  const w = el('welcomeTitle', true), d1 = el('designH1', true);
+  makeDoc(w, [d1]);
+  assert.equal(ev.openingTarget(doc), w);
+  assert.equal(ev.focusOpening(doc), true); assert.equal(doc.activeElement, w); assert.equal(w.attrs.tabindex, '-1');
+  // Karşılama gizliyse (tasarım ekranı) görünen ilk h1.
+  const hidden = el('welcomeTitle', false), pdf = el('pdf', false), design = el('design', true);
+  makeDoc(hidden, [pdf, design]);
+  assert.equal(ev.openingTarget(doc), design);
+  // Kullanıcı zaten bir öğedeyse (ör. Tab ile düğmeye geldi) odak çalınmaz.
+  makeDoc(w, []); const button = {}; doc.activeElement = button;
+  assert.equal(ev.focusOpening(doc), false); assert.equal(doc.activeElement, button);
+  makeDoc(null, []); assert.equal(ev.openingTarget(doc), null); assert.equal(ev.focusOpening(doc), false);
+  const src = fs.readFileSync('frontend/atolye-events.js', 'utf8');
+  assert(src.includes("'hl:ready'") && src.includes("aria-live") && src.includes("t('Tasarım Atölyesi açıldı')") && src.includes("'pointerdown'"));
+  for (const lang of ['en', 'de', 'fr', 'es', 'ru', 'ro', 'ar', 'el', 'bg', 'it']) {
+    const dict = JSON.parse(fs.readFileSync('i18n-src/' + lang + '.json', 'utf8'));
+    assert(dict['Tasarım Atölyesi açıldı'] && dict['Tasarım Atölyesi açıldı'] !== 'Tasarım Atölyesi açıldı', lang);
+  }
+});

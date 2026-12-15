@@ -14,6 +14,9 @@
    Numune komutu: {type:'hl_site', komut:'numune'} gelirse (aynı origin doğrulaması) tasarım korunarak numune formu açılır ve görünür alana kaydırılır;
    yanıt (GA olayı değil) {type:'hl_atolye', event:'hl_atolye_numune_acildi', params:{hl_dil, hl_sonuc:'tamam'|'gecersiz'}} gönderenin origin'ine gider.
    Ürün komutu geçerliyse hemen {type:'hl_atolye', event:'hl_atolye_urun_alindi', params:{hl_dil, hl_urun}}, ürün hazır olunca hl_atolye_urun_hazir.
+   Açılış (GA olayı değil): atölye hazır olunca (hl:ready) {type:'hl_atolye', event:'hl_atolye_hazir', params:{hl_dil}} üst çerçevenin origin'ine
+   gider; ana site isterse bunun üzerine iframe.focus() çağırır. Atölye penceresi ilk kez klavyeyle/programla odak alınca (fareyle tıklama değil)
+   ve odak henüz bir öğede değilse, odak görünen ilk başlığa (tabindex=-1) taşınır; ekran okuyucuya "Tasarım Atölyesi açıldı" duyurulur.
    Atölye GA/gtag yüklemez, çerez/depolama kullanmaz; izin (consent) üst sayfanın işidir. */
 (function (root) {
   'use strict';
@@ -148,7 +151,25 @@
     win.addEventListener('message', onMessage);
     return onMessage;
   }
-  const api = { TYPE, ORIGINS, EVENTS, SHARE_METHODS, SHARE_CONTENT, WHATSAPP_CONTENT, WHATSAPP_METHODS, PRODUCTS, PREVIEW_ORIGIN, HEIGHT_STEP, HEIGHT_INTERVAL, targetOrigin, parentOrigin, payload, commandOrigins, siteCommand, isSampleCommand, heightMessage, heightReporter, designMessage, designWatcher, listen, create };
+  // Açılış bildirimi (GA olayı değil).
+  function readyMessage(lang) { return { type: TYPE, event: 'hl_atolye_hazir', params: { hl_dil: LANGS.includes(lang) ? lang : 'tr' } }; }
+  // Açılışta odaklanacak başlık: karşılama başlığı, yoksa görünen ilk bölüm başlığı (h1). Gizli (hidden/display:none) olan atlanır.
+  function openingTarget(doc) {
+    if (!doc) return null;
+    const list = [doc.getElementById('welcomeTitle')].concat(Array.from(doc.querySelectorAll('main h1')));
+    return list.find(el => el && typeof el.getClientRects === 'function' && el.getClientRects().length > 0) || null;
+  }
+  // Odak henüz bir öğede değilse (body/yok) başlığa taşır; başarılıysa true.
+  function focusOpening(doc) {
+    const active = doc.activeElement;
+    if (active && active !== doc.body && active !== doc.documentElement) return false;
+    const target = openingTarget(doc);
+    if (!target) return false;
+    if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+    try { target.focus({ preventScroll: true }); } catch { return false; }
+    return doc.activeElement === target;
+  }
+  const api = { TYPE, ORIGINS, EVENTS, SHARE_METHODS, SHARE_CONTENT, WHATSAPP_CONTENT, WHATSAPP_METHODS, PRODUCTS, PREVIEW_ORIGIN, HEIGHT_STEP, HEIGHT_INTERVAL, targetOrigin, parentOrigin, payload, commandOrigins, siteCommand, isSampleCommand, heightMessage, heightReporter, designMessage, designWatcher, readyMessage, openingTarget, focusOpening, listen, create };
   if (typeof module !== 'undefined' && module.exports) { module.exports = api; return; }
   const events = create(root);
   root.HijyenLabAtolyeEvents = Object.freeze({ ...api, send: events.send });
@@ -189,6 +210,28 @@
     // Tasarım var/yok: app.js hasCustomerDesign() ~400 ms aralıkla yoklanır, yalnız değişince gönderilir.
     const design = designWatcher(postToParent);
     root.setInterval(() => { try { if (typeof root.hasCustomerDesign === 'function') design.check(root.hasCustomerDesign()); } catch { /* yok say */ } }, 400);
+  }
+  // Açılış: iframe içindeyken hazır bildirimi, ilk klavye/program odağında başlığa odak, ekran okuyucu duyurusu.
+  if (framedOrigin()) {
+    let pointer = false, opened = false;
+    doc.addEventListener('pointerdown', () => { pointer = true; }, { capture: true, once: true });
+    const onFocus = () => { if (!pointer) focusOpening(doc); };
+    const open = () => {
+      if (opened) return;
+      opened = true;
+      postToParent(readyMessage(root.HLI18n && root.HLI18n.lang));
+      const live = doc.createElement('p');
+      live.id = 'hlOpeningAnnounce'; live.setAttribute('role', 'status'); live.setAttribute('aria-live', 'polite');
+      live.style.cssText = 'position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0';
+      doc.body.append(live);
+      // Boş bölge önce eklenir, metin kısa süre sonra yazılır: ekran okuyucular yalnız değişimi duyurur.
+      root.setTimeout(() => { live.textContent = root.HLI18n && typeof root.HLI18n.t === 'function' ? root.HLI18n.t('Tasarım Atölyesi açıldı') : 'Tasarım Atölyesi açıldı'; }, 150);
+      root.setTimeout(() => { live.textContent = ''; }, 6000);
+      if (typeof doc.hasFocus === 'function' && doc.hasFocus()) onFocus();
+      else root.addEventListener('focus', onFocus, { once: true });
+    };
+    if (root.HijyenLabBoot && root.HijyenLabBoot.ready) open();
+    else { doc.addEventListener('hl:ready', open, { once: true }); root.addEventListener('load', () => root.setTimeout(open, 3000), { once: true }); }
   }
   // Logo/görsel yüklendi: dosya seçildiğinde (dosya adı ya da içerik gönderilmez).
   doc.addEventListener('change', e => {
