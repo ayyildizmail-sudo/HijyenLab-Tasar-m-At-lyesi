@@ -42,7 +42,12 @@
     perspMin: 0.03,        // perspektif katsayısı bunun altındaysa düzeltilmez
     perspMax: 0.35,        // en çok bu kadar düzeltilir
     perspT: 8,             // eğilimin belirginliği (gürültüye oranı) en az bu olmalı
-    smoothLong: 2400,      // yumuşatılmış çıktının hedef uzun kenarı (piksel; en çok 4 kat büyütme)
+    smoothLong: 2400,
+    edgeWin: 0.07,         // kenar temizleme: köşe/yumuşatma penceresi (şekil boyuna oranla)
+    edgeWinMax: 0.008,     // pencerenin üst sınırı (resmin uzun kenarına oranla)
+    edgeStraight: 0.025,   // düz sayılacak parçanın en büyük sapması (şekil boyuna oranla)
+    edgeDevMax: 0.0025,    // bu sapmanın üst sınırı (resmin uzun kenarına oranla)
+    edgeCorner: 50,        // köşe sayılan en küçük dönüş açısı (derece)      // yumuşatılmış çıktının hedef uzun kenarı (piksel; en çok 4 kat büyütme)
     smoothRadius: 0.6,     // yumuşatma yarıçapı (özgün piksel cinsinden, kutu bulanıklığı ×3)
     holeShare: 0.0004,     // kesitin binde 0.4'ünden küçük kapalı boşluk parlama deliğidir, doldurulur
     minSide: 40            // kesitin kısa kenarı (piksel)
@@ -585,6 +590,7 @@
     }
     if (options.smooth) {
       const sm = photoUpscale(data, w, h, clean, K, paint, groundRgb, options.targetLong || LIMITS.smoothLong);
+      if (options.edges !== false) sm.data = cleanEdges(sm.data, sm.width, sm.height);
       return { ...base, ok: true, reason: base.reliable ? null : reasons[0], width: sm.width, height: sm.height, scale: sm.scale, data: sm.data, box: box.map(v => v * sm.scale) };
     }
     return { ...base, ok: true, reason: base.reliable ? null : reasons[0], data: out, box };
@@ -1019,6 +1025,146 @@
     return Math.round(medianOf(widths, widths.length) * 100) / 100;
   }
 
-  const api = { LIMITS, separate, smoothUpscale, photoUpscale, estimateSkew, rotateRgba, estimatePerspective, warpPerspective, removeBorderWedges, textLines, alignTextLines, estimateCylinder, unwrapCylinder, shiftComponents, valleyThreshold, hueClusters, localGround, modeFilter, removeSpecksAndEdgeLines, vivid, edgeTransition };
+  // Kenar temizleme (vektör benzeri, yalnız önizleme için): her mürekkep renginin konturu çıkarılır; köşeler korunur,
+  // neredeyse düz kenarlar cetvelle çizilmiş gibi düzleşir, kavisler pürüzsüzleşir; sonra kenar yumuşatmalı yeniden boyanır.
+  // Pencere ve düzlük eşiği şekil boyuna göre, ama resim boyuna göre üst sınırlı: büyük çizimler (hayvan, çiçek) çokgenleşmez.
+  function contours(f, W, H, lev) {
+    // Marching squares: hücre köşe değerlerinden lev eşik çizgisi; kenar anahtarlarıyla halkalara bağlanır.
+    const segs = new Map(); // başlangıç anahtarı -> {key2, p1, p2}
+    const val = (x, y) => (x < 0 || y < 0 || x >= W || y >= H) ? 0 : f[y * W + x];
+    const ek = (x, y, d) => (y * (W + 1) + x) * 2 + d; // d=0 yatay kenar (x,y)-(x+1,y), d=1 dikey (x,y)-(x,y+1)
+    const pt = (x, y, d) => { if (d === 0) { const a = val(x, y), b = val(x + 1, y); return [x + (lev - a) / (b - a), y]; } const a = val(x, y), b = val(x, y + 1); return [x, y + (lev - a) / (b - a)]; };
+    const next = new Map(), P = new Map();
+    for (let y = -1; y < H; y++) for (let x = -1; x < W; x++) {
+      const a = val(x, y) >= lev, b = val(x + 1, y) >= lev, c = val(x + 1, y + 1) >= lev, d = val(x, y + 1) >= lev;
+      const code = (a ? 8 : 0) | (b ? 4 : 0) | (c ? 2 : 0) | (d ? 1 : 0); if (code === 0 || code === 15) continue;
+      const T = ek(x, y, 0), R = ek(x + 1, y, 1), B = ek(x, y + 1, 0), L = ek(x, y, 1);
+      const pts = { [T]: [x, y, 0], [R]: [x + 1, y, 1], [B]: [x, y + 1, 0], [L]: [x, y, 1] };
+      // iç taraf solda kalacak yönle (saat yönü tersine dış kontur)
+      let pairs;
+      switch (code) {
+        case 1: pairs = [[L, B]]; break; case 2: pairs = [[B, R]]; break; case 3: pairs = [[L, R]]; break;
+        case 4: pairs = [[R, T]]; break; case 6: pairs = [[B, T]]; break; case 7: pairs = [[L, T]]; break;
+        case 8: pairs = [[T, L]]; break; case 9: pairs = [[T, B]]; break; case 11: pairs = [[T, R]]; break;
+        case 12: pairs = [[R, L]]; break; case 13: pairs = [[R, B]]; break; case 14: pairs = [[B, L]]; break;
+        case 5: { const m = (val(x, y) + val(x + 1, y) + val(x + 1, y + 1) + val(x, y + 1)) / 4 >= lev; pairs = m ? [[L, T], [R, B]] : [[L, B], [R, T]]; break; }
+        case 10: { const m = (val(x, y) + val(x + 1, y) + val(x + 1, y + 1) + val(x, y + 1)) / 4 >= lev; pairs = m ? [[T, R], [B, L]] : [[T, L], [B, R]]; break; }
+      }
+      for (const [s, e] of pairs) { next.set(s, e); if (!P.has(s)) P.set(s, pt(...pts[s])); if (!P.has(e)) P.set(e, pt(...pts[e])); }
+    }
+    const loops = [], seen = new Set();
+    for (const s of next.keys()) {
+      if (seen.has(s)) continue; const loop = []; let k = s;
+      while (k !== undefined && !seen.has(k)) { seen.add(k); loop.push(P.get(k)); k = next.get(k); }
+      if (loop.length >= 4) loops.push(loop);
+    }
+    return loops;
+  }
+  function resample(loop, step) {
+    const out = []; let acc = 0; const n = loop.length;
+    out.push(loop[0]);
+    for (let i = 0; i < n; i++) {
+      const a = loop[i], b = loop[(i + 1) % n]; let seg = Math.hypot(b[0] - a[0], b[1] - a[1]), t0 = 0;
+      while (acc + seg - t0 >= step) { const t = t0 + (step - acc); out.push([a[0] + (b[0] - a[0]) * t / seg, a[1] + (b[1] - a[1]) * t / seg]); t0 = t; acc = 0; }
+      acc += seg - t0;
+    }
+    if (out.length > 1 && Math.hypot(out[0][0] - out[out.length - 1][0], out[0][1] - out[out.length - 1][1]) < step * 0.5) out.pop();
+    return out;
+  }
+  function cleanLoop(loop, opt) {
+    const n0 = loop.length; let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+    for (const [x, y] of loop) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+    const size = Math.max(x1 - x0, y1 - y0); if (size < opt.minSize) return loop;
+    const p = resample(loop, 1), n = p.length; if (n < 12) return loop;
+    const k = Math.max(3, Math.min(opt.kMax ?? 1e9, Math.round(opt.win * size)));
+    const ang = new Float64Array(n);
+    for (let i = 0; i < n; i++) { const a = p[(i - k + n) % n], b = p[i], c = p[(i + k) % n]; const v1 = Math.atan2(b[1] - a[1], b[0] - a[0]), v2 = Math.atan2(c[1] - b[1], c[0] - b[0]); let d = Math.abs(v2 - v1); if (d > Math.PI) d = 2 * Math.PI - d; ang[i] = d; }
+    const corners = [];
+    for (let i = 0; i < n; i++) { if (ang[i] < opt.cornerRad) continue; let best = true; for (let j = -k; j <= k; j++) { if (j && ang[(i + j + n) % n] > ang[i]) { best = false; break; } if (j && ang[(i + j + n) % n] === ang[i] && j < 0) { best = false; break; } } if (best) corners.push(i); }
+    const out = [];
+    const smoothSeg = (seg, closed) => {
+      const m = seg.length, s = Math.max(1, k * opt.sigma), R = Math.ceil(2.5 * s), w = []; for (let j = -R; j <= R; j++) w.push(Math.exp(-j * j / (2 * s * s)));
+      const r = [];
+      for (let i = 0; i < m; i++) {
+        if (!closed && (i === 0 || i === m - 1)) { r.push(seg[i]); continue; }
+        let sx = 0, sy = 0, sw = 0;
+        for (let j = -R; j <= R; j++) {
+          let q = i + j; if (closed) q = (q + m) % m; else { if (q < 0) q = -q; if (q > m - 1) q = 2 * (m - 1) - q; if (q < 0 || q > m - 1) continue; }
+          // açık parçada uçlara yaklaştıkça pencere daralır: uç noktaya simetrik yansıma ile uç sabit kalır
+          const ww = w[j + R]; sx += seg[q][0] * ww; sy += seg[q][1] * ww; sw += ww;
+        }
+        r.push([sx / sw, sy / sw]);
+      }
+      return r;
+    };
+    if (!corners.length) return smoothSeg(p, true);
+    // Parçalar: düz olanlara tüm noktalarından geçen en uygun çizgi oturtulur (köşe noktasının pürüzü kenarı eğmesin).
+    const segs = [];
+    for (let c = 0; c < corners.length; c++) {
+      const a = corners[c], b = corners[(c + 1) % corners.length], seg = [];
+      for (let i = a; ; i = (i + 1) % n) { seg.push(p[i]); if (i === b && seg.length > 1) break; if (seg.length > n + 1) break; }
+      const A = seg[0], B = seg[seg.length - 1], L = Math.hypot(B[0] - A[0], B[1] - A[1]);
+      let dev = 0; for (const q of seg) { const d = L > 0 ? Math.abs((B[0] - A[0]) * (A[1] - q[1]) - (A[0] - q[0]) * (B[1] - A[1])) / L : 0; if (d > dev) dev = d; }
+      if (L > 2 * k && dev <= Math.min(opt.straight * size, opt.devMax ?? 1e9)) {
+        let mx = 0, my = 0; for (const q of seg) { mx += q[0]; my += q[1]; } mx /= seg.length; my /= seg.length;
+        let sxx = 0, sxy = 0, syy = 0; for (const q of seg) { const dx = q[0] - mx, dy = q[1] - my; sxx += dx * dx; sxy += dx * dy; syy += dy * dy; }
+        const th = 0.5 * Math.atan2(2 * sxy, sxx - syy);
+        segs.push({ seg, line: [mx, my, Math.cos(th), Math.sin(th)] });
+      } else segs.push({ seg, line: null });
+    }
+    const onLine = (q, l) => { const t = (q[0] - l[0]) * l[2] + (q[1] - l[1]) * l[3]; return [l[0] + t * l[2], l[1] + t * l[3]]; };
+    const cornerAt = c => {
+      const P = segs[(c - 1 + segs.length) % segs.length].line, Q = segs[c].line, q = segs[c].seg[0];
+      if (P && Q && segs.length > 1) {
+        const det = P[2] * Q[3] - P[3] * Q[2];
+        if (Math.abs(det) > 0.2) { const t = ((Q[0] - P[0]) * Q[3] - (Q[1] - P[1]) * Q[2]) / det, X = [P[0] + t * P[2], P[1] + t * P[3]]; if (Math.hypot(X[0] - q[0], X[1] - q[1]) <= 2 * k) return X; }
+      }
+      if (Q) return onLine(q, Q); if (P) return onLine(q, P); return q;
+    };
+    const cp = segs.map((_, c) => cornerAt(c));
+    for (let c = 0; c < segs.length; c++) {
+      out.push(cp[c]);
+      if (segs[c].line) continue;                        // düz: kenar iki köşe arasında dümdüz
+      const sm = smoothSeg(segs[c].seg, false); for (let i = 1; i < sm.length - 1; i++) out.push(sm[i]);
+    }
+    return out;
+  }
+  function fillLoops(loops, W, H) {
+    const cov = new Float32Array(W * H), SS = 4, edges = [];
+    for (const L of loops) for (let i = 0; i < L.length; i++) { const a = L[i], b = L[(i + 1) % L.length]; if (a[1] !== b[1]) edges.push(a[1] < b[1] ? [a[0], a[1], b[0], b[1]] : [b[0], b[1], a[0], a[1]]); }
+    edges.sort((u, v) => u[1] - v[1]);
+    const xs = [];
+    for (let y = 0; y < H; y++) for (let j = 0; j < SS; j++) {
+      const yc = y + (j + 0.5) / SS; xs.length = 0;
+      for (const e of edges) { if (e[1] > yc) break; if (e[3] <= yc) continue; xs.push(e[0] + (yc - e[1]) * (e[2] - e[0]) / (e[3] - e[1])); }
+      xs.sort((u, v) => u - v);
+      for (let i = 0; i + 1 < xs.length; i += 2) {
+        // piksel merkezleri x+0.5'te: kapsama piksel aralığı [x, x+1]
+        const a = Math.max(0, xs[i]), b = Math.min(W, xs[i + 1]); if (b <= a) continue;
+        const ia = Math.floor(a), ib = Math.floor(b);
+        if (ia === ib) { cov[y * W + ia] += (b - a) / SS; continue; }
+        cov[y * W + ia] += (ia + 1 - a) / SS; for (let x = ia + 1; x < ib; x++) cov[y * W + x] += 1 / SS; if (ib < W) cov[y * W + ib] += (b - ib) / SS;
+      }
+    }
+    return cov;
+  }
+  function cleanEdges(data, W, H, opt = {}) {
+    opt = Object.assign({ minSize: 6, win: LIMITS.edgeWin, cornerRad: LIMITS.edgeCorner * Math.PI / 180, straight: LIMITS.edgeStraight, sigma: 1, kRel: LIMITS.edgeWinMax, devRel: LIMITS.edgeDevMax }, opt);
+    const D = Math.max(W, H); if (opt.kRel != null) opt.kMax = Math.max(3, Math.round(opt.kRel * D)); if (opt.devRel != null) opt.devMax = opt.devRel * D;
+    const cols = new Map();
+    for (let p = 0; p < W * H; p++) { if (!data[4 * p + 3]) continue; const key = (data[4 * p] << 16) | (data[4 * p + 1] << 8) | data[4 * p + 2]; cols.set(key, (cols.get(key) || 0) + 1); }
+    const out = new Uint8ClampedArray(W * H * 4);
+    for (const key of cols.keys()) {
+      const f = new Float32Array(W * H);
+      for (let p = 0; p < W * H; p++) if (data[4 * p + 3] && ((data[4 * p] << 16) | (data[4 * p + 1] << 8) | data[4 * p + 2]) === key) f[p] = data[4 * p + 3] / 255;
+      // piksel merkezleri: marching squares ızgarası piksel merkezlerinde; dolumda +0.5 kayma
+      const loops = contours(f, W, H, 0.5).map(L => cleanLoop(L, opt).map(([x, y]) => [x + 0.5, y + 0.5]));
+      const cov = fillLoops(loops, W, H), rgb = [(key >> 16) & 255, (key >> 8) & 255, key & 255];
+      for (let p = 0; p < W * H; p++) { const a = Math.min(1, cov[p]); if (a <= 0) continue; const q = 4 * p; if (a * 255 > out[q + 3]) { out[q] = rgb[0]; out[q + 1] = rgb[1]; out[q + 2] = rgb[2]; out[q + 3] = Math.round(a * 255); } }
+    }
+    return out;
+  }
+
+  const api = { LIMITS, separate, smoothUpscale, photoUpscale, estimateSkew, rotateRgba, estimatePerspective, warpPerspective, removeBorderWedges, textLines, alignTextLines, estimateCylinder, unwrapCylinder, shiftComponents, cleanEdges, edgeContours: contours, cleanLoop, valleyThreshold, hueClusters, localGround, modeFilter, removeSpecksAndEdgeLines, vivid, edgeTransition };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.PhotoInkSeparation = api;
 })(typeof window !== 'undefined' ? window : globalThis);

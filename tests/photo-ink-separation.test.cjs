@@ -322,3 +322,34 @@ console.log('ok photo-ink-separation ek: perspektif düzeltme');
   assert.ok(rb.data[4 * ((H - 3) * W + 200) + 3] > 0, 'alt çizgi kalmalı');
 }
 console.log('ok photo-ink-separation ek: kenar kaması');
+
+// Kenar temizleme: pürüzlü düz kenar dümdüz olur, köşe keskin kalır, daire daire kalır (alan korunur).
+{
+  const W = 600, H = 320, d = new Uint8ClampedArray(W * H * 4);
+  const wob = x => (x % 7 < 3 ? 1 : 0), wave = x => (x % 48 < 24 ? 1 : 0);   // ince pürüz + uzun dalga
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    const inBox = x >= 60 && x < 540 && y >= 40 + Math.max(wob(x), wave(x)) && y < 140;
+    const inDisc = Math.hypot(x - 300 + 0.5 * wob(y), y - 230) < 60 + wob(x + y);
+    if (inBox || inDisc) { const q = 4 * (y * W + x); d[q] = 40; d[q + 1] = 50; d[q + 2] = 120; d[q + 3] = 255; }
+  }
+  const o = S.cleanEdges(d, W, H);
+  const top = x => { let s = 0; for (let y = 30; y < 60; y++) s += o[4 * (y * W + x) + 3] / 255; return s; };
+  const t = []; for (let x = 100; x < 500; x++) t.push(top(x));
+  const mean = t.reduce((a, b) => a + b, 0) / t.length, sd = Math.sqrt(t.reduce((a, b) => a + (b - mean) ** 2, 0) / t.length);
+  assert.ok(sd < 0.12, 'üst kenar düz olmalı, sapma ' + sd.toFixed(3));
+  assert.ok(o[4 * (41 * W + 60) + 3] > 200 && o[4 * (139 * W + 539) + 3] > 200, 'köşeler keskin kalmalı');
+  let a0 = 0, a1 = 0; for (let y = 160; y < H; y++) for (let x = 200; x < 400; x++) { a0 += d[4 * (y * W + x) + 3]; a1 += o[4 * (y * W + x) + 3]; }
+  assert.ok(Math.abs(a1 / a0 - 1) < 0.03, 'daire alanı korunmalı: ' + (a1 / a0).toFixed(3));
+  const rad = []; for (let k = 0; k < 64; k++) { const an = k / 64 * 2 * Math.PI; let r = 40; while (r < 80 && o[4 * (Math.round(230 + r * Math.sin(an)) * W + Math.round(300 + r * Math.cos(an))) + 3] > 127) r += 0.25; rad.push(r); }
+  assert.ok(Math.max(...rad) - Math.min(...rad) < 2.5, 'daire yuvarlak kalmalı: ' + (Math.max(...rad) - Math.min(...rad)).toFixed(2));
+  // Büyük şekil (hayvan, çiçek gibi) üzerindeki küçük çıkıntılar kaybolmamalı: pencere resim boyuyla sınırlı.
+  const B = new Uint8ClampedArray(W * H * 4), teeth = [];
+  for (let k = 0; k < 12; k++) teeth.push(70 + k * 40);
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    const body = x >= 50 && x < 550 && y >= 120 && y < 300, tooth = y >= 100 && y < 120 && teeth.some(t => x >= t && x < t + 12);
+    if (body || tooth) { const q = 4 * (y * W + x); B[q] = 200; B[q + 1] = 60; B[q + 2] = 60; B[q + 3] = 255; }
+  }
+  const ob = S.cleanEdges(B, W, H);
+  for (const t of teeth) assert.ok(ob[4 * (104 * W + t + 6) + 3] > 127, 'çıkıntı kaybolmamalı x=' + t);
+}
+console.log('ok photo-ink-separation ek: kenar temizleme');
