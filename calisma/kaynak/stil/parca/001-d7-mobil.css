@@ -1,0 +1,58 @@
+
+.hl-d7-isk{display:none}
+@media (max-width:600px){
+/* Bölümler arası boşluk biraz daralır */
+html body section.hl-ref.hl-ref,html body section.hl-urunler.hl-urunler,html body section.hl-at.hl-at,html body section.hl-bka.hl-bka,html body section.hl-ek-b.hl-ek-b,html body section.hl-nm.hl-nm,html body section.hl-sr.hl-sr,html body section.hl-sss.hl-sss{padding-top:36px!important;padding-bottom:36px!important}
+/* Ürünler: kartlar yatay kaydırmalı şerit */
+html body section.hl-urunler.hl-urunler .hl-izgara{display:flex!important;grid-template-columns:none!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px!important;padding-bottom:8px;-webkit-overflow-scrolling:touch}
+html body section.hl-urunler.hl-urunler .hl-izgara>.hl-kart{flex:0 0 68%!important;max-width:68%!important;scroll-snap-align:start;grid-column:auto!important}
+/* "En çok tercih edilen" rozeti telefonda: görselin üstünde ayrılmış şeritte küçük etiket; mockup'ın üstüne binmez, kesilmez */
+html body section.hl-urunler.hl-urunler .hl-izgara>.hl-kart .hl-gorsel{height:136px!important;padding-top:28px!important;position:relative}
+html body section.hl-urunler.hl-urunler .hl-izgara .hl-rozet{position:absolute!important;top:6px!important;left:12px!important;right:auto!important;width:auto!important;height:auto!important;clip-path:none!important;border-radius:999px!important;padding:3px 10px!important;transform:none!important;display:inline-block!important;line-height:1.2!important}
+html body section.hl-urunler.hl-urunler .hl-izgara .hl-rozet>span{font-size:12px!important;display:inline!important;white-space:nowrap}
+html body section.hl-urunler.hl-urunler .hl-izgara .hl-rozet br{display:none}
+html body section.hl-urunler.hl-urunler .hl-izgara .hl-rozet b{display:inline!important;font-size:12px!important;margin:0!important;margin-inline-start:5px!important;direction:ltr;unicode-bidi:isolate}
+html body[dir=rtl] section.hl-urunler.hl-urunler .hl-izgara .hl-rozet,html[dir=rtl] body section.hl-urunler.hl-urunler .hl-izgara .hl-rozet{left:auto!important;right:12px!important}
+/* Isıtıcı kartı boş kalmasın: kısa açıklama + %10 indirim cümlesi */
+html body section.hl-urunler.hl-urunler #hl-isitici .hl-govde>p{display:block!important}
+html body section.hl-urunler.hl-urunler #hl-isitici .hl-govde>p.hl-d7-isk{color:#a5441c;font-weight:600}
+html body section.hl-urunler.hl-urunler .hl-giris{display:none!important}
+/* Tekrarlanan fiyat düğmeleri: kartlarda yalnız ısıtıcınınki kalır */
+html body section.hl-urunler.hl-urunler .hl-sd-kucuk:not([data-urun="BM41"]){display:none!important}
+html body section.hl-urunler.hl-urunler .hl-sd-fiyat{display:none!important}
+html body section.hl-urunler.hl-urunler .hl-sd-bz img{display:none!important}
+html body section.hl-urunler.hl-urunler .hl-sd-daha{font-size:14px!important;margin-top:8px!important}
+/* Referanslar: dört sıra yerine iki */
+html body section.hl-ref.hl-ref .hl-ref-sira:nth-child(n+3){display:none!important}
+html body section.hl-ref.hl-ref .hl-giris{display:none!important}
+/* Baskı adımları: yatay şerit */
+html body section.hl-bka.hl-bka .hl-hat{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px!important;grid-template-columns:none!important;padding-bottom:8px}
+html body section.hl-bka.hl-bka .hl-hat>.hl-ist{flex:0 0 62%!important;scroll-snap-align:start}
+/* Pantone: renkler yatay şerit */
+html body section.hl-ek-b.hl-ek-b .yr-iz{display:flex!important;overflow-x:auto;gap:8px!important;grid-template-columns:none!important;padding-bottom:6px}
+html body section.hl-ek-b.hl-ek-b .yr-iz>.yr-c{flex:0 0 96px!important;grid-column:auto!important}
+html body section.hl-ek-b.hl-ek-b .yr-iz>.yr-c.yr-on{flex:0 0 220px!important}
+/* Pantone: en yeni yıl solda, sağa doğru eski yıllar (kaynakta yıllar eskiden yeniye sıralı) */
+html body section.hl-ek-b.hl-ek-b .yr-iz>.yr-c:nth-last-child(1){order:1}html body section.hl-ek-b.hl-ek-b .yr-iz>.yr-c:nth-last-child(2){order:2}html body section.hl-ek-b.hl-ek-b .yr-iz>.yr-c:nth-last-child(3){order:3}html body section.hl-ek-b.hl-ek-b .yr-iz>.yr-c:nth-last-child(4){order:4}html body section.hl-ek-b.hl-ek-b .yr-iz>.yr-c:nth-last-child(5){order:5}html body section.hl-ek-b.hl-ek-b .yr-iz>.yr-c:nth-last-child(6){order:6}html body section.hl-ek-b.hl-ek-b .yr-iz>.yr-c:nth-last-child(7){order:7}html body section.hl-ek-b.hl-ek-b .yr-iz>.yr-c:nth-last-child(8){order:8}html body section.hl-ek-b.hl-ek-b .yr-iz>.yr-c:nth-last-child(9){order:9}html body section.hl-ek-b.hl-ek-b .yr-iz>.yr-c:nth-last-child(10){order:10}html body section.hl-ek-b.hl-ek-b .yr-iz>.yr-c:nth-last-child(11){order:11}html body section.hl-ek-b.hl-ek-b .yr-iz>.yr-c:nth-last-child(12){order:12}
+/* Numune: fotoğraf tepsisi gizlenir, metin ve düğme kalır */
+html body section.hl-nm.hl-nm .hl-sahne{display:none!important}
+/* Belgeler: rozetler tek sıra kaydırmalı, geri dönüşüm görselleri küçülür */
+html body section.hl-sr.hl-sr .hl-belgeler{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto;gap:10px!important;grid-template-columns:none!important;padding-bottom:6px}
+html body section.hl-sr.hl-sr .hl-belgeler>li{flex:0 0 76px!important}
+html body section.hl-sr.hl-sr .hl-cevre-oge img{display:none!important}
+html body section.hl-sr.hl-sr .hl-cevre-oge{min-height:0!important}
+/* İletişim: tekrar eden satırlar ve form kapalı kutu */
+html body details.hl-mt-form>summary{display:block;cursor:pointer;font:600 17px/1.3 Blinker,Helvetica,Arial,sans-serif;color:#1638c4;padding:14px 16px;border:1.5px solid #1638c4;border-radius:12px;list-style:none;text-align:center;background:#fff}
+html body details.hl-mt-form>summary::-webkit-details-marker{display:none}
+html body details.hl-mt-form[open]>summary{margin-bottom:12px}
+/* SSS: sorular daha sıkı */
+html body section.hl-sss.hl-sss details.hl-s>summary{padding-top:11px!important;padding-bottom:11px!important}
+/* Ürün kartları: daha kısa */
+html body section.hl-urunler.hl-urunler .hl-sd-bz-b{font-size:15px!important}
+/* Alt bilgi: menü tek sıra kaydırmalı; iletişim üstte zaten var */
+html body footer.hl-alt nav.hl-alt-k{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;max-width:100%;overflow-x:auto;gap:8px!important;grid-template-columns:none!important;padding-bottom:6px}
+html body footer.hl-alt nav.hl-alt-k>b{display:none!important}
+html body footer.hl-alt nav.hl-alt-k>a{flex:0 0 auto!important;white-space:nowrap;width:auto!important}
+html body footer.hl-alt nav.hl-alt-k>a[href="#hl-atolye-uygulama"]{display:none!important}
+html body footer.hl-alt .hl-alt-k:has(a[href^="tel:"]){display:none!important}
+}

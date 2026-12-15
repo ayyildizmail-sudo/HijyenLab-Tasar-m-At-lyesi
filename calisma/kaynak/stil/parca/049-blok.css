@@ -1,0 +1,10 @@
+
+.hl-gizlilik{border:0;padding:0;width:min(920px,94vw);max-height:90vh;border-radius:20px;box-shadow:0 30px 80px rgba(5,15,60,.35);overflow:auto}
+.hl-gizlilik::backdrop{background:rgba(5,15,60,.6)}
+.hl-gizlilik .hl-kvkk{padding-top:56px}
+.hl-gizlilik .hl-kvkk .hl-kvkk-bas{font-size:36px;line-height:1.15;color:#1638c4;margin:12px 0 8px;font-weight:700}
+@media(max-width:560px){.hl-gizlilik .hl-kvkk .hl-kvkk-bas{font-size:28px}}
+.hl-gz-kapat{position:sticky;top:10px;float:right;margin:10px;z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:#1638c4;color:#fff;font-size:26px;line-height:1;cursor:pointer}
+.hl-gz-kapat:focus-visible{outline:3px solid #9fe2ff;outline-offset:2px}
+/* temanın kendi yukarı çık düğmesi (The7) gizlenir; sayfadaki kobalt düğme kullanılır */
+.scroll-top,#the7-back-to-top,.dt-btn-to-top{display:none!important}

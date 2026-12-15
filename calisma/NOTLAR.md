@@ -463,3 +463,11 @@ Kullanıcı onayladı; çevirilerde bu farklar bilerek korunur:
 - K3: çerez şeridi açıkken `--hl-cerez-h` (betik ölçer) + 12 px; `!important` çünkü atölye betiği `.hl-devam`a satır içi `bottom` yazıyor.
 - K4: masaüstünde (961 px+, yükseklik ≤940) sekmeler ilk iki / son iki satır (`::after` satır kırıcı + `order`); 961–1199 px'te yazı 16 px. RU uzun etiketlerle 2+1+1 kalıyor.
 - Görüntüler ve ölçüm: `reports/son-kontrol/duzeltme/`.
+
+## 15.12.2026 · Kod toparlama (kullanıcı: "Önce kod yenileme", yöntem "Toparlama")
+- Tek kaynak artık `calisma/kaynak/`: `sayfalar/` (319 sayfa, stil blokları çıkarılmış, yerinde `<!--hl-stil:PAKET-->`), `stil/parca/` (112 ortak CSS parçası), `stil/paketler.json`.
+- Tek derleme: `python3 araclar/yap.py` → `teslim/` sayfaları + `teslim/gorseller/hl-<paket>-<md5>.css` (38 dosya). Her sayfa tek `<link>` ile kendi stil dosyasını `/wp-content/uploads/hijyenlab-site/` altından yükler (eklenti bu klasöre kopyalar; elle kurulumda 1.4 adımı).
+- Sıra: `yap.py` → `paylasim_uret.py` (gerekirse) → `eklenti_paketle.py` → `paketle.py` → `onizleme_uret.py <wt-pages>` (en son).
+- EMEKLİ: `son_duzeltmeler.py` ve 28 uzman_* yaması, derle*.py, teslim3.py, blog_teslim.py, dil_paket.py. `kaynak/` varken son_duzeltmeler çalışmaz. Değişiklik artık doğrudan `kaynak/` dosyalarında yapılır.
+- `kaynak_cikar.py` bir kerelikti (kaynak varsa reddeder).
+- Zip dosyaları artık depoya konmuyor (.gitignore); `paketle.py`/`eklenti_paketle.py` yerelde üretir.

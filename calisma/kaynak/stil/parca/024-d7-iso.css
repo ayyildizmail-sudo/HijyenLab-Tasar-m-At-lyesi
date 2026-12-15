@@ -1,0 +1,1 @@
+/* ISO numarası dairenin dışına taşmasın: numara etiketin üstünde (inceleme 11.12.2026) */html body .hl-sr .hl-belgeler li:has(.hl-no) .hl-muhur b small{display:none!important}html body .hl-sr .hl-belgeler li .hl-no{display:block;font-style:normal;font-weight:700;color:#fff;margin-bottom:2px}

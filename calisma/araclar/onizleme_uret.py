@@ -195,6 +195,14 @@ os.makedirs(W + '/blog-gorsel', exist_ok=True)
 for f in glob.glob(T + '/blog/gorseller/*'):
     shutil.copy2(f, W + '/blog-gorsel/')
 for f in glob.glob(T + '/gorseller/*'):
+    if os.path.basename(f).startswith('hl-') and f.endswith('.css'):
+        # 15.12.2026 kod toparlama: ortak stil dosyalarındaki /wp-content/uploads/ adresleri önizlemeye çevrilir
+        c = open(f, encoding='utf-8').read()
+        for a, b in (('/wp-content/uploads/hijyenlab-site/', 'site-gorsel/'), ('/wp-content/uploads/hijyenlab-yeni-sayfalar/', 'sayfa-gorsel/'),
+                     ('/wp-content/uploads/hijyenlab-blog/', 'blog-gorsel/')):
+            c = c.replace(a, P + b)
+        open(W + '/site-gorsel/' + os.path.basename(f), 'w', encoding='utf-8').write(c)
+        continue
     shutil.copy2(f, W + '/site-gorsel/')
 for f in glob.glob(T + '/yeni-sayfalar/gorseller/*'):
     shutil.copy2(f, W + '/sayfa-gorsel/')

@@ -1,0 +1,21 @@
+
+.hl-sss{--k:#1638c4;--kk:#0b2286;--buz:#c9f0ff;--buzk:#9fe2ff;font-family:Commissioner,Blinker,Helvetica,Arial,sans-serif;color:#1d2a44;background:#fff;padding:76px 20px 80px}
+.hl-sss *{box-sizing:border-box}
+.hl-sss .hl-ic{max-width:860px;margin:0 auto}
+.hl-sss .hl-etiket{display:inline-block;background:var(--buz);color:var(--kk);font-weight:700;font-size:15px;border-radius:999px;padding:5px 14px;margin-bottom:14px}
+.hl-sss h2{font-family:Commissioner,Blinker,Helvetica,Arial,sans-serif;font-size:48px;line-height:1.05;font-weight:700;color:var(--kk);margin:0 0 28px}
+.hl-sss .hl-s{border-bottom:1px solid #dfe7f5}
+.hl-sss .hl-s:first-of-type{border-top:1px solid #dfe7f5}
+.hl-sss summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px;padding:14px 4px;cursor:pointer;font-size:19px;font-weight:700;color:var(--kk);overflow-wrap:anywhere}
+.hl-sss summary::-webkit-details-marker{display:none}
+.hl-sss summary:focus-visible{outline:3px solid var(--k);outline-offset:2px;border-radius:6px}
+.hl-sss summary i{flex:none;width:32px;height:32px;border-radius:50%;background:var(--buz);position:relative}
+.hl-sss summary i::before,.hl-sss summary i::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:2px;background:var(--kk);transform:translate(-50%,-50%)}
+.hl-sss summary i::after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .2s}
+.hl-sss details[open] summary i::after{transform:translate(-50%,-50%) rotate(0)}
+.hl-sss details p{margin:0;padding:0 4px 20px;font-size:17px;line-height:1.6;color:#3a4a66;max-width:760px}
+.hl-sss .hl-not{margin:26px 0 0;font-size:16px;color:#5f6b76}
+.hl-sss .hl-not a{color:var(--k);font-weight:700;text-decoration:none;display:inline-block;padding:12px 0;margin:-12px 0}
+.hl-sss .hl-not a:hover{text-decoration:underline}
+@media(max-width:560px){.hl-sss{padding:48px 16px 56px}.hl-sss h2{font-size:34px;margin-bottom:20px}.hl-sss summary{font-size:17px}.hl-sss details p{font-size:16px}}
+@media(prefers-reduced-motion:reduce){.hl-sss summary i::after{transition:none}}

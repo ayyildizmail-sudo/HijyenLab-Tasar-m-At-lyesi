@@ -4,6 +4,11 @@
 # Kullanım: python3 calisma/araclar/son_duzeltmeler.py [ek klasör ...]
 #   ek klasör: aynı dosya adlarını taşıyan başka kopyalar (ör. önizleme klasörü)
 import os, re, sys, glob
+# 15.12.2026 EMEKLİ: kod toparlamadan sonra kaynak calisma/kaynak/, derleme araclar/yap.py.
+# Bu zincir yeni teslim üzerinde çalışırsa yamaları ikinci kez uygular; bu yüzden durdurulur.
+if os.path.isdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'kaynak')) and '--eski-zincir' not in sys.argv:
+    sys.exit('son_duzeltmeler.py emekli: derleme için python3 araclar/yap.py kullanın (NOTLAR.md, 15.12.2026).')
+sys.argv = [a for a in sys.argv if a != '--eski-zincir']
 
 K = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # calisma/
 T = K + '/teslim'
