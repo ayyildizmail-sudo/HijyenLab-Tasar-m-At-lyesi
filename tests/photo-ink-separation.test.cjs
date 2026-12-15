@@ -274,6 +274,23 @@ console.log('ok photo-ink-separation ek: satır hizalama');
 }
 console.log('ok photo-ink-separation ek: rulo açma');
 
+// Renkli plaka: kesitin çoğu mavi, yazı beyaz; kenara ambalajın beyazı giriyor. Mavi zemin plakası olur,
+// mürekkep beyaz yazıdır (eskiden mavi "koyu mürekkep" sayılıp çok fazla mürekkep diye reddediliyordu).
+{
+  const W = 400, H = 120, blue = [45, 50, 150], white = [235, 236, 238];
+  const sc = scene(W, H, (x, y) => {
+    if (y < 10 || x < 8) return [white, 0];                                  // kenara giren ambalaj
+    if (inRect(x, y, 40, 35, 360, 55) && (x % 30) < 18) return [white, 1];   // beyaz yazı
+    if (inRect(x, y, 60, 75, 300, 90) && (x % 20) < 12) return [white, 1];
+    return [blue, 0];
+  }, { light: false, noise: 4 });
+  const r = S.separate(sc.data, W, H, { deskew: false, perspective: false, lines: false, cylinder: false });
+  assert.ok(r.ok && !r.reasons.includes('too-much-ink'), 'çok fazla mürekkep sanılmamalı: ' + JSON.stringify(r.reasons));
+  assert.deepStrictEqual(r.inks, ['#ffffff'], 'mürekkep beyaz yazı olmalı: ' + JSON.stringify(r.inks));
+  assert.ok(r.ground && parseInt(r.ground.slice(5, 7), 16) > parseInt(r.ground.slice(1, 3), 16) + 60, 'zemin mavi plaka olmalı: ' + r.ground);
+}
+console.log('ok photo-ink-separation ek: renkli plaka');
+
 // Yandan çekim (perspektif): dikey çizgileri birbirine yaklaşan blok yazı düzeltilir; düz yazıya dokunulmaz.
 {
   const W = 400, H = 200, paper = [236, 234, 230], navy = [40, 50, 120];

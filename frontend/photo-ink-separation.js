@@ -394,21 +394,32 @@
     const tDark = valleyThreshold(chromInk, N, darkRatio), tLight = valleyThreshold(chromInk, N, lightRatio);
     const isDark = p => hi[p] - lum[p] > 20 && (tDark ? darkRatio(p) < tDark : lum[p] < hi[p] - Math.min(LIMITS.lumDelta, 0.38 * hi[p]));
     const isLight = p => lum[p] - lo[p] > 20 && (tLight ? lightRatio(p) < tLight : lum[p] > lo[p] + Math.min(LIMITS.lumDelta, 0.38 * (255 - lo[p])));
+    // Renkli zemin kesitin çoğunu kaplıyorsa (ör. mavi tabelada beyaz yazı) zemin o renktir: kenara giren başka
+    // yüzey (ambalajın beyazı) zemin sanılmaz ve zemin rengindeki pikseller koyu mürekkep sayılmaz.
+    const groundMajor = groundCluster >= 0 && share[groundCluster] / N > 0.55;
+    const gLum = groundMajor ? clusterRgb[groundCluster].map(a => medianOf(a, a.length)).reduce((u, v) => u + v, 0) / 3 : 0;
+    const groundLike = p => groundMajor && clusterOf[p] === groundCluster && lum[p] >= gLum - LIMITS.lumDelta;
     let darkN = 0, lightN = 0; const bl = [];
     for (let p = 0; p < N; p++) {
       if (chromInk[p]) continue;
-      if (isDark(p)) darkN++;
+      if (isDark(p) && !groundLike(p)) darkN++;
       if (isLight(p)) lightN++;
       if (border(p)) bl.push(lum[p]);
     }
     // Orta tonlu zeminde (ör. mavi etikette beyaz ve siyah yazı) iki yönde de gerçek vadi varsa ikisi de alınır.
-    const borderLum = bl.length ? medianOf(bl, bl.length) : 128;
+    const borderLum = groundMajor ? gLum : bl.length ? medianOf(bl, bl.length) : 128;
     // Zemin kutbu: açık kenarda (≥150) koyu mürekkep, çok karanlık kenarda (≤35) açık mürekkep; arada mürekkep
     // azınlıktır: daha az aday piksel veren yön seçilir (az pozlanmış gri plakadaki siyah yazı gibi).
     // Bir yönde anlamlı aday yoksa (kesitin %0.5'inden az) öbür yön seçilir.
     const dSig = darkN >= 0.005 * N, lSig = lightN >= 0.005 * N;
     let polarity = borderLum >= 150 ? 'dark' : borderLum <= 35 ? 'light'
       : dSig !== lSig ? (dSig ? 'dark' : 'light') : (darkN <= lightN ? 'dark' : 'light');
+    // Renkli zeminde kutup, zeminden belirgin (lumDelta) ayrışan piksel sayısıyla seçilir; zemin içi gölge sayılmaz.
+    if (groundMajor) {
+      let ds = 0, ls = 0;
+      for (let p = 0; p < N; p++) { if (chromInk[p]) continue; if (lum[p] < gLum - LIMITS.lumDelta) ds++; else if (lum[p] > gLum + LIMITS.lumDelta) ls++; }
+      if (ds >= 0.005 * N || ls >= 0.005 * N) polarity = ls >= ds ? 'light' : 'dark';
+    }
     if (borderLum > 70 && borderLum < 150 && tDark && tLight && darkN >= 0.005 * N && lightN >= 0.005 * N && darkN + lightN < 0.6 * N) polarity = 'both';
     const wantDark = polarity !== 'light', wantLight = polarity !== 'dark';
     // 3) Etiketler: 0 zemin, 1..k renk kümeleri, sonra koyu ve açık renksiz mürekkep.
@@ -427,7 +438,7 @@
     for (let p = 0; p < N; p++) {
       const c = clusterOf[p], k = c >= 0 ? inkClusters.indexOf(c) : -1;
       if (k >= 0) label[p] = k + 1;
-      else if (wantDark && isDark(p)) { const t = nearInk(p); label[p] = t >= 0 ? t + 1 : DARK; }
+      else if (wantDark && isDark(p) && !groundLike(p)) { const t = nearInk(p); label[p] = t >= 0 ? t + 1 : DARK; }
       else if (wantLight && isLight(p)) label[p] = LIGHT;
     }
     let clean = modeFilter(label, w, h, K, 1);
