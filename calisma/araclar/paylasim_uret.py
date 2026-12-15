@@ -104,8 +104,8 @@ for f in sorted(glob.glob(T + '/yeni-sayfalar/*/hijyenlab-*-*.html')):
     urun = re.match(r'hijyenlab-(.+)-' + L + r'\.html', os.path.basename(f)).group(1)
     t = open(f, encoding='utf-8').read()
     m = re.search(r'<h1>(.*?)(?:<small>(.*?)</small>)?</h1>', t, re.S)
-    g = (re.search(r'<div class="gorsel"><img src="/wp-content/uploads/hijyenlab-yeni-sayfalar/([^"]+)"', t)
-         or re.search(r'<img (?![^>]*class="hl-bh")[^>]*src="/wp-content/uploads/hijyenlab-yeni-sayfalar/([^"]+)"', t))  # buhar katmanı değil
+    g = (re.search(r'<div class="gorsel"><img src="/wp-content/uploads/hijyenlab-yeni-sayfalar/([^"?]+)[^"]*"', t)
+         or re.search(r'<img (?![^>]*class="hl-bh")[^>]*src="/wp-content/uploads/hijyenlab-yeni-sayfalar/([^"?]+)[^"]*"', t))  # buhar katmanı değil
     if not m or not g:
         print('atlandı', f)
         continue
@@ -126,7 +126,7 @@ for L in KART:
             continue
         t = open(f'{klasor}/{dosya}', encoding='utf-8').read()
         h = re.search(r'<h1[^>]*>(.*?)</h1>', t, re.S)
-        g = re.search(r'<img [^>]*src="/wp-content/uploads/(hijyenlab-blog|hijyenlab-site)/([^"]+)"', t)
+        g = re.search(r'<img [^>]*src="/wp-content/uploads/(hijyenlab-blog|hijyenlab-site)/([^"?]+)[^"]*"', t)
         if not h or not g:
             print('atlandı', dosya)
             continue
@@ -150,3 +150,7 @@ for _, o in isler:
     Image.open(o + '.png').convert('RGB').save(o, quality=82, optimize=True, progressive=True)
     os.remove(o + '.png')
 print(len(isler), 'paylaşım görseli yazıldı →', OUT)
+
+# Ana kartların sağ yarısı: o dilin renkli paketi (Yapı 18)
+import paylasim_paket  # noqa: E402
+paylasim_paket.hepsi()
