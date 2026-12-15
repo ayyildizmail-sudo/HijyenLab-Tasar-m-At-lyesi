@@ -135,6 +135,33 @@ add_filter('wpml_hreflangs_html', function ($html) {
     return $html . '<link rel="alternate" hreflang="x-default" href="' . esc_url($GLOBALS['hlk_xdefault']) . '" />' . PHP_EOL;
 }, 99);
 
+// 15.12.2026 (6. madde): üst menüde her dilde turuncu "Fiyat alın" düğmesi; telefon menüsünde en üstte.
+// Menüde zaten #hl-atolye-uygulama bağlantısı varsa (webmaster elle eklediyse) ikinci kez eklenmez.
+function hlk_fiyat_metni($d) {
+    $m = array('tr' => 'Fiyat alın', 'en' => 'Get a quote', 'de' => 'Angebot anfordern', 'fr' => 'Demander un devis', 'es' => 'Pedir presupuesto',
+        'ru' => 'Узнать цену', 'ro' => 'Cereți ofertă', 'ar' => 'اطلبوا عرض سعر', 'el' => 'Ζητήστε προσφορά', 'bg' => 'Поискайте оферта',
+        'it' => 'Richiedete un preventivo');
+    return isset($m[$d]) ? $m[$d] : $m['en'];
+}
+add_filter('wp_nav_menu_items', function ($items, $args) {
+    if (is_admin() || !hlk_ayar('menu_fiyat')) return $items;
+    $yer = (is_object($args) && !empty($args->theme_location)) ? (string) $args->theme_location : '';
+    if (!in_array($yer, array('primary', 'split_right', 'mobile', 'side', 'popup', 'fullscreen'), true)) return $items;
+    if (strpos($items, '#hl-atolye-uygulama') !== false) return $items;
+    $d = hlk_dil();
+    $url = rtrim((string) get_option('home'), '/') . '/' . ($d === 'tr' ? '' : $d . '/') . '#hl-atolye-uygulama';
+    $li = '<li class="menu-item hlk-menu-fiyat"><a href="' . esc_url($url) . '"><span class="menu-item-text"><span class="menu-text">'
+        . esc_html(hlk_fiyat_metni($d)) . '</span></span></a></li>';
+    return $yer === 'mobile' ? $li . $items : $items . $li;
+}, 20, 2);
+add_action('wp_head', function () {
+    if (!hlk_ayar('menu_fiyat')) return;
+    echo '<style id="hlk-menu-fiyat">.hlk-menu-fiyat>a{background:#a8420c!important;border-radius:999px!important;padding:8px 18px!important;margin-inline-start:8px;text-decoration:none!important}'
+        . '.hlk-menu-fiyat>a,.hlk-menu-fiyat>a *{color:#fff!important;font-weight:700!important;white-space:nowrap}.hlk-menu-fiyat>a:hover{background:#8f370a!important}'
+        . '.hlk-menu-fiyat>a:after,.hlk-menu-fiyat>a:before{display:none!important}'
+        . '.mobile-main-nav .hlk-menu-fiyat>a,.dt-mobile-header .hlk-menu-fiyat>a{display:block;text-align:center;margin:8px 0 12px;border-radius:12px!important;padding:12px!important}</style>' . "\n";
+}, 20);
+
 // Yasal bilgiler (Impressum) bağlantısı: ana sayfa dışındaki sayfaların en altında
 function hlk_dil() {
     $d = apply_filters('wpml_current_language', null);
@@ -502,8 +529,8 @@ function hlk_hazirlik($kapat = array()) {
         $s[] = array('tamam', 'robots.txt tek grup olarak üretiliyor.');
     }
     // sürekli ayarlar
-    foreach (array('baslik_kodu', 'site_duzeltmeleri', 'form', 'impressum', 'xdefault_en') as $k) hlk_ayar_yaz($k, true);
-    $s[] = array('tamam', 'Başlık kodu (çerez izni + Google Analytics + şirket bilgisi), telefonda yakınlaştırma, tel: bağlantısı, Impressum bağlantısı, form → e-posta ve hreflang x-default → İngilizce açıldı.');
+    foreach (array('baslik_kodu', 'site_duzeltmeleri', 'form', 'impressum', 'xdefault_en', 'menu_fiyat') as $k) hlk_ayar_yaz($k, true);
+    $s[] = array('tamam', 'Başlık kodu (çerez izni + Google Analytics + şirket bilgisi), telefonda yakınlaştırma, tel: bağlantısı, Impressum bağlantısı, form → e-posta, hreflang x-default → İngilizce ve menüde turuncu "Fiyat alın" düğmesi açıldı.');
     // WPCode'daki eski başlık kodu: çift olmasın
     global $wpdb;
     $eski = $wpdb->get_col("SELECT ID FROM {$wpdb->posts} WHERE post_type='wpcode' AND post_status='publish' AND (post_content LIKE '%TEK BAŞLIK KODU%' OR post_content LIKE '%hijyenlab_form_talep%')");
@@ -963,7 +990,7 @@ function hlk_geri_al() {
         $s[] = array('tamam', 'llms.txt eski hâline döndü.');
     }
     // 8) eklentinin sürekli ayarları
-    foreach (array('baslik_kodu', 'site_duzeltmeleri', 'form', 'impressum', 'xdefault_en') as $k) hlk_ayar_yaz($k, false);
+    foreach (array('baslik_kodu', 'site_duzeltmeleri', 'form', 'impressum', 'xdefault_en', 'menu_fiyat') as $k) hlk_ayar_yaz($k, false);
     $s[] = array('tamam', 'Başlık kodu, site düzeltmeleri, form ucu ve x-default ayarı kapatıldı.');
     if (empty($y)) $s[] = array('bilgi', 'Kayıtlı ayar yedeği yoktu (Hazırlık bu sürümle çalışmamış); yalnızca sayfalar ve ana sayfalar geri alındı.');
     delete_option('hlk_yedek_ayar');

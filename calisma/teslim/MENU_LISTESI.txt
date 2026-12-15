@@ -3,6 +3,8 @@ Nereye: Görünüm → Menüler (WPML: her dilin menüsü ayrı). Talimat adım 
 "Ürünler" üst öğesinin adresi dile göre değişir: her dil kendi kelimesi: tr #urunler, en #products, de #produkte, fr #produits, es #productos, it #prodotti, ro #produse, ru #produktsiya, bg #produkti, el #proionta, ar #muntajat.
 Düzen: "Ürünler" üst öğesinin altında 6 ürün sayfası (bu sırayla) → ayrı "Blog" öğesi → sağ üstte "Fiyat alın" düğmesi.
 "Fiyat alın" bağlantısı o dilin ana sayfasındaki teklif bölümüne gider (#hl-atolye-uygulama). Menüdeki diğer öğeler aynen kalır.
+ÖNEMLİ: Turuncu "Fiyat alın" düğmesini HijyenLab Kurulum eklentisi her dilde kendisi ekler (telefon menüsünde en üstte). Menüye ELLE EKLEMEYİN.
+Aşağıdaki "Fiyat alın" satırları yalnızca eklenti kullanılmıyorsa içindir.
 
 == TR · Türkçe ==
 Ürünler   (üst öğe; bağlantı: /#urunler — "#" YAZMAYIN; telefonda ve klavyeyle alt menü açılmalı)
@@ -13,7 +15,7 @@ Düzen: "Ürünler" üst öğesinin altında 6 ürün sayfası (bu sırayla) →
    └ Islak havlu ısıtıcısı   →   /islak-havlu-isiticisi/
    └ Sıcak ve soğuk havlu servisi   →   /sicak-soguk-havlu-servisi/
 Blog   →   /blog/
-Fiyat alın   →   /#hl-atolye-uygulama   (menünün en sağında; The7 → Theme Options → Header → "Button" alanına da yazılabilir)
+Fiyat alın   →   /#hl-atolye-uygulama   (eklenti ekler; eklenti yoksa menünün en sağına)
 
 == EN · English ==
 Products   (üst öğe; bağlantı: /en/#products — "#" YAZMAYIN; telefonda ve klavyeyle alt menü açılmalı)
@@ -24,7 +26,7 @@ Products   (üst öğe; bağlantı: /en/#products — "#" YAZMAYIN; telefonda ve
    └ Hot towel warmer   →   /en/towel-warmer/
    └ Hot and cold towel service   →   /en/hot-cold-towel-service/
 Blog   →   /en/blog/
-Get a quote   →   /en/#hl-atolye-uygulama   (menünün en sağında; The7 → Theme Options → Header → "Button" alanına da yazılabilir)
+Get a quote   →   /en/#hl-atolye-uygulama   (eklenti ekler; eklenti yoksa menünün en sağına)
 
 == DE · Deutsch ==
 Produkte   (üst öğe; bağlantı: /de/#produkte — "#" YAZMAYIN; telefonda ve klavyeyle alt menü açılmalı)
@@ -35,7 +37,7 @@ Produkte   (üst öğe; bağlantı: /de/#produkte — "#" YAZMAYIN; telefonda ve
    └ Heißtuchwärmer   →   /de/handtuchwaermer/
    └ Heiße und kalte Tücher   →   /de/heisse-und-kalte-tuecher/
 Blog   →   /de/blog/
-Angebot anfordern   →   /de/#hl-atolye-uygulama   (menünün en sağında; The7 → Theme Options → Header → "Button" alanına da yazılabilir)
+Angebot anfordern   →   /de/#hl-atolye-uygulama   (eklenti ekler; eklenti yoksa menünün en sağına)
 
 == FR · Français ==
 Produits   (üst öğe; bağlantı: /fr/#produits — "#" YAZMAYIN; telefonda ve klavyeyle alt menü açılmalı)
@@ -46,7 +48,7 @@ Produits   (üst öğe; bağlantı: /fr/#produits — "#" YAZMAYIN; telefonda ve
    └ Réchauffeur de serviettes chaudes   →   /fr/chauffe-serviettes/
    └ Serviettes chaudes et froides   →   /fr/serviettes-chaudes-et-froides/
 Blog   →   /fr/blog/
-Demander un devis   →   /fr/#hl-atolye-uygulama   (menünün en sağında; The7 → Theme Options → Header → "Button" alanına da yazılabilir)
+Demander un devis   →   /fr/#hl-atolye-uygulama   (eklenti ekler; eklenti yoksa menünün en sağına)
 
 == ES · Español ==
 Productos   (üst öğe; bağlantı: /es/#productos — "#" YAZMAYIN; telefonda ve klavyeyle alt menü açılmalı)
@@ -57,7 +59,7 @@ Productos   (üst öğe; bağlantı: /es/#productos — "#" YAZMAYIN; telefonda 
    └ Calentador de toallas   →   /es/calentador-toallas-humedas/
    └ Toallas calientes y frías   →   /es/servicio-toallas-calientes-frias/
 Blog   →   /es/blog/
-Pedir presupuesto   →   /es/#hl-atolye-uygulama   (menünün en sağında; The7 → Theme Options → Header → "Button" alanına da yazılabilir)
+Pedir presupuesto   →   /es/#hl-atolye-uygulama   (eklenti ekler; eklenti yoksa menünün en sağına)
 
 == RU · Русский ==
 Продукция   (üst öğe; bağlantı: /ru/#produktsiya — "#" YAZMAYIN; telefonda ve klavyeyle alt menü açılmalı)
@@ -68,7 +70,7 @@ Pedir presupuesto   →   /es/#hl-atolye-uygulama   (menünün en sağında; The
    └ Подогреватель полотенец   →   /ru/podogrevatel-vlazhnyh-polotenec/
    └ Горячие и холодные полотенца   →   /ru/podacha-goryachih-i-holodnyh-polotenec/
 Блог   →   /ru/blog/
-Узнать цену   →   /ru/#hl-atolye-uygulama   (menünün en sağında; The7 → Theme Options → Header → "Button" alanına da yazılabilir)
+Узнать цену   →   /ru/#hl-atolye-uygulama   (eklenti ekler; eklenti yoksa menünün en sağına)
 
 == RO · Română ==
 Produse   (üst öğe; bağlantı: /ro/#produse — "#" YAZMAYIN; telefonda ve klavyeyle alt menü açılmalı)
@@ -79,7 +81,7 @@ Produse   (üst öğe; bağlantı: /ro/#produse — "#" YAZMAYIN; telefonda ve k
    └ Încălzitor de șervețele   →   /ro/incalzitor-servetele-umede/
    └ Șervețele calde și reci   →   /ro/servire-servetele-calde-si-reci/
 Blog   →   /ro/blog/
-Cereți ofertă   →   /ro/#hl-atolye-uygulama   (menünün en sağında; The7 → Theme Options → Header → "Button" alanına da yazılabilir)
+Cereți ofertă   →   /ro/#hl-atolye-uygulama   (eklenti ekler; eklenti yoksa menünün en sağına)
 
 == AR · العربية ==
 المنتجات   (üst öğe; bağlantı: /ar/#muntajat — "#" YAZMAYIN; telefonda ve klavyeyle alt menü açılmalı)
@@ -90,7 +92,7 @@ Cereți ofertă   →   /ro/#hl-atolye-uygulama   (menünün en sağında; The7 
    └ جهاز تسخين المناشف   →   /ar/towel-warmer/
    └ المناشف الساخنة والباردة   →   /ar/hot-cold-towel-service/
 المدونة   →   /ar/blog/
-اطلبوا عرض سعر   →   /ar/#hl-atolye-uygulama   (menünün en sağında; The7 → Theme Options → Header → "Button" alanına da yazılabilir)
+اطلبوا عرض سعر   →   /ar/#hl-atolye-uygulama   (eklenti ekler; eklenti yoksa menünün en sağına)
 
 == EL · Ελληνικά ==
 Προϊόντα   (üst öğe; bağlantı: /el/#proionta — "#" YAZMAYIN; telefonda ve klavyeyle alt menü açılmalı)
@@ -101,7 +103,7 @@ Cereți ofertă   →   /ro/#hl-atolye-uygulama   (menünün en sağında; The7 
    └ Θερμαντήρας πετσετών   →   /el/thermantiras-ygron-petseton/
    └ Ζεστή και κρύα πετσέτα   →   /el/zesti-kai-krya-petseta/
 Blog   →   /el/blog/
-Ζητήστε προσφορά   →   /el/#hl-atolye-uygulama   (menünün en sağında; The7 → Theme Options → Header → "Button" alanına da yazılabilir)
+Ζητήστε προσφορά   →   /el/#hl-atolye-uygulama   (eklenti ekler; eklenti yoksa menünün en sağına)
 
 == BG · Български ==
 Продукти   (üst öğe; bağlantı: /bg/#produkti — "#" YAZMAYIN; telefonda ve klavyeyle alt menü açılmalı)
@@ -112,7 +114,7 @@ Blog   →   /el/blog/
    └ Нагревател за кърпи   →   /bg/nagrevatel-za-mokri-karpi/
    └ Топли и студени кърпи   →   /bg/topli-i-studeni-karpi/
 Блог   →   /bg/blog/
-Поискайте оферта   →   /bg/#hl-atolye-uygulama   (menünün en sağında; The7 → Theme Options → Header → "Button" alanına da yazılabilir)
+Поискайте оферта   →   /bg/#hl-atolye-uygulama   (eklenti ekler; eklenti yoksa menünün en sağına)
 
 == IT · Italiano ==
 Prodotti   (üst öğe; bağlantı: /it/#prodotti — "#" YAZMAYIN; telefonda ve klavyeyle alt menü açılmalı)
@@ -123,4 +125,4 @@ Prodotti   (üst öğe; bağlantı: /it/#prodotti — "#" YAZMAYIN; telefonda ve
    └ Riscaldatore per salviette   →   /it/scaldasalviette/
    └ Salviette calde e fredde   →   /it/salviette-calde-e-fredde/
 Blog   →   /it/blog/
-Richiedete un preventivo   →   /it/#hl-atolye-uygulama   (menünün en sağında; The7 → Theme Options → Header → "Button" alanına da yazılabilir)
+Richiedete un preventivo   →   /it/#hl-atolye-uygulama   (eklenti ekler; eklenti yoksa menünün en sağına)

@@ -182,6 +182,31 @@ def yazi_tipi_basi(b, L):
     return b[:i] + yeni + '\n' + b[i:]
 
 
+# 15.12.2026 (6. madde): üst menüde turuncu "Fiyat alın" (eklentideki hlk_menu_fiyat ile aynı metinler); telefon menüsünde en üstte
+FIYAT = {'tr': 'Fiyat alın', 'en': 'Get a quote', 'de': 'Angebot anfordern', 'fr': 'Demander un devis', 'es': 'Pedir presupuesto',
+         'ru': 'Узнать цену', 'ro': 'Cereți ofertă', 'ar': 'اطلبوا عرض سعر', 'el': 'Ζητήστε προσφορά', 'bg': 'Поискайте оферта',
+         'it': 'Richiedete un preventivo'}
+
+
+def menu_fiyat(b, L):
+    b = re.sub(r'<a class="u-fiyat"[^>]*>[^<]*</a>', '', b)
+    b = re.sub(r'<style id="hl-onz-fiyat">[\s\S]*?</style>', '', b)
+    h = b.find('</header>')
+    bas, son = b[:h], b[h:]
+    u = P + ana_yol(L) + '#hl-atolye-uygulama'
+    a = '<a class="u-fiyat" href="' + u + '">' + FIYAT[L] + '</a>'
+    i = bas.find('<details class="u-dil">')
+    assert i > 0, L
+    bas = bas[:i] + a + bas[i:]
+    m = '<details class="u-mob"><summary aria-label="Menü">☰</summary><div>'
+    assert m in bas, L
+    bas = bas.replace(m, m + a, 1)
+    st = ('<style id="hl-onz-fiyat">.u-menu a.u-fiyat{background:#a8420c;color:#fff!important;border-radius:999px;padding:8px 16px;font-weight:700;'
+          'white-space:nowrap;text-decoration:none}.u-menu a.u-fiyat:hover{background:#8f370a}'
+          '.u-mob div a.u-fiyat{display:block;background:#a8420c;color:#fff!important;border-radius:12px;text-align:center;font-weight:700;margin:0 0 8px;padding:12px}</style>')
+    return bas + st + son
+
+
 def kabuk(L):
     """Mevcut önizleme ana sayfasından doctype…üst menü stili; göreli adresler mutlak yapılır."""
     yol = W + '/' + ana_yol(L) + 'index.html'
@@ -205,6 +230,7 @@ def kabuk(L):
         bas = re.sub(r'href="#([a-z-]+)"', lambda m: 'href="#' + ka[eski[m.group(1)]] + '"' if m.group(1) in eski else m.group(0), b[:h])
         b = bas + b[h:]
     b = yazi_tipi_basi(b, L)
+    b = menu_fiyat(b, L)
     d = b.find('<!doctype')
     h = b.find('</header>')
     e = b.find('</style>', h) + len('</style>')
