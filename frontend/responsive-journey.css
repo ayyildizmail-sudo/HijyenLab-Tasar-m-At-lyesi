@@ -23,8 +23,8 @@
 .atelierLayout .photoCompare > div:nth-child(2) { min-height: 0; }
 .atelierLayout .photoCompare #photoCanvas, .atelierLayout .photoCompare #photoCropPreview { height: auto; object-fit: contain; max-height: min(390px, 52svh); }
 @media (max-width: 600px) {
-  .atelierLayout.journeyStarted .companyInformation strong { font-size: 10px; }
-  .atelierLayout.journeyStarted .companyInformation p { font-size: 10px; }
+  .atelierLayout.journeyStarted .companyInformation strong { font-size: 12px; }
+  .atelierLayout.journeyStarted .companyInformation p { font-size: 12px; }
   #journeyProductContext { margin: 10px auto; }
   #journeyProductSummary { padding: 8px 10px; gap: 8px; }
   #journeyProductName { font-size: 13px; }

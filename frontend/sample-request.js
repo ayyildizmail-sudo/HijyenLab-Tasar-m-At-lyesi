@@ -63,7 +63,7 @@
     group('sampleProducts', 'İlgilendiğiniz ürünler', PRODUCTS, 'sampleProduct');
     group('sampleScents', 'Koku tercihiniz (isteğe bağlı)', SCENTS, 'sampleScent');
     const error = doc.createElement('p'); error.id = 'sampleError'; error.setAttribute('role', 'alert'); error.hidden = true;
-    const send = doc.createElement('button'); send.type = 'submit'; send.className = 'primary'; send.textContent = 'WhatsApp ile gönder';
+    const send = doc.createElement('button'); send.type = 'submit'; send.className = 'primary waButton'; send.textContent = 'WhatsApp ile gönder';
     const note = doc.createElement('small'); note.textContent = 'Bilgileriniz kaydedilmez; mesaj WhatsApp\'ta açılır, siz gönderirsiniz.';
     form.append(error, send, note);
     box.append(summary, intro, form);

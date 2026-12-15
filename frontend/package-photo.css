@@ -13,12 +13,12 @@
 .photoFrameHandle:focus-visible{outline:3px solid #fff;outline-offset:0}
 .photoFrameActions{display:flex;gap:12px;margin:14px 0 6px}
 .photoFrameActions button{flex:1;min-height:52px;font-size:19px;font-weight:bold;border-radius:10px}
-.photoFrameActions .primary{background:var(--navy,#0b2286);color:#fff;border:2px solid var(--navy,#0b2286)}
+.photoFrameActions .primary{background:var(--cta,#a8420c);color:#fff;border:2px solid var(--cta,#a8420c)}
 .photoFrameActions .outline{border:2px solid var(--navy,#0b2286);background:#fff;color:var(--navy,#0b2286)}
 .photoFrameDesigner{display:block;text-align:center;margin:10px 0;font-size:16px;color:#1638c4;text-decoration:underline}
 .photoFrameResultImage{display:flex;align-items:center;justify-content:center;min-height:180px}
 .photoFrameResultImage img{display:block;max-width:100%;max-height:46vh;object-fit:contain}
-#photoFrame a.primary{display:flex;align-items:center;justify-content:center;text-decoration:none;background:var(--navy,#0b2286);color:#fff;border:2px solid var(--navy,#0b2286)}
+#photoFrame a.primary{display:flex;align-items:center;justify-content:center;text-decoration:none;background:var(--cta,#a8420c);color:#fff;border:2px solid var(--cta,#a8420c)}
 #photoFrame .full{font-size:19px;padding:15px}
 #photoFrame .back{min-height:44px}
 body.photoFrameOpen #modelConsent,body.photoFrameOpen #photoFailure,body.photoFrameOpen #photoBusyBanner{display:none!important}

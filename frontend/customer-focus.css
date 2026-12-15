@@ -1,7 +1,7 @@
 /* Preserve every recovery/back action; only one action has primary visual weight. */
-main .focusPrimary, main .simplePrimary > .focusPrimary { background: #1638c4; color: #fff; border: 1px solid #1638c4; }
+main .focusPrimary, main .simplePrimary > .focusPrimary { background: var(--cta, #a8420c); color: #fff; border: 1px solid var(--cta, #a8420c); border-radius: 999px; }
 main .focusSecondary, main .simplePrimary > .focusSecondary { background: #fff; color: #1638c4; border: 1px solid #b8cbe0; }
-main .focusPrimary:hover { background: #0626a6; color: #fff; }
+main .focusPrimary:hover { background: var(--cta-hover, #8f370a); color: #fff; }
 main .focusSecondary:hover { background: #eef2fd; color: #1638c4; }
 .focusAdvanced { margin: 14px 0; padding: 12px; border: 1px solid #dee5f9; border-radius: 10px; }
 .focusAdvanced > summary { cursor: pointer; min-height: 32px; line-height: 1.5; font-weight: 600; }

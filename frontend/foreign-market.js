@@ -80,7 +80,7 @@
     const consentLabel = el('label', { className: 'requestConsent', htmlFor: 'fqConsent' }, consent, el('span', { textContent: t('Yukarıdaki bilgilerle talebimin kaydedilmesine ve talebim için benimle iletişime geçilmesine izin veriyorum.') }));
     const privacy = el('p', { className: 'hint' }, el('a', { href: 'kvkk-' + I.lang + '.html', target: '_blank', rel: 'noopener', textContent: t('KVKK Aydınlatma Metni') }));
     const send = el('button', { type: 'button', id: 'fqSend', className: 'primary full', textContent: t('Teklif isteğimi gönder') });
-    const whatsapp = el('a', { id: 'fqWhatsApp', className: 'outline full foreignWhatsApp', target: '_blank', rel: 'noopener', textContent: t('WhatsApp ile sor') });
+    const whatsapp = el('a', { id: 'fqWhatsApp', className: 'outline full foreignWhatsApp waButton', target: '_blank', rel: 'noopener', textContent: t('WhatsApp ile sor') });
     const statusLine = el('p', { id: 'fqStatus', role: 'status' });
     const heaterHost = el('div', { id: 'fqHeater' });
     panel = el('section', { id: 'foreignQuote', className: 'foreignQuote' },
