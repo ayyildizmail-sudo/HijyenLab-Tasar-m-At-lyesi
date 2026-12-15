@@ -256,6 +256,24 @@ console.log('ok photo-ink-separation ek: yatıklık düzeltme');
 }
 console.log('ok photo-ink-separation ek: satır hizalama');
 
+// Rulo: silindire sarılı yazı (kenarda harf çizgileri incelir, satırlar aynı yayı çizer) tanınır ve açılır;
+// düz yazı ve tasarım gereği kavisli (harfleri daralmayan) yazı rulo sayılmaz.
+{
+  const FW = 900;
+  const flat = (x, y) => { const row = (y0, y1, step, sw) => { if (y < y0 || y >= y1) return false; const i = Math.floor((x - 60) / step), lx = (x - 60) - i * step; if (i < 0 || i >= Math.floor(780 / step)) return false; return lx < sw || (lx >= step * 0.55 && lx < step * 0.55 + sw) || (y < y0 + sw && lx < step * 0.55 + sw); }; return row(40, 140, 90, 18) || row(170, 220, 60, 12); };
+  const render = (W, H, map) => { const d = new Uint8ClampedArray(W * H * 4); for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { let s = 0; for (let sy = 0; sy < 2; sy++) for (let sx = 0; sx < 2; sx++) { const m = map(x + 0.25 + sx * 0.5, y + 0.25 + sy * 0.5); if (m && flat(m[0], m[1])) s++; } const v = s / 4, p = 4 * (y * W + x); d[p] = 236 - v * 196; d[p + 1] = 234 - v * 184; d[p + 2] = 230 - v * 110; d[p + 3] = 255; } return d; };
+  const label = (d, W, H) => { const r = S.separate(d, W, H, { deskew: false, perspective: false, lines: false, cylinder: false }); const l = new Uint8Array(W * H); for (let p = 0; p < W * H; p++) l[p] = r.data[4 * p + 3] > 0; return l; };
+  const R = 520, W = 900, H = 300, cx = 450, k = 0.15;
+  const dc = render(W, H, (x, y) => { const dx = x - cx; if (Math.abs(dx) >= R) return null; return [R * Math.asin(dx / R) + FW / 2, y - 20 - k * (R - Math.sqrt(R * R - dx * dx))]; });
+  const e = S.estimateCylinder(label(dc, W, H), W, H);
+  assert.ok(e && Math.abs(e.cx - cx) < 40 && Math.abs(e.R - R) / R < 0.15 && Math.abs(e.k - k) < 0.05, 'rulo tanınmalı: ' + JSON.stringify(e));
+  const r = S.separate(dc, W, H);
+  assert.ok(r.ok && r.quality.cylinder && r.quality.cylinder.applied, 'rulo açılmalı: ' + JSON.stringify(r.quality.cylinder));
+  assert.ok(S.estimateCylinder(label(render(FW, 260, (x, y) => [x, y]), FW, 260), FW, 260) === null, 'düz yazı rulo sayılmamalı');
+  assert.ok(S.estimateCylinder(label(render(W, H, (x, y) => [x, y - 20 - 0.0004 * (x - 450) ** 2]), W, H), W, H) === null, 'kavisli tasarım rulo sayılmamalı');
+}
+console.log('ok photo-ink-separation ek: rulo açma');
+
 // Yandan çekim (perspektif): dikey çizgileri birbirine yaklaşan blok yazı düzeltilir; düz yazıya dokunulmaz.
 {
   const W = 400, H = 200, paper = [236, 234, 230], navy = [40, 50, 120];

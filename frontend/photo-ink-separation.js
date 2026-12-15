@@ -33,6 +33,12 @@
     lineMax: 8,            // bundan eğik satır tasarım sayılır, dokunulmaz
     lineFit: 0.06,         // harf altlarının düz çizgiden ortanca sapması (harf yüksekliğine oranla)
     lineBow: 0.04,         // satır ortasının uçlara göre bombesi (harf yüksekliğine oranla); kavisli yazı geçemez
+    cylGain: 0.5,          // rulo: silindir modeli harf çizgisi kalınlıklarını düz modelin en çok bu oranı kadar hatayla açıklamalı
+    cylVar: 0.06,          // düz modelde kalınlık sapması en az bu kadar olmalı (incelme gerçekten var)
+    cylSquash: 0.85,       // kenardaki harf en az bu oranda daralmış olmalı
+    cylBowMin: 0.05,       // satır bombesi (bakış açısı katsayısı) en az bu…
+    cylBowMax: 0.35,       // …en çok bu kadar (~20°); daha eğik bakış rulo fotoğrafında beklenmez
+    cylFit: 0.03,          // harf altlarının silindir yayından ortanca sapması (harf yüksekliğine oranla)
     perspMin: 0.03,        // perspektif katsayısı bunun altındaysa düzeltilmez
     perspMax: 0.35,        // en çok bu kadar düzeltilir
     perspT: 8,             // eğilimin belirginliği (gürültüye oranı) en az bu olmalı
@@ -548,6 +554,16 @@
         if (sameLogo(again)) { again.quality.perspective = { ...pe, applied: true }; if (quality.skew) again.quality.skew = quality.skew; return again; }
       }
     }
+    // Rulo: harf çizgileri kenarlara doğru inceliyor ve satırlar aynı silindir yayını çiziyorsa rulo açılır.
+    if (options.cylinder !== false) {
+      const cyl = estimateCylinder(clean, w, h);
+      quality.cylinder = cyl;
+      if (cyl) {
+        const un = unwrapCylinder(cleaned(), w, h, cyl, groundRgb);
+        const again = separate(un.data, un.width, un.height, { ...options, deskew: false, perspective: false, cylinder: false });
+        if (sameLogo(again)) { again.quality.cylinder = { ...cyl, applied: true }; if (quality.skew) again.quality.skew = quality.skew; return again; }
+      }
+    }
     // Kavisli yüzey: satırlar farklı açıyla eğikse her satır ayrı hizalanır (bir kez).
     if (options.lines !== false) {
       const al = alignTextLines(clean, w, h);
@@ -567,7 +583,8 @@
   // tek açıyla döndürme hepsini düzeltemez. Benzer boydaki harflerden oluşan, alt çizgisi DÜZ ama eğik satırların
   // harfleri dikeyde kaydırılarak hizalanır. Kavisli (tasarım gereği eğri) yazılar, büyük şekiller dokunulmaz.
   // Dönüş: her bileşen için dikey kayma (piksel) ya da hiçbir satır uygun değilse null.
-  function alignTextLines(label, w, h) {
+  // Yazı satırları: bağlantılı parçalar bulunur, dikeyde örtüşen benzer boydakiler satır olur.
+  function textLines(label, w, h) {
     const N = w * h, comp = new Int32Array(N).fill(-1), comps = [], stack = new Int32Array(N);
     for (let p0 = 0; p0 < N; p0++) {
       if (!label[p0] || comp[p0] >= 0) continue;
@@ -584,7 +601,7 @@
       comps.push({ id, n, x0, x1, y0, y1, cx: sx / n, hh: y1 - y0 + 1, line: -1 });
     }
     const cand = comps.filter(c => c.hh >= 6 && c.n >= 15).sort((a, b) => (a.y0 + a.y1) - (b.y0 + b.y1));
-    if (cand.length < 4) return null;
+    if (cand.length < 4) return { comp, comps, lines: [] };
     // Satır kümeleri: dikey örtüşmesi iki boyun büyüğünün yarısını aşan parçalar aynı satırdadır
     // (büyük şekil küçük harfle, ince yazı iri yazıyla aynı satıra girmez).
     const lines = [];
@@ -595,6 +612,13 @@
       else lines.push({ m: [c], y0: c.y0, y1: c.y1 });
     }
     for (const L of lines) { const lh0 = medianOf(L.m.map(c => c.hh), L.m.length); L.m = L.m.filter(c => c.hh >= 0.6 * lh0 && c.hh <= 1.6 * lh0); }
+    for (const L of lines) L.lh = L.m.length ? medianOf(L.m.map(c => c.hh), L.m.length) : 0;
+    return { comp, comps, lines: lines.filter(L => L.m.length) };
+  }
+
+  function alignTextLines(label, w, h) {
+    const { comp, comps, lines } = textLines(label, w, h);
+    if (!lines.length) return null;
     const shift = new Float64Array(comps.length); let any = false;
     for (const L of lines) {
       const m = L.m; if (m.length < 4) continue;
@@ -643,6 +667,91 @@
       const q = ny * w + x; out[4 * q] = data[4 * p]; out[4 * q + 1] = data[4 * p + 1]; out[4 * q + 2] = data[4 * p + 2];
     }
     return out;
+  }
+
+  // Küçük doğrusal denklem takımı (en küçük kareler, normal denklemler).
+  function leastSquares(A, b) {
+    const n = A[0].length, M = Array.from({ length: n }, () => new Float64Array(n + 1));
+    for (let r = 0; r < A.length; r++) for (let i = 0; i < n; i++) { for (let j = 0; j < n; j++) M[i][j] += A[r][i] * A[r][j]; M[i][n] += A[r][i] * b[r]; }
+    for (let i = 0; i < n; i++) {
+      let q = i; for (let r = i + 1; r < n; r++) if (Math.abs(M[r][i]) > Math.abs(M[q][i])) q = r;
+      [M[i], M[q]] = [M[q], M[i]]; if (Math.abs(M[i][i]) < 1e-9) return null;
+      for (let r = 0; r < n; r++) { if (r === i) continue; const f = M[r][i] / M[i][i]; for (let j = i; j <= n; j++) M[r][j] -= f * M[i][j]; }
+    }
+    return M.map((r, i) => r[n] / r[i]);
+  }
+
+  // Rulo (silindir) üzerinde çekim: yüzey yana döndükçe harflerin dikey çizgileri incelir (cos θ) ve her satır
+  // aynı silindirin elips yayını çizer. İkisi birlikte tutarsa rulo sayılır: {cx, R, k, t} (kesit pikseli cinsinden
+  // eksen konumu, yarıçap, bakış katsayısı, eğim). Tasarım gereği kavisli yazıda çizgiler incelmez; düz yüzeyde
+  // satırlar bombeli değildir; ikisinde de null döner.
+  function estimateCylinder(label, w, h) {
+    const { comp, lines } = textLines(label, w, h), L = lines.filter(l => l.m.length >= 4);
+    const pts = [];
+    L.forEach((ln, li) => {
+      for (const c of ln.m) {
+        const runs = [];
+        for (let y = c.y0; y <= c.y1; y++) { let x = c.x0; while (x <= c.x1) { if (comp[y * w + x] === c.id) { let e = x; while (e <= c.x1 && comp[y * w + e] === c.id) e++; runs.push(e - x); x = e; } else x++; } }
+        if (!runs.length) continue;
+        runs.sort((a, b) => a - b); pts.push({ li, x: c.cx, y: c.y1, lh: ln.lh, sw: runs[Math.floor(runs.length * 0.3)] });
+      }
+    });
+    if (pts.length < 8) return null;
+    const nL = L.length, mean = a => a.reduce((u, v) => u + v, 0) / Math.max(1, a.length);
+    const lineSw = L.map((_, li) => { const a = pts.filter(p => p.li === li).map(p => p.sw); return medianOf(a, a.length); });
+    // İnce yazıda (çizgi < 8 piksel) incelme ölçülemez; yalnız kalın satırların harfleri kullanılır.
+    const sp = pts.filter(p => lineSw[p.li] >= 8); if (sp.length < 5) return null;
+    const flat = mean(sp.map(p => Math.abs(p.sw - lineSw[p.li]) / lineSw[p.li]));
+    if (flat < LIMITS.cylVar) return null;
+    let best = null;
+    for (let cx = -0.25 * w; cx <= 1.25 * w; cx += w / 50) {
+      const far = Math.max(...sp.map(p => Math.abs(p.x - cx)));
+      for (let R = Math.max(far / 0.95, 1); R <= 4 * w; R *= 1.04) {
+        const c = sp.map(p => Math.cos(Math.asin((p.x - cx) / R)));
+        const sc = L.map((_, li) => { let a = 0, b = 0; sp.forEach((p, i) => { if (p.li === li) { a += p.sw * c[i]; b += c[i] * c[i]; } }); return b ? a / b : 1; });
+        const r = mean(sp.map((p, i) => Math.abs(p.sw - sc[p.li] * c[i]) / (sc[p.li] * c[i])));
+        if (!best || r < best.r) best = { r, cx, R, squash: Math.min(...c) };
+      }
+    }
+    if (!best || best.r > LIMITS.cylGain * flat || best.squash > LIMITS.cylSquash) return null;
+    // Bombe: eksen ve yarıçap sabitken harf altları y = c_satır + t·dx + k·(R − √(R² − dx²)).
+    const { cx, R } = best, A = [], b = [];
+    for (const p of pts) { if (Math.abs(p.x - cx) >= R) continue; const row = new Array(nL + 2).fill(0); row[p.li] = 1; row[nL] = p.x - cx; row[nL + 1] = R - Math.sqrt(R * R - (p.x - cx) ** 2); A.push(row); b.push(p.y); }
+    if (A.length < nL + 3) return null;
+    let sol = leastSquares(A, b); if (!sol) return null;
+    const resid = () => A.map((row, i) => { let v = 0; for (let j = 0; j < row.length; j++) v += row[j] * sol[j]; return Math.abs(v - b[i]) / pts[0].lh; });
+    // Kuyruklu harfler (p, y) aykırıdır: bir kez ayıklanıp yeniden çözülür.
+    let rr = resid(); const m1 = medianOf(rr, rr.length), keep = rr.map(v => v <= Math.max(2.5 * m1, 0.02));
+    const A2 = A.filter((_, i) => keep[i]), b2 = b.filter((_, i) => keep[i]);
+    if (A2.length >= nL + 3) sol = leastSquares(A2, b2) || sol;
+    rr = A.map((row, i) => { let v = 0; for (let j = 0; j < row.length; j++) v += row[j] * sol[j]; const p = pts.find(q => q.x - cx === row[nL] && q.y === b[i]); return Math.abs(v - b[i]) / (p ? p.lh : pts[0].lh); });
+    const k = sol[nL + 1], t = sol[nL], fit = medianOf(rr, rr.length);
+    if (Math.abs(k) < LIMITS.cylBowMin || Math.abs(k) > LIMITS.cylBowMax || Math.abs(t) > 0.1 || fit > LIMITS.cylFit) return null;
+    return { cx, R, k, t, squash: best.squash };
+  }
+
+  // Ruloyu açar: yatayda yay uzunluğuna (x' = R·asin(dx/R)), dikeyde bombe ve eğim düzeltilerek. Eksenin
+  // 0.97R ötesi (rulonun arkasına dönen kısım) atılır.
+  function unwrapCylinder(data, w, h, cyl, fill) {
+    const { cx, R, k, t } = cyl, xa = Math.max(0, cx - 0.97 * R), xb = Math.min(w - 1, cx + 0.97 * R);
+    const u = x => R * Math.asin(Math.max(-1, Math.min(1, (x - cx) / R))), u0 = u(xa), u1 = u(xb);
+    const shift = x => t * (x - cx) + k * (R - Math.sqrt(Math.max(0, R * R - (x - cx) ** 2)));
+    let sMin = Infinity, sMax = -Infinity; for (let x = xa; x <= xb; x++) { const v = shift(x); if (v < sMin) sMin = v; if (v > sMax) sMax = v; }
+    const W = Math.max(1, Math.round(u1 - u0)), H = Math.max(1, Math.round(h + sMax - sMin)), out = new Uint8ClampedArray(W * H * 4);
+    for (let X = 0; X < W; X++) {
+      const x = cx + R * Math.sin((u0 + X + 0.5) / R) - 0.5, sh = shift(x + 0.5) - sMax;
+      const x0 = Math.floor(x), fx = x - x0;
+      for (let Y = 0; Y < H; Y++) {
+        const y = Y + sh, y0 = Math.floor(y), fy = y - y0, q = 4 * (Y * W + X);
+        if (x0 < 0 || y0 < 0 || x0 + 1 >= w || y0 + 1 >= h) { out[q] = fill[0]; out[q + 1] = fill[1]; out[q + 2] = fill[2]; out[q + 3] = 255; continue; }
+        for (let ch = 0; ch < 3; ch++) {
+          const a = data[4 * (y0 * w + x0) + ch], bb = data[4 * (y0 * w + x0 + 1) + ch], c = data[4 * ((y0 + 1) * w + x0) + ch], d = data[4 * ((y0 + 1) * w + x0 + 1) + ch];
+          out[q + ch] = (a * (1 - fx) + bb * fx) * (1 - fy) + (c * (1 - fx) + d * fx) * fy;
+        }
+        out[q + 3] = 255;
+      }
+    }
+    return { data: out, width: W, height: H };
   }
 
   // Yatıklık ölçümü: mürekkep piksellerinin yatay ve dikey izdüşümleri en keskin (satır/sütunlar en dolu)
@@ -899,6 +1008,6 @@
     return Math.round(medianOf(widths, widths.length) * 100) / 100;
   }
 
-  const api = { LIMITS, separate, smoothUpscale, photoUpscale, estimateSkew, rotateRgba, estimatePerspective, warpPerspective, removeBorderWedges, alignTextLines, shiftComponents, valleyThreshold, hueClusters, localGround, modeFilter, removeSpecksAndEdgeLines, vivid, edgeTransition };
+  const api = { LIMITS, separate, smoothUpscale, photoUpscale, estimateSkew, rotateRgba, estimatePerspective, warpPerspective, removeBorderWedges, textLines, alignTextLines, estimateCylinder, unwrapCylinder, shiftComponents, valleyThreshold, hueClusters, localGround, modeFilter, removeSpecksAndEdgeLines, vivid, edgeTransition };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.PhotoInkSeparation = api;
 })(typeof window !== 'undefined' ? window : globalThis);
