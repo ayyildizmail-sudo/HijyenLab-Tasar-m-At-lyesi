@@ -783,3 +783,14 @@ html body .hl-il .hl-form button.hl-wa-dugme{background:#fff;color:var(--lac);bo
 html body .hl-il .hl-form button.hl-wa-dugme:hover{background:#eef3ff;color:var(--koyu)}
 html body .hl-il .hl-form button[disabled]{opacity:.6;cursor:wait}
 html body .hl-il .hl-form .hl-form-not.hl-hata{color:#a8420c;font-weight:600}
+
+/* Yapı 5: yeni sıra (Atölye → Numune → Tasarımdan pakete → Belgeli üretim → Pantone → SSS). Baskı süreci ile belgeler art arda tek akış; Pantone kısa tek şerit, başlığı H2 */
+html body section.hl-bka.hl-bka{padding-bottom:40px}
+html body section.hl-ek-b.hl-ek-b{padding:44px 20px 48px}
+html body section.hl-ek-b .hl-yr h2{font-family:Blinker,HLYedek,Helvetica,Arial,sans-serif;font-size:30px;line-height:1.1;color:#1638c4;margin:0;font-weight:700}
+html body section.hl-ek-b .hl-yr .yr-r{height:56px}
+html body section.hl-ek-b .hl-yr .yr-on .yr-r{min-height:120px;padding:18px 14px}
+@media(max-width:900px){html body section.hl-ek-b .hl-yr h2{font-size:25px}}
+@media(max-width:600px){html body section.hl-ek-b.hl-ek-b{padding:32px 16px 36px}html body section.hl-ek-b .hl-yr .yr-bas p{font-size:14px}}
+html body section.hl-ek-b.hl-ek-b .hl-yr{margin-top:0}
+@media(max-width:600px){html body section.hl-ek-b.hl-ek-b .hl-yr{padding:20px 16px 18px}html body section.hl-ek-b.hl-ek-b .yr-on .yr-r{min-height:96px;padding:12px}html body section.hl-ek-b.hl-ek-b .yr-r{height:48px}}

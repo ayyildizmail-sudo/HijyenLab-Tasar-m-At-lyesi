@@ -223,6 +223,11 @@ def kabuk(L):
         h = b.find('</header>')
         b = re.sub(r'(<a href="([^"]*)bg/"[^>]*lang="bg">Български</a>)', lambda m: m.group(1) + '<a href="' + m.group(2) + 'it/"' + (' aria-current="page"' if L == 'it' else '') + ' lang="it">Italiano</a>', b[:h]) + b[h:]
     b = re.sub(r'<style id="hl-d7-mobil">[\s\S]*?</style>\n?', '', b)  # yalnız ana sayfa gövdesinde olmalı
+    # 15.12.2026: eski kabukta ürün menüsü yanlış alan adına (atolye.hijyenlab.com/sayfa) ve eski ısıtıcı adreslerine gidiyordu
+    b = b.replace('https://atolye.hijyenlab.com/sayfa/', P + 'sayfa/')
+    for e, y in [('/en/towel-warmer/', '/en/hot-towel-warmer/'), ('/ar/towel-warmer/', '/ar/hot-towel-warmer/'), ('/de/handtuchwaermer/', '/de/heisstuchwaermer/'),
+                 ('/fr/chauffe-serviettes/', '/fr/rechauffeur-serviettes-chaudes/'), ('/it/scaldasalviette/', '/it/scalda-salviette-calde/')]:
+        b = b.replace('sayfa' + e, 'sayfa' + y)
     b = urun_menusu(b, L)
     if L != 'tr':  # 15.12.2026: bölüm kimlikleri her dilde kendi kelimesi (bolum_adresleri.py → kaynak/bolum_adresleri.json)
         ka = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'kaynak', 'bolum_adresleri.json'), encoding='utf-8'))[L]

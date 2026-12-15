@@ -23,7 +23,7 @@ Products   (üst öğe; bağlantı: /en/#products — "#" YAZMAYIN; telefonda ve
    └ Folded wet towels   →   /en/folded-wet-towels/
    └ Custom-printed wet wipes   →   /en/custom-printed-wet-wipes/
    └ Oshibori   →   /en/oshibori-towels/
-   └ Hot towel warmer   →   /en/towel-warmer/
+   └ Hot towel warmer   →   /en/hot-towel-warmer/
    └ Hot and cold towel service   →   /en/hot-cold-towel-service/
 Blog   →   /en/blog/
 Get a quote   →   /en/#hl-atolye-uygulama   (eklenti ekler; eklenti yoksa menünün en sağına)
@@ -34,7 +34,7 @@ Produkte   (üst öğe; bağlantı: /de/#produkte — "#" YAZMAYIN; telefonda ve
    └ Gefaltete Feuchttücher   →   /de/gefaltete-feuchttuecher/
    └ Erfrischungstücher mit Logo   →   /de/erfrischungstuecher-mit-logo/
    └ Oshibori   →   /de/oshibori-tuecher/
-   └ Heißtuchwärmer   →   /de/handtuchwaermer/
+   └ Heißtuchwärmer   →   /de/heisstuchwaermer/
    └ Heiße und kalte Tücher   →   /de/heisse-und-kalte-tuecher/
 Blog   →   /de/blog/
 Angebot anfordern   →   /de/#hl-atolye-uygulama   (eklenti ekler; eklenti yoksa menünün en sağına)
@@ -45,7 +45,7 @@ Produits   (üst öğe; bağlantı: /fr/#produits — "#" YAZMAYIN; telefonda ve
    └ Serviettes humides pliées   →   /fr/serviettes-humides-pliees/
    └ Lingettes personnalisées   →   /fr/lingettes-personnalisees/
    └ Oshibori   →   /fr/serviettes-oshibori/
-   └ Réchauffeur de serviettes chaudes   →   /fr/chauffe-serviettes/
+   └ Réchauffeur de serviettes chaudes   →   /fr/rechauffeur-serviettes-chaudes/
    └ Serviettes chaudes et froides   →   /fr/serviettes-chaudes-et-froides/
 Blog   →   /fr/blog/
 Demander un devis   →   /fr/#hl-atolye-uygulama   (eklenti ekler; eklenti yoksa menünün en sağına)
@@ -89,7 +89,7 @@ Cereți ofertă   →   /ro/#hl-atolye-uygulama   (eklenti ekler; eklenti yoksa 
    └ مناشف مبللة مطوية   →   /ar/folded-wet-towels/
    └ مناديل مبللة بشعاركم   →   /ar/custom-wet-wipes/
    └ Oshibori   →   /ar/oshibori/
-   └ جهاز تسخين المناشف   →   /ar/towel-warmer/
+   └ جهاز تسخين المناشف   →   /ar/hot-towel-warmer/
    └ المناشف الساخنة والباردة   →   /ar/hot-cold-towel-service/
 المدونة   →   /ar/blog/
 اطلبوا عرض سعر   →   /ar/#hl-atolye-uygulama   (eklenti ekler; eklenti yoksa menünün en sağına)
@@ -122,7 +122,7 @@ Prodotti   (üst öğe; bağlantı: /it/#prodotti — "#" YAZMAYIN; telefonda ve
    └ Salviette piegate   →   /it/salviette-rinfrescanti-piegate/
    └ Salviettine personalizzate   →   /it/salviettine-umidificate-personalizzate/
    └ Oshibori   →   /it/oshibori/
-   └ Riscaldatore per salviette   →   /it/scaldasalviette/
+   └ Riscaldatore per salviette   →   /it/scalda-salviette-calde/
    └ Salviette calde e fredde   →   /it/salviette-calde-e-fredde/
 Blog   →   /it/blog/
 Richiedete un preventivo   →   /it/#hl-atolye-uygulama   (eklenti ekler; eklenti yoksa menünün en sağına)

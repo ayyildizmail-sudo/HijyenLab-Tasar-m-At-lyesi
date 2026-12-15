@@ -23,6 +23,14 @@ B. CANLI SİTE HARİTASINDAKİ 8 ADRES (12.12.2026'da okundu)
     /ro/hijyenlab-wet-roll-towel-hot-towel/        → /ro/
     /ar/hijyenlab-wet-roll-towel-hot-towel/        → /ar/
 
+B2. ISITICI SAYFASININ ADRESİ DEĞİŞTİ (15.12.2026)
+  Kurulum eklentisi bunları kendisi 301 ile yönlendirir; Redirection'a kural yazmayın. Yayın günü yalnızca deneyin.
+    /en/towel-warmer/        → /en/hot-towel-warmer/
+    /ar/towel-warmer/        → /ar/hot-towel-warmer/
+    /de/handtuchwaermer/     → /de/heisstuchwaermer/
+    /fr/chauffe-serviettes/  → /fr/rechauffeur-serviettes-chaudes/
+    /it/scaldasalviette/     → /it/scalda-salviette-calde/
+
 C. A'DAN ÇIKAN ADRESLER İÇİN KURAL
   Eski ürün ya da konu adresi → yeni sitede aynı konunun sayfası. Yeni adresler MENU_LISTESI.txt'te.
   Örnekler (Türkçe; diğer dillerde aynı mantık, o dilin adresiyle):

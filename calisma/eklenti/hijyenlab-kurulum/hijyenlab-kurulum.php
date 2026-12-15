@@ -82,6 +82,16 @@ add_action('wp_head', function () {
     echo "<style id=\"hlk-tema\">#load,a.scroll-top{display:none!important}</style>\n";
 }, 99);
 
+// 15.12.2026 (12. madde): ısıtıcı sayfasının eski adresleri yeni adrese kalıcı (301) gider
+add_action('template_redirect', function () {
+    if (!is_404() || empty($_SERVER['REQUEST_URI'])) return;
+    $hlk_eski_adres = array('/en/towel-warmer/' => '/en/hot-towel-warmer/', '/ar/towel-warmer/' => '/ar/hot-towel-warmer/',
+        '/de/handtuchwaermer/' => '/de/heisstuchwaermer/', '/fr/chauffe-serviettes/' => '/fr/rechauffeur-serviettes-chaudes/',
+        '/it/scaldasalviette/' => '/it/scalda-salviette-calde/');
+    $yol = trailingslashit((string) wp_parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH));
+    if (isset($hlk_eski_adres[$yol])) { wp_safe_redirect(home_url($hlk_eski_adres[$yol]), 301); exit; }
+}, 1);
+
 // robots.txt (fiziksel dosya yoksa WordPress üretir)
 // (Yoast kendi grubunu eklemesin diye en son çalışır)
 add_action('wp_loaded', function () {

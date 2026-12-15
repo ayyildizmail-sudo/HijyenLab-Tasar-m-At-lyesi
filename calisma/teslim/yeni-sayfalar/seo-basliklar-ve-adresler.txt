@@ -55,15 +55,15 @@ TR  Adres:     /islak-havlu-isiticisi/
     Başlık:    Islak Havlu Isıtıcısı BM41 · Sıcak Havlu Makinesi
     Açıklama:  Paketli ıslak havlu ve oshiboriyi termostatla yaklaşık 70–80°C'de sıcak tutan BM41 ısıtıcı. 60–70 paket kapasite, iki paslanmaz sepet, UV lamba.
 
-EN  Adres:     /en/towel-warmer/
+EN  Adres:     /en/hot-towel-warmer/
     Başlık:    Hot Towel Warmer BM41 · Wet Towel Heater | HijyenLab
     Açıklama:  BM41 hot towel warmer keeps packed wet towels and oshibori at about 70–80°C by thermostat. Holds 60–70 packs, two stainless steel baskets, UV lamp.
 
-DE  Adres:     /de/handtuchwaermer/
+DE  Adres:     /de/heisstuchwaermer/
     Başlık:    Heißtuchwärmer BM41 · Wärmer für Erfrischungstücher
     Açıklama:  Der Heißtuchwärmer BM41 hält verpackte Feuchttücher und Oshibori per Thermostat bei ca. 70–80 °C. 60–70 Päckchen, zwei Edelstahlkörbe, UV-Lampe.
 
-FR  Adres:     /fr/chauffe-serviettes/
+FR  Adres:     /fr/rechauffeur-serviettes-chaudes/
     Başlık:    Réchauffeur de serviettes chaudes BM41 | HijyenLab
     Açıklama:  Le réchauffeur de serviettes BM41 maintient serviettes humides en sachet et oshibori à environ 70–80 °C. 60–70 sachets, deux paniers en inox, lampe UV.
 
@@ -79,7 +79,7 @@ RO  Adres:     /ro/incalzitor-servetele-umede/
     Başlık:    Încălzitor de șervețele umede BM41 | HijyenLab
     Açıklama:  Încălzitorul BM41 menține șervețelele umede ambalate și oshibori la 70–80°C, cu termostat. Capacitate de 60–70 de pachete, două coșuri inox, lampă UV.
 
-AR  Adres:     /ar/towel-warmer/
+AR  Adres:     /ar/hot-towel-warmer/
     Başlık:    جهاز تسخين المناشف المبللة BM41 | HijyenLab
     Açıklama:  جهاز BM41 يحفظ المناشف المبللة المغلّفة و Oshibori ساخنة عند نحو 70–80 درجة مئوية بمنظم حرارة. سعة 60–70 عبوة، سلّتان من الفولاذ المقاوم للصدأ، مصباح UV.
 
@@ -91,7 +91,7 @@ BG  Adres:     /bg/nagrevatel-za-mokri-karpi/
     Başlık:    Нагревател за мокри кърпи BM41 · Топли кърпи | HijyenLab
     Açıklama:  BM41 поддържа опаковани мокри кърпи и oshibori топли при около 70–80°C с термостат. Капацитет 60–70 пакетчета, два коша от неръждаема стомана, UV лампа.
 
-IT  Adres:     /it/scaldasalviette/
+IT  Adres:     /it/scalda-salviette-calde/
     Başlık:    Riscaldatore BM41 per salviette calde | HijyenLab
     Açıklama:  Il riscaldatore BM41 mantiene salviette confezionate e oshibori a circa 70–80°C con termostato. 60–70 confezioni, due cestelli inox, lampada UV.
 
