@@ -1,0 +1,112 @@
+{
+ "en": {
+  "referanslar": "references",
+  "urunler": "products",
+  "baskisiz": "unprinted",
+  "tasarim-atolyesi": "design-studio",
+  "baski": "printing",
+  "ucretsiz-numune": "free-sample",
+  "sertifikalar": "certificates",
+  "sss": "faq",
+  "iletisim": "contact"
+ },
+ "de": {
+  "referanslar": "referenzen",
+  "urunler": "produkte",
+  "baskisiz": "unbedruckt",
+  "tasarim-atolyesi": "designstudio",
+  "baski": "druck",
+  "ucretsiz-numune": "gratis-muster",
+  "sertifikalar": "zertifikate",
+  "sss": "faq",
+  "iletisim": "kontakt"
+ },
+ "fr": {
+  "referanslar": "references",
+  "urunler": "produits",
+  "baskisiz": "sans-impression",
+  "tasarim-atolyesi": "atelier-design",
+  "baski": "impression",
+  "ucretsiz-numune": "echantillon-gratuit",
+  "sertifikalar": "certificats",
+  "sss": "faq",
+  "iletisim": "contact"
+ },
+ "es": {
+  "referanslar": "referencias",
+  "urunler": "productos",
+  "baskisiz": "sin-impresion",
+  "tasarim-atolyesi": "taller-diseno",
+  "baski": "impresion",
+  "ucretsiz-numune": "muestra-gratis",
+  "sertifikalar": "certificados",
+  "sss": "preguntas",
+  "iletisim": "contacto"
+ },
+ "it": {
+  "referanslar": "referenze",
+  "urunler": "prodotti",
+  "baskisiz": "senza-stampa",
+  "tasarim-atolyesi": "atelier-design",
+  "baski": "stampa",
+  "ucretsiz-numune": "campione-gratuito",
+  "sertifikalar": "certificazioni",
+  "sss": "faq",
+  "iletisim": "contatti"
+ },
+ "ro": {
+  "referanslar": "referinte",
+  "urunler": "produse",
+  "baskisiz": "fara-imprimare",
+  "tasarim-atolyesi": "atelier-design",
+  "baski": "imprimare",
+  "ucretsiz-numune": "mostra-gratuita",
+  "sertifikalar": "certificate",
+  "sss": "intrebari",
+  "iletisim": "contact"
+ },
+ "ru": {
+  "referanslar": "referentsii",
+  "urunler": "produktsiya",
+  "baskisiz": "bez-pechati",
+  "tasarim-atolyesi": "dizain-studiya",
+  "baski": "pechat",
+  "ucretsiz-numune": "besplatnyi-obrazets",
+  "sertifikalar": "sertifikaty",
+  "sss": "voprosy",
+  "iletisim": "kontakty"
+ },
+ "bg": {
+  "referanslar": "referentsii",
+  "urunler": "produkti",
+  "baskisiz": "bez-pechat",
+  "tasarim-atolyesi": "dizain-studio",
+  "baski": "pechat",
+  "ucretsiz-numune": "bezplatna-mostra",
+  "sertifikalar": "sertifikati",
+  "sss": "vaprosi",
+  "iletisim": "kontakti"
+ },
+ "el": {
+  "referanslar": "anafores",
+  "urunler": "proionta",
+  "baskisiz": "choris-ektyposi",
+  "tasarim-atolyesi": "ergastirio-schediasmou",
+  "baski": "ektyposi",
+  "ucretsiz-numune": "dorean-deigma",
+  "sertifikalar": "pistopoiitika",
+  "sss": "erotiseis",
+  "iletisim": "epikoinonia"
+ },
+ "ar": {
+  "referanslar": "marajie",
+  "urunler": "muntajat",
+  "baskisiz": "bidun-tibaa",
+  "tasarim-atolyesi": "warshat-tasmim",
+  "baski": "tibaa",
+  "ucretsiz-numune": "ayyina-majjaniyya",
+  "sertifikalar": "shahadat",
+  "sss": "asila",
+  "iletisim": "ittisal"
+ }
+}

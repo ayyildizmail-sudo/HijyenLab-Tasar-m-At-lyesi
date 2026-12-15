@@ -4,7 +4,7 @@
 # - Ürün sayfaları: sayfa/<site adresi>/index.html (ör. sayfa/en/roll-wet-towels/), aynı dilin üst menüsüyle.
 # - Görseller: site-gorsel/ (ana sayfa), sayfa-gorsel/ (ürün sayfaları). Atölye: cok-dil/ (atölye oturumunun önizlemesi).
 # Teslim paketine dokunmaz; yalnız önizleme klasörüne yazar. Tekrar çalıştırmak güvenlidir.
-import os, re, sys, glob, shutil
+import json, os, re, sys, glob, shutil
 from urllib.parse import urljoin
 
 T = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'teslim')
@@ -178,12 +178,13 @@ def kabuk(L):
         b = re.sub(r'(<a href="([^"]*)bg/"[^>]*lang="bg">Български</a>)', lambda m: m.group(1) + '<a href="' + m.group(2) + 'it/"' + (' aria-current="page"' if L == 'it' else '') + ' lang="it">Italiano</a>', b[:h]) + b[h:]
     b = re.sub(r'<style id="hl-d7-mobil">[\s\S]*?</style>\n?', '', b)  # yalnız ana sayfa gövdesinde olmalı
     b = urun_menusu(b, L)
-    if L != 'tr':  # 15.12.2026: yabancı dillerde bölüm kimlikleri İngilizce (bolum_adresleri.py)
+    if L != 'tr':  # 15.12.2026: bölüm kimlikleri her dilde kendi kelimesi (bolum_adresleri.py → kaynak/bolum_adresleri.json)
+        ka = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'kaynak', 'bolum_adresleri.json'), encoding='utf-8'))[L]
+        eski = dict({k: k for k in ka}, product='urunler', references='referanslar', certificates='sertifikalar', contact='iletisim')
+        eski.update({'products': 'urunler', 'unprinted': 'baskisiz', 'design-studio': 'tasarim-atolyesi', 'printing': 'baski', 'free-sample': 'ucretsiz-numune', 'faq': 'sss'})
         h = b.find('</header>')
-        for a, y in (('referanslar', 'references'), ('urunler', 'products'), ('product', 'products'), ('sertifikalar', 'certificates'),
-                     ('iletisim', 'contact'), ('sss', 'faq'), ('ucretsiz-numune', 'free-sample'), ('baskisiz', 'unprinted')):
-            b = b[:h].replace('#' + a + '"', '#' + y + '"') + b[h:]
-            h = b.find('</header>')
+        bas = re.sub(r'href="#([a-z-]+)"', lambda m: 'href="#' + ka[eski[m.group(1)]] + '"' if m.group(1) in eski else m.group(0), b[:h])
+        b = bas + b[h:]
     d = b.find('<!doctype')
     h = b.find('</header>')
     e = b.find('</style>', h) + len('</style>')

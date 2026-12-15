@@ -1,6 +1,6 @@
 HijyenLab · Menü listesi (11 dil)
 Nereye: Görünüm → Menüler (WPML: her dilin menüsü ayrı). Talimat adım 2.5.
-"Ürünler" üst öğesinin adresi dile göre değişir: tr → #urunler; diğer 10 dil → #products.
+"Ürünler" üst öğesinin adresi dile göre değişir: her dil kendi kelimesi: tr #urunler, en #products, de #produkte, fr #produits, es #productos, it #prodotti, ro #produse, ru #produktsiya, bg #produkti, el #proionta, ar #muntajat.
 Düzen: "Ürünler" üst öğesinin altında 6 ürün sayfası (bu sırayla) → ayrı "Blog" öğesi → sağ üstte "Fiyat alın" düğmesi.
 "Fiyat alın" bağlantısı o dilin ana sayfasındaki teklif bölümüne gider (#hl-atolye-uygulama). Menüdeki diğer öğeler aynen kalır.
 
@@ -27,7 +27,7 @@ Blog   →   /en/blog/
 Get a quote   →   /en/#hl-atolye-uygulama   (menünün en sağında; The7 → Theme Options → Header → "Button" alanına da yazılabilir)
 
 == DE · Deutsch ==
-Produkte   (üst öğe; bağlantı: /de/#products — "#" YAZMAYIN; telefonda ve klavyeyle alt menü açılmalı)
+Produkte   (üst öğe; bağlantı: /de/#produkte — "#" YAZMAYIN; telefonda ve klavyeyle alt menü açılmalı)
    └ Gerollte Feuchttücher   →   /de/feuchte-rolltuecher/
    └ Gefaltete Feuchttücher   →   /de/gefaltete-feuchttuecher/
    └ Erfrischungstücher mit Logo   →   /de/erfrischungstuecher-mit-logo/
@@ -38,7 +38,7 @@ Blog   →   /de/blog/
 Angebot anfordern   →   /de/#hl-atolye-uygulama   (menünün en sağında; The7 → Theme Options → Header → "Button" alanına da yazılabilir)
 
 == FR · Français ==
-Produits   (üst öğe; bağlantı: /fr/#products — "#" YAZMAYIN; telefonda ve klavyeyle alt menü açılmalı)
+Produits   (üst öğe; bağlantı: /fr/#produits — "#" YAZMAYIN; telefonda ve klavyeyle alt menü açılmalı)
    └ Serviettes humides roulées   →   /fr/serviettes-humides-rouleau/
    └ Serviettes humides pliées   →   /fr/serviettes-humides-pliees/
    └ Lingettes personnalisées   →   /fr/lingettes-personnalisees/
@@ -49,7 +49,7 @@ Blog   →   /fr/blog/
 Demander un devis   →   /fr/#hl-atolye-uygulama   (menünün en sağında; The7 → Theme Options → Header → "Button" alanına da yazılabilir)
 
 == ES · Español ==
-Productos   (üst öğe; bağlantı: /es/#products — "#" YAZMAYIN; telefonda ve klavyeyle alt menü açılmalı)
+Productos   (üst öğe; bağlantı: /es/#productos — "#" YAZMAYIN; telefonda ve klavyeyle alt menü açılmalı)
    └ Toallas húmedas enrolladas   →   /es/toallas-humedas-rollo/
    └ Toallas húmedas plegadas   →   /es/toallas-humedas-plegadas/
    └ Toallitas húmedas con logotipo   →   /es/toallitas-humedas-personalizadas/
@@ -60,7 +60,7 @@ Blog   →   /es/blog/
 Pedir presupuesto   →   /es/#hl-atolye-uygulama   (menünün en sağında; The7 → Theme Options → Header → "Button" alanına da yazılabilir)
 
 == RU · Русский ==
-Продукция   (üst öğe; bağlantı: /ru/#products — "#" YAZMAYIN; telefonda ve klavyeyle alt menü açılmalı)
+Продукция   (üst öğe; bağlantı: /ru/#produktsiya — "#" YAZMAYIN; telefonda ve klavyeyle alt menü açılmalı)
    └ Свёрнутые влажные полотенца   →   /ru/rulonnye-vlazhnye-polotenca/
    └ Сложенные влажные полотенца   →   /ru/slozhennye-vlazhnye-polotenca/
    └ Влажные салфетки с логотипом   →   /ru/vlazhnye-salfetki-s-logotipom/
@@ -71,7 +71,7 @@ Pedir presupuesto   →   /es/#hl-atolye-uygulama   (menünün en sağında; The
 Узнать цену   →   /ru/#hl-atolye-uygulama   (menünün en sağında; The7 → Theme Options → Header → "Button" alanına da yazılabilir)
 
 == RO · Română ==
-Produse   (üst öğe; bağlantı: /ro/#products — "#" YAZMAYIN; telefonda ve klavyeyle alt menü açılmalı)
+Produse   (üst öğe; bağlantı: /ro/#produse — "#" YAZMAYIN; telefonda ve klavyeyle alt menü açılmalı)
    └ Șervețele umede rulate   →   /ro/servetele-umede-rulou/
    └ Șervețele umede pliate   →   /ro/servetele-umede-pliate/
    └ Șervețele umede cu logo   →   /ro/servetele-umede-personalizate/
@@ -82,7 +82,7 @@ Blog   →   /ro/blog/
 Cereți ofertă   →   /ro/#hl-atolye-uygulama   (menünün en sağında; The7 → Theme Options → Header → "Button" alanına da yazılabilir)
 
 == AR · العربية ==
-المنتجات   (üst öğe; bağlantı: /ar/#products — "#" YAZMAYIN; telefonda ve klavyeyle alt menü açılmalı)
+المنتجات   (üst öğe; bağlantı: /ar/#muntajat — "#" YAZMAYIN; telefonda ve klavyeyle alt menü açılmalı)
    └ مناشف مبللة ملفوفة   →   /ar/roll-wet-towels/
    └ مناشف مبللة مطوية   →   /ar/folded-wet-towels/
    └ مناديل مبللة بشعاركم   →   /ar/custom-wet-wipes/
@@ -93,7 +93,7 @@ Cereți ofertă   →   /ro/#hl-atolye-uygulama   (menünün en sağında; The7 
 اطلبوا عرض سعر   →   /ar/#hl-atolye-uygulama   (menünün en sağında; The7 → Theme Options → Header → "Button" alanına da yazılabilir)
 
 == EL · Ελληνικά ==
-Προϊόντα   (üst öğe; bağlantı: /el/#products — "#" YAZMAYIN; telefonda ve klavyeyle alt menü açılmalı)
+Προϊόντα   (üst öğe; bağlantı: /el/#proionta — "#" YAZMAYIN; telefonda ve klavyeyle alt menü açılmalı)
    └ Τυλιγμένες υγρές πετσέτες   →   /el/ygres-petsetes-rolo/
    └ Διπλωμένες υγρές πετσέτες   →   /el/diplomenes-ygres-petsetes/
    └ Υγρά μαντηλάκια με λογότυπο   →   /el/ygra-mantilakia-me-logotypo/
@@ -104,7 +104,7 @@ Blog   →   /el/blog/
 Ζητήστε προσφορά   →   /el/#hl-atolye-uygulama   (menünün en sağında; The7 → Theme Options → Header → "Button" alanına da yazılabilir)
 
 == BG · Български ==
-Продукти   (üst öğe; bağlantı: /bg/#products — "#" YAZMAYIN; telefonda ve klavyeyle alt menü açılmalı)
+Продукти   (üst öğe; bağlantı: /bg/#produkti — "#" YAZMAYIN; telefonda ve klavyeyle alt menü açılmalı)
    └ Навити мокри кърпи   →   /bg/naviti-mokri-karpi/
    └ Сгънати мокри кърпи   →   /bg/sganati-mokri-karpi/
    └ Мокри кърпички с лого   →   /bg/mokri-karpichki-s-logo/
@@ -115,7 +115,7 @@ Blog   →   /el/blog/
 Поискайте оферта   →   /bg/#hl-atolye-uygulama   (menünün en sağında; The7 → Theme Options → Header → "Button" alanına da yazılabilir)
 
 == IT · Italiano ==
-Prodotti   (üst öğe; bağlantı: /it/#products — "#" YAZMAYIN; telefonda ve klavyeyle alt menü açılmalı)
+Prodotti   (üst öğe; bağlantı: /it/#prodotti — "#" YAZMAYIN; telefonda ve klavyeyle alt menü açılmalı)
    └ Salviette arrotolate   →   /it/salviette-rinfrescanti-in-rotolo/
    └ Salviette piegate   →   /it/salviette-rinfrescanti-piegate/
    └ Salviettine personalizzate   →   /it/salviettine-umidificate-personalizzate/
