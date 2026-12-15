@@ -23,7 +23,7 @@ html body section.hl-urunler.hl-urunler .hl-sd-fiyat{display:none!important}
 html body section.hl-urunler.hl-urunler .hl-sd-bz img{display:none!important}
 html body section.hl-urunler.hl-urunler .hl-sd-daha{font-size:14px!important;margin-top:8px!important}
 /* Referanslar: dört sıra yerine iki */
-html body section.hl-ref.hl-ref .hl-ref-sira:nth-child(n+3){display:none!important}
+html body section.hl-ref.hl-ref .hl-ref-sira:nth-child(n/**/+3){display:none!important}
 html body section.hl-ref.hl-ref .hl-giris{display:none!important}
 /* Baskı adımları: yatay şerit */
 html body section.hl-bka.hl-bka .hl-hat{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px!important;grid-template-columns:none!important;padding-bottom:8px}

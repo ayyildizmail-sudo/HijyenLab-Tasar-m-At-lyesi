@@ -471,3 +471,4 @@ Kullanıcı onayladı; çevirilerde bu farklar bilerek korunur:
 - EMEKLİ: `son_duzeltmeler.py` ve 28 uzman_* yaması, derle*.py, teslim3.py, blog_teslim.py, dil_paket.py. `kaynak/` varken son_duzeltmeler çalışmaz. Değişiklik artık doğrudan `kaynak/` dosyalarında yapılır.
 - `kaynak_cikar.py` bir kerelikti (kaynak varsa reddeder).
 - Zip dosyaları artık depoya konmuyor (.gitignore); `paketle.py`/`eklenti_paketle.py` yerelde üretir.
+- 15.12.2026 · 2. adım ölü kod: `araclar/stil_temizle.py` (bir kerelik) hiçbir sayfada geçmeyen sınıf/kimliğe bağlı 1.419 seçiciyi attı (stil kaynağı 551 KB → 428 KB). Korunanlar: tema adları, önizleme üst menüsü (u-*), :is()/:not() içindekiler. 8 dildeki işlevsiz eski numune betiği (sayfada seçim kutusu yok) silindi. 642 ekran önce/sonra aynı.

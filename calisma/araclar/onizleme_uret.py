@@ -194,6 +194,8 @@ os.makedirs(W + '/sayfa-gorsel', exist_ok=True)
 os.makedirs(W + '/blog-gorsel', exist_ok=True)
 for f in glob.glob(T + '/blog/gorseller/*'):
     shutil.copy2(f, W + '/blog-gorsel/')
+for f in glob.glob(W + '/site-gorsel/hl-*.css'):
+    os.remove(f)  # eski sürüm ortak stil dosyaları
 for f in glob.glob(T + '/gorseller/*'):
     if os.path.basename(f).startswith('hl-') and f.endswith('.css'):
         # 15.12.2026 kod toparlama: ortak stil dosyalarındaki /wp-content/uploads/ adresleri önizlemeye çevrilir

@@ -13,7 +13,6 @@
 .hl-nm .hl-butonlar{display:flex;flex-wrap:wrap;gap:12px}
 .hl-nm .hl-b{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:18px;text-decoration:none;border-radius:999px;padding:14px 26px;white-space:nowrap}
 .hl-nm .hl-b svg{width:22px;height:22px}
-.hl-nm .hl-wa{background:#0f7a3e;color:#fff}.hl-nm .hl-wa:hover{background:#1fb857}
 .hl-nm .hl-form{background:#fff;color:var(--lac);border:2px solid var(--lac)}.hl-nm .hl-form:hover{background:var(--lac);color:#fff}
 .hl-nm .hl-nm-eposta{margin:14px 0 0;font-size:16px;line-height:1.4}.hl-nm .hl-nm-eposta a{color:var(--lac);text-decoration:underline;text-underline-offset:3px}.hl-nm .hl-nm-eposta a:hover{text-decoration-thickness:2px}
 .hl-nm .hl-sahne{position:relative}
@@ -27,5 +26,4 @@
 .hl-nm .hl-rozet{right:-18px;top:-26px}@media(max-width:560px){.hl-nm .hl-rozet{right:4px}}
 @media(max-width:960px){.hl-nm .hl-ic{grid-template-columns:minmax(0,1fr);gap:28px}.hl-nm .hl-sahne{order:-1;max-width:520px;width:100%;margin:0 auto}.hl-nm h2{font-size:40px}}
 @media(max-width:560px){.hl-nm{padding:48px 16px 56px}.hl-nm h2{font-size:32px}.hl-nm .hl-giris{font-size:18px}.hl-nm .hl-rozet{width:104px;height:104px}.hl-nm .hl-rozet b{font-size:16px}.hl-nm .hl-rozet small{font-size:13px}.hl-nm .hl-b{width:100%;justify-content:center}}
-.hl-nm .hl-kanit{margin:-6px 0 14px;font-size:17px;font-weight:700;color:#1638c4}@media(max-width:560px){.hl-nm .hl-kanit{font-size:15.5px}}
 .hl-nm .hl-rozet b{font-size:15px;letter-spacing:0}

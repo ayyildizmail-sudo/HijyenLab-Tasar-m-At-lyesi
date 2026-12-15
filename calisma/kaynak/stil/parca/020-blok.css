@@ -6,7 +6,6 @@
 :is(.hl-bk,.hl-ek-b) h2{font-family:Blinker,Helvetica,Arial,sans-serif;font-size:48px;line-height:1.05;font-weight:700;color:var(--lac);margin:0 0 14px}
 :is(.hl-bk,.hl-ek-b) .hl-giris{font-size:20px;line-height:1.55;margin:0;max-width:560px}
 :is(.hl-bk,.hl-ek-b) img{display:block;height:auto;max-width:100%}
-
 :is(.hl-bka,.hl-ek-b){background:linear-gradient(180deg,#fff,#f2f7fb)}
 :is(.hl-bka,.hl-ek-b) .hl-bas{text-align:center;max-width:720px;margin:0 auto 44px}:is(.hl-bka,.hl-ek-b) .hl-giris{margin:0 auto}
 :is(.hl-bka,.hl-ek-b) .hl-hat{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
