@@ -353,3 +353,35 @@ console.log('ok photo-ink-separation ek: kenar kaması');
   for (const t of teeth) assert.ok(ob[4 * (104 * W + t + 6) + 3] > 127, 'çıkıntı kaybolmamalı x=' + t);
 }
 console.log('ok photo-ink-separation ek: kenar temizleme');
+
+// Dalgalı dikdörtgen çerçeve düz yeniden çizilir; yuvarlak (elips) çerçeveye dokunulmaz.
+{
+  const W = 500, H = 220, paper = [236, 234, 230], navy = [40, 50, 120];
+  const wave = x => 3 * Math.sin(x / 23);
+  const text = (x, y) => inRect(x, y, 80, 70, 420, 90) || (inRect(x, y, 80, 90, 420, 150) && (x % 40) < 14);
+  const ring = (x, y) => {
+    const top = 20 + wave(x), bot = 200 + wave(x + 40), lef = 20 + wave(y + 10), rig = 480 + wave(y);
+    if (x < lef - 2 || x > rig + 2 || y < top - 2 || y > bot + 2) return false;
+    return Math.abs(y - top) < 3 || Math.abs(y - bot) < 3 || Math.abs(x - lef) < 3 || Math.abs(x - rig) < 3;
+  };
+  const a = scene(W, H, (x, y) => (ring(x, y) || text(x, y)) ? [navy, 1] : [paper, 0], { light: false, noise: 4 });
+  const r = S.separate(a.data, W, H, { deskew: false, perspective: false });
+  assert.ok(r.quality.frame && r.quality.frame.applied, 'çerçeve düz çizilmeli: ' + JSON.stringify(r.quality.frame));
+  // Üst kenar: her sütunda ilk mürekkep satırı aynı olmalı (dalga gitmeli).
+  const firstRow = x => { for (let y = 0; y < r.height / 3; y++) if (r.data[4 * (y * r.width + x) + 3] > 127) return y; return -1; };
+  const rows = []; for (let x = 60; x < r.width - 60; x += 5) rows.push(firstRow(x));
+  assert.ok(Math.max(...rows) - Math.min(...rows) <= 1, 'üst kenar düz olmalı: ' + Math.min(...rows) + '..' + Math.max(...rows));
+  const ell = (x, y) => { const d = Math.hypot((x - 250) / 230, (y - 110) / 100); return Math.abs(d - 1) < 0.015; };
+  const b = scene(W, H, (x, y) => (ell(x, y) || text(x, y)) ? [navy, 1] : [paper, 0], { light: false, noise: 4 });
+  const rb = S.separate(b.data, W, H, { deskew: false, perspective: false });
+  assert.ok(!rb.quality.frame, 'elips çerçeveye dokunulmamalı');
+  // Tasarım gereği yamuk (kenarları belirgin eğik) çerçeve dikdörtgene çevrilmemeli.
+  const trap = (x, y) => { const l = 20 + (y - 20) * 0.25, rr = 480 - (y - 20) * 0.25; return y >= 20 && y < 203 && (y < 23 || y >= 200 || Math.abs(x - l) < 3 || Math.abs(x - rr) < 3) && x >= l - 3 && x <= rr + 3; };
+  const c = scene(W, H, (x, y) => (trap(x, y) || text(x, y)) ? [navy, 1] : [paper, 0], { light: false, noise: 4 });
+  assert.ok(!S.separate(c.data, W, H, { deskew: false, perspective: false }).quality.frame, 'yamuk çerçeveye dokunulmamalı');
+  // Yalnız üst ve alt çizgi (yanları yok): çerçeve değil.
+  const bars = (x, y) => x >= 20 && x < 480 && (Math.abs(y - 20 - wave(x)) < 3 || Math.abs(y - 200 - wave(x)) < 3 || (x < 26 && y > 20 && y < 60));
+  const e = scene(W, H, (x, y) => (bars(x, y) || text(x, y)) ? [navy, 1] : [paper, 0], { light: false, noise: 4 });
+  assert.ok(!S.separate(e.data, W, H, { deskew: false, perspective: false }).quality.frame, 'iki çizgi çerçeve sayılmamalı');
+}
+console.log('ok photo-ink-separation ek: çerçeve düzleştirme');

@@ -39,6 +39,8 @@
     cylBowMin: 0.05,       // satır bombesi (bakış açısı katsayısı) en az bu…
     cylBowMax: 0.35,       // …en çok bu kadar (~20°); daha eğik bakış rulo fotoğrafında beklenmez
     cylFit: 0.03,          // harf altlarının silindir yayından ortanca sapması (harf yüksekliğine oranla)
+    frameNear: 0.85,       // çerçeve: parçanın piksellerinin en az bu kadarı dört kenara yakın olmalı
+    frameCover: 0.8,       // ve en az üç kenar bu oranda dolu olmalı (dördüncüsü yarım kalabilir)
     perspMin: 0.03,        // perspektif katsayısı bunun altındaysa düzeltilmez
     perspMax: 0.35,        // en çok bu kadar düzeltilir
     perspT: 8,             // eğilimin belirginliği (gürültüye oranı) en az bu olmalı
@@ -580,6 +582,21 @@
         if (sameLogo(again)) { again.quality.cylinder = { ...cyl, applied: true }; if (quality.skew) again.quality.skew = quality.skew; return again; }
       }
     }
+    // Dikdörtgen çerçeve fotoğrafta dalgalıysa düz çizilir (bir kez).
+    if (options.frame !== false) {
+      const fr = estimateFrame(clean, w, h);
+      // Çerçeve en güvenilir yatay referanstır: yatıksa (≥0.2°) önce kesit çerçeve yatay olacak şekilde döndürülür.
+      const deg = fr ? fr.angle * 180 / Math.PI : 0;
+      if (fr && Math.abs(deg) >= 0.2 && options.frameTurn !== false) {
+        const rot = rotateRgba(cleaned(), w, h, -deg, groundRgb);
+        const again = separate(rot.data, rot.width, rot.height, { ...options, deskew: false, perspective: false, cylinder: false, frameTurn: false });
+        if (sameLogo(again) && again.quality.frame) { for (const k of ['skew', 'perspective', 'cylinder']) if (quality[k] && !again.quality[k]) again.quality[k] = quality[k]; again.quality.frame.turned = deg; return again; }
+      }
+      if (fr) {
+        const again = separate(redrawFrame(cleaned(), w, h, fr, groundRgb), w, h, { ...options, deskew: false, perspective: false, cylinder: false, frame: false });
+        if (sameLogo(again)) { again.quality.frame = { angle: fr.angle, thick: fr.thick, applied: true }; for (const k of ['skew', 'perspective', 'cylinder']) if (quality[k] && !again.quality[k]) again.quality[k] = quality[k]; return again; }
+      }
+    }
     // Kavisli yüzey: satırlar farklı açıyla eğikse her satır ayrı hizalanır (bir kez).
     if (options.lines !== false) {
       const al = alignTextLines(clean, w, h);
@@ -769,6 +786,71 @@
       }
     }
     return { data: out, width: W, height: H };
+  }
+
+  // Dikdörtgen çerçeve: logonun çoğunu saran, ince, pikselleri dört kenara yakın parça. Fotoğraftaki buruşukluk
+  // çerçeveyi dalgalı gösterir; çerçeve aynı kalınlıkta düz bir dikdörtgen olarak yeniden çizilir. Yuvarlak, süslü
+  // ya da elle çizilmiş çerçeveler dört düz kenara oturmadığı için dokunulmaz. Dönüş: {id, comp, angle, rect, thick} ya da null.
+  function estimateFrame(label, w, h) {
+    const { comp, comps } = textLines(label, w, h);
+    for (const c of comps.slice().sort((a, b) => b.n - a.n)) {
+      const cw = c.x1 - c.x0 + 1, ch = c.y1 - c.y0 + 1;
+      if (cw < 0.4 * w || ch < 0.4 * h || c.n > 0.25 * cw * ch) continue;
+      const tol = Math.max(4, 0.08 * Math.min(cw, ch)), sides = [[], [], [], []]; let near = 0;
+      for (let y = c.y0; y <= c.y1; y++) for (let x = c.x0; x <= c.x1; x++) {
+        if (comp[y * w + x] !== c.id) continue;
+        const d = [y - c.y0, c.x1 - x, c.y1 - y, x - c.x0]; let k = 0; for (let i = 1; i < 4; i++) if (d[i] < d[k]) k = i;
+        if (d[k] <= tol) { near++; sides[k].push(x, y); }
+      }
+      if (near < LIMITS.frameNear * c.n) continue;
+      // Kenar başına: dolu konum oranı, kalınlık (konum başına piksel), eğim (Theil–Sen).
+      const fit = sides.map((ps, k) => {
+        const horiz = k % 2 === 0, m = new Map();
+        for (let i = 0; i < ps.length; i += 2) { const key = horiz ? ps[i] : ps[i + 1], v = horiz ? ps[i + 1] : ps[i]; const e = m.get(key); if (e) { e[0] += v; e[1]++; } else m.set(key, [v, 1]); }
+        const keys = [...m.keys()].sort((a, b) => a - b), pos = keys.map(q => m.get(q)[0] / m.get(q)[1]), thick = keys.map(q => m.get(q)[1]);
+        const sl = [], st = Math.max(1, Math.floor(keys.length / 60));
+        for (let i = 0; i < keys.length; i += st) for (let j = i + st; j < keys.length; j += st) sl.push((pos[j] - pos[i]) / (keys[j] - keys[i]));
+        return { horiz, cover: keys.length / (horiz ? cw : ch), slope: sl.length ? medianOf(sl, sl.length) : 0, thick: thick.length ? medianOf(thick, thick.length) : 0 };
+      });
+      const covers = fit.map(f => f.cover).sort((a, b) => a - b);
+      if (covers[1] < LIMITS.frameCover || covers[0] < 0.3) continue;
+      if (fit.some(f => f.cover >= 0.6 && Math.abs(f.slope) > 0.1)) continue;
+      // Dikdörtgenin açısı: dolu yatay kenarların eğimi (dikey kenarlar ona diktir).
+      const hs = fit.filter(f => f.horiz && f.cover >= 0.6), angle = Math.atan(hs.reduce((u, f) => u + f.slope * f.cover, 0) / Math.max(1e-9, hs.reduce((u, f) => u + f.cover, 0)));
+      const co = Math.cos(angle), si = Math.sin(angle), rot = (x, y) => [x * co + y * si, -x * si + y * co];
+      const edge = sides.map((ps, k) => { const a = []; for (let i = 0; i < ps.length; i += 2) a.push(rot(ps[i], ps[i + 1])[k % 2 === 0 ? 1 : 0]); return medianOf(a, a.length); });
+      const thick = medianOf(fit.map(f => f.thick), 4);
+      return { id: c.id, comp, angle, rect: { top: edge[0], right: edge[1], bottom: edge[2], left: edge[3] }, thick, box: [c.x0, c.y0, c.x1, c.y1] };
+    }
+    return null;
+  }
+
+  // Çerçeveyi fotoğrafta düz çizer: eski çerçeve (2 piksel halkasıyla) zemin rengine boyanır, yerine aynı renkte
+  // ve kalınlıkta düz dikdörtgen çizilir.
+  function redrawFrame(data, w, h, fr, fill) {
+    const out = Uint8ClampedArray.from(data), R = Math.max(3, Math.round(fr.thick)), ink = [[], [], []];
+    const [bx0, by0, bx1, by1] = fr.box;
+    for (let y = Math.max(0, by0 - R); y <= Math.min(h - 1, by1 + R); y++) for (let x = Math.max(0, bx0 - R); x <= Math.min(w - 1, bx1 + R); x++) {
+      const p = y * w + x; if (fr.comp[p] >= 0 && fr.comp[p] !== fr.id) continue;
+      let hit = false; for (let dy = -R; dy <= R && !hit; dy++) for (let dx = -R; dx <= R; dx++) { const xx = x + dx, yy = y + dy; if (xx >= 0 && yy >= 0 && xx < w && yy < h && fr.comp[yy * w + xx] === fr.id) { hit = true; break; } }
+      if (!hit) continue;
+      if (fr.comp[p] === fr.id) for (let k = 0; k < 3; k++) ink[k].push(data[4 * p + k]);
+      out[4 * p] = fill[0]; out[4 * p + 1] = fill[1]; out[4 * p + 2] = fill[2];
+    }
+    const col = ink.map(a => medianOf(a, a.length)), co = Math.cos(fr.angle), si = Math.sin(fr.angle), t2 = fr.thick / 2, r = fr.rect;
+    // Kenar yumuşatma: piksel merkezinin çizgi ortasına uzaklığına göre kısmi örtü; düz çizgi basamaklanmaz.
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      const u = x * co + y * si, v = -x * si + y * co;
+      if (u < r.left - t2 - 1 || u > r.right + t2 + 1 || v < r.top - t2 - 1 || v > r.bottom + t2 + 1) continue;
+      const dH = Math.min(Math.abs(v - r.top), Math.abs(v - r.bottom)), dV = Math.min(Math.abs(u - r.left), Math.abs(u - r.right));
+      const c01 = v => Math.min(1, Math.max(0, v));
+      // Çizgi uçları köşede dış kenarda kesilir (taşma olmaz).
+      const endU = c01(Math.min(u - (r.left - t2) + 0.5, (r.right + t2) - u + 0.5)), endV = c01(Math.min(v - (r.top - t2) + 0.5, (r.bottom + t2) - v + 0.5));
+      const cov = Math.max(c01(t2 + 0.5 - dH) * endU, c01(t2 + 0.5 - dV) * endV);
+      if (cov <= 0) continue;
+      const q = 4 * (y * w + x); for (let k = 0; k < 3; k++) out[q + k] = out[q + k] * (1 - cov) + col[k] * cov;
+    }
+    return out;
   }
 
   // Yatıklık ölçümü: mürekkep piksellerinin yatay ve dikey izdüşümleri en keskin (satır/sütunlar en dolu)
@@ -1165,6 +1247,6 @@
     return out;
   }
 
-  const api = { LIMITS, separate, smoothUpscale, photoUpscale, estimateSkew, rotateRgba, estimatePerspective, warpPerspective, removeBorderWedges, textLines, alignTextLines, estimateCylinder, unwrapCylinder, shiftComponents, cleanEdges, edgeContours: contours, cleanLoop, valleyThreshold, hueClusters, localGround, modeFilter, removeSpecksAndEdgeLines, vivid, edgeTransition };
+  const api = { LIMITS, separate, smoothUpscale, photoUpscale, estimateSkew, rotateRgba, estimatePerspective, warpPerspective, removeBorderWedges, textLines, alignTextLines, estimateCylinder, unwrapCylinder, estimateFrame, redrawFrame, shiftComponents, cleanEdges, edgeContours: contours, cleanLoop, valleyThreshold, hueClusters, localGround, modeFilter, removeSpecksAndEdgeLines, vivid, edgeTransition };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.PhotoInkSeparation = api;
 })(typeof window !== 'undefined' ? window : globalThis);
