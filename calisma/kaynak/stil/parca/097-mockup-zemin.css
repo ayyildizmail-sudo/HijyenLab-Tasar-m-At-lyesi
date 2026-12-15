@@ -1,0 +1,9 @@
+/* 15.12.2026 kalıcı kural: mockup'ların altında beyaz zemin, kutu ya da çerçeve olmaz.
+   Paket görselleri artık saydam zeminli ve kendi klasik gölgeleriyle geliyor; etraflarındaki kutular kalkar,
+   paket sayfanın kendi zemininde durur. Fotoğraf kutuları (.foto, .f, kapak) değişmez. */
+.hl-gorsel{background:transparent!important}
+.hl-yeni .gorsel:not(.foto){background:none!important;border-radius:0!important}
+.hl-yeni .sv img,.hl-yeni .urunler img,.hl-yeni .iki-s img,.hl-yeni .iki-s .kutu{background:none!important;box-shadow:none!important}
+.hl-yeni .gorsel.foto.sahne img.paket{background:none!important;box-shadow:none!important;border-radius:0!important;padding:0!important}
+.hl-blog .kart .r:not(.f){background:none!important}
+.hl-blog figure:not(.kapak){background:none!important}
