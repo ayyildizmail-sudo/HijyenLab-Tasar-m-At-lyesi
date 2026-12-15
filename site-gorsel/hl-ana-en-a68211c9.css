@@ -776,3 +776,10 @@ html:has(body.hl-cerez-acik){scroll-padding-bottom:var(--hl-cerez-h,64px)!import
 
 /* 23. madde: blog ve ürün sayfalarındaki yol satırı (Ana sayfa › Blog › …) tek satır; yazı tipi gelince yükseklik değişmez */
 html body .hl-blog .yol,html body .hl-yeni .yol{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* Satış 11: yabancı dil formu: e-posta ana düğme, WhatsApp ikinci düğme */
+html body .hl-il .hl-form .hl-gonder-ik{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+html body .hl-il .hl-form button.hl-wa-dugme{background:#fff;color:var(--lac);box-shadow:inset 0 0 0 2px var(--lac)}
+html body .hl-il .hl-form button.hl-wa-dugme:hover{background:#eef3ff;color:var(--koyu)}
+html body .hl-il .hl-form button[disabled]{opacity:.6;cursor:wait}
+html body .hl-il .hl-form .hl-form-not.hl-hata{color:#a8420c;font-weight:600}
