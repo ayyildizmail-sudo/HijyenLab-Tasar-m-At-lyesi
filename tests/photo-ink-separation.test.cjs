@@ -385,3 +385,22 @@ console.log('ok photo-ink-separation ek: kenar temizleme');
   assert.ok(!S.separate(e.data, W, H, { deskew: false, perspective: false }).quality.frame, 'iki çizgi çerçeve sayılmamalı');
 }
 console.log('ok photo-ink-separation ek: çerçeve düzleştirme');
+
+// Yarı ton kurtarma: zeminle karışmış (bulanık) ince çizgi kahverengi mürekkebe katılır; renksiz gri gölge katılmaz.
+{
+  const W = 400, H = 200, G = [200, 195, 185], I = [150, 90, 50], mix = t => G.map((g, c) => Math.round(g + t * (I[c] - g)));
+  const blocks = (x, y) => (inRect(x, y, 40, 40, 360, 60) || (inRect(x, y, 40, 60, 360, 120) && (x % 40) < 14));
+  const thin = (x, y) => y >= 150 && y < 152 && x >= 40 && x < 360;           // 2 piksel ince, yarı tonlu çizgi
+  const link = (x, y) => x >= 40 && x < 44 && y >= 120 && y < 150;               // çizgiyi bloklara bağlayan yarı ton
+  const shade = (x, y) => inRect(x, y, 300, 120, 380, 200);                     // bloklara değen açık gri gölge
+  const sc = scene(W, H, (x, y) => blocks(x, y) ? [I, 1] : (thin(x, y) || link(x, y)) ? [mix(0.42), 0] : shade(x, y) ? [[150, 146, 138], 0] : [G, 0], { light: false, noise: 3 });
+  const on = S.separate(sc.data, W, H, { deskew: false, perspective: false });
+  const off = S.separate(sc.data, W, H, { deskew: false, perspective: false, proj: false });
+  const lineInk = r => { let k = 0; for (let x = 60; x < 340; x++) if (r.data[4 * (150 * W + x) + 3] || r.data[4 * (151 * W + x) + 3]) k++; return k / 280; };
+  assert.ok(lineInk(off) < 0.5, 'deneme kurgusu: eski yöntem ince çizgiyi kaçırmalı (' + lineInk(off).toFixed(2) + ')');
+  assert.ok(lineInk(on) > 0.9, 'ince çizgi kurtarılmalı: ' + lineInk(on).toFixed(2));
+  let sh = 0; for (let y = 165; y < 195; y++) for (let x = 305; x < 375; x++) if (on.data[4 * (y * W + x) + 3]) sh++;
+  assert.equal(sh, 0, 'gri gölge mürekkep olmamalı');
+  assert.equal(on.quality.coverage, off.quality.coverage, 'kararlar (kapsama) değişmemeli');
+}
+console.log('ok photo-ink-separation ek: yarı ton kurtarma');

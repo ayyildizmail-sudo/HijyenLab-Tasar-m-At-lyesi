@@ -45,6 +45,10 @@
     perspMax: 0.35,        // en çok bu kadar düzeltilir
     perspT: 8,             // eğilimin belirginliği (gürültüye oranı) en az bu olmalı
     smoothLong: 2400,
+    projT: 0.4,            // yarı ton: zeminden mürekkebe doğru en az bu kadar ilerlemiş piksel
+    projPerp: 0.3,         // zemin–mürekkep doğrusundan en çok bu kadar sapma (mürekkep uzaklığına oranla)
+    projChroma: 20,        // mürekkebin tonu bu kadar belirginse piksel tonda da kaymış olmalı (gri gölge elenir)
+    projMinDist: 60,       // zemine bundan yakın mürekkepte uygulanmaz
     edgeWin: 0.07,         // kenar temizleme: köşe/yumuşatma penceresi (şekil boyuna oranla)
     edgeWinMax: 0.008,     // pencerenin üst sınırı (resmin uzun kenarına oranla)
     edgeStraight: 0.025,   // düz sayılacak parçanın en büyük sapması (şekil boyuna oranla)
@@ -605,11 +609,60 @@
         if (sameLogo(again)) { again.quality.lines = true; if (quality.skew) again.quality.skew = quality.skew; if (quality.perspective) again.quality.perspective = quality.perspective; return again; }
       }
     }
+    // Yarı ton kurtarma (yalnız son çizim; tüm kararlar verildikten sonra): renk gruplaması bulanık ince çizgileri (zeminle karışmış piksel) zemin sayar. Zemin rengiyle
+    // her renkli mürekkep arasındaki doğruda, mürekkebe doğru en az projT ilerlemiş ve doğrudan az sapan pikseller
+    // o mürekkebe katılır. Koyu/açık (renksiz) mürekkeplere uygulanmaz: zemin gölgesi/parlaması onlara benzer.
+    if (options.proj !== false) {
+      const gs = [[], [], []], is = Array.from({ length: K }, () => [[], [], []]);
+      for (let p = 0; p < N; p += 2) { const l = clean[p]; if (!l) { for (let c = 0; c < 3; c++) gs[c].push(data[4 * p + c]); } else if (l < DARK && label[p] === l) for (let c = 0; c < 3; c++) is[l][c].push(data[4 * p + c]); }
+      if (gs[0].length) {
+        const G = [0, 1, 2].map(c => medianOf(gs[c], gs[0].length)), axes = [];
+        for (let l = 1; l < DARK; l++) {
+          if (is[l][0].length < 20) continue;
+          const I = [0, 1, 2].map(c => medianOf(is[l][c], is[l][0].length)), v = [I[0] - G[0], I[1] - G[1], I[2] - G[2]], L2 = v[0] * v[0] + v[1] * v[1] + v[2] * v[2];
+          // Renk tonu ekseni (parlaklıktan arındırılmış): renkli mürekkepte piksel tonca da mürekkebe kaymış olmalı;
+          // gri gölge koyulukta benzese de tonda kaymaz.
+          const m = (v[0] + v[1] + v[2]) / 3, cv = [v[0] - m, v[1] - m, v[2] - m], C2 = cv[0] * cv[0] + cv[1] * cv[1] + cv[2] * cv[2];
+          if (L2 >= LIMITS.projMinDist * LIMITS.projMinDist) axes.push({ l, v, L2, cv, C2 });
+        }
+        // Uygun pikseller yalnız mevcut mürekkepten başlayarak komşuluk boyunca katılır (kopuk çizgi birleşir;
+        // mürekkebe bağlı olmayan gölge/leke katılmaz).
+        const fit = new Uint8Array(N);
+        if (axes.length) for (let p = 0; p < N; p++) {
+          if (clean[p]) continue;
+          const d = [data[4 * p] - G[0], data[4 * p + 1] - G[1], data[4 * p + 2] - G[2]]; let best = 0, bt = 0, be = Infinity;
+          for (const a of axes) {
+            const t = (d[0] * a.v[0] + d[1] * a.v[1] + d[2] * a.v[2]) / a.L2; if (t < 0.15 || t > 1.6) continue;
+            const e0 = d[0] - t * a.v[0], e1 = d[1] - t * a.v[1], e2 = d[2] - t * a.v[2], e = (e0 * e0 + e1 * e1 + e2 * e2) / a.L2;
+            if (e < be) { be = e; best = a.l; bt = t; }
+          }
+          if (!best || bt < LIMITS.projT || be > LIMITS.projPerp * LIMITS.projPerp) continue;
+          const ax = axes.find(a => a.l === best);
+          if (ax.C2 >= LIMITS.projChroma * LIMITS.projChroma) {
+            const m = (d[0] + d[1] + d[2]) / 3, tc = ((d[0] - m) * ax.cv[0] + (d[1] - m) * ax.cv[1] + (d[2] - m) * ax.cv[2]) / ax.C2;
+            if (tc < LIMITS.projT) continue;
+          }
+          fit[p] = best;
+        }
+        let added = 0; const queue = [];
+        for (let p = 0; p < N; p++) if (clean[p] && clean[p] < DARK) queue.push(p);
+        for (let qi = 0; qi < queue.length; qi++) {
+          const p = queue[qi], l = clean[p], x = p % w, y = (p - x) / w;
+          for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+            const xx = x + dx, yy = y + dy; if (xx < 0 || yy < 0 || xx >= w || yy >= h) continue;
+            const q = yy * w + xx; if (clean[q] || fit[q] !== l) continue;
+            clean[q] = l; added++; queue.push(q);
+          }
+        }
+        if (added) { clean = modeFilter(clean, w, h, K, 1); quality.halftone = added; }
+      }
+    }
     if (options.smooth) {
       const sm = photoUpscale(data, w, h, clean, K, paint, groundRgb, options.targetLong || LIMITS.smoothLong);
       if (options.edges !== false) sm.data = cleanEdges(sm.data, sm.width, sm.height);
       return { ...base, ok: true, reason: base.reliable ? null : reasons[0], width: sm.width, height: sm.height, scale: sm.scale, data: sm.data, box: box.map(v => v * sm.scale) };
     }
+    if (quality.halftone) for (let p = 0; p < N; p++) { const l = clean[p]; if (!l) continue; const c = paint[l]; out[4 * p] = c[0]; out[4 * p + 1] = c[1]; out[4 * p + 2] = c[2]; out[4 * p + 3] = 255; }
     return { ...base, ok: true, reason: base.reliable ? null : reasons[0], data: out, box };
   }
 
