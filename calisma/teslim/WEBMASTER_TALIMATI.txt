@@ -153,7 +153,7 @@ düğmesine BASMAYIN: düğme kurulumu yapar ve siteyi aynı anda yayına alır,
         Alt bilgideki beyaz logo aynı kalır.
       - Menü (11 dil, ≈ 1,5–2 saat): Görünüm → Menüler (WPML'de her dil ayrı). "Ürünler" üst öğesi, altında 6 ürün
         sayfası, ayrı "Blog" öğesi, en sağda "Fiyat alın". Adlar ve adresler: MENU_LISTESI.txt.
-        "Ürünler" üst öğesinin bağlantısı "#" OLMASIN; listede yazan çapa adresi olsun (ör. /#urunler, /en/#product).
+        "Ürünler" üst öğesinin bağlantısı "#" OLMASIN; listede yazan çapa adresi olsun (ör. /#urunler, /en/#products).
         Türkçe menüde "Sertifikalar" → "Belgeler" (adres aynı: /#sertifikalar).
 
   2.6 GTM: 1.8'de hazırlanan değişiklikleri Önizleme ile deneyin (WhatsApp, form, telefon, atölye talebi

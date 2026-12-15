@@ -1,61 +1,61 @@
 
-:is(#urunler,#product,#urunler-devam) .hl-izgara.hl-kisa{grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
-:is(#urunler,#product,#urunler-devam) .hl-kisa .hl-kart,:is(#urunler,#product,#urunler-devam) .hl-kisa .hl-kart.hl-genis{grid-column:auto;flex-direction:column}
-:is(#urunler,#product,#urunler-devam) .hl-kisa .hl-gorsel,:is(#urunler,#product,#urunler-devam) .hl-kisa .hl-genis .hl-gorsel{height:150px;padding:10px;flex:none}
-:is(#urunler,#product,#urunler-devam) .hl-kisa .hl-gorsel img{width:auto;max-width:100%;max-height:100%;height:auto}
-:is(#urunler,#product,#urunler-devam) .hl-kisa #hl-isitici .hl-gorsel{height:150px;padding:10px}
-:is(#urunler,#product,#urunler-devam) .hl-kisa #hl-isitici .hl-gorsel img{width:auto;max-height:100%}
-:is(#urunler,#product,#urunler-devam) .hl-kisa .hl-rozet{transform:scale(.7);transform-origin:top left}
-:is(#urunler,#product,#urunler-devam) .hl-kisa .hl-govde{padding:14px 14px 16px;gap:6px}
-:is(#urunler,#product,#urunler-devam) .hl-kisa h3{font-size:20px;margin:0}
-:is(#urunler,#product,#urunler-devam) .hl-kisa p{font-size:15px;line-height:1.4;margin:0}
-:is(#urunler,#product,#urunler-devam) .hl-kisa .hl-etiket{font-size:12px}
-:is(#urunler,#product,#urunler-devam) .hl-kisa .hl-adet{display:block}
-:is(#urunler,#product,#urunler-devam) .hl-kisa .hl-adet svg{margin-inline-end:6px;vertical-align:-2px}
-:is(#urunler,#product,#urunler-devam) .hl-kisa .hl-adet small{display:block;font-size:12.5px}
-:is(#urunler,#product,#urunler-devam) .hl-kisa .hl-kart-buton{font-size:15px;padding:10px 14px;margin-top:auto}
-@media(max-width:1100px){:is(#urunler,#product,#urunler-devam) .hl-izgara.hl-kisa{grid-template-columns:repeat(3,minmax(0,1fr))}}
+:is(:is(#urunler,#products),#products,#urunler-devam) .hl-izgara.hl-kisa{grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+:is(:is(#urunler,#products),#products,#urunler-devam) .hl-kisa .hl-kart,:is(:is(#urunler,#products),#products,#urunler-devam) .hl-kisa .hl-kart.hl-genis{grid-column:auto;flex-direction:column}
+:is(:is(#urunler,#products),#products,#urunler-devam) .hl-kisa .hl-gorsel,:is(:is(#urunler,#products),#products,#urunler-devam) .hl-kisa .hl-genis .hl-gorsel{height:150px;padding:10px;flex:none}
+:is(:is(#urunler,#products),#products,#urunler-devam) .hl-kisa .hl-gorsel img{width:auto;max-width:100%;max-height:100%;height:auto}
+:is(:is(#urunler,#products),#products,#urunler-devam) .hl-kisa #hl-isitici .hl-gorsel{height:150px;padding:10px}
+:is(:is(#urunler,#products),#products,#urunler-devam) .hl-kisa #hl-isitici .hl-gorsel img{width:auto;max-height:100%}
+:is(:is(#urunler,#products),#products,#urunler-devam) .hl-kisa .hl-rozet{transform:scale(.7);transform-origin:top left}
+:is(:is(#urunler,#products),#products,#urunler-devam) .hl-kisa .hl-govde{padding:14px 14px 16px;gap:6px}
+:is(:is(#urunler,#products),#products,#urunler-devam) .hl-kisa h3{font-size:20px;margin:0}
+:is(:is(#urunler,#products),#products,#urunler-devam) .hl-kisa p{font-size:15px;line-height:1.4;margin:0}
+:is(:is(#urunler,#products),#products,#urunler-devam) .hl-kisa .hl-etiket{font-size:12px}
+:is(:is(#urunler,#products),#products,#urunler-devam) .hl-kisa .hl-adet{display:block}
+:is(:is(#urunler,#products),#products,#urunler-devam) .hl-kisa .hl-adet svg{margin-inline-end:6px;vertical-align:-2px}
+:is(:is(#urunler,#products),#products,#urunler-devam) .hl-kisa .hl-adet small{display:block;font-size:12.5px}
+:is(:is(#urunler,#products),#products,#urunler-devam) .hl-kisa .hl-kart-buton{font-size:15px;padding:10px 14px;margin-top:auto}
+@media(max-width:1100px){:is(:is(#urunler,#products),#products,#urunler-devam) .hl-izgara.hl-kisa{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:700px){
-:is(#urunler,#product,#urunler-devam) .hl-izgara.hl-kisa{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-:is(#urunler,#product,#urunler-devam) .hl-kisa .hl-kart.hl-genis{grid-column:1/-1}
-:is(#urunler,#product,#urunler-devam) .hl-kisa .hl-gorsel,:is(#urunler,#product,#urunler-devam) .hl-kisa .hl-genis .hl-gorsel,:is(#urunler,#product,#urunler-devam) .hl-kisa #hl-isitici .hl-gorsel{height:110px;padding:8px}
-:is(#urunler,#product,#urunler-devam) .hl-kisa .hl-genis .hl-gorsel{height:140px}
-:is(#urunler,#product,#urunler-devam) .hl-kisa .hl-govde{padding:10px 10px 12px}
-:is(#urunler,#product,#urunler-devam) .hl-kisa h3{font-size:17px}
-:is(#urunler,#product,#urunler-devam) .hl-kisa p{font-size:14px}
-:is(#urunler,#product,#urunler-devam) .hl-kisa .hl-kart:not(.hl-genis) .hl-govde>p:not(.hl-olcu):not(.hl-adet){display:none}
-:is(#urunler,#product,#urunler-devam) .hl-kisa .hl-etiket{display:none}
-:is(#urunler,#product,#urunler-devam) .hl-kisa .hl-kart-buton{font-size:14px;padding:9px 10px;align-self:stretch;text-align:center}
+:is(:is(#urunler,#products),#products,#urunler-devam) .hl-izgara.hl-kisa{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+:is(:is(#urunler,#products),#products,#urunler-devam) .hl-kisa .hl-kart.hl-genis{grid-column:1/-1}
+:is(:is(#urunler,#products),#products,#urunler-devam) .hl-kisa .hl-gorsel,:is(:is(#urunler,#products),#products,#urunler-devam) .hl-kisa .hl-genis .hl-gorsel,:is(:is(#urunler,#products),#products,#urunler-devam) .hl-kisa #hl-isitici .hl-gorsel{height:110px;padding:8px}
+:is(:is(#urunler,#products),#products,#urunler-devam) .hl-kisa .hl-genis .hl-gorsel{height:140px}
+:is(:is(#urunler,#products),#products,#urunler-devam) .hl-kisa .hl-govde{padding:10px 10px 12px}
+:is(:is(#urunler,#products),#products,#urunler-devam) .hl-kisa h3{font-size:17px}
+:is(:is(#urunler,#products),#products,#urunler-devam) .hl-kisa p{font-size:14px}
+:is(:is(#urunler,#products),#products,#urunler-devam) .hl-kisa .hl-kart:not(.hl-genis) .hl-govde>p:not(.hl-olcu):not(.hl-adet){display:none}
+:is(:is(#urunler,#products),#products,#urunler-devam) .hl-kisa .hl-etiket{display:none}
+:is(:is(#urunler,#products),#products,#urunler-devam) .hl-kisa .hl-kart-buton{font-size:14px;padding:9px 10px;align-self:stretch;text-align:center}
 }
-:is(#baski,#pantone) .hl-ist .hl-g{height:120px}
-:is(#baski,#pantone) .hl-hat::before{top:52px}
-:is(#baski,#pantone) .hl-ist p{font-size:15px}
+:is(:is(#baski,#printing),#pantone) .hl-ist .hl-g{height:120px}
+:is(:is(#baski,#printing),#pantone) .hl-hat::before{top:52px}
+:is(:is(#baski,#printing),#pantone) .hl-ist p{font-size:15px}
 @media(max-width:700px){
-:is(#baski,#pantone) .hl-hat{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-:is(#baski,#pantone) .hl-ist .hl-g{height:80px}
-:is(#baski,#pantone) .hl-ist h3{font-size:17px;margin:4px 0}
-:is(#baski,#pantone) .hl-ist p{font-size:13.5px;line-height:1.35}
+:is(:is(#baski,#printing),#pantone) .hl-hat{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+:is(:is(#baski,#printing),#pantone) .hl-ist .hl-g{height:80px}
+:is(:is(#baski,#printing),#pantone) .hl-ist h3{font-size:17px;margin:4px 0}
+:is(:is(#baski,#printing),#pantone) .hl-ist p{font-size:13.5px;line-height:1.35}
 }
-:is(#baski,#pantone) .hl-yr{padding:22px 24px 18px;margin-top:34px}
-:is(#baski,#pantone) .hl-yr .yr-bas{margin-bottom:14px}
-:is(#baski,#pantone) .hl-yr .yr-bas p{font-size:15px}
-:is(#baski,#pantone) .hl-yr .yr-iz{grid-template-columns:repeat(6,minmax(0,1fr)) 1.9fr;grid-template-rows:auto;gap:10px}
-:is(#baski,#pantone) .hl-yr .yr-r{height:56px}
-:is(#baski,#pantone) .hl-yr .yr-m small{display:none}
-:is(#baski,#pantone) .hl-yr .yr-m strong{font-size:14px}
-:is(#baski,#pantone) .hl-yr .yr-c.yr-on{grid-column:auto;grid-row:auto;flex-direction:row}
-:is(#baski,#pantone) .hl-yr .yr-on .yr-r{min-height:0;height:auto;padding:30px 8px 8px;flex:1 1 55%}
-:is(#baski,#pantone) .hl-yr .yr-on img{width:100%}
-:is(#baski,#pantone) .hl-yr .yr-on .yr-m{border-top:0;border-inline-start:5px solid #85CED1;flex:1 1 45%;display:flex;flex-direction:column;justify-content:center}
-:is(#baski,#pantone) .hl-yr .yr-on .yr-m strong{font-size:17px}
-:is(#baski,#pantone) .hl-yr .yr-not{font-size:12px;margin-top:10px}
+:is(:is(#baski,#printing),#pantone) .hl-yr{padding:22px 24px 18px;margin-top:34px}
+:is(:is(#baski,#printing),#pantone) .hl-yr .yr-bas{margin-bottom:14px}
+:is(:is(#baski,#printing),#pantone) .hl-yr .yr-bas p{font-size:15px}
+:is(:is(#baski,#printing),#pantone) .hl-yr .yr-iz{grid-template-columns:repeat(6,minmax(0,1fr)) 1.9fr;grid-template-rows:auto;gap:10px}
+:is(:is(#baski,#printing),#pantone) .hl-yr .yr-r{height:56px}
+:is(:is(#baski,#printing),#pantone) .hl-yr .yr-m small{display:none}
+:is(:is(#baski,#printing),#pantone) .hl-yr .yr-m strong{font-size:14px}
+:is(:is(#baski,#printing),#pantone) .hl-yr .yr-c.yr-on{grid-column:auto;grid-row:auto;flex-direction:row}
+:is(:is(#baski,#printing),#pantone) .hl-yr .yr-on .yr-r{min-height:0;height:auto;padding:30px 8px 8px;flex:1 1 55%}
+:is(:is(#baski,#printing),#pantone) .hl-yr .yr-on img{width:100%}
+:is(:is(#baski,#printing),#pantone) .hl-yr .yr-on .yr-m{border-top:0;border-inline-start:5px solid #85CED1;flex:1 1 45%;display:flex;flex-direction:column;justify-content:center}
+:is(:is(#baski,#printing),#pantone) .hl-yr .yr-on .yr-m strong{font-size:17px}
+:is(:is(#baski,#printing),#pantone) .hl-yr .yr-not{font-size:12px;margin-top:10px}
 @media(max-width:700px){
-:is(#baski,#pantone) .hl-yr{padding:16px 14px 12px}
-:is(#baski,#pantone) .hl-yr .yr-bas p{font-size:14px;line-height:1.45}
-:is(#baski,#pantone) .hl-yr .yr-iz{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-:is(#baski,#pantone) .hl-yr .yr-c.yr-on{grid-column:1/-1}
-:is(#baski,#pantone) .hl-yr .yr-r{height:40px}
-:is(#baski,#pantone) .hl-yr .yr-m{padding:6px 8px 8px}
-:is(#baski,#pantone) .hl-yr .yr-m strong{font-size:13px}
-:is(#baski,#pantone) .hl-yr .yr-on .yr-r{padding:28px 8px 8px}
+:is(:is(#baski,#printing),#pantone) .hl-yr{padding:16px 14px 12px}
+:is(:is(#baski,#printing),#pantone) .hl-yr .yr-bas p{font-size:14px;line-height:1.45}
+:is(:is(#baski,#printing),#pantone) .hl-yr .yr-iz{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+:is(:is(#baski,#printing),#pantone) .hl-yr .yr-c.yr-on{grid-column:1/-1}
+:is(:is(#baski,#printing),#pantone) .hl-yr .yr-r{height:40px}
+:is(:is(#baski,#printing),#pantone) .hl-yr .yr-m{padding:6px 8px 8px}
+:is(:is(#baski,#printing),#pantone) .hl-yr .yr-m strong{font-size:13px}
+:is(:is(#baski,#printing),#pantone) .hl-yr .yr-on .yr-r{padding:28px 8px 8px}
 }

@@ -178,6 +178,12 @@ def kabuk(L):
         b = re.sub(r'(<a href="([^"]*)bg/"[^>]*lang="bg">Български</a>)', lambda m: m.group(1) + '<a href="' + m.group(2) + 'it/"' + (' aria-current="page"' if L == 'it' else '') + ' lang="it">Italiano</a>', b[:h]) + b[h:]
     b = re.sub(r'<style id="hl-d7-mobil">[\s\S]*?</style>\n?', '', b)  # yalnız ana sayfa gövdesinde olmalı
     b = urun_menusu(b, L)
+    if L != 'tr':  # 15.12.2026: yabancı dillerde bölüm kimlikleri İngilizce (bolum_adresleri.py)
+        h = b.find('</header>')
+        for a, y in (('referanslar', 'references'), ('urunler', 'products'), ('product', 'products'), ('sertifikalar', 'certificates'),
+                     ('iletisim', 'contact'), ('sss', 'faq'), ('ucretsiz-numune', 'free-sample'), ('baskisiz', 'unprinted')):
+            b = b[:h].replace('#' + a + '"', '#' + y + '"') + b[h:]
+            h = b.find('</header>')
     d = b.find('<!doctype')
     h = b.find('</header>')
     e = b.find('</style>', h) + len('</style>')

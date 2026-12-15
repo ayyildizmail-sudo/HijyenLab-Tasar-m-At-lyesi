@@ -21,7 +21,7 @@
 :is(.hl-urunler,.hl-ek-u) .hl-olcu{font-size:17px;color:var(--hl-koyu)}
 :is(.hl-urunler,.hl-ek-u) .hl-olcu b{font-weight:700}
 :is(.hl-urunler,.hl-ek-u) .hl-olcu small{font-size:14px;color:var(--hl-gri)}
-:is(.hl-urunler,.hl-ek-u) :is(#urunler,#urunler-devam),.hl-urunler{scroll-margin-top:90px}
+:is(.hl-urunler,.hl-ek-u) :is(:is(#urunler,#products),#urunler-devam),.hl-urunler{scroll-margin-top:90px}
 :is(.hl-urunler,.hl-ek-u) .hl-adet{display:flex;align-items:center;gap:7px;font-size:15.5px;font-weight:700;color:var(--hl-koyu)}
 :is(.hl-urunler,.hl-ek-u) .hl-adet svg{width:18px;height:18px;flex:none;color:var(--hl-lacivert)}
 :is(.hl-urunler,.hl-ek-u) .hl-rozet{position:absolute;top:14px;right:14px;z-index:2;width:104px;height:104px;background:#bf4d18;color:#fff;clip-path:polygon(50.0% 0.0%,54.9% 6.3%,61.1% 1.3%,64.5% 8.5%,71.7% 5.0%,73.4% 12.7%,81.2% 10.9%,81.1% 18.9%,89.1% 18.8%,87.3% 26.6%,95.0% 28.3%,91.5% 35.5%,98.7% 38.9%,93.7% 45.1%,100.0% 50.0%,93.7% 54.9%,98.7% 61.1%,91.5% 64.5%,95.0% 71.7%,87.3% 73.4%,89.1% 81.2%,81.1% 81.1%,81.2% 89.1%,73.4% 87.3%,71.7% 95.0%,64.5% 91.5%,61.1% 98.7%,54.9% 93.7%,50.0% 100.0%,45.1% 93.7%,38.9% 98.7%,35.5% 91.5%,28.3% 95.0%,26.6% 87.3%,18.8% 89.1%,18.9% 81.1%,10.9% 81.2%,12.7% 73.4%,5.0% 71.7%,8.5% 64.5%,1.3% 61.1%,6.3% 54.9%,0.0% 50.0%,6.3% 45.1%,1.3% 38.9%,8.5% 35.5%,5.0% 28.3%,12.7% 26.6%,10.9% 18.8%,18.9% 18.9%,18.8% 10.9%,26.6% 12.7%,28.3% 5.0%,35.5% 8.5%,38.9% 1.3%,45.1% 6.3%);display:grid;place-items:center;text-align:center;transform:rotate(-10deg);filter:drop-shadow(0 4px 8px rgba(0,0,0,.18))}
