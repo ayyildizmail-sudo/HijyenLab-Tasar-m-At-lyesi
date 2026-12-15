@@ -172,6 +172,7 @@ def yazi_tipi_basi(b, L):
     bk = open(T + '/hijyenlab-baslik-kodu.html', encoding='utf-8').read()
     on = re.findall(r'<link rel="preload" as="font"[^>]*>', bk)
     st = re.findall(r'<style id="hl-(?:blinker|commissioner)">[\s\S]*?</style>', bk)
+    st += re.findall(r'<script id="hl-reklam-kodu">[\s\S]*?</script>', bk)  # 24. madde: reklam kodu
     on += ['<link rel="preload" as="font" type="font/woff2" href="/wp-content/uploads/hijyenlab-site/' + y + '.woff2" crossorigin>' for y in ON_YUKLE.get(L, [])]
     yeni = ''.join(on) + '\n' + '\n'.join(st)
     yeni = yeni.replace('/wp-content/uploads/hijyenlab-site/', P + 'site-gorsel/')
@@ -179,6 +180,7 @@ def yazi_tipi_basi(b, L):
     assert i > 0, L
     b = re.sub(r'<link rel="preload" as="font"[^>]*>\n?', '', b)
     b = re.sub(r'<style id="hl-(?:blinker|commissioner)">[\s\S]*?</style>\n?', '', b)
+    b = re.sub(r'<script id="hl-reklam-kodu">[\s\S]*?</script>\n?', '', b)
     return b[:i] + yeni + '\n' + b[i:]
 
 
