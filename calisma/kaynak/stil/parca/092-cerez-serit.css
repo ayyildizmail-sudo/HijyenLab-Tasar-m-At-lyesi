@@ -1,0 +1,28 @@
+/* Çerez barı: sayfanın altında ince, tam genişlik şerit (bilgisayarda tek satır, telefonda iki satır) */
+html body .hl-cerez.hl-cerez{left:0!important;right:0!important;bottom:0!important;justify-content:stretch}
+html body .hl-cerez .hl-cerez-ic.hl-cerez-ic{max-width:none;width:100%;display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;border-radius:0!important;border:0;border-top:1px solid #dfe7f5;box-shadow:0 -8px 24px rgba(11,34,134,.12);padding:10px max(16px,calc((100% - 1200px)/2))!important}
+html body .hl-cerez .hl-cerez-d.hl-cerez-d{display:contents}
+html body .hl-cerez .hl-cerez-b.hl-cerez-b{order:1;position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+html body .hl-cerez .hl-cerez-m.hl-cerez-m{order:2;flex:1 1 300px;min-width:0;margin:0!important;font-size:14px!important;line-height:1.4!important;color:#3a4a66}
+html body .hl-cerez .hl-cerez-m.hl-cerez-m a{font-size:14px;padding-block:6px;white-space:nowrap}
+html body .hl-cerez .hl-cerez-ayar.hl-cerez-ayar{order:4;flex:1 1 100%;margin:4px 0!important}
+html body .hl-cerez .hl-cerez-d.hl-cerez-d button{flex:none!important;min-height:40px;padding:0 18px!important;font-size:14px!important}
+html body .hl-cerez .hl-cerez-d.hl-cerez-d .hl-c-ayar{order:3;border:0;background:none;padding:0 4px!important;text-decoration:underline;text-underline-offset:3px;color:#1638c4}
+html body .hl-cerez .hl-c-red{order:5}
+html body .hl-cerez .hl-c-kaydet{order:6}
+html body .hl-cerez .hl-c-kabul{order:7}
+html body .hl-cerez-ic:has(.hl-cerez-ayar:not([hidden])) .hl-c-red{margin-inline-start:auto}
+body.hl-cerez-acik{padding-bottom:var(--hl-cerez-h,64px)!important}
+html:has(body.hl-cerez-acik){scroll-padding-bottom:var(--hl-cerez-h,64px)!important}
+@media (max-width:600px){
+ html body .hl-cerez .hl-cerez-ic.hl-cerez-ic{padding:6px 12px 8px!important;gap:0 10px;justify-content:flex-start}
+ html body .hl-cerez .hl-cerez-ic.hl-cerez-ic::after{content:"";order:4;flex:1 1 100%;height:0}
+ html body .hl-cerez .hl-cerez-b.hl-cerez-b{position:static!important;width:auto;height:auto;overflow:visible;clip:auto;font-size:13.5px!important;line-height:24px!important;font-weight:700;color:#0b2286}
+ html body .hl-cerez .hl-cerez-m.hl-cerez-m{flex:0 1 auto;font-size:0!important;line-height:24px!important;display:flex;align-items:center}
+ html body .hl-cerez .hl-cerez-m.hl-cerez-m a{font-size:13.5px;padding-block:0;line-height:24px;display:inline-block}
+ html body .hl-cerez .hl-cerez-d.hl-cerez-d .hl-c-ayar{min-height:24px;font-size:13.5px!important;line-height:24px}
+ html body .hl-cerez .hl-cerez-d.hl-cerez-d .hl-c-red,html body .hl-cerez .hl-cerez-d.hl-cerez-d .hl-c-kaydet,html body .hl-cerez .hl-cerez-d.hl-cerez-d .hl-c-kabul{flex:1 1 0!important;min-width:0;padding:0 6px!important;min-height:40px;margin-top:4px}
+ html body .hl-cerez-ic:has(.hl-cerez-ayar:not([hidden])) .hl-c-red{margin-inline-start:0}
+ html body .hl-cerez .hl-cerez-ic:has(.hl-cerez-ayar:not([hidden])) .hl-cerez-m.hl-cerez-m{display:block;flex-basis:100%;font-size:13.5px!important;line-height:1.4!important}
+ html body .hl-cerez-ic:has(.hl-cerez-ayar:not([hidden])) .hl-cerez-ayar{font-size:14px;margin:6px 0 2px!important}
+}

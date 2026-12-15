@@ -1,0 +1,12 @@
+/* 15.12.2026 · Final değerlendirme madde 14: erişilebilirlik ve küçük CSS işleri (bütün sayfalar) */
+/* Klavye odağı: tek, belirgin çift halka; fareyle tıklamada halka yok */
+html body :focus-visible{outline:3px solid #1736c4!important;outline-offset:2px!important;box-shadow:0 0 0 2px #fff!important}
+html body :focus:not(:focus-visible),html body [tabindex="-1"]:focus{outline:none!important;box-shadow:none}
+/* Çevre şeridindeki "Ambalaj / Havlu" etiketi beyaz (kontrast) */
+html body .hl-cevre-oge small{color:#fff!important}
+/* Belge rozetlerinin altındaki yazılar 14 px, tam beyaz */
+html body .hl-sr .hl-belgeler li>span:last-child,html body .hl-sr .hl-belgeler li em{font-size:14px!important;color:#fff!important}
+/* Çerez düğmeleri dar ekranda sığmazsa alt satıra geçer */
+html body .hl-cerez-d{flex-wrap:wrap!important}
+html body .hl-cerez-d button{flex:1 1 auto}
+@media (max-width:600px){ html body footer.hl-alt nav.hl-alt-k.hl-alt-k{display:grid!important;grid-template-columns:1fr 1fr!important;gap:0 16px!important;overflow:visible!important;white-space:normal;max-width:none} html body footer.hl-alt nav.hl-alt-k.hl-alt-k>a{white-space:normal!important;width:auto!important;min-width:0} }
