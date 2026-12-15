@@ -28,7 +28,7 @@ def bol(adres):
 
 
 def ilk_gorsel(dosya):
-    m = re.search(r'<img [^>]*src="/wp-content/uploads/(hijyenlab-blog/[^"]+)"', open(dosya, encoding='utf-8').read())
+    m = re.search(r'<img [^>]*src="/wp-content/uploads/(hijyenlab-blog/[^"?]+)(?:\?[^"]*)?"', open(dosya, encoding='utf-8').read())
     return m.group(1) if m else 'hijyenlab-paylasim-1200x630.jpg'
 
 
@@ -125,7 +125,7 @@ def gorsel_bilgi(sayfalar):
     for s in sayfalar:
         h = open(f"{T}/{s['dosya']}", encoding='utf-8').read()
         for img in re.findall(r'<img\b[^>]*>', h):
-            m = re.search(r'(?<![a-z-])(?:data-)?src="/wp-content/uploads/(hijyenlab-(?:site|yeni-sayfalar|blog))/([^"/]+)"', img)
+            m = re.search(r'(?<![a-z-])(?:data-)?src="/wp-content/uploads/(hijyenlab-(?:site|yeni-sayfalar|blog))/([^"/?]+)(?:\?[^"]*)?"', img)
             a = re.search(r'alt="([^"]*)"', img)
             if m and a and a.group(1).strip():
                 altlar.setdefault((m.group(1), m.group(2)), {}).setdefault(s['dil'], html.unescape(a.group(1)).strip())

@@ -2,14 +2,14 @@
 html body section.hl-ref,html body section.hl-at,html body section.hl-nm,html body section.hl-sss{background:#f4f8ff;background-image:none}
 html body section.hl-urunler,html body section.hl-bk{background:#fff;background-image:none}
 html body section.hl-ref .hl-l{mix-blend-mode:multiply}
-html body .hl-urunler .hl-sd-bz{display:flex;gap:18px;align-items:center;margin:28px auto 0;max-width:900px;background:#f4f8ff;border:1px solid #dbe5f5;border-radius:16px;padding:16px 20px;font-family:Blinker,Helvetica,Arial,sans-serif}
+html body .hl-urunler .hl-sd-bz{display:flex;gap:18px;align-items:center;margin:28px auto 0;max-width:900px;background:#f4f8ff;border:1px solid #dbe5f5;border-radius:16px;padding:16px 20px;font-family:Blinker,HLYedek,Helvetica,Arial,sans-serif}
 html body .hl-urunler .hl-sd-bz img{width:150px;height:auto;flex:none;mix-blend-mode:multiply}
 html body .hl-urunler .hl-sd-bz p{margin:0 0 6px;font-size:16px;line-height:1.45;color:#383838}
 html body .hl-urunler .hl-sd-bz .hl-sd-bz-k{font-size:14px;color:#5f6b76}
 html body .hl-urunler .hl-sd-bz a{color:#1638c4;font-weight:700;text-decoration:none;display:inline-block;padding:8px 0}
 html body .hl-urunler .hl-sd-fiyat{text-align:center;margin:28px 0 0}
-html body .hl-urunler .hl-fiyat-b{display:inline-block;background:#a8420c;color:#fff;font:700 18px Blinker,Helvetica,Arial,sans-serif;padding:15px 34px;border-radius:999px;text-decoration:none}
-html body .hl-urunler .hl-sd-daha{text-align:center;margin:22px auto 0;max-width:900px;font:16px/1.9 Blinker,Helvetica,Arial,sans-serif;color:#5f6b76}
+html body .hl-urunler .hl-fiyat-b{display:inline-block;background:#a8420c;color:#fff;font:700 18px Blinker,HLYedek,Helvetica,Arial,sans-serif;padding:15px 34px;border-radius:999px;text-decoration:none}
+html body .hl-urunler .hl-sd-daha{text-align:center;margin:22px auto 0;max-width:900px;font:16px/1.9 Blinker,HLYedek,Helvetica,Arial,sans-serif;color:#5f6b76}
 html body .hl-urunler .hl-sd-daha a{color:#1638c4;text-decoration:none;font-weight:600;padding:10px 2px}
 html body .hl-sr .hl-belgeler{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 18px;margin-top:18px}
 html body .hl-sr .hl-belgeler>li{flex:0 0 auto;width:auto;max-width:150px;padding:0;background:none;border:0;box-shadow:none;font-size:13px;text-align:center;flex-direction:column;align-items:center;gap:6px}

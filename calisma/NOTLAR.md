@@ -473,3 +473,14 @@ Kullanıcı onayladı; çevirilerde bu farklar bilerek korunur:
 - Zip dosyaları artık depoya konmuyor (.gitignore); `paketle.py`/`eklenti_paketle.py` yerelde üretir.
 - 15.12.2026 · 2. adım ölü kod: `araclar/stil_temizle.py` (bir kerelik) hiçbir sayfada geçmeyen sınıf/kimliğe bağlı 1.419 seçiciyi attı (stil kaynağı 551 KB → 428 KB). Korunanlar: tema adları, önizleme üst menüsü (u-*), :is()/:not() içindekiler. 8 dildeki işlevsiz eski numune betiği (sayfada seçim kutusu yok) silindi. 642 ekran önce/sonra aynı.
 - 15.12.2026 · 3. adım bölüm adresleri (`araclar/bolum_adresleri.py`, bir kerelik; sözlük `kaynak/bolum_adresleri.json`): KULLANICI: "her dilin kendi kelimesi", Kiril/Yunan/Arap dillerinde Latin harfli okunuş. TR aynı. Ör. ürünler: en #products, de #produkte, fr #produits, es #productos, it #prodotti, ro #produse, ru #produktsiya, bg #produkti, el #proionta, ar #muntajat; #pantone her dilde aynı. Eski adresler (TR adları, #product/#references/#certificates/#contact, ara İngilizce adlar) yabancı dil sayfalarının sonundaki küçük betikle yeni bölüme gider. Stil parçalarında `:is(#eski,#dil1,…)`. MENU_LISTESI/talimat güncellendi; önizleme üst menüsü onizleme_uret.py çevirir. #gizlilik, #cerez-ayarlari, #impressum pencere bağlantıları değişmedi. Betik toplama: KULLANICI "Yapma" (kazanç 2-3 KB/sayfa, risk yüksek). Gizli etiketler silindi (Pantone kodları, ISO altındaki 9001:2015, WhatsApp kartındaki "En hızlı yol").
+
+## 15.12.2026 · 23. madde (sayfa kayması) ve çerez şeridi
+- Çerez barı: altta ince şerit (092-cerez-serit.css); kısa metin 11 dilde; telefonda üst satır tek satır (uzun bağlantı "…").
+- Yazı tipi: başlık kodunda 400-latin ön yükleme + HLYedek (Arial/Liberation/Roboto, Blinker ölçüsüne ayarlı; Latin ve Kiril/Yunan ayrı).
+  Bütün yazı tipi dizilerinde Blinker'dan sonra HLYedek. Eklenti dile göre ek ön yükleme yazar (tr/ro latin-ext, ru/bg Kiril, el Yunan, ar Arapça);
+  onizleme_uret.py aynı satırları başlık kodundan alır (yazi_tipi_basi).
+- Yol satırı (.yol) tek satır (093-kayma.css).
+- yap.py görsel adreslerine ?v=<içerik özeti> ekler; eklenti_paketle ve eklentideki görsel haritası etiketi yok sayar.
+- Görsellerin küçük sürümleri yapılmadı: ölçümde kazanç sayfa başına 10–20 KB.
+- Atölye: hl_atolye_hazir gelince iframe.focus({preventScroll:true}) (ana sayfalar).
+- Kayma ölçümü (cls.js, 17 sayfa, 390/1280): en kötü 0,324 → 0,021; çoğu 0,000–0,005.

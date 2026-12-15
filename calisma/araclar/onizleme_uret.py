@@ -163,6 +163,25 @@ def urun_menusu(b, L):
     return bas + MENU_CSS + son
 
 
+# 15.12.2026: yazı tipi satırları (ön yükleme + @font-face + HLYedek) gerçek başlık kodundan alınır; dile göre ek ön yükleme eklentideki gibi
+ON_YUKLE = {'tr': ['blinker-400-latin-ext', 'blinker-700-latin-ext'], 'ro': ['blinker-400-latin-ext', 'blinker-700-latin-ext'],
+            'ru': ['commissioner-cyrillic'], 'bg': ['commissioner-cyrillic'], 'el': ['commissioner-greek'], 'ar': ['noto-sans-arabic-400']}
+
+
+def yazi_tipi_basi(b, L):
+    bk = open(T + '/hijyenlab-baslik-kodu.html', encoding='utf-8').read()
+    on = re.findall(r'<link rel="preload" as="font"[^>]*>', bk)
+    st = re.findall(r'<style id="hl-(?:blinker|commissioner)">[\s\S]*?</style>', bk)
+    on += ['<link rel="preload" as="font" type="font/woff2" href="/wp-content/uploads/hijyenlab-site/' + y + '.woff2" crossorigin>' for y in ON_YUKLE.get(L, [])]
+    yeni = ''.join(on) + '\n' + '\n'.join(st)
+    yeni = yeni.replace('/wp-content/uploads/hijyenlab-site/', P + 'site-gorsel/')
+    i = b.find('<link rel="preload" as="font"')
+    assert i > 0, L
+    b = re.sub(r'<link rel="preload" as="font"[^>]*>\n?', '', b)
+    b = re.sub(r'<style id="hl-(?:blinker|commissioner)">[\s\S]*?</style>\n?', '', b)
+    return b[:i] + yeni + '\n' + b[i:]
+
+
 def kabuk(L):
     """Mevcut önizleme ana sayfasından doctype…üst menü stili; göreli adresler mutlak yapılır."""
     yol = W + '/' + ana_yol(L) + 'index.html'
@@ -185,6 +204,7 @@ def kabuk(L):
         h = b.find('</header>')
         bas = re.sub(r'href="#([a-z-]+)"', lambda m: 'href="#' + ka[eski[m.group(1)]] + '"' if m.group(1) in eski else m.group(0), b[:h])
         b = bas + b[h:]
+    b = yazi_tipi_basi(b, L)
     d = b.find('<!doctype')
     h = b.find('</header>')
     e = b.find('</style>', h) + len('</style>')

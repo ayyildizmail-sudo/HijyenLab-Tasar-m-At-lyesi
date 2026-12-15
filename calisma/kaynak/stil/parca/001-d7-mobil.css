@@ -42,7 +42,7 @@ html body section.hl-sr.hl-sr .hl-belgeler>li{flex:0 0 76px!important}
 html body section.hl-sr.hl-sr .hl-cevre-oge img{display:none!important}
 html body section.hl-sr.hl-sr .hl-cevre-oge{min-height:0!important}
 /* İletişim: tekrar eden satırlar ve form kapalı kutu */
-html body details.hl-mt-form>summary{display:block;cursor:pointer;font:600 17px/1.3 Blinker,Helvetica,Arial,sans-serif;color:#1638c4;padding:14px 16px;border:1.5px solid #1638c4;border-radius:12px;list-style:none;text-align:center;background:#fff}
+html body details.hl-mt-form>summary{display:block;cursor:pointer;font:600 17px/1.3 Blinker,HLYedek,Helvetica,Arial,sans-serif;color:#1638c4;padding:14px 16px;border:1.5px solid #1638c4;border-radius:12px;list-style:none;text-align:center;background:#fff}
 html body details.hl-mt-form>summary::-webkit-details-marker{display:none}
 html body details.hl-mt-form[open]>summary{margin-bottom:12px}
 /* SSS: sorular daha sıkı */

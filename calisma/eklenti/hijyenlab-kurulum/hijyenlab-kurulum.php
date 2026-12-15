@@ -39,6 +39,11 @@ add_action('wp_head', function () {
     if (!hlk_ayar('baslik_kodu')) return;
     $f = HLK_VERI . 'hijyenlab-baslik-kodu.html';
     if (is_readable($f)) echo "\n" . file_get_contents($f) . "\n";
+    // 15.12.2026: sayfanın dilinde gereken yazı tipi dosyaları önceden yüklenir (yazı geç gelip satırlar kaymaz)
+    $on = array('tr' => array('blinker-400-latin-ext', 'blinker-700-latin-ext'), 'ro' => array('blinker-400-latin-ext', 'blinker-700-latin-ext'),
+        'ru' => array('commissioner-cyrillic'), 'bg' => array('commissioner-cyrillic'), 'el' => array('commissioner-greek'), 'ar' => array('noto-sans-arabic-400'));
+    $d = hlk_dil();
+    if (isset($on[$d])) foreach ($on[$d] as $y) echo '<link rel="preload" as="font" type="font/woff2" href="/wp-content/uploads/hijyenlab-site/' . $y . '.woff2" crossorigin>' . "\n";
 }, 1);
 
 // 09.12.2026: Yoast SEO etkin değilse sayfa başlığı, açıklama ve paylaşım kartı eklentiden yazılır (elle giriş gerekmez)
@@ -147,7 +152,7 @@ add_filter('wpseo_sitemap_urlimages', function ($images, $post_id) {
     $var = array();
     foreach ((array) $images as $i) if (!empty($i['src'])) $var[$i['src']] = true;
     foreach ($m[0] as $img) {
-        if (!preg_match('#src="(/wp-content/uploads/hijyenlab-(?:site|yeni-sayfalar|blog)/[^"]+\.(?:webp|jpe?g|png))"#i', $img, $s)) continue;
+        if (!preg_match('#src="(/wp-content/uploads/hijyenlab-(?:site|yeni-sayfalar|blog)/[^"?]+\.(?:webp|jpe?g|png))(?:\?[^"]*)?"#i', $img, $s)) continue;
         $u = home_url($s[1]);
         if (isset($var[$u])) continue;
         $var[$u] = true;

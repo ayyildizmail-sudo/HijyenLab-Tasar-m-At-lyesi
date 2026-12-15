@@ -1,0 +1,2 @@
+/* 23. madde: blog ve ürün sayfalarındaki yol satırı (Ana sayfa › Blog › …) tek satır; yazı tipi gelince yükseklik değişmez */
+html body .hl-blog .yol,html body .hl-yeni .yol{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
