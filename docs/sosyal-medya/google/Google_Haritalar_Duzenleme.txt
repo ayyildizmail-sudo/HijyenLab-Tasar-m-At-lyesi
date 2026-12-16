@@ -1,0 +1,66 @@
+GOOGLE HARİTALAR DÜZENLEME LİSTESİ (HijyenLab)
+Google'da "hijyenlab" ara > "Google'da işletmeniz" paneli açılır.
+
+1) İŞLETME ADI
+Profili düzenle > Hakkında > İşletme adı (kalem)
+Sil, sadece şunu yaz:
+HijyenLab
+> Kaydet
+(Not: Ad değişikliği Google incelemesine gidebilir, birkaç gün sürebilir.)
+
+2) KATEGORİ
+Profili düzenle > Hakkında > İşletme kategorisi (kalem)
+Ana kategori kutusuna "hijyen" yaz, çıkan listeden en uygun olanı seç
+(yoksa "ambalaj" yazıp "Ambalaj tedarikçisi" seç).
+"Ek kategori ekle"ye "Üretici" ekle.
+> Kaydet
+
+3) AÇIKLAMA
+Profili düzenle > Hakkında > Açıklama (kalem)
+Eski metni tamamen sil, şunu yapıştır:
+
+HijyenLab, restoran, kafe ve oteller için logolu ıslak havlu ve ıslak mendil üretir. 25×30 cm rulo, 20×25 cm katlı ıslak havlu, 7×12 cm ıslak mendil, oshibori ve sıcak havlu ısıtıcısı. Logonuzu gönderin, en geç 2 saatte ücretsiz tasarım hazırlayalım. Ücretsiz numune en geç ertesi gün kargoda, kargo bizden. 4 koku seçeneği; 20.000 adet ve üzeri siparişlerde size özel koku. Türkiye'nin her yerine gönderiyoruz. WhatsApp: 0542 569 98 69
+
+> Kaydet
+
+4) ÇALIŞMA SAATLERİ
+Profili düzenle > Çalışma Saatleri (kalem)
+"24 saat açık"ları kaldır, gerçek saatlerinizi gir
+(örnek: Pzt–Cum 09:00–18:00, Cmt 09:00–14:00, Pazar kapalı).
+> Kaydet
+
+5) WEB SİTESİ
+Profili düzenle > İletişim > Web sitesi (kalem)
+http://hijyenlab.com/ yerine şunu yaz:
+https://hijyenlab.com/
+> Kaydet
+(Önce telefonda https://hijyenlab.com açılıyor mu kontrol et; açılmazsa eskisi kalsın.)
+
+6) YORUMLARA YANIT
+"Yorumları oku" > her yorumun altındaki "Yanıtla".
+
+Ayşe Aslan'a:
+Güzel sözleriniz için çok teşekkür ederiz Ayşe Hanım! Hüseyin Balcıoğlu'nda ürünümüzü beğenmenize çok sevindik. Haklısınız, ıslak havlu diyoruz 😊
+
+Lariva Chef'e:
+Lariva Chef ekibine teşekkürler! Masalarınızda kendi logonuzu görmek bizim için gurur verici. Sizinle çalışmak çok keyifli.
+
+Diğer yorumlar için (adı değiştir):
+[İsim], güzel yorumunuz için çok teşekkür ederiz! Sizinle çalışmak bizim için çok keyifli. Her zaman buradayız.
+
+7) ESKİ FOTOĞRAFI SİL
+"Fotoğraflar" > "Bize ulaşın!" yazan (twitter.com olan) görsel > çöp kutusu.
+"30x25" yazan pop-art (çizgi roman tarzı) görsel > çöp kutusu.
+Dumanlı rulo havlu fotoğrafı ve "Ücretsiz numune" görseli KALSIN.
+
+8) İLK DUYURU
+"Duyurular" (veya "Yayın ekle") > Güncelleme ekle
+Görsel: bugünkü Instagram gönderisi (Logonuzu gönderin)
+Metin:
+Logonuzu WhatsApp'tan gönderin, ıslak havlu ambalajınızı ücretsiz tasarlayıp size iletelim. Tasarım tamamen ücretsiz.
+Düğme: "Şimdi ara" ya da "Daha fazla bilgi" > https://wa.me/905425699869
+> Yayınla
+
+SONRAKİ ADIM (görseller hazırlanınca):
+9) Logo ve kapak fotoğrafı değişecek (kobalt logo + yeni kapak)
+10) Ürünler bölümüne 5 ürün eklenecek
