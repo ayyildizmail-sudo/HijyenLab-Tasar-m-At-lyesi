@@ -34,3 +34,36 @@ test('gömülüyken (iframe) <html> hl-embedded alır ve şirket başlığı CSS
   assert.equal(own.has('hl-embedded'), false);
   assert.match(fs.readFileSync('frontend/first-viewport.css', 'utf8'), /html\.hl-embedded \.companyHeader\{display:none!important\}/);
 });
+// Madde 8: telefonda tam ekran açılışta ?geri= müşteriyi geldiği HijyenLab sayfasına götürür; başka adresler yok sayılır.
+test('?geri= yalnız HijyenLab adreslerini kabul eder', () => {
+  const q = u => '?lang=tr&geri=' + encodeURIComponent(u);
+  assert.equal(sr.backTarget(q('https://www.hijyenlab.com/urunler/rulo-islak-havlu/')), 'https://www.hijyenlab.com/urunler/rulo-islak-havlu/');
+  assert.equal(sr.backTarget(q('https://hijyenlab.com/de/?x=1#a')), 'https://hijyenlab.com/de/?x=1#a');
+  assert.equal(sr.backTarget(q('https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/ana-sayfa/en/')), 'https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/ana-sayfa/en/');
+  for (const bad of ['http://www.hijyenlab.com/', 'https://evil.com/', 'https://www.hijyenlab.com.evil.com/', 'https://evilhijyenlab.com/',
+    'https://user:pw@www.hijyenlab.com/', 'https://www.hijyenlab.com:8443/', 'javascript:alert(1)', '//www.hijyenlab.com/', '/yol',
+    'https://ayyildizmail-sudo.github.io/baska-depo/', 'https://www.hijyenlab.com/' + 'a'.repeat(600)])
+    assert.equal(sr.backTarget(q(bad)), null, bad);
+  for (const s of ['', '?lang=tr', '?geri=', undefined, null]) assert.equal(sr.backTarget(s), null, String(s));
+});
+test('geçerli ?geri= varken şerit "← Geri dön" olur ve o sayfaya gider; gömülüyken şerit yok', () => {
+  function runWith(search, framed) {
+    const added = [];
+    const el = tag => ({ tagName: tag, children: [], appendChild(c) { this.children.push(c); } });
+    const doc = { readyState: 'complete', querySelector: () => null, createElement: el, documentElement: { classList: { add() {} } }, head: el('head'), body: { firstChild: null, insertBefore(n) { added.push(n); } } };
+    const win = { document: doc, HLI18n: { lang: 'de' }, location: { search }, URLSearchParams }; win.top = framed ? {} : win;
+    vm.runInNewContext(fs.readFileSync('frontend/site-return.js', 'utf8'), { window: win, URL });
+    return added;
+  }
+  const a = runWith('?geri=' + encodeURIComponent('https://www.hijyenlab.com/de/produkte/'), false)[0].children[0];
+  assert.equal(a.href, 'https://www.hijyenlab.com/de/produkte/'); assert.equal(a.textContent, '← Geri dön');
+  const b = runWith('?geri=' + encodeURIComponent('https://evil.com/'), false)[0].children[0];
+  assert.equal(b.href, 'https://www.hijyenlab.com/de/'); assert.equal(b.textContent, '← HijyenLab’a dön');
+  assert.equal(runWith('?geri=' + encodeURIComponent('https://www.hijyenlab.com/'), true).length, 0);
+});
+test('"← Geri dön" 10 dilde çevrili', () => {
+  for (const l of ['en', 'de', 'fr', 'es', 'ru', 'ro', 'ar', 'el', 'bg', 'it']) {
+    const j = JSON.parse(fs.readFileSync('i18n-src/' + l + '.json', 'utf8'));
+    assert.ok(j['← Geri dön'] && j['← Geri dön'] !== '← Geri dön', l);
+  }
+});
