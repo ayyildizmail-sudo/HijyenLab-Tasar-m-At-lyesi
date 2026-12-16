@@ -1,0 +1,41 @@
+<title>Atölye fotoğraf sahneleri</title>
+<meta name="claude:search" content="Islak havlu paketleri için beş gerçek fotoğraf sahnesi: havuz başı masa, mavi tabaklı restoran masası, akşam yemeği masası, oda servisi tepsisi ve havuz kenarında havlu. Her sahne, sitedeki tasarım atölyesi kutusunda nasıl duracağıyla birlikte gösterilir.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--mavi:#1638c4;--cta:#a8420c;--ink:#14204a}
+*{box-sizing:border-box;min-width:0;margin:0}
+body{background:#eef4fa;color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.ic{max-width:1000px;margin:0 auto}
+header{background:var(--mavi);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 36px)}
+h1{font-size:clamp(28px,4.6vw,42px);line-height:1.1;font-weight:800}
+header p{margin-top:10px;max-width:62ch;opacity:.92}
+.s{margin-top:34px}
+.s h2{font-size:22px;font-weight:800;display:flex;gap:10px;align-items:center}
+.s h2 b{background:var(--cta);color:#fff;border-radius:99px;padding:2px 12px;font-size:15px}
+.s p{color:#4a5560;margin:4px 0 14px}
+.kart{background:#fff;border-radius:22px;box-shadow:0 20px 50px rgba(22,56,196,.12);overflow:hidden}
+.kart img{display:block;width:100%;aspect-ratio:1680/860;object-fit:cover}
+.alt{display:flex;align-items:center;gap:16px;padding:18px 22px;flex-wrap:wrap}
+.yuk{width:60px;height:60px;border-radius:50%;background:var(--mavi);color:#fff;display:grid;place-items:center;flex:none;box-shadow:0 8px 22px rgba(22,56,196,.28)}
+.yuk svg{width:26px;height:26px}
+.alt b{display:block;font-size:20px;color:var(--mavi)}
+.alt small{color:#5f6b76;font-size:15px}
+.not{font-size:14px;color:#5f6b76;margin-top:28px}
+</style>
+<header class="band"><div class="ic">
+<h1>Atölye kutusu için 5 fotoğraf sahnesi</h1>
+<p>Gerçek otel ve restoran fotoğrafları; üzerlerine kendi logolu paketlerimiz klasik gölgemizle yerleştirildi. Mavi ve sıcak renkler bir arada. Her biri atölye kutusunda nasıl duracağıyla gösteriliyor.</p>
+</div></header>
+<main class="band"><div class="ic" id="liste"></div>
+<p class="not ic">Fotoğraflar Pexels'ten, ticari kullanımı ücretsiz. Paketler sitedeki gerçek mockup'larımız. Seçilen sahnede paketi istediğiniz müşteri logosuyla değiştirebilirim.</p></main>
+<script>{
+const S=[['Havuz başı, gün batımı','Deniz manzaralı havuz barında, kokteyllerin yanında Sheraton paketi.'],
+['Mavi tabaklı masa','Ahşap masada mavi desenli tabak ve çatal bıçağın yanında Mövenpick paketi.'],
+['Akşam yemeği','Loş, sıcak ışıklı masada mavi desenli porselenin önünde Divan paketi.'],
+['Oda servisi','Lacivert yatak örtüsünde portakal sulu kahvaltı tepsisinin önünde Rixos paketi.'],
+['Havuz kenarında havlu','Havuz kenarında rulo havlular ve şarap kadehinin yanında Swissôtel paketi.']];
+const ok='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4"/><path d="M7 9l5-5 5 5"/><path d="M4 15v4a1 1 0 001 1h14a1 1 0 001-1v-4"/></svg>';
+document.getElementById('liste').innerHTML=S.map((s,i)=>`<section class="s"><h2><b>Sahne ${i+1}</b>${s[0]}</h2><p>${s[1]}</p><div class="kart"><img src="g/sahne${i+1}.webp" alt="${s[1]}" loading="lazy"><div class="alt"><span class="yuk">${ok}</span><div><b>Tasarım Atölyesi'ni başlatın</b><small>Üç adımda fiyatınızı görün</small></div></div></div></section>`).join('');
+}</script>
