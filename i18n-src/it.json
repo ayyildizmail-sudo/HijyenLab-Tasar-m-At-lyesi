@@ -1765,5 +1765,10 @@
  "Sağ alt köşe": "Angolo in basso a destra",
  "Tasarım Atölyesi açıldı": "Design Studio aperto",
  "Teklif görselini paylaş": "Condividi l’immagine del preventivo",
- "← Geri dön": "← Indietro"
+ "← Geri dön": "← Indietro",
+ "Dikey hizalama": "Allineamento verticale",
+ "Yukarı hizala": "Allinea in alto",
+ "Dikey ortala": "Centra verticalmente",
+ "Aşağı hizala": "Allinea in basso",
+ "Logo eklendiğinde önizleme seçiliyken ok tuşlarıyla logoyu kaydırabilirsiniz; Shift ile daha büyük adım.": "Dopo aver aggiunto il logo, seleziona l’anteprima e sposta il logo con i tasti freccia; con Maiusc per passi più ampi."
 }

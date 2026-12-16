@@ -2831,5 +2831,65 @@
   "← Επιστροφή",
   "← Назад",
   "← Indietro"
+ ],
+ "Dikey hizalama": [
+  "Vertical alignment",
+  "Vertikale Ausrichtung",
+  "Alignement vertical",
+  "Alineación vertical",
+  "Вертикальное выравнивание",
+  "Aliniere verticală",
+  "المحاذاة العمودية",
+  "Κατακόρυφη στοίχιση",
+  "Вертикално подравняване",
+  "Allineamento verticale"
+ ],
+ "Yukarı hizala": [
+  "Align top",
+  "Oben ausrichten",
+  "Aligner en haut",
+  "Alinear arriba",
+  "Выровнять по верху",
+  "Aliniază sus",
+  "محاذاة للأعلى",
+  "Στοίχιση πάνω",
+  "Подравни горе",
+  "Allinea in alto"
+ ],
+ "Dikey ortala": [
+  "Center vertically",
+  "Vertikal zentrieren",
+  "Centrer verticalement",
+  "Centrar verticalmente",
+  "Выровнять по центру по вертикали",
+  "Centrează vertical",
+  "توسيط عمودي",
+  "Κατακόρυφο κεντράρισμα",
+  "Центрирай вертикално",
+  "Centra verticalmente"
+ ],
+ "Aşağı hizala": [
+  "Align bottom",
+  "Unten ausrichten",
+  "Aligner en bas",
+  "Alinear abajo",
+  "Выровнять по низу",
+  "Aliniază jos",
+  "محاذاة للأسفل",
+  "Στοίχιση κάτω",
+  "Подравни долу",
+  "Allinea in basso"
+ ],
+ "Logo eklendiğinde önizleme seçiliyken ok tuşlarıyla logoyu kaydırabilirsiniz; Shift ile daha büyük adım.": [
+  "Once a logo is added, select the preview and move the logo with the arrow keys; hold Shift for larger steps.",
+  "Nach dem Hinzufügen eines Logos können Sie es bei ausgewählter Vorschau mit den Pfeiltasten verschieben; mit Umschalt in größeren Schritten.",
+  "Une fois le logo ajouté, sélectionnez l’aperçu et déplacez le logo avec les flèches ; Maj pour des pas plus grands.",
+  "Cuando haya añadido un logotipo, seleccione la vista previa y muévalo con las flechas; Mayús para pasos más grandes.",
+  "После добавления логотипа выберите предпросмотр и перемещайте логотип клавишами со стрелками; с Shift — крупнее шаг.",
+  "După adăugarea logoului, selectați previzualizarea și mutați logoul cu tastele săgeți; cu Shift, pași mai mari.",
+  "بعد إضافة الشعار، حدّد المعاينة وحرّك الشعار بمفاتيح الأسهم؛ مع Shift لخطوات أكبر.",
+  "Αφού προσθέσετε λογότυπο, επιλέξτε την προεπισκόπηση και μετακινήστε το λογότυπο με τα βέλη· με Shift για μεγαλύτερα βήματα.",
+  "След като добавите лого, изберете прегледа и местете логото със стрелките; с Shift за по-големи стъпки.",
+  "Dopo aver aggiunto il logo, seleziona l’anteprima e sposta il logo con i tasti freccia; con Maiusc per passi più ampi."
  ]
 }

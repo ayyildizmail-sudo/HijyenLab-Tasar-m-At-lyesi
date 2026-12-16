@@ -1765,5 +1765,10 @@
  "Sağ alt köşe": "Coin inférieur droit",
  "Tasarım Atölyesi açıldı": "Studio de création ouvert",
  "Teklif görselini paylaş": "Partager l’image du devis",
- "← Geri dön": "← Retour"
+ "← Geri dön": "← Retour",
+ "Dikey hizalama": "Alignement vertical",
+ "Yukarı hizala": "Aligner en haut",
+ "Dikey ortala": "Centrer verticalement",
+ "Aşağı hizala": "Aligner en bas",
+ "Logo eklendiğinde önizleme seçiliyken ok tuşlarıyla logoyu kaydırabilirsiniz; Shift ile daha büyük adım.": "Une fois le logo ajouté, sélectionnez l’aperçu et déplacez le logo avec les flèches ; Maj pour des pas plus grands."
 }
