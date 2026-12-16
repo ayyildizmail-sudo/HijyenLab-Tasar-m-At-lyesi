@@ -1,0 +1,188 @@
+<title>Atölye kutusu tasarımları</title>
+<meta name="claude:search" content="Beş canlı tasarım taslağı: ıslak havlu paketleri için logo yükleme bölümünün renkli, hareketli ve tıklanabilir hâlleri. Müşteri duvarı, logo döngüsü, mini stüdyo, renk kartelası ve bento ızgarası seçenekleri yan yana karşılaştırılır.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--mavi:#1e3bc0;--koyu:#0b1d6b;--aqua:#2ec4d6;--cta:#a8420c;--krem:#fff6ec;--ink:#14204a}
+*{box-sizing:border-box;min-width:0;margin:0}
+body{background:#fff;color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.ic{max-width:1100px;margin:0 auto}
+.ust{background:var(--mavi);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 40px)}
+.ust h1{font-size:clamp(30px,5vw,46px);line-height:1.08;font-weight:800}
+.ust p{max-width:60ch;margin-top:10px;opacity:.92}
+.no{display:inline-block;font-weight:800;font-size:14px;padding:4px 12px;border-radius:99px;background:#fff;color:var(--mavi);margin-bottom:12px}
+h2{font-size:clamp(26px,3.6vw,38px);line-height:1.1;font-weight:800}
+.alt{margin-top:6px;font-size:16px;opacity:.85}
+.not{margin-top:16px;font-size:14px;opacity:.8;max-width:70ch}
+.kart{position:relative;margin-top:24px;border-radius:24px;overflow:hidden;aspect-ratio:840/430;min-height:300px}
+.pk{position:absolute;filter:drop-shadow(0 2px 3px rgba(8,16,50,.22)) drop-shadow(0 10px 16px rgba(8,16,50,.18)) drop-shadow(0 26px 36px rgba(8,16,50,.14))}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:99px;background:var(--cta);color:#fff;font-weight:800;border:0;font:inherit;font-weight:800;cursor:pointer}
+.yuk{width:64px;height:64px;border-radius:50%;background:var(--cta);display:grid;place-items:center;color:#fff;box-shadow:0 8px 22px rgba(168,66,12,.4)}
+.yuk svg{width:28px;height:28px}
+@keyframes nabiz{0%{box-shadow:0 0 0 0 rgba(255,255,255,.75)}100%{box-shadow:0 0 0 26px rgba(255,255,255,0)}}
+/* 1 Müşteri duvarı */
+#d1{background:var(--mavi);color:#fff}
+#d1 .kart{background:#152fa8}
+.serit{position:absolute;left:0;display:flex;gap:18px;width:max-content;animation:kay 40s linear infinite}
+.serit img{width:clamp(150px,22vw,220px);position:static}
+.serit.r{animation-direction:reverse;animation-duration:46s}
+@keyframes kay{to{transform:translateX(-50%)}}
+.slot{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(56%,420px);aspect-ratio:2.6;border-radius:18px;background:var(--krem);color:var(--ink);display:grid;place-items:center;text-align:center;box-shadow:0 2px 3px rgba(0,0,0,.2),0 14px 26px rgba(0,0,0,.25),0 34px 50px rgba(0,0,0,.18);outline:3px dashed var(--cta);outline-offset:-14px;padding:14px}
+.slot b{display:block;font-size:clamp(16px,2.2vw,22px)}
+.slot .yuk{width:52px;height:52px;margin:0 auto 8px;animation:nabiz 1.8s infinite}
+/* 2 Logo döngüsü */
+#d2{transition:background .9s;background:#2ec4d6}
+#d2 .kart{background:rgba(255,255,255,.18)}
+#d2 .pk{left:50%;top:50%;width:min(86%,700px);transform:translate(-50%,-50%) rotate(-4deg);transition:opacity .6s,transform .6s}
+#d2 .pk.gizli{opacity:0;transform:translate(-50%,-42%) rotate(-8deg) scale(.94)}
+#d2 .et{position:absolute;left:24px;bottom:22px;background:#fff;color:var(--ink);font-weight:800;padding:8px 16px;border-radius:99px;font-size:15px}
+#d2 .yuk{position:absolute;right:24px;bottom:18px}
+/* 3 Mini stüdyo */
+#d3{background:var(--krem)}
+#d3 .kart{background:#fff;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.6fr);box-shadow:0 20px 50px rgba(30,59,192,.14);aspect-ratio:auto}
+.pan{padding:22px;border-right:1px solid #eee;display:flex;flex-direction:column;gap:14px}
+.pan small{font-weight:800;font-size:13px;color:#5f6b76}
+.drop{border:2.5px dashed var(--mavi);border-radius:16px;padding:16px;text-align:center;color:var(--mavi);font-weight:800;font-size:15px;background:#eef2ff}
+.cips{display:flex;flex-wrap:wrap;gap:8px}
+.cips button{font:inherit;font-size:14px;font-weight:700;padding:8px 12px;border-radius:99px;border:1.5px solid #d6dcf0;background:#fff;color:var(--ink);cursor:pointer;min-height:40px}
+.cips button[aria-pressed=true]{background:var(--mavi);color:#fff;border-color:var(--mavi)}
+.renk{display:flex;gap:10px}
+.renk button{width:36px;height:36px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1.5px #d6dcf0;cursor:pointer}
+.renk button[aria-pressed=true]{box-shadow:0 0 0 3px var(--ink)}
+.sah{position:relative;min-height:330px;transition:background .5s;background:#2ec4d6}
+.sah .pk{left:50%;top:48%;width:78%;transform:translate(-50%,-50%);transition:transform .45s cubic-bezier(.34,1.45,.64,1)}
+.sah .pk.zip{transform:translate(-50%,-50%) scale(.9)}
+.hazir{position:absolute;left:16px;top:16px;background:#fff;border-radius:99px;padding:6px 14px;font-weight:800;font-size:14px;color:#108043}
+.sah .btn{position:absolute;right:16px;bottom:16px}
+/* 4 Kartela */
+#d4{background:#ffd23f}
+#d4 .kart{background:#ffdf6b}
+.kt{position:absolute;left:50%;bottom:-40%;width:clamp(56px,9vw,86px);height:150%;border-radius:12px;transform-origin:50% 100%;box-shadow:0 6px 14px rgba(0,0,0,.15)}
+#d4 .pk{left:50%;top:44%;width:min(64%,520px);transform:translate(-50%,-50%);transition:opacity .5s}
+#d4 .pk.gizli{opacity:0}
+#d4 .et{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;font-weight:800;padding:8px 18px;border-radius:99px;font-size:15px;white-space:nowrap}
+/* 5 Bento */
+#d5{background:#fff}
+.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:150px;gap:14px;margin-top:24px}
+.bento>div{border-radius:22px;position:relative;overflow:hidden;padding:18px;font-weight:800}
+.b1{grid-column:span 2;grid-row:span 2;background:var(--mavi);color:#fff}
+.b1 .pk{width:86%;left:7%;top:30%;transform:rotate(-5deg)}
+.b2{background:var(--aqua)}
+.b2 img{position:absolute;width:120%;left:-10%;bottom:-10%;filter:drop-shadow(0 10px 16px rgba(0,0,0,.18))}
+.b3{grid-column:span 2;background:#000 url(g/otel.webp) center/cover;color:#fff}
+.b3 span{background:rgba(0,0,0,.45);padding:6px 12px;border-radius:99px;font-size:14px}
+.b4{background:#ff8a5b;color:#fff;font-size:15px}
+.b4 b{display:block;font-size:34px;line-height:1}
+.b6{grid-column:span 2;background:var(--cta);color:#fff;display:flex;align-items:center;gap:16px;cursor:pointer;font-size:clamp(18px,2.2vw,24px)}
+.b6 .yuk{background:#fff;color:var(--cta);flex:none}
+.b7{grid-column:span 2;background:#e9f9fb;color:var(--ink);display:flex;gap:10px;align-items:center;font-size:15px}
+.b7 i{font-style:normal;background:var(--mavi);color:#fff;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;flex:none;font-size:14px}
+.b7 i.a{background:var(--aqua)}.b7 i.c{background:var(--cta)}
+.sec{padding:16px 0 0;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+@media(max-width:700px){
+ #d3 .kart{grid-template-columns:1fr}.pan{border-right:0;border-bottom:1px solid #eee}
+ .bento{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:130px}.b3,.b6,.b7{grid-column:span 2}.b7{grid-row:span 1}
+ .kart{aspect-ratio:auto;min-height:280px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<header class="band ust"><div class="ic">
+<h1>Tasarım Atölyesi kutusu için 5 yeni tasarım</h1>
+<p>Bunlar resim değil, sitede çalışacak hâlleriyle canlı taslaklar. Üzerlerine tıklayıp deneyebilirsiniz. Hepsi düz ve canlı renkle yapıldı; araştırdığımız sitelerin en başarılıları bu yolu izliyor.</p>
+</div></header>
+
+<section class="band" id="d1"><div class="ic">
+<span class="no">Tasarım 1</span>
+<h2>Ambalajınızı tasarlayın, fiyatınızı hemen görün</h2>
+<p class="alt">Müşteri duvarı ve boş yer: "Sıradaki logo sizinki olsun."</p>
+<div class="kart" aria-label="Kayan müşteri paketleri ve ortada boş logo yeri">
+ <div class="serit" style="top:6%" id="s1"></div>
+ <div class="serit r" style="bottom:6%" id="s2"></div>
+ <div class="slot"><div><span class="yuk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4"/><path d="M7 9l5-5 5 5"/><path d="M4 15v4a1 1 0 001 1h14a1 1 0 001-1v-4"/></svg></span><b>Logonuz buraya</b><small>Üç adımda fiyatınızı görün</small></div></div>
+</div>
+<p class="not">Esin: Coca-Cola "Share a Coke" isim duvarı, Nutella Unica, BoxUp "Your brand here". İki sıra paket ters yönde yavaşça kayar; ortadaki yükleme düğmesi nabız gibi atar.</p>
+</div></section>
+
+<section class="band" id="d2"><div class="ic">
+<span class="no">Tasarım 2</span>
+<h2>Ambalajınızı tasarlayın, fiyatınızı hemen görün</h2>
+<p class="alt">Canlı logo döngüsü: her 3 saniyede başka bir marka, başka bir renk.</p>
+<div class="kart">
+ <img class="pk" id="p2" src="g/hilton.webp" alt="">
+ <span class="et" id="e2">Oteller için</span>
+ <span class="yuk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4"/><path d="M7 9l5-5 5 5"/><path d="M4 15v4a1 1 0 001 1h14a1 1 0 001-1v-4"/></svg></span>
+</div>
+<p class="not">Esin: Packhelp ve Arka'nın tek renk stüdyo sahneleri, Printful'un önce/sonra döngüsü. Bölümün tüm zemini paketle birlikte renk değiştirir: turkuaz, mercan, mavi, limon, lila.</p>
+</div></section>
+
+<section class="band" id="d3"><div class="ic">
+<span class="no">Tasarım 3</span>
+<h2>Ambalajınızı tasarlayın, fiyatınızı hemen görün</h2>
+<p class="alt">Mini stüdyo: ziyaretçi daha atölyeyi açmadan oynamaya başlar. Logoya ve renge tıklayın.</p>
+<div class="kart">
+ <div class="pan">
+  <div class="drop">+ Logonuzu bırakın</div>
+  <small>Örnek logolar</small>
+  <div class="cips" id="c3"></div>
+  <small>Zemin rengi</small>
+  <div class="renk" id="r3"></div>
+ </div>
+ <div class="sah" id="z3"><span class="hazir">✓ Önizleme hazır</span><img class="pk" id="p3" src="g/hilton.webp" alt=""><button class="btn" type="button">Atölyeyi açın →</button></div>
+</div>
+<p class="not">Esin: OREOiD "Now showing" önizlemesi, SwagUp'ın "Mockups ready" kartı, Cubic Promote'un canlı yükleyicisi. Sektörde bunu yapan neredeyse yok; fark yaratır.</p>
+</div></section>
+
+<section class="band" id="d4"><div class="ic">
+<span class="no">Tasarım 4</span>
+<h2>Ambalajınızı tasarlayın, fiyatınızı hemen görün</h2>
+<p class="alt">Renk kartelası: arkada açılmış Pantone yelpazesi, önde paket rengi değişir.</p>
+<div class="kart" id="k4">
+ <img class="pk" id="p4" src="g/renkli.webp" alt="">
+ <span class="et">Her renk, her logo</span>
+</div>
+<p class="not">Esin: Absolut ve Hydro Flask renk dizileri, Pantone kartelası. Sarı zemin sitenin mavisiyle güçlü bir karşıtlık kurar.</p>
+</div></section>
+
+<section class="band" id="d5"><div class="ic">
+<span class="no" style="background:var(--mavi);color:#fff">Tasarım 5</span>
+<h2>Ambalajınızı tasarlayın, fiyatınızı hemen görün</h2>
+<p class="alt">Bento ızgarası: tek görsel yerine renkli kutulardan oluşan bir pano.</p>
+<div class="bento">
+ <div class="b1">Logonuz, paketinizde<img class="pk" src="g/sheraton.webp" alt=""></div>
+ <div class="b2"><img src="g/havlu.webp" alt=""></div>
+ <div class="b4"><b>2 saat</b>içinde ücretsiz görsel</div>
+ <div class="b3"><span>Otellerde, restoranlarda, kurumlarda</span></div>
+ <div class="b7"><i>1</i>Yükleyin <i class="a">2</i>Görün <i class="c">3</i>Fiyat alın</div>
+ <div class="b6"><span class="yuk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4"/><path d="M7 9l5-5 5 5"/><path d="M4 15v4a1 1 0 001 1h14a1 1 0 001-1v-4"/></svg></span>Tasarım Atölyesi'ni başlatın</div>
+</div>
+<p class="not">Esin: Lapa Ninja ve SaaS galerilerindeki bento trendi, FrischTuch ve Pacdora'nın 3 adım şeridi. Telefonda kutular ikili sütuna iner.</p>
+</div></section>
+
+<script>{
+const P=['sheraton','swissotel','rixos','movenpick','divan','akbank','vestel','total','garson-sukru','lacivert','sahan','tubitak-bilgem'];
+const im=a=>a.map(x=>`<img class="pk" src="g/${x}.webp" alt="">`).join('');
+document.getElementById('s1').innerHTML=im(P.slice(0,6).concat(P.slice(0,6)));
+document.getElementById('s2').innerHTML=im(P.slice(6).concat(P.slice(6)));
+const az=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// 2
+const D2=[['hilton','#2ec4d6','Oteller için'],['garson-sukru','#ff8a5b','Restoranlar için'],['akbank','#6d8cff','Bankalar için'],['rixos','#ffd23f','Tatil köyleri için'],['tubitak-bilgem','#b9a4ff','Kurumlar için']];
+let i2=0;const p2=document.getElementById('p2'),e2=document.getElementById('e2'),d2=document.getElementById('d2');
+if(!az)setInterval(()=>{i2=(i2+1)%D2.length;p2.classList.add('gizli');setTimeout(()=>{const[a,r,t]=D2[i2];p2.src='g/'+a+'.webp';d2.style.background=r;e2.textContent=t;p2.classList.remove('gizli')},600)},3000);
+// 3
+const C3=[['hilton','Hilton'],['sheraton','Sheraton'],['rixos','Rixos'],['garson-sukru','Garson Şükrü'],['vestel','Vestel']];
+const R3=['#2ec4d6','#1e3bc0','#ff8a5b','#ffd23f','#2fbf71'];
+const c3=document.getElementById('c3'),r3=document.getElementById('r3'),p3=document.getElementById('p3'),z3=document.getElementById('z3');
+c3.innerHTML=C3.map((c,i)=>`<button type="button" aria-pressed="${!i}" data-a="${c[0]}">${c[1]}</button>`).join('');
+r3.innerHTML=R3.map((r,i)=>`<button type="button" aria-label="Renk ${i+1}" aria-pressed="${!i}" style="background:${r}" data-r="${r}"></button>`).join('');
+c3.onclick=e=>{const b=e.target.closest('button');if(!b)return;c3.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));p3.classList.add('zip');p3.src='g/'+b.dataset.a+'.webp';setTimeout(()=>p3.classList.remove('zip'),120)};
+r3.onclick=e=>{const b=e.target.closest('button');if(!b)return;r3.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));z3.style.background=b.dataset.r};
+// 4
+const K=['#1e3bc0','#2ec4d6','#ff8a5b','#e8436f','#2fbf71','#8a4bd8','#ffffff','#0b1d6b','#f59e0b'];
+const k4=document.getElementById('k4');
+k4.insertAdjacentHTML('afterbegin',K.map((c,i)=>`<span class="kt" style="background:${c};transform:translateX(-50%) rotate(${(i-(K.length-1)/2)*11}deg)"></span>`).join(''));
+const D4=['renkli','aqua','hilton','selefon'];let i4=0;const p4=document.getElementById('p4');
+if(!az)setInterval(()=>{i4=(i4+1)%D4.length;p4.classList.add('gizli');setTimeout(()=>{p4.src='g/'+D4[i4]+'.webp';p4.classList.remove('gizli')},500)},2600);
+}</script>
