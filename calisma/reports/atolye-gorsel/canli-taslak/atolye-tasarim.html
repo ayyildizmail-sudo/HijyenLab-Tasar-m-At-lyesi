@@ -1,4 +1,4 @@
-<title>Atölye kutusu tasarımları</title>
+<title>Atölye kutusu tasarımları</title><!-- 10 taslak -->
 <meta name="claude:search" content="Beş canlı tasarım taslağı: ıslak havlu paketleri için logo yükleme bölümünün renkli, hareketli ve tıklanabilir hâlleri. Müşteri duvarı, logo döngüsü, mini stüdyo, renk kartelası ve bento ızgarası seçenekleri yan yana karşılaştırılır.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -18,7 +18,7 @@ h2{font-size:clamp(26px,3.6vw,38px);line-height:1.1;font-weight:800}
 .not{margin-top:16px;font-size:14px;opacity:.8;max-width:70ch}
 .kart{position:relative;margin-top:24px;border-radius:24px;overflow:hidden;aspect-ratio:840/430;min-height:300px}
 .pk{position:absolute;filter:drop-shadow(0 2px 3px rgba(8,16,50,.22)) drop-shadow(0 10px 16px rgba(8,16,50,.18)) drop-shadow(0 26px 36px rgba(8,16,50,.14))}
-.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:99px;background:var(--cta);color:#fff;font-weight:800;border:0;font:inherit;font-weight:800;cursor:pointer}
+.btn{text-decoration:none;display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:99px;background:var(--cta);color:#fff;font-weight:800;border:0;font:inherit;font-weight:800;cursor:pointer}
 .yuk{width:64px;height:64px;border-radius:50%;background:var(--cta);display:grid;place-items:center;color:#fff;box-shadow:0 8px 22px rgba(168,66,12,.4)}
 .yuk svg{width:28px;height:28px}
 @keyframes nabiz{0%{box-shadow:0 0 0 0 rgba(255,255,255,.75)}100%{box-shadow:0 0 0 26px rgba(255,255,255,0)}}
@@ -81,6 +81,87 @@ h2{font-size:clamp(26px,3.6vw,38px);line-height:1.1;font-weight:800}
 .b7 i{font-style:normal;background:var(--mavi);color:#fff;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;flex:none;font-size:14px}
 .b7 i.a{background:var(--aqua)}.b7 i.c{background:var(--cta)}
 .sec{padding:16px 0 0;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+/* ---- 2. tur ---- */
+.ara{background:var(--ink);color:#fff}
+.ara h2{color:#fff}
+.tekrar{position:absolute;right:16px;top:16px;font:inherit;font-weight:800;font-size:14px;padding:8px 14px;border-radius:99px;border:0;background:rgba(255,255,255,.9);color:var(--ink);cursor:pointer;min-height:40px}
+.cta2{position:absolute;left:50%;bottom:22px;transform:translate(-50%,20px);opacity:0;transition:.5s;white-space:nowrap}
+.cta2.on{opacity:1;transform:translate(-50%,0)}
+/* 6 Yırt */
+#d6{background:#7fe0c4}
+#d6 .kart{background:#0e3b43;cursor:grab;touch-action:none}
+.yp{position:absolute;left:50%;top:56%;width:min(62%,480px);aspect-ratio:420/154;transform:translate(-50%,-50%)}
+.yp img{position:absolute;inset:0;width:100%;height:100%}
+.yp .u{clip-path:inset(0 0 80% 0);transition:transform 1s cubic-bezier(.3,.6,.4,1),opacity 1s}
+.yp .a{clip-path:inset(20% 0 0 0)}
+.yp .hv{width:80%;height:auto;left:10%;top:0;inset:auto;transform:translateY(10%);transition:transform 1s .25s cubic-bezier(.34,1.4,.64,1);filter:drop-shadow(0 10px 16px rgba(0,0,0,.3))}
+.yp.acik .u{transform:translate(60px,-150px) rotate(24deg);opacity:0}
+.yp.acik .hv{transform:translateY(-78%)}
+.cizgi{position:absolute;left:0;right:0;top:20%;border-top:2.5px dashed #ff6b4a;transition:opacity .3s}
+.yp.acik .cizgi,.yp.acik .ok{opacity:0}
+.ok{position:absolute;right:-6px;top:20%;transform:translate(100%,-50%);color:#ffe8a3;font-weight:800;font-size:clamp(14px,2vw,19px);white-space:nowrap;animation:sall 1.2s ease-in-out infinite;transition:opacity .3s}
+@keyframes sall{50%{transform:translate(calc(100% + 8px),-50%)}}
+.yp .buh{position:absolute;inset:auto;left:50%;top:-125%;width:36%;height:auto;transform:translateX(-50%);opacity:0;transition:opacity 1s 1s;pointer-events:none}
+.yp.acik .buh{opacity:.85}.x{opacity:.85}
+/* 7 Baskı hattı */
+#d7{background:#ff6b35}
+#d7 .kart{background:#1c1f24}
+.bant{position:absolute;left:0;right:0;top:62%;height:16px;background:repeating-linear-gradient(90deg,#3a3f47 0 18px,#2b2f36 18px 36px);border-radius:8px;animation:bnt .8s linear infinite}
+@keyframes bnt{to{background-position:36px 0}}
+.bp{position:absolute;top:62%;width:clamp(120px,20vw,190px);transform:translate(-50%,-100%);margin-top:-2px}
+.pres{position:absolute;left:50%;top:0;width:clamp(120px,18vw,170px);transform:translateX(-50%);height:44%;display:flex;flex-direction:column;align-items:center}
+.pres i{display:block;width:18px;flex:1;background:linear-gradient(90deg,#8a919c,#d5dae1,#8a919c)}
+.pres b{display:block;width:100%;height:46px;border-radius:10px;background:linear-gradient(180deg,#e9edf2,#9aa3ae);box-shadow:0 6px 14px rgba(0,0,0,.4);position:relative}
+.pres b::after{content:"";position:absolute;left:12%;right:12%;bottom:-6px;height:6px;border-radius:0 0 6px 6px;background:#3ddc97}
+.pres.bas{animation:bas .5s cubic-bezier(.5,0,.5,1)}
+@keyframes bas{45%{transform:translateX(-50%) translateY(44px)}}
+.flas{position:absolute;left:50%;top:44%;width:240px;height:160px;transform:translate(-50%,-30%);background:radial-gradient(closest-side,rgba(255,255,255,.9),rgba(255,255,255,0));opacity:0;pointer-events:none}
+.flas.on{animation:fl .5s}
+@keyframes fl{40%{opacity:1}}
+.tab{position:absolute;left:20px;top:18px;background:#3ddc97;color:#0c2a1c;font-weight:800;font-size:14px;padding:6px 14px;border-radius:99px}
+/* 8 Buğu */
+#d8{background:#0b2a3c;color:#fff}
+#d8 .kart{background:#000 url(g/otel.webp) center/cover}
+#d8 .pk{left:50%;top:50%;width:min(60%,480px);transform:translate(-50%,-50%) rotate(-4deg)}
+#d8 canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair;transition:opacity 1.2s}
+#d8 .cta2{z-index:2}
+/* 9 Jackpot */
+#d9{background:#2b0f54;color:#fff}
+#d9 .kart{background:#3d1a78;display:grid;place-items:center;aspect-ratio:auto;padding:24px 70px 24px 24px}
+.mak{position:relative;background:#ff3cac;border-radius:28px;padding:22px;box-shadow:0 14px 0 #c41f84,0 30px 40px rgba(0,0,0,.35);width:min(100%,720px)}
+.mak h3{text-align:center;color:#ffe156;font-size:clamp(18px,2.6vw,28px);font-weight:800;letter-spacing:.02em;margin-bottom:12px;text-shadow:0 3px 0 #a3126a}
+.mk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.pen{height:clamp(84px,12vw,120px);overflow:hidden;border-radius:16px;background:#fff8d6;border:5px solid #ffe156;position:relative}
+.ser{position:absolute;left:0;right:0;top:0}
+.ser>*{height:clamp(74px,10.8vw,110px);display:grid;place-items:center}
+.ser img{width:92%}
+.ser .bos{width:88%;height:70%;border:3px dashed #ff3cac;border-radius:12px;display:grid;place-items:center;color:#c41f84;font-weight:800;font-size:clamp(12px,1.6vw,16px);text-align:center;line-height:1.1}
+.kol{position:absolute;right:-56px;top:20px;width:20px;height:120px;border-radius:10px;background:#c9ced6;transform-origin:50% 100%;cursor:pointer;border:0;transition:transform .35s}
+.kol::before{content:"";position:absolute;left:50%;top:-22px;width:40px;height:40px;border-radius:50%;background:#ffe156;transform:translateX(-50%);box-shadow:0 4px 0 #c9a400}
+.kol.cek{transform:scaleY(-.4)}
+.mesaj{text-align:center;margin-top:14px;font-weight:800;color:#fff;min-height:1.5em}
+.mak .btn{display:flex;margin:10px auto 0;width:max-content;background:#00e5c7;color:#14204a}
+/* 10 Pano */
+#d10{background:#f5c518}
+#d10 .kart{background:#111;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;align-items:center;padding:24px;aspect-ratio:auto}
+.pano{display:grid;gap:10px}
+.pano small{color:#f5c518;font-weight:800;font-size:13px;letter-spacing:.06em}
+.sat{display:flex;gap:4px;flex-wrap:wrap}
+.sat span{width:clamp(20px,2.8vw,30px);height:clamp(30px,4vw,42px);background:#1f1f1f;border-radius:4px;color:#f2f2f2;display:grid;place-items:center;font:700 clamp(15px,2.2vw,24px)/1 ui-monospace,Menlo,monospace;position:relative;box-shadow:inset 0 -2px 0 #000}
+.sat span::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:#000}
+.sat.dur span{color:#3ddc97}
+.sat.siz span{color:#f5c518}
+.tep{position:relative;height:100%;min-height:220px;border-radius:50%/18%;background:#f5c518;display:grid;place-items:center}
+.tep img{width:86%;transition:transform .5s cubic-bezier(.34,1.45,.64,1),opacity .3s;filter:drop-shadow(0 2px 3px rgba(0,0,0,.25)) drop-shadow(0 12px 18px rgba(0,0,0,.25))}
+.tep img.gizli{opacity:0;transform:scale(.8)}
+.tep .bos{position:absolute;inset:22% 8%;border:4px dashed #111;border-radius:16px;display:grid;place-items:center;font-weight:800;font-size:clamp(18px,2.4vw,26px);color:#111;opacity:0;transition:opacity .4s}
+.tep.siz .bos{opacity:1}.tep.siz img{opacity:0}
+@media(max-width:700px){
+ #d10 .kart{grid-template-columns:1fr}.tep{min-height:180px}
+ #d9 .kart{padding:20px 56px 20px 14px}.kol{right:-46px}
+ .ok{right:auto;left:50%;top:-34px;transform:translateX(-50%)}
+ @keyframes sall{50%{transform:translate(-50%,-6px)}}
+}
 @media(max-width:700px){
  #d3 .kart{grid-template-columns:1fr}.pan{border-right:0;border-bottom:1px solid #eee}
  .bento{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:130px}.b3,.b6,.b7{grid-column:span 2}.b7{grid-row:span 1}
@@ -161,6 +242,84 @@ h2{font-size:clamp(26px,3.6vw,38px);line-height:1.1;font-weight:800}
 <p class="not">Esin: Lapa Ninja ve SaaS galerilerindeki bento trendi, FrischTuch ve Pacdora'nın 3 adım şeridi. Telefonda kutular ikili sütuna iner.</p>
 </div></section>
 
+<section class="band ara"><div class="ic">
+<h2>İkinci tur: 5 yeni tasarım</h2>
+<p class="alt">Daha önce bakılmamış yaklaşık 80 site (yaratıcı markalar, otel ve ikram ürünü tedarikçileri, ambalaj matbaaları) ve 30'dan fazla GitHub/CodePen efekti incelendi. Ortak ders: ziyaretçiye tek bir eğlenceli hareket yaptırmak (yırtmak, silmek, kol çekmek). Bizim sektörde bunu yapan yok.</p>
+</div></section>
+
+<section class="band" id="d6"><div class="ic">
+<span class="no">Tasarım 6</span>
+<h2>Ambalajınızı tasarlayın, fiyatınızı hemen görün</h2>
+<p class="alt">Yırtın, ferahlayın: paketi çentikten yırtın, havlu buharıyla çıksın.</p>
+<div class="kart" id="k6">
+ <div class="yp" id="y6">
+  <img class="hv" src="g/havlu.webp" alt="">
+  <img class="buh" id="b6" src="g/buhar0.webp" alt="">
+  <img class="a pk" src="g/sheraton.webp" alt="">
+  <img class="u pk" src="g/sheraton.webp" alt="">
+  <span class="cizgi"></span><span class="ok">← buradan yırtın</span>
+ </div>
+ <a class="btn cta2" id="c6" href="#d6">Sizin paketinizi tasarlayalım →</a>
+ <button class="tekrar" type="button" id="t6">Tekrar</button>
+</div>
+<p class="not">Esin: cips paketi gibi açılan açılış sayfaları (GitHub: Landing-page-Lay-sCrunch), Framer "Pull to Reveal", CodePen yırtma efektleri, zarftan kart çıkan animasyonlar. Paketin üstüne tıklamak ya da parmakla kaydırmak yeterli. Ürünün kendi anını (paketi açmak) yaşatıyor.</p>
+</div></section>
+
+<section class="band" id="d7"><div class="ic">
+<span class="no">Tasarım 7</span>
+<h2>Ambalajınızı tasarlayın, fiyatınızı hemen görün</h2>
+<p class="alt">Baskı hattı: boş paketler banttan akar, pres iner, her paket başka bir markayla çıkar.</p>
+<div class="kart" id="k7">
+ <span class="tab">Sıradaki baskı: sizin logonuz</span>
+ <div class="bant"></div>
+ <div class="flas" id="f7"></div>
+ <div class="pres" id="pr7"><i></i><b></b></div>
+</div>
+<p class="not">Esin: masa damgası animasyonu (GitHub: mortspace/stamp), termal fiş yazıcı animasyonu, ePac'in boş/baskılı karşılaştırması. "Biz üretici firmayız" mesajını eğlenceli biçimde veriyor.</p>
+</div></section>
+
+<section class="band" id="d8"><div class="ic">
+<span class="no">Tasarım 8</span>
+<h2 style="color:#fff">Ambalajınızı tasarlayın, fiyatınızı hemen görün</h2>
+<p class="alt">Buğulu camı silin: parmağınızla ya da farenizle silin, logolu paket ortaya çıksın.</p>
+<div class="kart" id="k8">
+ <img class="pk" src="g/hilton-k.webp" alt="">
+ <canvas id="cv8"></canvas>
+ <a class="btn cta2" id="c8" href="#d8">Tertemiz! Şimdi sıra sizin logonuzda →</a>
+</div>
+<p class="not">Esin: kazı-kazan kartları (GitHub: ScratchCard), Codrops maskeyle açığa çıkarma geçişleri. "Islak" ve "ferah" temasına doğrudan bağlı; ziyaretçi ekranı kendisi temizliyor.</p>
+</div></section>
+
+<section class="band" id="d9"><div class="ic">
+<span class="no">Tasarım 9</span>
+<h2 style="color:#fff">Ambalajınızı tasarlayın, fiyatınızı hemen görün</h2>
+<p class="alt">Logo Jackpot: kolu çekin, makaralarda müşteri paketleri dönsün, son makara size kalsın.</p>
+<div class="kart">
+ <div class="mak">
+  <h3>LOGO JACKPOT</h3>
+  <div class="mk"><div class="pen"><div class="ser" id="m0"></div></div><div class="pen"><div class="ser" id="m1"></div></div><div class="pen"><div class="ser" id="m2"></div></div></div>
+  <button class="kol" type="button" id="kol" aria-label="Kolu çek"></button>
+  <p class="mesaj" id="ms9">Kolu çekin →</p>
+ </div>
+</div>
+<p class="not">Esin: slot makinesi efektleri (GitHub: Danziger/slotjs), Lacoste'un ödüllü oyunlu sitesi, Teenage Engineering'in her gün kapı açılan takvimi. Hem müşteri referanslarını gösteriyor hem oyun hissi veriyor.</p>
+</div></section>
+
+<section class="band" id="d10"><div class="ic">
+<span class="no" style="background:#111;color:#f5c518">Tasarım 10</span>
+<h2>Ambalajınızı tasarlayın, fiyatınızı hemen görün</h2>
+<p class="alt">Kalkış panosu: havalimanı panosu gibi harfler şakırdayarak döner, tepside her seferinde başka bir marka.</p>
+<div class="kart">
+ <div class="pano">
+  <small>MARKA</small><div class="sat" id="pa"></div>
+  <small>SEKTÖR</small><div class="sat" id="pb"></div>
+  <small>DURUM</small><div class="sat dur" id="pc"></div>
+ </div>
+ <div class="tep" id="tp"><img id="ti" src="g/hilton-k.webp" alt=""><span class="bos">Logonuz?</span></div>
+</div>
+<p class="not">Esin: split-flap pano emülatörü (GitHub: magnum6actual/flipoff), havayolu ikram kitleri, 25hours ve Moxy otellerinin tabela dili. Son satırda "SIRA SİZDE" yazar ve tepsideki boş yer sizi bekler.</p>
+</div></section>
+
 <script>{
 const P=['sheraton','swissotel','rixos','movenpick','divan','akbank','vestel','total','garson-sukru','lacivert','sahan','tubitak-bilgem'];
 const im=a=>a.map(x=>`<img class="pk" src="g/${x}.webp" alt="">`).join('');
@@ -185,4 +344,46 @@ const k4=document.getElementById('k4');
 k4.insertAdjacentHTML('afterbegin',K.map((c,i)=>`<span class="kt" style="background:${c};transform:translateX(-50%) rotate(${(i-(K.length-1)/2)*11}deg)"></span>`).join(''));
 const D4=['renkli','aqua','hilton','selefon'];let i4=0;const p4=document.getElementById('p4');
 if(!az)setInterval(()=>{i4=(i4+1)%D4.length;p4.classList.add('gizli');setTimeout(()=>{p4.src='g/'+D4[i4]+'.webp';p4.classList.remove('gizli')},500)},2600);
+const $=id=>document.getElementById(id);
+// 6 Yırt
+{const y=$('y6'),k=$('k6'),c=$('c6'),b=$('b6');let x0=null,bt=0,iv=0;
+const ac=()=>{if(y.classList.contains('acik'))return;y.classList.add('acik');setTimeout(()=>c.classList.add('on'),1100);if(!az)iv=setInterval(()=>{bt=(bt+1)%6;b.src='g/buhar'+bt+'.webp'},140)};
+k.addEventListener('pointerdown',e=>{if(e.target.closest('a,button'))return;x0=e.clientX});
+k.addEventListener('pointermove',e=>{if(x0!==null&&Math.abs(e.clientX-x0)>30){x0=null;ac()}});
+k.addEventListener('pointerup',e=>{if(x0!==null){x0=null;ac()}});
+$('t6').onclick=()=>{y.classList.remove('acik');c.classList.remove('on');clearInterval(iv)};}
+// 7 Baskı hattı
+{const k=$('k7'),pr=$('pr7'),f=$('f7');const L=['sheraton','rixos','akbank','movenpick','vestel','garson-sukru','swissotel','total','divan','lacivert'];let li=0;
+const N=5,ps=[];for(let i=0;i<N;i++){const im=document.createElement('img');im.className='bp pk';im.src='g/bos.webp';im.alt='';k.appendChild(im);ps.push({im,x:i/N,ok:false})}
+let t0=performance.now();
+const ad=t=>{const dt=Math.min(50,t-t0)/1000;t0=t;for(const p of ps){p.x+=dt*0.07;if(p.x>1.12){p.x-=1.24;p.ok=false;p.im.src='g/bos.webp'}
+ if(!p.ok&&p.x>=0.5){p.ok=true;pr.classList.remove('bas');void pr.offsetWidth;pr.classList.add('bas');f.classList.remove('on');void f.offsetWidth;f.classList.add('on');const im=p.im;setTimeout(()=>{im.src='g/'+L[li++%L.length]+'.webp'},220)}
+ p.im.style.left=(p.x*100)+'%'}if(!az)requestAnimationFrame(ad)};
+if(az){ps.forEach((p,i)=>{p.im.style.left=(p.x*100)+'%';if(p.x>.5)p.im.src='g/'+L[i]+'.webp'})}else requestAnimationFrame(ad);}
+// 8 Buğu
+{const cv=$('cv8'),k=$('k8'),c=$('c8');const x=cv.getContext('2d');let w,h,sil=0,acik=false;
+const dol=()=>{w=cv.width=k.clientWidth;h=cv.height=k.clientHeight;x.globalCompositeOperation='source-over';x.fillStyle='rgba(205,228,236,.93)';x.fillRect(0,0,w,h);
+ for(let i=0;i<260;i++){x.fillStyle=`rgba(255,255,255,${Math.random()*.35})`;x.beginPath();x.arc(Math.random()*w,Math.random()*h,1+Math.random()*3,0,7);x.fill()}
+ x.fillStyle='#0b2a3c';x.font='800 '+Math.max(18,w/30)+'px Manrope,sans-serif';x.textAlign='center';x.fillText('Parmağınızla silin',w/2,h/2);cv.style.opacity=1;c.classList.remove('on');acik=false;sil=0};
+const yuzde=()=>{const d=x.getImageData(0,0,w,h).data;let s=0,n=0;for(let i=3;i<d.length;i+=64){n++;if(d[i]<40)s++}return s/n};
+const boya=e=>{const r=cv.getBoundingClientRect();x.globalCompositeOperation='destination-out';x.beginPath();x.arc(e.clientX-r.left,e.clientY-r.top,Math.max(34,w/18),0,7);x.fill();
+ if(++sil%8===0&&!acik&&yuzde()>.5){acik=true;cv.style.opacity=0;c.classList.add('on');setTimeout(dol,6000)}};
+cv.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'||e.buttons)boya(e)});cv.addEventListener('pointerdown',boya);
+dol();new ResizeObserver(()=>{if(!acik&&Math.abs(k.clientWidth-w)>40)dol()}).observe(k);}
+// 9 Jackpot
+{const R=['sheraton','rixos','akbank','movenpick','vestel','garson-sukru','swissotel','divan'];const S=[0,1,2].map(i=>$('m'+i));const T=24;
+const doldur=(s,son)=>{let h='';for(let i=0;i<T;i++)h+=`<div><img src="g/${R[(i*3+S.indexOf(s)*2)%R.length]}.webp" alt=""></div>`;h+=son;s.innerHTML=h;s.style.transition='none';s.style.transform='translateY(0)'};
+const bos='<div><span class="bos">Sizin<br>logonuz?</span></div>';
+S.forEach(s=>doldur(s,'<div><img src="g/hilton-k.webp" alt=""></div>'));
+let don=false;$('kol').onclick=()=>{if(don)return;don=true;const k=$('kol');k.classList.add('cek');setTimeout(()=>k.classList.remove('cek'),400);$('ms9').textContent='Dönüyor…';
+ S.forEach((s,i)=>{doldur(s,i===2?bos:`<div><img src="g/${['hilton-k','sheraton'][i]}.webp" alt=""></div>`);const hh=s.firstElementChild.offsetHeight;void s.offsetWidth;s.style.transition=`transform ${1.4+i*.6}s cubic-bezier(.15,.7,.2,1)`;s.style.transform=`translateY(${-hh*T}px)`});
+ setTimeout(()=>{$('ms9').innerHTML='Sıradaki sizsiniz! <a class="btn" href="#d9">Logonuzu yükleyin →</a>';don=false},2700)};
+addEventListener('resize',()=>{if(!don)S.forEach(s=>{const hh=s.firstElementChild.offsetHeight;if(s.style.transform!=='translateY(0px)'&&s.children.length>T)s.style.transition='none',s.style.transform=`translateY(${-hh*T}px)`})});}
+// 10 Pano
+{const E=[['HILTON','OTEL','hilton-k'],['GARSON SUKRU','RESTORAN','garson-sukru'],['AKBANK','BANKA','akbank'],['RIXOS','TATIL KOYU','rixos'],['TUBITAK','KURUM','tubitak-bilgem'],['SIZIN MARKANIZ','SIRA SIZDE','']];
+const W=14,AB='ABCDEFGHIJKLMNOPRSTUVYZ0123456789';const sat=(el,t)=>{t=t.padEnd(W,' ').slice(0,W);if(!el.children.length)el.innerHTML='<span></span>'.repeat(W);
+ [...el.children].forEach((s,i)=>{const hed=t[i];let n=az?0:4+i%5;const f=()=>{if(n--<=0){s.textContent=hed;return}s.textContent=AB[Math.random()*AB.length|0];setTimeout(f,55)};f()})};
+let i=0;const tp=$('tp'),ti=$('ti');const go=()=>{const[a,b,c]=E[i];sat($('pa'),a);sat($('pb'),b);sat($('pc'),c?'BASILDI':'BEKLENIYOR');$('pc').className='sat '+(c?'dur':'siz');
+ if(c){tp.classList.remove('siz');ti.classList.add('gizli');setTimeout(()=>{ti.src='g/'+c+'.webp';ti.classList.remove('gizli')},300)}else tp.classList.add('siz');i=(i+1)%E.length};
+go();if(!az)setInterval(go,3200);}
 }</script>
