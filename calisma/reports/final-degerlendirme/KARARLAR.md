@@ -5,7 +5,7 @@
 2. Yurt dışında aynı palete birden çok ürün: **evet, konabilir** (asgari 1 palet kuralı aynı).
 3. İlk ekrandaki Sheraton, Hilton, Swissôtel paketleri: **gerçek müşteri işi** → etiket "Müşterilerimiz için ürettiklerimizden".
 4. Rakam şeridi: **olmasın**.
-5. SSS raf ömrü / ödeme: **cevaplar sonra verilecek**; gelene kadar yayına girmez.
+5. SSS raf ömrü / ödeme: raf ömrü **2 yıl** olarak eklendi (16.12); **ödemeyle ilgili soru-cevap olmayacak** (kullanıcı kararı 16.12).
 6. Çeviriler: **Claude çevirir**.
 7. x.com/hijyenlab: **kalsın**.
 8. Atölye açılmazsa kutuda WhatsApp/e-posta yedek yolu: **evet**.
