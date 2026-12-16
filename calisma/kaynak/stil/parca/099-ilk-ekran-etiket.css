@@ -1,0 +1,5 @@
+/* 16.12.2026: ilk ekrandaki müşteri paketlerinin etiketi (fotoğrafın sol altında, sade yazı) */
+html body .hl-ac .hl-pk-not{position:absolute;left:calc(14% + 24px);bottom:26px;z-index:4;margin:0;max-width:calc(86% - 260px);font-size:14px;line-height:1.3;font-weight:600;color:#fff;opacity:.92;text-shadow:0 1px 6px rgba(6,20,80,.7);pointer-events:none}
+html body .hl-ac .hl-pk-not::before{content:"";display:inline-block;width:18px;height:2px;background:currentColor;vertical-align:middle;margin-right:8px;opacity:.8}
+[dir=rtl] .hl-ac .hl-pk-not::before{margin-right:0;margin-left:8px}
+@media(max-width:960px){html body .hl-ac .hl-pk-not{left:16px;bottom:18px;max-width:calc(100% - 170px);font-size:12.5px}}

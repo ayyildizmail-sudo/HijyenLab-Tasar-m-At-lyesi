@@ -42,7 +42,9 @@
    "095-sira.css",
    "096-atolye-kutu.css",
    "097-mockup-zemin.css",
-   "098-toptan.css"
+   "098-toptan.css",
+   "099-ilk-ekran-etiket.css",
+   "100-atolye-yedek.css"
   ],
   "ana-bg": [
    "001-d7-mobil.css",
@@ -86,7 +88,9 @@
    "095-sira.css",
    "096-atolye-kutu.css",
    "097-mockup-zemin.css",
-   "098-toptan.css"
+   "098-toptan.css",
+   "099-ilk-ekran-etiket.css",
+   "100-atolye-yedek.css"
   ],
   "ana-de": [
    "001-d7-mobil.css",
@@ -130,7 +134,9 @@
    "095-sira.css",
    "096-atolye-kutu.css",
    "097-mockup-zemin.css",
-   "098-toptan.css"
+   "098-toptan.css",
+   "099-ilk-ekran-etiket.css",
+   "100-atolye-yedek.css"
   ],
   "ana-el": [
    "001-d7-mobil.css",
@@ -174,7 +180,9 @@
    "095-sira.css",
    "096-atolye-kutu.css",
    "097-mockup-zemin.css",
-   "098-toptan.css"
+   "098-toptan.css",
+   "099-ilk-ekran-etiket.css",
+   "100-atolye-yedek.css"
   ],
   "ana-en": [
    "001-d7-mobil.css",
@@ -218,7 +226,9 @@
    "095-sira.css",
    "096-atolye-kutu.css",
    "097-mockup-zemin.css",
-   "098-toptan.css"
+   "098-toptan.css",
+   "099-ilk-ekran-etiket.css",
+   "100-atolye-yedek.css"
   ],
   "ana-es": [
    "001-d7-mobil.css",
@@ -262,7 +272,9 @@
    "095-sira.css",
    "096-atolye-kutu.css",
    "097-mockup-zemin.css",
-   "098-toptan.css"
+   "098-toptan.css",
+   "099-ilk-ekran-etiket.css",
+   "100-atolye-yedek.css"
   ],
   "ana-fr": [
    "001-d7-mobil.css",
@@ -306,7 +318,9 @@
    "095-sira.css",
    "096-atolye-kutu.css",
    "097-mockup-zemin.css",
-   "098-toptan.css"
+   "098-toptan.css",
+   "099-ilk-ekran-etiket.css",
+   "100-atolye-yedek.css"
   ],
   "ana-it": [
    "001-d7-mobil.css",
@@ -350,7 +364,9 @@
    "095-sira.css",
    "096-atolye-kutu.css",
    "097-mockup-zemin.css",
-   "098-toptan.css"
+   "098-toptan.css",
+   "099-ilk-ekran-etiket.css",
+   "100-atolye-yedek.css"
   ],
   "ana-ro": [
    "001-d7-mobil.css",
@@ -394,7 +410,9 @@
    "095-sira.css",
    "096-atolye-kutu.css",
    "097-mockup-zemin.css",
-   "098-toptan.css"
+   "098-toptan.css",
+   "099-ilk-ekran-etiket.css",
+   "100-atolye-yedek.css"
   ],
   "ana-ru": [
    "001-d7-mobil.css",
@@ -438,7 +456,9 @@
    "095-sira.css",
    "096-atolye-kutu.css",
    "097-mockup-zemin.css",
-   "098-toptan.css"
+   "098-toptan.css",
+   "099-ilk-ekran-etiket.css",
+   "100-atolye-yedek.css"
   ],
   "ana-tr": [
    "001-d7-mobil.css",
@@ -481,7 +501,9 @@
    "095-sira.css",
    "096-atolye-kutu.css",
    "097-mockup-zemin.css",
-   "098-toptan.css"
+   "098-toptan.css",
+   "099-ilk-ekran-etiket.css",
+   "100-atolye-yedek.css"
   ],
   "urun-01": [
    "002-kesit.css",

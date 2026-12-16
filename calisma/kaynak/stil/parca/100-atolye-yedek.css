@@ -1,0 +1,10 @@
+/* 16.12.2026: atölye açılamazsa yedek yol kutusu */
+html body .hl-at .hl-yedek{margin:0;padding:22px 24px;border-radius:18px;background:#fff;border:1px solid #dbe5f5;box-shadow:0 10px 30px rgba(10,31,123,.10);color:#1d2a44;font-family:Blinker,"Noto Sans Arabic",Helvetica,Arial,sans-serif}
+html body .hl-at .hl-yedek[hidden]{display:none!important}
+html body .hl-at .hl-yedek b{display:block;font-size:20px;color:#0b2286;margin:0 0 6px}
+html body .hl-at .hl-yedek p{margin:0 0 14px;font-size:16px;line-height:1.5}
+html body .hl-at .hl-yedek-d{display:flex;flex-wrap:wrap;gap:10px}
+html body .hl-at .hl-yedek-d a{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none}
+html body .hl-at .hl-yedek-wa{background:#128c4a;color:#fff}
+html body .hl-at .hl-yedek-ep{background:#fff;color:#1638c4;border:2px solid #1638c4}
+@media(max-width:560px){html body .hl-at .hl-yedek-d a{flex:1 1 100%}}
