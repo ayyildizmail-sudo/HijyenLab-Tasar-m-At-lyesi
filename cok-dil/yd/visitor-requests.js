@@ -24,7 +24,7 @@ function requestError(p){
   const carton=commercial().cartons[p.productId];
   if(p.quantity!==null&&(!carton||!Number.isSafeInteger(p.quantity)||p.quantity<carton||p.quantity%carton!==0))return 'Baskısız adedi ürünün tam koli katı olarak seçin.';
  }
- if(p.kind==='complete'&&p.productId==='OSHIBORI'&&p.printMode==='printed'&&(!Number.isSafeInteger(p.quantity)||p.quantity<3000))return 'Baskılı Oshibori için en az 3.000 adet seçin.';
+ if(!foreignMarket()&&p.kind==='complete'&&p.productId==='OSHIBORI'&&p.printMode==='printed'&&(!Number.isSafeInteger(p.quantity)||p.quantity<3000))return 'Baskılı Oshibori için en az 3.000 adet seçin.';
  if(p.customFragrance!==undefined&&(typeof p.customFragrance!=='string'||p.customFragrance.length>60||p.fragrance!==null||p.printMode!=='printed'))return 'Özel koku bilgisini kontrol edin (en çok 60 karakter).';
  const customMin=root.Fragrance?.customMinimum?.(p.productId)||(p.productId==='OSHIBORI'?10000:20000);if(p.customFragrance?.trim()&&p.quantity!==null&&(!Number.isSafeInteger(p.quantity)||p.quantity<customMin))return 'Özel koku için en az '+customMin.toLocaleString('tr-TR')+' adet seçin.';
  if(p.kind==='complete'&&(!p.contact.companyName?.trim()||!p.productId||!p.quantity||!(p.fragrance||p.customFragrance?.trim())||(p.printMode==='printed'&&!p.design)))return 'Tam talep için ürün ve teklif adımlarını tamamlayın.';

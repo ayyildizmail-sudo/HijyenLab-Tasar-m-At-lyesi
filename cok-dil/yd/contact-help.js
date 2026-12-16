@@ -16,11 +16,19 @@
   function heaterLine() {
     try { const h = root.HijyenLabHeaterOffer; return h ? h.requestLine(root.selectedProductId) : ''; } catch { return ''; }
   }
+  function sourceTag(search) {
+    let raw = '';
+    try { raw = new URLSearchParams(search == null ? (root.location && root.location.search) || '' : String(search)).get('kaynak') || ''; } catch { return ''; }
+    const code = raw.trim().toUpperCase();
+    return code.length <= 24 && /^[A-Z0-9]{1,12}(?:-[A-Z0-9]{1,12}){0,3}$/.test(code) ? '(#' + code + ')' : '';
+  }
+  function sourceLine() { const tag = sourceTag(); return tag ? '\n' + tag : ''; }
   function summaryDraftText() {
     const context = summaryContext();
     if (!context) return null;
-    return (context.printMode === 'unprinted' ? 'Merhaba, baskısız ürün teklifini görüşmek istiyorum.\nBaskısız; klişe uygulanmaz.' : 'Merhaba, bu tasarımı görüşmek istiyorum.') + (context.business ? '\nİşletme: ' + context.business : '') + '\nÜrün: ' + context.product + '\nAdet: ' + (Number.isFinite(Number(context.quantity)) ? Number(context.quantity).toLocaleString('tr-TR') : context.quantity) + '\nKoku: ' + context.fragrance + (context.price.length ? '\n' + context.price.join('\n') + '\nBu ön teklif 15 gün geçerlidir.' : '') + reorderLine() + heaterLine();
+    return (context.printMode === 'unprinted' ? 'Merhaba, baskısız ürün teklifini görüşmek istiyorum.\nBaskısız; klişe uygulanmaz.' : 'Merhaba, bu tasarımı görüşmek istiyorum.') + (context.business ? '\nİşletme: ' + context.business : '') + '\nÜrün: ' + context.product + '\nAdet: ' + (Number.isFinite(Number(context.quantity)) ? Number(context.quantity).toLocaleString('tr-TR') : context.quantity) + '\nKoku: ' + context.fragrance + (context.price.length ? '\n' + context.price.join('\n') + '\nBu ön teklif 15 gün geçerlidir.' : '') + reorderLine() + heaterLine() + sourceLine();
   }
+  function summaryDirectLink() { const text = summaryDraftText(); return text ? messageLink(text) : null; }
   function openSummaryDraft(options) {
     const context = summaryContext(), text = summaryDraftText();
     if (!context || !text || !showDifferentProductDraft) return false;
@@ -238,7 +246,7 @@
     if (root.ResizeObserver) new root.ResizeObserver(measure).observe(bar);
     updateViewport();
   }
-  const api = Object.freeze({ CONTACT, links, messageLink, buildMessage, differentProductMessage, openDifferentProductDraft, summaryDraftText, openSummaryDraft, setSummaryHandler, openInstitutionDraft, openDeclaredQuoteDraft, mount });
+  const api = Object.freeze({ CONTACT, links, messageLink, buildMessage, differentProductMessage, openDifferentProductDraft, summaryDraftText, summaryDirectLink, sourceTag, openSummaryDraft, setSummaryHandler, openInstitutionDraft, openDeclaredQuoteDraft, mount });
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else {
     root.HijyenLabContactHelp = api;

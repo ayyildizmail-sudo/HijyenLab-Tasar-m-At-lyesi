@@ -21,12 +21,23 @@
   function heaterLine() {
     try { const h = root.HijyenLabHeaterOffer; return h ? h.requestLine(root.selectedProductId) : ''; } catch { return ''; }
   }
-  // Teklif ekranı mesajı (WhatsApp taslağı ve telefonda paylaş menüsü aynı metni kullanır).
+  // Reklam kaynağı kodu: ana site iframe adresine &kaynak=IG-OSH12 ekler; teklif mesajının sonuna "(#IG-OSH12)" yazılır.
+  // Yalnız harf/rakam ve en çok 3 tire, en çok 24 karakter; büyük harfe çevrilir. Uymayan değer yok sayılır.
+  function sourceTag(search) {
+    let raw = '';
+    try { raw = new URLSearchParams(search == null ? (root.location && root.location.search) || '' : String(search)).get('kaynak') || ''; } catch { return ''; }
+    const code = raw.trim().toUpperCase();
+    return code.length <= 24 && /^[A-Z0-9]{1,12}(?:-[A-Z0-9]{1,12}){0,3}$/.test(code) ? '(#' + code + ')' : '';
+  }
+  function sourceLine() { const tag = sourceTag(); return tag ? '\n' + tag : ''; }
+  // Teklif ekranı mesajı (WhatsApp taslağı ve telefondaki doğrudan bağlantı aynı metni kullanır).
   function summaryDraftText() {
     const context = summaryContext();
     if (!context) return null;
-    return (context.printMode === 'unprinted' ? 'Merhaba, baskısız ürün teklifini görüşmek istiyorum.\nBaskısız; klişe uygulanmaz.' : 'Merhaba, bu tasarımı görüşmek istiyorum.') + (context.business ? '\nİşletme: ' + context.business : '') + '\nÜrün: ' + context.product + '\nAdet: ' + (Number.isFinite(Number(context.quantity)) ? Number(context.quantity).toLocaleString('tr-TR') : context.quantity) + '\nKoku: ' + context.fragrance + (context.price.length ? '\n' + context.price.join('\n') + '\nBu ön teklif 15 gün geçerlidir.' : '') + reorderLine() + heaterLine();
+    return (context.printMode === 'unprinted' ? 'Merhaba, baskısız ürün teklifini görüşmek istiyorum.\nBaskısız; klişe uygulanmaz.' : 'Merhaba, bu tasarımı görüşmek istiyorum.') + (context.business ? '\nİşletme: ' + context.business : '') + '\nÜrün: ' + context.product + '\nAdet: ' + (Number.isFinite(Number(context.quantity)) ? Number(context.quantity).toLocaleString('tr-TR') : context.quantity) + '\nKoku: ' + context.fragrance + (context.price.length ? '\n' + context.price.join('\n') + '\nBu ön teklif 15 gün geçerlidir.' : '') + reorderLine() + heaterLine() + sourceLine();
   }
+  // Telefonda doğrudan HijyenLab sohbeti: wa.me/905425699869?text=… (teklif kodu ve varsa kaynak kodu mesajda).
+  function summaryDirectLink() { const text = summaryDraftText(); return text ? messageLink(text) : null; }
   // options.attachNote: bilgisayarda teklif JPG'si indirildi; WhatsApp'ta elle eklenmesi pencerede açıkça anlatılır.
   function openSummaryDraft(options) {
     const context = summaryContext(), text = summaryDraftText();
@@ -254,7 +265,7 @@
     if (root.ResizeObserver) new root.ResizeObserver(measure).observe(bar);
     updateViewport();
   }
-  const api = Object.freeze({ CONTACT, links, messageLink, buildMessage, differentProductMessage, openDifferentProductDraft, summaryDraftText, openSummaryDraft, setSummaryHandler, openInstitutionDraft, openDeclaredQuoteDraft, mount });
+  const api = Object.freeze({ CONTACT, links, messageLink, buildMessage, differentProductMessage, openDifferentProductDraft, summaryDraftText, summaryDirectLink, sourceTag, openSummaryDraft, setSummaryHandler, openInstitutionDraft, openDeclaredQuoteDraft, mount });
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else {
     root.HijyenLabContactHelp = api;

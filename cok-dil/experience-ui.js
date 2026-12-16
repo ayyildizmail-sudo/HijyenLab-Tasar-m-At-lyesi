@@ -64,10 +64,24 @@
     const note = doc.createElement('p'); note.className = 'hint'; note.textContent = 'Mesajı önce görüp düzenlersiniz. Görsel otomatik gönderilmez; isterseniz JPG’yi indirip WhatsApp’ta kendiniz ekleyebilirsiniz.';
     const discussionError = doc.createElement('p'); discussionError.id = 'summaryDiscussionError'; discussionError.setAttribute('role', 'alert'); discussionError.hidden = true;
     discuss.onclick = () => {
-      // Telefonda (dokunmatik + dosya paylaşımı destekli) teklif JPG'si ve mesaj tek adımda paylaş menüsüne verilir.
-      const shared = shareQuote(doc);
-      if (shared) { discussionError.hidden = true; shared.then(result => { if (result === 'shared') { try { root.HijyenLabAtolyeEvents?.send('hl_atolye_whatsapp', { hl_icerik: 'teklif', hl_yontem: 'sistem' }); } catch { /* ölçüm isteğe bağlı */ } } if (result === 'unsupported') fallback(); }); return; }
+      // Telefonda (dokunmatik ekran) doğrudan HijyenLab WhatsApp sohbeti açılır; mesajda teklif kodu vardır.
+      if (isTouch()) {
+        const link = root.HijyenLabContactHelp?.summaryDirectLink?.();
+        if (link) {
+          discussionError.hidden = true;
+          root.open(link, '_blank', 'noopener');
+          try { root.HijyenLabAtolyeEvents?.send('hl_atolye_whatsapp', { hl_icerik: 'teklif', hl_yontem: 'mesaj' }); } catch { /* ölçüm isteğe bağlı */ }
+          return;
+        }
+      }
       fallback();
+    };
+    // İkincil, ince düğme: teklif JPG'sini telefonun paylaş menüsüyle gönderir (yalnız dosya paylaşımı destekleniyorsa görünür).
+    const shareImage = doc.createElement('button'); shareImage.type = 'button'; shareImage.id = 'shareQuoteImage'; shareImage.className = 'textButton shareQuoteImage'; shareImage.textContent = 'Teklif görselini paylaş';
+    shareImage.hidden = !canShareFiles();
+    shareImage.onclick = () => {
+      const shared = shareQuote(doc);
+      if (shared) shared.then(result => { if (result === 'shared') { try { root.HijyenLabAtolyeEvents?.send('hl_atolye_paylas', { hl_yontem: 'sistem', hl_icerik: 'teklif' }); } catch { /* ölçüm isteğe bağlı */ } } });
     };
     const fallback = () => {
       // Bilgisayarda (dosya paylaşımı yok) teklif JPG'si önce indirilir; pencere ataçla eklemeyi anlatır.
@@ -78,7 +92,7 @@
       discussionError.hidden = opened;
       if (!opened) discussionError.textContent = 'Tasarım değişmiş olabilir. Teklif önizlemesini yeniden oluşturun.';
     };
-    discussion.append(discuss, note, discussionError);
+    discussion.append(discuss, shareImage, note, discussionError);
     root.HijyenLabContactHelp?.setSummaryHandler?.(() => { if (discuss.disabled) return false; discuss.onclick(); return true; });
     // Tek ana düğme toplamın hemen altında; diğer eylemler (kod, indir, ekibe gönder, düzenle) ikincil olarak altta kalır.
     if (summaryPanel) { const total = doc.getElementById('finalDetails'), back = doc.getElementById('summaryBack'); if (total) total.after(discussion); else if (back) back.before(discussion); else summaryPanel.append(discussion); }
@@ -105,6 +119,7 @@
     if (existing) onStatus(existing);
     sync();
   }
+  function isTouch() { try { return !!root.matchMedia?.('(pointer: coarse)').matches; } catch { return false; } }
   // Telefonda paylaş menüsü: navigator.share({files}) yalnız dokunmatik cihazda ve dosya paylaşımı destekleniyorsa.
   function canShareFiles() {
     const nav = root.navigator;
@@ -124,7 +139,7 @@
     let file; try { file = jpegFile(src); if (!root.navigator.canShare({ files: [file] })) return null; } catch { return null; }
     return root.navigator.share({ files: [file], text }).then(() => 'shared', error => (error && error.name === 'AbortError' ? 'cancelled' : 'unsupported'));
   }
-  const api = Object.freeze({ uploadFailure, onStatus, stepFromPanels, mount, canShareFiles, shareQuote });
+  const api = Object.freeze({ uploadFailure, onStatus, stepFromPanels, mount, canShareFiles, shareQuote, isTouch });
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else { root.HijyenLabExperience = api; if (root.document.readyState === 'loading') root.document.addEventListener('DOMContentLoaded', () => mount(root.document), { once: true }); else mount(root.document); }
 })(typeof window !== 'undefined' ? window : globalThis);

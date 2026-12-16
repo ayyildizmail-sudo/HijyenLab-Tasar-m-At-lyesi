@@ -11,6 +11,8 @@
 #uploadRecovery details { margin-top: 12px; font-size: 13px; line-height: 1.5; }
 #uploadRecovery summary { cursor: pointer; min-height: 28px; }
 #summaryDiscussion { margin: 18px 0; }
+#summaryDiscussion .shareQuoteImage { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 44px; margin: 8px 0 0; padding: 8px 14px; border: 1px solid #c9d7e7; border-radius: 999px; background: #fff; color: #1638c4; font-size: 15px; font-weight: 600; }
+#summaryDiscussion .shareQuoteImage[hidden] { display: none; }
 #summaryDiscussionError { color: #9e2020; font-size: 14px; }
 @media print { #journeyProgress, #uploadRecovery, #summaryDiscussion { display: none; } }
 
