@@ -77,3 +77,6 @@ for (const s of strings) {
   if (s in extra) assert.equal(extra[s].length, 10, 'dil sayısı: ' + s);
 }
 console.log('package-photo-ui: tamam (' + strings.size + ' metin)');
+// Çerçevenin kaynağı yalnız müşterinin yüklemesi: uygulamanın 'logo' kipinde yeniden yönlendirdiği ara görseller onun yerine geçmez.
+assert.match(ui, /if \(mode === 'auto' \|\| mode === 'photo'\) photoFile = raster\(file\) \? file : null;/);
+assert.doesNotMatch(ui, /\n\s*photoFile = raster\(file\) \? file : null;/);

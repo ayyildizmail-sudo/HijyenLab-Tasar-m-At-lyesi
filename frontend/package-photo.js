@@ -182,6 +182,9 @@
       for (let e = 0; e < n; e++) {
         const o = off + 2 + e * 12, tag = r16(o);
         if (tag === 0x010F || tag === 0x0110 || tag === 0x9003) return true;   // Make, Model, DateTimeOriginal
+        // Yön etiketi 2–8 (dönük/aynalı çekim): telefonlar yazar, tasarım programları yazmaz. Paylaşırken üretici/model
+        // silinen telefon fotoğraflarında çoğu zaman yalnız bu etiket kalır. 1 (düz) veya boş değer kanıt sayılmaz.
+        if (tag === 0x0112 && depth === 0) { const v = r16(o + 8); if (v >= 2 && v <= 8) return true; }
         if (tag === 0x8769 && visit(r32(o + 8), depth + 1)) return true;        // Exif alt dizini
       }
       return false;

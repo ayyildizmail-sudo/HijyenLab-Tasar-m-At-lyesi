@@ -65,6 +65,11 @@ function jpegWithExif(tags,le=true){
 assert.equal(PP.cameraPhoto(jpegWithExif([0x010F])),true,'Make');
 assert.equal(PP.cameraPhoto(jpegWithExif([0x0110],false)),true,'Model (büyük-endian)');
 assert.equal(PP.cameraPhoto(jpegWithExif([0x0112])),false,'yalnız yön etiketi kamera kanıtı değildir');
+// Yön etiketi değeriyle: 2–8 telefon çekimi izidir (üretici/model silinmiş olsa da); 1 (düz) kanıt değildir.
+function jpegWithOrientation(value,le=true){const u=jpegWithExif([0x0112],le),at=4+2+6+8+2+8;if(le){u[at]=value&255;u[at+1]=value>>8;}else{u[at]=value>>8;u[at+1]=value&255;}return u;}
+for(const v of [2,3,4,5,6,7,8])assert.equal(PP.cameraPhoto(jpegWithOrientation(v)),true,'yön '+v);
+assert.equal(PP.cameraPhoto(jpegWithOrientation(6,false)),true,'yön 6 (büyük-endian)');
+for(const v of [0,1,9,255])assert.equal(PP.cameraPhoto(jpegWithOrientation(v)),false,'yön '+v);
 assert.equal(PP.cameraPhoto(Uint8Array.from([0x89,0x50,0x4E,0x47])),false,'PNG');
 assert.equal(PP.cameraPhoto(Uint8Array.from([0xFF,0xD8,0xFF,0xDB,0,2])),false,'EXIF yok');
 // 7) Sayfaya bağlı; sunucuya istek yok.
