@@ -41,7 +41,8 @@
    "094-form-eposta.css",
    "095-sira.css",
    "096-atolye-kutu.css",
-   "097-mockup-zemin.css"
+   "097-mockup-zemin.css",
+   "098-toptan.css"
   ],
   "ana-bg": [
    "001-d7-mobil.css",
@@ -84,7 +85,8 @@
    "094-form-eposta.css",
    "095-sira.css",
    "096-atolye-kutu.css",
-   "097-mockup-zemin.css"
+   "097-mockup-zemin.css",
+   "098-toptan.css"
   ],
   "ana-de": [
    "001-d7-mobil.css",
@@ -127,7 +129,8 @@
    "094-form-eposta.css",
    "095-sira.css",
    "096-atolye-kutu.css",
-   "097-mockup-zemin.css"
+   "097-mockup-zemin.css",
+   "098-toptan.css"
   ],
   "ana-el": [
    "001-d7-mobil.css",
@@ -170,7 +173,8 @@
    "094-form-eposta.css",
    "095-sira.css",
    "096-atolye-kutu.css",
-   "097-mockup-zemin.css"
+   "097-mockup-zemin.css",
+   "098-toptan.css"
   ],
   "ana-en": [
    "001-d7-mobil.css",
@@ -213,7 +217,8 @@
    "094-form-eposta.css",
    "095-sira.css",
    "096-atolye-kutu.css",
-   "097-mockup-zemin.css"
+   "097-mockup-zemin.css",
+   "098-toptan.css"
   ],
   "ana-es": [
    "001-d7-mobil.css",
@@ -256,7 +261,8 @@
    "094-form-eposta.css",
    "095-sira.css",
    "096-atolye-kutu.css",
-   "097-mockup-zemin.css"
+   "097-mockup-zemin.css",
+   "098-toptan.css"
   ],
   "ana-fr": [
    "001-d7-mobil.css",
@@ -299,7 +305,8 @@
    "094-form-eposta.css",
    "095-sira.css",
    "096-atolye-kutu.css",
-   "097-mockup-zemin.css"
+   "097-mockup-zemin.css",
+   "098-toptan.css"
   ],
   "ana-it": [
    "001-d7-mobil.css",
@@ -342,7 +349,8 @@
    "094-form-eposta.css",
    "095-sira.css",
    "096-atolye-kutu.css",
-   "097-mockup-zemin.css"
+   "097-mockup-zemin.css",
+   "098-toptan.css"
   ],
   "ana-ro": [
    "001-d7-mobil.css",
@@ -385,7 +393,8 @@
    "094-form-eposta.css",
    "095-sira.css",
    "096-atolye-kutu.css",
-   "097-mockup-zemin.css"
+   "097-mockup-zemin.css",
+   "098-toptan.css"
   ],
   "ana-ru": [
    "001-d7-mobil.css",
@@ -428,7 +437,8 @@
    "094-form-eposta.css",
    "095-sira.css",
    "096-atolye-kutu.css",
-   "097-mockup-zemin.css"
+   "097-mockup-zemin.css",
+   "098-toptan.css"
   ],
   "ana-tr": [
    "001-d7-mobil.css",
@@ -470,7 +480,8 @@
    "093-kayma.css",
    "095-sira.css",
    "096-atolye-kutu.css",
-   "097-mockup-zemin.css"
+   "097-mockup-zemin.css",
+   "098-toptan.css"
   ],
   "urun-01": [
    "002-kesit.css",

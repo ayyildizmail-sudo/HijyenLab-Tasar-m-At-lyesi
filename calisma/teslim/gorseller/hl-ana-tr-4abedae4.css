@@ -831,3 +831,9 @@ html body .hl-at .hl-baslat .hl-baslat-i{width:60px;height:60px;align-self:cente
 .hl-yeni .gorsel.foto.sahne img.paket{background:none!important;box-shadow:none!important;border-radius:0!important;padding:0!important}
 .hl-blog .kart .r:not(.f){background:none!important}
 .hl-blog figure:not(.kapak){background:none!important}
+
+/* 16.12.2026 (madde 21): SSS altında "Toptan ve kurumsal siparişler" kısa bloğu */
+html body .hl-sss .hl-toptan{margin:30px 0 0;padding:22px 0 0;border-top:1px solid #dbe5f5}
+html body .hl-sss .hl-toptan h2{font-size:26px;line-height:1.2;margin:0 0 10px}
+html body .hl-sss .hl-toptan p{margin:0;font-size:17px;line-height:1.55;color:#1d2a44}
+@media (max-width:600px){html body .hl-sss .hl-toptan h2{font-size:22px}html body .hl-sss .hl-toptan p{font-size:16px}}

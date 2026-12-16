@@ -242,6 +242,8 @@ def kabuk(L):
     h = b.find('</header>')
     e = b.find('</style>', h) + len('</style>')
     assert 0 <= d < h < e, L
+    # 16.12.2026 (madde 26): önizleme menüsü atölye alan adına gitmesin; ürün bağlantıları P + 'sayfa/...' olmalı
+    assert 'atolye.hijyenlab.com' not in b[d:h], (L, 'önizleme üst menüsünde atolye.hijyenlab.com bağlantısı kaldı')
     dil = re.search(r"data-diller='([^']*)'", b)
     dil = dil.group(1) if dil else None
     if dil and '"it"' not in dil:

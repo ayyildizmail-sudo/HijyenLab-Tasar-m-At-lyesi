@@ -2,3 +2,6 @@
 __pycache__/
 calisma/teslim/HijyenLab_Webmaster_Paketi.zip
 calisma/teslim/hijyenlab-kurulum.zip
+
+# 16.12.2026: teslim zip paketleri git'e konmaz (araclar/eklenti_paketle.py ve paketle.py üretir)
+calisma/teslim/*.zip

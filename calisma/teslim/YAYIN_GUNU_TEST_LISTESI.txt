@@ -47,7 +47,9 @@ B. DİLE ÖZEL
 
 C. SİTE GENELİ (bir kez)
   - Ayarlar → Okuma: "Arama motorlarının bu siteyi dizine eklemesini engelle" kutusu boş.
-  - hijyenlab.com ve http://www.hijyenlab.com → tek adımda https://www.hijyenlab.com/ (301).
+  - hijyenlab.com ve http://www.hijyenlab.com → tek adımda https://www.hijyenlab.com/ (301); güvenlik başlıkları
+    var; atölyede x-robots-tag: noindex var (curl -I ile; WEBMASTER_TALIMATI 1.11 f ve 0.9).
+  - axe DevTools: TR, EN, AR ana sayfa ve bir ürün sayfası → "Critical" ve "Serious" hata yok.
   - /olmayan-xyz/ ve /de/olmayan-xyz/ → 404 (ana sayfaya gitmiyor).
   - YONLENDIRME_LISTESI.txt'teki her eski adres → doğru yeni sayfa (301).
   - /test-anasayfa/ → 404.

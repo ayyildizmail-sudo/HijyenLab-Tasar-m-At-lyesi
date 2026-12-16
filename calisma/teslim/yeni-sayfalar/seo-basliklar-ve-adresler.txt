@@ -25,8 +25,8 @@ ES  Adres:     /es/oshibori/
     Açıklama:  Oshibori 100% algodón con su logotipo, envasado individualmente, para hoteles y restaurantes. Servicio caliente o frío. Muestras gratis.
 
 RU  Adres:     /ru/oshibori/
-    Başlık:    Осибори с логотипом: горячие полотенца из 100% хлопка
-    Açıklama:  Oshibori (oshibori) из 100% хлопка с Вашим логотипом, в индивидуальной упаковке, для отелей и ресторанов. Горячая и холодная подача. Бесплатные образцы.
+    Başlık:    Осибори (oshibori) с логотипом: горячие полотенца из 100% хлопка
+    Açıklama:  Осибори (oshibori) из 100% хлопка с вашим логотипом, в индивидуальной упаковке, для отелей и ресторанов. Горячая и холодная подача. Бесплатные образцы.
 
 RO  Adres:     /ro/oshibori/
     Başlık:    Oshibori cu logo · Prosop cald din bumbac 100% | HijyenLab
@@ -37,12 +37,12 @@ AR  Adres:     /ar/oshibori/
     Açıklama:  مناشف Oshibori من القطن 100%، مغلّفة بشكل فردي ومطبوعة بشعاركم للفنادق والمطاعم. تُقدَّم ساخنة مع جهاز التسخين أو باردة من الثلاجة. عينات مجانية.
 
 EL  Adres:     /el/oshibori/
-    Başlık:    Oshibori με λογότυπο · Ζεστή πετσέτα 100% βαμβάκι
+    Başlık:    Οσιμπόρι (oshibori) με λογότυπο · Ζεστή πετσέτα 100% βαμβάκι
     Açıklama:  Oshibori από 100% βαμβάκι, ατομικά συσκευασμένο, με λογότυπο για ξενοδοχεία και εστιατόρια. Ζεστό με θερμαντήρα, κρύο από το ψυγείο. Δωρεάν δείγματα.
 
 BG  Adres:     /bg/oshibori/
-    Başlık:    Oshibori с лого · Топла кърпа от 100% памук | HijyenLab
-    Açıklama:  Oshibori от 100% памук с Вашето лого, индивидуално опаковани, за хотели и ресторанти. Топли с нагревател, студени от хладилника. Безплатни мостри.
+    Başlık:    Ошибори (oshibori) с лого · Топла кърпа от 100% памук | HijyenLab
+    Açıklama:  Oshibori от 100% памук с вашето лого, индивидуално опаковани, за хотели и ресторанти. Топли с нагревател, студени от хладилника. Безплатни мостри.
 
 IT  Adres:     /it/oshibori/
     Başlık:    Oshibori con logo · Salvietta calda in cotone | HijyenLab
@@ -183,7 +183,7 @@ EL  Adres:     /el/ygres-petsetes-rolo/
 
 BG  Adres:     /bg/naviti-mokri-karpi/
     Başlık:    Навити мокри кърпи с лого 25×30 см | HijyenLab
-    Açıklama:  Навити мокри кърпи с Вашето лого за хотели, ресторанти и кафенета. 25×25, 25×30, 30×30, 30×35 см; здрав плат 60 г/м², четири аромата. Безплатни мостри.
+    Açıklama:  Навити мокри кърпи с вашето лого за хотели, ресторанти и кафенета. 25×25, 25×30, 30×30, 30×35 см; здрав плат 60 г/м², четири аромата. Безплатни мостри.
 
 IT  Adres:     /it/salviette-rinfrescanti-in-rotolo/
     Başlık:    Salviette rinfrescanti arrotolate con logo | HijyenLab

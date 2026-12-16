@@ -13,7 +13,7 @@ Nereye: WordPress sayfa adresi (kalıcı bağlantı) + Yoast SEO başlığı ve 
 
 02  Adres:     /bg/blog/kakvo-e-oshibori/
     Dosya:     02-kakvo-e-oshibori.html
-    Başlık:    Какво е oshibori? Топла кърпа от памук | HijyenLab
+    Başlık:    Какво е ошибори (oshibori)? Топла кърпа от памук | HijyenLab
     Açıklama:  Какво е oshibori, с какво се различава от мократа кърпа и как се затопля? Употреба на топлата кърпа от 100% памук и за кого е подходяща.
 
 03  Adres:     /bg/blog/servirane-na-topli-karpi-v-restorant/
@@ -39,12 +39,12 @@ Nereye: WordPress sayfa adresi (kalıcı bağlantı) + Yoast SEO başlığı ve 
 07  Adres:     /bg/blog/kakvo-e-ifra-aromati-mokri-karpi/
     Dosya:     07-kakvo-e-ifra-aromati-mokri-karpi.html
     Başlık:    Какво е IFRA? Аромати на мокри кърпи | HijyenLab
-    Açıklama:  Какво е IFRA и какво означава аромат, съответстващ на IFRA? Аромати за мокри кърпи, MSDS и съвети за избор на аромат за Вашия бизнес.
+    Açıklama:  Какво е IFRA и какво означава аромат, съответстващ на IFRA? Аромати за мокри кърпи, MSDS и съвети за избор на аромат за вашия бизнес.
 
 08  Adres:     /bg/blog/izbor-na-mokri-karpi-za-hotel-i-restorant/
     Dosya:     08-izbor-na-mokri-karpi-za-hotel-i-restorant.html
     Başlık:    Мокри кърпи за хотели и ресторанти: избор | HijyenLab
-    Açıklama:  Подходящите мокри кърпи за Вашия хотел или ресторант: ръководство стъпка по стъпка за продукт, размер, аромат, топло или студено сервиране и нагревател.
+    Açıklama:  Подходящите мокри кърпи за вашия хотел или ресторант: ръководство стъпка по стъпка за продукт, размер, аромат, топло или студено сервиране и нагревател.
 
 09  Adres:     /bg/blog/aromatna-mokra-karpa-ili-karpichka-s-odekolon/
     Dosya:     09-aromatna-mokra-karpa-ili-karpichka-s-odekolon.html

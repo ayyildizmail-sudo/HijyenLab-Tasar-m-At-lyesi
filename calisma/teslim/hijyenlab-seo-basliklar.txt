@@ -8,7 +8,7 @@ TR  /
   Açıklama:  Otel, restoran ve kurumlara logolu rulo ıslak havlu, sıcak/soğuk havlu, ıslak mendil ve oshibori. Ücretsiz numune, 2 saatte ücretsiz tasarım.
 
 EN  /en/
-  Title:       Custom Printed Wet Wipes & Refreshing Towels | HijyenLab
+  Title:       Custom Wet Wipes & Refresher Towels Manufacturer | HijyenLab
   Description: Logo-printed rolled wet towels, hot and cold towels, wet wipes and oshibori for hotels, restaurants and companies. Free samples, free design in 2 hours.
 
 DE  /de/
@@ -28,7 +28,7 @@ RU  /ru/
   Описание:     Производитель свёрнутых влажных полотенец, горячих и холодных полотенец, влажных салфеток и oshibori с вашим логотипом для отелей и ресторанов.
 
 RO  /ro/
-  Titlu:        Șervețele umede personalizate cu logo | HijyenLab
+  Titlu:        Producător de șervețele umede cu logo | HijyenLab
   Descriere:    Producător de șervețele umede rulate, prosoape calde și reci, șervețele în plic și oshibori cu logo pentru hoteluri și restaurante. Mostre gratuite.
 
 AR  /ar/
@@ -44,7 +44,7 @@ BG  /bg/
   Описание:     Производител на навити мокри кърпи, топли и студени кърпи, мокри кърпички и oshibori с вашето лого за хотели и ресторанти. Безплатни мостри.
 
 IT  /it/
-  Titolo:       Salviette rinfrescanti personalizzate con logo | HijyenLab
+  Titolo:       Salviette rinfrescanti con logo – produttore | HijyenLab
   Descrizione:  Salviette rinfrescanti arrotolate, salviette calde e fredde, salviettine umidificate e oshibori con logo per hotel e ristoranti. Campioni gratuiti.
 
 

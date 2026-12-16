@@ -5,12 +5,14 @@ SÜRE (gerçekçi):
   - Sitenin kendisi: yaklaşık 1 iş günü (deneme sitesinde prova, kurulum, 11 dilin menüsü, GTM, testler).
   Önerilen takvim: yayından 2 gün önce 0. bölüm · 1 gün önce 1. bölüm · yayın günü 2. bölüm · ertesi gün 3. bölüm.
   Yayın tarihini ve saatini, yayın günü nöbetçisini (WhatsApp, atölye paneli ve info@ e-postasını izleyecek kişi)
-  HijyenLab ile birlikte belirleyin. Yayını mesai saatinde, hafta içi (cuma hariç) yapın.
+  HijyenLab ile birlikte belirleyin. Yayını hafta içi (cuma hariç) yapın.
 
-Size gereken dosyalar: hijyenlab-kurulum.zip (WordPress eklentisi, yaklaşık 31 MB) ve bu talimat.
-Yardımcı listeler (bu pakette): MENU_LISTESI.txt, YONLENDIRME_LISTESI.txt, YAYIN_GUNU_TEST_LISTESI.txt,
-ATOLYE_CLOUDFLARE_KURULUM.md. yedek-elle-kurulum/ yalnızca eklenti kullanılamazsa içindir; arsiv/ KULLANILMAZ
-(içindeki belgeler eskidir, GEÇERSİZ).
+Pakette yalnız iki dosya var: hijyenlab-kurulum.zip (WordPress eklentisi, yaklaşık 37 MB) ve bu talimat.
+Yardımcı listeler bu dosyanın SONUNDA, ek olarak durur (ayrı dosya yoktur):
+  EK A · MENU_LISTESI           EK B · YONLENDIRME_LISTESI      EK C · YAYIN_GUNU_TEST_LISTESI
+  EK D · YAYIN_PROVASI (deneme sitesinde 15 dakikalık kontrol)  EK E · ATOLYE_CLOUDFLARE_KURULUM
+Metinde "MENU_LISTESI.txt" gibi bir ad geçerse, o adın ekine bakın. Elinizde bu paketten önce gelmiş başka
+talimat ya da liste varsa KULLANMAYIN; geçerli olan yalnız bu dosyadır.
 
 Eklenti şunları kendisi yapar:
   - 11 dilde (tr en de fr es ru ro ar el bg it) 6 ürün sayfası, blog sayfası ve 21 blog yazısı
@@ -60,6 +62,12 @@ düğmesine BASMAYIN: düğme kurulumu yapar ve siteyi aynı anda yayına alır,
       atolye alt adresinin DNS kaydını elle açmayın; yayın sırasında oluşur.
   0.8 Kabul: https://atolye.hijyenlab.com/?lang=tr ve https://atolye.hijyenlab.com/yd/?lang=en açılıyor;
       /admin giriş istemeden açılmıyor; node scripts/admin-spoof-check.mjs https://atolye.hijyenlab.com → GEÇTİ.
+  0.9 Atölye arama sonuçlarında ayrıca çıkmasın: Cloudflare → hijyenlab.com → Rules → Transform Rules →
+      "Modify Response Header" → yeni kural:
+        Koşul: Hostname equals atolye.hijyenlab.com
+        İşlem: Set static · başlık adı X-Robots-Tag · değer noindex
+      Kaydedin. Kontrol: curl -sI "https://atolye.hijyenlab.com/?lang=tr" | grep -i x-robots → "x-robots-tag: noindex".
+      (Atölye koduna dokunulmaz. Bu kural yalnız atölye alt adresine uygulanır; www.hijyenlab.com etkilenmez.)
   Not: Atölye yalnız www.hijyenlab.com ve hijyenlab.com içinde açılır; deneme sitesinde kutu boş görünür, bu
   normaldir (deneme adresini bize yazarsanız geçici izin eklenir). Önbellek/güvenlik eklentileri iframe'i
   engellememeli. Cloudflare'e geçiş geri alınmaz (ad sunucusunu geri çevirmek yine 1–2 gün); kalıcı sayın.
@@ -118,7 +126,59 @@ düğmesine BASMAYIN: düğme kurulumu yapar ve siteyi aynı anda yayına alır,
         bilgisayar). Sayfa başlığı iki kez çıkmamalı, yükleme ekranı ve tema "yukarı çık" düğmesi görünmemeli.
       - "Ürünler" menüsünü klavyeyle (Tab ve Enter) ve telefonda deneyin: alt menü açılmalı, 6 sayfa tıklanmalı.
       - Yedekten geri yüklemeyi bir kez deneyin.
+      - Sonra EK D'deki (YAYIN_PROVASI) 15 dakikalık listeyi deneme sitesinde baştan sona işaretleyin.
       Atölye kutusu deneme sitesinde boş görünür; bu normaldir.
+
+  1.11 SUNUCU AYARLARI (.htaccess, yaklaşık 30 dk). Bugün http://hijyenlab.com önce https://hijyenlab.com'a,
+      sonra https://www.hijyenlab.com'a gidiyor (2 adım). Hedef: her istek TEK 301 ile https://www.hijyenlab.com/.
+      Önce: cPanel → Dosya Yöneticisi → public_html/.htaccess dosyasının kopyasını alın (.htaccess-yedek).
+      a) cPanel → Alan Adları → "Force HTTPS Redirect" açıksa KAPATIN (bu kural onun yerine geçer).
+         .htaccess'te başka bir http→https ya da www kuralı varsa onu silin (çift kural 2 adım demektir).
+      b) Aşağıdaki bloğu .htaccess'in EN ÜSTÜNE, "# BEGIN WordPress" ve önbellek eklentisi bloklarının ÖNÜNE yapıştırın:
+
+# BEGIN HijyenLab sunucu
+<IfModule mod_rewrite.c>
+RewriteEngine On
+# SSL sertifikası yenilemesi (AutoSSL) yönlendirilmesin
+RewriteCond %{REQUEST_URI} !^/\.well-known/
+# http ya da www'siz istek -> tek adımda https://www.hijyenlab.com
+RewriteCond %{HTTPS} !=on [OR]
+RewriteCond %{HTTP_HOST} !^www\.hijyenlab\.com$ [NC]
+# yalnız ana alan adı (cpanel., webmail., mail., deneme sitesi adresi etkilenmez)
+RewriteCond %{HTTP_HOST} ^(www\.)?hijyenlab\.com$ [NC]
+RewriteRule ^ https://www.hijyenlab.com%{REQUEST_URI} [R=301,L,NE]
+</IfModule>
+<IfModule mod_headers.c>
+# HSTS: önce 5 dakika (300). Bir hafta sorunsuz geçince 31536000 (1 yıl) yapın.
+Header always set Strict-Transport-Security "max-age=300" "expr=%{HTTPS} == 'on'"
+Header always set X-Content-Type-Options "nosniff"
+Header always set X-Frame-Options "SAMEORIGIN"
+Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+# END HijyenLab sunucu
+
+      c) Bozuk satır: .htaccess'te "A10368000" geçen satırı arayın. Bugün resimlerde şu bozuk başlık çıkıyor:
+         "Expires: max-age=A10368000, public". Satır büyük olasılıkla şöyledir:
+           Header set Expires "max-age=A10368000, public"
+         Bu satırı SİLİN (önbellek süresini zaten "Cache-Control: max-age=10368000" veriyor; o kalır).
+         Satır WP Fastest Cache bloğunun içindeyse, WP Fastest Cache ayarlarını her kaydettiğinizde satır geri
+         gelebilir; kaydettikten sonra yeniden bakın.
+      d) HSTS süresi: ilk gün 300 kalsın. Bir hafta boyunca https ile sorun yoksa değeri 31536000 yapın.
+         "includeSubDomains" ve "preload" EKLEMEYİN (cpanel., webmail. gibi alt adresler etkilenir).
+      e) Barındırma firmasından isteyin (destek talebi): "HTTP/2 ve Brotli sıkıştırma açılsın." Bugün sunucu
+         HTTP/1.1 ve yalnız gzip ile çalışıyor. Bu ayar WordPress'ten ya da .htaccess'ten açılamaz.
+      f) Kontrol (bilgisayarın komut satırından; ilk üç adres TEK bir 301 ve doğru location vermeli):
+           curl -sI http://hijyenlab.com/en/        → 301, location: https://www.hijyenlab.com/en/
+           curl -sI http://www.hijyenlab.com/       → 301, location: https://www.hijyenlab.com/
+           curl -sI https://hijyenlab.com/de/       → 301, location: https://www.hijyenlab.com/de/
+           curl -sI https://www.hijyenlab.com/      → 200 ve şu 4 satır: strict-transport-security: max-age=300,
+                                                       x-content-type-options: nosniff, x-frame-options: SAMEORIGIN,
+                                                       referrer-policy: strict-origin-when-cross-origin
+           curl -sIL http://hijyenlab.com/ | grep -ci "^location"   → 1 (tek adım)
+         Bir resim adresinde "max-age=A10368000" artık görünmemeli.
+         Site açılmazsa ya da yönlendirme döngüsü olursa: .htaccess-yedek dosyasını geri koyun ve bize yazın.
+      Not: Bu blok önce deneme sitesine eklenir (1.10). Deneme sitesinin adresi farklı olduğu için yönlendirme
+      orada çalışmaz; başlıklar çalışır. Yönlendirmeyi canlı sitede, bu adımda deneyin.
 
 
 2. YAYIN GÜNÜ (yaklaşık 4–5 saat, düşük trafik saatinde başlayın)
@@ -127,7 +187,7 @@ düğmesine BASMAYIN: düğme kurulumu yapar ve siteyi aynı anda yayına alır,
 
   2.2 EKLENTİYİ YÜKLEYİN (≈ 5 dk)
       Eklentiler → Yeni ekle → Eklenti yükle → hijyenlab-kurulum.zip → Şimdi kur → Etkinleştir.
-      Dosya yaklaşık 31 MB'tır (sunucunun yükleme sınırı en az 64 MB olmalı). "Dosya çok büyük" hatası çıkarsa: zip'i bilgisayarda açın, hijyenlab-kurulum
+      Dosya yaklaşık 37 MB'tır; yüklemesi bağlantıya göre 1–5 dakika sürer (sunucunun yükleme sınırı en az 64 MB olmalı). "Dosya çok büyük" hatası çıkarsa: zip'i bilgisayarda açın, hijyenlab-kurulum
       klasörünü FTP ile /wp-content/plugins/ içine yükleyin, sonra Eklentiler sayfasında "Etkinleştir".
 
   2.3 DÜĞMEYE BASIN (≈ 15–25 dk, bekleme)

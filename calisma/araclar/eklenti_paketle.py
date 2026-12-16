@@ -99,6 +99,32 @@ assert len(adresler) == len(set(adresler)), 'aynı adres iki kez'
 assert {s['dil'] for s in sayfalar} == set(DILLER)
 
 GORSEL_KLASOR = {'hijyenlab-site': 'gorseller', 'hijyenlab-yeni-sayfalar': 'yeni-sayfalar/gorseller', 'hijyenlab-blog': 'blog/gorseller'}
+GORSEL_UZANTI = ('.webp', '.jpg', '.jpeg', '.png', '.gif', '.svg', '.avif')
+
+
+def kullanilmayan_gorseller():
+    """16.12.2026 (madde 26): teslim/ altındaki hiçbir HTML/CSS (ve eklenti kodu) dosyasında adı geçmeyen görseller.
+    Silinmez; yalnız eklenti zip'ine konmaz. Paylaşım kartları (paylasim/) sayfalar.json ile kullanıldığı için bu
+    taramaya girmez."""
+    adlar = set()
+    kaynaklar = [f for f in glob.glob(T + '/**/*', recursive=True) if f.endswith(('.html', '.css', '.js'))]
+    kaynaklar += [f for f in glob.glob(KAYNAK + '/**/*', recursive=True) if f.endswith(('.php', '.js', '.css'))]
+    for f in kaynaklar:
+        if os.path.isfile(f):
+            adlar.update(re.findall(r'(?<![\w.-])([\w.-]+\.(?:webp|jpe?g|png|gif|svg|avif))', open(f, encoding='utf-8', errors='ignore').read()))
+    out = set()
+    for kl in GORSEL_KLASOR.values():
+        for ad in os.listdir(f'{T}/{kl}'):
+            if ad.lower().endswith(GORSEL_UZANTI) and ad not in adlar:
+                out.add(f'{kl}/{ad}')
+    return out
+
+
+KULLANILMAYAN = kullanilmayan_gorseller()
+if KULLANILMAYAN:
+    print('Pakete konmayan (hiçbir sayfada kullanılmayan) görseller:', len(KULLANILMAYAN))
+    for f in sorted(KULLANILMAYAN):
+        print('   ', f)
 
 
 TR_HARF = {'islak': 'ıslak', 'sicak': 'sıcak', 'soguk': 'soğuk', 'baskisiz': 'baskısız', 'baskili': 'baskılı', 'yesil': 'yeşil',
@@ -133,7 +159,7 @@ def gorsel_bilgi(sayfalar):
     for k, kl in GORSEL_KLASOR.items():
         adlar = sorted(os.listdir(f'{T}/{kl}'))
         for ad in adlar:
-            if not re.search(r'\.(webp|jpe?g|png)$', ad):
+            if not re.search(r'\.(webp|jpe?g|png)$', ad) or f'{kl}/{ad}' in KULLANILMAYAN:
                 continue
             kok = re.sub(r'-(?:480|600|800)(\.[a-z]+)$', r'\1', ad)
             if kok != ad and any(x.startswith(kok.rsplit('.', 1)[0]) and x != ad for x in adlar):
@@ -157,6 +183,8 @@ with zipfile.ZipFile(OUT, 'w', zipfile.ZIP_DEFLATED) as z:
         z.write(f"{T}/{s['dosya']}", 'hijyenlab-kurulum/veri/html/' + s['dosya'])
     for klasor, hedef in [('yeni-sayfalar/gorseller', 'hijyenlab-yeni-sayfalar'), ('blog/gorseller', 'hijyenlab-blog')]:
         for f in sorted(glob.glob(f'{T}/{klasor}/*')):
+            if os.path.relpath(f, T) in KULLANILMAYAN:
+                continue
             z.write(f, f'hijyenlab-kurulum/veri/gorseller/{hedef}/' + os.path.basename(f))
     for f in ['hijyenlab-paylasim-1200x630.jpg', 'hijyenlab-paylasim-1200x630-en.jpg', 'hijyenlab-logo-kobalt.svg', 'hijyenlab-logo-kobalt.png']:
         z.write(f'{T}/{f}', 'hijyenlab-kurulum/veri/gorseller/hijyenlab-site/' + f)
@@ -166,7 +194,7 @@ with zipfile.ZipFile(OUT, 'w', zipfile.ZIP_DEFLATED) as z:
         p_ = s_.get('paylasim', '')
         assert not p_ or '/' in p_ or os.path.isfile(f'{T}/{p_}') or os.path.isfile(f'{T}/paylasim/{p_}'), p_
     # ana sayfa görselleri: eklenti Hazırlıkta /wp-content/uploads/hijyenlab-site/ klasörüne kopyalar
-    ana_gorsel = sorted(f for f in glob.glob(f'{T}/gorseller/*') if os.path.isfile(f))
+    ana_gorsel = sorted(f for f in glob.glob(f'{T}/gorseller/*') if os.path.isfile(f) and os.path.relpath(f, T) not in KULLANILMAYAN)
     assert ana_gorsel, 'teslim/gorseller boş'
     for f in ana_gorsel:
         assert os.path.basename(f) not in ('hijyenlab-paylasim-1200x630.jpg', 'hijyenlab-paylasim-1200x630-en.jpg', 'hijyenlab-logo-kobalt.svg', 'hijyenlab-logo-kobalt.png'), f

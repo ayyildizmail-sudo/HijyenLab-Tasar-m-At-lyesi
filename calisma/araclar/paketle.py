@@ -1,58 +1,51 @@
 # Webmaster için TEK paket: calisma/teslim/HijyenLab_Webmaster_Paketi.zip
-# Kullanılan dosyalar numaralı klasörlerde; eski bölüm dosyaları ve eski talimatlar yalnızca arsiv/ içinde.
-# Sıra: derleme betikleri → son_duzeltmeler.py → paketle.py
-import os, glob, zipfile
+# 16.12.2026 (madde 26): pakette YALNIZ iki dosya var: hijyenlab-kurulum.zip ve WEBMASTER_TALIMATI.txt.
+# Yardımcı listeler (menü, yönlendirme, test, prova, atölye kurulumu) talimatın sonuna EK olarak eklenir.
+# arsiv/, yedek-elle-kurulum/ ve geçersiz belgeler artık pakete girmez (dosyalar teslim/ içinde durur).
+# Zip'ler git'e konmaz (.gitignore). Sıra: derleme betikleri → son_duzeltmeler.py → eklenti_paketle.py → paketle.py
+import os, re, zipfile
 
 K = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 T = K + '/teslim'
 OUT = T + '/HijyenLab_Webmaster_Paketi.zip'
-DILLER = ['tr', 'en', 'de', 'fr', 'es', 'ru', 'ro', 'ar', 'el', 'bg', 'it']
-plan = []  # (kaynak, zip içindeki yol)
+EKLENTI = T + '/hijyenlab-kurulum.zip'
+TALIMAT = T + '/WEBMASTER_TALIMATI.txt'
+EKLER = [  # (ek harfi, ad, kaynak dosya)
+    ('A', 'MENU_LISTESI', T + '/MENU_LISTESI.txt'),
+    ('B', 'YONLENDIRME_LISTESI', T + '/YONLENDIRME_LISTESI.txt'),
+    ('C', 'YAYIN_GUNU_TEST_LISTESI', T + '/YAYIN_GUNU_TEST_LISTESI.txt'),
+    ('D', 'YAYIN_PROVASI', K + '/docs/YAYIN_PROVASI.md'),
+    ('E', 'ATOLYE_CLOUDFLARE_KURULUM', T + '/ATOLYE_CLOUDFLARE_KURULUM.md'),
+]
 
+assert os.path.isfile(EKLENTI), 'önce araclar/eklenti_paketle.py'
+for _, _, f in EKLER:
+    assert os.path.isfile(f), f
 
-def ekle(src, hedef):
-    if os.path.isfile(src):
-        plan.append((src, hedef))
-    elif os.path.isdir(src):
-        for f in sorted(glob.glob(src + '/**/*', recursive=True)):
-            if os.path.isfile(f):
-                plan.append((f, hedef + '/' + os.path.relpath(f, src)))
+# Eklenti zip boyutu talimatta doğru yazsın: ölç, kaynaktaki "yaklaşık N MB" ifadelerini güncelle.
+mb = max(1, round(os.path.getsize(EKLENTI) / 1e6))
+t = open(TALIMAT, encoding='utf-8').read()
+t2 = re.sub(r'(hijyenlab-kurulum\.zip \(WordPress eklentisi, yaklaşık )\d+( MB\))', rf'\g<1>{mb}\2', t)
+t2 = re.sub(r"(Dosya yaklaşık )\d+( MB'tır)", rf'\g<1>{mb}\2', t2)
+assert t2.count(f'yaklaşık {mb} MB') >= 2, 'talimatta zip boyutu satırları bulunamadı'
+assert mb < 64, 'eklenti zip 64 MB sınırını aşıyor; talimattaki yükleme sınırını da güncelleyin'
+if t2 != t:
+    open(TALIMAT, 'w', encoding='utf-8').write(t2)
 
+# Tek talimat = ana metin + ekler
+parca = [t2.rstrip() + '\n']
+for harf, ad, f in EKLER:
+    baslik = f'EK {harf} · {ad}'
+    parca.append('\n\n' + '#' * 78 + '\n' + baslik + '\n' + '#' * 78 + '\n\n' + open(f, encoding='utf-8').read().rstrip() + '\n')
+tek = ''.join(parca)
+for yasak in ('yedek-elle-kurulum/', 'arsiv/'):
+    assert yasak not in tek, f'talimatta artık pakette olmayan klasör geçiyor: {yasak}'
 
-# Webmasterın kullandığı: talimat + kurulum eklentisi (eklenti_paketle.py üretir)
-assert os.path.isfile(T + '/hijyenlab-kurulum.zip'), 'önce araclar/eklenti_paketle.py'
-ekle(T + '/WEBMASTER_TALIMATI.txt', 'WEBMASTER_TALIMATI.txt')
-ekle(T + '/MENU_LISTESI.txt', 'MENU_LISTESI.txt')  # 09.12.2026 menü kurulumu
-ekle(T + '/YONLENDIRME_LISTESI.txt', 'YONLENDIRME_LISTESI.txt')  # 12.12.2026
-ekle(T + '/YAYIN_GUNU_TEST_LISTESI.txt', 'YAYIN_GUNU_TEST_LISTESI.txt')  # 12.12.2026
-ekle(T + '/hijyenlab-kurulum.zip', 'hijyenlab-kurulum.zip')
-ekle(T + '/ATOLYE_CLOUDFLARE_KURULUM.md', 'ATOLYE_CLOUDFLARE_KURULUM.md')  # atölye kurulumu (kaynak: atölye deposu ozellik/cloudflare)
-# Yedek yöntem: eklenti kullanılamazsa elle kurulum dosyaları
-Y = 'yedek-elle-kurulum/'
-ekle(T + '/ELLE_KURULUM_TALIMATI.txt', Y + 'ELLE_KURULUM_TALIMATI.txt')
-ekle(T + '/hijyenlab-baslik-kodu.html', Y + '1-baslik-kodu/hijyenlab-baslik-kodu.html')
-for L in DILLER:
-    ekle(f'{T}/hijyenlab-ana-sayfa-{L}.html', Y + f'2-ana-sayfalar/hijyenlab-ana-sayfa-{L}.html')
-for f in ['hijyenlab-seo-basliklar.txt', 'hijyenlab-paylasim-1200x630.jpg', 'hijyenlab-paylasim-1200x630-en.jpg']:
-    ekle(f'{T}/{f}', Y + f'2-ana-sayfalar/{f}')
-ekle(T + '/yeni-sayfalar', Y + '3-yeni-sayfalar')
-ekle(T + '/paylasim', Y + '6-paylasim-gorselleri')  # 09.12.2026
-for f in glob.glob(T + '/blog/*'):
-    ekle(f, Y + '4-blog/' + ('gorseller' if os.path.basename(f) == 'gorseller' else 'tr/' + os.path.basename(f)))
-for L in DILLER[1:]:
-    ekle(f'{T}/blog-diller/{L}', Y + f'4-blog/{L}')
-for f in ['llms.txt', 'hijyenlab-logo-kobalt.svg', 'hijyenlab-logo-kobalt.png', 'hijyenlab-form-eposta.php']:
-    ekle(f'{T}/{f}', Y + f'5-site-dosyalari/{f}')
-
-# arşiv: eski talimatlar (eski bölüm dosyaları 07.12.2026'da kaldırıldı: eski atölye adresi içeriyordu, kullanılmıyordu)
-for f in ['EK_AYRINTILI_TALIMAT.txt', 'SUNUCU_IHTIYAC_LISTESI.txt', 'hijyenlab-cerez-head.html',
-          'hijyenlab-kvkk-aydinlatma-metni.html', 'onizleme-masaustu.jpg', 'onizleme-telefon.jpg']:
-    ekle(f'{T}/{f}', 'arsiv/' + f)
-ekle(T + '/gorseller', 'arsiv/ana-sayfa-gorselleri-yedek')
-
-yollar = [h for _, h in plan]
-assert len(yollar) == len(set(yollar)), 'aynı yol iki kez'
 with zipfile.ZipFile(OUT, 'w', zipfile.ZIP_DEFLATED) as z:
-    for src, h in plan:
-        z.write(src, h)
-print(OUT, len(plan), 'dosya', round(os.path.getsize(OUT) / 1e6, 1), 'MB')
+    z.writestr('WEBMASTER_TALIMATI.txt', tek)
+    z.write(EKLENTI, 'hijyenlab-kurulum.zip')
+with zipfile.ZipFile(OUT) as z:
+    adlar = z.namelist()
+assert adlar == ['WEBMASTER_TALIMATI.txt', 'hijyenlab-kurulum.zip'], adlar
+print(OUT, len(adlar), 'dosya', round(os.path.getsize(OUT) / 1e6, 1), 'MB · eklenti', round(os.path.getsize(EKLENTI) / 1e6, 1), 'MB',
+      '· talimat', tek.count('\n'), 'satır')
