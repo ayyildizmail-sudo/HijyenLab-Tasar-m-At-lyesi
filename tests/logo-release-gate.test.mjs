@@ -20,8 +20,10 @@ try {
   await mkdir(join(tmp,'frontend'));await writeFile(join(tmp,'frontend/index.html'),'frontend only');
   // Yurt dışı sürümü (public/yd) derleyicisi burada sahte: yalnız çağrıldığı ve çıktı klasörünün public/yd olduğu denetlenir.
   await writeFile(join(tmp,'scripts/build-foreign.mjs'),"import {mkdir,writeFile} from 'node:fs/promises';await mkdir(process.argv[2],{recursive:true});await writeFile(process.argv[2]+'/index.html','yd');");
-  const passed=run();assert.equal(passed.status,0,passed.stderr);assert.equal(await readFile(join(tmp,'public/index.html'),'utf8'),'frontend only');
-  assert.equal(await readFile(join(tmp,'public/yd/index.html'),'utf8'),'yd');
+  // Paketleyici de sahte: public ve public/yd için (yurt dışı derlemesinden sonra) çağrıldığı denetlenir.
+  await writeFile(join(tmp,'scripts/bundle-frontend.mjs'),"import {appendFile} from 'node:fs/promises';await appendFile(process.argv[2]+'/index.html','+paket');");
+  const passed=run();assert.equal(passed.status,0,passed.stderr);assert.equal(await readFile(join(tmp,'public/index.html'),'utf8'),'frontend only+paket');
+  assert.equal(await readFile(join(tmp,'public/yd/index.html'),'utf8'),'yd+paket');
   await assert.rejects(access(join(tmp,'public/tests')));
   console.log('PASS missing fixture and failed test stop before public mutation; passing gate copies frontend only.');
 } finally {await rm(tmp,{recursive:true,force:true});}

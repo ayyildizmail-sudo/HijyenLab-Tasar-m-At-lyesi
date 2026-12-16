@@ -11,3 +11,8 @@ await cp('frontend', 'public', {recursive:true, filter: path => !path.endsWith('
 const { spawnSync } = await import('node:child_process');
 const yd = spawnSync(process.execPath, ['scripts/build-foreign.mjs', 'public/yd'], { stdio: 'inherit' });
 if (yd.status !== 0) throw new Error('Yurt dışı sürümü (public/yd) derlenemedi.');
+// Açılış dosya sayısını azalt (~160 → 8): betikler sırası korunarak paketlenir, CSS sayfaya gömülür (scripts/bundle-frontend.mjs).
+for (const dir of ['public', 'public/yd']) {
+  const b = spawnSync(process.execPath, ['scripts/bundle-frontend.mjs', dir], { stdio: 'inherit' });
+  if (b.status !== 0) throw new Error(dir + ' paketlenemedi.');
+}
