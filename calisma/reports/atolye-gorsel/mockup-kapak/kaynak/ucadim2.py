@@ -25,6 +25,14 @@ TEMA = {
                    numara=[(255, 255, 255)] * 3, numara_yazi=None, bag=(255, 255, 255), bag_ok=KOYU),
     'turkuaz': dict(zemin=((28, 176, 190), (40, 120, 210), (22, 56, 196)), bant=[(255, 255, 255)] * 3, bant_yazi=KOYU,
                     numara=[TURUNCU] * 3, numara_yazi=(255, 255, 255), bag=TURUNCU, bag_ok=(255, 255, 255)),
+    'gece': dict(zemin=((11, 34, 134), (22, 56, 196), (24, 160, 176)), bant=[KOYU] * 3, bant_yazi=(255, 255, 255),
+                 numara=[TURKUAZ] * 3, numara_yazi=(255, 255, 255), bag=TURKUAZ, bag_ok=(255, 255, 255)),
+    'gunbatimi': dict(zemin=((240, 128, 52), (228, 92, 84), (206, 62, 122)), bant=[(255, 255, 255)] * 3, bant_yazi=KOYU,
+                      numara=[MAVI] * 3, numara_yazi=(255, 255, 255), bag=(255, 255, 255), bag_ok=TURUNCU),
+    'mor': dict(zemin=((22, 56, 196), (112, 64, 196), (214, 69, 122)), bant=[(255, 255, 255)] * 3, bant_yazi=KOYU,
+                numara=[TURUNCU] * 3, numara_yazi=(255, 255, 255), bag=TURUNCU, bag_ok=(255, 255, 255)),
+    'nane': dict(zemin=((150, 228, 214), (40, 172, 184), (18, 104, 160)), bant=[(255, 255, 255)] * 3, bant_yazi=KOYU,
+                 numara=[TURUNCU] * 3, numara_yazi=(255, 255, 255), bag=TURUNCU, bag_ok=(255, 255, 255)),
 }
 SOLUK_BANT = (214, 222, 236)
 
@@ -62,7 +70,7 @@ def bantlar(c, tm, aktif):
         nr = T['numara'][i] if on else (255, 255, 255)
         nc = (x0 + 64, y0 + BANT // 2)
         d.ellipse([nc[0] - 38, nc[1] - 38, nc[0] + 38, nc[1] + 38], fill=nr + (255,))
-        ny = T['numara_yazi'] or (T['bant'][i] if on else SOLUK_BANT)
+        ny = (T['numara_yazi'] or T['bant'][i]) if on else SOLUK_BANT
         ortala_yaz(d, nc[0], nc[1] - 32, str(i + 1), F(56), ny + (255,))
         by = T['bant_yazi'] if on else (255, 255, 255)
         px = 50

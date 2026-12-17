@@ -1,13 +1,13 @@
 // Ana sayfayı müşteri gözüyle kaydeder: üstten açılır, atölye kutusuna kayar, kapak videosu kutuda oynar.
 // Kullanım: node sayfa_kayit.js <scratchpad> <tema> <masa|tel>
 const {chromium} = require('playwright'); const http = require('http'), fs = require('fs'), path = require('path');
-const S = process.argv[2], tm = process.argv[3], ad = process.argv[4], root = S + '/wt-pages';
+const S = process.argv[2], tm = process.argv[3], ad = process.argv[4], buyuk = process.argv[5] === 'buyuk', root = S + '/wt-pages';
 const port = 8800 + Math.floor(Math.random() * 900);
 const srv = http.createServer((q, r) => { let p = decodeURIComponent(q.url.split('?')[0]); let f = path.join(root, p);
   if (fs.existsSync(f) && fs.statSync(f).isDirectory()) f = path.join(f, 'index.html');
   if (!fs.existsSync(f)) { r.writeHead(404); return r.end(); } r.end(fs.readFileSync(f)); }).listen(port);
 const vp = ad === 'masa' ? {width: 1366, height: 768} : {width: 390, height: 844};
-const out = S + '/mk/kayit_' + tm + '_' + ad; fs.rmSync(out, {recursive: true, force: true}); fs.mkdirSync(out);
+const out = S + '/mk/kayit_' + tm + '_' + ad + (buyuk ? '_b' : ''); fs.rmSync(out, {recursive: true, force: true}); fs.mkdirSync(out);
 (async () => {
   const b = await chromium.launch();
   const pg = await b.newPage({viewport: vp, deviceScaleFactor: 2, isMobile: ad === 'tel', hasTouch: ad === 'tel'});
@@ -18,6 +18,7 @@ const out = S + '/mk/kayit_' + tm + '_' + ad; fs.rmSync(out, {recursive: true, f
     if (m) { const f = path.join(root, m[1]); if (fs.existsSync(f) && fs.statSync(f).isFile()) return r.fulfill({body: fs.readFileSync(f)}); }
     if (u.startsWith('http://localhost')) return r.continue(); return r.abort(); });
   await pg.goto('http://localhost:' + port + '/ana-sayfa/', {waitUntil: 'load'}).catch(() => {});
+  if (buyuk) await pg.addStyleTag({content: '@media (min-width:601px){html body .hl-at .hl-baslat{grid-template-columns:1fr !important;grid-template-areas:"g" "i" "b" "s" !important;grid-template-rows:auto !important;min-height:0 !important;row-gap:10px !important;padding:28px 28px 34px !important}html body .hl-at .hl-baslat .hl-baslat-g{height:auto !important;aspect-ratio:1680/860 !important;max-width:900px !important;margin:0 auto 10px !important}}'});
   await pg.evaluate(() => { const im = document.querySelector('img.hl-baslat-g'); const v = document.createElement('video');
     v.className = im.className; v.muted = true; v.playsInline = true; v.preload = 'auto'; v.src = '/kapak-video.webm';
     im.replaceWith(v); window.__v = v; });
