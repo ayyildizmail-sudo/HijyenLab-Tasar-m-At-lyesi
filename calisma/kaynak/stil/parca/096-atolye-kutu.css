@@ -1,11 +1,16 @@
-/* Yapı 17: atölye kutusunda atölyenin açılış ekranından önizleme (geç yüklenir) + ortada "logo yükle" simgesi.
-   Masaüstü: solda önizleme kartı, sağda düğme yazısı. Telefon: önizleme üstte, yazı altta. */
-html body .hl-at .hl-baslat{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-areas:"g ." "g i" "g b" "g s" "g .";grid-template-rows:1fr auto auto auto 1fr;align-content:center;align-items:center;justify-items:center;column-gap:40px;row-gap:10px;padding:32px 40px;min-height:360px}
-html body .hl-at .hl-baslat .hl-baslat-g{grid-area:g;width:100%;height:296px;object-fit:cover;object-position:50% 50%;border-radius:16px;background:#fff;border:1px solid rgba(20,40,90,.10);box-shadow:0 10px 30px rgba(20,40,90,.14)}
+/* Yapı 17 → 17.12.2026: atölye kutusunda "Üç adım" kapağı. Her ekranda kapak büyük ve üstte, "başlatın" düğmesi altında
+   (masaüstünde de telefondaki düzen). Kapak: önce sabit görsel (geç yüklenir); kutu ekrana gelince aynı boyutta video
+   görselin üstünde açılır. Hareket azaltma tercihinde ve veri tasarrufunda video hiç yüklenmez, sabit görsel kalır. */
+html body .hl-at .hl-baslat{display:grid;grid-template-columns:1fr;grid-template-areas:"g" "i" "b" "s";grid-template-rows:auto;align-content:center;align-items:center;justify-items:center;row-gap:10px;padding:28px 28px 34px;min-height:0}
+html body .hl-at .hl-baslat .hl-baslat-g{grid-area:g;position:relative;display:block;width:100%;max-width:900px;aspect-ratio:1680/860;height:auto;margin:0 auto 10px;border-radius:16px;overflow:hidden;background:#2fa9bb;box-shadow:0 10px 30px rgba(6,52,78,.18)}
+html body .hl-at .hl-baslat .hl-baslat-g img,html body .hl-at .hl-baslat .hl-baslat-g video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;margin:0;border:0;border-radius:0;max-width:none}
+html body .hl-at .hl-baslat .hl-baslat-g video{opacity:0;transition:opacity .35s ease}
+html body .hl-at .hl-baslat .hl-baslat-g.hl-oynuyor video{opacity:1}
 html body .hl-at .hl-baslat .hl-baslat-i{grid-area:i;margin-bottom:6px;width:72px;height:72px;padding:0;background:#1638c4;color:#fff;border:0;box-shadow:0 8px 22px rgba(22,56,196,.28)}
 html body .hl-at .hl-baslat b{grid-area:b}
 html body .hl-at .hl-baslat small{grid-area:s}
 html body .hl-at .hl-baslat:hover .hl-baslat-i,html body .hl-at .hl-baslat:focus-visible .hl-baslat-i{background:#0b2286}
-@media(max-width:760px){html body .hl-at .hl-baslat{grid-template-columns:1fr;grid-template-areas:"g" "i" "b" "s";grid-template-rows:auto;padding:16px 16px 26px;min-height:0;row-gap:8px}
-html body .hl-at .hl-baslat .hl-baslat-g{height:170px;margin-bottom:6px}
+@media(max-width:760px){html body .hl-at .hl-baslat{padding:16px 16px 26px;row-gap:8px}
+html body .hl-at .hl-baslat .hl-baslat-g{margin-bottom:6px;border-radius:12px}
 html body .hl-at .hl-baslat .hl-baslat-i{width:60px;height:60px;align-self:center}html body .hl-at .hl-baslat small{align-self:center}}
+@media(prefers-reduced-motion:reduce){html body .hl-at .hl-baslat .hl-baslat-g video{display:none}}
