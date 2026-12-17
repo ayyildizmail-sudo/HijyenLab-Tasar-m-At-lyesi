@@ -2,15 +2,15 @@
 // node canli_kayit.js <scratchpad> <masa|tel>
 // Not: test tarayıcısı MP4 (H.264) oynatamadığı için yalnız kapak videosu aynı videonun WebM kopyasıyla verilir; sayfanın geri kalanı canlı siteden gelir.
 const {chromium} = require('playwright'); const fs = require('fs');
-const S = process.argv[2], ad = process.argv[3];
-const URL = 'https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/ana-sayfa/';
+const S = process.argv[2], ad = process.argv[3], dil = process.argv[4] || 'tr';
+const URL = 'https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/ana-sayfa/' + (dil === 'tr' ? '' : dil + '/');
 const vp = ad === 'masa' ? {width: 1366, height: 768} : {width: 390, height: 844};
-const out = S + '/mk/canli_' + ad; fs.rmSync(out, {recursive: true, force: true}); fs.mkdirSync(out);
+const out = S + '/mk/canli_' + (dil === 'tr' ? '' : dil + '_') + ad; fs.rmSync(out, {recursive: true, force: true}); fs.mkdirSync(out);
 (async () => {
   const b = await chromium.launch();
   const pg = await b.newPage({viewport: vp, deviceScaleFactor: 2, isMobile: ad === 'tel', hasTouch: ad === 'tel'});
   await pg.addInitScript(() => { const o = HTMLMediaElement.prototype.canPlayType; HTMLMediaElement.prototype.canPlayType = function (t) { return /mp4/.test(t) ? 'probably' : o.call(this, t); }; });
-  await pg.route(/atolye-kapak-tr\.mp4/, r => r.fulfill({path: S + '/mk/canli_tr.webm', contentType: 'video/webm'}));
+  await pg.route(/atolye-kapak-\w+\.mp4/, r => r.fulfill({path: S + '/mk/canli_' + dil + '.webm', contentType: 'video/webm'}));
   await pg.goto(URL, {waitUntil: 'networkidle'}).catch(() => {});
   await pg.waitForTimeout(800);
   const cdp = await pg.context().newCDPSession(pg); const z = [];
@@ -18,7 +18,7 @@ const out = S + '/mk/canli_' + ad; fs.rmSync(out, {recursive: true, force: true}
     cdp.send('Page.screencastFrameAck', {sessionId: f.sessionId}).catch(() => {}); });
   await cdp.send('Page.startScreencast', {format: 'jpeg', quality: 86, maxWidth: vp.width * 2, maxHeight: vp.height * 2});
   await pg.waitForTimeout(2500);                                     // ilk ekran ve çerez çubuğu
-  await pg.getByRole('button', {name: 'Kabul et'}).first().click({timeout: 3000}).catch(() => {});
+  await pg.locator('.hl-cerez button:visible').last().click({timeout: 3000}).catch(() => {});
   await pg.waitForTimeout(1200);
   await pg.evaluate(() => new Promise(res => { const el = document.querySelector('.hl-at .hl-baslat'); const r = el.getBoundingClientRect();
     const hedef = scrollY + r.top + r.height / 2 - innerHeight / 2, bas = scrollY, t0 = performance.now(), sure = 4200;
