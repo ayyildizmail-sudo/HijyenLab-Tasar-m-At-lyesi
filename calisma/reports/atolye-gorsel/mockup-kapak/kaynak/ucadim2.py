@@ -9,6 +9,12 @@ from temiz import koy, golge, gren
 from dokunus import gecis3
 from bes5 import yaz, uzunluk
 from kit import S, sablon, isik_lekesi
+import dil
+from dil import F, yaz, uzunluk, ortala_yaz, sigdir, RTL, M
+from bes5 import logonuz_paket
+import bes5
+from temiz import hazir
+from anlat import ON
 from PIL import ImageFilter
 
 W, H = 1680, 860
@@ -16,8 +22,10 @@ MAVI, KOYU, TURUNCU, TURKUAZ, YESIL = (22, 56, 196), (11, 34, 134), (232, 105, 4
 CX = [305, 840, 1375]
 KW, KH, KY = 480, 620, 440
 BANT = 124
-BASLIK = ['Ürünü seçin', 'Logonuzu yükleyin', 'Fiyatı görün']
-URUN = [('bm12-front', 'Rulo'), ('bm545-front', 'Katlı'), ('bm21-front-beyaz', 'Islak mendil'), ('osh-paket-bos', 'Oshibori')]
+BASLIK = M['adim']
+URUN = list(zip(['bm12-front', 'bm545-front', 'bm21-front-beyaz', 'osh-paket-bos'], M['urun']))
+SX = CX[::-1] if RTL else CX   # adım i'nin kart merkezi (Arapçada sağdan sola)
+YONU = -1 if RTL else 1
 
 TEMA = {
     'kobalt': dict(zemin=((30, 72, 214), (22, 56, 196), (12, 36, 150)), bant=[MAVI, MAVI, MAVI], bant_yazi=(255, 255, 255),
@@ -47,7 +55,7 @@ SOLUK_BANT = (214, 222, 236)
 
 
 def urun_xy(j):
-    return CX[0] - 112 + (j % 2) * 224, KY - KH // 2 + BANT + 132 + (j // 2) * 196
+    return SX[0] + YONU * (-112 + (j % 2) * 224), KY - KH // 2 + BANT + 132 + (j // 2) * 196
 
 
 def zemin(tm):
@@ -73,7 +81,7 @@ def zemin(tm):
         t = sablon(ad)
         c = golgeli(c, t.resize((196, int(t.height * 196 / t.width)), Image.LANCZOS), (x, y), .45)
         d = ImageDraw.Draw(c)
-        ortala_yaz(d, x, y + 56, et, F(32 if T.get('cila') else 30, 'blinker-600-latin'), ((36, 58, 84, 255) if T.get('cila') else (70, 85, 110, 255)))
+        ortala_yaz(d, x, y + 56, et, sigdir(et, 32 if T.get('cila') else 30, 192, 'blinker-600-latin')[0], ((36, 58, 84, 255) if T.get('cila') else (70, 85, 110, 255)))
     return c
 
 
@@ -82,7 +90,7 @@ def bantlar(c, tm, aktif):
     d = ImageDraw.Draw(c)
     for i in range(3):
         on = aktif is None or aktif >= i
-        x0, y0 = CX[i] - KW // 2, KY - KH // 2
+        x0, y0 = SX[i] - KW // 2, KY - KH // 2
         renk = T['bant'][i] if on else SOLUK_BANT
         if T.get('cila') and on:
             m = Image.new('L', (KW, BANT), 0); md = ImageDraw.Draw(m)
@@ -99,26 +107,24 @@ def bantlar(c, tm, aktif):
             d.line([(x0 + 30, y0 + BANT), (x0 + KW - 30, y0 + BANT)], fill=(226, 232, 244, 255), width=3)
         # numara dairesi
         nr = T['numara'][i] if on else (255, 255, 255)
-        nc = (x0 + 64, y0 + BANT // 2)
+        nc = (x0 + KW - 64 if RTL else x0 + 64, y0 + BANT // 2)
         d.ellipse([nc[0] - 38, nc[1] - 38, nc[0] + 38, nc[1] + 38], fill=nr + (255,))
         ny = (T['numara_yazi'] or T['bant'][i]) if on else SOLUK_BANT
         ortala_yaz(d, nc[0], nc[1] - 32, str(i + 1), F(56), ny + (255,))
         by = T['bant_yazi'] if on else (255, 255, 255)
-        px = 50
-        while uzunluk(BASLIK[i], F(px)) > KW - 118 - 26:
-            px -= 1
-        f = F(px)
-        yaz(d, (x0 + 118, y0 + BANT // 2 - 32 * px / 50), BASLIK[i], f, by + (255,))
+        f, px = sigdir(BASLIK[i], 50, KW - 118 - 26)
+        tx = x0 + KW - 118 - uzunluk(BASLIK[i], f) if RTL else x0 + 118
+        yaz(d, (tx, y0 + BANT // 2 - 32 * px / 50), BASLIK[i], f, by + (255,))
     # adımlar arası bağlantı düğmeleri
-    for j, x in enumerate(((CX[0] + CX[1]) / 2, (CX[1] + CX[2]) / 2)):
+    for j, x in enumerate(((SX[0] + SX[1]) / 2, (SX[1] + SX[2]) / 2)):
         if T.get('cila'):
             k = bos(); ImageDraw.Draw(k).ellipse([x - 36, KY - 36, x + 36, KY + 36], fill=(255, 255, 255, 255))
             c = Image.alpha_composite(c, golge(k.getchannel('A'), .5, (6, 52, 78), .7)); c = Image.alpha_composite(c, k); d = ImageDraw.Draw(c)
             ok = T['bant'][j + 1] if (aktif is None or aktif > j) else SOLUK_BANT
-            d.polygon([(x - 10, KY - 17), (x + 15, KY), (x - 10, KY + 17)], fill=ok + (255,))
+            d.polygon([(x - 10 * YONU, KY - 17), (x + 15 * YONU, KY), (x - 10 * YONU, KY + 17)], fill=ok + (255,))
         else:
             d.ellipse([x - 34, KY - 34, x + 34, KY + 34], fill=T['bag'] + (255,))
-            d.polygon([(x - 10, KY - 16), (x + 14, KY), (x - 10, KY + 16)], fill=T['bag_ok'] + (255,))
+            d.polygon([(x - 10 * YONU, KY - 16), (x + 14 * YONU, KY), (x - 10 * YONU, KY + 16)], fill=T['bag_ok'] + (255,))
     return c
 
 
@@ -127,7 +133,7 @@ def secim(c, j, cila=False):
     k = bos(); kd = ImageDraw.Draw(k)
     kd.rounded_rectangle([x - 106, y - 74, x + 106, y + 94], 22, outline=TURUNCU + (255,), width=7)
     if cila:
-        bx, by = x + 100, y - 68
+        bx, by = x + 100 * YONU, y - 68
         kd.ellipse([bx - 22, by - 22, bx + 22, by + 22], fill=TURUNCU + (255,))
         kd.line([(bx - 10, by + 1), (bx - 3, by + 9), (bx + 11, by - 8)], fill=(255, 255, 255, 255), width=6)
     return Image.alpha_composite(c, k)
@@ -166,32 +172,53 @@ def adim2(c, i, ilerleme, gorun, cila=False):
             arr = (np.array((24, 170, 184))[None, None, :] * (1 - g) + np.array(MAVI)[None, None, :] * g) * np.ones((26, 1, 1))
             bi = Image.fromarray(arr.astype(np.uint8), 'RGB').convert('RGBA')
             m = Image.new('L', (bw, 26), 0); ImageDraw.Draw(m).rounded_rectangle([0, 0, bw - 1, 25], 13, fill=255); bi.putalpha(m)
-            c.alpha_composite(bi, (x0, y - 13))
+            if RTL:
+                bi = bi.transpose(Image.FLIP_LEFT_RIGHT)
+            c.alpha_composite(bi, (x1 - bw if RTL else x0, y - 13))
         else:
             d.rounded_rectangle([x0, y - 13, x0 + (x1 - x0) * ilerleme, y + 13], 13, fill=MAVI + (255,))
     return c
 
 
+def pak(i):
+    if i != 6:
+        return hazir(ON[i])
+    eski = (bes5.font, bes5.yaz, bes5.uzunluk)
+    gen = bes5.T.width * .42 - 40
+    bes5.font = lambda ad, px: sigdir(M['logonuz'], px, gen)[0]
+    bes5.yaz, bes5.uzunluk = yaz, uzunluk
+    try:
+        return logonuz_paket(M['logonuz'])
+    finally:
+        bes5.font, bes5.yaz, bes5.uzunluk = eski
+
+
 Y3 = KY - KH // 2 + BANT + 176
 def adim3(c, i, gorun, rozet):
     if gorun <= 0:
-        k = koy(bos(), sablon('bm12-front'), 410, (CX[2], Y3), 0)[1]
+        k = koy(bos(), sablon('bm12-front'), 410, (SX[2], Y3), 0)[1]
         k.putalpha(k.getchannel('A').point(lambda v: int(v * .35)))
         return Image.alpha_composite(c, k)
     e = gorun * gorun * (3 - 2 * gorun)
-    k = koy(bos(), pak(i), 410 * (.92 + .08 * e), (CX[2], Y3), 0)[1]
+    k = koy(bos(), pak(i), 410 * (.92 + .08 * e), (SX[2], Y3), 0)[1]
     g = golge(k.getchannel('A'), 410 / 1282 * .8 * 1.6, (25, 35, 55), .9 * e)
     k.putalpha(k.getchannel('A').point(lambda v: int(v * e)))
     c = Image.alpha_composite(Image.alpha_composite(c, g), k)
     if rozet > 0 and i != 6:
         s = .6 + .4 * min(1, rozet * 1.4)
-        rz = kart(372, 90, 45, YESIL + (255,))
+        fz, _ = sigdir(M['hazir'], 52, KW - 60 - 140)
+        tw = uzunluk(M['hazir'], fz); bw_ = int(max(300, tw + 140))
+        rz = kart(bw_, 90, 45, YESIL + (255,))
         rd = ImageDraw.Draw(rz)
-        rd.line([(36, 46), (53, 63), (82, 29)], fill=(255, 255, 255, 255), width=10)
-        yaz(rd, (106, 13), 'Teklif hazır', F(52), (255, 255, 255, 255))
-        rz = rz.resize((int(372 * s), int(90 * s)), Image.LANCZOS)
+        if RTL:
+            rd.line([(bw_ - 82, 46), (bw_ - 65, 63), (bw_ - 36, 29)], fill=(255, 255, 255, 255), width=10)
+            yaz(rd, (bw_ - 106 - tw, 13), M['hazir'], fz, (255, 255, 255, 255))
+        else:
+            rd.line([(36, 46), (53, 63), (82, 29)], fill=(255, 255, 255, 255), width=10)
+            yaz(rd, (106, 13), M['hazir'], fz, (255, 255, 255, 255))
+        rz = rz.resize((int(bw_ * s), int(90 * s)), Image.LANCZOS)
         rz.putalpha(rz.getchannel('A').point(lambda v: int(v * min(1, rozet * 1.5))))
-        c = golgeli(c, rz, (CX[2], Y3 + 200), .45)
+        c = golgeli(c, rz, (SX[2], Y3 + 200), .45)
     return c
 
 
@@ -213,5 +240,5 @@ def kare(Z, tm, i, t):
 if __name__ == '__main__':
     for tm in sys.argv[1:] or list(TEMA):
         Z = zemin(tm)
-        kare(Z, tm, 0, 1).convert('RGB').save(S + 'u2_%s.png' % tm)
+        kare(Z, tm, 0, 1).convert('RGB').save(S + 'u2_%s%s.png' % (tm, '' if dil.DIL == 'tr' else '_' + dil.DIL + ('_' + dil.YON if dil.DIL == 'ar' else '')))
         print(tm)
