@@ -9,3 +9,7 @@
 .hl-blog figure:not(.kapak){background:none!important}
 /* 17.12.2026 ilk ekran paketleri: referanslar bölümündeki görseller (hepsi aynı boy); dört paket sütuna sığar */
 .hl-ac .hl-grup img{width:auto!important;max-width:88%;max-height:calc(25% - 12px);object-fit:contain}
+/* 17.12.2026 yılın rengi kartı: 2027 bir kez yazılır, "Yeni" yılın yanında küçük etiket */
+.hl-yr .yr-m b.yr-yil{display:flex;align-items:center;flex-wrap:wrap;gap:4px 6px;color:#0b6d71;font-size:14px;font-weight:800;letter-spacing:0}
+.hl-yr .yr-yeni2{background:#e3f6f6;color:#0b6d71;border-radius:999px;padding:2px 7px;font-size:12px;letter-spacing:0;font-weight:700}
+.hl-yr .yr-on .yr-m{padding-inline:12px}
