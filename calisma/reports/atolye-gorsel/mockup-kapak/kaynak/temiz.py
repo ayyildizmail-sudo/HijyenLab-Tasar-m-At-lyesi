@@ -42,6 +42,9 @@ ZEMIN = {
     'E': dict(ust=(222, 88, 140), alt=(206, 62, 116)),    # sitenin pembesi #d6457a
     'F': dict(ust=(40, 186, 198), alt=(20, 156, 172)),    # turkuaz (Aqua Splash)
     'G': dict(ust=(22, 56, 196), alt=(214, 69, 122), yon='yatay'),  # maviden pembeye
+    'H': dict(ust=(22, 56, 196), alt=(28, 172, 186), yon='yatay'),  # maviden turkuaza
+    'I': dict(ust=(28, 172, 186), alt=(232, 105, 44), yon='yatay'), # turkuazdan turuncuya
+    'J': dict(ust=(22, 56, 196), alt=(232, 105, 44), yon='yatay'),  # maviden turuncuya
 }
 
 
@@ -55,20 +58,47 @@ def koy(t, p, gen, xy, guc=1.0, renk=(0, 8, 40)):
     return Image.alpha_composite(t, k), k
 
 
-def duvar(ust, alt, yon='dikey'):
-    BW, BH = 2600, 1700
-    b = dolgu(BW, BH, ust, alt, yon)
-    i = 0
+def _yuvalar(BW, BH, gen):
+    """Kadrajda görünen yuvalar ve görünürlük oranları (döndürme + kırpma sonrası)."""
+    y = []
     for sat in range(9):
         for sut in range(8):
-            x = 120 + sut * 400 + (200 if sat % 2 else 0)
-            y = 90 + sat * 190
-            b, _ = koy(b, hazir(DUVAR[(i * 5 + sat * 3) % len(DUVAR)]), 330, (x, y), .8)
-            i += 1
+            x, yy = 120 + sut * 400 + (200 if sat % 2 else 0), 90 + sat * 190
+            m = Image.new('L', (BW, BH), 0)
+            m.paste(255, (int(x - gen / 2), int(yy - gen * .23), int(x + gen / 2), int(yy + gen * .23)))
+            m = m.rotate(-14).crop(((BW - W) // 2, (BH - H) // 2, (BW - W) // 2 + W, (BH - H) // 2 + H))
+            gor = np.asarray(m).astype(bool).mean() * W * H / (gen * gen * .46)
+            if gor > .02:
+                y.append((gor, x, yy))
+    return y
+
+
+def duvar_logolari():
+    """Öndeki 6 marka hariç tüm referanslar; açık paketler önce (ortaya), koyular kenara."""
+    import glob
+    ads = sorted(f.split('referans-')[1][:-5] for f in glob.glob(G + 'logolu-islak-havlu-referans-*.webp'))
+    ads = [a for a in ads if a not in ON]
+    def parlak(a):
+        p = np.asarray(hazir(a)).astype(float); m = p[..., 3] > 250
+        return p[m][:, :3].mean()
+    return sorted(ads, key=parlak, reverse=True)
+
+
+def duvar(ust, alt, yon='dikey'):
+    BW, BH = 2600, 1700
+    gen = 330
+    b = dolgu(BW, BH, ust, alt, yon)
+    yuv = sorted(_yuvalar(BW, BH, gen), reverse=True)        # en görünür yuva önce
+    lg = duvar_logolari()
+    assert len(lg) >= len(yuv), (len(lg), len(yuv))
+    # aynı satırda yan yana benzer kalmasın diye sırayı karıştırmadan ver: en açık paket en görünür yuvaya
+    for (gor, x, yy), ad in zip(yuv, lg):
+        b, _ = koy(b, hazir(ad), gen, (x, yy), .8)
+    global SON_DUVAR
+    SON_DUVAR = [ad for _, ad in zip(yuv, lg)]
     b = b.rotate(-14, resample=Image.BICUBIC)
     c = b.crop(((BW - W) // 2, (BH - H) // 2, (BW - W) // 2 + W, (BH - H) // 2 + H))
     c = c.filter(ImageFilter.GaussianBlur(2.2))
-    # arka duvar zemin rengine doğru hafifçe geri çekilir (öndeki paket öne çıksın), köşe karartması yok
     perde = dolgu(W, H, ust, alt, yon)
     perde.putalpha(int(255 * .45))
     c = Image.alpha_composite(c, perde)
