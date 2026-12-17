@@ -17,4 +17,13 @@ assert.equal(H.requestLine('BM12'),'');H.setRequested(2);assert.equal(H.requeste
 assert.match(H.requestLine('OSHIBORI'),/Islak havlu ısıtıcısı BM41 \(RTD-23A\) × 2 adet/);assert.match(H.requestLine('OSHIBORI'),/toplamına dahil değil/);
 H.setRequested(999);assert.equal(H.requestedQuantity('BM12'),H.MAX_QUANTITY);H.setRequested(-3);assert.equal(H.requestedQuantity('BM12'),0);H.setRequested(1.5);assert.equal(H.requestedQuantity('BM12'),0);
 const help=fs.readFileSync('frontend/contact-help.js','utf8');assert((help.match(/heaterLine\(\)/g)||[]).length>=3,'both WhatsApp messages carry the heater request');
+// Madde 5: tek satır onay kutusu; JPG'ye yalnız işaretlenince girer; yurt dışında iletişim bilgilerinden sonra sorulur.
+const offerSrc=fs.readFileSync('frontend/heater-offer.js','utf8');
+assert.match(offerSrc,/add\.type = 'checkbox'; add\.id = 'heaterAdd'/,'heater is a single checkbox');
+assert.match(offerSrc,/moreHead\.textContent = 'Ayrıntılar'/,'details live behind Ayrıntılar');
+assert(app.includes('heaterImage=heaterOffer?.requestedQuantity(quoteSnapshot.product)?await'),'quote image draws the heater only when requested');
+assert(!app.includes('heaterImage=heaterOffer?.applies('),'no heater box on the quote image without a request');
+const fm=fs.readFileSync('frontend/foreign-market.js','utf8');
+assert(fm.indexOf('heaterHost,\n')>fm.indexOf("field('fqPhone'"),'abroad: heater question comes after the contact form');
+assert(fm.indexOf('heaterHost,\n')<fm.indexOf('consentLabel, privacy'),'abroad: heater question comes before consent and send');
 console.log('PASS heater offer: every product except BM21, approved price/specs, outside total, drawn after the total; request button adds quantity to WhatsApp and quote image, never to the total; delivered with the towels.');

@@ -18,6 +18,9 @@
     const anchor = doc.getElementById('summaryDiscussion');
     if (anchor && anchor.parentNode && anchor.nextSibling !== menu) anchor.after(menu);
     else if (!anchor && !menu.parentNode) { const card = summary.querySelector('article') || summary; card.append(menu); }
+    // Isıtıcı seçimi WhatsApp mesajına girer; bu yüzden kutu gönder düğmesinin hemen önünde durur.
+    const heater = doc.getElementById('heaterOffer');
+    if (heater && anchor && anchor.parentNode && summary.contains(heater) && anchor.previousElementSibling !== heater) anchor.before(heater);
     const body = menu.querySelector('.quoteMoreBody');
     // Yalnız sıra ya da yer bozulduysa taşınır; böylece gözlemci döngüye girmez.
     const want = ORDER.map(id => doc.getElementById(id)).filter(Boolean);

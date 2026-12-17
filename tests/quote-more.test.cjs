@@ -4,6 +4,9 @@ const { ORDER, ensure } = require('../frontend/quote-more.js');
 function el(doc, tag, id) {
   const n = { tag, id: id || '', className: '', textContent: '', children: [], parentNode: null, ownerDocument: doc,
     get nextSibling() { const p = this.parentNode; if (!p) return null; const i = p.children.indexOf(this); return p.children[i + 1] || null; },
+    get previousElementSibling() { const p = this.parentNode; if (!p) return null; const i = p.children.indexOf(this); return p.children[i - 1] || null; },
+    contains(x) { for (let a = x; a; a = a.parentNode) if (a === this) return true; return false; },
+    before(x) { x.remove(); const c = this.parentNode.children; c.splice(c.indexOf(this), 0, x); x.parentNode = this.parentNode; },
     remove() { if (this.parentNode) { const c = this.parentNode.children; c.splice(c.indexOf(this), 1); this.parentNode = null; } },
     append(...xs) { for (const x of xs) { x.remove(); x.parentNode = this; this.children.push(x); } },
     after(x) { x.remove(); const c = this.parentNode.children; c.splice(c.indexOf(this) + 1, 0, x); x.parentNode = this.parentNode; },
@@ -40,4 +43,8 @@ assert.strictEqual(card.children.filter(n => n.id === 'quoteMore').length, 1);
 const late = makeDoc(); late.doc.getElementById('reorderPanel').remove(); ensure(late.doc);
 late.card.append(el(late.doc, 'div', 'reorderPanel')); ensure(late.doc);
 assert.deepStrictEqual(late.doc.getElementById('quoteMore').querySelector('.quoteMoreBody').children.map(n => n.id), ORDER);
+// Isıtıcı kutusu gönder düğmesinin (summaryDiscussion) hemen önüne alınır; seçim mesaja girer.
+const h = makeDoc(); h.card.append(el(h.doc, 'section', 'heaterOffer')); ensure(h.doc);
+const ids = h.card.children.map(n => n.id);
+assert.strictEqual(ids.indexOf('heaterOffer') + 1, ids.indexOf('summaryDiscussion'), 'ısıtıcı gönder düğmesinden önce');
 console.log('quote-more: ok');

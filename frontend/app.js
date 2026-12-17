@@ -276,8 +276,8 @@ async function renderQuote(){if(showContentSafetyBlock())return;const policyErro
  const quoted=quoteSnapshot.price,quoteRules=quoteSnapshot.rules,quoteFields={qty:$('qty').value,inks:$('inks').value,province:$('province').value,district:$('district').value,customer:$('customerName').value.trim(),contact:$('contactName').value.trim(),phone:$('contactPhone').value.trim()},previewData=imageData(),rearPreviewData=typeof rearQuoteImage==='function'?rearQuoteImage():null;
  let brand,preview,rearImage;try{brand=await loadImage('assets/hijyenlab-logo.png');[preview,rearImage]=await Promise.all([loadImage(previewData),rearPreviewData?loadImage(rearPreviewData):Promise.resolve(null)]);}catch(e){if(!processingSession.isQuoteCurrent(quoteJob,makeQuoteSnapshot()))return;invalidateQuote();if(typeof setQuotePreviewState==='function')setQuotePreviewState('error');status('Teklif görselleri yüklenemedi. Lütfen yeniden deneyin.');return;}
  if(!processingSession.isQuoteCurrent(quoteJob,makeQuoteSnapshot()))return;
- // Optional heater offer (not in the total); a missing image only drops the box, never the quote.
- const heaterOffer=globalThis.HijyenLabHeaterOffer,heaterImage=heaterOffer?.applies(quoteSnapshot.product)?await loadImage(heaterOffer.OFFER.image).catch(()=>null):null;
+ // Optional heater offer (not in the total): drawn only when the customer ticked it; a missing image only drops the box, never the quote.
+ const heaterOffer=globalThis.HijyenLabHeaterOffer,heaterImage=heaterOffer?.requestedQuantity(quoteSnapshot.product)?await loadImage(heaterOffer.OFFER.image).catch(()=>null):null;
  // Teklif JPG'si Blinker ile çizilir: tuvale yazmadan önce yazı tipinin yüklenmesi beklenir (en çok 3 sn; olmazsa Arial).
  {const fonts=document.fonts,sample='İKA Şti. ğüşöçı ÇĞÜŞÖ 0123456789 TL ₺ ×';if(fonts&&typeof fonts.load==='function')await Promise.race([Promise.all(['400 24px Blinker','700 32px Blinker'].map(f=>fonts.load(f,sample))).catch(()=>null),new Promise(r=>setTimeout(r,3000))]);}
  if(!processingSession.isQuoteCurrent(quoteJob,makeQuoteSnapshot()))return;
