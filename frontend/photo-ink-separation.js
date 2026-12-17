@@ -702,22 +702,23 @@
     // işaretler). Baskıda ayrı mürekkep değildir, aynı mürekkebin noktalı basımıdır; ambalaja aynı açıklıkta
     // yarı saydam beyaz olarak işlenir ve baskı rengi sayısını artırmaz.
     const tram = options.tram === false ? null : tramLayer(data, w, h, clean, label, LIGHT, used.includes(LIGHT) && groundCluster >= 0);
-    // Düzenli kafes bulunduysa desen logoya işlenmez: zemin baskısının parçası olarak ayrı döndürülür (pattern) ve
-    // ambalajın bütün renkli zeminine döşenir. Kafes yoksa tram yalnız bulunduğu yerde logoya işlenir.
-    const lattice = tram && tram.lattice;
+    // Desen logoya işlenmez: zemin baskısının parçası olarak ayrı döndürülür (pattern) ve ambalajın bütün renkli
+    // zeminine döşenir. Düzenli kafes varsa tek öğe kafes adımıyla; kafes yoksa (serpilmiş desen) logonun dışındaki
+    // bir şerit karo olarak tekrarlanır. İkisi de kurulamazsa tram yalnız bulunduğu yerde logoya işlenir.
+    const repeat = tram && (tram.lattice || tram.tile), lattice = tram && tram.lattice;
     if (tram) {
-      quality.tram = { percent: tram.percent, parts: tram.parts, share: Math.round(tram.share * 1000) / 1000, lattice: !!lattice };
-      if (!lattice) { box[0] = Math.min(box[0], tram.box[0]); box[1] = Math.min(box[1], tram.box[1]); box[2] = Math.max(box[2], tram.box[2]); box[3] = Math.max(box[3], tram.box[3]); }
+      quality.tram = { percent: tram.percent, parts: tram.parts, share: Math.round(tram.share * 1000) / 1000, lattice: !!lattice, tile: !lattice && !!repeat };
+      if (!repeat) { box[0] = Math.min(box[0], tram.box[0]); box[1] = Math.min(box[1], tram.box[1]); box[2] = Math.max(box[2], tram.box[2]); box[3] = Math.max(box[3], tram.box[3]); }
     }
-    const patternAt = k => lattice ? { level: tram.level, percent: tram.percent, a: lattice.a.map(v => v * k), b: lattice.b.map(v => v * k), origin: lattice.origin.map(v => v * k), symbol: { ...lattice.symbol, scale: k }, skip: lattice.skip } : null;
+    const patternAt = k => repeat ? { level: tram.level, percent: tram.percent, a: repeat.a.map(v => v * k), b: repeat.b.map(v => v * k), origin: repeat.origin.map(v => v * k), parts: repeat.parts.map(q => ({ x: q.x * k, y: q.y * k, symbol: { ...q.symbol, scale: k } })), local: repeat.local ? repeat.local.map(q => ({ x: q.x * k, y: q.y * k, symbol: { ...q.symbol, scale: k } })) : null, clip: repeat.clip ? repeat.clip.map(v => v * k) : null, skip: repeat.skip } : null;
     if (options.smooth) {
       const sm = photoUpscale(data, w, h, clean, K, paint, groundRgb, options.targetLong || LIMITS.smoothLong);
       if (options.edges !== false) sm.data = cleanEdges(sm.data, sm.width, sm.height);
-      if (tram && !lattice) paintTram(sm.data, sm.width, sm.height, tram, w, h, paint[LIGHT]);
+      if (tram && !repeat) paintTram(sm.data, sm.width, sm.height, tram, w, h, paint[LIGHT]);
       return { ...base, ok: true, reason: base.reliable ? null : reasons[0], width: sm.width, height: sm.height, scale: sm.scale, data: sm.data, box: box.map(v => v * sm.scale), pattern: patternAt(sm.scale) };
     }
     if (quality.halftone) for (let p = 0; p < N; p++) { const l = clean[p]; if (!l) continue; const c = paint[l]; out[4 * p] = c[0]; out[4 * p + 1] = c[1]; out[4 * p + 2] = c[2]; out[4 * p + 3] = 255; }
-    if (tram && !lattice) paintTram(out, w, h, tram, w, h, paint[LIGHT]);
+    if (tram && !repeat) paintTram(out, w, h, tram, w, h, paint[LIGHT]);
     return { ...base, ok: true, reason: base.reliable ? null : reasons[0], data: out, box, pattern: patternAt(1) };
   }
 
@@ -789,15 +790,17 @@
     for (let p = 0; p < N; p++) if (comp[p] >= 0 && keep[comp[p]]) { mask[p] = 1; tv.push((t[p] - base[p]) / 255); }
     // Tek açıklık: ortanca; baskıdaki gibi %5 adımlara yuvarlanır.
     const level = Math.max(0.1, Math.min(0.9, Math.round(medianOf(tv, tv.length) * 20) / 20));
-    const lattice = tramLattice(parts.filter((c, i) => keep[i]), comp, keep, clean, w, h);
-    return { mask, level, percent: Math.round((1 - level) * 100), parts: kept, share: area / N, box: bx, lattice };
+    const keptParts = parts.filter((c, i) => keep[i]), keptIds = []; keep.forEach((v, i) => { if (v) keptIds.push(i); });
+    const lattice = tramLattice(keptParts, comp, keptIds, clean, w, h);
+    const tile = lattice ? null : tramTile(keptParts, comp, keptIds, clean, w, h);
+    return { mask, level, percent: Math.round((1 - level) * 100), parts: kept, share: area / N, box: bx, lattice, tile };
   }
 
   // Desen kafesi: tram parçaları düzenli bir ızgarada tekrar ediyorsa (yatay adım a, sonraki sıraya adım b; sıralar kaydırılmış
   // olabilir) kafes ve tek bir temiz desen öğesi çıkarılır. Öğe, bütün parçaların ağırlık merkezine göre hizalanmış
   // ortalamasıdır: parlamada bozulan tek tek parçalar temiz öğeyi bozmaz. Kesit içinde öğe beklenen ama bulunmayan ve
   // mürekkebe değen yerler (logonun çevresindeki boşluk) atlanır. Düzenli değilse null: desen yalnız bulunduğu yerde kalır.
-  function tramLattice(parts, comp, keep, clean, w, h) {
+  function tramLattice(parts, comp, keptIds, clean, w, h) {
     if (parts.length < LIMITS.tramParts) return null;
     const P = parts.map(c => [c.cx, c.cy]), sub = (u, v) => [u[0] - v[0], u[1] - v[1]], len = v => Math.hypot(v[0], v[1]);
     const nearest = (i, ok) => { let best = null, bd = Infinity; for (let j = 0; j < P.length; j++) { if (j === i) continue; const v = sub(P[j], P[i]); if (!ok(v)) continue; const d = len(v); if (d < bd) { bd = d; best = v; } } return best; };
@@ -827,7 +830,6 @@
     const sw = Math.ceil(Math.max(...ids.map(i => parts[i].box[2] - parts[i].box[0]))) + 4, sh = Math.ceil(Math.max(...ids.map(i => parts[i].box[3] - parts[i].box[1]))) + 4;
     const cov = new Float32Array(sw * sh); let k = 0;
     // Parçanın kimliği: comp etiketi; parts, keep sırasıyla süzülmüş olduğundan keptIds[i] ile eşlenir.
-    const keptIds = []; keep.forEach((v, i) => { if (v) keptIds.push(i); });
     for (const i of ids) {
       const c = parts[i], cid = keptIds[i], ox = c.cx - sw / 2, oy = c.cy - sh / 2;
       for (let y = 0; y < sh; y++) for (let x = 0; x < sw; x++) {
@@ -847,9 +849,36 @@
       const x0 = Math.round(cx - sw / 2), y0 = Math.round(cy - sh / 2), x1 = x0 + sw, y1 = y0 + sh;
       if (x1 <= 0 || y1 <= 0 || x0 >= w || y0 >= h) continue;
       let ink = false; for (let y = Math.max(0, y0); y < Math.min(h, y1) && !ink; y++) for (let x = Math.max(0, x0); x < Math.min(w, x1); x++) if (clean[y * w + x]) { ink = true; break; }
-      if (ink) skip.push([n, m]);
+      if (ink) skip.push([n, m, 0]);
     }
-    return { a, b, origin: o, symbol: { width: sw, height: sh, coverage: cov }, skip, fitted: ids.length };
+    return { a, b, origin: o, parts: [{ x: 0, y: 0, symbol: { width: sw, height: sh, coverage: cov } }], skip, fitted: ids.length };
+  }
+
+  // Serpilmiş desen karosu: kafes yoksa logonun (mürekkebin) dışında kalan en kalabalık şerit (üst, alt, sol, sağ)
+  // karo olur ve iki yönde, parçalar arasındaki olağan boşlukla tekrarlanır. Fotoğrafta desenin görüldüğü bölgede (bütün
+  // parçaları kapsayan kutu, clip) karo çizilmez; oradaki parçalar fotoğraftaki yerlerinde ve şekilleriyle (local) aynen
+  // kalır. Karo bu bölgenin dışında, fotoğraftaki yerinden başlayarak sürer.
+  function tramTile(parts, comp, keptIds, clean, w, h) {
+    const min = Math.max(3, Math.ceil(LIMITS.tramParts / 2)); if (parts.length < min) return null;
+    let ix0 = w, iy0 = h, ix1 = -1, iy1 = -1;
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (clean[y * w + x]) { if (x < ix0) ix0 = x; if (x > ix1) ix1 = x; if (y < iy0) iy0 = y; if (y > iy1) iy1 = y; }
+    const bw = medianOf(parts.map(c => c.box[2] - c.box[0]), parts.length), bh = medianOf(parts.map(c => c.box[3] - c.box[1]), parts.length);
+    const strips = ix1 < 0 ? [[0, 0, w, h]] : [[0, 0, w, iy0 - bh / 2], [0, iy1 + 1 + bh / 2, w, h], [0, 0, ix0 - bw / 2, h], [ix1 + 1 + bw / 2, 0, w, h]];
+    let sel = null;
+    for (const r of strips) { const inside = parts.map((c, i) => i).filter(i => { const b = parts[i].box; return b[0] >= r[0] && b[1] >= r[1] && b[2] <= r[2] && b[3] <= r[3]; }); if (!sel || inside.length > sel.length) sel = inside; }
+    if (!sel || sel.length < min) return null;
+    // Olağan boşluk: en yakın komşu merkez uzaklığının ortancası − parça boyu (en az parça boyunun dörtte biri).
+    const nn = sel.map(i => { let d = Infinity; for (const j of sel) if (j !== i) d = Math.min(d, Math.hypot(parts[j].cx - parts[i].cx, parts[j].cy - parts[i].cy)); return d; });
+    const near = medianOf(nn, nn.length), gx = Math.max(0.25 * bw, near - bw), gy = Math.max(0.25 * bh, near - bh);
+    const boxOf = ids => [Math.min(...ids.map(i => parts[i].box[0])), Math.min(...ids.map(i => parts[i].box[1])), Math.max(...ids.map(i => parts[i].box[2])), Math.max(...ids.map(i => parts[i].box[3]))];
+    const U = boxOf(sel), a = [U[2] - U[0] + gx, 0], b = [0, U[3] - U[1] + gy], o = [U[0], U[1]];
+    const item = i => {
+      const c = parts[i], cid = keptIds[i], sw = c.box[2] - c.box[0] + 4, sh = c.box[3] - c.box[1] + 4, x0 = Math.round(c.cx - sw / 2), y0 = Math.round(c.cy - sh / 2), cov = new Float32Array(sw * sh);
+      for (let y = 0; y < sh; y++) for (let x = 0; x < sw; x++) { const X = x0 + x, Y = y0 + y; if (X >= 0 && Y >= 0 && X < w && Y < h && comp[Y * w + X] === cid) cov[y * sw + x] = 1; }
+      return { x: x0 + sw / 2 - o[0], y: y0 + sh / 2 - o[1], symbol: { width: sw, height: sh, coverage: cov } };
+    };
+    const all = parts.map((c, i) => i), A = boxOf(all), clip = [A[0] - gx / 2 - o[0], A[1] - gy / 2 - o[1], A[2] + gx / 2 - o[0], A[3] + gy / 2 - o[1]];
+    return { a, b, origin: o, parts: sel.map(item), local: all.map(item), clip, skip: [] };
   }
 
   // Tram maskesini (w×h) çıktı boyutuna (W×H) yumuşak kenarla büyütür ve mürekkebin ALTINA yarı saydam beyaz olarak işler.

@@ -36,8 +36,9 @@ assert.ok(r.quality.tram.lattice && pat, 'kafes bulunmalı');
 assert.equal(pat.level, 0.3, 'beyaz oranı');
 assert.deepEqual(pat.a.map(Math.round), [60, 0], 'yatay adım');
 const bb = pat.b.map(Math.round); assert.ok(bb[1] === 60 && bb[0] % 60 === 0, 'dikey adım: ' + bb);
-assert.ok(pat.symbol.width >= 34 && pat.symbol.width <= 44 && pat.symbol.height >= 34 && pat.symbol.height <= 44, 'sembol boyu: ' + pat.symbol.width);
-const cov = pat.symbol.coverage, sw = pat.symbol.width, sc = Math.floor(sw / 2);
+assert.equal(pat.parts.length, 1, 'kafeste tek öğe'); const sym = pat.parts[0].symbol;
+assert.ok(sym.width >= 34 && sym.width <= 44 && sym.height >= 34 && sym.height <= 44, 'sembol boyu: ' + sym.width);
+const cov = sym.coverage, sw = sym.width, sc = Math.floor(sw / 2);
 assert.ok(cov[sc * sw + sc] < 0.1, 'halkanın ortası boş');
 assert.ok(cov[sc * sw + sc + 13] > 0.5, 'halkanın kendisi dolu');
 assert.ok(pat.skip.length >= 4, 'logonun çevresindeki boş noktalar atlanır: ' + pat.skip.length);
@@ -46,17 +47,25 @@ let ringPx = null; for (let y = 0; y < H && !ringPx; y++) for (let x = 0; x < W;
 assert.equal(at(...ringPx), 0, 'kafes deseni logoya boyanmaz');
 assert.equal(at(200, 120), 255, 'yazı opak');
 assert.equal(at(30, 30), 0, 'zemin saydam');
-// Düzensiz serpilmiş desen (kafes yok): tram logonun içinde yarı saydam kalır, kutu deseni kapsar.
+// Düzensiz serpilmiş desen (kafes yok): logonun dışındaki şerit karo olur, bütün zemine tekrarlanır; logoya boyanmaz.
 let s2 = 3; const r2 = () => ((s2 = (s2 * 1103515245 + 12345) % 2147483648) / 2147483648); const C = [];
 const nearBox = (x, y) => [[-18, -18], [18, 18], [-18, 18], [18, -18], [0, 0]].some(([dx, dy]) => nearWord(x + dx, y + dy));
 for (let t = 0; t < 4000 && C.length < 40; t++) { const x = 22 + r2() * (W - 44), y = 22 + r2() * (H - 44); if (!nearBox(x, y) && C.every(([u, v]) => Math.hypot(u - x, v - y) > 44)) C.push([x, y]); }
 const loose = (x, y) => C.some(([u, v]) => { const d = Math.hypot(x - u, y - v); return d >= 9 && d <= 17; });
 const lr = S.separate(scene(W, H, (x, y) => word(x, y) ? WHITE : loose(x, y) ? mix(0.3) : BLUE), W, H, { deskew: false, perspective: false, cylinder: false, frame: false, lines: false });
-assert.ok(lr.ok && lr.quality.tram && !lr.quality.tram.lattice && !lr.pattern, 'düzensiz desende kafes yok');
+assert.ok(lr.ok && lr.quality.tram && !lr.quality.tram.lattice && lr.quality.tram.tile && lr.pattern, 'düzensiz desen karo olur: ' + JSON.stringify(lr.quality.tram));
 assert.deepEqual(lr.inks, ['#ffffff'], 'düzensiz tram da ayrı mürekkep sayılmaz');
-const la = lr.data[4 * (Math.round(C[0][1]) * W + Math.round(C[0][0] + 13)) + 3];
-assert.ok(la > 40 && la < 140, 'düzensiz tram yarı saydam: ' + la);
-assert.ok(lr.box[0] < 60 && lr.box[2] > W - 60, 'kutu deseni kapsar: ' + lr.box);
+const lp = lr.pattern;
+assert.ok(lp.parts.length >= 3 && Math.abs(lp.level - 0.3) < 0.051, 'karo parçaları: ' + lp.parts.length);
+assert.ok(lp.a[0] > 40 && lp.a[1] === 0 && lp.b[0] === 0 && lp.b[1] > 30, 'karo adımı: ' + lp.a + ' / ' + lp.b);
+// Karo, fotoğraftaki yerinde başlar: her karo parçası gerçek bir halkanın merkezinde.
+for (const q of lp.parts) assert.ok(C.some(([u, v]) => Math.hypot(u - lp.origin[0] - q.x, v - lp.origin[1] - q.y) < 3), 'karo parçası yerinde: ' + [q.x, q.y]);
+// Fotoğrafta desenin görüldüğü bölgede parçalar aynen (local), bütün halkalar yerinde; karo bu bölgenin (clip) dışında sürer.
+assert.ok(lp.local.length >= C.length - 2, 'yerel parçalar: ' + lp.local.length + '/' + C.length);
+for (const q of lp.local) assert.ok(C.some(([u, v]) => Math.hypot(u - lp.origin[0] - q.x, v - lp.origin[1] - q.y) < 3), 'yerel parça yerinde: ' + [q.x, q.y]);
+for (const [u, v] of C) { const x = u - lp.origin[0], y = v - lp.origin[1]; assert.ok(x >= lp.clip[0] && x <= lp.clip[2] && y >= lp.clip[1] && y <= lp.clip[3], 'halka bölge içinde: ' + [u, v]); }
+assert.equal(lr.data[4 * (Math.round(C[0][1]) * W + Math.round(C[0][0] + 13)) + 3], 0, 'karo deseni logoya boyanmaz');
+assert.ok(lr.box[0] >= 160 && lr.box[2] <= 440, 'kutu yalnız yazı: ' + lr.box);
 // Aynı sahne desensiz: tram yok, sonuç değişmez.
 const plain = S.separate(scene(W, H, (x, y) => word(x, y) ? WHITE : BLUE), W, H, { deskew: false, perspective: false, cylinder: false, frame: false, lines: false });
 assert.ok(plain.ok && !plain.quality.tram, 'desensiz zeminde tram yok');

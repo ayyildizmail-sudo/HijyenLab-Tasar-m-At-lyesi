@@ -130,16 +130,17 @@
   }
   // Ayrılan logo: mürekkep kutusu + kenar payı. Açık (beyaz) mürekkep varsa fotoğraftaki zemin rengi logonun
   // zemin plakası olur; beyaz ambalajda beyaz yazı kaybolmaz.
-  // Zemin deseni bulunduysa kesitin tamamı kullanılır: renkli zemin kenarlara kadar uzanır ve paket zemini olarak tanınır
-  // (desen o zemine döşenir). Desen yoksa logo kutusu ve payı.
-  const cutBox = r => r.pattern && r.width && r.height ? [0, 0, r.width, r.height] : r.box;
+  // Zemin deseni olsa da kesit logo kutusudur: logo olağan boyunda yerleşir, desen ayrıca bütün zemine döşenir;
+  // paket zemini onaylanan ürün bölgesinin renginden gelir (sourcePackageGroundEvidence).
+  const cutBox = r => r.box;
   function logoCanvas(r) {
     const b = cutBox(r), pad = Math.max(8, Math.round(0.04 * Math.max(b[2] - b[0], b[3] - b[1])));
     const layer = doc.createElement('canvas'), cut = doc.createElement('canvas');
     layer.width = r.width; layer.height = r.height; layer.getContext('2d').putImageData(new ImageData(r.data, r.width, r.height), 0, 0);
     cut.width = b[2] - b[0] + 2 * pad; cut.height = b[3] - b[1] + 2 * pad;
     const g = cut.getContext('2d');
-    if (r.ground) { g.fillStyle = r.ground; g.fillRect(0, 0, cut.width, cut.height); }
+    // Zemin deseni varsa plaka yoktur: paket zemini zaten o renktir ve plaka logonun çevresindeki deseni örterdi.
+    if (r.ground && !r.pattern) { g.fillStyle = r.ground; g.fillRect(0, 0, cut.width, cut.height); }
     g.drawImage(layer, b[0], b[1], b[2] - b[0], b[3] - b[1], pad, pad, b[2] - b[0], b[3] - b[1]);
     return cut;
   }
@@ -291,19 +292,21 @@
   // Zemin deseni: fotoğraftan ayrılan logonun tram kafesi, ambalajın bütün renkli zeminine aynı açıklıkta döşenir.
   // Logo ile aynı dönüşüm (konum, döndürme, ölçek) kullanılır; desen logoya göre fotoğraftaki yerinde ve boyunda kalır.
   // Desen zemin mürekkebinin tramıdır: ayrı baskı rengi değildir, baskı alanıyla sınırlı değildir.
-  function symbolCanvas(pat) {
-    if (pat.canvas) return pat.canvas;
-    const sym = pat.symbol, c = doc.createElement('canvas'); c.width = sym.width; c.height = sym.height;
+  const symbols = new WeakMap();
+  function symbolCanvas(sym) {
+    if (symbols.has(sym)) return symbols.get(sym);
+    const c = doc.createElement('canvas'); c.width = sym.width; c.height = sym.height;
     const g = c.getContext('2d'), id = g.createImageData(sym.width, sym.height);
     for (let i = 0; i < sym.coverage.length; i++) { id.data[4 * i] = id.data[4 * i + 1] = id.data[4 * i + 2] = 255; id.data[4 * i + 3] = Math.round(255 * Math.max(0, Math.min(1, (sym.coverage[i] - 0.5) * 3 + 0.5))); }
-    g.putImageData(id, 0, 0); pat.canvas = c; return c;
+    g.putImageData(id, 0, 0); symbols.set(sym, c); return c;
   }
   function drawGroundPattern(ctx, packet, view) {
     const pat = typeof state !== 'undefined' ? state.groundPattern : null;
     if (!pat || !view || !view.img || !view.plan || pat.logo !== view.logo) return false;
-    const img = view.img, plan = view.plan, kx = img.width / pat.sourceWidth, ky = img.height / pat.sourceHeight;
-    if (!(kx > 0) || Math.abs(kx - ky) > 0.02 * kx || !plan.anchorBounds || !(plan.scale > 0)) return false;
-    const an = plan.anchorBounds, ax = (an.left + an.right) / 2 / kx, ay = (an.top + an.bottom) / 2 / ky, s = plan.scale * kx;
+    // Hazırlanan logo (prepareLogo) logo dosyasının küçültülmüş ve saydam kenarları kırpılmış hâli olabilir: sourceCrop.
+    const img = view.img, plan = view.plan, crop = img.sourceCrop || { x: 0, y: 0, scale: img.width / pat.sourceWidth }, k = crop.scale;
+    if (!(k > 0) || (!img.sourceCrop && Math.abs(img.height / pat.sourceHeight - k) > 0.02 * k) || !plan.anchorBounds || !(plan.scale > 0)) return false;
+    const an = plan.anchorBounds, ax = ((an.left + an.right) / 2 + crop.x) / k, ay = ((an.top + an.bottom) / 2 + crop.y) / k, s = plan.scale * k;
     const r = (view.rotation || 0) * Math.PI / 180, cs = Math.cos(r) * s, sn = Math.sin(r) * s;
     // Kesit koordinatı → tuval: T + R·s·(p − A).
     const e = view.x - (cs * ax - sn * ay), f = view.y - (sn * ax + cs * ay), W = ctx.canvas.width, H = ctx.canvas.height;
@@ -312,16 +315,20 @@
     const coef = q => [((q[0] - o[0]) * b[1] - (q[1] - o[1]) * b[0]) / det, (a[0] * (q[1] - o[1]) - a[1] * (q[0] - o[0])) / det];
     const cs4 = [[0, 0], [W, 0], [0, H], [W, H]].map(([X, Y]) => coef(inv(X, Y)));
     const n0 = Math.floor(Math.min(...cs4.map(c => c[0]))) - 1, n1 = Math.ceil(Math.max(...cs4.map(c => c[0]))) + 1, m0 = Math.floor(Math.min(...cs4.map(c => c[1]))) - 1, m1 = Math.ceil(Math.max(...cs4.map(c => c[1]))) + 1;
-    if ((n1 - n0) * (m1 - m0) > 20000) return false;
+    if ((n1 - n0) * (m1 - m0) * Math.max(1, (pat.parts || []).length) > 20000) return false;
     const layer = doc.createElement('canvas'); layer.width = W; layer.height = H;
-    const g = layer.getContext('2d'), sym = symbolCanvas(pat), sw = pat.symbol.width * pat.symbol.scale, sh = pat.symbol.height * pat.symbol.scale;
-    const skip = new Set((pat.skip || []).map(k => k[0] + ',' + k[1]));
+    const g = layer.getContext('2d'), items = (pat.parts || []).map(q => ({ x: q.x, y: q.y, img: symbolCanvas(q.symbol), w: q.symbol.width * q.symbol.scale, h: q.symbol.height * q.symbol.scale }));
+    const skip = new Set((pat.skip || []).map(k => k[0] + ',' + k[1] + ',' + (k[2] || 0)));
     g.setTransform(cs, sn, -sn, cs, e, f);
-    for (let m = m0; m <= m1; m++) for (let n = n0; n <= n1; n++) {
-      if (skip.has(n + ',' + m)) continue;
-      const x = o[0] + n * a[0] + m * b[0], y = o[1] + n * a[1] + m * b[1];
-      g.drawImage(sym, x - sw / 2, y - sh / 2, sw, sh);
-    }
+    // Fotoğrafta desenin görüldüğü bölgede (clip) karo yerine fotoğraftaki parçalar (local) kendi yerlerinde çizilir.
+    const clip = pat.clip, inClip = (x, y) => !!clip && x >= clip[0] && x <= clip[2] && y >= clip[1] && y <= clip[3];
+    const draw = (q, x, y) => g.drawImage(q.img, x - q.w / 2, y - q.h / 2, q.w, q.h);
+    for (let m = m0; m <= m1; m++) for (let n = n0; n <= n1; n++) items.forEach((q, j) => {
+      if (skip.has(n + ',' + m + ',' + j)) return;
+      const rx = n * a[0] + m * b[0] + q.x, ry = n * a[1] + m * b[1] + q.y;
+      if (!inClip(rx, ry)) draw(q, o[0] + rx, o[1] + ry);
+    });
+    for (const q of (pat.local || []).map(q => ({ x: q.x, y: q.y, img: symbolCanvas(q.symbol), w: q.symbol.width * q.symbol.scale, h: q.symbol.height * q.symbol.scale }))) draw(q, o[0] + q.x, o[1] + q.y);
     g.setTransform(1, 0, 0, 1, 0, 0);
     // Yalnız ambalaj yüzeyinde.
     g.globalCompositeOperation = 'destination-in'; g.drawImage(packet, 0, 0);
