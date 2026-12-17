@@ -45,7 +45,13 @@
     edgeCorner: 50,        // köşe sayılan en küçük dönüş açısı (derece)      // yumuşatılmış çıktının hedef uzun kenarı (piksel; en çok 4 kat büyütme)
     smoothRadius: 0.6,     // yumuşatma yarıçapı (özgün piksel cinsinden, kutu bulanıklığı ×3)
     holeShare: 0.0004,     // kesitin binde 0.4'ünden küçük kapalı boşluk parlama deliğidir, doldurulur
-    minSide: 40            // kesitin kısa kenarı (piksel)
+    minSide: 40,           // kesitin kısa kenarı (piksel)
+    tramMin: 0.12,         // tram: zeminden beyaza doğru en az bu kadar açılmış piksel (yerel zemine göre)…
+    tramMax: 0.85,         // …ve en çok bu kadar (daha açığı beyaz mürekkeptir)
+    tramPerp: 0.2,         // zemin–beyaz doğrusundan en çok sapma (uzaklığa oranla): aynı mürekkebin açık tonu
+    tramHalo: 0.006,       // mürekkep kenarından bu kadar (kısa kenara oranla) içerisi tram sayılmaz (kenar yumuşaması)
+    tramParts: 6,          // tram deseni en az bu kadar benzer boyda parçanın tekrarıdır (parlama tek büyük lekedir)
+    tramShare: 0.02        // ve kesitin en az %2'sini kaplar
   });
   const DARK_RGB = [25, 25, 25], LIGHT_RGB = [255, 255, 255];
 
@@ -292,6 +298,37 @@
     return dropped;
   }
 
+  function dropStrayParts(label, w, h) {
+    const N = w * h, comp = new Int32Array(N).fill(-1), stack = new Int32Array(N), parts = []; let ink = 0;
+    for (let p = 0; p < N; p++) if (label[p]) ink++;
+    if (!ink) return 0;
+    for (let s0 = 0; s0 < N; s0++) {
+      if (!label[s0] || comp[s0] >= 0) continue;
+      let top = 0, n = 0, x0 = w, y0 = h, x1 = -1, y1 = -1; const id = parts.length; stack[top++] = s0; comp[s0] = id;
+      while (top) {
+        const p = stack[--top], x = p % w, y = (p - x) / w; n++;
+        if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y;
+        for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+          const xx = x + dx, yy = y + dy; if (xx < 0 || yy < 0 || xx >= w || yy >= h) continue;
+          const q = yy * w + xx; if (label[q] && comp[q] < 0) { comp[q] = id; stack[top++] = q; }
+        }
+      }
+      parts.push({ n, box: [x0, y0, x1 + 1, y1 + 1] });
+    }
+    const large = parts.filter(c => c.n >= 0.02 * ink);
+    if (!large.length) return 0;
+    const reach = Math.max(...large.map(c => c.box[3] - c.box[1])), band = 0.15 * Math.min(w, h);
+    const gap = (a, b) => Math.hypot(Math.max(0, a[0] - b[2], b[0] - a[2]), Math.max(0, a[1] - b[3], b[1] - a[3]));
+    const drop = new Uint8Array(parts.length); let dropped = 0;
+    parts.forEach((c, i) => {
+      if (c.n >= 0.005 * ink) return;
+      const b = c.box, inBand = b[0] < band || b[1] < band || w - b[2] < band || h - b[3] < band;
+      if (inBand && large.every(L => gap(b, L.box) > reach)) { drop[i] = 1; dropped++; }
+    });
+    if (dropped) for (let p = 0; p < N; p++) if (comp[p] >= 0 && drop[comp[p]]) label[p] = 0;
+    return dropped;
+  }
+
   function mergeDarkSlivers(label, w, h, DARK, maxThick) {
     const N = w * h, seen = new Uint8Array(N), stack = new Int32Array(N); let merged = 0;
     for (let s = 0; s < N; s++) {
@@ -413,6 +450,7 @@
     removed.filledHoles = fillSmallHoles(clean, w, h, Math.max(6, Math.round(N * LIMITS.holeShare)));
     removed.droppedParts = dropTinyParts(clean, w, h, LIMITS.partShare);
     removed.mergedSlivers = mergeDarkSlivers(clean, w, h, DARK, Math.max(2, Math.min(w, h) * LIMITS.sliverShare));
+    removed.strayParts = dropStrayParts(clean, w, h);
     const gain = borderLum >= 120 ? Math.min(1.6, Math.max(1, 240 / borderLum)) : 1.25;
     let darkMax = null, darkTint = null;
     if (inkClusters.length) {
@@ -573,13 +611,173 @@
         if (added) { clean = modeFilter(clean, w, h, K, 1); quality.halftone = added; }
       }
     }
+    const tram = options.tram === false ? null : tramLayer(data, w, h, clean, label, LIGHT, used.includes(LIGHT) && groundCluster >= 0);
+    const repeat = tram && (tram.lattice || tram.tile), lattice = tram && tram.lattice;
+    if (tram) {
+      quality.tram = { percent: tram.percent, parts: tram.parts, share: Math.round(tram.share * 1000) / 1000, lattice: !!lattice, tile: !lattice && !!repeat };
+      if (!repeat) { box[0] = Math.min(box[0], tram.box[0]); box[1] = Math.min(box[1], tram.box[1]); box[2] = Math.max(box[2], tram.box[2]); box[3] = Math.max(box[3], tram.box[3]); }
+    }
+    const patternAt = k => repeat ? { level: tram.level, percent: tram.percent, a: repeat.a.map(v => v * k), b: repeat.b.map(v => v * k), origin: repeat.origin.map(v => v * k), parts: repeat.parts.map(q => ({ x: q.x * k, y: q.y * k, symbol: { ...q.symbol, scale: k } })), local: repeat.local ? repeat.local.map(q => ({ x: q.x * k, y: q.y * k, symbol: { ...q.symbol, scale: k } })) : null, clip: repeat.clip ? repeat.clip.map(v => v * k) : null, skip: repeat.skip } : null;
     if (options.smooth) {
       const sm = photoUpscale(data, w, h, clean, K, paint, groundRgb, options.targetLong || LIMITS.smoothLong);
       if (options.edges !== false) sm.data = cleanEdges(sm.data, sm.width, sm.height);
-      return { ...base, ok: true, reason: base.reliable ? null : reasons[0], width: sm.width, height: sm.height, scale: sm.scale, data: sm.data, box: box.map(v => v * sm.scale) };
+      if (tram && !repeat) paintTram(sm.data, sm.width, sm.height, tram, w, h, paint[LIGHT]);
+      return { ...base, ok: true, reason: base.reliable ? null : reasons[0], width: sm.width, height: sm.height, scale: sm.scale, data: sm.data, box: box.map(v => v * sm.scale), pattern: patternAt(sm.scale) };
     }
     if (quality.halftone) for (let p = 0; p < N; p++) { const l = clean[p]; if (!l) continue; const c = paint[l]; out[4 * p] = c[0]; out[4 * p + 1] = c[1]; out[4 * p + 2] = c[2]; out[4 * p + 3] = 255; }
-    return { ...base, ok: true, reason: base.reliable ? null : reasons[0], data: out, box };
+    if (tram && !repeat) paintTram(out, w, h, tram, w, h, paint[LIGHT]);
+    return { ...base, ok: true, reason: base.reliable ? null : reasons[0], data: out, box, pattern: patternAt(1) };
+  }
+
+  function tramLayer(data, w, h, clean, label, LIGHT, eligible) {
+    if (!eligible) return null;
+    const N = w * h, gs = [[], [], []], ls = [[], [], []];
+    for (let p = 0; p < N; p++) {
+      if (!clean[p]) { if (p % 2 === 0) for (let c = 0; c < 3; c++) gs[c].push(data[4 * p + c]); }
+      else if (clean[p] === LIGHT && label[p] === LIGHT) for (let c = 0; c < 3; c++) ls[c].push(data[4 * p + c]);
+    }
+    if (gs[0].length < 100 || ls[0].length < 20) return null;
+    const G = gs.map(a => medianOf(a, a.length)), Lw = ls.map(a => medianOf(a, a.length));
+    const v = [Lw[0] - G[0], Lw[1] - G[1], Lw[2] - G[2]], L2 = v[0] * v[0] + v[1] * v[1] + v[2] * v[2];
+    if (L2 < LIMITS.projMinDist * LIMITS.projMinDist) return null;
+    const halo = Math.max(2, Math.round(Math.min(w, h) * LIMITS.tramHalo)), near = new Uint8Array(N);
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      if (!clean[y * w + x]) continue;
+      for (let dy = -halo; dy <= halo; dy++) { const yy = y + dy; if (yy < 0 || yy >= h) continue; for (let dx = -halo; dx <= halo; dx++) { const xx = x + dx; if (xx >= 0 && xx < w) near[yy * w + xx] = 1; } }
+    }
+    const t = new Float32Array(N), ok = new Uint8Array(N);
+    for (let p = 0; p < N; p++) {
+      if (near[p]) continue;
+      const d0 = data[4 * p] - G[0], d1 = data[4 * p + 1] - G[1], d2 = data[4 * p + 2] - G[2], tt = (d0 * v[0] + d1 * v[1] + d2 * v[2]) / L2;
+      const e0 = d0 - tt * v[0], e1 = d1 - tt * v[1], e2 = d2 - tt * v[2];
+      t[p] = Math.max(0, Math.min(1, tt)) * 255;
+      if ((e0 * e0 + e1 * e1 + e2 * e2) / L2 <= LIMITS.tramPerp * LIMITS.tramPerp) ok[p] = 1;
+    }
+    const base = localGround(t, w, h, false, near);
+    let lab = new Uint8Array(N);
+    for (let p = 0; p < N; p++) { if (!ok[p]) continue; const tl = (t[p] - base[p]) / 255; if (tl >= LIMITS.tramMin && tl <= LIMITS.tramMax) lab[p] = 1; }
+    lab = modeFilter(lab, w, h, 2, 1);
+    for (let p = 0; p < N; p++) if (near[p]) lab[p] = 0;
+    const comp = new Int32Array(N).fill(-1), stack = new Int32Array(N), parts = [];
+    for (let s0 = 0; s0 < N; s0++) {
+      if (!lab[s0] || comp[s0] >= 0) continue;
+      let top = 0, n = 0, x0 = w, y0 = h, x1 = -1, y1 = -1, edge = false, sx = 0, sy = 0; const id = parts.length; stack[top++] = s0; comp[s0] = id;
+      while (top) {
+        const p = stack[--top], x = p % w, y = (p - x) / w; n++; sx += x; sy += y;
+        if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; if (!x || !y || x === w - 1 || y === h - 1) edge = true;
+        for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+          const xx = x + dx, yy = y + dy; if (xx < 0 || yy < 0 || xx >= w || yy >= h) continue;
+          const q = yy * w + xx; if (lab[q] && comp[q] < 0) { comp[q] = id; stack[top++] = q; }
+        }
+      }
+      parts.push({ n, edge, box: [x0, y0, x1 + 1, y1 + 1], cx: sx / n, cy: sy / n });
+    }
+    const big = parts.filter(c => c.n >= Math.max(12, N * 0.00005) && !c.edge);
+    if (big.length < LIMITS.tramParts) return null;
+    const sizes = big.map(c => c.n).sort((a, b) => a - b), total = sizes.reduce((a, b) => a + b, 0);
+    let med = sizes[sizes.length - 1]; for (let i = 0, acc = 0; i < sizes.length; i++) { acc += sizes[i]; if (acc >= total / 2) { med = sizes[i]; break; } }
+    const keep = new Uint8Array(parts.length);
+    const sim = big.filter(c => c.n >= 0.5 * med && c.n <= 2 * med), similar = sim.length;
+    const bw0 = medianOf(sim.map(c => c.box[2] - c.box[0]), sim.length), bh0 = medianOf(sim.map(c => c.box[3] - c.box[1]), sim.length);
+    const shaped = c => { const bw = c.box[2] - c.box[0], bh = c.box[3] - c.box[1]; return bw >= 0.7 * bw0 && bw <= 1.4 * bw0 && bh >= 0.7 * bh0 && bh <= 1.4 * bh0; };
+    let area = 0;
+    parts.forEach((c, i) => { if (!c.edge && c.n >= 0.6 * med && c.n <= 1.6 * med && shaped(c)) { keep[i] = 1; area += c.n; } });
+    if (similar < LIMITS.tramParts || area < LIMITS.tramShare * N) return null;
+    const mask = new Uint8Array(N), tv = [], bx = [w, h, 0, 0]; let kept = 0;
+    parts.forEach((c, i) => { if (keep[i]) { kept++; bx[0] = Math.min(bx[0], c.box[0]); bx[1] = Math.min(bx[1], c.box[1]); bx[2] = Math.max(bx[2], c.box[2]); bx[3] = Math.max(bx[3], c.box[3]); } });
+    for (let p = 0; p < N; p++) if (comp[p] >= 0 && keep[comp[p]]) { mask[p] = 1; tv.push((t[p] - base[p]) / 255); }
+    const level = Math.max(0.1, Math.min(0.9, Math.round(medianOf(tv, tv.length) * 20) / 20));
+    const keptParts = parts.filter((c, i) => keep[i]), keptIds = []; keep.forEach((v, i) => { if (v) keptIds.push(i); });
+    const lattice = tramLattice(keptParts, comp, keptIds, clean, w, h);
+    const tile = lattice ? null : tramTile(keptParts, comp, keptIds, clean, w, h);
+    return { mask, level, percent: Math.round((1 - level) * 100), parts: kept, share: area / N, box: bx, lattice, tile };
+  }
+
+  function tramLattice(parts, comp, keptIds, clean, w, h) {
+    if (parts.length < LIMITS.tramParts) return null;
+    const P = parts.map(c => [c.cx, c.cy]), sub = (u, v) => [u[0] - v[0], u[1] - v[1]], len = v => Math.hypot(v[0], v[1]);
+    const nearest = (i, ok) => { let best = null, bd = Infinity; for (let j = 0; j < P.length; j++) { if (j === i) continue; const v = sub(P[j], P[i]); if (!ok(v)) continue; const d = len(v); if (d < bd) { bd = d; best = v; } } return best; };
+    const av = P.map((_, i) => nearest(i, v => v[0] > 0 && Math.abs(v[1]) < 0.5 * v[0])).filter(Boolean);
+    if (av.length < LIMITS.tramParts) return null;
+    const a = [medianOf(av.map(v => v[0]), av.length), medianOf(av.map(v => v[1]), av.length)], A2 = a[0] * a[0] + a[1] * a[1], La = Math.sqrt(A2);
+    const perpOf = v => (v[1] * a[0] - v[0] * a[1]) / La;
+    const bv = P.map((_, i) => nearest(i, v => perpOf(v) > 0.35 * La)).filter(Boolean);
+    if (bv.length < LIMITS.tramParts) return null;
+    let cs = 0, sn = 0; for (const v of bv) { const f = (v[0] * a[0] + v[1] * a[1]) / A2, ang = 2 * Math.PI * (f - Math.floor(f)); cs += Math.cos(ang); sn += Math.sin(ang); }
+    let f = Math.atan2(sn, cs) / (2 * Math.PI); if (f < 0) f += 1;
+    const pp = medianOf(bv.map(perpOf), bv.length), b = [f * a[0] - pp * a[1] / La, f * a[1] + pp * a[0] / La];
+    if (len(b) < 0.3 * La) return null;
+    const det = a[0] * b[1] - a[1] * b[0]; if (Math.abs(det) < 1e-6) return null;
+    const coef = v => [(v[0] * b[1] - v[1] * b[0]) / det, (a[0] * v[1] - a[1] * v[0]) / det];
+    let o = P[0], od = Infinity; for (const q of P) { const d = Math.hypot(q[0] - w / 2, q[1] - h / 2); if (d < od) { od = d; o = q; } }
+    const tol = 0.3 * Math.min(La, Math.abs(pp)), fitOf = q => { const c = coef(sub(q, o)), n = Math.round(c[0]), m = Math.round(c[1]); const r = sub(q, [o[0] + n * a[0] + m * b[0], o[1] + n * a[1] + m * b[1]]); return { n, m, r, d: len(r) }; };
+    let fits = P.map(fitOf); const good = fits.filter(x => x.d <= tol);
+    if (good.length < Math.max(LIMITS.tramParts, 0.7 * P.length)) return null;
+    o = [o[0] + medianOf(good.map(x => x.r[0]), good.length), o[1] + medianOf(good.map(x => x.r[1]), good.length)];
+    fits = P.map(fitOf);
+    const ids = []; parts.forEach((c, i) => { if (fits[i].d <= tol) ids.push(i); });
+    const sw = Math.ceil(Math.max(...ids.map(i => parts[i].box[2] - parts[i].box[0]))) + 4, sh = Math.ceil(Math.max(...ids.map(i => parts[i].box[3] - parts[i].box[1]))) + 4;
+    const cov = new Float32Array(sw * sh); let k = 0;
+    for (const i of ids) {
+      const c = parts[i], cid = keptIds[i], ox = c.cx - sw / 2, oy = c.cy - sh / 2;
+      for (let y = 0; y < sh; y++) for (let x = 0; x < sw; x++) {
+        const X = Math.round(ox + x), Y = Math.round(oy + y); if (X < 0 || Y < 0 || X >= w || Y >= h) continue;
+        if (comp[Y * w + X] === cid) cov[y * sw + x] += 1;
+      }
+      k++;
+    }
+    for (let i = 0; i < cov.length; i++) cov[i] /= k;
+    const found = new Set(ids.map(i => fits[i].n + ',' + fits[i].m)), skip = [];
+    const c0 = [[0, 0], [w, 0], [0, h], [w, h]].map(q => coef(sub(q, o)));
+    const nMin = Math.floor(Math.min(...c0.map(c => c[0]))) - 1, nMax = Math.ceil(Math.max(...c0.map(c => c[0]))) + 1, mMin = Math.floor(Math.min(...c0.map(c => c[1]))) - 1, mMax = Math.ceil(Math.max(...c0.map(c => c[1]))) + 1;
+    for (let m = mMin; m <= mMax; m++) for (let n = nMin; n <= nMax; n++) {
+      if (found.has(n + ',' + m)) continue;
+      const cx = o[0] + n * a[0] + m * b[0], cy = o[1] + n * a[1] + m * b[1];
+      const x0 = Math.round(cx - sw / 2), y0 = Math.round(cy - sh / 2), x1 = x0 + sw, y1 = y0 + sh;
+      if (x1 <= 0 || y1 <= 0 || x0 >= w || y0 >= h) continue;
+      let ink = false; for (let y = Math.max(0, y0); y < Math.min(h, y1) && !ink; y++) for (let x = Math.max(0, x0); x < Math.min(w, x1); x++) if (clean[y * w + x]) { ink = true; break; }
+      if (ink) skip.push([n, m, 0]);
+    }
+    return { a, b, origin: o, parts: [{ x: 0, y: 0, symbol: { width: sw, height: sh, coverage: cov } }], skip, fitted: ids.length };
+  }
+
+  function tramTile(parts, comp, keptIds, clean, w, h) {
+    const min = Math.max(3, Math.ceil(LIMITS.tramParts / 2)); if (parts.length < min) return null;
+    let ix0 = w, iy0 = h, ix1 = -1, iy1 = -1;
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (clean[y * w + x]) { if (x < ix0) ix0 = x; if (x > ix1) ix1 = x; if (y < iy0) iy0 = y; if (y > iy1) iy1 = y; }
+    const bw = medianOf(parts.map(c => c.box[2] - c.box[0]), parts.length), bh = medianOf(parts.map(c => c.box[3] - c.box[1]), parts.length);
+    const strips = ix1 < 0 ? [[0, 0, w, h]] : [[0, 0, w, iy0 - bh / 2], [0, iy1 + 1 + bh / 2, w, h], [0, 0, ix0 - bw / 2, h], [ix1 + 1 + bw / 2, 0, w, h]];
+    let sel = null;
+    for (const r of strips) { const inside = parts.map((c, i) => i).filter(i => { const b = parts[i].box; return b[0] >= r[0] && b[1] >= r[1] && b[2] <= r[2] && b[3] <= r[3]; }); if (!sel || inside.length > sel.length) sel = inside; }
+    if (!sel || sel.length < min) return null;
+    const nn = sel.map(i => { let d = Infinity; for (const j of sel) if (j !== i) d = Math.min(d, Math.hypot(parts[j].cx - parts[i].cx, parts[j].cy - parts[i].cy)); return d; });
+    const near = medianOf(nn, nn.length), gx = Math.max(0.25 * bw, near - bw), gy = Math.max(0.25 * bh, near - bh);
+    const boxOf = ids => [Math.min(...ids.map(i => parts[i].box[0])), Math.min(...ids.map(i => parts[i].box[1])), Math.max(...ids.map(i => parts[i].box[2])), Math.max(...ids.map(i => parts[i].box[3]))];
+    const U = boxOf(sel), a = [U[2] - U[0] + gx, 0], b = [0, U[3] - U[1] + gy], o = [U[0], U[1]];
+    const item = i => {
+      const c = parts[i], cid = keptIds[i], sw = c.box[2] - c.box[0] + 4, sh = c.box[3] - c.box[1] + 4, x0 = Math.round(c.cx - sw / 2), y0 = Math.round(c.cy - sh / 2), cov = new Float32Array(sw * sh);
+      for (let y = 0; y < sh; y++) for (let x = 0; x < sw; x++) { const X = x0 + x, Y = y0 + y; if (X >= 0 && Y >= 0 && X < w && Y < h && comp[Y * w + X] === cid) cov[y * sw + x] = 1; }
+      return { x: x0 + sw / 2 - o[0], y: y0 + sh / 2 - o[1], symbol: { width: sw, height: sh, coverage: cov } };
+    };
+    const all = parts.map((c, i) => i), A = boxOf(all), clip = [A[0] - gx / 2 - o[0], A[1] - gy / 2 - o[1], A[2] + gx / 2 - o[0], A[3] + gy / 2 - o[1]];
+    return { a, b, origin: o, parts: sel.map(item), local: all.map(item), clip, skip: [] };
+  }
+
+  function paintTram(out, W, H, tram, w, h, white) {
+    const N = w * h, f = new Float32Array(N);
+    for (let p = 0; p < N; p++) f[p] = tram.mask[p];
+    const m = boxBlur(f, w, h, 1), sx = w / W, sy = h / H, col = white || LIGHT_RGB;
+    for (let Y = 0; Y < H; Y++) {
+      const fy = Math.min(h - 1, Math.max(0, (Y + 0.5) * sy - 0.5)), y0 = Math.floor(fy), y1 = Math.min(h - 1, y0 + 1), ty = fy - y0;
+      for (let X = 0; X < W; X++) {
+        const fx = Math.min(w - 1, Math.max(0, (X + 0.5) * sx - 0.5)), x0 = Math.floor(fx), x1 = Math.min(w - 1, x0 + 1), tx = fx - x0;
+        const v = (m[y0 * w + x0] * (1 - tx) + m[y0 * w + x1] * tx) * (1 - ty) + (m[y1 * w + x0] * (1 - tx) + m[y1 * w + x1] * tx) * ty;
+        const cov = Math.max(0, Math.min(1, (v - 0.5) * 3 + 0.5)); if (cov <= 0) continue;
+        const at = tram.level * cov, q = 4 * (Y * W + X), ai = out[q + 3] / 255, a = ai + at * (1 - ai); if (a <= 0) continue;
+        for (let c = 0; c < 3; c++) out[q + c] = Math.round((out[q + c] * ai + col[c] * at * (1 - ai)) / a);
+        out[q + 3] = Math.round(a * 255);
+      }
+    }
   }
 
   function textLines(label, w, h) {
@@ -1148,6 +1346,6 @@
     return out;
   }
 
-  const api = { LIMITS, separate, smoothUpscale, photoUpscale, estimateSkew, rotateRgba, estimatePerspective, warpPerspective, removeBorderWedges, textLines, alignTextLines, estimateCylinder, unwrapCylinder, estimateFrame, redrawFrame, shiftComponents, cleanEdges, edgeContours: contours, cleanLoop, valleyThreshold, hueClusters, localGround, modeFilter, removeSpecksAndEdgeLines, vivid, edgeTransition };
+  const api = { LIMITS, separate, tramLayer, smoothUpscale, photoUpscale, estimateSkew, rotateRgba, estimatePerspective, warpPerspective, removeBorderWedges, textLines, alignTextLines, estimateCylinder, unwrapCylinder, estimateFrame, redrawFrame, shiftComponents, cleanEdges, edgeContours: contours, cleanLoop, valleyThreshold, hueClusters, localGround, modeFilter, removeSpecksAndEdgeLines, vivid, edgeTransition };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.PhotoInkSeparation = api;
 })(typeof window !== 'undefined' ? window : globalThis);

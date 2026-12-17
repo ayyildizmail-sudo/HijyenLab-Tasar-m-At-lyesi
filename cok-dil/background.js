@@ -156,5 +156,16 @@ function inspectWhiteFlatFile(data,w,h){
  if(detection.kind!=='white'||!(detection.confidence>=.95)||inspectSurface(data,w,h,detection).photoLike)return false;
  return inspectFlatGraphic(data,w,h).flatGraphic||inspectWhiteGraphic(data,w,h,detection);
 }
-const api={analyze,edgeMask,assessMaskAgreement,hex,inspectSurface,inspectFlatGraphic,sourceRetention,inspectWhiteGraphic,inspectWhiteFlatFile};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.BackgroundAnalysis=api;
+// Özgün çözünürlükteki düz palet: kayıpsız logo dosyasında piksellerin neredeyse tamamı birkaç renkte toplanır (ince ağ,
+// tram, çizgi deseni dahil). Küçültülünce bu ince yapı gri ara tonlara dönüşüp fotoğraf gibi görünebilir; bu ölçüm
+// küçültmeden (yumuşatmasız) yapılır. Fotoğraf ve ekran görüntüsünde en kalabalık 6 renk kutusu bu payın çok altındadır.
+function inspectNativePalette(data,w,h){
+ if(data?.length!==w*h*4||w<16||h<16)return {flat:false,coverage:0,colors:0};
+ const bins=new Map();let n=0;
+ for(let i=0;i<data.length;i+=4){if(data[i+3]<=240)continue;n++;const k=(data[i]>>3)<<10|(data[i+1]>>3)<<5|(data[i+2]>>3);bins.set(k,(bins.get(k)||0)+1);}
+ if(n<256)return {flat:false,coverage:0,colors:bins.size};
+ const top=[...bins.values()].sort((a,b)=>b-a).slice(0,6).reduce((a,b)=>a+b,0),coverage=top/n;
+ return {flat:coverage>=.97,coverage,colors:bins.size};
+}
+const api={analyze,edgeMask,assessMaskAgreement,hex,inspectSurface,inspectFlatGraphic,sourceRetention,inspectWhiteGraphic,inspectWhiteFlatFile,inspectNativePalette};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.BackgroundAnalysis=api;
 })(typeof window!=='undefined'?window:globalThis);

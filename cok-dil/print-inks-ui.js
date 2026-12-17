@@ -315,6 +315,7 @@ function syncPrintInks(){
  frontArtworkInkEstimate=!(state.recolor&&state.recolorApplied)&&!frontMonochrome?nativeEstimate:PrintInks.estimate(pixels,w,h,{acceptedArtwork:!!image&&!state.photoLayout,photoDerived,recolor:state.recolor&&state.recolorApplied?state.color:frontMonochrome?neutralArtworkInk(pixels):null});
  if(!(state.recolor&&state.recolorApplied)&&paleForegroundUnresolved(pixels,w,h,state.removeWhite&&state.bgDetection?.kind==='white',!state.extractionApproximate&&!state.photoLayout?nativeEstimate:null))frontArtworkInkEstimate.uncertain=true;
  const approvedProposal=globalThis.HijyenLabLogoDesignUI?.paletteEstimate()||globalThis.HijyenLabTextDesignUI?.paletteEstimate()||approvedFlatPhotoPalette(pixels,w,h);if(approvedProposal)frontArtworkInkEstimate=approvedProposal;else if(!frontMonochrome)frontArtworkInkEstimate=canonicalSourceGroundPalette(frontArtworkInkEstimate,pixels,w,h);
+ if(!approvedProposal&&typeof PrintInks.tramTints==='function')frontArtworkInkEstimate=PrintInks.tramTints(frontArtworkInkEstimate,inkGroundColor());
  printInkEstimate={...frontArtworkInkEstimate};
  const neutralFrameTones=!approvedProposal&&!frontMonochrome&&state.technicalFrameProposed&&printInkEstimate.colors.length>1&&printInkEstimate.colors.every(c=>{const rgb=[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));return Math.max(...rgb)-Math.min(...rgb)<20;});
  const neutralToneCount=printInkEstimate.colors.filter(c=>{const rgb=[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));return Math.max(...rgb)-Math.min(...rgb)<24;}).length;

@@ -189,5 +189,20 @@ function estimate(data,width,height,options={}){
   contentEvidence:{content:'unknown',basis:'photographic-artwork-rgb-clusters',physicalInksConfirmed:false},
   reason:'Fotoğraftaki ışık ve gölge tonları ayrı baskı rengi olarak doğrulanamaz; gerçek renk ayrımı teknik inceleme gerektirir.'};
 }
-const api={estimate};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.PrintInks=api;
+// Tram (yarım ton): baskıda bir mürekkebin noktalı basımı, gözde o rengin beyaza açılmış tonudur. Paletteki bir renk
+// başka bir palet renginin (ya da renkli zeminin) beyazla birebir karışımıysa (kanal başına en çok 4 birim sapma,
+// %8–%92 arası) ayrı mürekkep değil o mürekkebin tramıdır; sayıdan düşülür. Kendisi başka rengin tramı olan renk
+// taban olamaz. Belirsiz tahmine dokunulmaz. Yalnız belirgin renkli mürekkebin tramı: siyahın yanındaki gri ayrı
+// baskı rengi sayılmaya devam eder (mevcut fiyat kuralı).
+function tramTints(estimate,ground){
+ if(!estimate||estimate.uncertain||!Array.isArray(estimate.colors)||!estimate.colors.length)return estimate;
+ const cols=estimate.colors.map(rgb),g=rgb(ground);if(cols.some(c=>!c))return estimate;
+ const bases=cols.concat(g&&!white(g)?[g]:[]),tint=(c,b)=>{if(Math.max(...b)-Math.min(...b)<60)return false;const den=b.reduce((s,v)=>s+(255-v)*(255-v),0);if(den<1600)return false;
+  const a=b.reduce((s,v,i)=>s+(255-v)*(255-c[i]),0)/den;return a>=0.08&&a<=0.92&&c.every((v,i)=>Math.abs(v-(255-a*(255-b[i])))<=4);};
+ const tram=new Set();cols.forEach((c,i)=>{if(bases.some((b,j)=>j!==i&&!(j<cols.length&&tram.has(j))&&tint(c,b)))tram.add(i);});
+ if(!tram.size)return estimate;
+ const colors=estimate.colors.filter((c,i)=>!tram.has(i)),tints=estimate.colors.filter((c,i)=>tram.has(i));
+ return {...estimate,colors,count:Number.isInteger(estimate.count)?estimate.count-(estimate.colors.length-colors.length):estimate.count,tramTints:tints};
+}
+const api={estimate,tramTints};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.PrintInks=api;
 })(typeof globalThis!=='undefined'?globalThis:this);
