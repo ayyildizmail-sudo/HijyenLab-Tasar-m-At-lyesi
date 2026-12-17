@@ -1,0 +1,10 @@
+/* Teklif ekranı: ikincil eylemler tek "Paylaş / indir" menüsünde; tek geri dönüş yolu; numune kartı bu adımda gizli. */
+.quoteMore{margin:14px 0 0;border:1px solid var(--border,#dee5f9);border-radius:12px;background:#fff}
+.quoteMore>summary{min-height:48px;display:flex;align-items:center;justify-content:center;gap:8px;padding:10px 14px;cursor:pointer;font-weight:700;color:var(--blue,#1638c4)}
+.quoteMore>summary:focus-visible{outline:3px solid #1638c4;outline-offset:3px}
+.quoteMoreBody{display:grid;gap:12px;padding:4px 14px 14px}
+.quoteMoreBody>#downloadQuote{margin-top:0}
+#summary #summaryBack{display:none}
+main:has(#summary:not([hidden])) #sampleRequest{display:none}
+.quoteMore>summary::after{content:"▾";font-size:.9em}
+.quoteMore[open]>summary::after{content:"▴"}

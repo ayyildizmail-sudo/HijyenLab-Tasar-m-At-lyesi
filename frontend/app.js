@@ -548,7 +548,7 @@ $('retryCompanyLogo').onclick=()=>{companyLogo.src='assets/hijyenlab-logo.png?re
 // Keep price edits on the price step; neither action sends customer information.
 (function installQuoteRecovery(){
  const retry=document.createElement('button');retry.id='retryQuotePreview';retry.type='button';retry.className='outline full';retry.textContent='Teklif görselini yeniden oluştur';retry.hidden=true;retry.onclick=()=>go(3);$('downloadQuote').before(retry);
- const edit=document.createElement('button');edit.id='editQuoteDetails';edit.type='button';edit.className='outline full';edit.textContent='Adet / teslimatı değiştir';edit.onclick=()=>go(2);$('summaryBack').before(edit);
+ const edit=document.createElement('button');edit.id='editQuoteDetails';edit.type='button';edit.className='back';edit.textContent='← Düzenle';edit.onclick=()=>go(2);$('summaryBack').before(edit);
  setQuotePreviewState('idle');
 })();
 
