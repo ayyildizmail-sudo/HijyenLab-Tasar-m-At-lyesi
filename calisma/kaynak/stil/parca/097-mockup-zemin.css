@@ -7,3 +7,5 @@
 .hl-yeni .gorsel.foto.sahne img.paket{background:none!important;box-shadow:none!important;border-radius:0!important;padding:0!important}
 .hl-blog .kart .r:not(.f){background:none!important}
 .hl-blog figure:not(.kapak){background:none!important}
+/* 17.12.2026 ilk ekran paketleri: referanslar bölümündeki görseller (hepsi aynı boy); dört paket sütuna sığar */
+.hl-ac .hl-grup img{width:auto!important;max-width:88%;max-height:calc(25% - 12px);object-fit:contain}
