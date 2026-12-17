@@ -40,9 +40,9 @@ def uzunluk(metin, fnt):
     return sum((fnt[0] if _var(fnt[0], c) else fnt[1]).getlength(c) for c in metin)
 
 
-def duvar():
+def duvar(ust=(26, 66, 210), alt=(12, 34, 140), kenar=(6, 18, 80), kgüc=1.0):
     BW, BH = 2600, 1700
-    b = dolgu(BW, BH, (26, 66, 210), (12, 34, 140))
+    b = dolgu(BW, BH, ust, alt)
     renkler = [None, MAVI, BUZ, KOYU, TURUNCU, None, YESIL, BUZ, (255, 196, 60), KOYU]
     logolar = ['hilton', 'sheraton', 'fourseasons', 'movenpick', 'doubletree', 'swissotel', 'hyatt', 'marriott']
     i = 0
@@ -61,8 +61,8 @@ def duvar():
     c = c.filter(ImageFilter.GaussianBlur(2.2))
     y, x = np.mgrid[0:H, 0:W]
     d = np.sqrt(((x - 840) / 1000) ** 2 + ((y - 430) / 560) ** 2)
-    al = np.clip(.18 + .55 * d ** 1.4, 0, .82)
-    v = np.zeros((H, W, 4), np.uint8); v[..., 0], v[..., 1], v[..., 2] = 6, 18, 80
+    al = np.clip((.18 + .55 * d ** 1.4) * kgüc, 0, .82)
+    v = np.zeros((H, W, 4), np.uint8); v[..., 0], v[..., 1], v[..., 2] = kenar
     v[..., 3] = (al * 255).astype(np.uint8)
     c = Image.alpha_composite(c, Image.fromarray(v, 'RGBA'))
     c = Image.alpha_composite(c, isik_lekesi(W, H, 840, 440, 430, (150, 205, 255), .32))
