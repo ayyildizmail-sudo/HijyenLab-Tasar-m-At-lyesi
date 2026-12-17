@@ -33,6 +33,12 @@ TEMA = {
                 numara=[TURUNCU] * 3, numara_yazi=(255, 255, 255), bag=TURUNCU, bag_ok=(255, 255, 255)),
     'nane': dict(zemin=((150, 228, 214), (40, 172, 184), (18, 104, 160)), bant=[(255, 255, 255)] * 3, bant_yazi=KOYU,
                  numara=[TURUNCU] * 3, numara_yazi=(255, 255, 255), bag=TURUNCU, bag_ok=(255, 255, 255)),
+    'nane1': dict(zemin=((150, 228, 214), (40, 172, 184), (18, 104, 160)), bant=[(16, 96, 150)] * 3, bant_yazi=(255, 255, 255),
+                  numara=[TURUNCU] * 3, numara_yazi=(255, 255, 255), bag=TURUNCU, bag_ok=(255, 255, 255)),
+    'nane2': dict(zemin=((150, 228, 214), (40, 172, 184), (18, 104, 160)), bant=[(22, 150, 168), (20, 118, 170), MAVI], bant_yazi=(255, 255, 255),
+                  numara=[(255, 255, 255)] * 3, numara_yazi=None, bag=TURUNCU, bag_ok=(255, 255, 255)),
+    'nane3': dict(zemin=((150, 228, 214), (40, 172, 184), (18, 104, 160)), bant=[(22, 150, 168), MAVI, TURUNCU], bant_yazi=(255, 255, 255),
+                  numara=[(255, 255, 255)] * 3, numara_yazi=None, bag=(255, 255, 255), bag_ok=KOYU),
 }
 SOLUK_BANT = (214, 222, 236)
 
