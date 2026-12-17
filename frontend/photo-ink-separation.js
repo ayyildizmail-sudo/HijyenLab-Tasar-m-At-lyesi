@@ -56,7 +56,13 @@
     edgeCorner: 50,        // köşe sayılan en küçük dönüş açısı (derece)      // yumuşatılmış çıktının hedef uzun kenarı (piksel; en çok 4 kat büyütme)
     smoothRadius: 0.6,     // yumuşatma yarıçapı (özgün piksel cinsinden, kutu bulanıklığı ×3)
     holeShare: 0.0004,     // kesitin binde 0.4'ünden küçük kapalı boşluk parlama deliğidir, doldurulur
-    minSide: 40            // kesitin kısa kenarı (piksel)
+    minSide: 40,           // kesitin kısa kenarı (piksel)
+    tramMin: 0.12,         // tram: zeminden beyaza doğru en az bu kadar açılmış piksel (yerel zemine göre)…
+    tramMax: 0.85,         // …ve en çok bu kadar (daha açığı beyaz mürekkeptir)
+    tramPerp: 0.2,         // zemin–beyaz doğrusundan en çok sapma (uzaklığa oranla): aynı mürekkebin açık tonu
+    tramHalo: 0.006,       // mürekkep kenarından bu kadar (kısa kenara oranla) içerisi tram sayılmaz (kenar yumuşaması)
+    tramParts: 6,          // tram deseni en az bu kadar benzer boyda parçanın tekrarıdır (parlama tek büyük lekedir)
+    tramShare: 0.02        // ve kesitin en az %2'sini kaplar
   });
   const DARK_RGB = [25, 25, 25], LIGHT_RGB = [255, 255, 255];
 
@@ -322,6 +328,40 @@
     return dropped;
   }
 
+  // Kenar kırıntısı: kesitin kenar bandında (kısa kenarın %15'i), logonun büyük parçalarından uzakta (en büyük parçanın
+  // yüksekliğinden fazla) duran küçük parçalar (her biri mürekkebin %0.5'inden az) paket kenarındaki parlama ya da
+  // tırtıklı kenardır; logo değildir. Harfin noktası, ® işareti gibi logoya yakın küçük parçalar korunur.
+  function dropStrayParts(label, w, h) {
+    const N = w * h, comp = new Int32Array(N).fill(-1), stack = new Int32Array(N), parts = []; let ink = 0;
+    for (let p = 0; p < N; p++) if (label[p]) ink++;
+    if (!ink) return 0;
+    for (let s0 = 0; s0 < N; s0++) {
+      if (!label[s0] || comp[s0] >= 0) continue;
+      let top = 0, n = 0, x0 = w, y0 = h, x1 = -1, y1 = -1; const id = parts.length; stack[top++] = s0; comp[s0] = id;
+      while (top) {
+        const p = stack[--top], x = p % w, y = (p - x) / w; n++;
+        if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y;
+        for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+          const xx = x + dx, yy = y + dy; if (xx < 0 || yy < 0 || xx >= w || yy >= h) continue;
+          const q = yy * w + xx; if (label[q] && comp[q] < 0) { comp[q] = id; stack[top++] = q; }
+        }
+      }
+      parts.push({ n, box: [x0, y0, x1 + 1, y1 + 1] });
+    }
+    const large = parts.filter(c => c.n >= 0.02 * ink);
+    if (!large.length) return 0;
+    const reach = Math.max(...large.map(c => c.box[3] - c.box[1])), band = 0.15 * Math.min(w, h);
+    const gap = (a, b) => Math.hypot(Math.max(0, a[0] - b[2], b[0] - a[2]), Math.max(0, a[1] - b[3], b[1] - a[3]));
+    const drop = new Uint8Array(parts.length); let dropped = 0;
+    parts.forEach((c, i) => {
+      if (c.n >= 0.005 * ink) return;
+      const b = c.box, inBand = b[0] < band || b[1] < band || w - b[2] < band || h - b[3] < band;
+      if (inBand && large.every(L => gap(b, L.box) > reach)) { drop[i] = 1; dropped++; }
+    });
+    if (dropped) for (let p = 0; p < N; p++) if (comp[p] >= 0 && drop[comp[p]]) label[p] = 0;
+    return dropped;
+  }
+
   // Renkli harfin kenarına yapışık ince koyu şerit (bulanık kenarın koyu tarafı) ayrı siyah mürekkep değildir:
   // komşu renkli mürekkebe katılır. Kalın ya da renkliye değmeyen koyu parçalar (gerçek siyah yazı) korunur.
   function mergeDarkSlivers(label, w, h, DARK, maxThick) {
@@ -468,6 +508,7 @@
     removed.filledHoles = fillSmallHoles(clean, w, h, Math.max(6, Math.round(N * LIMITS.holeShare)));
     removed.droppedParts = dropTinyParts(clean, w, h, LIMITS.partShare);
     removed.mergedSlivers = mergeDarkSlivers(clean, w, h, DARK, Math.max(2, Math.min(w, h) * LIMITS.sliverShare));
+    removed.strayParts = dropStrayParts(clean, w, h);
     // Renkli mürekkebin yanında az sayıda ve gerçekte siyah olmayan (orta gri) "koyu" piksel, aynı mürekkebin
     // gölgesi/kenarıdır: en büyük renk mürekkebine katılır. Gerçek siyah mürekkep fotoğrafta da belirgin koyudur.
     // Pozlama: açık zeminde zemin beyaz kabul edilir (ör. gri görünen kâğıt 160 → ×1.5); koyu zeminde sabit.
@@ -657,13 +698,112 @@
         if (added) { clean = modeFilter(clean, w, h, K, 1); quality.halftone = added; }
       }
     }
+    // Tram (yarım ton): renkli zemin mürekkebinin beyaza açılmış tonu (ör. mavi ambalajdaki açık mavi tekrar eden
+    // işaretler). Baskıda ayrı mürekkep değildir, aynı mürekkebin noktalı basımıdır; ambalaja aynı açıklıkta
+    // yarı saydam beyaz olarak işlenir ve baskı rengi sayısını artırmaz.
+    const tram = options.tram === false ? null : tramLayer(data, w, h, clean, label, LIGHT, used.includes(LIGHT) && groundCluster >= 0);
+    if (tram) {
+      quality.tram = { percent: tram.percent, parts: tram.parts, share: Math.round(tram.share * 1000) / 1000 };
+      box[0] = Math.min(box[0], tram.box[0]); box[1] = Math.min(box[1], tram.box[1]); box[2] = Math.max(box[2], tram.box[2]); box[3] = Math.max(box[3], tram.box[3]);
+    }
     if (options.smooth) {
       const sm = photoUpscale(data, w, h, clean, K, paint, groundRgb, options.targetLong || LIMITS.smoothLong);
       if (options.edges !== false) sm.data = cleanEdges(sm.data, sm.width, sm.height);
+      if (tram) paintTram(sm.data, sm.width, sm.height, tram, w, h, paint[LIGHT]);
       return { ...base, ok: true, reason: base.reliable ? null : reasons[0], width: sm.width, height: sm.height, scale: sm.scale, data: sm.data, box: box.map(v => v * sm.scale) };
     }
     if (quality.halftone) for (let p = 0; p < N; p++) { const l = clean[p]; if (!l) continue; const c = paint[l]; out[4 * p] = c[0]; out[4 * p + 1] = c[1]; out[4 * p + 2] = c[2]; out[4 * p + 3] = 255; }
+    if (tram) paintTram(out, w, h, tram, w, h, paint[LIGHT]);
     return { ...base, ok: true, reason: base.reliable ? null : reasons[0], data: out, box };
+  }
+
+  // Tram katmanı: etiketsiz (zemin) piksellerden, zemin rengi ile fotoğraftaki beyaz mürekkep arasındaki doğru üzerinde,
+  // yerel zeminden belirgin açık olanlar. Parlama ve ışık düşüşü yerel zeminle (blok alt yüzdeliği) ayıklanır;
+  // mürekkep kenarındaki yumuşama halkası alınmaz. Desen sayılması için benzer boyda en az tramParts parça gerekir
+  // (tekrar); tek büyük parlak leke ya da kenara giren yüzey desen değildir. Tek tram açıklığı (ortanca) kullanılır.
+  function tramLayer(data, w, h, clean, label, LIGHT, eligible) {
+    if (!eligible) return null;
+    const N = w * h, gs = [[], [], []], ls = [[], [], []];
+    for (let p = 0; p < N; p++) {
+      if (!clean[p]) { if (p % 2 === 0) for (let c = 0; c < 3; c++) gs[c].push(data[4 * p + c]); }
+      else if (clean[p] === LIGHT && label[p] === LIGHT) for (let c = 0; c < 3; c++) ls[c].push(data[4 * p + c]);
+    }
+    if (gs[0].length < 100 || ls[0].length < 20) return null;
+    const G = gs.map(a => medianOf(a, a.length)), Lw = ls.map(a => medianOf(a, a.length));
+    const v = [Lw[0] - G[0], Lw[1] - G[1], Lw[2] - G[2]], L2 = v[0] * v[0] + v[1] * v[1] + v[2] * v[2];
+    if (L2 < LIMITS.projMinDist * LIMITS.projMinDist) return null;
+    // Mürekkep ve çevresindeki yumuşama halkası.
+    const halo = Math.max(2, Math.round(Math.min(w, h) * LIMITS.tramHalo)), near = new Uint8Array(N);
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      if (!clean[y * w + x]) continue;
+      for (let dy = -halo; dy <= halo; dy++) { const yy = y + dy; if (yy < 0 || yy >= h) continue; for (let dx = -halo; dx <= halo; dx++) { const xx = x + dx; if (xx >= 0 && xx < w) near[yy * w + xx] = 1; } }
+    }
+    const t = new Float32Array(N), ok = new Uint8Array(N);
+    for (let p = 0; p < N; p++) {
+      if (near[p]) continue;
+      const d0 = data[4 * p] - G[0], d1 = data[4 * p + 1] - G[1], d2 = data[4 * p + 2] - G[2], tt = (d0 * v[0] + d1 * v[1] + d2 * v[2]) / L2;
+      const e0 = d0 - tt * v[0], e1 = d1 - tt * v[1], e2 = d2 - tt * v[2];
+      t[p] = Math.max(0, Math.min(1, tt)) * 255;
+      if ((e0 * e0 + e1 * e1 + e2 * e2) / L2 <= LIMITS.tramPerp * LIMITS.tramPerp) ok[p] = 1;
+    }
+    const base = localGround(t, w, h, false, near);
+    let lab = new Uint8Array(N);
+    for (let p = 0; p < N; p++) { if (!ok[p]) continue; const tl = (t[p] - base[p]) / 255; if (tl >= LIMITS.tramMin && tl <= LIMITS.tramMax) lab[p] = 1; }
+    lab = modeFilter(lab, w, h, 2, 1);
+    for (let p = 0; p < N; p++) if (near[p]) lab[p] = 0;
+    // Parçalar.
+    const comp = new Int32Array(N).fill(-1), stack = new Int32Array(N), parts = [];
+    for (let s0 = 0; s0 < N; s0++) {
+      if (!lab[s0] || comp[s0] >= 0) continue;
+      let top = 0, n = 0, x0 = w, y0 = h, x1 = -1, y1 = -1, edge = false; const id = parts.length; stack[top++] = s0; comp[s0] = id;
+      while (top) {
+        const p = stack[--top], x = p % w, y = (p - x) / w; n++;
+        if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; if (!x || !y || x === w - 1 || y === h - 1) edge = true;
+        for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+          const xx = x + dx, yy = y + dy; if (xx < 0 || yy < 0 || xx >= w || yy >= h) continue;
+          const q = yy * w + xx; if (lab[q] && comp[q] < 0) { comp[q] = id; stack[top++] = q; }
+        }
+      }
+      parts.push({ n, edge, box: [x0, y0, x1 + 1, y1 + 1] });
+    }
+    const big = parts.filter(c => c.n >= Math.max(12, N * 0.00005) && !c.edge);
+    if (big.length < LIMITS.tramParts) return null;
+    // Tipik parça boyu alana göre ağırlıklı ortancadır: çok sayıda küçük kırıntı onu küçültemez.
+    const sizes = big.map(c => c.n).sort((a, b) => a - b), total = sizes.reduce((a, b) => a + b, 0);
+    let med = sizes[sizes.length - 1]; for (let i = 0, acc = 0; i < sizes.length; i++) { acc += sizes[i]; if (acc >= total / 2) { med = sizes[i]; break; } }
+    const keep = new Uint8Array(parts.length);
+    // Tipik parçanın kutu ölçüleri: benzer boydaki parçaların ortancası. Desen öğesi tekrar ettiği için ölçüsü de
+    // benzerdir; kenar çizgisine (ör. paket ağzı) yapışmış ya da kenarda yarım kalmış parça bu ölçüye uymaz ve atılır.
+    const sim = big.filter(c => c.n >= 0.5 * med && c.n <= 2 * med), similar = sim.length;
+    const bw0 = medianOf(sim.map(c => c.box[2] - c.box[0]), sim.length), bh0 = medianOf(sim.map(c => c.box[3] - c.box[1]), sim.length);
+    const shaped = c => { const bw = c.box[2] - c.box[0], bh = c.box[3] - c.box[1]; return bw >= 0.7 * bw0 && bw <= 1.4 * bw0 && bh >= 0.7 * bh0 && bh <= 1.4 * bh0; };
+    let area = 0;
+    parts.forEach((c, i) => { if (!c.edge && c.n >= 0.6 * med && c.n <= 1.6 * med && shaped(c)) { keep[i] = 1; area += c.n; } });
+    if (similar < LIMITS.tramParts || area < LIMITS.tramShare * N) return null;
+    const mask = new Uint8Array(N), tv = [], bx = [w, h, 0, 0]; let kept = 0;
+    parts.forEach((c, i) => { if (keep[i]) { kept++; bx[0] = Math.min(bx[0], c.box[0]); bx[1] = Math.min(bx[1], c.box[1]); bx[2] = Math.max(bx[2], c.box[2]); bx[3] = Math.max(bx[3], c.box[3]); } });
+    for (let p = 0; p < N; p++) if (comp[p] >= 0 && keep[comp[p]]) { mask[p] = 1; tv.push((t[p] - base[p]) / 255); }
+    // Tek açıklık: ortanca; baskıdaki gibi %5 adımlara yuvarlanır.
+    const level = Math.max(0.1, Math.min(0.9, Math.round(medianOf(tv, tv.length) * 20) / 20));
+    return { mask, level, percent: Math.round((1 - level) * 100), parts: kept, share: area / N, box: bx };
+  }
+
+  // Tram maskesini (w×h) çıktı boyutuna (W×H) yumuşak kenarla büyütür ve mürekkebin ALTINA yarı saydam beyaz olarak işler.
+  function paintTram(out, W, H, tram, w, h, white) {
+    const N = w * h, f = new Float32Array(N);
+    for (let p = 0; p < N; p++) f[p] = tram.mask[p];
+    const m = boxBlur(f, w, h, 1), sx = w / W, sy = h / H, col = white || LIGHT_RGB;
+    for (let Y = 0; Y < H; Y++) {
+      const fy = Math.min(h - 1, Math.max(0, (Y + 0.5) * sy - 0.5)), y0 = Math.floor(fy), y1 = Math.min(h - 1, y0 + 1), ty = fy - y0;
+      for (let X = 0; X < W; X++) {
+        const fx = Math.min(w - 1, Math.max(0, (X + 0.5) * sx - 0.5)), x0 = Math.floor(fx), x1 = Math.min(w - 1, x0 + 1), tx = fx - x0;
+        const v = (m[y0 * w + x0] * (1 - tx) + m[y0 * w + x1] * tx) * (1 - ty) + (m[y1 * w + x0] * (1 - tx) + m[y1 * w + x1] * tx) * ty;
+        const cov = Math.max(0, Math.min(1, (v - 0.5) * 3 + 0.5)); if (cov <= 0) continue;
+        const at = tram.level * cov, q = 4 * (Y * W + X), ai = out[q + 3] / 255, a = ai + at * (1 - ai); if (a <= 0) continue;
+        for (let c = 0; c < 3; c++) out[q + c] = Math.round((out[q + c] * ai + col[c] * at * (1 - ai)) / a);
+        out[q + 3] = Math.round(a * 255);
+      }
+    }
   }
 
   // Satır hizalama: kavisli yüzeyden (şişe, bardak) çekilen fotoğrafta her yazı satırı farklı açıyla eğik çıkar;
@@ -1300,6 +1440,6 @@
     return out;
   }
 
-  const api = { LIMITS, separate, smoothUpscale, photoUpscale, estimateSkew, rotateRgba, estimatePerspective, warpPerspective, removeBorderWedges, textLines, alignTextLines, estimateCylinder, unwrapCylinder, estimateFrame, redrawFrame, shiftComponents, cleanEdges, edgeContours: contours, cleanLoop, valleyThreshold, hueClusters, localGround, modeFilter, removeSpecksAndEdgeLines, vivid, edgeTransition };
+  const api = { LIMITS, separate, tramLayer, smoothUpscale, photoUpscale, estimateSkew, rotateRgba, estimatePerspective, warpPerspective, removeBorderWedges, textLines, alignTextLines, estimateCylinder, unwrapCylinder, estimateFrame, redrawFrame, shiftComponents, cleanEdges, edgeContours: contours, cleanLoop, valleyThreshold, hueClusters, localGround, modeFilter, removeSpecksAndEdgeLines, vivid, edgeTransition };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.PhotoInkSeparation = api;
 })(typeof window !== 'undefined' ? window : globalThis);
