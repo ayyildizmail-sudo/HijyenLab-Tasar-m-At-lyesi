@@ -65,3 +65,16 @@
 @media(prefers-reduced-motion:reduce){.hk-bh,.hk-kr,.hk-isik{animation:none!important}.hk-sahne .hk-bh{display:none}.hk-sahne,.hk-fx,.hk-sec button{transition:none}}
 .hk-t b{white-space:nowrap}
 @media(max-width:480px){.hk-sec button{padding:6px 10px;font-size:13.5px}.hk-ss{gap:12px}}
+/* 17.12.2026 ana sayfa dört koku: yuvarlak görseller, hafif nefes animasyonu */
+.hk-koku{text-align:center;margin:26px auto 6px;max-width:680px}
+.hk-koku h3{margin:0;font-family:Blinker,HLYedek,Helvetica,Arial,sans-serif;font-weight:800;font-size:20px;line-height:1.2;color:#0b2286;letter-spacing:0;text-transform:none}
+.hk-koku ul{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:0;margin:14px 0 10px}
+.hk-koku li{margin:0;padding:0}.hk-koku li::before{display:none}
+.hk-koku img{display:block;margin:0 auto;width:64px;height:64px;border-radius:50%;background:#fff;box-shadow:0 4px 12px rgba(11,34,134,.12);padding:6px;box-sizing:border-box;object-fit:contain;mix-blend-mode:normal!important;border:0;animation:hk-nefes 4s ease-in-out infinite}
+.hk-koku li:nth-child(2) img{animation-delay:-1s}.hk-koku li:nth-child(3) img{animation-delay:-2s}.hk-koku li:nth-child(4) img{animation-delay:-3s}
+@keyframes hk-nefes{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+.hk-koku span{display:block;font-weight:700;font-size:13px;line-height:1.2;color:#0b2286;margin-top:6px}
+.hk-koku p{margin:0 0 6px;font-size:14px;line-height:1.35;color:#3b4a6b}
+.hk-koku a{font-weight:700;font-size:15px;color:#1638c4;text-decoration:underline;text-underline-offset:3px}
+@media(min-width:761px){.hk-koku{margin-top:36px}.hk-koku ul{max-width:520px;margin-inline:auto}.hk-koku h3{font-size:24px}.hk-koku img{width:88px;height:88px;padding:8px}.hk-koku span{font-size:15px}.hk-koku p{font-size:16px}}
+@media(prefers-reduced-motion:reduce){.hk-koku img{animation:none}}
