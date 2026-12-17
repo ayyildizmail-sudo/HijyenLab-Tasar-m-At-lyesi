@@ -3,7 +3,7 @@
 import numpy as np
 from PIL import Image
 from kit import *
-from kapak import paket, MAVI, KOYU, BUZ, TURUNCU, YESIL, W, H, T
+from kapak import L, paket, MAVI, KOYU, BUZ, TURUNCU, YESIL, W, H, T
 from bes5 import duvar, logonuz_paket
 
 GEN, ACI, XY = 860, -4, (840, 430)
@@ -17,13 +17,14 @@ def katman(p):
     return k
 
 
+SARI, MERCAN = (255, 200, 60), (226, 72, 62)
 SIRA = [
     ('hilton', paket(None, 'hilton', gen=.42)),
-    ('sheraton', paket(MAVI, 'sheraton', gen=.40, beyaz_logo=True)),
+    ('sheraton', bas(renkle(T, SARI), L['sheraton'], .40, renk=KOYU)),
     ('movenpick', paket(None, 'movenpick', gen=.44)),
-    ('doubletree', paket(KOYU, 'doubletree', gen=.44, beyaz_logo=True)),
+    ('doubletree', paket(TURUNCU, 'doubletree', gen=.44, beyaz_logo=True)),
     ('fourseasons', paket(BUZ, 'fourseasons', gen=.40)),
-    ('swissotel', paket(TURUNCU, 'swissotel', gen=.40, beyaz_logo=True)),
+    ('swissotel', paket(MERCAN, 'swissotel', gen=.40, beyaz_logo=True)),
     ('logonuz', logonuz_paket('Logonuz burada')),
 ]
 
