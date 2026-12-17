@@ -13,7 +13,7 @@ test('renk değişkenleri siteyle aynı', () => {
 test('ana eylem düğmeleri artık lacivert/mavi değil; WhatsApp düğmeleri orijinal WhatsApp yeşili', () => {
   assert.match(css('welcome-layout.css'), /#focusUpload \{ min-height: 56px; background: var\(--cta, #a8420c\)/);
   assert.match(css('customer-focus.css'), /main \.focusPrimary, main \.simplePrimary > \.focusPrimary \{ background: var\(--cta, #a8420c\)/);
-  assert.match(css('customer-theme.css'), /button\.primary\{background:var\(--cta,#a8420c\)/);
+  assert(!css('customer-theme.css').includes('[data-customer-theme]'), 'logo rengine göre boyama yok (17.12.2026)');
   assert.match(css('contact-help.css'), /#contactWhatsApp \{ color: #fff; background: var\(--wa, #25d366\)/);
   assert.match(css('heater-product.css'), /\[href\^="https:\/\/wa\.me\/"\] \{ background: var\(--wa, #25d366\)/);
   // 17.12.2026: WhatsApp ile ilgili bütün düğmeler orijinal WhatsApp yeşili; yazı okunur koyu yeşil.

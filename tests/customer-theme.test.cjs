@@ -2,7 +2,7 @@
 /* eslint-disable @typescript-eslint/no-require-imports */
 const {test}=require('node:test');
 const assert=require('node:assert/strict');
-const {palette,sample,contrast,eligible,completion}=require('../frontend/customer-theme.js');
+const {palette,contrast,completion}=require('../frontend/customer-theme.js');
 test('palette is accessible and does not make pale gold text on white',()=>{
  for(const input of [[],['#ffffff'],['#fff200'],['#ff0000'],['#123456'],['url(bad)']])assert.ok(contrast(palette(input).accent)>=4.5);
  assert.equal(palette(['#fff200','#123456']).accent,'#123456');
@@ -31,60 +31,11 @@ test('card wash is visibly source-derived without changing the decoration or pri
  assert.notEqual(theme.tint,palette(['#b01830']).tint);
  assert.equal(palette(['#fff200']).tint,'#fffddb');
 });
-test('sampling ignores white substrate, transparency and neutral photo noise',()=>{
- const pixels=new Uint8ClampedArray([255,255,255,255,0,0,255,0,130,130,130,255,24,48,120,255]);
- assert.deepEqual(sample(pixels),['#183078']);
-});
-test('source and processing invalidation fail closed without writing caller state',()=>{
- const value={logo:'primary',bg:'#ffffff'},session={status:'ready',source:{sha256:'a'.repeat(64)},result:{source:{sha256:'a'.repeat(64)}}};const before=JSON.stringify({value,session});
- assert.equal(eligible(value,session),true);
- for(const field of ['removed','photoLayout','designProcessing','designBlocked','extractionApproximate','screenSelectionRequired','productAssetPending','productAssetFailure'])assert.equal(eligible({...value,[field]:true},session),false,field);
- assert.equal(eligible(value,{...session,status:'cancelled'}),false);
- assert.equal(eligible(value,{...session,source:{sha256:'new'}}),false);
- assert.equal(JSON.stringify({value,session}),before);
-});
 test('completion depends on current approval, not merely an upload or stale fragrance',()=>{
  assert.deepEqual(completion({approved:false,fragrance:true}),{design:false,fragrance:false,quote:false});
  assert.deepEqual(completion({approved:true,fragrance:true}),{design:true,fragrance:true,quote:false});
  assert.equal(completion({approved:true,blank:true}).design,false);
  assert.equal(completion({approved:true,declared:true}).design,false);
-});
-test('mounted theme follows current source, approval, cancel and reset without stale colors',()=>{
- const vm=require('node:vm'),fs=require('node:fs'),nodes=new Map(),styles={},callbacks={};let pixels=0,observer,pixelData=[24,48,120,255],pixelsUnavailable=false,printMode='printed';
- function node(id){const attrs={};const n={id,hidden:false,textContent:'',dataset:{},style:{setProperty:(k,v)=>{styles[k]=v;}},setAttribute:(k,v)=>{attrs[k]=v;},hasAttribute:k=>k in attrs,removeAttribute:k=>{delete attrs[k];},after(n){nodes.set(n.id,n);},querySelectorAll:()=>[],getContext:()=>({drawImage(){},getImageData(){pixels++;if(pixelsUnavailable)throw Error('unavailable');return {data:new Uint8ClampedArray(pixelData)};}})};nodes.set(id,n);return n;}
- const main=node('main'),progress=node('journeyProgress'),summary=node('summary');summary.hidden=true;
- const steps=['design','fragrance','quote'].map(id=>{const n=node(id);n.dataset.step=id;return n;});progress.querySelectorAll=()=>steps;
- const doc={readyState:'complete',querySelector:()=>main,getElementById:id=>nodes.get(id),createElement:()=>node('new'),addEventListener:(type,fn)=>{callbacks[type]=fn;}};
- const hash='a'.repeat(64);let approved=false;
- const session={operationId:1,designRevision:1,status:'ready',source:{sha256:hash},result:{source:{sha256:hash},method:'native-logo'}};
- const context={document:doc,queueMicrotask:fn=>fn(),addEventListener(){},MutationObserver:class{constructor(fn){observer=fn;}observe(){}},state:{logo:'first',bg:'#ffffff',bgDetection:{kind:'transparent'}},logoImg:{},processingSession:{getState:()=>session,isApproved:()=>approved},designFingerprint:()=> 'current',fragranceReady:()=>true,HijyenLabPrintMode:{get:()=>printMode}};context.window=context;
- vm.runInNewContext(fs.readFileSync('frontend/customer-theme.js','utf8'),context);
- assert.equal(styles['--customer-accent'],'#183078');assert.equal(pixels,1);assert.equal(steps[0].hasAttribute('data-complete'),false);
- assert.equal(styles['--customer-decoration'],'#183078');assert.equal(styles['--customer-tint'],'#dfe2ec');assert.equal(main.hasAttribute('data-customer-theme'),true);
- approved=true;context.HijyenLabCustomerTheme.sync();assert.equal(steps[0].hasAttribute('data-complete'),true);assert.equal(nodes.get('customerJourneyNote').textContent,'Tasarım ve koku seçiminiz hazır.');
- context.state.designProcessing=true;session.operationId++;session.status='loading';approved=false;observer();assert.equal(styles['--customer-accent'],'#28686b');assert.equal(styles['--customer-tint'],palette([]).tint);assert.equal(steps[0].hasAttribute('data-complete'),false);
- assert.equal(main.hasAttribute('data-customer-theme'),false,'new loading source clears personalized decoration');
- const previous=pixels;session.status='cancelled';context.state.designProcessing=false;context.HijyenLabCustomerTheme.sync();assert.equal(pixels,previous);assert.equal(styles['--customer-accent'],'#28686b');
- session.status='ready';session.result.method='photo-region';context.HijyenLabCustomerTheme.sync();assert.equal(pixels,previous,'never sample photos');
- session.result.flatPrintProposal={method:'source-flat-flexo-proposal-v1'};session.designRevision++;approved=true;
- context.approvedFlatPhotoPalette=()=>({colors:['#b01830','#183078']});
- context.HijyenLabCustomerTheme.sync();assert.equal(styles['--customer-accent'],'#183078','uses actual approved pixels, not palette ordering');
- session.result.method='source-independent-emblem-proposal-v2';session.designRevision++;context.HijyenLabCustomerTheme.sync();assert.equal(styles['--customer-decoration'],'#183078','independent emblem uses verified approved palette');
- const sampled=pixels;context.HijyenLabCustomerTheme.sync();assert.equal(pixels,sampled,'unchanged source/revision is cached');
- session.status='cancelled';approved=false;context.HijyenLabCustomerTheme.sync();assert.equal(styles['--customer-accent'],'#28686b');assert.equal(pixels,sampled,'canceled proposal is never sampled');
- context.HijyenLabCustomerTheme.reset();assert.equal(nodes.get('customerJourneyNote').hidden,true);
- assert.equal(main.hasAttribute('data-customer-theme'),false);
- session.status='ready';session.result.method='native-logo';delete session.result.flatPrintProposal;context.state.bgDetection.kind='color';pixelData=[240,216,24,255];session.operationId++;
- context.HijyenLabCustomerTheme.sync();assert.equal(styles['--customer-decoration'],'#f0d818','bounded colored native artwork also decorates the UI');assert.equal(styles['--customer-accent'],'#28686b','pale source is never used for text');assert.equal(main.hasAttribute('data-customer-theme'),true);
- printMode='unprinted';context.HijyenLabCustomerTheme.sync();assert.equal(main.hasAttribute('data-customer-theme'),false);
- printMode='printed';context.HijyenLabCustomerTheme.sync();assert.equal(main.hasAttribute('data-customer-theme'),true);
- context.state.quoteSource='customer-declared';context.HijyenLabCustomerTheme.sync();assert.equal(main.hasAttribute('data-customer-theme'),false);
- context.state.quoteSource='uploaded-artwork';context.HijyenLabCustomerTheme.sync();assert.equal(main.hasAttribute('data-customer-theme'),true);
- context.state.bgDetection.kind='ambiguous';context.HijyenLabCustomerTheme.sync();assert.equal(main.hasAttribute('data-customer-theme'),false,'ambiguous source is not sampled');
- context.state.bgDetection.kind='transparent';pixelsUnavailable=true;context.HijyenLabCustomerTheme.sync();assert.equal(main.hasAttribute('data-customer-theme'),false,'unreadable pixels keep the default UI');
- pixelsUnavailable=false;session.designRevision++;context.HijyenLabCustomerTheme.sync();assert.equal(main.hasAttribute('data-customer-theme'),true,'later valid source can recover');
- context.state.removed=true;context.HijyenLabCustomerTheme.sync();assert.equal(main.hasAttribute('data-customer-theme'),false,'removing artwork removes personalization');
- assert.equal(context.state.bg,'#ffffff','never changes package ground');
 });
 test('finite logo-only reveal cancels fixed-overlay scroll and dragging; hover is stable and offscreen never animates',()=>{
  const {create}=require('../frontend/journey-motion.js'),{create:createLogoSettle}=require('../frontend/logo-settle.js');const events={},pointer={},animations=[],queued=[];let top=20;
@@ -106,46 +57,6 @@ test('finite logo-only reveal cancels fixed-overlay scroll and dragging; hover i
   top=20;apply('second');assert.equal(animations.length,2,'same applied source never replays after cancellation');
  }finally{for(const key of Object.keys(saved)){if(saved[key]===undefined)delete global[key];else global[key]=saved[key];}}
 });
-test('approved proposal chooses dominant readable exact ink, never bright gold or invented colors',()=>{
- const {rankProposal}=require('../frontend/customer-theme.js');
- const colors=['#183078','#b01830','#f0d818'];
- const pixels=new Uint8ClampedArray([
-  ...Array(2).fill([24,48,120,255]).flat(),
-  ...Array(8).fill([176,24,48,255]).flat(),
-  ...Array(12).fill([240,216,24,255]).flat(),
-  255,255,255,255,0,0,0,0
- ]);
- assert.deepEqual(rankProposal(colors,pixels),['#f0d818','#b01830','#183078']);
- assert.equal(palette(rankProposal(colors,pixels)).accent,'#b01830');
- assert.ok(rankProposal(colors,pixels).every(c=>colors.includes(c)));
- assert.deepEqual(colors,['#183078','#b01830','#f0d818'],'does not reorder commercial/source palette');
- assert.equal(palette(rankProposal(['#f0d818'],pixels)).accent,'#28686b');
-});
-test('working frames are visible source-colored screen decoration, never canvas or layout changes',()=>{
- const css=require('node:fs').readFileSync('frontend/customer-theme.css','utf8').replace(/\/\*[\s\S]*?\*\//g,'');
- const rule=css.match(/\.atelierLayout\[data-customer-theme\] :is\(#design \.preview,#rearPreview \.rearFlipScene\)\{([^}]+)\}/)?.[1];
- assert.ok(rule,'frame is limited to the front and rear working containers');
- assert.match(rule,/outline:3px solid var\(--customer-decoration\)/);
- assert.match(rule,/box-shadow:0 0 0 4px #0b228629/,'pale source hues keep a visible neutral outer hairline');
- assert.ok(!/background|padding|margin|width|height|position|transform|filter/.test(rule),'white working ground, artwork geometry and coordinates are untouched');
- assert.ok(!css.includes('52px'),'the rejected tiny heading marker is gone');
- const screen=css.indexOf('@media screen{');
- for(const match of css.matchAll(/\.atelierLayout\[data-customer-theme\]/g))assert.ok(match.index>screen,'all new personalized paint is screen-only and current-source gated');
-});
-test('logo tint follows selected product, completed progress, lead and quote-summary cards only',()=>{
- const css=require('node:fs').readFileSync('frontend/customer-theme.css','utf8').replace(/\/\*[\s\S]*?\*\//g,'');
- const rules=css.split('\n').map(line=>line.trim()).filter(line=>line.startsWith('.atelierLayout[data-customer-theme]'));
- const tinted=rules.filter(line=>line.includes('background:var(--customer-tint)'));
- assert.equal(tinted.length,4,'not every panel gets a colored fill');
- for(const selector of ['#journeyProductSummary','#journeyProgress li:is([aria-current=step],[data-complete=true])','#leadFields{','#summary #journeyQuoteDescription'])assert.ok(tinted.some(rule=>rule.includes(selector)),selector);
- assert.match(css,/#journeyProductMode\{color:#4a5560\}/);
- assert.match(css,/#leadFields>\.hint\{color:#4a5560\}/);
- assert.match(css,/#summary #journeyQuoteDescription\{[^}]*color:#4a5560/);
- assert.match(css,/#summary>article\{border-color:var\(--customer-decoration\);box-shadow:inset 0 3px 0 var\(--customer-decoration\)\}/);
- assert.ok(rules.every(line=>!/(?:canvas|contact|notice|actionHelp|priceRow|journeyQuoteCosts|quoteImage|finalImage|fragranceCard|company|::after|filter:)/.test(line)),'company, artwork, costs, semantic messages, fragrance cards, contacts and rear completion remain untouched');
- assert.ok(rules.every(line=>!/(?:padding|margin|width|height|position|transform):/.test(line)),'no layout, input or navigation geometry changes');
-});
-
 test('fragrance cards keep fixed flower-pink, leaf-green, mandarin and lemon palettes outside the customer theme',()=>{
  const fs=require('node:fs'),css=fs.readFileSync('frontend/style.css','utf8'),theme=fs.readFileSync('frontend/customer-theme.css','utf8');
  const rule=selector=>{const escaped=selector.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');return css.match(new RegExp(escaped+'\\{([^}]+)\\}'))?.[1]||'';};
@@ -183,10 +94,26 @@ test('fragrance selection and keyboard focus remain visible without relying on c
  assert.match(css,/@media\(max-width:560px\)\{\.fragranceCards\{grid-template-columns:1fr;gap:10px\}/,'existing mobile stack stays intact');
 });
 
-test('primary actions use the site orange pill regardless of logo color (15.12.2026) and contrast-safe',()=>{
- const css=require('node:fs').readFileSync('frontend/customer-theme.css','utf8');
- assert.match(css,/button\.primary\{background:var\(--cta,#a8420c\);color:#fff/);
- assert.ok(!/button\.primary\{background:var\(--customer-decoration\)/.test(css),'logo color no longer paints primary buttons');
- assert.match(css,/button\.primary:focus-visible\{outline:3px solid var\(--customer-accent\)/);
- for(const color of ['#fff200','#183078','#f01818','#222222','#999999'])assert(contrast(palette([color]).onDecoration,color)>=4.5);
+test('madde 7: ekran logonun rengine boyanmaz; adım işaretleri ve durum yazısı çalışır',()=>{
+ const vm=require('node:vm'),fs=require('node:fs'),nodes=new Map(),styles={};let observer;
+ function node(id){const attrs={};const n={id,hidden:false,textContent:'',dataset:{},style:{setProperty:(k,v)=>{styles[k]=v;}},setAttribute:(k,v)=>{attrs[k]=v;},hasAttribute:k=>k in attrs,removeAttribute:k=>{delete attrs[k];},after(x){nodes.set(x.id,x);},querySelectorAll:()=>[]};nodes.set(id,n);return n;}
+ const main=node('main'),progress=node('journeyProgress'),summary=node('summary');summary.hidden=true;
+ const steps=['design','fragrance','quote'].map(id=>{const n=node(id);n.dataset.step=id;return n;});progress.querySelectorAll=()=>steps;
+ const doc={readyState:'complete',querySelector:()=>main,getElementById:id=>nodes.get(id),createElement:()=>node('customerJourneyNote'),addEventListener(){}};
+ let approved=false,drawn=0;
+ const context={document:doc,queueMicrotask:fn=>fn(),addEventListener(){},MutationObserver:class{constructor(fn){observer=fn;}observe(){}},state:{logo:'first',bg:'#ffffff',bgDetection:{kind:'transparent'}},logoImg:{get width(){drawn++;return 10;}},processingSession:{getState:()=>({status:'ready',source:{sha256:'a'.repeat(64)},result:{method:'native-logo',source:{sha256:'a'.repeat(64)}}}),isApproved:()=>approved},designFingerprint:()=>'current',fragranceReady:()=>false,approvedFlatPhotoPalette:()=>({colors:['#b01830']}),getHijyenLabSummaryHelpContext:()=>null};
+ vm.runInNewContext(fs.readFileSync('frontend/customer-theme.js','utf8'),context);
+ const base=palette([]);
+ assert.equal(main.hasAttribute('data-customer-theme'),false,'logo yüklü olsa da ekran boyanmaz');
+ assert.equal(styles['--customer-accent'],base.accent);assert.equal(styles['--customer-decoration'],base.decoration);assert.equal(styles['--customer-tint'],base.tint);
+ assert.equal(drawn,0,'logo pikselleri ekran rengi için okunmaz');
+ assert.equal(nodes.get('customerJourneyNote').hidden,true,'"Ekran vurguları..." yazısı çıkmaz');
+ approved=true;observer();
+ assert.equal(steps[0].hasAttribute('data-complete'),true);assert.equal(nodes.get('customerJourneyNote').textContent,'Tasarım önizlemenizi onayladınız.');
+ assert.equal(main.hasAttribute('data-customer-theme'),false);assert.equal(styles['--customer-accent'],base.accent);
+ context.HijyenLabCustomerTheme.reset();assert.equal(nodes.get('customerJourneyNote').hidden,true);
+ assert.equal(context.state.bg,'#ffffff','ambalaj zeminine dokunmaz');
+ const src=fs.readFileSync('frontend/customer-theme.js','utf8'),css=fs.readFileSync('frontend/customer-theme.css','utf8').replace(/\/\*[\s\S]*?\*\//g,'');
+ assert(!/getImageData|drawImage|Ekran vurguları/.test(src),'logo rengi okunmaz, tema yazısı yok');
+ assert(!css.includes('[data-customer-theme]'),'logo rengine bağlı stil kalmadı');
 });

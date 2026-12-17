@@ -9,22 +9,4 @@ main{--customer-accent:#28686b;--customer-tint:#eef8f9;--customer-decoration:#85
 #customerJourneyNote[hidden]{display:none}
 /* Fragrance cards keep their semantic colors in style.css, including selection. */
 @media print{#customerJourneyNote{display:none}}
-
-/* One recognizable source hue follows the customer, not a different color on every box.
-   These screen-only rings paint outside the existing boxes: no image sizing, padding,
-   canvas coordinates or exported artwork changes. The neutral hairline defines pale hues. */
-@media screen{
- .atelierLayout[data-customer-theme] :is(#design .preview,#rearPreview .rearFlipScene){outline:3px solid var(--customer-decoration);outline-offset:0;box-shadow:0 0 0 4px #0b228629}
- /* Ana düğmeler logo renginden bağımsız: her zaman HijyenLab laciverti (11.12.2026 kararı). Logo rengi yalnız önizleme çerçevesinde. */
- .atelierLayout[data-customer-theme] :is(#design,#rearPreview,#fragrancePanel,#pricing,#summary) button.primary{background:var(--cta,#a8420c);color:#fff;border-color:var(--cta,#a8420c);box-shadow:none}.atelierLayout[data-customer-theme] :is(#design,#rearPreview,#fragrancePanel,#pricing,#summary) button.primary:hover{background:var(--cta-hover,#8f370a);border-color:var(--cta-hover,#8f370a)}
- .atelierLayout[data-customer-theme] :is(#design,#rearPreview,#fragrancePanel,#pricing,#summary) button.primary:focus-visible{outline:3px solid var(--customer-accent);outline-offset:3px}
- .atelierLayout[data-customer-theme] #journeyProductSummary{border-color:var(--customer-decoration);background:var(--customer-tint);box-shadow:inset 0 0 0 1px var(--customer-decoration)}
- .atelierLayout[data-customer-theme] #journeyProductMode{color:#4a5560}
- /* Progress uses existing active/completed states; paint does not add padding or move steps. */
- .atelierLayout[data-customer-theme] #journeyProgress li:is([aria-current=step],[data-complete=true]){background:var(--customer-tint);border-radius:5px;box-shadow:0 0 0 4px var(--customer-tint)}
- .atelierLayout[data-customer-theme] #leadFields{border-color:var(--customer-decoration);background:var(--customer-tint);box-shadow:inset 0 3px 0 var(--customer-decoration)}
- .atelierLayout[data-customer-theme] #leadFields>.hint{color:#4a5560}
- /* Quote images, totals, semantic messages and inputs keep their own white/fixed surfaces. */
- .atelierLayout[data-customer-theme] #summary>article{border-color:var(--customer-decoration);box-shadow:inset 0 3px 0 var(--customer-decoration)}
- .atelierLayout[data-customer-theme] #summary #journeyQuoteDescription{background:var(--customer-tint);color:#4a5560;border-radius:5px;box-shadow:0 0 0 6px var(--customer-tint)}
-}
+/* 17.12.2026 (madde 7): logo renginden türeyen ekran boyaması kaldırıldı. Ana düğmeler style.css'teki turuncu, WhatsApp düğmeleri whatsapp-green.css'teki yeşildir. */
