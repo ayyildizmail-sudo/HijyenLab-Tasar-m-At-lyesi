@@ -1,0 +1,6 @@
+/* Tasarım ekranı sadeleştirme (madde 6).
+ * Görsel yüklendikten sonra "Görsel yükle" gizlenir; aynı işi "Görseli değiştir" yapar.
+ * Yükleme ana eylem olduğunda (ör. görsel kullanılamadı) gizlenmez.
+ * Ana düğme her logoda tam genişlik ve tek satırdır. */
+main.atelierLayout:not(.welcomeEmpty):has(#simpleTools:not([hidden])):has(#simpleChange:not([hidden])) .simplePrimary > #focusUpload:not(.focusPrimary) { display: none !important; }
+main.atelierLayout:not(.welcomeEmpty):has(#simpleTools:not([hidden])):has(#simpleChange:not([hidden])) .simplePrimary:not(:has(> #focusUpload.focusPrimary)) > #next { grid-column: 1 / -1; white-space: nowrap; overflow-wrap: normal; }
