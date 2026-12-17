@@ -32,12 +32,16 @@ def hazir(ad):
 
 ON = ['hilton', 'sheraton', 'movenpick', 'doubletree', 'fourseasons', 'swissotel']
 DUVAR = ['hilton', 'sheraton', 'movenpick', 'doubletree', 'fourseasons', 'swissotel', 'rixos', 'divan',
-         'marriott', 'hyatt', 'mandarin', 'ciragan', 'merit', 'lacivert', 'sahan', 'garson-sukru']
+         'marriott', 'hyatt', 'mandarin', 'rixos', 'hilton', 'lacivert', 'sahan', 'garson-sukru']
 
 ZEMIN = {
     'A': dict(ust=(26, 66, 210), alt=(12, 34, 140)),      # şimdiki: maviden laciverde
     'B': dict(ust=(30, 70, 214), alt=(22, 56, 196)),      # sitenin mavisi (#1638c4), lacivert yok
     'C': dict(ust=(84, 140, 240), alt=(56, 110, 228)),    # açık mavi
+    'D': dict(ust=(240, 122, 62), alt=(226, 96, 38)),     # sitenin turuncusu #e8692c
+    'E': dict(ust=(222, 88, 140), alt=(206, 62, 116)),    # sitenin pembesi #d6457a
+    'F': dict(ust=(40, 186, 198), alt=(20, 156, 172)),    # turkuaz (Aqua Splash)
+    'G': dict(ust=(22, 56, 196), alt=(214, 69, 122), yon='yatay'),  # maviden pembeye
 }
 
 
@@ -51,9 +55,9 @@ def koy(t, p, gen, xy, guc=1.0, renk=(0, 8, 40)):
     return Image.alpha_composite(t, k), k
 
 
-def duvar(ust, alt):
+def duvar(ust, alt, yon='dikey'):
     BW, BH = 2600, 1700
-    b = dolgu(BW, BH, ust, alt)
+    b = dolgu(BW, BH, ust, alt, yon)
     i = 0
     for sat in range(9):
         for sut in range(8):
@@ -65,7 +69,8 @@ def duvar(ust, alt):
     c = b.crop(((BW - W) // 2, (BH - H) // 2, (BW - W) // 2 + W, (BH - H) // 2 + H))
     c = c.filter(ImageFilter.GaussianBlur(2.2))
     # arka duvar zemin rengine doğru hafifçe geri çekilir (öndeki paket öne çıksın), köşe karartması yok
-    perde = Image.new('RGBA', (W, H), tuple(alt) + (int(255 * .45),))
+    perde = dolgu(W, H, ust, alt, yon)
+    perde.putalpha(int(255 * .45))
     c = Image.alpha_composite(c, perde)
     return c
 
