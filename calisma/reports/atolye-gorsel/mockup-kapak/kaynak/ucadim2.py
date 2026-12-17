@@ -1,0 +1,159 @@
+# -*- coding: utf-8 -*-
+"""Üç adım kapağı v2: başlıklar kartın üstünde renkli bantta, büyük ürünler, adımlar arası bağlantı düğmeleri.
+Renk temaları: kobalt / renkli kartlar / turkuaz-kobalt."""
+import os, sys
+import numpy as np
+from PIL import Image, ImageDraw
+from anlat import bos, kart, golgeli, ortala_yaz, logo_kes, yukle_ikon, F, ON, pak
+from temiz import koy, golge, gren
+from dokunus import gecis3
+from bes5 import yaz, uzunluk
+from kit import S, sablon
+
+W, H = 1680, 860
+MAVI, KOYU, TURUNCU, TURKUAZ, YESIL = (22, 56, 196), (11, 34, 134), (232, 105, 44), (24, 160, 176), (16, 128, 67)
+CX = [305, 840, 1375]
+KW, KH, KY = 480, 620, 440
+BANT = 124
+BASLIK = ['Ürünü seçin', 'Logonuzu yükleyin', 'Fiyatı görün']
+URUN = [('bm12-front', 'Rulo'), ('bm545-front', 'Katlı'), ('bm21-front-beyaz', 'Islak mendil'), ('osh-paket-bos', 'Oshibori')]
+
+TEMA = {
+    'kobalt': dict(zemin=((30, 72, 214), (22, 56, 196), (12, 36, 150)), bant=[MAVI, MAVI, MAVI], bant_yazi=(255, 255, 255),
+                   numara=[TURUNCU] * 3, numara_yazi=(255, 255, 255), bag=(255, 255, 255), bag_ok=MAVI),
+    'renkli': dict(zemin=((222, 242, 250), (242, 247, 255), (255, 238, 226)), bant=[TURKUAZ, MAVI, TURUNCU], bant_yazi=(255, 255, 255),
+                   numara=[(255, 255, 255)] * 3, numara_yazi=None, bag=(255, 255, 255), bag_ok=KOYU),
+    'turkuaz': dict(zemin=((28, 176, 190), (40, 120, 210), (22, 56, 196)), bant=[(255, 255, 255)] * 3, bant_yazi=KOYU,
+                    numara=[TURUNCU] * 3, numara_yazi=(255, 255, 255), bag=TURUNCU, bag_ok=(255, 255, 255)),
+}
+SOLUK_BANT = (214, 222, 236)
+
+
+def urun_xy(j):
+    return CX[0] - 112 + (j % 2) * 224, KY - KH // 2 + BANT + 132 + (j // 2) * 196
+
+
+def zemin(tm):
+    T = TEMA[tm]
+    c = gecis3(*T['zemin'], aci=-12)
+    for i in range(3):
+        c = golgeli(c, kart(KW, KH, 40), (CX[i], KY), .7)
+    for j, (ad, et) in enumerate(URUN):
+        x, y = urun_xy(j)
+        t = sablon(ad)
+        c = golgeli(c, t.resize((196, int(t.height * 196 / t.width)), Image.LANCZOS), (x, y), .45)
+        d = ImageDraw.Draw(c)
+        ortala_yaz(d, x, y + 56, et, F(30, 'blinker-600-latin'), (70, 85, 110, 255))
+    return c
+
+
+def bantlar(c, tm, aktif):
+    T = TEMA[tm]
+    d = ImageDraw.Draw(c)
+    for i in range(3):
+        on = aktif is None or aktif >= i
+        x0, y0 = CX[i] - KW // 2, KY - KH // 2
+        renk = T['bant'][i] if on else SOLUK_BANT
+        d.rounded_rectangle([x0, y0, x0 + KW, y0 + BANT], 40, fill=renk + (255,))
+        d.rectangle([x0, y0 + BANT - 40, x0 + KW, y0 + BANT], fill=renk + (255,))
+        if T['bant'][i] == (255, 255, 255) and on:
+            d.line([(x0 + 30, y0 + BANT), (x0 + KW - 30, y0 + BANT)], fill=(226, 232, 244, 255), width=3)
+        # numara dairesi
+        nr = T['numara'][i] if on else (255, 255, 255)
+        nc = (x0 + 64, y0 + BANT // 2)
+        d.ellipse([nc[0] - 38, nc[1] - 38, nc[0] + 38, nc[1] + 38], fill=nr + (255,))
+        ny = T['numara_yazi'] or (T['bant'][i] if on else SOLUK_BANT)
+        ortala_yaz(d, nc[0], nc[1] - 32, str(i + 1), F(56), ny + (255,))
+        by = T['bant_yazi'] if on else (255, 255, 255)
+        px = 50
+        while uzunluk(BASLIK[i], F(px)) > KW - 118 - 26:
+            px -= 1
+        f = F(px)
+        yaz(d, (x0 + 118, y0 + BANT // 2 - 32 * px / 50), BASLIK[i], f, by + (255,))
+    # adımlar arası bağlantı düğmeleri
+    for x in ((CX[0] + CX[1]) / 2, (CX[1] + CX[2]) / 2):
+        d.ellipse([x - 34, KY - 34, x + 34, KY + 34], fill=T['bag'] + (255,))
+        d.polygon([(x - 10, KY - 16), (x + 14, KY), (x - 10, KY + 16)], fill=T['bag_ok'] + (255,))
+    return c
+
+
+def secim(c, j):
+    x, y = urun_xy(j)
+    k = bos()
+    ImageDraw.Draw(k).rounded_rectangle([x - 106, y - 74, x + 106, y + 94], 22, outline=TURUNCU + (255,), width=7)
+    return Image.alpha_composite(c, k)
+
+
+def dosya(i, a=1.0):
+    dk = kart(360, 270, 26, (244, 248, 255, 255))
+    dd = ImageDraw.Draw(dk)
+    dd.rounded_rectangle([0, 0, 359, 269], 26, outline=(190, 205, 230, 255), width=4)
+    if i == 6:
+        yukle_ikon(dd, 180, 110, 44, (150, 165, 190, 255))
+        ortala_yaz(dd, 180, 205, '…', F(34, 'blinker-600-latin'), (120, 135, 160, 255))
+    else:
+        lg = logo_kes(ON[i], 290)
+        dk.alpha_composite(lg, ((360 - lg.width) // 2, (205 - lg.height) // 2 + 6))
+        ortala_yaz(dd, 180, 212, 'logo.png', F(34, 'blinker-600-latin'), (90, 105, 130, 255))
+    if a < 1:
+        dk.putalpha(dk.getchannel('A').point(lambda v: int(v * a)))
+    return dk
+
+
+Y2 = KY - KH // 2 + BANT + 212
+def adim2(c, i, ilerleme, gorun):
+    if gorun <= 0:
+        yukle_ikon(ImageDraw.Draw(c), CX[1], Y2, 50, (196, 206, 224, 255))
+        return c
+    e = gorun * gorun * (3 - 2 * gorun)
+    c = golgeli(c, dosya(i, e), (CX[1], Y2 - 60 * (1 - e)), .5 * e)
+    d = ImageDraw.Draw(c)
+    x0, x1, y = CX[1] - 180, CX[1] + 180, Y2 + 200
+    d.rounded_rectangle([x0, y - 13, x1, y + 13], 13, fill=(226, 233, 246, 255))
+    if ilerleme > 0:
+        d.rounded_rectangle([x0, y - 13, x0 + (x1 - x0) * ilerleme, y + 13], 13, fill=MAVI + (255,))
+    return c
+
+
+Y3 = KY - KH // 2 + BANT + 176
+def adim3(c, i, gorun, rozet):
+    if gorun <= 0:
+        k = koy(bos(), sablon('bm12-front'), 410, (CX[2], Y3), 0)[1]
+        k.putalpha(k.getchannel('A').point(lambda v: int(v * .35)))
+        return Image.alpha_composite(c, k)
+    e = gorun * gorun * (3 - 2 * gorun)
+    k = koy(bos(), pak(i), 410 * (.92 + .08 * e), (CX[2], Y3), 0)[1]
+    g = golge(k.getchannel('A'), 410 / 1282 * .8 * 1.6, (25, 35, 55), .9 * e)
+    k.putalpha(k.getchannel('A').point(lambda v: int(v * e)))
+    c = Image.alpha_composite(Image.alpha_composite(c, g), k)
+    if rozet > 0 and i != 6:
+        s = .6 + .4 * min(1, rozet * 1.4)
+        rz = kart(350, 90, 45, YESIL + (255,))
+        rd = ImageDraw.Draw(rz)
+        rd.line([(36, 46), (53, 63), (82, 29)], fill=(255, 255, 255, 255), width=10)
+        yaz(rd, (102, 13), 'Teklif hazır', F(52), (255, 255, 255, 255))
+        rz = rz.resize((int(350 * s), int(90 * s)), Image.LANCZOS)
+        rz.putalpha(rz.getchannel('A').point(lambda v: int(v * min(1, rozet * 1.5))))
+        c = golgeli(c, rz, (CX[2], Y3 + 200), .45)
+    return c
+
+
+def kare(Z, tm, i, t):
+    c = Z.copy()
+    urun = 3 if t < .08 else (1 if t < .16 else 0)
+    g2 = float(np.clip((t - .24) / .10, 0, 1))
+    p2 = float(np.clip((t - .32) / .15, 0, 1))
+    g3 = float(np.clip((t - .50) / .10, 0, 1))
+    r3 = float(np.clip((t - .60) / .07, 0, 1))
+    aktif = 0 if t < .24 else (1 if t < .50 else 2)
+    c = secim(c, urun)
+    c = adim2(c, i, p2, g2)
+    c = adim3(c, i, g3, r3)
+    return bantlar(c, tm, aktif)
+
+
+if __name__ == '__main__':
+    for tm in sys.argv[1:] or list(TEMA):
+        Z = zemin(tm)
+        kare(Z, tm, 0, 1).convert('RGB').save(S + 'u2_%s.png' % tm)
+        print(tm)
