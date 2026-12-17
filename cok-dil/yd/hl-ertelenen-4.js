@@ -6193,7 +6193,7 @@ root.HijyenLabOpeningExamples={eligible,productId,mount,coversPreview:()=>previe
   routeUploadedFile = async function (file, mode = 'auto', ...rest) {
     if (applying) return beforeRoute.call(this, file, mode, ...rest);
     const mine = ++seq;
-    photoFile = raster(file) ? file : null;
+    if (mode === 'auto' || mode === 'photo') photoFile = raster(file) ? file : null;
     if (!panel.hidden) close();
     if (file && mode === 'auto' && raster(file) && !unprinted() && /jpe?g/i.test((file.type || '') + (file.name || ''))) {
       let camera = false;

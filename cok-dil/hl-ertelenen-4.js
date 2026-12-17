@@ -6902,7 +6902,9 @@ root.HijyenLabOpeningExamples={eligible,productId,mount,coversPreview:()=>previe
   routeUploadedFile = async function (file, mode = 'auto', ...rest) {
     if (applying) return beforeRoute.call(this, file, mode, ...rest);
     const mine = ++seq;
-    photoFile = raster(file) ? file : null;
+    // Çerçeve ekranının kaynağı yalnız müşterinin kendi yüklemesidir ('auto' / 'photo'). Uygulamanın ürettiği ara görseller
+    // (kırpılmış etiket, yeniden çizim: 'logo' / 'artwork' kipinde yeniden yönlendirilir) özgün fotoğrafın yerine geçmez.
+    if (mode === 'auto' || mode === 'photo') photoFile = raster(file) ? file : null;
     if (!panel.hidden) close();
     if (file && mode === 'auto' && raster(file) && !unprinted() && /jpe?g/i.test((file.type || '') + (file.name || ''))) {
       let camera = false;
