@@ -125,12 +125,12 @@ def kare(Z, i, t, urun):
     c = Z.copy()
     # zaman çizelgesi
     a1 = min(1, t / .12)                          # 1. adım: seçim çerçevesi
-    g2 = float(np.clip((t - .22) / .12, 0, 1))           # 2. adım: dosya iner
-    p2 = float(np.clip((t - .32) / .16, 0, 1))           # yükleme çubuğu
-    g3 = float(np.clip((t - .52) / .12, 0, 1))           # 3. adım: paket
-    r3 = float(np.clip((t - .64) / .08, 0, 1))           # rozet
-    aktif = 0 if t < .22 else (1 if t < .52 else 2)
-    urun = 3 if t < .07 else (1 if t < .14 else 0)   # çerçeve ürünler arasında gezer, Rulo'da durur
+    g2 = float(np.clip((t - .24) / .10, 0, 1))           # 2. adım: dosya iner
+    p2 = float(np.clip((t - .32) / .15, 0, 1))           # yükleme çubuğu
+    g3 = float(np.clip((t - .50) / .10, 0, 1))           # 3. adım: paket
+    r3 = float(np.clip((t - .60) / .07, 0, 1))           # rozet
+    aktif = 0 if t < .24 else (1 if t < .50 else 2)
+    urun = 3 if t < .08 else (1 if t < .16 else 0)   # çerçeve ürünler arasında gezer, Rulo'da durur
     c = secim(c, urun, 1.0)
     c = adim2(c, i, p2, g2)
     c = adim3(c, i, g3, r3)
@@ -142,10 +142,10 @@ if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True)
     Z = zemin()
     n = 0
-    KARE = 120                                    # marka başına 4.8 sn
+    KARE = 200                                    # marka başına 8 sn
     for i in range(7):
         urun = [0, 1, 2, 3, 0, 1, 0][i]
-        for f in range(KARE if i < 6 else 150):
+        for f in range(KARE if i < 6 else 260):
             t = f / KARE
             im = kare(Z, i, min(t, 1), urun)
             if f >= KARE - 10 and i < 6:          # sonraki markaya yumuşak dönüş
