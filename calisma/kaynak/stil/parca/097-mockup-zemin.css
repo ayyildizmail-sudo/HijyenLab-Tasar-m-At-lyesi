@@ -13,3 +13,25 @@
 .hl-yr .yr-m b.yr-yil{display:flex;align-items:center;flex-wrap:wrap;gap:4px 6px;color:#0b6d71;font-size:14px;font-weight:800;letter-spacing:0}
 .hl-yr .yr-yeni2{background:#e3f6f6;color:#0b6d71;border-radius:999px;padding:2px 7px;font-size:12px;letter-spacing:0;font-weight:700}
 .hl-yr .yr-on .yr-m{padding-inline:12px}
+/* 17.12.2026 ilk ekran: WhatsApp ve telefon birinci öncelik; fiyat ve numune yan yana */
+.hl-ac .hl-sol .hl-ilt{order:4;display:grid!important;grid-template-columns:1fr 1fr;gap:12px!important;width:100%;max-width:560px;margin:26px 0 16px!important}
+.hl-ac .hl-sol .hl-ilt a{min-height:72px!important;border-radius:18px!important;padding:10px 16px!important;border:0!important;box-shadow:0 6px 18px rgba(0,0,0,.22)!important;width:auto!important;margin:0!important}
+.hl-ac .hl-sol .hl-ilt a.wa{background:#128c48!important;background-image:none!important;color:#fff!important;order:1;opacity:1!important}
+.hl-ac .hl-sol .hl-ilt a *{opacity:1!important;color:inherit!important}
+.hl-ac .hl-sol .hl-ilt a.tel{background:#fff!important;background-image:none!important;color:#0b2286!important;order:2}
+.hl-ac .hl-sol .hl-ilt a small{color:inherit!important;opacity:.85;font-size:13px!important}
+.hl-ac .hl-sol .hl-ilt a span:last-child{font-size:18px!important}
+.hl-ac .hl-sol .hl-ilt a.wa .hl-i{background:rgba(255,255,255,.18)!important;color:#fff!important}
+.hl-ac .hl-sol .hl-ilt a.tel .hl-i{background:#eaf0ff!important;color:#0b2286!important}
+.hl-cift{display:contents}
+@media(min-width:961px){.hl-ac .hl-sol{display:flex;flex-direction:column;align-items:flex-start}.hl-cift{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;max-width:560px;order:5}.hl-cift>a{margin:0!important;width:auto!important;box-sizing:border-box!important;min-height:58px!important;padding:0 14px!important;display:flex!important;align-items:center!important;justify-content:center!important;text-align:center}.hl-ac .hl-sol>.hl-guv{order:7;margin-top:14px!important}}
+@media(max-width:960px){.hl-ac .hl-sol .hl-ilt{max-width:none;margin:28px 0 14px!important}.hl-ac .hl-sol .hl-ilt a{padding:10px 10px!important;gap:8px!important}.hl-ac .hl-sol .hl-ilt a span:last-child{font-size:15px!important;white-space:nowrap}.hl-ac .hl-sol .hl-ilt a .hl-i{width:36px!important;height:36px!important;min-width:36px!important}}
+/* 17.12.2026 alt şerit (telefon): solda WhatsApp, sağda Arayın / E-posta; fiyat butonu şeritte yok. Masaüstünde baloncuk aynen kalır */
+@media(max-width:760px){.hl-serit.hl-serit-iki>a.hl-serit-f{display:none!important}
+.hl-serit.hl-serit-iki>a.hl-serit-t,.hl-serit.hl-serit-iki>a.hl-serit-w{flex:1 1 0!important;display:flex!important;align-items:center;justify-content:center;gap:8px;min-height:50px;border-radius:999px!important;font-weight:700;font-size:16px!important;white-space:nowrap;overflow-wrap:normal!important;padding:0 12px!important}
+.hl-serit.hl-serit-iki>a.hl-serit-w{flex-grow:1.3!important;background:#108043!important;color:#fff!important;order:1}
+.hl-serit.hl-serit-iki>a.hl-serit-t{background:#fff!important;color:#0b2286!important;box-shadow:inset 0 0 0 2px #0b2286!important;border:0!important;order:2}
+.hl-serit.hl-serit-iki>a svg{width:22px!important;height:22px!important;flex:none}}
+@media(min-width:761px){.hl-serit.hl-serit-iki>a>span{display:none}}
+@media(max-width:960px){.hl-ac .hl-sol .hl-ilt a[href^="mailto"] span:last-child{white-space:normal!important;font-size:14px!important;line-height:1.2}}
+@media(min-width:961px){.hl-cift>a{font-size:16px!important;line-height:1.2!important;padding:0 10px!important;white-space:nowrap}}
