@@ -1,0 +1,9 @@
+/* WhatsApp ile ilgili bütün düğmeler WhatsApp'ın orijinal yeşilinde (#25D366).
+ * Bu yeşilde beyaz yazı zor okunur (kontrast 1,98), bu yüzden yazı koyu yeşil (#0b2b17, kontrast 7,7).
+ * Yalnız ikonlu yardım düğmesinde ikon beyaz kalır (WhatsApp'ın kendi logosu gibi). */
+html body :is(.waButton, #discussDesign, #contactProceed, #photoFrameWhatsapp, #photoTextCheckWhatsApp, #noLogoWhatsApp, #productAdvisorHelp, #printInksWhatsApp, #fqWhatsApp, #requestWhatsApp, #photoFailureWhatsApp, #heaterProduct a.heaterRequest[href^="https://wa.me/"]) {
+  background: var(--wa, #25d366) !important; border: 1px solid var(--wa, #25d366) !important; color: var(--wa-text, #0b2b17) !important; font-weight: 700; box-shadow: none;
+}
+html body :is(.waButton, #discussDesign, #contactProceed, #photoFrameWhatsapp, #photoTextCheckWhatsApp, #noLogoWhatsApp, #productAdvisorHelp, #printInksWhatsApp, #fqWhatsApp, #requestWhatsApp, #photoFailureWhatsApp, #heaterProduct a.heaterRequest[href^="https://wa.me/"]):hover {
+  background: var(--wa-hover, #1ebe5a) !important; border-color: var(--wa-hover, #1ebe5a) !important; color: var(--wa-text, #0b2b17) !important;
+}

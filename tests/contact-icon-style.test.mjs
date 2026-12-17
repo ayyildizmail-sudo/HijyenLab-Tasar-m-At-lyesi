@@ -19,7 +19,7 @@ assert.equal(controls['min-width'], '48px'); assert.equal(controls['min-height']
 assert.equal(controls['border-radius'], '12px');
 assert.equal(controls.color, '#fff'); assert.equal(controls.background, '#1638c4');
 const whatsapp = rule('#contactHelp #contactWhatsApp');
-assert.equal(whatsapp.color, '#fff'); assert.equal(whatsapp.background, 'var(--wa, #0f7a3e)'); // site WhatsApp yeşili (15.12.2026)
+assert.equal(whatsapp.color, '#fff'); assert.equal(whatsapp.background, 'var(--wa, #25d366)'); // WhatsApp'ın orijinal yeşili (17.12.2026)
 assert.equal(actions.gap, '32px');
 assert.equal((css.match(/#contactHelp \.contactHelpActions\s*\{/g) || []).length, 1,
   'No compact media rule may override the approved 32px edge gap');
