@@ -35,3 +35,33 @@
 @media(min-width:761px){.hl-serit.hl-serit-iki>a>span{display:none}}
 @media(max-width:960px){.hl-ac .hl-sol .hl-ilt a[href^="mailto"] span:last-child{white-space:normal!important;font-size:14px!important;line-height:1.2}}
 @media(min-width:961px){.hl-cift>a{font-size:16px!important;line-height:1.2!important;padding:0 10px!important;white-space:nowrap}}
+/* 17.12.2026 ana sayfa sıcak-soğuk değişen kart: eski buhar/kar animasyonu, mevsime göre açılır (15 Nisan–14 Eylül Soğuk, 15 Eylül–14 Nisan Sıcak) */
+.hk-ss{--ana:#b8501c;display:grid;grid-template-columns:47% 1fr;gap:16px;align-items:center;margin:28px 0 10px;padding:12px;background:#fff;border:1px solid #e3eaf8;border-radius:24px;box-shadow:0 10px 28px rgba(11,34,134,.08);text-align:start}
+.hk-ss[data-mod=serin]{--ana:#1638c4}
+.hk-sahne{position:relative;aspect-ratio:1.05;border-radius:18px;overflow:hidden;background:radial-gradient(120% 90% at 70% 40%,#ffd3b4,#ffeee1 62%);transition:background .6s}
+.hk-ss[data-mod=serin] .hk-sahne{background:radial-gradient(120% 90% at 70% 40%,#cfe4f8,#f2f8fd 62%)}
+.hk-ss img{mix-blend-mode:normal!important;border:0;box-shadow:none;background:none}
+.hk-sahne .hk-rl{position:absolute;left:-14%;width:128%;max-width:none;bottom:6%;height:auto;z-index:2}
+.hk-fx{position:absolute;inset:0;pointer-events:none;transition:opacity .6s}.hk-s{z-index:3}.hk-c{z-index:1;opacity:0}
+.hk-ss[data-mod=serin] .hk-s{opacity:0}.hk-ss[data-mod=serin] .hk-c{opacity:1}
+.hk-isik{position:absolute;left:50%;top:46%;width:80%;aspect-ratio:1.4;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(255,140,80,.38),rgba(255,140,80,0));z-index:0;transition:opacity .6s;animation:hk-isik 5s ease-in-out infinite}
+.hk-ss[data-mod=serin] .hk-isik{opacity:0}
+@keyframes hk-isik{0%,100%{transform:translate(-50%,-50%) scale(.95)}50%{transform:translate(-50%,-50%) scale(1.06)}}
+.hk-sahne .hk-bh{position:absolute;bottom:36%;height:auto;max-width:none;margin-left:-14%;opacity:0;transform-origin:50% 100%;animation:hk-bh var(--t) cubic-bezier(.35,.1,.45,1) var(--g) infinite;filter:drop-shadow(0 0 1.5px rgba(180,100,60,.22))}
+@keyframes hk-bh{0%{transform:translate(0,22%) scale(.55,.45) rotate(var(--r));opacity:0}18%{opacity:.95}55%{opacity:.75}100%{transform:translate(var(--x),-34%) scale(1.35,1.25) rotate(calc(var(--r)*-1.6));opacity:0}}
+.hk-kr{position:absolute;fill:none;stroke:#fff;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 1.2px #5d9bd8) drop-shadow(0 1px 4px rgba(40,100,180,.35));animation:hk-kr var(--t) ease-in-out var(--g) infinite}
+@keyframes hk-kr{0%,100%{transform:rotate(0) scale(.92);opacity:.75}50%{transform:rotate(30deg) scale(1.04);opacity:1}}
+.hk-ss:not(.hk-oyna) .hk-bh,.hk-ss:not(.hk-oyna) .hk-kr,.hk-ss:not(.hk-oyna) .hk-isik{animation-play-state:paused}
+.hk-yazi h3{margin:0 0 10px;font-family:Blinker,HLYedek,Helvetica,Arial,sans-serif;font-weight:800;font-size:19px;line-height:1.15;color:#0b2286;letter-spacing:0;text-transform:none}
+.hk-sec{display:inline-flex;background:#f1f4fb;border-radius:999px;padding:3px;margin-bottom:10px}
+.hk-sec button{border:0;background:none;border-radius:999px;padding:7px 14px;font:800 14px Blinker,HLYedek,Helvetica,Arial,sans-serif;color:#4a5570;cursor:pointer;transition:background .5s,color .5s;min-height:36px;min-width:44px}
+.hk-sec button[aria-pressed=true]{background:var(--ana);color:#fff}
+.hk-sec button:focus-visible{outline:3px solid #9fe2ff;outline-offset:2px}
+.hk-ss .hk-t{margin:0 0 8px;font-size:14px;line-height:1.35;color:#3b4a6b;min-height:2.7em}
+.hk-t b{color:var(--ana);transition:color .5s}
+.hk-t>span{display:block}.hk-ss:not([data-mod=serin]) .hk-t .c,.hk-ss[data-mod=serin] .hk-t .s{display:none}
+.hk-yazi a{font-weight:700;font-size:15px;color:#1638c4;text-decoration:underline;text-underline-offset:3px}
+@media(min-width:761px){.hk-ss{grid-template-columns:300px 1fr;max-width:680px;margin-inline:auto;gap:28px;padding:16px}.hk-yazi h3{font-size:24px}.hk-ss .hk-t{font-size:16px}}
+@media(prefers-reduced-motion:reduce){.hk-bh,.hk-kr,.hk-isik{animation:none!important}.hk-sahne .hk-bh{display:none}.hk-sahne,.hk-fx,.hk-sec button{transition:none}}
+.hk-t b{white-space:nowrap}
+@media(max-width:480px){.hk-sec button{padding:6px 10px;font-size:13.5px}.hk-ss{gap:12px}}
