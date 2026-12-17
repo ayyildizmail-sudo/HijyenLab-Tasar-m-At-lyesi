@@ -130,8 +130,11 @@
   }
   // Ayrılan logo: mürekkep kutusu + kenar payı. Açık (beyaz) mürekkep varsa fotoğraftaki zemin rengi logonun
   // zemin plakası olur; beyaz ambalajda beyaz yazı kaybolmaz.
+  // Zemin deseni bulunduysa kesitin tamamı kullanılır: renkli zemin kenarlara kadar uzanır ve paket zemini olarak tanınır
+  // (desen o zemine döşenir). Desen yoksa logo kutusu ve payı.
+  const cutBox = r => r.pattern && r.width && r.height ? [0, 0, r.width, r.height] : r.box;
   function logoCanvas(r) {
-    const b = r.box, pad = Math.max(8, Math.round(0.04 * Math.max(b[2] - b[0], b[3] - b[1])));
+    const b = cutBox(r), pad = Math.max(8, Math.round(0.04 * Math.max(b[2] - b[0], b[3] - b[1])));
     const layer = doc.createElement('canvas'), cut = doc.createElement('canvas');
     layer.width = r.width; layer.height = r.height; layer.getContext('2d').putImageData(new ImageData(r.data, r.width, r.height), 0, 0);
     cut.width = b[2] - b[0] + 2 * pad; cut.height = b[3] - b[1] + 2 * pad;
@@ -166,7 +169,10 @@
       const cut = logoCanvas(r), blob = await new Promise(res => cut.toBlob(res, 'image/png'));
       if (op !== operation) return;
       if (!blob) { view('team'); return; }
-      result = { file: new File([blob], 'fotograftan-ayrilan-logo.png', { type: 'image/png' }), inks: r.inks, ground: r.ground, box: sel.box, quality: r.quality };
+      // Zemin deseni (tram kafesi) kesit koordinatından logo dosyasının koordinatına taşınır (logoCanvas ile aynı pay).
+      const pb = cutBox(r), pad = Math.max(8, Math.round(0.04 * Math.max(pb[2] - pb[0], pb[3] - pb[1])));
+      const pattern = r.pattern ? { ...r.pattern, origin: [r.pattern.origin[0] - pb[0] + pad, r.pattern.origin[1] - pb[1] + pad], sourceWidth: cut.width, sourceHeight: cut.height } : null;
+      result = { file: new File([blob], 'fotograftan-ayrilan-logo.png', { type: 'image/png' }), inks: r.inks, ground: r.ground, box: sel.box, quality: r.quality, pattern };
       $('photoFrameExtracted').src = cut.toDataURL('image/png');
       view('result'); track('ayrildi');
     } catch { if (op === operation) view('team'); }
@@ -186,6 +192,13 @@
       try { await routeUploadedFile(chosen.file, 'logo'); } finally { applying = false; }
       if (typeof state !== 'undefined' && state.logo && !state.designBlocked) {
         state.logoName = t('Fotoğraftan ayrılan logo');
+        state.groundPattern = chosen.pattern && typeof logoImg !== 'undefined' && logoImg ? { ...chosen.pattern, logo: logoImg } : null;
+        // Açık (beyaz) mürekkep renkli zeminde: zemin, müşterinin çerçeveleyip onayladığı ürün bölgesinin rengidir ve
+        // ambalaj zemini olarak önerilir (incelenmiş ürün bölgesi kanıtı). Küçültülmüş görselin renk ölçümüne bırakılmaz.
+        const source = root.processingSession?.getState?.().source?.sha256 || null, det = state.bgDetection?.color;
+        const near = (a, b) => /^#[0-9a-f]{6}$/i.test(a || '') && /^#[0-9a-f]{6}$/i.test(b || '') && Math.hypot(...[1, 3, 5].map(i => parseInt(a.slice(i, i + 2), 16) - parseInt(b.slice(i, i + 2), 16))) <= 24;
+        state.sourcePackageGroundEvidence = chosen.ground && source ? { sourceIdentity: source, scope: 'package', reviewed: true, basis: 'product-region', color: near(det, chosen.ground) ? det : chosen.ground } : null;
+        if (state.sourcePackageGroundEvidence && typeof applySourceGroundScope === 'function') applySourceGroundScope('native-artwork');
         try { if (root.recordProcessingDiagnostic) root.recordProcessingDiagnostic('package-photo-frame-source', JSON.stringify({ box: chosen.box, inks: chosen.inks, ground: chosen.ground, quality: chosen.quality })); } catch { /* isteğe bağlı */ }
         if (typeof refresh === 'function') refresh();
         say(t('Fotoğraftan ayrılan logo ambalajda. Tüm harfleri ve parçaları kontrol edip onaylayın.'));
@@ -256,6 +269,8 @@
     // Çerçeve ekranının kaynağı yalnız müşterinin kendi yüklemesidir ('auto' / 'photo'). Uygulamanın ürettiği ara görseller
     // (kırpılmış etiket, yeniden çizim: 'logo' / 'artwork' kipinde yeniden yönlendirilir) özgün fotoğrafın yerine geçmez.
     if (mode === 'auto' || mode === 'photo') photoFile = raster(file) ? file : null;
+    // Yeni yükleme önceki fotoğrafın zemin desenini taşımaz.
+    if ((mode === 'auto' || mode === 'photo') && typeof state !== 'undefined') { state.groundPattern = null; state.sourcePackageGroundEvidence = null; }
     if (!panel.hidden) close();
     if (file && mode === 'auto' && raster(file) && !unprinted() && /jpe?g/i.test((file.type || '') + (file.name || ''))) {
       let camera = false;
@@ -273,5 +288,45 @@
     }
     return beforeRoute.call(this, file, mode, ...rest);
   };
-  root.PackagePhotoUI = Object.freeze({ open, claimPhoto, owns: file => !!file && owned.has(file) });
+  // Zemin deseni: fotoğraftan ayrılan logonun tram kafesi, ambalajın bütün renkli zeminine aynı açıklıkta döşenir.
+  // Logo ile aynı dönüşüm (konum, döndürme, ölçek) kullanılır; desen logoya göre fotoğraftaki yerinde ve boyunda kalır.
+  // Desen zemin mürekkebinin tramıdır: ayrı baskı rengi değildir, baskı alanıyla sınırlı değildir.
+  function symbolCanvas(pat) {
+    if (pat.canvas) return pat.canvas;
+    const sym = pat.symbol, c = doc.createElement('canvas'); c.width = sym.width; c.height = sym.height;
+    const g = c.getContext('2d'), id = g.createImageData(sym.width, sym.height);
+    for (let i = 0; i < sym.coverage.length; i++) { id.data[4 * i] = id.data[4 * i + 1] = id.data[4 * i + 2] = 255; id.data[4 * i + 3] = Math.round(255 * Math.max(0, Math.min(1, (sym.coverage[i] - 0.5) * 3 + 0.5))); }
+    g.putImageData(id, 0, 0); pat.canvas = c; return c;
+  }
+  function drawGroundPattern(ctx, packet, view) {
+    const pat = typeof state !== 'undefined' ? state.groundPattern : null;
+    if (!pat || !view || !view.img || !view.plan || pat.logo !== view.logo) return false;
+    const img = view.img, plan = view.plan, kx = img.width / pat.sourceWidth, ky = img.height / pat.sourceHeight;
+    if (!(kx > 0) || Math.abs(kx - ky) > 0.02 * kx || !plan.anchorBounds || !(plan.scale > 0)) return false;
+    const an = plan.anchorBounds, ax = (an.left + an.right) / 2 / kx, ay = (an.top + an.bottom) / 2 / ky, s = plan.scale * kx;
+    const r = (view.rotation || 0) * Math.PI / 180, cs = Math.cos(r) * s, sn = Math.sin(r) * s;
+    // Kesit koordinatı → tuval: T + R·s·(p − A).
+    const e = view.x - (cs * ax - sn * ay), f = view.y - (sn * ax + cs * ay), W = ctx.canvas.width, H = ctx.canvas.height;
+    const inv = (X, Y) => { const dx = X - e, dy = Y - f, d = cs * cs + sn * sn; return [(cs * dx + sn * dy) / d, (-sn * dx + cs * dy) / d]; };
+    const a = pat.a, b = pat.b, o = pat.origin, det = a[0] * b[1] - a[1] * b[0]; if (Math.abs(det) < 1e-6) return false;
+    const coef = q => [((q[0] - o[0]) * b[1] - (q[1] - o[1]) * b[0]) / det, (a[0] * (q[1] - o[1]) - a[1] * (q[0] - o[0])) / det];
+    const cs4 = [[0, 0], [W, 0], [0, H], [W, H]].map(([X, Y]) => coef(inv(X, Y)));
+    const n0 = Math.floor(Math.min(...cs4.map(c => c[0]))) - 1, n1 = Math.ceil(Math.max(...cs4.map(c => c[0]))) + 1, m0 = Math.floor(Math.min(...cs4.map(c => c[1]))) - 1, m1 = Math.ceil(Math.max(...cs4.map(c => c[1]))) + 1;
+    if ((n1 - n0) * (m1 - m0) > 20000) return false;
+    const layer = doc.createElement('canvas'); layer.width = W; layer.height = H;
+    const g = layer.getContext('2d'), sym = symbolCanvas(pat), sw = pat.symbol.width * pat.symbol.scale, sh = pat.symbol.height * pat.symbol.scale;
+    const skip = new Set((pat.skip || []).map(k => k[0] + ',' + k[1]));
+    g.setTransform(cs, sn, -sn, cs, e, f);
+    for (let m = m0; m <= m1; m++) for (let n = n0; n <= n1; n++) {
+      if (skip.has(n + ',' + m)) continue;
+      const x = o[0] + n * a[0] + m * b[0], y = o[1] + n * a[1] + m * b[1];
+      g.drawImage(sym, x - sw / 2, y - sh / 2, sw, sh);
+    }
+    g.setTransform(1, 0, 0, 1, 0, 0);
+    // Yalnız ambalaj yüzeyinde.
+    g.globalCompositeOperation = 'destination-in'; g.drawImage(packet, 0, 0);
+    ctx.save(); ctx.globalAlpha = pat.level; ctx.drawImage(layer, 0, 0); ctx.restore();
+    return true;
+  }
+  root.PackagePhotoUI = Object.freeze({ open, claimPhoto, owns: file => !!file && owned.has(file), drawGroundPattern });
 })(typeof window !== 'undefined' ? window : globalThis);
