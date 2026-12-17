@@ -6,7 +6,7 @@ from kit import *
 from kapak import L, paket, MAVI, KOYU, BUZ, TURUNCU, YESIL, W, H, T
 from bes5 import duvar, logonuz_paket
 
-GEN, ACI, XY = 860, -4, (840, 430)
+GEN, ACI, XY = 860, 0, (840, 430)
 
 
 def katman(p):
