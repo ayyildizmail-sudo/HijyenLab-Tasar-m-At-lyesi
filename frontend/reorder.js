@@ -87,6 +87,12 @@
     if (order && !doc.getElementById('reorderIncoming')) showIncoming(doc, order);
   }
 
+  function minimumFor(order) {
+    let rules = null; try { rules = root.ProductCatalog && order.p ? root.ProductCatalog.rules(order.p) : null; } catch { rules = null; }
+    const m = rules ? (order.m === 'unprinted' ? rules.unitsPerBox : rules.minimum && rules.minimum.white) : null;
+    return Number.isSafeInteger(m) && m > 0 ? m : 1;
+  }
+
   function showIncoming(doc, order) {
     const main = doc.querySelector('main'); if (!main) return;
     const box = doc.createElement('section'); box.id = 'reorderIncoming';
@@ -96,6 +102,8 @@
     facts.textContent = (order.m === 'unprinted' ? 'Baskısız · ' : '') + order.l + ' · Koku: ' + (order.f || 'Belirtilmedi') + ' · Önceki adet: ' + order.q.toLocaleString('tr-TR');
     const label = doc.createElement('label'); label.textContent = 'Yeni adet';
     const qty = doc.createElement('input'); qty.id = 'reorderQty'; qty.type = 'number'; qty.min = '1'; qty.max = '1000000'; qty.step = '1'; qty.value = String(order.q); qty.inputMode = 'numeric';
+    // Ürünün en düşük adedi: baskılıda beyaz zemin minimumu, baskısızda bir koli. Renkli zemin minimumu ekip teyidinde.
+    const minimum = minimumFor(order); qty.min = String(minimum);
     label.append(qty);
     const error = doc.createElement('p'); error.id = 'reorderError'; error.setAttribute('role', 'alert'); error.hidden = true;
     const send = doc.createElement('button'); send.type = 'button'; send.className = 'primary waButton'; send.textContent = 'WhatsApp ile tekrar sipariş ver';
@@ -103,6 +111,7 @@
     send.addEventListener('click', () => {
       const n = Number(qty.value);
       if (!Number.isSafeInteger(n) || n < 1 || n > 1000000) { error.textContent = 'Geçerli bir adet yazın.'; error.hidden = false; qty.focus(); return; }
+      if (n < minimum) { error.textContent = 'En az ' + minimum.toLocaleString('tr-TR') + ' adet sipariş verilebilir.'; error.hidden = false; qty.focus(); return; }
       error.hidden = true;
       root.open('https://wa.me/' + PHONE + '?text=' + encodeURIComponent((globalThis.HLI18n?globalThis.HLI18n.message:String)(message(order, n))), '_blank', 'noopener');
     });
@@ -113,7 +122,7 @@
     loadImage(order.c).then(rec => { if (rec && typeof rec.image === 'string' && rec.image.startsWith('data:image/')) { figure.src = rec.image; figure.hidden = false; } }).catch(() => {});
   }
 
-  const api = { newCode, encode, decode, linkFor, fromHash, message, normalize, code, mount };
+  const api = { newCode, encode, decode, linkFor, fromHash, message, normalize, minimumFor, code, mount };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else {
     root.HijyenLabReorder = api;
