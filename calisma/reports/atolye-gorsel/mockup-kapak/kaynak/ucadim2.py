@@ -8,7 +8,8 @@ from anlat import bos, kart, golgeli, ortala_yaz, logo_kes, yukle_ikon, F, ON, p
 from temiz import koy, golge, gren
 from dokunus import gecis3
 from bes5 import yaz, uzunluk
-from kit import S, sablon
+from kit import S, sablon, isik_lekesi
+from PIL import ImageFilter
 
 W, H = 1680, 860
 MAVI, KOYU, TURUNCU, TURKUAZ, YESIL = (22, 56, 196), (11, 34, 134), (232, 105, 44), (24, 160, 176), (16, 128, 67)
@@ -39,6 +40,8 @@ TEMA = {
                   numara=[(255, 255, 255)] * 3, numara_yazi=None, bag=TURUNCU, bag_ok=(255, 255, 255)),
     'nane3': dict(zemin=((150, 228, 214), (40, 172, 184), (18, 104, 160)), bant=[(22, 150, 168), MAVI, TURUNCU], bant_yazi=(255, 255, 255),
                   numara=[(255, 255, 255)] * 3, numara_yazi=None, bag=(255, 255, 255), bag_ok=KOYU),
+    'nane2c': dict(zemin=((150, 228, 214), (40, 172, 184), (18, 104, 160)), bant=[(22, 150, 168), (20, 118, 170), MAVI], bant_yazi=(255, 255, 255),
+                   numara=[(255, 255, 255)] * 3, numara_yazi=None, bag=(255, 255, 255), bag_ok=None, cila=True),
 }
 SOLUK_BANT = (214, 222, 236)
 
@@ -50,14 +53,27 @@ def urun_xy(j):
 def zemin(tm):
     T = TEMA[tm]
     c = gecis3(*T['zemin'], aci=-12)
+    if T.get('cila'):
+        c = Image.alpha_composite(c, isik_lekesi(W, H, 180, 60, 430, (255, 255, 255), .38))
+        c = Image.alpha_composite(c, isik_lekesi(W, H, 1560, 830, 360, (120, 220, 230), .22))
+        k = bos(); kd = ImageDraw.Draw(k)
+        for (bx, by, br, ba) in [(70, 760, 120, 46), (1620, 110, 150, 40), (1080, 36, 60, 38), (560, 828, 70, 34), (1652, 520, 46, 40)]:
+            kd.ellipse([bx - br, by - br, bx + br, by + br], outline=(255, 255, 255, ba), width=5)
+            kd.ellipse([bx - br * .55, by - br * .62, bx - br * .25, by - br * .32], fill=(255, 255, 255, ba))
+        c = Image.alpha_composite(c, k.filter(ImageFilter.GaussianBlur(1.2)))
     for i in range(3):
-        c = golgeli(c, kart(KW, KH, 40), (CX[i], KY), .7)
+        if T.get('cila'):
+            kk = bos(); kk.paste(kart(KW, KH, 40), (CX[i] - KW // 2, KY - KH // 2))
+            c = Image.alpha_composite(c, golge(kk.getchannel('A'), KW / 1282 * .8 * 1.4, (6, 52, 78), .8))
+            c = Image.alpha_composite(c, kk)
+        else:
+            c = golgeli(c, kart(KW, KH, 40), (CX[i], KY), .7)
     for j, (ad, et) in enumerate(URUN):
         x, y = urun_xy(j)
         t = sablon(ad)
         c = golgeli(c, t.resize((196, int(t.height * 196 / t.width)), Image.LANCZOS), (x, y), .45)
         d = ImageDraw.Draw(c)
-        ortala_yaz(d, x, y + 56, et, F(30, 'blinker-600-latin'), (70, 85, 110, 255))
+        ortala_yaz(d, x, y + 56, et, F(32 if T.get('cila') else 30, 'blinker-600-latin'), ((36, 58, 84, 255) if T.get('cila') else (70, 85, 110, 255)))
     return c
 
 
@@ -68,8 +84,17 @@ def bantlar(c, tm, aktif):
         on = aktif is None or aktif >= i
         x0, y0 = CX[i] - KW // 2, KY - KH // 2
         renk = T['bant'][i] if on else SOLUK_BANT
-        d.rounded_rectangle([x0, y0, x0 + KW, y0 + BANT], 40, fill=renk + (255,))
-        d.rectangle([x0, y0 + BANT - 40, x0 + KW, y0 + BANT], fill=renk + (255,))
+        if T.get('cila') and on:
+            m = Image.new('L', (KW, BANT), 0); md = ImageDraw.Draw(m)
+            md.rounded_rectangle([0, 0, KW - 1, BANT + 40], 40, fill=255)
+            ust = tuple(int(v + (255 - v) * .16) for v in renk)
+            g = np.linspace(0, 1, BANT)[:, None, None]
+            arr = (np.array(ust)[None, None, :] * (1 - g) + np.array(renk)[None, None, :] * g) * np.ones((1, KW, 1))
+            bi = Image.fromarray(arr.astype(np.uint8), 'RGB').convert('RGBA'); bi.putalpha(m)
+            c.alpha_composite(bi, (x0, y0)); d = ImageDraw.Draw(c)
+        else:
+            d.rounded_rectangle([x0, y0, x0 + KW, y0 + BANT], 40, fill=renk + (255,))
+            d.rectangle([x0, y0 + BANT - 40, x0 + KW, y0 + BANT], fill=renk + (255,))
         if T['bant'][i] == (255, 255, 255) and on:
             d.line([(x0 + 30, y0 + BANT), (x0 + KW - 30, y0 + BANT)], fill=(226, 232, 244, 255), width=3)
         # numara dairesi
@@ -85,16 +110,26 @@ def bantlar(c, tm, aktif):
         f = F(px)
         yaz(d, (x0 + 118, y0 + BANT // 2 - 32 * px / 50), BASLIK[i], f, by + (255,))
     # adımlar arası bağlantı düğmeleri
-    for x in ((CX[0] + CX[1]) / 2, (CX[1] + CX[2]) / 2):
-        d.ellipse([x - 34, KY - 34, x + 34, KY + 34], fill=T['bag'] + (255,))
-        d.polygon([(x - 10, KY - 16), (x + 14, KY), (x - 10, KY + 16)], fill=T['bag_ok'] + (255,))
+    for j, x in enumerate(((CX[0] + CX[1]) / 2, (CX[1] + CX[2]) / 2)):
+        if T.get('cila'):
+            k = bos(); ImageDraw.Draw(k).ellipse([x - 36, KY - 36, x + 36, KY + 36], fill=(255, 255, 255, 255))
+            c = Image.alpha_composite(c, golge(k.getchannel('A'), .5, (6, 52, 78), .7)); c = Image.alpha_composite(c, k); d = ImageDraw.Draw(c)
+            ok = T['bant'][j + 1] if (aktif is None or aktif > j) else SOLUK_BANT
+            d.polygon([(x - 10, KY - 17), (x + 15, KY), (x - 10, KY + 17)], fill=ok + (255,))
+        else:
+            d.ellipse([x - 34, KY - 34, x + 34, KY + 34], fill=T['bag'] + (255,))
+            d.polygon([(x - 10, KY - 16), (x + 14, KY), (x - 10, KY + 16)], fill=T['bag_ok'] + (255,))
     return c
 
 
-def secim(c, j):
+def secim(c, j, cila=False):
     x, y = urun_xy(j)
-    k = bos()
-    ImageDraw.Draw(k).rounded_rectangle([x - 106, y - 74, x + 106, y + 94], 22, outline=TURUNCU + (255,), width=7)
+    k = bos(); kd = ImageDraw.Draw(k)
+    kd.rounded_rectangle([x - 106, y - 74, x + 106, y + 94], 22, outline=TURUNCU + (255,), width=7)
+    if cila:
+        bx, by = x + 100, y - 68
+        kd.ellipse([bx - 22, by - 22, bx + 22, by + 22], fill=TURUNCU + (255,))
+        kd.line([(bx - 10, by + 1), (bx - 3, by + 9), (bx + 11, by - 8)], fill=(255, 255, 255, 255), width=6)
     return Image.alpha_composite(c, k)
 
 
@@ -115,7 +150,7 @@ def dosya(i, a=1.0):
 
 
 Y2 = KY - KH // 2 + BANT + 212
-def adim2(c, i, ilerleme, gorun):
+def adim2(c, i, ilerleme, gorun, cila=False):
     if gorun <= 0:
         yukle_ikon(ImageDraw.Draw(c), CX[1], Y2, 50, (196, 206, 224, 255))
         return c
@@ -125,7 +160,15 @@ def adim2(c, i, ilerleme, gorun):
     x0, x1, y = CX[1] - 180, CX[1] + 180, Y2 + 200
     d.rounded_rectangle([x0, y - 13, x1, y + 13], 13, fill=(226, 233, 246, 255))
     if ilerleme > 0:
-        d.rounded_rectangle([x0, y - 13, x0 + (x1 - x0) * ilerleme, y + 13], 13, fill=MAVI + (255,))
+        if cila:
+            bw = max(26, int((x1 - x0) * ilerleme))
+            g = np.linspace(0, 1, x1 - x0)[None, :bw, None]
+            arr = (np.array((24, 170, 184))[None, None, :] * (1 - g) + np.array(MAVI)[None, None, :] * g) * np.ones((26, 1, 1))
+            bi = Image.fromarray(arr.astype(np.uint8), 'RGB').convert('RGBA')
+            m = Image.new('L', (bw, 26), 0); ImageDraw.Draw(m).rounded_rectangle([0, 0, bw - 1, 25], 13, fill=255); bi.putalpha(m)
+            c.alpha_composite(bi, (x0, y - 13))
+        else:
+            d.rounded_rectangle([x0, y - 13, x0 + (x1 - x0) * ilerleme, y + 13], 13, fill=MAVI + (255,))
     return c
 
 
@@ -142,11 +185,11 @@ def adim3(c, i, gorun, rozet):
     c = Image.alpha_composite(Image.alpha_composite(c, g), k)
     if rozet > 0 and i != 6:
         s = .6 + .4 * min(1, rozet * 1.4)
-        rz = kart(350, 90, 45, YESIL + (255,))
+        rz = kart(372, 90, 45, YESIL + (255,))
         rd = ImageDraw.Draw(rz)
         rd.line([(36, 46), (53, 63), (82, 29)], fill=(255, 255, 255, 255), width=10)
-        yaz(rd, (102, 13), 'Teklif hazır', F(52), (255, 255, 255, 255))
-        rz = rz.resize((int(350 * s), int(90 * s)), Image.LANCZOS)
+        yaz(rd, (106, 13), 'Teklif hazır', F(52), (255, 255, 255, 255))
+        rz = rz.resize((int(372 * s), int(90 * s)), Image.LANCZOS)
         rz.putalpha(rz.getchannel('A').point(lambda v: int(v * min(1, rozet * 1.5))))
         c = golgeli(c, rz, (CX[2], Y3 + 200), .45)
     return c
@@ -160,8 +203,9 @@ def kare(Z, tm, i, t):
     g3 = float(np.clip((t - .50) / .10, 0, 1))
     r3 = float(np.clip((t - .60) / .07, 0, 1))
     aktif = 0 if t < .24 else (1 if t < .50 else 2)
-    c = secim(c, urun)
-    c = adim2(c, i, p2, g2)
+    cl = bool(TEMA[tm].get('cila'))
+    c = secim(c, urun, cl)
+    c = adim2(c, i, p2, g2, cl)
     c = adim3(c, i, g3, r3)
     return bantlar(c, tm, aktif)
 
