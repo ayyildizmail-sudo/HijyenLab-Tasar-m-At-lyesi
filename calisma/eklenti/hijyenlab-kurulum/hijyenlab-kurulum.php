@@ -145,7 +145,7 @@ add_filter('wpml_hreflangs_html', function ($html) {
     return $html . '<link rel="alternate" hreflang="x-default" href="' . esc_url($GLOBALS['hlk_xdefault']) . '" />' . PHP_EOL;
 }, 99);
 
-// 15.12.2026 (6. madde): üst menüde her dilde turuncu "Fiyat alın" düğmesi; telefon menüsünde en üstte.
+// 15.12.2026 (6. madde): üst menüde her dilde "Fiyat alın" düğmesi; telefon menüsünde en üstte.
 // Menüde zaten #hl-atolye-uygulama bağlantısı varsa (webmaster elle eklediyse) ikinci kez eklenmez.
 function hlk_fiyat_metni($d) {
     $m = array('tr' => 'Fiyat alın', 'en' => 'Get a quote', 'de' => 'Angebot anfordern', 'fr' => 'Demander un devis', 'es' => 'Pedir presupuesto',

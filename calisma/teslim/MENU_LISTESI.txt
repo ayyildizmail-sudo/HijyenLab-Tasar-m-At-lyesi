@@ -3,7 +3,7 @@ Nereye: Görünüm → Menüler (WPML: her dilin menüsü ayrı). Talimat adım 
 "Ürünler" üst öğesinin adresi dile göre değişir: her dil kendi kelimesi: tr #urunler, en #products, de #produkte, fr #produits, es #productos, it #prodotti, ro #produse, ru #produktsiya, bg #produkti, el #proionta, ar #muntajat.
 Düzen: "Ürünler" üst öğesinin altında 6 ürün sayfası (bu sırayla) → ayrı "Blog" öğesi → sağ üstte "Fiyat alın" düğmesi.
 "Fiyat alın" bağlantısı o dilin ana sayfasındaki teklif bölümüne gider (#hl-atolye-uygulama). Menüdeki diğer öğeler aynen kalır.
-ÖNEMLİ: Turuncu "Fiyat alın" düğmesini HijyenLab Kurulum eklentisi her dilde kendisi ekler (telefon menüsünde en üstte). Menüye ELLE EKLEMEYİN.
+ÖNEMLİ: Petrol mavisi "Fiyat alın" düğmesini HijyenLab Kurulum eklentisi her dilde kendisi ekler (telefon menüsünde en üstte). Menüye ELLE EKLEMEYİN.
 Aşağıdaki "Fiyat alın" satırları yalnızca eklenti kullanılmıyorsa içindir.
 
 == TR · Türkçe ==
