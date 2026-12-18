@@ -54,7 +54,7 @@ def css(dil, rozet=None):
     a('.hl-ac .hl-liste button{color:rgba(255,255,255,.8)}.hl-ac .hl-liste button:hover{color:#fff}')
     a('.hl-ac .hl-liste button.on span{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px;text-decoration-color:#c9f0ff}')
     # O16 yeşil koyulaşsın (beyaz yazı ≥4,5:1)
-    a('.u-ara{background:%s!important}.u-ara:hover{background:%s!important}' % (YESIL, YESIL_KOYU))
+    a('.u-ara{background:#1638c4!important}.u-ara:hover{background:#0b2286!important}')  # telefon = kobalt mavi (18.12.2026)
     a('.hl-serit-w{background:%s!important}.hl-blog .cta-b .bt3{background:%s}' % (YESIL, YESIL))
     # O22 en küçük yazı 13 px (Arapça 14 px)
     k = kucuk
