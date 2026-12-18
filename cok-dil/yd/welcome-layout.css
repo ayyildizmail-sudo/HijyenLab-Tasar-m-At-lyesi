@@ -26,8 +26,8 @@ main.atelierLayout { max-width: 1080px; padding: 28px 36px 36px; }
 .atelierLayout .preview canvas { display: block; width: 100%; max-height: 390px; object-fit: contain; }
 .atelierLayout .simplePrimary { gap: 12px; margin: 24px auto 14px; }
 .atelierLayout .simplePrimary > label, .atelierLayout .simplePrimary > button { min-height: 54px; font-size: 16px; font-weight: 700; border-radius: 10px; }
-.atelierLayout .focusPrimary, .atelierLayout .simplePrimary > .focusPrimary { background: var(--cta, #a8420c); border-color: var(--cta, #a8420c); color: #fff; border-radius: 999px; box-shadow: 0 5px 14px #a8420c1f; }
-.atelierLayout .focusPrimary:hover, .atelierLayout .simplePrimary > .focusPrimary:hover { background: var(--cta-hover, #8f370a); border-color: var(--cta-hover, #8f370a); color: #fff; }
+.atelierLayout .focusPrimary, .atelierLayout .simplePrimary > .focusPrimary { background: var(--cta, #007c91); border-color: var(--cta, #007c91); color: #fff; border-radius: 999px; box-shadow: 0 5px 14px #007c911f; }
+.atelierLayout .focusPrimary:hover, .atelierLayout .simplePrimary > .focusPrimary:hover { background: var(--cta-hover, #00687a); border-color: var(--cta-hover, #00687a); color: #fff; }
 .atelierLayout .focusSecondary, .atelierLayout .outline { border-radius: 9px; box-shadow: none; }
 .atelierLayout :is(button, label[role=button], summary, select, input, textarea, a):focus-visible { outline: 3px solid #1638c4; outline-offset: 3px; }
 .atelierLayout .simpleDetails, #welcomeDraftOptions { max-width: 780px; margin: 18px auto; font-size: 13px; color: #5f6b76; }
@@ -38,7 +38,7 @@ main.atelierLayout { max-width: 1080px; padding: 28px 36px 36px; }
 #welcomeUploadHint small { display: block; color: #5f6b76; font-size: 12px; }
 .atelierLayout.welcomeEmpty #design > h1, .atelierLayout.welcomeEmpty #design > .subtitle, .atelierLayout.welcomeEmpty #next { display: none; }
 .atelierLayout.welcomeEmpty .simplePrimary { max-width: 290px; }
-.atelierLayout.welcomeEmpty #focusUpload { min-height: 56px; background: var(--cta, #a8420c); border-color: var(--cta, #a8420c); color: #fff; border-radius: 999px; }
+.atelierLayout.welcomeEmpty #focusUpload { min-height: 56px; background: var(--cta, #007c91); border-color: var(--cta, #007c91); color: #fff; border-radius: 999px; }
 .atelierLayout.welcomeEmpty .simpleDetails { margin-top: 8px; }
 .atelierLayout :is(.rearEditor, .leadFields, .fragranceCard) { border-color: #dee5f9; border-radius: 14px; background: #fff; }
 .atelierLayout :is(#pricing, #summary, #fragrancePanel, #rearPreview) { max-width: 840px; margin-left: auto; margin-right: auto; }
