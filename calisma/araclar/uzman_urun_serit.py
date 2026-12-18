@@ -13,7 +13,7 @@ JS = ("<script>/* Telefonda sabit alt şerit (ürün sayfası) */(function(){fun
       "if(!b)return;document.body.appendChild(b);var ilt=document.querySelector('.hl-yeni .kahraman .btn'),"
       "son=document.querySelector('.hl-yeni .btn.w'),gec=false,gizle=false,g=function(){var a=gec&&!gizle;"
       "b.classList.toggle('on',a);document.body.classList.toggle('hl-serit-acik',a);};"
-      "var bk=false,bak=function(){bk=false;var x=ilt?ilt.getBoundingClientRect().bottom<0:window.scrollY>400;"
+      "var bk=false,bak=function(){bk=false;var x=true;/* 18.12.2026: şerit açılıştan itibaren görünür */"
       "if(x!==gec){gec=x;g();}};window.addEventListener('scroll',function(){if(!bk){bk=true;requestAnimationFrame(bak);}},{passive:true});bak();"
       "if(son&&son.parentNode&&('IntersectionObserver' in window))new IntersectionObserver(function(e){gizle=e[0].isIntersecting;g();}).observe(son.parentNode);}"
       "if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',kur);else kur();})();</script>")
