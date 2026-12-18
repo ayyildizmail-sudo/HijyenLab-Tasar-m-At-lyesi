@@ -12,18 +12,15 @@
 .atelierLayout.welcomeEmpty .simplePrimary { margin: 8px auto; }
 #personaNoLogo { font-size: 12px; max-width: 600px; margin: 0 auto 10px; color: #5f6b76; text-align: center; }
 #personaNoLogo p { margin: 4px 0; }
-#personaNoLogo button, #personaDraftPrompt button { min-height: 44px; }
-#personaDraftPrompt { max-width: 780px; margin: 14px auto; padding: 8px 12px; border-left: 3px solid #a2afe7; background: #f0f2fa; font-size: 13px; }
-#personaDraftPrompt p { margin: 4px 0; }
-#personaDraftPrompt button { margin-right: 12px; }
-#personaActionHome[hidden], #personaNoLogo[hidden], #personaDraftPrompt[hidden] { display: none !important; }
+#personaNoLogo button { min-height: 44px; }
+#personaActionHome[hidden], #personaNoLogo[hidden] { display: none !important; }
 .atelierLayout.welcomeEmpty #welcomeUploadHint { margin: 0 auto 2px; }
 @media (max-width: 600px) {
   .atelierLayout.welcomeEmpty .productPicker { padding: 8px 12px; }
   .atelierLayout.welcomeEmpty .printModePicker { margin-top: 6px; padding-top: 6px; }
   .atelierLayout.welcomeEmpty #journeyProgress { margin: 12px 0; }
 }
-@media print { #personaNoLogo, #personaDraftPrompt { display: none; } }
+@media print { #personaNoLogo { display: none; } }
 
 /* Compact opening: preserve the native journey, place optional reading after the package. */
 .atelierLayout.welcomeEmpty #welcomeIntro { margin: 10px auto; }

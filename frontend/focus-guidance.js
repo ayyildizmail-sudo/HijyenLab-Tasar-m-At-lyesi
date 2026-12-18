@@ -55,7 +55,6 @@
     ['summary-download', '#summary > article'],
     ['summary-discussion', '#summaryDiscussion'],
     ['draft', '#welcomeDraftOptions, #draftPanel'],
-    ['draft-prompt', '#personaDraftPrompt'],
     ['analytics-choice', '#analyticsChoice'],
     ['upload-recovery', '#uploadRecovery'],
     ['help', '#contactHelp'],

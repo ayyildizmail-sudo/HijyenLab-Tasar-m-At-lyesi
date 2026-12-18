@@ -2112,17 +2112,17 @@
   "С кърпи",
   "Con le salviette"
  ],
- "Türkiye içi teslim fiyatıdır · TL · KDV hariç": [
-  "Price for delivery within Türkiye · TL · excl. VAT",
-  "Preis für Lieferung innerhalb der Türkei · TL · zzgl. MwSt.",
-  "Prix pour une livraison en Turquie · TL · hors TVA",
-  "Precio para entrega en Turquía · TL · IVA no incluido",
-  "Цена для доставки по Турции · TL · без НДС",
-  "Preț pentru livrare în Turcia · TL · fără TVA",
-  "سعر التسليم داخل تركيا · ليرة تركية · غير شامل ضريبة القيمة المضافة",
-  "Τιμή για παράδοση εντός Τουρκίας · TL · χωρίς ΦΠΑ",
-  "Цена за доставка в Турция · TL · без ДДС",
-  "Prezzo per consegna in Turchia · TL · IVA esclusa"
+ "Türkiye içi teslim fiyatıdır · TL": [
+  "Price for delivery within Türkiye · TL",
+  "Preis für Lieferung innerhalb der Türkei · TL",
+  "Prix pour une livraison en Turquie · TL",
+  "Precio para entrega en Turquía · TL",
+  "Цена для доставки по Турции · TL",
+  "Preț pentru livrare în Turcia · TL",
+  "سعر التسليم داخل تركيا · ليرة تركية",
+  "Τιμή για παράδοση εντός Τουρκίας · TL",
+  "Цена за доставка в Турция · TL",
+  "Prezzo per consegna in Turchia · TL"
  ],
  "Türkiye içi teslim · TL · KDV hariç": [
   "Delivery within Türkiye · TL · excl. VAT",

@@ -5,6 +5,5 @@
 .quoteMoreBody{display:grid;gap:12px;padding:4px 14px 14px}
 .quoteMoreBody>#downloadQuote{margin-top:0}
 #summary #summaryBack{display:none}
-main:has(#summary:not([hidden])) #sampleRequest{display:none}
 .quoteMore>summary::after{content:"▾";font-size:.9em}
 .quoteMore[open]>summary::after{content:"▴"}

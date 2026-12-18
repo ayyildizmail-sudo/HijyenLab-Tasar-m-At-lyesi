@@ -34,13 +34,7 @@ for (const product of catalog.items) for (const mode of ['printed', 'unprinted']
   }
 }
 function numberForTest(value) { return value.toLocaleString('tr-TR').replace('.', '\\.'); }
-const context = { seen: false, consented: false, hasRestore: false, mode: 'printed', designVisible: true };
-assert.equal(api.draftPromptEligible({}, context), false);
-assert.equal(api.draftPromptEligible({ text: 'name', sourcePhoto: 'pending' }, context), false);
-assert.equal(api.draftPromptEligible({ logo: 'image' }, context), true);
-assert.equal(api.draftPromptEligible({ photoLayout: {} }, context), true);
-for (const key of ['designProcessing','designBlocked','productAssetPending','productAssetFailure','screenSelectionRequired']) assert.equal(api.draftPromptEligible({logo:'image',[key]:true},context),false,key);
-for (const change of [{seen:true},{consented:true},{hasRestore:true},{mode:'unprinted'},{designVisible:false}]) assert.equal(api.draftPromptEligible({logo:'image'},{...context,...change}),false);
+assert.equal(api.draftPromptEligible, undefined, 'ayrı taslak sorusu kaldırıldı (madde 8)');
 // Real mount in a small DOM harness, including moving existing controls and repeated syncs.
 class Node {
   constructor(tag) { this.tagName=tag.toUpperCase();this.children=[];this.parentElement=null;this.textContent='';this.hidden=false;this.open=false;this.attrs={};this.moves=0; }
@@ -74,12 +68,10 @@ assert.equal(get('personaNoLogo').hidden,false);assert.match(sharing.textContent
 let moves=action.moves+hint.moves+get('personaNoLogo').moves;sync();sync();assert.equal(action.moves+hint.moves+get('personaNoLogo').moves,moves,'stable observer no node churn');
 browser.HijyenLabPersonaUX.mount(doc);assert.equal(observers,1,'idempotent mount');
 assert.equal(get('declarationContinue').disabled,true,'no default count');state.quoteSource='customer-declared';state.declaration=browser.DeclaredQuote.create('white',2);get('personaNoLogo').open=false;get('personaNoLogo').ontoggle();assert.equal(get('personaNoLogo').open,false,'active declaration can collapse without reopening');delete state.quoteSource;delete state.declaration;assert.equal(get('personaNoLogo').children[0].textContent,'Görsel yüklemeden fiyat al');
-state.designProcessing=true;sync();assert.equal(get('personaProductFacts').parentElement,picker,'facts return to picker outside opening');assert(at(action)>at(preview));assert.equal(get('personaDraftPrompt').hidden,true);
-state.designProcessing=false;state.designBlocked=true;sync();assert.equal(get('personaDraftPrompt').hidden,true);
-state.designBlocked=false;state.logo='real';sync();assert.equal(get('personaDraftPrompt').hidden,false);assert.equal(consent.checked,false);
-get('personaDraftOptions').click();assert.equal(draft.open,true);assert.equal(consent.focused,true);assert.equal(consent.checked,false);assert.equal(get('personaDraftPrompt').hidden,true);
-sync();assert.equal(get('personaDraftPrompt').hidden,true,'no repeated prompt');
-state.logo=null;sync();assert(at(get('personaProductFacts'))>at(preview),'reset returns facts after package');assert(at(action)<at(preview),'reset returns native upload early');state.logo='new';sync();assert.equal(get('personaDraftPrompt').hidden,true,'once per page session');
+state.designProcessing=true;sync();assert.equal(get('personaProductFacts').parentElement,picker,'facts return to picker outside opening');assert(at(action)>at(preview));
+state.designProcessing=false;state.designBlocked=true;sync();
+state.designBlocked=false;state.logo='real';sync();assert.ok(!get('personaDraftPrompt'),'tasarım ekranında ayrı taslak sorusu yok');assert.equal(consent.checked,false);
+state.logo=null;sync();assert(at(get('personaProductFacts'))>at(preview),'reset returns facts after package');assert(at(action)<at(preview),'reset returns native upload early');state.logo='new';sync();
 design.hidden=true;sync();assert.equal(get('personaNoLogo').hidden,true);design.hidden=false;state.logo=null;sync();assert(at(action)<at(preview),'back opening');
 mode='unprinted';sync();assert(at(action)>at(preview));assert.equal(get('personaNoLogo').hidden,true);assert.match(get('personaMinimum').textContent,/En az 1 koli/);
 browser.selectedProductId='BM545';sync();assert.match(get('personaMinimum').textContent,/625/);assert.match(get('personaProductFacts').children[1].textContent,/20 × 25/);
