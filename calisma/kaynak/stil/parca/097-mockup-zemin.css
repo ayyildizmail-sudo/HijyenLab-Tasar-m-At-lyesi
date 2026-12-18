@@ -78,3 +78,9 @@
 .hk-koku a{font-weight:700;font-size:15px;color:#1638c4;text-decoration:underline;text-underline-offset:3px}
 @media(min-width:761px){.hk-koku{margin-top:36px}.hk-koku ul{max-width:520px;margin-inline:auto}.hk-koku h3{font-size:24px}.hk-koku img{width:88px;height:88px;padding:8px}.hk-koku span{font-size:15px}.hk-koku p{font-size:16px}}
 @media(prefers-reduced-motion:reduce){.hk-koku img{animation:none}}
+/* Belge rozetleri: tek renk + eşit aralık (18.12.2026) */
+html body .hl-sr .hl-belgeler .hl-muhur:not(.hl-muhur-logo){--r:#1c3fb8!important;background:rgba(255,255,255,.13)!important;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55)!important}
+html body .hl-sr .hl-belgeler .hl-muhur:not(.hl-muhur-logo)::before,html body .hl-sr .hl-belgeler .hl-muhur:not(.hl-muhur-logo)::after{border-color:rgba(255,255,255,.45)!important;background:transparent!important}
+html body .hl-sr .hl-belgeler .hl-muhur-logo{--r:rgba(255,255,255,.55)!important;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55)!important}
+@media(min-width:761px){html body section.hl-sr.hl-sr .hl-belgeler{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:22px 12px!important;max-width:760px;margin-inline:auto}html body section.hl-sr.hl-sr .hl-belgeler>li{width:auto!important;max-width:none!important;justify-self:stretch}}
+@media(min-width:1100px){html body section.hl-sr.hl-sr .hl-belgeler{grid-template-columns:repeat(8,minmax(0,1fr))!important;max-width:1180px}}
