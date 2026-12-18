@@ -57,7 +57,7 @@
 <script>
 {const k=document.querySelector('.hl-yeni .ss'),bt=k.querySelectorAll('.sec button');let elle=false,n=0;
 function sec(v){k.dataset.mod=v;bt.forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v))}
-bt.forEach(b=>b.addEventListener('click',()=>{elle=true;sec(b.dataset.v)}));
+bt.forEach(b=>b.addEventListener('click',()=>{elle=true;sec(b.dataset.v)}));{const d=new Date(),ag=(d.getMonth()+1)*100+d.getDate();sec(ag>=415&&ag<915?'serin':'sicak')}
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const t=setInterval(()=>{if(elle||++n>8){clearInterval(t);return}sec(k.dataset.mod==='sicak'?'serin':'sicak')},5000)}}
 </script>
 
