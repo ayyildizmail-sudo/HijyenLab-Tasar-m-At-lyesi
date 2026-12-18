@@ -90,13 +90,14 @@
       cartonsWarn,
       el('p', { id: 'fqMinimum', className: 'foreignNote' }),
       el('p', { id: 'fqFragrance', className: 'foreignNote' }),
-      heaterHost,
       field('fqCountry', t('Ülke'), country),
       field('fqCompany', t('Firma adı'), company),
       field('fqName', t('Adınız'), name),
       field('fqEmail', t('E-posta'), email),
       field('fqPhone', t('Telefon / WhatsApp (isteğe bağlı)'), phone),
       el('p', { className: 'hint', textContent: t('Fiyat teklifinizi kısa sürede iletiyoruz. Bu form sipariş değildir; ödeme alınmaz.') }),
+      // Isıtıcı isteğe bağlı ek üründür; iletişim bilgilerinden sonra, onaydan önce sorulur.
+      heaterHost,
       consentLabel, privacy, statusLine, send, whatsapp);
     pricing.querySelector('h1')?.after(panel);
     const controls = { cartons, country, company, name, email, phone, consent, send, whatsapp, statusLine };

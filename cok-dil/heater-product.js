@@ -64,7 +64,7 @@
   const back = el('button', { type: 'button', class: 'back heaterBack', id: 'heaterProductBack' }, '← Islak havlu ve mendil ürünleri');
   const product = el('article', { class: 'heaterProductCard' },
     // %10 indirim etiketi fotoğrafın köşesinde ve fiyatın yanında (11 Aralık 2026 kullanıcı isteği).
-    el('div', { class: 'heaterPhoto' }, el('img', { src: 'assets/isitici-rtd23a.jpg', alt: 'Islak havlu ısıtıcısı BM41 (RTD-23A), içinde ambalajlı ıslak havlular', width: 900, height: 602 }), el('span', { class: 'heaterBadge' }, '%10 İNDİRİM')),
+    el('div', { class: 'heaterPhoto' }, el('img', { loading: 'lazy', src: 'assets/isitici-rtd23a.jpg', alt: 'Islak havlu ısıtıcısı BM41 (RTD-23A), içinde ambalajlı ıslak havlular', width: 900, height: 602 }), el('span', { class: 'heaterBadge' }, '%10 İNDİRİM')),
     el('h1', { id: 'heaterProductTitle' }, NAME),
     foreign ? null : el('p', { class: 'heaterUnit' }, '360 $ + KDV / adet'),
     el('div', { class: 'heaterDeal' }, el('span', { class: 'heaterDealTag' }, '%10 İNDİRİM'), foreign ? el('strong', {}, 'Havluyla birlikte alırsanız ısıtıcıda %10 indirim') : el('span', { class: 'heaterDealText' }, el('small', {}, 'Havluyla birlikte'), el('strong', {}, '324 $ + KDV / adet'))),

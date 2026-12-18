@@ -23,9 +23,6 @@
   function meaningfulArtwork(value) {
     return !!(value.logo || value.photoLayout) && !value.designProcessing && !value.designBlocked && !value.productAssetPending && !value.productAssetFailure && !value.screenSelectionRequired;
   }
-  function draftPromptEligible(value, context) {
-    return !context.seen && !context.consented && !context.hasRestore && context.mode !== 'unprinted' && context.designVisible && meaningfulArtwork(value);
-  }
   function mount(doc) {
     if (doc.getElementById('personaMinimum')) return;
     const get = id => doc.getElementById(id), main = doc.querySelector('main'), picker = doc.querySelector('.productPicker');
@@ -64,16 +61,10 @@
     noLogo.addEventListener('toggle',()=>{syncExpanded();if(noLogo.open&&!(typeof isDeclaredQuote==='function'&&isDeclaredQuote()))startDeclaredQuote();syncDeclaration();});
 
     const hint = get('welcomeUploadHint'); (hint || action).after(noLogo);
-    const prompt = make('aside', 'personaDraftPrompt'); prompt.hidden = true; prompt.setAttribute('aria-label', 'İsteğe bağlı taslak saklama');
-    const promptText = make('p', '', 'Daha sonra devam etmek ister misiniz? Taslak saklamayı siz açarsınız; ortak cihazda açmayın.');
-    const options = make('button', 'personaDraftOptions', 'Saklama seçeneğini göster'); options.type = 'button'; options.className = 'textButton';
-    const dismiss = make('button', 'personaDraftDismiss', 'Şimdi değil'); dismiss.type = 'button'; dismiss.className = 'textButton';
-    options.onclick = () => { hide(prompt, true); const panel = get('welcomeDraftOptions'); if (panel) panel.open = true; get('draftConsent')?.focus(); };
-    dismiss.onclick = () => hide(prompt, true);
-    prompt.append(promptText, options, dismiss); get('simpleDetails')?.before(prompt);
+    // Madde 8 (18.12.2026): tasarım ekranındaki ayrı taslak sorusu kaldırıldı; taslak saklama yalnız alttaki "Taslak saklama ve devam etme" bölümünde.
     const sharing = doc.querySelector('#summaryDiscussion .hint');
-    if (sharing) put(sharing, root.HijyenLabExperience?.canShareFiles?.() ? 'Paylaş menüsü açılır: WhatsApp’ı ve HijyenLab’ı (0 542 569 98 69) seçin. Teklif görseli ve mesaj hazır gelir; Gönder’e siz basarsınız.' : 'Bilgisayarda: teklif görseli (JPG) iner ve mesaj açılır. WhatsApp’ta ataç (📎) ile indirilen JPG’yi ekleyip Gönder’e basın.');
-    let seen = false, previousOpening = null;
+    if (sharing) put(sharing, root.HijyenLabExperience?.canShareFiles?.() ? 'WhatsApp’ta HijyenLab sohbeti açılır; mesaj ve teklif kodu hazır gelir. Görseli de göndermek için “Teklif görselini paylaş”a basın.' : 'Bilgisayarda: teklif görseli (JPG) iner ve mesaj açılır. WhatsApp’ta ataç (📎) ile indirilen JPG’yi ekleyip Gönder’e basın.');
+    let previousOpening = null;
     function sync() {
       const value = typeof state === 'undefined' ? {} : state;
       const mode = root.HijyenLabPrintMode?.get() || 'printed';
@@ -96,9 +87,6 @@
       hide(noLogo, !opening||!!value.text?.trim()||(typeof rearHasContent==='function'&&rearHasContent())||!!root.MultiLogo?.has('front')||!!root.MultiLogo?.has('rear'));
       syncExpanded();
       syncDeclaration();
-      const consented = !!get('draftConsent')?.checked, hasRestore = !!get('restoreDraft') && !get('restoreDraft').hidden;
-      if (draftPromptEligible(value, { seen, consented, hasRestore, mode, designVisible: visible })) { seen = true; hide(prompt, false); }
-      if (consented || hasRestore || !visible || mode === 'unprinted' || !meaningfulArtwork(value)) hide(prompt, true);
     }
     // Existing renderers change captions/visibility after async upload/product work. Equality guards avoid observer loops.
     new root.MutationObserver(sync).observe(main, { subtree: true, childList: true, attributes: true, attributeFilter: ['hidden'] });
@@ -106,7 +94,7 @@
     root.addEventListener?.('hijyenlab:print-mode-change', sync);
     sync();
   }
-  const api = { minimumCopy, productFacts, meaningfulArtwork, draftPromptEligible, mount };
+  const api = { minimumCopy, productFacts, meaningfulArtwork, mount };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else { root.HijyenLabPersonaUX = api; if (root.document.readyState === 'loading') root.document.addEventListener('DOMContentLoaded', () => mount(root.document), { once: true }); else mount(root.document); }
 })(typeof window !== 'undefined' ? window : globalThis);

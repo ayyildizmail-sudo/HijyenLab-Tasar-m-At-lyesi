@@ -485,7 +485,7 @@ function syncPrintPolicyNotice(){
  if(!panel&&policy.blocked){
   panel=document.createElement('section');panel.id='printPolicyNotice';panel.className='notice';panel.setAttribute('role','status');
   const message=document.createElement('p');message.dataset.policyMessage='';
-  const whatsapp=document.createElement('button');whatsapp.type='button';whatsapp.className='primary';whatsapp.textContent='WhatsApp’tan görüşelim';whatsapp.onclick=()=>document.querySelector('#contactWhatsApp')?.click();
+  const whatsapp=document.createElement('button');whatsapp.type='button';whatsapp.id='printInksWhatsApp';whatsapp.className='primary';whatsapp.textContent='WhatsApp’tan görüşelim';whatsapp.onclick=()=>document.querySelector('#contactWhatsApp')?.click();
   const telephone=document.createElement('button');telephone.type='button';telephone.className='outline';telephone.textContent='Telefonla ara';telephone.onclick=()=>document.querySelector('#contactTelephone')?.click();
   panel.append(message,whatsapp,telephone);document.querySelector('#status')?.before(panel);
  }
@@ -496,9 +496,22 @@ function syncPrintPolicyNotice(){
  }}
  if(policy.blocked){if(typeof latest!=='undefined')latest=null;invalidateQuote();if($('review'))$('review').disabled=true;}
 }
+// Aynı mürekkep: RGB farkı ≤24 ya da ikisi de koyu nötr (siyah ailesi, en parlak kanal ≤64). Zemin rengi sayılmaz.
+function sameInkAs(color,base){
+ if(!base||base.status!=='estimated')return null;
+ const rgb=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)),c=rgb(color),dark=v=>Math.max(...v)-Math.min(...v)<18&&Math.max(...v)<=64;
+ const ground=String(state.bg||'').toLowerCase();
+ return (base.actualInkColors||base.colors||[]).filter(x=>/^#[0-9a-f]{6}$/i.test(x)&&x.toLowerCase()!==ground).find(x=>{const p=rgb(x);return Math.hypot(p[0]-c[0],p[1]-c[1],p[2]-c[2])<=24||(dark(p)&&dark(c));})||null;
+}
 function rearTextInkDecision(){
  const chosen=typeof rearContent!=='undefined'?rearContent.inkColor:'';
- if(/^#[0-9a-f]{6}$/i.test(chosen||''))return textColorAllowed(chosen)?{...CombinedInks.checkTextContrast(chosen,state.bg),source:'explicit-rear'}:{ok:false,color:null,reason:PrintPolicy.CONTACT_MESSAGE};
+ if(/^#[0-9a-f]{6}$/i.test(chosen||'')){
+  if(!textColorAllowed(chosen))return {ok:false,color:null,reason:PrintPolicy.CONTACT_MESSAGE};
+  // Seçilen arka yazı rengi, ön yüzde zaten basılan bir renkle aynı mürekkepse (ör. "Siyah" #111111 ve logo siyahı
+  // #000000) yeni klişe sayılmaz; o mevcut renk kullanılır. Gerçekten farklı renk ayrı klişe olarak kalır.
+  const same=sameInkAs(chosen,baseRearInkEstimate());
+  return same?{...CombinedInks.checkTextContrast(same,state.bg),source:'existing-palette'}:{...CombinedInks.checkTextContrast(chosen,state.bg),source:'explicit-rear'};
+ }
  if(state.recolor&&state.recolorApplied&&/^#[0-9a-f]{6}$/i.test(state.color||''))return {...CombinedInks.checkTextContrast(state.color,state.bg),source:'explicit-front'};
  const base=baseRearInkEstimate();
  if(base.status!=='estimated')return {ok:false,color:null,reason:'Mevcut baskı renkleri henüz net değil. Arka yazı için bir renk seçin; yeni renk klişe tahminini değiştirebilir.'};

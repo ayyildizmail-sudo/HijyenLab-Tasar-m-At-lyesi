@@ -166,7 +166,7 @@
     returnNote.textContent = 'Uygulamaya dönmek için bu sekmeyi açık tutun. Sayfa yenilenirse taslağınız kaybolabilir.';
     buttons.append(cancel, proceed);
     const attachNote = doc.createElement('p'); attachNote.id = 'contactAttachNote'; attachNote.className = 'notice'; attachNote.hidden = true;
-    attachNote.textContent = 'Teklif görseli bilgisayarınıza indirildi (HijyenLab-On-Teklif.jpg). WhatsApp açılınca ataç (📎) simgesine basıp bu dosyayı ekleyin, sonra Gönder’e basın.';
+    attachNote.textContent = 'Teklif görseli bilgisayarınıza indirildi (HijyenLab-On-Teklif-HL-….jpg). WhatsApp açılınca ataç (📎) simgesine basıp bu dosyayı ekleyin, sonra Gönder’e basın.';
     showAttachNote = () => { attachNote.hidden = false; };
     dialog.append(heading, attachNote, draftNote, label, draft, buttons, returnNote);
     doc.body.append(dialog);

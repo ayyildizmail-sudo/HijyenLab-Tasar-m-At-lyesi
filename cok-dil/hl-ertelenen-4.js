@@ -1,4 +1,4 @@
-/* HijyenLab atölye paketi: qr-preview.js, rear-layout.js, rear-logo.js, rear-photo.js, rear-contrast.js, rear-preview.js, print-policy-ui.js, fragrance.js, fragrance-ui.js, product-advisor-config.js, product-advisor.js, product-ui.js, oshibori-fx-ui.js, unprinted-ui.js, contact-help.js, logo-row.js, multi-logo-model.js, multi-logo-ui.js, text-design-ui.js, logo-design-ui.js, draft-store.js, draft-ui.js, experience-ui.js, visitor-requests.js, customer-focus.js, welcome-layout.js, sample-request.js, reorder.js, heater-offer.js, persona-ux.js, reference-recovery.js, vector-trace.js, product-photo.js, text-redraw.js, photo-model-gate.js, product-photo-ui.js, sign-lettering.js, sign-lettering-ui.js, experimental-colored-packet.js, experimental-packet-grouping.js, adapted-photo-proposal.js, adapted-photo-ui.js, local-emblem.js, independent-emblem-ui.js, lowres-wordmark.js, lowres-wordmark-ui.js, ink-adaptation.js, flexo-design-ui.js, customer-theme.js, responsive-journey.js, focus-guidance.js, preview-sources.js, gallery-raster.js, opening-examples.js, first-viewport.js, foreign-market.js, delivery-place.js, step-history.js, package-photo-ui.js, heater-product.js, design-share.js, boot-ready.js */
+/* HijyenLab atölye paketi: qr-preview.js, rear-layout.js, rear-logo.js, rear-photo.js, rear-contrast.js, rear-preview.js, print-policy-ui.js, fragrance.js, fragrance-ui.js, product-advisor-config.js, product-advisor.js, product-ui.js, oshibori-fx-ui.js, unprinted-ui.js, contact-help.js, logo-row.js, multi-logo-model.js, multi-logo-ui.js, text-design-ui.js, logo-design-ui.js, draft-store.js, draft-ui.js, experience-ui.js, visitor-requests.js, customer-focus.js, welcome-layout.js, sample-request.js, reorder.js, heater-offer.js, persona-ux.js, reference-recovery.js, vector-trace.js, product-photo.js, text-redraw.js, photo-model-gate.js, product-photo-ui.js, sign-lettering.js, sign-lettering-ui.js, experimental-colored-packet.js, experimental-packet-grouping.js, adapted-photo-proposal.js, adapted-photo-ui.js, local-emblem.js, independent-emblem-ui.js, lowres-wordmark.js, lowres-wordmark-ui.js, ink-adaptation.js, flexo-design-ui.js, customer-theme.js, responsive-journey.js, focus-guidance.js, preview-sources.js, gallery-raster.js, opening-examples.js, first-viewport.js, foreign-market.js, delivery-place.js, step-history.js, package-photo-ui.js, heater-product.js, design-share.js, no-logo-menu.js, quote-more.js, boot-ready.js */
 ;
 /* Local-only URL QR encoding. No API request, tracking redirect, or decorative QR pattern. */
 (function(root){'use strict';
@@ -623,7 +623,7 @@ function localOnlyFragrance(){return isWetWipe()||isOshibori();}
 function fixedProductFragrance(){return isWetWipe()?{productFamily:'wet_wipes',id:'green_tea',label:'Yeşil çay',fixed:true}:{productFamily:'towels',id:'flambau',label:'Flambeau',fixed:true};}
 let fragranceCustomName='',fragranceChoice='',fragranceConfirmed='',fragranceStats=Fragrance.seedStats(),fragranceSyncMessage='',fragranceRequest=0,fragranceStatsRequest=0,fragranceSending=false;
 const fragrancePanel=document.createElement('section');fragrancePanel.id='fragrancePanel';fragrancePanel.hidden=true;
-fragrancePanel.innerHTML='<h1 id="fragranceTitle" tabindex="-1">Hangi kokuyu tercih edersiniz?</h1><p class="subtitle">Kokunuzu seçin, teklif bilgilerine geçin.</p><div id="fragranceCards" class="fragranceCards" role="radiogroup" aria-label="Koku tercihi"></div><div id="customFragranceFields" hidden><label for="customFragranceName">İstediğiniz kokunun adı</label><input id="customFragranceName" type="text" maxlength="60" autocomplete="off" aria-describedby="customFragranceNotice customFragranceError"><p id="customFragranceNotice" class="notice light">Farklı koku en az 20.000 adet üretilebilir. Koku adını yazın ve devam etmeden önce adedi kontrol edin.</p><p id="customFragranceError" class="hint" role="status"></p><button id="customFragranceQuantity" class="outline" type="button">Adedi 20.000 yap</button></div><p id="fragrancePrivacyNote" class="hint">Onaylanan koku tercihi anonim tarayıcı kimliğiyle kaydedilir. İsim, telefon ve görsel gönderilmez.</p><p id="fragranceSyncStatus" class="notice light" role="status" hidden></p><div class="rearActions"><button id="fragranceBack" class="outline" type="button">← Arka yüze dön</button><button id="fragranceContinue" class="primary" type="button" aria-describedby="fragrancePrivacyNote" disabled>Tercihimi onayla ve fiyatı gör</button></div>';
+fragrancePanel.innerHTML='<h1 id="fragranceTitle" tabindex="-1">Hangi kokuyu tercih edersiniz?</h1><p class="subtitle">Kokunuzu seçin, teklif bilgilerine geçin.</p><div id="fragranceCards" class="fragranceCards" role="radiogroup" aria-label="Koku tercihi"></div><div id="customFragranceFields" hidden><label for="customFragranceName">İstediğiniz kokunun adı</label><input id="customFragranceName" type="text" maxlength="60" autocomplete="off" aria-describedby="customFragranceNotice customFragranceError"><p id="customFragranceNotice" class="notice light">Farklı koku en az 20.000 adet üretilebilir. Koku adını yazın ve devam etmeden önce adedi kontrol edin.</p><p id="customFragranceError" class="hint" role="status"></p><button id="customFragranceQuantity" class="outline" type="button">Adedi 20.000 yap</button></div><p id="fragrancePrivacyNote" class="hint">Onaylanan koku tercihi anonim tarayıcı kimliğiyle kaydedilir. İsim, telefon ve görsel gönderilmez.</p><p id="fragranceSyncStatus" class="notice light" role="status" hidden></p><div class="rearActions fragranceActions"><button id="fragranceContinue" class="primary" type="button" aria-describedby="fragrancePrivacyNote" disabled>Tercihimi onayla ve fiyatı gör</button><button id="fragranceBack" class="outline" type="button">← Arka yüze dön</button></div>';
 $('pricing').before(fragrancePanel);
 const fragranceButtons=new Map();
 for(const item of Fragrance.CHOICES){const label=document.createElement('label');label.className='fragranceCard'+(item.id==='flambau'?' fragranceRecommended':'');const radio=document.createElement('input');radio.type='radio';radio.name='fragrance';radio.value=item.id;const copy=document.createElement('span');copy.className='fragranceCardCopy';const title=document.createElement('strong');const icon=document.createElement('span');icon.className='fragranceIcon';icon.ariaHidden='true';icon.textContent=({flambau:'🌸',green_tea:'🍵',bodrum_mandarin:'🍊',lemon:'🍋'}[item.id]||'');const name=document.createElement('span');name.textContent=item.label;title.append(...(icon.textContent?[icon]:[]),name);copy.append(title);const badge=document.createElement('span');badge.className='fragranceRecommendation';badge.textContent='HijyenLab önerisi';badge.hidden=item.id!==recommendedFragranceId();copy.append(badge);label.append(radio,copy);$('fragranceCards').append(label);fragranceButtons.set(item.id,{radio,label,badge});radio.onchange=()=>{if(hasFixedProductFragrance()||!radio.checked)return;fragranceRequest++;fragranceStatsRequest++;fragranceSending=false;fragranceChoice=item.id;fragranceConfirmed='';fragranceSyncMessage='';invalidateQuote();latest=null;syncFragrance();globalThis.HijyenLabJourneyMotion?.fragrance(label);};}
@@ -1214,7 +1214,7 @@ syncUnprintedUI();
     returnNote.textContent = 'Uygulamaya dönmek için bu sekmeyi açık tutun. Sayfa yenilenirse taslağınız kaybolabilir.';
     buttons.append(cancel, proceed);
     const attachNote = doc.createElement('p'); attachNote.id = 'contactAttachNote'; attachNote.className = 'notice'; attachNote.hidden = true;
-    attachNote.textContent = 'Teklif görseli bilgisayarınıza indirildi (HijyenLab-On-Teklif.jpg). WhatsApp açılınca ataç (📎) simgesine basıp bu dosyayı ekleyin, sonra Gönder’e basın.';
+    attachNote.textContent = 'Teklif görseli bilgisayarınıza indirildi (HijyenLab-On-Teklif-HL-….jpg). WhatsApp açılınca ataç (📎) simgesine basıp bu dosyayı ekleyin, sonra Gönder’e basın.';
     showAttachNote = () => { attachNote.hidden = false; };
     dialog.append(heading, attachNote, draftNote, label, draft, buttons, returnNote);
     doc.body.append(dialog);
@@ -1482,7 +1482,7 @@ const contrastIssue=()=>active()?contrastError():'';
 const safety=value=>{const result=root.HijyenContentSafety?.assess({fields:{frontText:value}});return result?.state==='blocked'?root.HijyenContentSafety.message(result,'preview'):'';};
 const currentPlan=d=>TextDesign.layout(d,ProductGeometry.area(d.productId),measure);
 const make=(tag,id,text)=>{const n=document.createElement(tag);if(id)n.id=id;if(text)n.textContent=text;return n;};
-const start=make('button','textDesignStart','Sadece yazı yaz');start.type='button';start.className='outline';document.querySelector('.simplePrimary').append(start);
+const start=make('button','textDesignStart','Adımı yazıyla tasarla');start.type='button';start.className='outline';document.querySelector('.simplePrimary').append(start);
 const edit=make('button','textDesignEdit','Yazıyı veya görünümü değiştir');edit.type='button';edit.className='outline';edit.hidden=true;$('simpleTools').prepend(edit);
 const panel=make('section','textDesignPanel');panel.hidden=true;panel.setAttribute('aria-labelledby','textDesignTitle');
 const title=make('h2','textDesignTitle','Sadece yazı yaz'),group=make('div','textDesignInputGroup'),label=make('label','','Ürünün üzerine ne yazalım?');label.htmlFor='textDesignInput';
@@ -1600,7 +1600,7 @@ const contrastIssue=()=>active()?contrastError():'';
 const safety=value=>{const result=root.HijyenContentSafety?.assess({fields:{frontText:typeof value==='string'?value:value.name,designWish:typeof value==='string'?'':value.wish}});return result?.state==='blocked'?root.HijyenContentSafety.message(result,'preview'):'';};
 const currentPlan=d=>LogoDesign.layout(d,ProductGeometry.area(d.productId),measure);
 const make=(tag,id,text)=>{const n=document.createElement(tag);if(id)n.id=id;if(text)n.textContent=text;return n;};
-const start=make('button','logoDesignStart','Logom yok');start.type='button';start.className='outline';document.querySelector('.simplePrimary').append(start);
+const start=make('button','logoDesignStart','Logo fikirleri göster');start.type='button';start.className='outline';document.querySelector('.simplePrimary').append(start);
 const edit=make('button','logoDesignEdit','İsmi veya görünümü değiştir');edit.type='button';edit.className='outline';edit.hidden=true;$('simpleTools').prepend(edit);
 const panel=make('section','logoDesignPanel');panel.hidden=true;panel.setAttribute('aria-labelledby','logoDesignTitle');
 const title=make('h2','logoDesignTitle','İsminizle başlayalım');title.tabIndex=-1;
@@ -2139,7 +2139,8 @@ api.save=save;api.restore=restore;api.remove=remove;
   function jpegFile(src) {
     const b64 = String(src).split(',')[1] || '', bin = root.atob(b64), bytes = new Uint8Array(bin.length);
     for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-    return new root.File([bytes], 'HijyenLab-On-Teklif.jpg', { type: 'image/jpeg' });
+    let name = 'HijyenLab-On-Teklif.jpg'; try { name = root.HijyenLabReorder?.fileName?.() || name; } catch { /* kodsuz ad kalır */ }
+    return new root.File([bytes], name, { type: 'image/jpeg' });
   }
   // Paylaşım başlatıldıysa Promise ('shared' | 'cancelled' | 'unsupported'), başlatılamadıysa null döner (eski yol kullanılır).
   function shareQuote(doc) {
@@ -2586,6 +2587,18 @@ if(typeof document!=='undefined')root.fetch('/api/lead-capabilities',{credential
 
   let current = null, currentKey = '';
   function code() { return current ? current.c : null; }
+  // Aynı teklif bilgisi için aynı kodu verir; bilgi değişince yeni kod üretir. Teklif görseli, mesaj ve tekrar sipariş aynı kodu kullanır.
+  function ensure(o) {
+    if (!o || !PRODUCTS.includes(o.p)) return null;
+    const key = JSON.stringify([o.p, o.l, o.f, o.q, o.m]);
+    if (key !== currentKey || !current) {
+      const next = normalize({ v: 1, c: newCode(), p: o.p, l: o.l, f: o.f, q: o.q, m: o.m || 'printed' });
+      if (!next) return null;
+      current = next; currentKey = key;
+    }
+    return current.c;
+  }
+  function fileName() { const c = code(); return c ? 'HijyenLab-On-Teklif-' + c + '.jpg' : 'HijyenLab-On-Teklif.jpg'; }
 
   function mount(doc) {
     const summary = doc.getElementById('summary');
@@ -2607,12 +2620,10 @@ if(typeof document!=='undefined')root.fetch('/api/lead-capabilities',{credential
       const sync = () => {
         let ctx = null; try { ctx = root.getHijyenLabSummaryHelpContext?.(); } catch { ctx = null; }
         const pid = root.selectedProductId;
-        if (!ctx || !PRODUCTS.includes(pid)) { if (!panel.hidden) panel.hidden = true; current = null; currentKey = ''; return; }
-        const key = JSON.stringify([pid, ctx.product, ctx.fragrance, ctx.quantity, ctx.printMode]);
-        if (key !== currentKey) {
-          currentKey = key;
-          current = normalize({ v: 1, c: newCode(), p: pid, l: ctx.product, f: ctx.fragrance, q: ctx.quantity, m: ctx.printMode || 'printed' });
-          if (!current) { panel.hidden = true; return; }
+        // Madde 14: özet gizliyken kod silinmez; teklif görseli çizilirken ensure() ile oluşan kod burada da aynı kalır.
+        if (!ctx || !PRODUCTS.includes(pid)) { if (!panel.hidden) panel.hidden = true; return; }
+        if (!ensure({ p: pid, l: ctx.product, f: ctx.fragrance, q: ctx.quantity, m: ctx.printMode })) { panel.hidden = true; return; }
+        if (codeEl.textContent !== current.c) {
           codeEl.textContent = current.c; input.value = linkFor(current, root.location.href); done.textContent = '';
           const img = doc.getElementById('finalImage')?.src;
           if (doc.getElementById('draftConsent')?.checked && img && img.startsWith('data:image/')) saveImage(current.c, img).catch(() => {});
@@ -2626,6 +2637,12 @@ if(typeof document!=='undefined')root.fetch('/api/lead-capabilities',{credential
     if (order && !doc.getElementById('reorderIncoming')) showIncoming(doc, order);
   }
 
+  function minimumFor(order) {
+    let rules = null; try { rules = root.ProductCatalog && order.p ? root.ProductCatalog.rules(order.p) : null; } catch { rules = null; }
+    const m = rules ? (order.m === 'unprinted' ? rules.unitsPerBox : rules.minimum && rules.minimum.white) : null;
+    return Number.isSafeInteger(m) && m > 0 ? m : 1;
+  }
+
   function showIncoming(doc, order) {
     const main = doc.querySelector('main'); if (!main) return;
     const box = doc.createElement('section'); box.id = 'reorderIncoming';
@@ -2635,6 +2652,8 @@ if(typeof document!=='undefined')root.fetch('/api/lead-capabilities',{credential
     facts.textContent = (order.m === 'unprinted' ? 'Baskısız · ' : '') + order.l + ' · Koku: ' + (order.f || 'Belirtilmedi') + ' · Önceki adet: ' + order.q.toLocaleString('tr-TR');
     const label = doc.createElement('label'); label.textContent = 'Yeni adet';
     const qty = doc.createElement('input'); qty.id = 'reorderQty'; qty.type = 'number'; qty.min = '1'; qty.max = '1000000'; qty.step = '1'; qty.value = String(order.q); qty.inputMode = 'numeric';
+    // Ürünün en düşük adedi: baskılıda beyaz zemin minimumu, baskısızda bir koli. Renkli zemin minimumu ekip teyidinde.
+    const minimum = minimumFor(order); qty.min = String(minimum);
     label.append(qty);
     const error = doc.createElement('p'); error.id = 'reorderError'; error.setAttribute('role', 'alert'); error.hidden = true;
     const send = doc.createElement('button'); send.type = 'button'; send.className = 'primary waButton'; send.textContent = 'WhatsApp ile tekrar sipariş ver';
@@ -2642,6 +2661,7 @@ if(typeof document!=='undefined')root.fetch('/api/lead-capabilities',{credential
     send.addEventListener('click', () => {
       const n = Number(qty.value);
       if (!Number.isSafeInteger(n) || n < 1 || n > 1000000) { error.textContent = 'Geçerli bir adet yazın.'; error.hidden = false; qty.focus(); return; }
+      if (n < minimum) { error.textContent = 'En az ' + minimum.toLocaleString('tr-TR') + ' adet sipariş verilebilir.'; error.hidden = false; qty.focus(); return; }
       error.hidden = true;
       root.open('https://wa.me/' + PHONE + '?text=' + encodeURIComponent((globalThis.HLI18n?globalThis.HLI18n.message:String)(message(order, n))), '_blank', 'noopener');
     });
@@ -2652,7 +2672,7 @@ if(typeof document!=='undefined')root.fetch('/api/lead-capabilities',{credential
     loadImage(order.c).then(rec => { if (rec && typeof rec.image === 'string' && rec.image.startsWith('data:image/')) { figure.src = rec.image; figure.hidden = false; } }).catch(() => {});
   }
 
-  const api = { newCode, encode, decode, linkFor, fromHash, message, normalize, code, mount };
+  const api = { newCode, encode, decode, linkFor, fromHash, message, normalize, minimumFor, code, ensure, fileName, mount };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else {
     root.HijyenLabReorder = api;
@@ -2730,6 +2750,7 @@ if(typeof document!=='undefined')root.fetch('/api/lead-capabilities',{credential
     return QUOTE_HEIGHT;
   }
 
+  // Tek satır: onay kutusu + "Ayrıntılar". Fotoğraf, fiyat ve özellikler yalnız Ayrıntılar açılınca görünür.
   function buildBlock(doc) {
     const box = doc.createElement('section'); box.id = 'heaterOffer'; box.hidden = true;
     const img = doc.createElement('img'); img.src = OFFER.image; img.alt = 'Islak havlu ısıtıcısı BM41 (RTD-23A), içinde ambalajlı ıslak havlular'; img.loading = 'lazy'; img.width = 900; img.height = 602;
@@ -2743,27 +2764,40 @@ if(typeof document!=='undefined')root.fetch('/api/lead-capabilities',{credential
     const ul = doc.createElement('ul'); for (const line of OFFER.specs) { const li = doc.createElement('li'); li.textContent = line; ul.append(li); }
     const deliv = doc.createElement('li'); deliv.textContent = OFFER.delivery; ul.append(deliv);
     const note = doc.createElement('small'); note.textContent = OFFER.note;
-    const ask = doc.createElement('div'); ask.className = 'heaterAsk';
-    const add = doc.createElement('button'); add.type = 'button'; add.id = 'heaterAdd'; add.className = 'outline'; add.textContent = 'Isıtıcıyı da teklife ekle';
+    const row = doc.createElement('div'); row.className = 'heaterRow';
+    const add = doc.createElement('input'); add.type = 'checkbox'; add.id = 'heaterAdd';
+    const addLabel = doc.createElement('label'); addLabel.htmlFor = 'heaterAdd'; addLabel.className = 'heaterCheck';
+    const addText = doc.createElement('span'); addText.textContent = 'Islak havlu ısıtıcısı da istiyorum';
+    const addTag = doc.createElement('span'); addTag.className = 'heaterTag'; addTag.textContent = '%10 indirimli';
+    const addWords = doc.createElement('span'); addWords.className = 'heaterWords'; addWords.append(addText, addTag);
+    addLabel.append(add, addWords);
+    const more = doc.createElement('details'); more.className = 'heaterMore';
+    const moreHead = doc.createElement('summary'); moreHead.textContent = 'Ayrıntılar';
+    const moreBody = doc.createElement('div'); moreBody.className = 'heaterMoreBody';
+    more.append(moreHead, moreBody);
+    row.append(addLabel, more);
     const picked = doc.createElement('div'); picked.className = 'heaterPicked'; picked.hidden = true;
     const label = doc.createElement('label'); label.textContent = 'Adet';
     const qty = doc.createElement('input'); qty.id = 'heaterQty'; qty.type = 'number'; qty.min = '1'; qty.max = String(MAX_QUANTITY); qty.step = '1'; qty.value = '1'; qty.inputMode = 'numeric'; label.append(qty);
-    const remove = doc.createElement('button'); remove.type = 'button'; remove.id = 'heaterRemove'; remove.className = 'outline'; remove.textContent = 'Kaldır';
     const said = doc.createElement('p'); said.id = 'heaterStatus'; said.setAttribute('role', 'status');
-    picked.append(label, remove); ask.append(add, picked, said);
+    picked.append(label);
     // Yabancı dilde fiyat satırı ve TL notu sayfaya hiç eklenmez (gizli metin olarak da kalmaz).
     const foreign = root.HLI18n?.abroad === true;
     if (foreign) note.textContent = 'Görseldeki paketler temsilidir.';
-    body.append(h, ...(foreign ? [] : [price]), foreignNote, ex, ul, note, ask); box.append(photo, body);
+    body.append(h, ...(foreign ? [] : [price]), foreignNote, ex, ul, note); moreBody.append(photo, body);
+    box.append(row, picked, said);
     const refresh = changed => {
-      add.hidden = requested > 0; picked.hidden = requested === 0;
+      add.checked = requested > 0; picked.hidden = requested === 0;
       // Yurt dışında toplam ve teklif görseli yok: talep, teklif isteğine eklenir; fiyat teklifte bildirilir.
       const saidKey = foreign ? '{n} adet ısıtıcı talebiniz teklif isteğinize eklendi. Fiyatı teklifte bildirilir.' : '{n} adet ısıtıcı talebiniz WhatsApp mesajınıza ve teklif görseline eklendi. Toplam tutara dahil değildir.';
       said.textContent = requested ? (root.HLI18n ? root.HLI18n.t(saidKey, { n: root.HLI18n.number(requested) }) : saidKey.replace('{n}', requested)) : '';
       if (changed && typeof root.renderQuoteSafely === 'function' && !doc.getElementById('summary')?.hidden) root.renderQuoteSafely();
     };
-    add.addEventListener('click', () => { qty.value = '1'; refresh(setRequested(1)); qty.focus(); try { root.HijyenLabAtolyeEvents?.send('hl_atolye_isitici'); } catch { /* ölçüm isteğe bağlı */ } });
-    remove.addEventListener('click', () => refresh(setRequested(0)));
+    add.addEventListener('change', () => {
+      if (!add.checked) { refresh(setRequested(0)); return; }
+      qty.value = '1'; refresh(setRequested(1));
+      try { root.HijyenLabAtolyeEvents?.send('hl_atolye_isitici'); } catch { /* ölçüm isteğe bağlı */ }
+    });
     qty.addEventListener('change', () => { const n = Math.round(Number(qty.value)); const v = Number.isFinite(n) && n >= 1 ? Math.min(MAX_QUANTITY, n) : 1; qty.value = String(v); refresh(setRequested(v)); });
     box.refreshHeater = () => refresh(false);
     return box;
@@ -2773,7 +2807,8 @@ if(typeof document!=='undefined')root.fetch('/api/lead-capabilities',{credential
     const summary = doc.getElementById('summary');
     if (!summary || doc.getElementById('heaterOffer')) return;
     const box = buildBlock(doc);
-    const anchor = doc.getElementById('downloadQuote');
+    // Seçim WhatsApp mesajına girdiği için kutu gönder düğmesinden önce durur (quote-more.js yerini korur).
+    const anchor = doc.getElementById('summaryDiscussion') || doc.getElementById('downloadQuote');
     if (anchor) anchor.before(box); else summary.append(box);
     const sync = () => { const show = !summary.hidden && applies(root.selectedProductId); if (box.hidden === show) box.hidden = !show; };
     new root.MutationObserver(sync).observe(summary, { attributes: true, attributeFilter: ['hidden'] });
@@ -2815,9 +2850,6 @@ if(typeof document!=='undefined')root.fetch('/api/lead-capabilities',{credential
   function meaningfulArtwork(value) {
     return !!(value.logo || value.photoLayout) && !value.designProcessing && !value.designBlocked && !value.productAssetPending && !value.productAssetFailure && !value.screenSelectionRequired;
   }
-  function draftPromptEligible(value, context) {
-    return !context.seen && !context.consented && !context.hasRestore && context.mode !== 'unprinted' && context.designVisible && meaningfulArtwork(value);
-  }
   function mount(doc) {
     if (doc.getElementById('personaMinimum')) return;
     const get = id => doc.getElementById(id), main = doc.querySelector('main'), picker = doc.querySelector('.productPicker');
@@ -2856,16 +2888,10 @@ if(typeof document!=='undefined')root.fetch('/api/lead-capabilities',{credential
     noLogo.addEventListener('toggle',()=>{syncExpanded();if(noLogo.open&&!(typeof isDeclaredQuote==='function'&&isDeclaredQuote()))startDeclaredQuote();syncDeclaration();});
 
     const hint = get('welcomeUploadHint'); (hint || action).after(noLogo);
-    const prompt = make('aside', 'personaDraftPrompt'); prompt.hidden = true; prompt.setAttribute('aria-label', 'İsteğe bağlı taslak saklama');
-    const promptText = make('p', '', 'Daha sonra devam etmek ister misiniz? Taslak saklamayı siz açarsınız; ortak cihazda açmayın.');
-    const options = make('button', 'personaDraftOptions', 'Saklama seçeneğini göster'); options.type = 'button'; options.className = 'textButton';
-    const dismiss = make('button', 'personaDraftDismiss', 'Şimdi değil'); dismiss.type = 'button'; dismiss.className = 'textButton';
-    options.onclick = () => { hide(prompt, true); const panel = get('welcomeDraftOptions'); if (panel) panel.open = true; get('draftConsent')?.focus(); };
-    dismiss.onclick = () => hide(prompt, true);
-    prompt.append(promptText, options, dismiss); get('simpleDetails')?.before(prompt);
+    // Madde 8 (18.12.2026): tasarım ekranındaki ayrı taslak sorusu kaldırıldı; taslak saklama yalnız alttaki "Taslak saklama ve devam etme" bölümünde.
     const sharing = doc.querySelector('#summaryDiscussion .hint');
-    if (sharing) put(sharing, root.HijyenLabExperience?.canShareFiles?.() ? 'Paylaş menüsü açılır: WhatsApp’ı ve HijyenLab’ı (0 542 569 98 69) seçin. Teklif görseli ve mesaj hazır gelir; Gönder’e siz basarsınız.' : 'Bilgisayarda: teklif görseli (JPG) iner ve mesaj açılır. WhatsApp’ta ataç (📎) ile indirilen JPG’yi ekleyip Gönder’e basın.');
-    let seen = false, previousOpening = null;
+    if (sharing) put(sharing, root.HijyenLabExperience?.canShareFiles?.() ? 'WhatsApp’ta HijyenLab sohbeti açılır; mesaj ve teklif kodu hazır gelir. Görseli de göndermek için “Teklif görselini paylaş”a basın.' : 'Bilgisayarda: teklif görseli (JPG) iner ve mesaj açılır. WhatsApp’ta ataç (📎) ile indirilen JPG’yi ekleyip Gönder’e basın.');
+    let previousOpening = null;
     function sync() {
       const value = typeof state === 'undefined' ? {} : state;
       const mode = root.HijyenLabPrintMode?.get() || 'printed';
@@ -2888,9 +2914,6 @@ if(typeof document!=='undefined')root.fetch('/api/lead-capabilities',{credential
       hide(noLogo, !opening||!!value.text?.trim()||(typeof rearHasContent==='function'&&rearHasContent())||!!root.MultiLogo?.has('front')||!!root.MultiLogo?.has('rear'));
       syncExpanded();
       syncDeclaration();
-      const consented = !!get('draftConsent')?.checked, hasRestore = !!get('restoreDraft') && !get('restoreDraft').hidden;
-      if (draftPromptEligible(value, { seen, consented, hasRestore, mode, designVisible: visible })) { seen = true; hide(prompt, false); }
-      if (consented || hasRestore || !visible || mode === 'unprinted' || !meaningfulArtwork(value)) hide(prompt, true);
     }
     // Existing renderers change captions/visibility after async upload/product work. Equality guards avoid observer loops.
     new root.MutationObserver(sync).observe(main, { subtree: true, childList: true, attributes: true, attributeFilter: ['hidden'] });
@@ -2898,7 +2921,7 @@ if(typeof document!=='undefined')root.fetch('/api/lead-capabilities',{credential
     root.addEventListener?.('hijyenlab:print-mode-change', sync);
     sync();
   }
-  const api = { minimumCopy, productFacts, meaningfulArtwork, draftPromptEligible, mount };
+  const api = { minimumCopy, productFacts, meaningfulArtwork, mount };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else { root.HijyenLabPersonaUX = api; if (root.document.readyState === 'loading') root.document.addEventListener('DOMContentLoaded', () => mount(root.document), { once: true }); else mount(root.document); }
 })(typeof window !== 'undefined' ? window : globalThis);
@@ -5298,7 +5321,9 @@ function syncAdaptation(active,p){const adaptation=active&&root.InkAdaptation?p.
 root.FlexoDesignUI=Object.freeze({prepare,sync,bindReferenceDiagnostic,lastReason:()=>localDiagnostic?.reason||null});
 })(typeof globalThis!=='undefined'?globalThis:this);
 ;
-/* Local presentation only. Never writes artwork, pricing, source records or customer fields. */
+/* Local presentation only. Never writes artwork, pricing, source records or customer fields.
+ * 17.12.2026 (madde 7): ekran artık logonun renklerine göre boyanmaz; logo rengi yalnız ambalaj önizlemesinde görünür.
+ * Bu dosya yalnız sabit HijyenLab vurgusunu, adım işaretlerini ve durum yazısını yönetir. */
 (function(root){'use strict';
 // Varsayılan tema (logo rengi yokken): Pantone 2027 Aqua Splash zemin/çerçeve, aynı tonun okunur koyusu yazı.
 const FALLBACK='#28686b',FALLBACK_DECORATION='#85ced1';
@@ -5316,64 +5341,24 @@ function palette(colors){
  const onDecoration=contrast('#142d49',decoration)>=4.5?'#142d49':contrast('#ffffff',decoration)>=4.5?'#ffffff':'#000000';
  return {accent,tint,decoration,onDecoration,personalized:!!source};
 }
-function sample(data){
- const buckets=new Map();
- for(let i=0;i<data.length;i+=4){if(data[i+3]<220)continue;const c=[data[i],data[i+1],data[i+2]];if(Math.min(...c)>225||Math.max(...c)-Math.min(...c)<22)continue;
- const key=c.map(v=>Math.min(255,Math.round(v/24)*24));const hex='#'+key.map(v=>v.toString(16).padStart(2,'0')).join('');buckets.set(hex,(buckets.get(hex)||0)+1);}
- return [...buckets].sort((a,b)=>b[1]-a[1]).map(([c])=>c);
-}
-// Rank only existing verified proposal inks, never invent an ink from antialiasing.
-function rankProposal(colors,data){
- const inks=(colors||[]).filter(c=>rgb(c)).map(c=>({hex:c.toLowerCase(),rgb:rgb(c),weight:0}));
- if(!data)return inks.map(c=>c.hex);
- for(let i=0;i<data.length;i+=4){if(data[i+3]<220||Math.min(data[i],data[i+1],data[i+2])>225)continue;
-  let nearest=null,distance=Infinity;
-  for(const ink of inks){const d=ink.rgb.reduce((sum,v,k)=>sum+(v-data[i+k])**2,0);if(d<distance){nearest=ink;distance=d;}}
-  if(nearest&&distance<=80**2)nearest.weight++;
- }
- return inks.sort((a,b)=>b.weight-a.weight).map(c=>c.hex);
-}
-function primaryPixels(doc){
- if(typeof logoImg==='undefined'||!logoImg)return null;
- const canvas=doc.createElement('canvas');canvas.width=48;canvas.height=48;
- const ctx=canvas.getContext('2d',{willReadFrequently:true});ctx.drawImage(logoImg,0,0,48,48);
- return ctx.getImageData(0,0,48,48).data;
-}
-function eligible(value,session){return !!value?.logo&&!value.removed&&!value.photoLayout&&!value.designProcessing&&!value.designBlocked&&!value.extractionApproximate&&!value.screenSelectionRequired&&!value.productAssetPending&&!value.productAssetFailure&&session?.status==='ready'&&/^[a-f0-9]{64}$/i.test(session.source?.sha256||'')&&!!session.result&&session.result.source?.sha256===session.source?.sha256;}
 function completion({approved,fragrance,quote,blank,declared}){return {design:!!approved&&!blank&&!declared,fragrance:!!approved&&!!fragrance&&!blank&&!declared,quote:!!quote};}
 function mount(doc){
  const main=doc.querySelector('main');if(!main||doc.getElementById('customerJourneyNote'))return;
  const note=doc.createElement('p');note.id='customerJourneyNote';note.hidden=true;note.setAttribute('role','status');note.setAttribute('aria-live','polite');note.setAttribute('aria-atomic','true');
  const progress=doc.getElementById('journeyProgress');if(!progress)return;progress.after(note);
- let lastKey='',lastTheme='',scheduled=false;
+ let lastTheme='',scheduled=false;
  function apply(colors){const theme=palette(colors),key=[theme.accent,theme.tint,theme.decoration,theme.onDecoration,theme.personalized].join('|');if(key===lastTheme)return;lastTheme=key;main.style.setProperty('--customer-accent',theme.accent);main.style.setProperty('--customer-tint',theme.tint);main.style.setProperty('--customer-decoration',theme.decoration);main.style.setProperty('--customer-on-decoration',theme.onDecoration);if(theme.personalized)main.setAttribute('data-customer-theme','true');else main.removeAttribute('data-customer-theme');}
- function reset(){lastKey='';apply([]);for(const item of progress.querySelectorAll('li'))if(item.hasAttribute('data-complete'))item.removeAttribute('data-complete');if(note.textContent)note.textContent='';if(!note.hidden)note.hidden=true;}
+ function reset(){apply([]);for(const item of progress.querySelectorAll('li'))if(item.hasAttribute('data-complete'))item.removeAttribute('data-complete');if(note.textContent)note.textContent='';if(!note.hidden)note.hidden=true;}
  function sync(){
   scheduled=false;
-  const value=typeof state==='undefined'?{}:state,session=typeof processingSession==='undefined'?null:processingSession.getState();
+  const value=typeof state==='undefined'?{}:state;
   const blank=root.HijyenLabPrintMode?.get()==='unprinted',declared=value.quoteSource==='customer-declared';
   let approved=false;try{approved=!value.designProcessing&&!value.designBlocked&&typeof designFingerprint==='function'&&processingSession.isApproved(designFingerprint());}catch{/* Fail closed before source initialization. */}
-  const canTheme=!blank&&!declared&&eligible(value,session);
-  const key=canTheme?[session.operationId,session.designRevision,session.source.sha256,session.result.method,value.bgDetection?.kind,value.logo,approved].join('|'):'';
-  if(key!==lastKey){lastKey=key;apply([]);
-   if(canTheme){let colors=[];
-    const proposal=session.result.flatPrintProposal;
-    if(proposal){if(approved&&typeof approvedFlatPhotoPalette==='function'){
-     colors=approvedFlatPhotoPalette(null,0,0)?.colors||[];
-     if(colors.length)try{colors=rankProposal(colors,primaryPixels(doc));}catch{/* Verified palette remains the fallback if sampling is unavailable. */}
-    }}
-    else if(session.result.method==='native-logo'&&['white','transparent','color'].includes(value.bgDetection?.kind)&&!value.sourcePhoto&&typeof logoImg!=='undefined'&&logoImg){
-     // Only the primary front logo, never a package canvas, photograph, rear sponsor or extra logo.
-     try{const canvas=doc.createElement('canvas');canvas.width=48;canvas.height=48;const ctx=canvas.getContext('2d',{willReadFrequently:true});ctx.drawImage(logoImg,0,0,48,48);colors=sample(ctx.getImageData(0,0,48,48).data);}catch{/* Unavailable pixels retain accessible HijyenLab accent. */}
-    }
-    apply(colors);
-   }
-  }
   let quote=false;try{quote=!doc.getElementById('summary')?.hidden&&!!root.getHijyenLabSummaryHelpContext?.();}catch{/* Stale quote is not completion. */}
   const done=completion({approved,fragrance:typeof fragranceReady==='function'&&fragranceReady(),quote,blank,declared});
   for(const item of progress.querySelectorAll('li')){const yes=done[item.dataset.step];if(yes&&!item.hasAttribute('data-complete'))item.setAttribute('data-complete','true');else if(!yes&&item.hasAttribute('data-complete'))item.removeAttribute('data-complete');}
   // customerName accepts people as well as organizations: never guess a brand from it or OCR.
-  const message=quote?'Teklif önizlemeniz hazır.':done.fragrance?'Tasarım ve koku seçiminiz hazır.':done.design?'Tasarım önizlemenizi onayladınız.':main.hasAttribute('data-customer-theme')?'Ekran vurguları logonuzun renklerine uyarlandı.':'';
+  const message=quote?'Teklif önizlemeniz hazır.':done.fragrance?'Tasarım ve koku seçiminiz hazır.':done.design?'Tasarım önizlemenizi onayladınız.':'';
   if(note.textContent!==message)note.textContent=message;if(note.hidden!==!message)note.hidden=!message;
  }
  function queue(){if(!scheduled){scheduled=true;root.queueMicrotask(sync);}}
@@ -5382,7 +5367,7 @@ function mount(doc){
  root.addEventListener('hijyenlab:print-mode-change',queue);
  root.HijyenLabCustomerTheme={reset,sync};apply([]);sync();
 }
-const api={palette,sample,rankProposal,contrast,eligible,completion,mount};
+const api={palette,contrast,completion,mount};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;
 else{root.HijyenLabCustomerThemeModel=api;if(root.document.readyState==='loading')root.document.addEventListener('DOMContentLoaded',()=>mount(root.document),{once:true});else mount(root.document);}
 })(typeof window!=='undefined'?window:globalThis);
@@ -5599,7 +5584,6 @@ else{root.HijyenLabCustomerThemeModel=api;if(root.document.readyState==='loading
     ['summary-download', '#summary > article'],
     ['summary-discussion', '#summaryDiscussion'],
     ['draft', '#welcomeDraftOptions, #draftPanel'],
-    ['draft-prompt', '#personaDraftPrompt'],
     ['analytics-choice', '#analyticsChoice'],
     ['upload-recovery', '#uploadRecovery'],
     ['help', '#contactHelp'],
@@ -6389,13 +6373,14 @@ root.HijyenLabOpeningExamples={eligible,productId,mount,coversPreview:()=>previe
       cartonsWarn,
       el('p', { id: 'fqMinimum', className: 'foreignNote' }),
       el('p', { id: 'fqFragrance', className: 'foreignNote' }),
-      heaterHost,
       field('fqCountry', t('Ülke'), country),
       field('fqCompany', t('Firma adı'), company),
       field('fqName', t('Adınız'), name),
       field('fqEmail', t('E-posta'), email),
       field('fqPhone', t('Telefon / WhatsApp (isteğe bağlı)'), phone),
       el('p', { className: 'hint', textContent: t('Fiyat teklifinizi kısa sürede iletiyoruz. Bu form sipariş değildir; ödeme alınmaz.') }),
+      // Isıtıcı isteğe bağlı ek üründür; iletişim bilgilerinden sonra, onaydan önce sorulur.
+      heaterHost,
       consentLabel, privacy, statusLine, send, whatsapp);
     pricing.querySelector('h1')?.after(panel);
     const controls = { cartons, country, company, name, email, phone, consent, send, whatsapp, statusLine };
@@ -7053,7 +7038,7 @@ root.HijyenLabOpeningExamples={eligible,productId,mount,coversPreview:()=>previe
   const back = el('button', { type: 'button', class: 'back heaterBack', id: 'heaterProductBack' }, '← Islak havlu ve mendil ürünleri');
   const product = el('article', { class: 'heaterProductCard' },
     // %10 indirim etiketi fotoğrafın köşesinde ve fiyatın yanında (11 Aralık 2026 kullanıcı isteği).
-    el('div', { class: 'heaterPhoto' }, el('img', { src: 'assets/isitici-rtd23a.jpg', alt: 'Islak havlu ısıtıcısı BM41 (RTD-23A), içinde ambalajlı ıslak havlular', width: 900, height: 602 }), el('span', { class: 'heaterBadge' }, '%10 İNDİRİM')),
+    el('div', { class: 'heaterPhoto' }, el('img', { loading: 'lazy', src: 'assets/isitici-rtd23a.jpg', alt: 'Islak havlu ısıtıcısı BM41 (RTD-23A), içinde ambalajlı ıslak havlular', width: 900, height: 602 }), el('span', { class: 'heaterBadge' }, '%10 İNDİRİM')),
     el('h1', { id: 'heaterProductTitle' }, NAME),
     foreign ? null : el('p', { class: 'heaterUnit' }, '360 $ + KDV / adet'),
     el('div', { class: 'heaterDeal' }, el('span', { class: 'heaterDealTag' }, '%10 İNDİRİM'), foreign ? el('strong', {}, 'Havluyla birlikte alırsanız ısıtıcıda %10 indirim') : el('span', { class: 'heaterDealText' }, el('small', {}, 'Havluyla birlikte'), el('strong', {}, '324 $ + KDV / adet'))),
@@ -7271,7 +7256,8 @@ root.HijyenLabOpeningExamples={eligible,productId,mount,coversPreview:()=>previe
     if (content === 'teklif') {
       const src = doc.getElementById('quoteImage') && doc.getElementById('quoteImage').getAttribute('src');
       if (!src) throw Error(t('Önce teklif görselini oluşturun.'));
-      return { dataURL: src, name: 'HijyenLab-on-teklif.jpg' };
+      let name = 'HijyenLab-On-Teklif.jpg'; try { name = root.HijyenLabReorder?.fileName?.() || name; } catch { /* kodsuz ad kalır */ }
+      return { dataURL: src, name };
     }
     const j = await designJpeg();
     return { dataURL: j.dataURL, name: 'HijyenLab-tasarim-onizleme.jpg' };
@@ -7320,11 +7306,12 @@ root.HijyenLabOpeningExamples={eligible,productId,mount,coversPreview:()=>previe
   }
   function install() {
     if (doc.getElementById('designShare')) return;
-    const box = doc.createElement('section'); box.id = 'designShare'; box.className = 'designShare'; box.setAttribute('aria-labelledby', 'designShareTitle');
-    const h = doc.createElement('h2'); h.id = 'designShareTitle'; h.textContent = 'Tasarımı indirin veya ekibinizle paylaşın';
+    // Tasarım ekranında tek dolu ana düğme kalsın: indir ve paylaş kapalı "Paylaş / indir" menüsünde durur.
+    const box = doc.createElement('details'); box.id = 'designShare'; box.className = 'designShare';
+    const h = doc.createElement('summary'); h.id = 'designShareTitle'; h.textContent = 'Paylaş / indir';
     const row = doc.createElement('div'); row.className = 'shareRow';
     const menu = shareMenu('tasarim');
-    row.append(button('PNG indir', 'outline', downloadPng), button('PDF indir', 'outline', downloadPdf), button('Ekibime gönder', 'primary', () => shareSystem('tasarim', menu)));
+    row.append(button('PNG indir', 'outline', downloadPng), button('PDF indir', 'outline', downloadPdf), button('Ekibime gönder', 'outline', () => shareSystem('tasarim', menu)));
     const hint = doc.createElement('p'); hint.className = 'hint'; hint.textContent = 'Dosyalar yalnız bu cihazda hazırlanır; hiçbir yere yüklenmez.';
     box.append(h, row, menu, hint);
     const details = doc.getElementById('simpleDetails'), actions = doc.querySelector('#design .actions');
@@ -7340,6 +7327,92 @@ root.HijyenLabOpeningExamples={eligible,productId,mount,coversPreview:()=>previe
     }
   }
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', install, { once: true }); else install();
+})(typeof window !== 'undefined' ? window : globalThis);
+;
+/* Madde 10 (18.12.2026): açılışta logosu olmayan müşteriye tek giriş.
+ * "Logom yok" düğmesi üç mevcut yolu açar: yazıyla tasarla, logo fikirleri, görsel olmadan fiyat.
+ * Mevcut düğmeler taşınmaz ve davranışları değişmez; kapalıyken yalnız görünmezler (no-logo-menu.css). */
+(function (root) {
+  'use strict';
+  const OPEN_CLASS = 'noLogoOpen';
+  function ensure(doc) {
+    const main = doc.querySelector('main'), primary = doc.querySelector('.simplePrimary');
+    if (!main || !primary) return null;
+    let toggle = doc.getElementById('noLogoToggle');
+    if (!toggle) {
+      toggle = doc.createElement('button'); toggle.type = 'button'; toggle.id = 'noLogoToggle'; toggle.className = 'outline';
+      toggle.textContent = 'Logom yok'; toggle.setAttribute('aria-expanded', 'false');
+      toggle.addEventListener('click', () => set(doc, !main.classList.contains(OPEN_CLASS)));
+    }
+    const upload = primary.querySelector(':scope > label');
+    const anchor = upload || primary.firstElementChild;
+    if (anchor && anchor.nextElementSibling !== toggle) anchor.after(toggle);
+    else if (!anchor && toggle.parentNode !== primary) primary.prepend(toggle);
+    // Görsel olmadan fiyat paneli başka yerden açıldıysa (ör. fotoğraf hata mesajı) menü de açık sayılır.
+    if (doc.getElementById('personaNoLogo')?.open && !main.classList.contains(OPEN_CLASS)) set(doc, true);
+    return toggle;
+  }
+  function set(doc, open) {
+    const main = doc.querySelector('main'), toggle = doc.getElementById('noLogoToggle');
+    if (!main || !toggle) return;
+    main.classList.toggle(OPEN_CLASS, open);
+    toggle.setAttribute('aria-expanded', String(open));
+    if (open) doc.getElementById('textDesignStart')?.focus?.();
+  }
+  function install() {
+    const doc = root.document; let busy = false;
+    const run = () => { if (busy) return; busy = true; try { ensure(doc); } finally { busy = false; } };
+    run();
+    const main = doc.querySelector('main');
+    if (main) new root.MutationObserver(run).observe(main, { childList: true, subtree: true, attributes: true, attributeFilter: ['open'] });
+  }
+  const api = { OPEN_CLASS, ensure, set };
+  if (typeof module !== 'undefined' && module.exports) { module.exports = api; return; }
+  root.HijyenLabNoLogoMenu = api;
+  if (root.document.readyState === 'loading') root.document.addEventListener('DOMContentLoaded', install, { once: true }); else install();
+})(typeof window !== 'undefined' ? window : globalThis);
+;
+/* Teklif ekranı sadeleştirme: tek ana eylem WhatsApp'tan gönder kalır.
+ * JPG indir, JPG önizlemesi, ekibe gönder ve tekrar sipariş bağlantısı tek "Paylaş / indir" menüsünde toplanır.
+ * Öğeler başka modüllerce sonradan eklenebildiği için #summary değiştikçe yerleri yeniden denetlenir.
+ * Hiçbir öğe silinmez, davranışları değişmez; yalnız yerleri değişir. */
+(function (root) {
+  'use strict';
+  const ORDER = ['downloadQuote', 'journeyQuoteJpeg', 'quoteShare', 'reorderPanel'];
+  function ensure(doc) {
+    const summary = doc.getElementById('summary');
+    if (!summary) return null;
+    let menu = doc.getElementById('quoteMore');
+    if (!menu) {
+      menu = doc.createElement('details'); menu.id = 'quoteMore'; menu.className = 'quoteMore';
+      const head = doc.createElement('summary'); head.textContent = 'Paylaş / indir';
+      const body = doc.createElement('div'); body.className = 'quoteMoreBody';
+      menu.append(head, body);
+    }
+    const anchor = doc.getElementById('summaryDiscussion');
+    if (anchor && anchor.parentNode && anchor.nextSibling !== menu) anchor.after(menu);
+    else if (!anchor && !menu.parentNode) { const card = summary.querySelector('article') || summary; card.append(menu); }
+    // Isıtıcı seçimi WhatsApp mesajına girer; bu yüzden kutu gönder düğmesinin hemen önünde durur.
+    const heater = doc.getElementById('heaterOffer');
+    if (heater && anchor && anchor.parentNode && summary.contains(heater) && anchor.previousElementSibling !== heater) anchor.before(heater);
+    const body = menu.querySelector('.quoteMoreBody');
+    // Yalnız sıra ya da yer bozulduysa taşınır; böylece gözlemci döngüye girmez.
+    const want = ORDER.map(id => doc.getElementById(id)).filter(Boolean);
+    if (want.some((n, i) => body.children[i] !== n)) body.append(...want);
+    return menu;
+  }
+  function install() {
+    const doc = root.document, summary = doc.getElementById('summary');
+    if (!summary) return;
+    let busy = false;
+    const run = () => { if (busy) return; busy = true; try { ensure(doc); } finally { busy = false; } };
+    run();
+    new root.MutationObserver(run).observe(summary, { childList: true, subtree: true });
+  }
+  const api = { ORDER, ensure };
+  if (typeof module !== 'undefined' && module.exports) { module.exports = api; return; }
+  root.HijyenLabQuoteMore = api;
+  if (root.document.readyState === 'loading') root.document.addEventListener('DOMContentLoaded', install, { once: true }); else install();
 })(typeof window !== 'undefined' ? window : globalThis);
 ;
 /* İlk açılışta yerleşim kaymasını önler (denetim Y4).

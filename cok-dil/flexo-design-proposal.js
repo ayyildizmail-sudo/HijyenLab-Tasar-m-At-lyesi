@@ -245,7 +245,9 @@ function proposePixels(data,width,height){
  }
  // Gradient/shadow-only modes can collapse below three. Do not add an ink to
  // fill the budget, and do not merge genuinely distinct source colors <=3.
- for(let i=0;i<clusters.length;i++)for(let j=clusters.length-1;j>i;j--){const a=clusters[i],b=clusters[j];const edgeOnly=c=>c.ids.every(id=>!groups[id].cores&&(whiteEdges.get(id)||0)>=groups[id].count*.25);const sameFamily=neutral(a.color)&&neutral(b.color)||(!neutral(a.color)&&!neutral(b.color)&&gap(hue(a.color),hue(b.color))<=38);if(!conflicting(a,b)&&((distance(a.color,b.color)<36&&!(preserveFlatColors&&a.ids.some(id=>groups[id].cores>0)&&b.ids.some(id=>groups[id].cores>0)))||(sameFamily&&(edgeOnly(a)||edgeOnly(b))))){clusters[i]={ids:a.ids.concat(b.ids),weight:a.weight+b.weight,color:a.weight>=b.weight?a.color:b.color};clusters.splice(j,1);}}
+ // Ayrı düz renk sayılmak için grubun kendine ait yeterli çekirdeği olmalı (tek tük kenar pikseli yetmez).
+ const flatInk=id=>groups[id].cores>=Math.max(12,corePixels*.005);
+ for(let i=0;i<clusters.length;i++)for(let j=clusters.length-1;j>i;j--){const a=clusters[i],b=clusters[j];const edgeOnly=c=>c.ids.every(id=>!groups[id].cores&&(whiteEdges.get(id)||0)>=groups[id].count*.25);const sameFamily=neutral(a.color)&&neutral(b.color)||(!neutral(a.color)&&!neutral(b.color)&&gap(hue(a.color),hue(b.color))<=38);if(!conflicting(a,b)&&((distance(a.color,b.color)<36&&!(preserveFlatColors&&a.ids.some(flatInk)&&b.ids.some(flatInk)))||(sameFamily&&(edgeOnly(a)||edgeOnly(b))))){clusters[i]={ids:a.ids.concat(b.ids),weight:a.weight+b.weight,color:a.weight>=b.weight?a.color:b.color};clusters.splice(j,1);}}
  const mapping=new Map();for(const cluster of clusters)for(const id of cluster.ids)mapping.set(id,cluster.color);
  for(const key of conflicts){const [a,b]=key.split(':').map(Number);if(distance(mapping.get(a),mapping.get(b))<45)return decline('rendered-contrast-needs-review');}
  // Every classified foreground pixel gets a nonwhite ink. No component/letter

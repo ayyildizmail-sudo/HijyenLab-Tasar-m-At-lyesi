@@ -1,0 +1,8 @@
+/* Madde 10: açılışta tek "Logom yok" girişi. Kapalıyken alt seçenekler görünmez; açıkken üçü alt alta. */
+#noLogoToggle { display: none; }
+main.atelierLayout.welcomeEmpty .simplePrimary > #noLogoToggle { display: flex; align-items: center; justify-content: center; gap: 8px; grid-column: 1 / -1; min-height: 48px; }
+main.atelierLayout.welcomeEmpty .simplePrimary > #noLogoToggle::after { content: "▾"; font-size: .9em; }
+main.atelierLayout.welcomeEmpty.noLogoOpen .simplePrimary > #noLogoToggle::after { content: "▴"; }
+main.atelierLayout.welcomeEmpty:not(.noLogoOpen) :is(#textDesignStart, #logoDesignStart, #welcomeUploadHint) { display: none !important; }
+main.atelierLayout.welcomeEmpty:not(.noLogoOpen) #personaNoLogo:not([open]) { display: none !important; }
+main.atelierLayout.welcomeEmpty.noLogoOpen .simplePrimary > :is(#textDesignStart, #logoDesignStart) { grid-column: 1 / -1; }

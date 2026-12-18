@@ -67,6 +67,7 @@
     return QUOTE_HEIGHT;
   }
 
+  // Tek satır: onay kutusu + "Ayrıntılar". Fotoğraf, fiyat ve özellikler yalnız Ayrıntılar açılınca görünür.
   function buildBlock(doc) {
     const box = doc.createElement('section'); box.id = 'heaterOffer'; box.hidden = true;
     const img = doc.createElement('img'); img.src = OFFER.image; img.alt = 'Islak havlu ısıtıcısı BM41 (RTD-23A), içinde ambalajlı ıslak havlular'; img.loading = 'lazy'; img.width = 900; img.height = 602;
@@ -80,27 +81,40 @@
     const ul = doc.createElement('ul'); for (const line of OFFER.specs) { const li = doc.createElement('li'); li.textContent = line; ul.append(li); }
     const deliv = doc.createElement('li'); deliv.textContent = OFFER.delivery; ul.append(deliv);
     const note = doc.createElement('small'); note.textContent = OFFER.note;
-    const ask = doc.createElement('div'); ask.className = 'heaterAsk';
-    const add = doc.createElement('button'); add.type = 'button'; add.id = 'heaterAdd'; add.className = 'outline'; add.textContent = 'Isıtıcıyı da teklife ekle';
+    const row = doc.createElement('div'); row.className = 'heaterRow';
+    const add = doc.createElement('input'); add.type = 'checkbox'; add.id = 'heaterAdd';
+    const addLabel = doc.createElement('label'); addLabel.htmlFor = 'heaterAdd'; addLabel.className = 'heaterCheck';
+    const addText = doc.createElement('span'); addText.textContent = 'Islak havlu ısıtıcısı da istiyorum';
+    const addTag = doc.createElement('span'); addTag.className = 'heaterTag'; addTag.textContent = '%10 indirimli';
+    const addWords = doc.createElement('span'); addWords.className = 'heaterWords'; addWords.append(addText, addTag);
+    addLabel.append(add, addWords);
+    const more = doc.createElement('details'); more.className = 'heaterMore';
+    const moreHead = doc.createElement('summary'); moreHead.textContent = 'Ayrıntılar';
+    const moreBody = doc.createElement('div'); moreBody.className = 'heaterMoreBody';
+    more.append(moreHead, moreBody);
+    row.append(addLabel, more);
     const picked = doc.createElement('div'); picked.className = 'heaterPicked'; picked.hidden = true;
     const label = doc.createElement('label'); label.textContent = 'Adet';
     const qty = doc.createElement('input'); qty.id = 'heaterQty'; qty.type = 'number'; qty.min = '1'; qty.max = String(MAX_QUANTITY); qty.step = '1'; qty.value = '1'; qty.inputMode = 'numeric'; label.append(qty);
-    const remove = doc.createElement('button'); remove.type = 'button'; remove.id = 'heaterRemove'; remove.className = 'outline'; remove.textContent = 'Kaldır';
     const said = doc.createElement('p'); said.id = 'heaterStatus'; said.setAttribute('role', 'status');
-    picked.append(label, remove); ask.append(add, picked, said);
+    picked.append(label);
     // Yabancı dilde fiyat satırı ve TL notu sayfaya hiç eklenmez (gizli metin olarak da kalmaz).
     const foreign = root.HLI18n?.abroad === true;
     if (foreign) note.textContent = 'Görseldeki paketler temsilidir.';
-    body.append(h, ...(foreign ? [] : [price]), foreignNote, ex, ul, note, ask); box.append(photo, body);
+    body.append(h, ...(foreign ? [] : [price]), foreignNote, ex, ul, note); moreBody.append(photo, body);
+    box.append(row, picked, said);
     const refresh = changed => {
-      add.hidden = requested > 0; picked.hidden = requested === 0;
+      add.checked = requested > 0; picked.hidden = requested === 0;
       // Yurt dışında toplam ve teklif görseli yok: talep, teklif isteğine eklenir; fiyat teklifte bildirilir.
       const saidKey = foreign ? '{n} adet ısıtıcı talebiniz teklif isteğinize eklendi. Fiyatı teklifte bildirilir.' : '{n} adet ısıtıcı talebiniz WhatsApp mesajınıza ve teklif görseline eklendi. Toplam tutara dahil değildir.';
       said.textContent = requested ? (root.HLI18n ? root.HLI18n.t(saidKey, { n: root.HLI18n.number(requested) }) : saidKey.replace('{n}', requested)) : '';
       if (changed && typeof root.renderQuoteSafely === 'function' && !doc.getElementById('summary')?.hidden) root.renderQuoteSafely();
     };
-    add.addEventListener('click', () => { qty.value = '1'; refresh(setRequested(1)); qty.focus(); try { root.HijyenLabAtolyeEvents?.send('hl_atolye_isitici'); } catch { /* ölçüm isteğe bağlı */ } });
-    remove.addEventListener('click', () => refresh(setRequested(0)));
+    add.addEventListener('change', () => {
+      if (!add.checked) { refresh(setRequested(0)); return; }
+      qty.value = '1'; refresh(setRequested(1));
+      try { root.HijyenLabAtolyeEvents?.send('hl_atolye_isitici'); } catch { /* ölçüm isteğe bağlı */ }
+    });
     qty.addEventListener('change', () => { const n = Math.round(Number(qty.value)); const v = Number.isFinite(n) && n >= 1 ? Math.min(MAX_QUANTITY, n) : 1; qty.value = String(v); refresh(setRequested(v)); });
     box.refreshHeater = () => refresh(false);
     return box;
@@ -110,7 +124,8 @@
     const summary = doc.getElementById('summary');
     if (!summary || doc.getElementById('heaterOffer')) return;
     const box = buildBlock(doc);
-    const anchor = doc.getElementById('downloadQuote');
+    // Seçim WhatsApp mesajına girdiği için kutu gönder düğmesinden önce durur (quote-more.js yerini korur).
+    const anchor = doc.getElementById('summaryDiscussion') || doc.getElementById('downloadQuote');
     if (anchor) anchor.before(box); else summary.append(box);
     const sync = () => { const show = !summary.hidden && applies(root.selectedProductId); if (box.hidden === show) box.hidden = !show; };
     new root.MutationObserver(sync).observe(summary, { attributes: true, attributeFilter: ['hidden'] });

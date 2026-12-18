@@ -94,7 +94,8 @@
     if (content === 'teklif') {
       const src = doc.getElementById('quoteImage') && doc.getElementById('quoteImage').getAttribute('src');
       if (!src) throw Error(t('Önce teklif görselini oluşturun.'));
-      return { dataURL: src, name: 'HijyenLab-on-teklif.jpg' };
+      let name = 'HijyenLab-On-Teklif.jpg'; try { name = root.HijyenLabReorder?.fileName?.() || name; } catch { /* kodsuz ad kalır */ }
+      return { dataURL: src, name };
     }
     const j = await designJpeg();
     return { dataURL: j.dataURL, name: 'HijyenLab-tasarim-onizleme.jpg' };
@@ -143,11 +144,12 @@
   }
   function install() {
     if (doc.getElementById('designShare')) return;
-    const box = doc.createElement('section'); box.id = 'designShare'; box.className = 'designShare'; box.setAttribute('aria-labelledby', 'designShareTitle');
-    const h = doc.createElement('h2'); h.id = 'designShareTitle'; h.textContent = 'Tasarımı indirin veya ekibinizle paylaşın';
+    // Tasarım ekranında tek dolu ana düğme kalsın: indir ve paylaş kapalı "Paylaş / indir" menüsünde durur.
+    const box = doc.createElement('details'); box.id = 'designShare'; box.className = 'designShare';
+    const h = doc.createElement('summary'); h.id = 'designShareTitle'; h.textContent = 'Paylaş / indir';
     const row = doc.createElement('div'); row.className = 'shareRow';
     const menu = shareMenu('tasarim');
-    row.append(button('PNG indir', 'outline', downloadPng), button('PDF indir', 'outline', downloadPdf), button('Ekibime gönder', 'primary', () => shareSystem('tasarim', menu)));
+    row.append(button('PNG indir', 'outline', downloadPng), button('PDF indir', 'outline', downloadPdf), button('Ekibime gönder', 'outline', () => shareSystem('tasarim', menu)));
     const hint = doc.createElement('p'); hint.className = 'hint'; hint.textContent = 'Dosyalar yalnız bu cihazda hazırlanır; hiçbir yere yüklenmez.';
     box.append(h, row, menu, hint);
     const details = doc.getElementById('simpleDetails'), actions = doc.querySelector('#design .actions');

@@ -122,7 +122,8 @@
   function jpegFile(src) {
     const b64 = String(src).split(',')[1] || '', bin = root.atob(b64), bytes = new Uint8Array(bin.length);
     for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-    return new root.File([bytes], 'HijyenLab-On-Teklif.jpg', { type: 'image/jpeg' });
+    let name = 'HijyenLab-On-Teklif.jpg'; try { name = root.HijyenLabReorder?.fileName?.() || name; } catch { /* kodsuz ad kalır */ }
+    return new root.File([bytes], name, { type: 'image/jpeg' });
   }
   function shareQuote(doc) {
     if (!canShareFiles()) return null;

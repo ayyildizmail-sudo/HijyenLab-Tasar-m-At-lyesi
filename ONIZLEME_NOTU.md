@@ -10,6 +10,6 @@ Bu dal yalnızca **deneme** içindir; canlı site değildir.
 ## Çok dil önizlemesi (`cok-dil/`)
 
 - Adres: `.../cok-dil/?lang=en` (tr, en, de, fr, es, ru, ro, ar, el, bg, it).
-- Kaynak: `yayin/hazirlik` dalı, commit `710e981f`, klasör `frontend/` (KVKK sayfalarındaki güncel adres düzeltmesi korunarak kopyalandı).
+- Kaynak: `yayin/hazirlik` dalı, commit `61cd617c`, klasör `frontend/` (KVKK sayfalarındaki güncel adres düzeltmesi korunarak kopyalandı).
 - Yayın derlemesindeki gibi paketlendi (`scripts/bundle-frontend.mjs`): açılışta 8 JS dosyası (yabancı dilde + sözlük), CSS sayfaya gömülü. Özgün dosyalar da klasörde durur.
 - Statik sayfa: yabancı dildeki "Teklif isteğimi gönder" sunucu olmadığı için kaydedilmez; WhatsApp bağlantısı çalışır.

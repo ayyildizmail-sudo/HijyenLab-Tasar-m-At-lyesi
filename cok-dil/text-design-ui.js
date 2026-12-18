@@ -11,7 +11,7 @@ const contrastIssue=()=>active()?contrastError():'';
 const safety=value=>{const result=root.HijyenContentSafety?.assess({fields:{frontText:value}});return result?.state==='blocked'?root.HijyenContentSafety.message(result,'preview'):'';};
 const currentPlan=d=>TextDesign.layout(d,ProductGeometry.area(d.productId),measure);
 const make=(tag,id,text)=>{const n=document.createElement(tag);if(id)n.id=id;if(text)n.textContent=text;return n;};
-const start=make('button','textDesignStart','Sadece yazı yaz');start.type='button';start.className='outline';document.querySelector('.simplePrimary').append(start);
+const start=make('button','textDesignStart','Adımı yazıyla tasarla');start.type='button';start.className='outline';document.querySelector('.simplePrimary').append(start);
 const edit=make('button','textDesignEdit','Yazıyı veya görünümü değiştir');edit.type='button';edit.className='outline';edit.hidden=true;$('simpleTools').prepend(edit);
 const panel=make('section','textDesignPanel');panel.hidden=true;panel.setAttribute('aria-labelledby','textDesignTitle');
 const title=make('h2','textDesignTitle','Sadece yazı yaz'),group=make('div','textDesignInputGroup'),label=make('label','','Ürünün üzerine ne yazalım?');label.htmlFor='textDesignInput';

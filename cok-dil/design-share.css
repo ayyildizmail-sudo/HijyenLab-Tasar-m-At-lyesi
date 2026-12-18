@@ -1,6 +1,6 @@
 /* Tasarımı indir / ekibime gönder. Boş açılışta ve baskısız modda gizlidir. */
 .designShare{margin:14px 0 6px;padding:14px 16px;border:1px solid #dee5f9;border-radius:14px;background:#fff}
-.designShare h2{margin:0 0 10px;font-size:16px;font-weight:700;color:var(--navy,#0b2286)}
+details.designShare{padding:0 14px}details.designShare>summary{min-height:48px;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;font-weight:700;color:var(--blue,#1638c4)}details.designShare>summary::after{content:"▾";font-size:.9em}details.designShare[open]>summary::after{content:"▴"}details.designShare>summary:focus-visible{outline:3px solid #1638c4;outline-offset:3px}details.designShare[open]{padding-bottom:14px}
 .designShare .shareRow,.designShare .shareMenu{display:flex;flex-wrap:wrap;gap:8px}
 .designShare .shareMenu{margin-top:10px}
 .designShare button{min-height:44px;padding:8px 14px;font-weight:700}
@@ -8,4 +8,4 @@
 .designShare .shareMenu[hidden]{display:none}
 .quoteShare{border:0;padding:0;background:none;margin:10px 0 0}
 .welcomeEmpty #designShare,.unprintedMode #designShare{display:none}
-@media(max-width:650px){.designShare .shareRow>button{flex:1 1 calc(50% - 8px)}.designShare .shareRow>button.primary,.designShare .shareMenu>button{flex:1 1 100%}}
+@media(max-width:650px){.designShare .shareRow>button{flex:1 1 calc(50% - 8px)}.designShare .shareRow>button:last-child,.designShare .shareMenu>button{flex:1 1 100%}}

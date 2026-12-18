@@ -14,4 +14,6 @@
 #sampleError[hidden] { display: none; }
 #sampleOpener { display: block; margin: 6px auto 0; min-height: 44px; border: 0; background: none; color: #1638c4; font: inherit; font-size: 14px; text-decoration: underline; cursor: pointer; }
 .atelierLayout:not(.welcomeEmpty) #sampleOpener { display: none; }
+/* Madde 8: numune yalnız açılış ekranında sunulur; tasarım, arka yüz, koku, fiyat ve teklif ekranlarında tekrar etmez. */
+.atelierLayout:not(.welcomeEmpty) #sampleRequest { display: none; }
 @media print { #sampleRequest, #sampleOpener { display: none; } }
