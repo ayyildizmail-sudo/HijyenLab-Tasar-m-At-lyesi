@@ -544,7 +544,7 @@ function companyLogoFailure(){$('companyLogoError').hidden=false;}
 companyLogo.addEventListener('error',companyLogoFailure);
 companyLogo.addEventListener('load',()=>{$('companyLogoError').hidden=false; if(companyLogo.naturalWidth>0)$('companyLogoError').hidden=true;});
 if(companyLogo.complete&&!companyLogo.naturalWidth)companyLogoFailure();
-$('retryCompanyLogo').onclick=()=>{companyLogo.src='assets/hijyenlab-logo.png?retry='+Date.now();};
+$('retryCompanyLogo').onclick=()=>{companyLogo.src='assets/hijyenlab-logo-ekran.png?retry='+Date.now();};
 
 // Keep price edits on the price step; neither action sends customer information.
 (function installQuoteRecovery(){
