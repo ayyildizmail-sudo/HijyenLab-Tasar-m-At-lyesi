@@ -52,6 +52,9 @@ header.companyHeader{align-items:flex-start;gap:12px}header .companyIdentity{dis
 .rearFlipFace img{width:100%;height:100%;object-fit:contain}
 .rearFlipBack{transform:rotateY(180deg)}
 .rearActions{display:flex;justify-content:space-between;gap:12px;max-width:900px;margin:20px auto}.rearActions button{flex:1}
+/* Madde 11: koku ekranında ana düğme önce (telefonda üstte); geniş ekranda geri solda kalır; 48 px dokunma. */
+.fragranceActions{flex-direction:row-reverse}.fragranceActions button{min-height:48px}
+@media(max-width:760px){.fragranceActions{flex-direction:column}}
 @media(prefers-reduced-motion:reduce){.rearFlipCard{transition:none}}
 
 
