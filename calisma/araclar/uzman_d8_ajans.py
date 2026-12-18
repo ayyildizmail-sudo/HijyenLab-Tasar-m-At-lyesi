@@ -165,7 +165,7 @@ X = ':not(#hl-x1):not(#hl-x2)'  # özgüllük artırıcı (mevcut !important kur
 
 CSS_ORTAK = (
     # D) ısıtıcı kartında %10 indirim cümlesi masaüstünde de
-    'html body section.hl-urunler #hl-isitici .hl-govde>p.hl-d7-isk' + X + '{display:block;color:#0b6e86;font-weight:600}'
+    'html body section.hl-urunler #hl-isitici .hl-govde>p.hl-d7-isk' + X + '{display:block;color:#007c91;font-weight:600}'
     # B) şerit görünürken kaydırma payı; seçilen öğe şeridin altında kalmaz
     '@media(max-width:860px){html:has(body.hl-serit-acik:not(.hl-cerez-acik)){scroll-padding-bottom:96px}}'
     # C) masaüstü: ikinci düğme alt satıra inince içeride başlamaz (aralık birinci düğmenin sonunda)

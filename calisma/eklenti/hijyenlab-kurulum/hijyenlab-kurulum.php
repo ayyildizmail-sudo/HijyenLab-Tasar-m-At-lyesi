@@ -166,8 +166,8 @@ add_filter('wp_nav_menu_items', function ($items, $args) {
 }, 20, 2);
 add_action('wp_head', function () {
     if (!hlk_ayar('menu_fiyat')) return;
-    echo '<style id="hlk-menu-fiyat">.hlk-menu-fiyat>a{background:#0b6e86!important;border-radius:999px!important;padding:8px 18px!important;margin-inline-start:8px;text-decoration:none!important}'
-        . '.hlk-menu-fiyat>a,.hlk-menu-fiyat>a *{color:#fff!important;font-weight:700!important;white-space:nowrap}.hlk-menu-fiyat>a:hover{background:#08566a!important}'
+    echo '<style id="hlk-menu-fiyat">.hlk-menu-fiyat>a{background:#007c91!important;border-radius:999px!important;padding:8px 18px!important;margin-inline-start:8px;text-decoration:none!important}'
+        . '.hlk-menu-fiyat>a,.hlk-menu-fiyat>a *{color:#fff!important;font-weight:700!important;white-space:nowrap}.hlk-menu-fiyat>a:hover{background:#00687a!important}'
         . '.hlk-menu-fiyat>a:after,.hlk-menu-fiyat>a:before{display:none!important}'
         . '.mobile-main-nav .hlk-menu-fiyat>a,.dt-mobile-header .hlk-menu-fiyat>a{display:block;text-align:center;margin:8px 0 12px;border-radius:12px!important;padding:12px!important}</style>' . "\n";
 }, 20);

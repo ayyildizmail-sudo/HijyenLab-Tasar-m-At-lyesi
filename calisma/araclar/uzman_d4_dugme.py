@@ -2,7 +2,7 @@
 # son_duzeltmeler kancası; birden çok kez çalıştırmak güvenlidir (ikinci çalıştırma değişiklik yapmaz).
 #
 # 1) Düğme hiyerarşisi
-#    - Birincil: koyu turuncu #0b6e86 dolgulu "Logonuzla fiyat alın" (açılış, ürün kartları, telefon şeridi, baskısız,
+#    - Birincil: koyu turuncu #007c91 dolgulu "Logonuzla fiyat alın" (açılış, ürün kartları, telefon şeridi, baskısız,
 #      ürün sayfası "btn f"). Ürün kartlarındaki "Bu ürünle fiyat alın" metni şeritteki birincil metne iner;
 #      data-urun (atölyede ürün seçimi) aynen kalır. Baskısız düğmesi metnini korur (logosuz ürün; "logonuzla" yanlış olur).
 #    - İkincil: "Ücretsiz numune" çerçeveli (açılışta beyaz çerçeve; açık zeminde mevcut lacivert çerçeve).
@@ -22,7 +22,7 @@ import os, re, glob, base64, hashlib, json
 AKTIF = True
 DILLER = 'tr en de fr es ru ro ar el bg it'.split()
 SITE = '/wp-content/uploads/hijyenlab-site/'
-TURUNCU, KOYU = '#0b6e86', '#08566a'
+TURUNCU, KOYU = '#007c91', '#00687a'
 
 ILK_RE = re.compile(r'\n?<style id="hl-d4-ilk">.*?</style>', re.S)
 BLOK_RE = re.compile(r'<style id="hl-d4-dugme">.*?</style>\n?(?:<script id="hl-d4-dugme-js">.*?</script>\n?)?', re.S)

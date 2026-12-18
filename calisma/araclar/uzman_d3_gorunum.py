@@ -21,7 +21,7 @@ NUMUNE_RE = re.compile(r"<script>\s*\(function\(\)\{var b=document\.querySelecto
                        r"(?:(?!</script>).)*?#iletisim select(?:(?!</script>).)*</script>\n?", re.S)
 
 TURUNCU = '#e8692c'      # büyük, dekoratif alanlarda kalır
-TURUNCU_K = '#0b6e86'    # küçük yazı ve beyaz yazılı küçük zemin: beyazda 6,1:1, #ffe4cf zeminde 5,0:1
+TURUNCU_K = '#007c91'    # küçük yazı ve beyaz yazılı küçük zemin: beyazda 6,1:1, #ffe4cf zeminde 5,0:1
 
 # 1) Yeni H1 (oshibori: cümle ortasında küçük; Almancada büyük; Arapçada mevcut yazım "Oshibori")
 H1 = {
