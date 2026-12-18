@@ -1,8 +1,8 @@
 /* eslint-disable @typescript-eslint/no-require-imports -- Node CommonJS regression tests and VM harness. */
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict'),setup=require('./helpers/private-gallery-harness.cjs');
-test('five real BM12 samples autoplay, preserve crop ratios, and finish on blank',()=>{
- const h=setup();h.complete();assert.match(h.canvas.attrs['aria-label'],/^Tasarım örneği 1 ·/);assert.equal(h.timers.size,1);let a=h.draws.at(-1);assert(Math.abs(a[7]/a[3]-a[8]/a[4])<1e-9);
+test('five real BM12 samples autoplay, share one frame ratio, and finish on blank',()=>{
+ const h=setup();h.complete();assert.match(h.canvas.attrs['aria-label'],/^Tasarım örneği 1 ·/);assert.equal(h.timers.size,1);let a=h.draws.at(-1);assert(Math.abs(a[7]/a[8]-709/296)<1e-9);
  h.nodes.sampleBack.onclick();assert.equal(h.timers.size,0);h.complete();assert.equal(h.draws.at(-1)[2],0);assert(h.images.at(-1).src.startsWith('gallery-examples/example-01-back.webp?v='));
  for(const number of [2,3,4,5]){h.tick();h.complete();assert.match(h.canvas.attrs['aria-label'],new RegExp('^Tasarım örneği '+number+' ·'));}h.tick();assert(h.nodes.openingExamples.hidden);h.sync();assert(h.nodes.openingExamples.hidden);
 });
