@@ -64,7 +64,7 @@ Liste dışında aynı dönemde yapılanlar (ürün sahibi isteği): WhatsApp d�
 9. Gerçek iPhone Safari ve Android Chrome üzerinde elle kabul testi (Arapça sağdan sola dahil). Şimdiye kadar yalnız Playwright emülasyonu.
 
 **C. 17 Aralık kurul raporunda tek uzmanın bulduğu, 16 maddelik listeye alınmayan konular.** Güncel sürümde yeniden denenmedi; hangilerinin yayından önce yapılacağına ürün sahibi karar verecek.
-10. C: 4 renkten 3 renge indirgemede kırmızı marka adı sarıya dönebiliyor; renkli zeminin 10.000 adet koşulu ancak fiyat ekranında öğreniliyor.
+10. C: 4 renkten 3 renge indirgemede renk değişimi. — YAPILDI (18 Aralık): Birleştirme bilinçli bir özellik ve müşteriye açıkça yazılıyor ("Özgün logo 4 renk; teklif 3 renkle hazırlandı", özgün renk → önerilen renk, "Özgün 4 renk için görüşelim"). Yeni kural: önce aynı renk ailesindeki tonlar birleşir; farklı aileler birleşmek zorundaysa en az yer kaplayan renk değişir (`tests/flexo-smallest-area-merge.test.cjs`). 600 rastgele deneme logosunda hiçbir durumda eskisinden kötü değil, 42'sinde daha küçük bir alan değişti. Sınır: marka adı logodaki en küçük renk alanıysa yine o değişir (yazı tanıma yok). Renkli zeminin 10.000 adet koşulunun daha erken gösterilmesi ayrıca karar bekliyor.
 11. O: Fotoğraf çerçevesinde onaylanan önizleme ile ambalajdaki logo farklı olabiliyor; Illustrator/Figma SVG'leri reddediliyor ve hata mesajı ekran dışında kalıyor.
 12. H: 12 MP telefon fotoğrafı yavaş telefonda ekranı birkaç saniye donduruyor; "Fiyatı gör"/"Teklifi gör"de aynı logo yeniden analiz ediliyor.
 13. M: Formdaki ad ve telefon WhatsApp mesajına girmiyor.
