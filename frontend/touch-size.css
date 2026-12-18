@@ -1,0 +1,9 @@
+/* Madde 13 (18.12.2026): telefonda dokunma alanı en az 44 px, yazı en az 13 px.
+ * Yer, renk ve yazılar değişmez; yalnız yükseklik ve yazı boyu büyür. Üstteki firma bilgisi satırına dokunulmaz. */
+:is(#deliveryPlace > button, #sampleFront, #sampleBack, #simpleColor, #simpleText, #simpleChange, #undo, #redo, #reset, #download, #simpleDetails > button, #back, #editQuoteDetails, #productAdvisorButton, #changeFragrance) { min-height: 44px; }
+:is(#sampleName, #samplePhone, #qty, #reorderLink) { min-height: 44px; box-sizing: border-box; }
+:is(#quoteOpen, #privacyLink) { display: inline-flex; align-items: center; min-height: 44px; box-sizing: border-box; }
+:is(details.simpleTechnical, details.priceNotes, #welcomeDraftOptions, #draftPanel details) > summary { min-height: 44px; box-sizing: border-box; padding-top: 12px; padding-bottom: 12px; line-height: 20px; }
+:is(#undo, #redo, #reset, #download, #productAdvisorButton, #changeFragrance, #sampleFront, #sampleBack, #simpleDetails > .textButton) { font-size: 13px; }
+main .priceRow small, #runtimeBuild { font-size: 13px; }
+:is(.atelierLayout, .atelierLayout.welcomeEmpty) #productAdvisorButton { font-size: 13px; }
