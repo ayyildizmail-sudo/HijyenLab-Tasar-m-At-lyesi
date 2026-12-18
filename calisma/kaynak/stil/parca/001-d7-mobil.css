@@ -15,7 +15,7 @@ html body section.hl-urunler.hl-urunler .hl-izgara .hl-rozet b{display:inline!im
 html body[dir=rtl] section.hl-urunler.hl-urunler .hl-izgara .hl-rozet,html[dir=rtl] body section.hl-urunler.hl-urunler .hl-izgara .hl-rozet{left:auto!important;right:12px!important}
 /* Isıtıcı kartı boş kalmasın: kısa açıklama + %10 indirim cümlesi */
 html body section.hl-urunler.hl-urunler #hl-isitici .hl-govde>p{display:block!important}
-html body section.hl-urunler.hl-urunler #hl-isitici .hl-govde>p.hl-d7-isk{color:#a5441c;font-weight:600}
+html body section.hl-urunler.hl-urunler #hl-isitici .hl-govde>p.hl-d7-isk{color:#0b6e86;font-weight:600}
 html body section.hl-urunler.hl-urunler .hl-giris{display:none!important}
 /* Tekrarlanan fiyat düğmeleri: kartlarda yalnız ısıtıcınınki kalır */
 html body section.hl-urunler.hl-urunler .hl-sd-kucuk:not([data-urun="BM41"]){display:none!important}

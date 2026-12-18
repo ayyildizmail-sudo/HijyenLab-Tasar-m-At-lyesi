@@ -203,9 +203,9 @@ def menu_fiyat(b, L):
     m = '<details class="u-mob"><summary aria-label="Menü">☰</summary><div>'
     assert m in bas, L
     bas = bas.replace(m, m + a, 1)
-    st = ('<style id="hl-onz-fiyat">.u-menu a.u-fiyat{background:#a8420c;color:#fff!important;border-radius:999px;padding:8px 16px;font-weight:700;'
-          'white-space:nowrap;text-decoration:none}.u-menu a.u-fiyat:hover{background:#8f370a}'
-          '.u-mob div a.u-fiyat{display:block;background:#a8420c;color:#fff!important;border-radius:12px;text-align:center;font-weight:700;margin:0 0 8px;padding:12px}</style>')
+    st = ('<style id="hl-onz-fiyat">.u-menu a.u-fiyat{background:#0b6e86;color:#fff!important;border-radius:999px;padding:8px 16px;font-weight:700;'
+          'white-space:nowrap;text-decoration:none}.u-menu a.u-fiyat:hover{background:#08566a}'
+          '.u-mob div a.u-fiyat{display:block;background:#0b6e86;color:#fff!important;border-radius:12px;text-align:center;font-weight:700;margin:0 0 8px;padding:12px}</style>')
     return bas + st + son
 
 
