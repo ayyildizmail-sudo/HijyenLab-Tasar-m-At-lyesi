@@ -63,7 +63,7 @@
     const hint = get('welcomeUploadHint'); (hint || action).after(noLogo);
     // Madde 8 (18.12.2026): tasarım ekranındaki ayrı taslak sorusu kaldırıldı; taslak saklama yalnız alttaki "Taslak saklama ve devam etme" bölümünde.
     const sharing = doc.querySelector('#summaryDiscussion .hint');
-    if (sharing) put(sharing, root.HijyenLabExperience?.canShareFiles?.() ? 'Paylaş menüsü açılır: WhatsApp’ı ve HijyenLab’ı (0 542 569 98 69) seçin. Teklif görseli ve mesaj hazır gelir; Gönder’e siz basarsınız.' : 'Bilgisayarda: teklif görseli (JPG) iner ve mesaj açılır. WhatsApp’ta ataç (📎) ile indirilen JPG’yi ekleyip Gönder’e basın.');
+    if (sharing) put(sharing, root.HijyenLabExperience?.canShareFiles?.() ? 'WhatsApp’ta HijyenLab sohbeti açılır; mesaj ve teklif kodu hazır gelir. Görseli de göndermek için “Teklif görselini paylaş”a basın.' : 'Bilgisayarda: teklif görseli (JPG) iner ve mesaj açılır. WhatsApp’ta ataç (📎) ile indirilen JPG’yi ekleyip Gönder’e basın.');
     let previousOpening = null;
     function sync() {
       const value = typeof state === 'undefined' ? {} : state;
