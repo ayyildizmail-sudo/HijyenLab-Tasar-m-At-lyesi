@@ -1,4 +1,6 @@
 {
+  "Adımı yazıyla tasarla": "Σχέδιο με το όνομά μου σε κείμενο",
+  "Logo fikirleri göster": "Δείτε ιδέες λογοτύπου",
  "%100 pamuk": "100% βαμβάκι",
  "%100 pamuk · Havlu başına 15 g · Denizli üretimi.": "100% βαμβάκι · 15 g ανά πετσέτα · Παραγωγή στο Ντενιζλί.",
  "&& module.exports) { module.exports = pure; return; }\n root.HijyenLabForeignMarket = pure;\n const I = root.HLI18n;\n if (!I || !I.foreign) return;\n const doc = root.document, t = (s, v) => I.t(s, v), $ = id => doc.getElementById(id);\n const fmt = n => I.number(n);\n\n // Türkiye": "&& module.exports) { module.exports = pure; return; }\n root.HijyenLabForeignMarket = pure;\n const I = root.HLI18n;\n if (!I || !I.foreign) return;\n const doc = root.document, t = (s, v) => I.t(s, v), $ = id => doc.getElementById(id);\n const fmt = n => I.number(n);\n\n // Τουρκία",

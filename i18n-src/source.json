@@ -1,4 +1,10 @@
 {
+  "Adımı yazıyla tasarla": [
+    "text-design-ui.js"
+  ],
+  "Logo fikirleri göster": [
+    "logo-design-ui.js"
+  ],
  "%100 pamuk": [
   "product-catalog.js"
  ],
@@ -4697,7 +4703,9 @@
  "Taslak bu cihazda kaydediliyor…": [],
  "Tercihiniz kaydediliyor…": [],
  "Talebiniz iletiliyor…": [],
- "Logom yok": [],
+ "Logom yok": [
+    "no-logo-menu.js"
+  ],
  "Simgeyle birlikte": [],
  "Karamel": [],
  "Mor": [],

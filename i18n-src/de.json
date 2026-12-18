@@ -1,4 +1,6 @@
 {
+  "Adımı yazıyla tasarla": "Meinen Namen als Text gestalten",
+  "Logo fikirleri göster": "Logo-Ideen zeigen",
  "%100 pamuk": "100 % Baumwolle",
  "%100 pamuk · Havlu başına 15 g · Denizli üretimi.": "100 % Baumwolle · 15 g pro Tuch · hergestellt in Denizli.",
  "&& module.exports) { module.exports = pure; return; }\n root.HijyenLabForeignMarket = pure;\n const I = root.HLI18n;\n if (!I || !I.foreign) return;\n const doc = root.document, t = (s, v) => I.t(s, v), $ = id => doc.getElementById(id);\n const fmt = n => I.number(n);\n\n // Türkiye": "&& module.exports) { module.exports = pure; return; }\n root.HijyenLabForeignMarket = pure;\n const I = root.HLI18n;\n if (!I || !I.foreign) return;\n const doc = root.document, t = (s, v) => I.t(s, v), $ = id => doc.getElementById(id);\n const fmt = n => I.number(n);\n\n // Türkei",

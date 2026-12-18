@@ -1,4 +1,6 @@
 {
+  "Adımı yazıyla tasarla": "Creează cu numele meu în text",
+  "Logo fikirleri göster": "Arată idei de logo",
  "%100 pamuk": "100% bumbac",
  "%100 pamuk · Havlu başına 15 g · Denizli üretimi.": "100% bumbac · 15 g per prosop · Produs în Denizli.",
  "&& module.exports) { module.exports = pure; return; }\n root.HijyenLabForeignMarket = pure;\n const I = root.HLI18n;\n if (!I || !I.foreign) return;\n const doc = root.document, t = (s, v) => I.t(s, v), $ = id => doc.getElementById(id);\n const fmt = n => I.number(n);\n\n // Türkiye": "&& module.exports) { module.exports = pure; return; }\n root.HijyenLabForeignMarket = pure;\n const I = root.HLI18n;\n if (!I || !I.foreign) return;\n const doc = root.document, t = (s, v) => I.t(s, v), $ = id => doc.getElementById(id);\n const fmt = n => I.number(n);\n\n // Turkey",
