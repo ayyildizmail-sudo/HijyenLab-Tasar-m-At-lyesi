@@ -1,4 +1,13 @@
 {
+ "Bu SVG dosyası açılamadı. PNG, JPG veya PDF olarak yükleyin.": [
+  "experience-ui.js"
+ ],
+ "Bu dosya türü açılamıyor. PNG, JPG, SVG veya PDF seçin.": [
+  "experience-ui.js"
+ ],
+ "PDF en fazla 12 sayfa olabilir. İlgili sayfayı ayrı PDF olarak yükleyin.": [
+  "experience-ui.js"
+ ],
   "WhatsApp’ta HijyenLab sohbeti açılır; mesaj ve teklif kodu hazır gelir. Görseli de göndermek için “Teklif görselini paylaş”a basın.": [
     "persona-ux.js"
   ],
