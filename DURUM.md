@@ -2,9 +2,84 @@
 
 Bu dosya projenin **tek güncel durum belgesi**. Eski sürüm notları `docs/arsiv/` klasöründe. Onlar tarihsel kayıt, güncel durumu anlatmıyor.
 
-Son güncelleme: 26 Kasım 2026, dal `ozellik/urun-fotografi`.
+Son güncelleme: **18 Aralık 2026**, dal `ozellik/cerceve-secimi` (commit `7f54f2ce`). Bölüm 0 bugünkü durumu anlatır; 1–7 ve sonraki tarihli bölümler eski kayıttır, çeliştikleri yerde bölüm 0 geçerlidir.
 
-## 1. Yayın durumu
+## 0. Bugünkü durum (18 Aralık 2026)
+
+### 0.1 Ortamlar
+
+| Ortam | Kaynak | Durum |
+|---|---|---|
+| Canlı site (Cloudflare) | `main` | Son güncelleme 4 Kasım 2026 (`f8148837`). Aşağıdaki işlerin hiçbiri canlıda değil. |
+| Yayın adayı | `yayin/hazirlik` | `7f54f2ce`. Çalışma dalıyla aynı; DENEME/demo yazıları yok. `main` ile birleştirilmedi. |
+| Çalışma dalı | `ozellik/cerceve-secimi` | `7f54f2ce`. En güncel kod. |
+| Deneme sitesi (GitHub Pages) | `onizleme` dalı, `cok-dil/` ve `cok-dil/yd/` | `yayin/hazirlik` `7f54f2ce` kopyası. Site oturumunun dosyaları (`site-gorsel/` vb.) aynı dalda. Yalnız statik ön yüz; sunucu yok. |
+
+Test kapısı (18 Aralık 2026): **296 dosya, 296 geçti, 0 başarısız**; birim, ürün kuralı, sürüm, regresyon ve lint adımları da geçti. Sunucu testleri (`npm run test:server`) bu tarihte ayrıca çalıştırılmadı.
+
+### 0.2 Denetim listesi (madde 1–16) nereden geliyor
+
+17 Aralık 2026'da yayın öncesi iki denetim yapıldı ve bulguları ürün sahibinin isteğiyle tek bir 16 maddelik listede birleştirildi:
+
+1. **Kurul denetimi (17 Aralık 2026):** 20 bağımsız uzman (A–T, farklı yazılım alanları) ve 3 ayrı model, önizlemedeki `710e981f` sürümünü birbirinden habersiz denetledi; ardından kurul toplandı, ana bulgular tarayıcıda ayrıca doğrulandı. Puan ortalaması uzmanlarda 6,9/10, modellerde 7,1/10. Ortak karar: yayına engel güvenlik ya da çökme hatası yok; asıl iş sadeleştirme. Rapor repoda değil (çalışma notlarında `denetim3/RAPOR.md`). Tablodaki harfler (C, B, M) bulguyu getiren uzmanı gösterir.
+2. **ChatGPT görüşü (17 Aralık 2026):** Ürün sahibinin dışarıda aldığı ve sohbete yapıştırdığı genel değerlendirme (puan 7,8). Repoda kopyası yok.
+
+Liste sırası: önce müşteriye para ya da yanlış bilgi olarak yansıyanlar, sonra sadeleştirmeler. Her madde tek tek ürün sahibinin onayıyla yapıldı.
+
+| # | Konu | Kaynak | Durum | Commit |
+|---|---|---|---|---|
+| 1 | Açık sarı tek renkli logo 2 klişe sayılıyor (müşteriye 1.000 TL fazla) | Kurul (C) | Yapıldı: kenar yumuşatma pikselleri ayrı klişe sayılmıyor | `4cd05a91` |
+| 1b | Arka yazıda ön yüzle aynı siyah ikinci klişe sayılıyor | Kurul (C) | Yapıldı: aynı/çok yakın mürekkep tek klişe | `90b4b31e` |
+| 2 | Adet uyarı vermeden değişiyor (1000 → 5200) | Kurul (B) | Yapıldı: adet sessizce değişmiyor; tekrar siparişte en az adet denetimi | `43d62c12` |
+| 3 | İl seçilmeden fiyat görünmüyor | Kurul | Yapıldı | `746bd883` |
+| 4 | Teklif ekranı: tek ana düğme, diğerleri tek menüde | Kurul + ChatGPT | Yapıldı: "Paylaş / indir" menüsü | `4bfa5be1` |
+| 5 | Isıtıcı kartı tek satır, JPG'ye yalnız istenince | Kurul | Yapıldı | `d79fe07d` |
+| 6 | Tasarım ekranında fazla düğme, asıl düğme zayıf | Kurul + ChatGPT | Yapıldı: tek ana düğme | `6438a9fc` |
+| 7 | Logo rengine göre değişen tema hata gibi görünüyor | Kurul | Yapıldı: tema kaldırıldı | `2698821f` |
+| 8 | Tekrarlar: KDV, numune, taslak, "gönderilmez" notları | Kurul + ChatGPT | Yapıldı | `b431ac92` |
+| 9 | Pantone notu, "ΔE2000" gibi teknik yazılar | ChatGPT | Yapıldı: ΔE sayıları ve teknik açıklama kalktı | `1149b393` |
+| 10 | Açılışta logosu olmayana üç benzer düğme | Kurul | Yapıldı: tek "Logom yok" girişi, seçenekler içinde | `c669d90f` |
+| 11 | Koku ekranında ana düğme görünmüyor; geri/ileri sırası değişiyor | Kurul | Yapıldı: ana düğme üstte, geri altta, 48 px | `c26e0642` |
+| 12 | Telefonda WhatsApp düğmesi teklif görselini gönderiyor mu | Kurul (M) | Denendi: ana düğme yalnız metni gönderiyor, görsel "Teklif görselini paylaş" ile gidiyor. Açıklama yazısı buna göre düzeltildi | `03ee2c0a` |
+| 13 | Küçük yazılar ve küçük dokunma alanları | Kurul + ChatGPT | Yapıldı: dokunma alanı 44 px, yazı en az 13 px. Kalan küçükler: üst bağlantılar ve kart içi radyo noktaları | `24f974a4` |
+| 14 | Teklif kodu JPG'de ve dosya adında yok | Kurul | Yapıldı: kod JPG'de, dosya adında, WhatsApp mesajında ve tekrar sipariş panelinde aynı | `ac0219d2` |
+| 15 | Açılış ağır | Kurul | Yapıldı: açılış görselleri 208 KB → 111 KB, ısıtıcı görseli gerektiğinde iniyor. Betik paketi (~1,78 MB ham / ~544 KB sıkıştırılmış) küçülmedi | `61cd617c` |
+| 16 | Deneysel kodlar yayın paketinde | Kurul | Yapıldı: sayfaya hiç yüklenmeyen `experimental-packet-ui.js` ve yalnız ona ait 18 çeviri satırı silindi. Uyarlanmış fotoğraf özelliğinin kullandığı `experimental-colored-packet.js` ve `experimental-packet-grouping.js` kaldı (yalnız adları ve kod içi açıklamaları "deneysel"; müşteri görmez). `white-carrier-ui.js` içindeki "Yerel test" yazısı yalnız `localhost`ta çıkar | `7f54f2ce` |
+
+Liste dışında aynı dönemde yapılanlar (ürün sahibi isteği): WhatsApp düğmeleri WhatsApp yeşili (`4db1c165`); ana düğme rengi turuncu yerine `#007c91` (`8929a391`, site ile ortak renk); açılış galerisinde aynı ürünün örnekleri aynı boyda (`d0d7a5c4`).
+
+### 0.3 Yayına kadar kalan işler (tek liste)
+
+**A. Dışarıdan bilgi ya da ürün sahibi onayı gerekenler**
+1. Cloudflare hesabı ve DNS bilgisi (web yöneticisinden). Bu belgedeki son bilgiye göre bekliyor.
+2. `yayin/hazirlik` → `main` birleştirme ve yayın onayı.
+3. Talep bildirimi e-posta ayarı (`HL_NOTIFY_TO`, `HL_NOTIFY_FROM`; `docs/CLOUDFLARE_KURULUM.md` 5a).
+
+**B. Yayın günü, bu sırayla**
+4. Canlı D1 yedeği; göçler `0004` → `0005` → `0006`, mümkünse önce deneme D1'inde (`docs/YEDEK_VE_GOC.md`). Önce veritabanı, sonra kod.
+5. Kod yayını (`.github/workflows/deploy.yml`, onay kutusuna `YAYINLA`).
+6. Panel güvenlik testi canlı adreste: `node scripts/admin-spoof-check.mjs https://<canlı-adres>`. Canlıda henüz çalıştırılmadı.
+7. Cloudflare WAF hız kuralı (talep seli bildirimi susturmasın; kurul uzmanı I). Hesap ayarı gerekir.
+8. Sitedeki Türkçe iframe adresine `?lang=tr`.
+9. Gerçek iPhone Safari ve Android Chrome üzerinde elle kabul testi (Arapça sağdan sola dahil). Şimdiye kadar yalnız Playwright emülasyonu.
+
+**C. 17 Aralık kurul raporunda tek uzmanın bulduğu, 16 maddelik listeye alınmayan konular.** Güncel sürümde yeniden denenmedi; hangilerinin yayından önce yapılacağına ürün sahibi karar verecek.
+10. C: 4 renkten 3 renge indirgemede kırmızı marka adı sarıya dönebiliyor; renkli zeminin 10.000 adet koşulu ancak fiyat ekranında öğreniliyor.
+11. O: Fotoğraf çerçevesinde onaylanan önizleme ile ambalajdaki logo farklı olabiliyor; Illustrator/Figma SVG'leri reddediliyor ve hata mesajı ekran dışında kalıyor.
+12. H: 12 MP telefon fotoğrafı yavaş telefonda ekranı birkaç saniye donduruyor; "Fiyatı gör"/"Teklifi gör"de aynı logo yeniden analiz ediliyor.
+13. M: Formdaki ad ve telefon WhatsApp mesajına girmiyor.
+14. E: Boş alanlarda tek hata mesajı, alana bağlı değil; form kutusu kenar kontrastı düşük.
+15. F: Yurt dışı açılışında "telefon gerekir" yazıyor, formda telefon isteğe bağlı; Arapçada yön okları ters.
+16. J: Teklif sonu için uçtan uca test yok; telefon hane kuralı ön yüzde 10–15, sunucuda 7–15; `deploy.yml` duman testini ve güvenlik taramasını atlıyor.
+17. G/S: Gömme belgeleri sitedeki gerçek kurulumla çelişiyor; sunucu günlükleri kapalı, tarayıcı hataları raporlanmıyor.
+18. I: Koku yüzdeleri istemci tarafında şişirilebiliyor; tekrar sipariş görselleri tarayıcıda (IndexedDB) süresiz kalıyor, "Taslağı sil" bunları silmiyor.
+19. Q: Teklif belgesinde satıcı telefonu yok; uzun kurum adları sıkışıyor; "5200 ×" ile "5.200 adet" yan yana.
+
+**D. Yayından sonraya bırakılabilir**
+20. Betik paketini küçültme (fotoğraf işleme paketlerini gerektiğinde yükleme).
+21. Eğik/kavisli tabela yazısı için düzleştirme önerisi; ön yüzde global değişken envanteri.
+
+## 1. Yayın durumu (26 Kasım 2026, eski)
 
 | Ortam | Kaynak | Durum |
 |---|---|---|
@@ -99,7 +174,7 @@ CI makinesine geliştirme ortamıyla aynı yazı tipleri (sans-serif = Inter) ve
 - Müşteri adları uygulama dosyalarından çıkarıldı.
 - Eski sürüm belgeleri `docs/arsiv/` klasörüne taşındı.
 
-## 6. Açık işler
+## 6. Açık işler (26 Kasım 2026, eski; güncel liste bölüm 0.3)
 
 Bunlar yapılmadı. Bu ortamda yapılamazlar ya da ürün sahibinin kararını gerektirirler.
 
