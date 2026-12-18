@@ -1,0 +1,83 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../../gorseller/kaynak/gercek/blinker.css"><style>
+
+/* 17.12.2026 ana sayfa sıcak-soğuk değişen kart: eski buhar/kar animasyonu, mevsime göre açılır (15 Nisan–14 Eylül Soğuk, 15 Eylül–14 Nisan Sıcak) */
+.hk-ss{--ana:#b8501c;display:grid;grid-template-columns:47% 1fr;gap:16px;align-items:center;margin:28px 0 10px;padding:12px;background:#fff;border:1px solid #e3eaf8;border-radius:24px;box-shadow:0 10px 28px rgba(11,34,134,.08);text-align:start}
+
+.hk-ss[data-mod=serin]{--ana:#1638c4}
+
+.hk-sahne{position:relative;aspect-ratio:1.05;border-radius:18px;overflow:hidden;background:radial-gradient(120% 90% at 70% 40%,#ffd3b4,#ffeee1 62%);transition:background .6s}
+
+.hk-ss[data-mod=serin] .hk-sahne{background:radial-gradient(120% 90% at 70% 40%,#cfe4f8,#f2f8fd 62%)}
+
+.hk-ss img{mix-blend-mode:normal!important;border:0;box-shadow:none;background:none}
+
+.hk-sahne .hk-rl{position:absolute;left:-14%;width:128%;max-width:none;bottom:6%;height:auto;z-index:2}
+
+.hk-fx{position:absolute;inset:0;pointer-events:none;transition:opacity .6s}
+.hk-s{z-index:3}
+.hk-c{z-index:1;opacity:0}
+
+.hk-ss[data-mod=serin] .hk-s{opacity:0}
+.hk-ss[data-mod=serin] .hk-c{opacity:1}
+
+.hk-isik{position:absolute;left:50%;top:46%;width:80%;aspect-ratio:1.4;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(255,140,80,.38),rgba(255,140,80,0));z-index:0;transition:opacity .6s;animation:hk-isik 5s ease-in-out infinite}
+
+.hk-ss[data-mod=serin] .hk-isik{opacity:0}
+
+.hk-sahne .hk-bh{position:absolute;bottom:36%;height:auto;max-width:none;margin-left:-14%;opacity:0;transform-origin:50% 100%;animation:hk-bh var(--t) cubic-bezier(.35,.1,.45,1) var(--g) infinite;filter:drop-shadow(0 0 1.5px rgba(180,100,60,.22))}
+
+.hk-kr{position:absolute;fill:none;stroke:#fff;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 1.2px #5d9bd8) drop-shadow(0 1px 4px rgba(40,100,180,.35));animation:hk-kr var(--t) ease-in-out var(--g) infinite}
+
+.hk-ss:not(.hk-oyna) .hk-bh,.hk-ss:not(.hk-oyna) .hk-kr,.hk-ss:not(.hk-oyna) .hk-isik{animation-play-state:paused}
+
+
+@keyframes hk-isik{0%,100%{transform:translate(-50%,-50%) scale(.95)}50%{transform:translate(-50%,-50%) scale(1.06)}}
+@keyframes hk-bh{0%{transform:translate(0,22%) scale(.55,.45) rotate(var(--r));opacity:0}18%{opacity:.95}55%{opacity:.75}100%{transform:translate(var(--x),-34%) scale(1.35,1.25) rotate(calc(var(--r)*-1.6));opacity:0}}
+@keyframes hk-kr{0%,100%{transform:rotate(0) scale(.92);opacity:.75}50%{transform:rotate(30deg) scale(1.04);opacity:1}}
+html,body{margin:0;background:#000}
+#F{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Blinker,sans-serif}
+.bg{position:absolute;inset:0}
+#bgh{background:radial-gradient(90% 60% at 62% 52%,#ffd3b4,#ffeee1 70%)}
+#bgc{background:radial-gradient(90% 60% at 62% 52%,#cfe4f8,#f2f8fd 70%)}
+.hk-sahne{position:absolute;left:0;top:500px;width:300px;aspect-ratio:1.05;transform:scale(3.6);transform-origin:0 0;background:none!important;overflow:visible;border-radius:0}
+.hk-fx,.hk-isik{transition:none}
+#logo{position:absolute;left:90px;top:170px;width:190px}
+#h{position:absolute;left:90px;top:300px;font-size:118px;font-weight:800;line-height:1;letter-spacing:-1px}
+#tog{position:absolute;left:90px;top:1450px;display:flex;background:rgba(255,255,255,.75);border-radius:999px;padding:10px}
+#tog div{position:relative;z-index:1;font-size:52px;font-weight:800;padding:22px 44px;color:#4a5570;display:flex;align-items:center}
+#knob{position:absolute;top:10px;bottom:10px;border-radius:999px}
+.tt{position:absolute;left:90px;top:1600px;font-size:54px;font-weight:600;color:#3b4a6b;white-space:nowrap}
+.tt b{font-weight:800}
+</style></head><body><div id="F">
+<div class="bg" id="bgh"></div><div class="bg" id="bgc"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><symbol id="hl-k1" viewBox="-12 -12 24 24"><path d="M0.00 0.00L0.00 -10.00M0.00 -3.50L2.77 -5.10M0.00 -3.50L-2.77 -5.10M0.00 -6.00L2.25 -7.30M0.00 -6.00L-2.25 -7.30M0.00 -8.20L1.39 -9.00M0.00 -8.20L-1.39 -9.00M0.00 0.00L8.66 -5.00M3.03 -1.75L5.80 -0.15M3.03 -1.75L3.03 -4.95M5.20 -3.00L7.45 -1.70M5.20 -3.00L5.20 -5.60M7.10 -4.10L8.49 -3.30M7.10 -4.10L7.10 -5.70M-0.00 0.00L8.66 5.00M3.03 1.75L3.03 4.95M3.03 1.75L5.80 0.15M5.20 3.00L5.20 5.60M5.20 3.00L7.45 1.70M7.10 4.10L7.10 5.70M7.10 4.10L8.49 3.30M-0.00 0.00L0.00 10.00M0.00 3.50L-2.77 5.10M0.00 3.50L2.77 5.10M0.00 6.00L-2.25 7.30M0.00 6.00L2.25 7.30M0.00 8.20L-1.39 9.00M0.00 8.20L1.39 9.00M0.00 -0.00L-8.66 5.00M-3.03 1.75L-5.80 0.15M-3.03 1.75L-3.03 4.95M-5.20 3.00L-7.45 1.70M-5.20 3.00L-5.20 5.60M-7.10 4.10L-8.49 3.30M-7.10 4.10L-7.10 5.70M0.00 0.00L-8.66 -5.00M-3.03 -1.75L-3.03 -4.95M-3.03 -1.75L-5.80 -0.15M-5.20 -3.00L-5.20 -5.60M-5.20 -3.00L-7.45 -1.70M-7.10 -4.10L-7.10 -5.70M-7.10 -4.10L-8.49 -3.30"/></symbol><symbol id="hl-k2" viewBox="-12 -12 24 24"><path d="M0.00 0.00L0.00 -10.00M0.00 -5.00L1.91 -6.10M0.00 -5.00L-1.91 -6.10M0.00 -8.00L1.56 -8.90M0.00 -8.00L-1.56 -8.90M0.00 0.00L8.66 -5.00M4.33 -2.50L6.24 -1.40M4.33 -2.50L4.33 -4.70M6.93 -4.00L8.49 -3.10M6.93 -4.00L6.93 -5.80M-0.00 0.00L8.66 5.00M4.33 2.50L4.33 4.70M4.33 2.50L6.24 1.40M6.93 4.00L6.93 5.80M6.93 4.00L8.49 3.10M-0.00 0.00L0.00 10.00M0.00 5.00L-1.91 6.10M0.00 5.00L1.91 6.10M0.00 8.00L-1.56 8.90M0.00 8.00L1.56 8.90M0.00 -0.00L-8.66 5.00M-4.33 2.50L-6.24 1.40M-4.33 2.50L-4.33 4.70M-6.93 4.00L-8.49 3.10M-6.93 4.00L-6.93 5.80M0.00 0.00L-8.66 -5.00M-4.33 -2.50L-4.33 -4.70M-4.33 -2.50L-6.24 -1.40M-6.93 -4.00L-6.93 -5.80M-6.93 -4.00L-8.49 -3.10M0.00 -2.60L2.25 -1.30L2.25 1.30L0.00 2.60L-2.25 1.30L-2.25 -1.30Z"/></symbol><symbol id="hl-k3" viewBox="-12 -12 24 24"><path d="M0.00 0.00L0.00 -10.00M0.00 -2.80L1.56 -3.70M0.00 -2.80L-1.56 -3.70M0.00 -4.60L2.25 -5.90M0.00 -4.60L-2.25 -5.90M0.00 -6.60L2.08 -7.80M0.00 -6.60L-2.08 -7.80M0.00 -8.60L1.13 -9.25M0.00 -8.60L-1.13 -9.25M0.00 0.00L8.66 -5.00M2.42 -1.40L3.98 -0.50M2.42 -1.40L2.42 -3.20M3.98 -2.30L6.24 -1.00M3.98 -2.30L3.98 -4.90M5.72 -3.30L7.79 -2.10M5.72 -3.30L5.72 -5.70M7.45 -4.30L8.57 -3.65M7.45 -4.30L7.45 -5.60M-0.00 0.00L8.66 5.00M2.42 1.40L2.42 3.20M2.42 1.40L3.98 0.50M3.98 2.30L3.98 4.90M3.98 2.30L6.24 1.00M5.72 3.30L5.72 5.70M5.72 3.30L7.79 2.10M7.45 4.30L7.45 5.60M7.45 4.30L8.57 3.65M-0.00 0.00L0.00 10.00M0.00 2.80L-1.56 3.70M0.00 2.80L1.56 3.70M0.00 4.60L-2.25 5.90M0.00 4.60L2.25 5.90M0.00 6.60L-2.08 7.80M0.00 6.60L2.08 7.80M0.00 8.60L-1.13 9.25M0.00 8.60L1.13 9.25M0.00 -0.00L-8.66 5.00M-2.42 1.40L-3.98 0.50M-2.42 1.40L-2.42 3.20M-3.98 2.30L-6.24 1.00M-3.98 2.30L-3.98 4.90M-5.72 3.30L-7.79 2.10M-5.72 3.30L-5.72 5.70M-7.45 4.30L-8.57 3.65M-7.45 4.30L-7.45 5.60M0.00 0.00L-8.66 -5.00M-2.42 -1.40L-2.42 -3.20M-2.42 -1.40L-3.98 -0.50M-3.98 -2.30L-3.98 -4.90M-3.98 -2.30L-6.24 -1.00M-5.72 -3.30L-5.72 -5.70M-5.72 -3.30L-7.79 -2.10M-7.45 -4.30L-7.45 -5.60M-7.45 -4.30L-8.57 -3.65"/></symbol></defs></svg>
+<div class="hk-ss" data-mod="sicak" style="display:block;margin:0;padding:0;border:0;background:none;box-shadow:none"><div class="hk-sahne"><span class="hk-isik"></span><div class="hk-fx hk-c"><svg class="hk-kr" style="left:12%;top:14%;width:30px;--g:0s;--t:5s" viewBox="-12 -12 24 24"><use href="#hl-k1" x="-12" y="-12" width="24" height="24"/></svg><svg class="hk-kr" style="left:80%;top:10%;width:22px;--g:-1.6s;--t:6s" viewBox="-12 -12 24 24"><use href="#hl-k3" x="-12" y="-12" width="24" height="24"/></svg><svg class="hk-kr" style="left:86%;top:48%;width:33px;--g:-3s;--t:5.5s" viewBox="-12 -12 24 24"><use href="#hl-k2" x="-12" y="-12" width="24" height="24"/></svg><svg class="hk-kr" style="left:7%;top:54%;width:21px;--g:-2.2s;--t:6.5s" viewBox="-12 -12 24 24"><use href="#hl-k3" x="-12" y="-12" width="24" height="24"/></svg><svg class="hk-kr" style="left:48%;top:3%;width:17px;--g:-0.8s;--t:5s" viewBox="-12 -12 24 24"><use href="#hl-k2" x="-12" y="-12" width="24" height="24"/></svg><svg class="hk-kr" style="left:68%;top:28%;width:14px;--g:-2.8s;--t:6s" viewBox="-12 -12 24 24"><use href="#hl-k1" x="-12" y="-12" width="24" height="24"/></svg><svg class="hk-kr" style="left:28%;top:30%;width:12px;--g:-4s;--t:5.4s" viewBox="-12 -12 24 24"><use href="#hl-k2" x="-12" y="-12" width="24" height="24"/></svg><svg class="hk-kr" style="left:23%;top:-37%;width:16px;--g:-0.8s;--t:5.1s" viewBox="-12 -12 24 24"><use href="#hl-k2" x="-12" y="-12" width="24" height="24"/></svg><svg class="hk-kr" style="left:51%;top:-17%;width:26px;--g:-0.3s;--t:5.9s" viewBox="-12 -12 24 24"><use href="#hl-k2" x="-12" y="-12" width="24" height="24"/></svg><svg class="hk-kr" style="left:27%;top:-29%;width:12px;--g:-1.1s;--t:6.7s" viewBox="-12 -12 24 24"><use href="#hl-k3" x="-12" y="-12" width="24" height="24"/></svg><svg class="hk-kr" style="left:75%;top:38%;width:13px;--g:-1.5s;--t:6.1s" viewBox="-12 -12 24 24"><use href="#hl-k3" x="-12" y="-12" width="24" height="24"/></svg><svg class="hk-kr" style="left:88%;top:44%;width:16px;--g:-4.2s;--t:5.6s" viewBox="-12 -12 24 24"><use href="#hl-k2" x="-12" y="-12" width="24" height="24"/></svg><svg class="hk-kr" style="left:48%;top:-29%;width:18px;--g:-0.4s;--t:6.7s" viewBox="-12 -12 24 24"><use href="#hl-k3" x="-12" y="-12" width="24" height="24"/></svg><svg class="hk-kr" style="left:78%;top:-47%;width:15px;--g:-3.5s;--t:5.6s" viewBox="-12 -12 24 24"><use href="#hl-k3" x="-12" y="-12" width="24" height="24"/></svg><svg class="hk-kr" style="left:20%;top:-2%;width:15px;--g:-2.3s;--t:5.4s" viewBox="-12 -12 24 24"><use href="#hl-k2" x="-12" y="-12" width="24" height="24"/></svg><svg class="hk-kr" style="left:75%;top:-43%;width:11px;--g:-3.1s;--t:5.5s" viewBox="-12 -12 24 24"><use href="#hl-k3" x="-12" y="-12" width="24" height="24"/></svg><svg class="hk-kr" style="left:60%;top:28%;width:12px;--g:-3.4s;--t:5.1s" viewBox="-12 -12 24 24"><use href="#hl-k1" x="-12" y="-12" width="24" height="24"/></svg></div><div class="hk-fx hk-s"><img class="hk-bh" src="gorsel/sicak-havlu-buhar-0.webp" alt="" width="320" height="520"  decoding="async" style="left:36%;width:29%;--g:0s;--t:6.2s;--r:-4deg;--x:-6%"><img class="hk-bh" src="gorsel/sicak-havlu-buhar-1.webp" alt="" width="320" height="520"  decoding="async" style="left:44%;width:32%;--g:-0.9s;--t:6.8s;--r:3deg;--x:4%"><img class="hk-bh" src="gorsel/sicak-havlu-buhar-2.webp" alt="" width="320" height="520"  decoding="async" style="left:52%;width:31%;--g:-1.8s;--t:6.4s;--r:6deg;--x:8%"><img class="hk-bh" src="gorsel/sicak-havlu-buhar-3.webp" alt="" width="320" height="520"  decoding="async" style="left:60%;width:29%;--g:-2.7s;--t:7s;--r:-3deg;--x:-4%"><img class="hk-bh" src="gorsel/sicak-havlu-buhar-4.webp" alt="" width="320" height="520"  decoding="async" style="left:48%;width:36%;--g:-3.6s;--t:6.6s;--r:1deg;--x:2%"><img class="hk-bh" src="gorsel/sicak-havlu-buhar-5.webp" alt="" width="320" height="520"  decoding="async" style="left:40%;width:30%;--g:-4.5s;--t:7.2s;--r:-5deg;--x:-8%"><img class="hk-bh" src="gorsel/sicak-havlu-buhar-2.webp" alt="" width="320" height="520"  decoding="async" style="left:57%;width:34%;--g:-5.4s;--t:6.9s;--r:4deg;--x:6%"></div><img class="hk-rl" src="gorsel/sicak-soguk-rulo-islak-havlu.webp" alt="" width="1100" height="453"  decoding="async"></div></div>
+<img id="logo" src="../../../gorseller/kaynak/gercek/logo-kobalt.png">
+<div id="h">Bir havlu,<br>iki karşılama.</div>
+<div id="tog"><span id="knob"></span><div id="ts"><svg viewBox="-12 -12 24 24" style="width:44px;height:44px;margin-right:14px;vertical-align:-8px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round"><circle r="4.5"/><path d="M0-10V-7M0 7V10M-10 0H-7M7 0H10M-7.1-7.1L-5-5M5 5L7.1 7.1M-7.1 7.1L-5 5M5-5L7.1-7.1"/></svg>Sıcak</div><div id="tc"><svg viewBox="-12 -12 24 24" style="width:44px;height:44px;margin-right:14px;vertical-align:-8px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round"><use href="#hl-k2" x="-12" y="-12" width="24" height="24"/></svg>Soğuk</div></div>
+<div class="tt" id="t1">Kışın ısıtıcıda yaklaşık <b style="color:#b8501c">70–80°C</b></div>
+<div class="tt" id="t2">Yazın buzdolabında <b style="color:#1638c4">+4°C</b></div>
+<div class="tt" id="t3"><b style="color:#0b2286">Logonuzla basılır.</b><br><span style="display:inline-block;margin-top:22px;background:#25D366;color:#fff;border-radius:999px;padding:16px 34px;font-weight:800;font-size:46px">WhatsApp · 0542 569 98 69</span></div>
+</div>
+<script>
+async function setup(){document.querySelector('.hk-ss').classList.add('hk-oyna');await Promise.all([...document.images].map(i=>i.decode().catch(()=>{})))}
+const cl=(x)=>Math.max(0,Math.min(1,x)),ease=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
+function mix(a,b,k){const p=s=>[1,3,5].map(i=>parseInt(s.substr(i,2),16));const A=p(a),B=p(b);return 'rgb('+A.map((v,i)=>Math.round(v+(B[i]-v)*k)).join(',')+')'}
+function render(t){
+  document.getAnimations().forEach(a=>{a.pause();a.currentTime=t*1000+20000});
+  const back=ease(cl((t-10)/0.6));const k=ease(cl((t-4.2)/0.8))*(1-back);               // 0 hot -> 1 cold
+  $('bgc').style.opacity=k;
+  document.querySelector('.hk-s').style.opacity=1-k;
+  document.querySelector('.hk-c').style.opacity=k;
+  document.querySelector('.hk-isik').style.opacity=1-k;
+  $('h').style.color=mix('#8a3412','#0b2286',k);
+  const ts=$('ts'),tc=$('tc'),kn=$('knob');
+  const x0=ts.offsetLeft,w0=ts.offsetWidth,x1=tc.offsetLeft,w1=tc.offsetWidth;
+  kn.style.left=(x0+(x1-x0)*k)+'px';kn.style.width=(w0+(w1-w0)*k)+'px';kn.style.background=mix('#b8501c','#1638c4',k);
+  ts.style.color=mix('#ffffff','#4a5570',k);tc.style.color=mix('#4a5570','#ffffff',k);
+  const e=cl((t-8.3)/0.5)*cl(1-2*back);
+  $('t1').style.opacity=t>9.9?cl(2*back-1):cl(1-2*k);$('t2').style.opacity=cl(2*k-1)*(1-e);$('t3').style.opacity=e;
+  const z=3.6+0.18*Math.sin(Math.PI*cl(t/10.6));const sc=document.querySelector('.hk-sahne');sc.style.transform='scale('+z+')';sc.style.left=(-(z-3.6)*150)+'px';document.querySelector('.hk-rl').style.filter='saturate('+(1-0.25*k)+') brightness('+(1+0.04*k)+') hue-rotate('+(-8*k)+'deg)';
+}
+function $(i){return document.getElementById(i)}
+</script></body></html>
