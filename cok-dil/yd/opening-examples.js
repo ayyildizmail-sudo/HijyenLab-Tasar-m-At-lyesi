@@ -22,11 +22,12 @@ function mount(doc){
   const missing=!s;canvas.hidden=missing;panel.querySelector('.sampleFaces').hidden=missing;
   for(const f of ['front','back'])doc.getElementById(f==='front'?'sampleFront':'sampleBack').setAttribute('aria-pressed',String(face===f));
   canvas.setAttribute('aria-label',s?'Tasarım örneği '+(index+1)+' · '+root.ProductCatalog.get(lastId).label+' · '+(face==='front'?'ön yüz':'arka yüz'):'');
-  if(!s||!image){releaseCanvas();return;}const r=s[face],box=canvas.getBoundingClientRect?.()||{width:321,height:321*610/1000},p=root.HijyenLabGalleryRaster?.plan(box.width,box.height,root.devicePixelRatio,r);
+  if(!s||!image){releaseCanvas();return;}const r=s[face],box=canvas.getBoundingClientRect?.()||{width:321,height:321*610/1000},p=root.HijyenLabGalleryRaster?.plan(box.width,box.height,root.devicePixelRatio,frameCrop(entries,r));
   if(!p){releaseCanvas();return;}if(canvas.width!==p.width)canvas.width=p.width;if(canvas.height!==p.height)canvas.height=p.height;
   c.clearRect(0,0,canvas.width,canvas.height);c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';
   c.drawImage(image,r[0],r[1],r[2],r[3],p.x,p.y,p.drawWidth,p.drawHeight);
  }
+ function frameCrop(entries,r){const a=Math.max(...entries.map(x=>x[face][2]/x[face][3]));return [0,0,r[2],r[2]/a];}
  function stop(){timerGeneration++;if(timer!==null){root.clearInterval(timer);timer=null;}}
  function releaseCanvas(){if(canvas.width!==1)canvas.width=1;if(canvas.height!==1)canvas.height=1;}
  function cancelPending(){if(pendingImage){pendingImage.onload=null;pendingImage.onerror=null;pendingImage.removeAttribute?.('src');pendingImage=null;}}
