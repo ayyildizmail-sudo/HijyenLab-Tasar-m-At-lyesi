@@ -21,8 +21,9 @@ const by2000=[...catalog].sort((x,y)=>P.deltaE2000(lab,P.rgbToLab(x.rgb))-P.delt
 assert.deepEqual(best.map(c=>c.code),by2000.map(c=>c.code));
 assert.equal(best[0].code,'B','ΔE2000 B seçer');assert.ok(P.deltaE76(lab,P.rgbToLab([25,25,150]))<P.deltaE76(lab,P.rgbToLab([40,0,160])),'eski ΔE76 A seçerdi');
 assert.ok(Math.abs(best[0].distance-P.deltaE2000(lab,P.rgbToLab(best[0].rgb)))<1e-9);
-// "Yakınlık zayıf" eşiği yeni ölçeğe göre; arayüz metni ΔE2000 yazar.
+// "Yakınlık zayıf" eşiği yeni ölçeğe göre.
 const app=fs.readFileSync('frontend/app.js','utf8'),html=fs.readFileSync('frontend/index.html','utf8');
 assert.ok(app.includes("if(matches[0].distance>6)desc.textContent+=' — yakınlık zayıf"));
-assert.ok(html.includes('ΔE2000')&&!html.includes('ΔE76'));
-console.log('PASS CIEDE2000: Sharma çiftleri ve simetri; öneri sıralaması ΔE2000; zayıf eşik 6; arayüz metni güncel.');
+// Madde 9 (18.12.2026): hesap ΔE2000 kalır ama müşteriye teknik sayı ve ΔE yazısı gösterilmez.
+assert.ok(!html.includes('ΔE')&&html.includes('Ekrandaki renge en yakın Pantone adaylarıdır'));assert.ok(!app.includes("' (ΔE '"),'aday satırında ΔE sayısı yok');
+console.log('PASS CIEDE2000: Sharma çiftleri ve simetri; öneri sıralaması ΔE2000; zayıf eşik 6; arayüz ΔE sayısı göstermez.');
