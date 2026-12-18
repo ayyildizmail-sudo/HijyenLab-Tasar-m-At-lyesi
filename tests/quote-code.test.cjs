@@ -1,0 +1,23 @@
+'use strict';
+// Madde 14: teklif kodu görselde ve dosya adında; görsel, mesaj ve tekrar sipariş aynı kodu kullanır.
+// eslint-disable-next-line @typescript-eslint/no-require-imports
+const assert = require('node:assert/strict'), fs = require('node:fs'), R = require('../frontend/reorder.js');
+assert.equal(R.fileName(), 'HijyenLab-On-Teklif.jpg', 'kod yokken eski ad');
+const o = { p: 'BM12', l: '25 × 30 cm Rulo Islak Havlu', f: 'Flambeau çiçeği', q: 5200, m: 'printed' };
+const a = R.ensure(o);
+assert.match(a, /^HL-[A-HJ-NP-Z2-9]{6}$/);
+assert.equal(R.ensure({ ...o }), a, 'aynı bilgi aynı kod');
+assert.equal(R.code(), a);
+assert.equal(R.fileName(), 'HijyenLab-On-Teklif-' + a + '.jpg');
+const b = R.ensure({ ...o, q: 10400 });
+assert.notEqual(b, a, 'adet değişince yeni kod');
+assert.equal(R.ensure({ ...o, p: 'YOK' }), null, 'bilinmeyen ürün');
+const app = fs.readFileSync('frontend/app.js', 'utf8');
+assert(app.includes("globalThis.HijyenLabReorder?.ensure?.("), 'görsel çizilmeden önce kod oluşur');
+assert(app.includes("c.fillText('Teklif kodu:',"), 'görselde teklif kodu');
+assert(app.includes("a.download=quoteCode?'HijyenLab-On-Teklif-'+quoteCode+'.jpg'"));
+assert(app.includes("downloadLocalImage(src,globalThis.HijyenLabReorder?.fileName?.()"));
+for (const f of ['experience-ui.js', 'design-share.js']) assert(fs.readFileSync('frontend/' + f, 'utf8').includes('HijyenLabReorder?.fileName?.()'), f);
+const reorder = fs.readFileSync('frontend/reorder.js', 'utf8');
+assert(!reorder.includes("current = null; currentKey = ''; return;"), 'özet gizlenince kod silinmez');
+console.log('PASS quote-code: kod görselde, dosya adında, mesajda aynı');

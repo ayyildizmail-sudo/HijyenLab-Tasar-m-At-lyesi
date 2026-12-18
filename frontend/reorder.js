@@ -47,6 +47,18 @@
 
   let current = null, currentKey = '';
   function code() { return current ? current.c : null; }
+  // Aynı teklif bilgisi için aynı kodu verir; bilgi değişince yeni kod üretir. Teklif görseli, mesaj ve tekrar sipariş aynı kodu kullanır.
+  function ensure(o) {
+    if (!o || !PRODUCTS.includes(o.p)) return null;
+    const key = JSON.stringify([o.p, o.l, o.f, o.q, o.m]);
+    if (key !== currentKey || !current) {
+      const next = normalize({ v: 1, c: newCode(), p: o.p, l: o.l, f: o.f, q: o.q, m: o.m || 'printed' });
+      if (!next) return null;
+      current = next; currentKey = key;
+    }
+    return current.c;
+  }
+  function fileName() { const c = code(); return c ? 'HijyenLab-On-Teklif-' + c + '.jpg' : 'HijyenLab-On-Teklif.jpg'; }
 
   function mount(doc) {
     const summary = doc.getElementById('summary');
@@ -68,12 +80,10 @@
       const sync = () => {
         let ctx = null; try { ctx = root.getHijyenLabSummaryHelpContext?.(); } catch { ctx = null; }
         const pid = root.selectedProductId;
-        if (!ctx || !PRODUCTS.includes(pid)) { if (!panel.hidden) panel.hidden = true; current = null; currentKey = ''; return; }
-        const key = JSON.stringify([pid, ctx.product, ctx.fragrance, ctx.quantity, ctx.printMode]);
-        if (key !== currentKey) {
-          currentKey = key;
-          current = normalize({ v: 1, c: newCode(), p: pid, l: ctx.product, f: ctx.fragrance, q: ctx.quantity, m: ctx.printMode || 'printed' });
-          if (!current) { panel.hidden = true; return; }
+        // Madde 14: özet gizliyken kod silinmez; teklif görseli çizilirken ensure() ile oluşan kod burada da aynı kalır.
+        if (!ctx || !PRODUCTS.includes(pid)) { if (!panel.hidden) panel.hidden = true; return; }
+        if (!ensure({ p: pid, l: ctx.product, f: ctx.fragrance, q: ctx.quantity, m: ctx.printMode })) { panel.hidden = true; return; }
+        if (codeEl.textContent !== current.c) {
           codeEl.textContent = current.c; input.value = linkFor(current, root.location.href); done.textContent = '';
           const img = doc.getElementById('finalImage')?.src;
           if (doc.getElementById('draftConsent')?.checked && img && img.startsWith('data:image/')) saveImage(current.c, img).catch(() => {});
@@ -122,7 +132,7 @@
     loadImage(order.c).then(rec => { if (rec && typeof rec.image === 'string' && rec.image.startsWith('data:image/')) { figure.src = rec.image; figure.hidden = false; } }).catch(() => {});
   }
 
-  const api = { newCode, encode, decode, linkFor, fromHash, message, normalize, minimumFor, code, mount };
+  const api = { newCode, encode, decode, linkFor, fromHash, message, normalize, minimumFor, code, ensure, fileName, mount };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else {
     root.HijyenLabReorder = api;

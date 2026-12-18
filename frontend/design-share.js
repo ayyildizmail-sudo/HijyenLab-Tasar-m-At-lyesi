@@ -94,7 +94,8 @@
     if (content === 'teklif') {
       const src = doc.getElementById('quoteImage') && doc.getElementById('quoteImage').getAttribute('src');
       if (!src) throw Error(t('Önce teklif görselini oluşturun.'));
-      return { dataURL: src, name: 'HijyenLab-on-teklif.jpg' };
+      let name = 'HijyenLab-On-Teklif.jpg'; try { name = root.HijyenLabReorder?.fileName?.() || name; } catch { /* kodsuz ad kalır */ }
+      return { dataURL: src, name };
     }
     const j = await designJpeg();
     return { dataURL: j.dataURL, name: 'HijyenLab-tasarim-onizleme.jpg' };
