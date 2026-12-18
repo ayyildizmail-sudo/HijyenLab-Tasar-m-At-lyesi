@@ -52,6 +52,7 @@ TEMA = {
                    numara=[(255, 255, 255)] * 3, numara_yazi=None, bag=(255, 255, 255), bag_ok=None, cila=True),
 }
 SOLUK_BANT = (214, 222, 236)
+BASLIK_F = min((sigdir(b, 50, KW - 118 - 26) for b in BASLIK), key=lambda s: s[1])
 
 
 def urun_xy(j):
@@ -112,7 +113,7 @@ def bantlar(c, tm, aktif):
         ny = (T['numara_yazi'] or T['bant'][i]) if on else SOLUK_BANT
         ortala_yaz(d, nc[0], nc[1] - 32, str(i + 1), F(56), ny + (255,))
         by = T['bant_yazi'] if on else (255, 255, 255)
-        f, px = sigdir(BASLIK[i], 50, KW - 118 - 26)
+        f, px = BASLIK_F  # üç başlık aynı boyda: en uzunu sığacak ölçü (18.12.2026)
         tx = x0 + KW - 118 - uzunluk(BASLIK[i], f) if RTL else x0 + 118
         yaz(d, (tx, y0 + BANT // 2 - 32 * px / 50), BASLIK[i], f, by + (255,))
     # adımlar arası bağlantı düğmeleri
