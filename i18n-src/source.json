@@ -338,9 +338,6 @@
  "Ana marka ve işletme bilgileri ürün üzerinde fikir vermek için uyarlandı. Çerçeve dışındaki küçük öğeler yoruma alınmadı; bunlar markanıza ait de olabilir. Turuncu alanların ayrımı belirsizdir. Özgün fotoğrafla karşılaştırın. Görünüm uygun mu? Bu bir baskı hazırlığı değildir.": [
   "flexo-design-ui.js"
  ],
- "Ana yazı grubu güvenle ayrılamadı; küçük yazılar otomatik büyütülmedi.": [
-  "experimental-packet-ui.js"
- ],
  "Anonim tercih kimliği bu tarayıcıda saklanamıyor.": [
   "fragrance-ui.js"
  ],
@@ -633,9 +630,6 @@
  ],
  "Belirlenecek": [
   "app.js"
- ],
- "Belirsiz / dışarıda bırakılan bölgeler": [
-  "experimental-packet-ui.js"
  ],
  "Belirtilen ön renk:": [
   "visitor-requests.js"
@@ -1070,21 +1064,6 @@
  "Daha sonra devam etmek ister misiniz? Taslak saklamayı siz açarsınız; ortak cihazda açmayın.": [
   "persona-ux.js"
  ],
- "Deneysel aday gösteriliyor. Onay, teklif ve klişe hesabına aktarılmadı.": [
-  "experimental-packet-ui.js"
- ],
- "Deneysel aday oluşturulamadı.": [
-  "experimental-packet-ui.js"
- ],
- "Deneysel modül yüklenemedi.": [
-  "experimental-packet-ui.js"
- ],
- "Deneysel yerleşim modülü yüklenemedi.": [
-  "experimental-packet-ui.js"
- ],
- "Deneysel önizleme · doğrulanmadı": [
-  "experimental-packet-ui.js"
- ],
  "Denizli": [
   "oshibori-spec.js",
   "product-catalog.js"
@@ -1150,9 +1129,6 @@
  ],
  "Doğrulanabilir teklif önizlemesi": [
   "app.js"
- ],
- "Doğrulanmamış deneysel ambalaj görünümü": [
-  "experimental-packet-ui.js"
  ],
  "Durdur": [
   "opening-examples.js"
@@ -1500,9 +1476,6 @@
  ],
  "Fotoğrafı referans olarak kullan": [
   "app.js"
- ],
- "Fotoğrafın tamamından otomatik deneysel aday hazırlanıyor…": [
-  "experimental-packet-ui.js"
  ],
  "Gerekirse daha net logo kaynağı aranır.": [
   "welcome-layout.js"
@@ -2550,9 +2523,6 @@
  "Otomatik fiyat için toplam 1, 2 veya 3 baskı rengini seçin. 4+ veya emin olmadığınız renkler için bizimle görüşün.": [
   "declared-quote.js"
  ],
- "Otomatik fotoğraf ayrıştırma denemesi. Ana marka ve işletme bilgileri, seçilen ürün üzerinde fikir vermek için gösterilir. Küçük çevre yazıları bu yorumun dışında bırakılır; özgün fotoğraf korunur. Baskıya hazırlık çalışması değildir.": [
-  "experimental-packet-ui.js"
- ],
  "Otomatik gösterim durduruldu.": [
   "opening-examples.js"
  ],
@@ -2838,9 +2808,6 @@
  ],
  "Seçilen ön yüz": [
   "index.html"
- ],
- "Seçilen ürün üzerinde deneysel yorum": [
-  "experimental-packet-ui.js"
  ],
  "Seçilen ürünün ambalaj görseli yüklenemedi. Ürünü yeniden seçip deneyin.": [
   "product-ui.js"
@@ -3468,12 +3435,6 @@
  "Turkuaz kutu seçilen ana marka ve işletme grubunu gösterir; dışarıdaki küçük çevre yazıları yoruma alınmadı.": [
   "flexo-design-ui.js"
  ],
- "Turkuaz kutudaki ana satır grubu büyütülerek yerleştirildi. Dışarıdaki küçük çevre yazıları gösterime alınmadı; otomatik gruplama üretici yazısını anlamsal olarak tanımaz.": [
-  "experimental-packet-ui.js"
- ],
- "Turuncu kutular belirsiz veya dışarıda bırakılan bölgeleri gösterir": [
-  "experimental-packet-ui.js"
- ],
  "Tüm fikirleri gördünüz": [
   "logo-design-ui.js"
  ],
@@ -3721,9 +3682,6 @@
   "index.html",
   "rear-preview.js"
  ],
- "Yerel deney tanısı": [
-  "experimental-packet-ui.js"
- ],
  "Yerel taslak depolaması kullanılamadı.": [
   "draft-store.js"
  ],
@@ -3786,9 +3744,6 @@
  ],
  "Yüklenen kaynak fotoğraf": [
   "white-carrier-ui.js"
- ],
- "Yüklenen özgün fotoğraf": [
-  "experimental-packet-ui.js"
  ],
  "Zemin Pantone talebi:": [
   "app.js"
@@ -3865,9 +3820,6 @@
  ],
  "baskı rengiyle hazır; tasarımınızı onaylayarak devam edin.": [
   "print-inks-ui.js"
- ],
- "belirsiz bölge turuncu kutuyla işaretlendi. Bu bölgelerde gerçek ince baskı da bulunabilir; eksiksiz koruma doğrulanmadı. Beyaz alanlar kâğıt/ambalaj boşluğu yorumudur; özgün mürekkep ayrımı doğrulanmış değildir.": [
-  "experimental-packet-ui.js"
  ],
  "cm havlu ölçüsüdür.": [
   "product-ui.js"
@@ -3992,9 +3944,6 @@
  ],
  "· Baskısız ürünlerde sabit": [
   "unprinted-ui.js"
- ],
- "· Deneysel yorum": [
-  "experimental-packet-ui.js"
  ],
  "· Dört kokudan birini seçebilirsiniz": [
   "unprinted-ui.js"
@@ -4299,9 +4248,6 @@
  ],
  "Özel zemin rengi": [
   "index.html"
- ],
- "Özgün fotoğraf · değiştirilmedi": [
-  "experimental-packet-ui.js"
  ],
  "Özgün fotoğraf; ambalaja uygulanan tasarım değildir": [
   "app.js"
