@@ -1,18 +1,18 @@
 'use strict';
-// Site renk uyumu (site listesi 3, 15.12.2026): ana düğme sitedeki turuncu hap, WhatsApp yeşili, en küçük yazı 12 px.
+// Site renk uyumu (site listesi 3, 15.12.2026; 18.12.2026 kararı: ana düğme petrol #007c91), WhatsApp yeşili, en küçük yazı 12 px.
 const test = require('node:test'), assert = require('node:assert/strict'), fs = require('node:fs'), path = require('node:path');
 const dir = 'frontend', css = f => fs.readFileSync(path.join(dir, f), 'utf8');
 test('renk değişkenleri siteyle aynı', () => {
   const s = css('style.css');
-  for (const v of ['--cta:#a8420c', '--cta-hover:#8f370a', '--wa:#25d366', '--wa-hover:#1ebe5a', '--wa-text:#0b2b17']) assert(s.includes(v), v);
+  for (const v of ['--cta:#007c91', '--cta-hover:#00687a', '--wa:#25d366', '--wa-hover:#1ebe5a', '--wa-text:#0b2b17']) assert(s.includes(v), v);
   assert.match(s, /\.primary\{background:var\(--cta\);color:#fff;[^}]*border-radius:999px\}/);
   assert.match(s, /\.primary:hover\{background:var\(--cta-hover\)/);
   assert.match(s, /\.waButton\{background:var\(--wa\)!important;[^}]*border-radius:999px/);
   assert.match(s, /\.waButton:hover\{background:var\(--wa-hover\)!important/);
 });
 test('ana eylem düğmeleri artık lacivert/mavi değil; WhatsApp düğmeleri orijinal WhatsApp yeşili', () => {
-  assert.match(css('welcome-layout.css'), /#focusUpload \{ min-height: 56px; background: var\(--cta, #a8420c\)/);
-  assert.match(css('customer-focus.css'), /main \.focusPrimary, main \.simplePrimary > \.focusPrimary \{ background: var\(--cta, #a8420c\)/);
+  assert.match(css('welcome-layout.css'), /#focusUpload \{ min-height: 56px; background: var\(--cta, #007c91\)/);
+  assert.match(css('customer-focus.css'), /main \.focusPrimary, main \.simplePrimary > \.focusPrimary \{ background: var\(--cta, #007c91\)/);
   assert(!css('customer-theme.css').includes('[data-customer-theme]'), 'logo rengine göre boyama yok (17.12.2026)');
   assert.match(css('contact-help.css'), /#contactWhatsApp \{ color: #fff; background: var\(--wa, #25d366\)/);
   assert.match(css('heater-product.css'), /\[href\^="https:\/\/wa\.me\/"\] \{ background: var\(--wa, #25d366\)/);
