@@ -484,3 +484,4 @@ Kullanıcı onayladı; çevirilerde bu farklar bilerek korunur:
 - Görsellerin küçük sürümleri yapılmadı: ölçümde kazanç sayfa başına 10–20 KB.
 - Atölye: hl_atolye_hazir gelince iframe.focus({preventScroll:true}) (ana sayfalar).
 - Kayma ölçümü (cls.js, 17 sayfa, 390/1280): en kötü 0,324 → 0,021; çoğu 0,000–0,005.
+- 18.12.2026 · KALICI (kullanıcı teyidi): Türkçe dışındaki dillerde iletişim e-posta ile. Telefon yalnızca alt bilgide; ilk ekranda WhatsApp + e-posta, alt şeritte WhatsApp + e-posta; üst menüye telefon düğmesi EKLENMEZ. Denetim 5 madde 3 bu nedenle kapatıldı.

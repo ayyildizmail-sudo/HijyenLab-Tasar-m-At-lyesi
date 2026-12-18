@@ -12,7 +12,7 @@
 
 ## Yayından önce yapılacaklar (onaylı)
 - Hatalar: 1 ISO rozetleri telefonda; 14-15 okunabilirlik ve telefon; 16 atölye klavye odağı (atölye kısmı atölye oturumuna); 23 sayfa kayması.
-- Satış: 6 menüde "Fiyat alın" (+ yabancı dillerde telefon); 2-3-24 WhatsApp sohbeti, atölye talep bildirimi, reklam kaynağı kodu; 4-11 numune ve formlar.
+- Satış: 6 menüde "Fiyat alın" (yabancı dillerde telefon EKLENMEZ: 30.11 kararı geçerli, e-posta ile devam — kullanıcı teyidi 18.12.2026); 2-3-24 WhatsApp sohbeti, atölye talep bildirimi, reklam kaynağı kodu; 4-11 numune ve formlar.
 - Yapı: 5 ana sayfa yeni sıra (önce/sonra gösterilecek); 17 atölye kutusu görseli; 12 ısıtıcı adresleri; 18 yabancı blog görselleri.
 - Metin/teknik: 19-20 metin düzeltmeleri; 21-22 SEO kelimeleri ve şema; 13 sunucu ayarları + yönlendirme listesi kontrolü; 26-27 paket sadeleşmesi, logo servis çağrılarının çıkması, prova listesi.
 - Seçilmedi: 7-8 ürün sayfası yeni sıra ve belge PDF'leri; 10 Hakkımızda sayfası.

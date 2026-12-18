@@ -224,7 +224,7 @@ Yalnız doğrulamada "doğru" çıkan bulgulardan, öncelik sırasıyla. İlk 10
 
 1. Yabancı dil atölye kapaklarında (görsel ve video) 3. adımı "fiyatınızı görün" yerine "teklifinizi alın" yapın; çizim aynı kalsın.
 2. Telefonda ürün sayfalarında alt WhatsApp/telefon şeridini açılıştan itibaren gösterin (rulo sayfası 360 px dahil).
-3. Yabancı dillerin üst menüsüne, ilk ekranına ve ürün sayfalarına kobalt telefon düğmesi ekleyin (KARARLAR.md satır 15).
+3. ~~Yabancı dillerin üst menüsüne, ilk ekranına ve ürün sayfalarına kobalt telefon düğmesi ekleyin.~~ **Kapatıldı (18.12.2026):** kullanıcı 30.11 kararını teyit etti; yabancı dillerde e-posta ile devam.
 4. 360×740 telefonda çerez şeridini tek satıra indirin ya da ilk ekran görselini kısaltın; dört düğme ve destek satırı şeridin üstünde kalsın.
 5. Atölye kapak videosuna durdur/oynat düğmesi ekleyin ya da birkaç turdan sonra son karede durdurun.
 6. Yabancı dillerdeki üç Türkçe yazılı paket görselini (40 sayfa) ve 30 paylaşım kartını her dilin çevrilmiş paket görseliyle değiştirin, boş alt metni doldurun.
