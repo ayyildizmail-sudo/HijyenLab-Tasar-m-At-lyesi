@@ -132,7 +132,7 @@ Bu dosya yeni bir tasarım önermez. Mevcut sitenin (kaynak/stil/parca/*.css ve 
 - Ana sayfa tasarımına, istenmedikçe dokunmak.
 - Atölye koduna (cok-dil/) dokunmak; atölyede bulunan sorunlar atölye oturumuna rapor edilir.
 - Kullanıcı onayı olmadan canlı siteye veya önizlemeye göndermek. Görünür her değişiklik önce öncesi/sonrası ile gösterilir.
-- Elle seçilmiş "yapay zekâ işi" kalıplar: kart içinde kart, her başlığın üstünde yuvarlak simge kutusu, gri zemin üstünde gri yazı, mor-mavi gradyan.
+- Gri zemin üstünde soluk gri yazı ve mor-mavi renk geçişi (gradyan) kullanılmaz. Ürün sayfalarındaki simge kutulu kartlar sitenin kendi tasarımıdır; korunur.
 
 ## 8. Denetim
 
