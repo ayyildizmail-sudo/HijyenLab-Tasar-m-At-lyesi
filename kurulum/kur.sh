@@ -116,6 +116,11 @@ print("%dx%d" % Image.open(r["jpg"]).size)
 ' 2>&1 | tail -1)"
 if [ "$TG" = "1800x3900" ]; then say "Teklif görseli: TAMAM (örnek çizildi, 1800x3900)"; else say "Teklif görseli: HATA ($TG)"; fi
 
+# 6b) Hosting kontrolü (yalnız okur): Python sürümü, mail sunucusuna ve OpenStreetMap'e bağlantı, SPF/DKIM/DMARC
+say ""
+say "== Hosting kontrolü =="
+say "$(cd "$UYG" && timeout 120 "$PY" hosting_kontrol.py 2>&1)"
+
 # 7) Uygulamayı yeniden başlat ve adresi dene
 mkdir -p "$UYG/tmp" && touch "$UYG/tmp/restart.txt"
 sleep 3

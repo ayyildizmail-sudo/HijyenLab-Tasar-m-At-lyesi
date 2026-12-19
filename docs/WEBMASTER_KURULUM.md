@@ -70,12 +70,24 @@ Klasör yapısı (ZIP açılınca):
    Bu komut gelen kutusunu okur, taslak hazırlar, günlük yedek alır. MAİL GÖNDERMEZ.
    Şifreler girilene kadar cron.log'da "Gelen kutusu: HATA: IMAP ayarları eksik" satırı görmek normaldir; diğer işler yine çalışır.
 
-6. DMARC kaydı (DNS / Zone Editor): SPF ve DKIM zaten var, DMARC eksik. Şu TXT kaydını ekleyin:
-     Ad: _dmarc.hijyenlab.com
-     Değer: v=DMARC1; p=none
-     (rua= eklemeyin: raporlar uygulamanın okuduğu info@ kutusuna düşmesin.)
+6. DNS — SPF / DKIM / DMARC (19.12.2026 kontrolü: DNS bu hosting'de, ns1/ns2.cprapid.com; Cloudflare'de DEĞİL)
+   a) SPF: VAR (v=spf1 ip4:31.210.57.74 +a +mx ~all). Panel aynı sunucudan gönderdiği için yeterli. DOKUNMAYIN;
+      ikinci bir v=spf1 kaydı eklemeyin. Bir gün başka bir gönderici eklenecekse aynı kayda "include:..." olarak
+      birleştirilir (alan adında tek SPF kaydı olmalı).
+   b) DKIM: VAR (default._domainkey). cPanel > Email Deliverability'de "Valid" görünmeli. "Repair" önerisi çıkarsa
+      önce bize sorun.
+   c) DMARC: YOK. cPanel > Zone Editor > hijyenlab.com > + Add Record > TXT:
+        Ad: _dmarc.hijyenlab.com
+        Değer: v=DMARC1; p=none
+      p=none yalnız izleme modudur, hiçbir maili engellemez. (rua= eklemeyin: raporlar uygulamanın okuduğu info@
+      kutusuna düşmesin.) Birkaç hafta sorun görülmezse ileride p=quarantine konuşulur.
+   d) Cloudflare: atolye.hijyenlab.com için alan adının nameserver'ı Cloudflare'e taşınacaksa ÖNCE bize haber verin.
+      Taşınırsa bütün kayıtlar (A, MX, SPF/TXT, default._domainkey, _dmarc, mail, panel) Cloudflare'e AYNEN girilmeli;
+      mail ile ilgili kayıtlar "DNS only" (gri bulut) olmalı. Yoksa info@ mail alamaz. Mümkünse nameserver'ı
+      değiştirmeden yalnız atolye alt alan adı için kayıt eklemek daha güvenlidir.
+   kur.sh SPF/DKIM/DMARC durumunu kendisi sorgulayıp KURULUM_RAPORU.txt'ye yazar.
 
-7. Dışa bağlantılar (sunucudan çıkışa açık olmalı):
+7. Dışa bağlantılar (sunucudan çıkışa açık olmalı; kur.sh ilk ikisini kendisi dener ve rapora yazar):
      - mail.hijyenlab.com : 993 (IMAP SSL) ve 465 (SMTP SSL) - aynı sunucu
      - overpass-api.de : 443 (OpenStreetMap'ten işletme arama)
      - işletmelerin web siteleri : 443/80 (herkese açık iletişim e-postasını bulmak için, robots.txt'ye uyar, 2 sn arayla)
@@ -84,10 +96,12 @@ Klasör yapısı (ZIP açılınca):
 
 == 4) BİZE DÖNÜŞ ==
 
-Kurulum bitince lütfen şunları yazın:
-- Hangi Python sürümü kuruldu, panel.hijyenlab.com açılıyor mu?
-- pytest sonucu (kaç test geçti / hata varsa çıktısı)
+Kurulum bitince lütfen KURULUM_RAPORU.txt'yi gönderin (Python sürümü, testler, bağlantılar, DNS durumu içinde yazar) ve:
+- panel.hijyenlab.com açılıyor mu?
 - Cron'un ilk çalışmasından sonra cron.log içeriği
+- Cron (zamanlayıcı) hosting'de en sık kaç dakikada bir çalışabiliyor?
+- Tanıtım mailleri için ayrı satis@hijyenlab.com kutusu: uygun görürseniz açın ve haber verin (şifresini Hakan Bey
+  girecek, panel ayarını biz yapacağız).
 - Haftalık dış yedek: panel her hafta şifreli bir yedek dosyasını (en fazla ~18 MB) mail olarak gönderecek. Bizim mail
   kutularımız panelle aynı sunucuda olduğu için hosting çökerse ya da cPanel ele geçirilirse yedek de kaybolur.
   Hosting'den bağımsız bir adres mi önerirsiniz (ör. Gmail), yoksa sunucunun başka bir veri merkezine dış yedeği var mı?
