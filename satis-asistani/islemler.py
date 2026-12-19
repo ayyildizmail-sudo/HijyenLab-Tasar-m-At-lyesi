@@ -100,18 +100,45 @@ def sektor_eki(con, musteri: dict | None) -> str | None:
 
 # --- Tanıtım ve hatırlatma taslakları ---------------------------------------
 
-def tanitim_taslaklari_olustur(adet: int = 10, ilerleme=print) -> int:
+TANITIM_ADAYI = "durum='yeni' AND mevcut_musteri=0 AND eposta IS NOT NULL AND eposta!=''"
+
+
+def tanitim_secenekleri(con) -> dict:
+    """Panel 'Taslak yaz' kutusu için: e-postası olan yeni işletmelerin bölge ve sektör sayıları."""
+    bolgeler: dict[str, int] = {}
+    for sutun in ("ilce", "sehir"):
+        for r in con.execute(f"SELECT {sutun} d, COUNT(*) n FROM musteri WHERE {TANITIM_ADAYI} "
+                             f"AND {sutun} IS NOT NULL AND TRIM({sutun})!='' GROUP BY {sutun}"):
+            ad = r["d"].strip()
+            bolgeler.setdefault(ad, 0)
+            bolgeler[ad] = max(bolgeler[ad], r["n"])   # ilçe ve şehir adı aynıysa (ör. Ordu) çift sayılmaz
+    sektorler = {r["d"]: r["n"] for r in con.execute(
+        f"SELECT tur d, COUNT(*) n FROM musteri WHERE {TANITIM_ADAYI} AND tur IS NOT NULL AND tur!='' "
+        "GROUP BY tur ORDER BY n DESC")}
+    return {"bolgeler": dict(sorted(bolgeler.items(), key=lambda x: x[0].casefold())), "sektorler": sektorler}
+
+
+def tanitim_taslaklari_olustur(adet: int = 10, bolge: str = "", sektor: str = "", ilerleme=print) -> int:
+    """bolge: ilçe veya şehir adı (boşsa hepsi); sektor: sektör kodu (boşsa hepsi)."""
     with vt.is_kilidi("tanitim"):
-        return _tanitim_taslaklari(adet, ilerleme)
+        return _tanitim_taslaklari(adet, ilerleme, bolge.strip(), sektor.strip())
 
 
-def _tanitim_taslaklari(adet: int, ilerleme) -> int:
+def _tanitim_taslaklari(adet: int, ilerleme, bolge: str = "", sektor: str = "") -> int:
     olusan = 0
+    kosul, deger = TANITIM_ADAYI, []
+    if bolge:
+        kosul += " AND (TRIM(ilce)=? COLLATE NOCASE OR TRIM(sehir)=? COLLATE NOCASE)"
+        deger += [bolge, bolge]
+    if sektor:
+        kosul += " AND tur=?"
+        deger.append(sektor)
     with vt.baglanti() as con:
         adaylar = con.execute(
-            "SELECT * FROM musteri WHERE durum='yeni' AND mevcut_musteri=0 AND eposta IS NOT NULL AND eposta!='' "
-            "ORDER BY puan DESC, id LIMIT ?", (adet * 2,)
+            f"SELECT * FROM musteri WHERE {kosul} ORDER BY puan DESC, id LIMIT ?", (*deger, adet * 2)
         ).fetchall()
+        if not adaylar:
+            ilerleme("  Bu seçime uyan, e-postası olan yeni işletme yok.")
         for m in adaylar:
             if olusan >= adet:
                 break

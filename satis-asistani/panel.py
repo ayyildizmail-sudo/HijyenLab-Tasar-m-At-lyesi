@@ -224,6 +224,7 @@ def ozet():
         cikis = con.execute("SELECT COUNT(*) FROM mail WHERE cikis_incele=1").fetchone()[0]
         islenemeyen = con.execute("SELECT COUNT(*) FROM mail WHERE kategori='islenemedi' AND insan_baksin=1").fetchone()[0]
         deneme_kayit = vt.deneme_kaydi_sayisi(con)
+        tanitim_sec = islemler.tanitim_secenekleri(con)
         atolye_bekleyen = con.execute("SELECT COUNT(*) FROM atolye_talep WHERE bakildi=0").fetchone()[0]
     eksikler = [] if AYAR.deneme_modu else islemler.canli_gonderim_eksikleri()
     import dis_yedek
@@ -232,7 +233,7 @@ def ozet():
                            limit=AYAR.gunluk_tanitim_limiti, epostali=epostali, turler=musteri_bul.TURLER,
                            yedekler=yedek.yedekleri_listele()[:5], cikis=cikis, islenemeyen=islenemeyen,
                            deneme_kayit=deneme_kayit, eksikler=eksikler, dis=dis,
-                           atolye_bekleyen=atolye_bekleyen)
+                           atolye_bekleyen=atolye_bekleyen, tanitim_sec=tanitim_sec)
 
 
 @app.post("/deneme-sifirla")
@@ -251,7 +252,8 @@ def is_baslat(ad):
     if ad == "gelen":
         ok = arka_planda("Gelen kutusu kontrolü", islemler.gelen_kutusunu_isle)
     elif ad == "tanitim":
-        ok = arka_planda("Tanıtım taslakları", islemler.tanitim_taslaklari_olustur, int(f.get("adet", 10)))
+        ok = arka_planda("Tanıtım taslakları", islemler.tanitim_taslaklari_olustur, int(f.get("adet", 10)),
+                         f.get("bolge", ""), f.get("sektor", ""))
     elif ad == "hatirlatma":
         ok = arka_planda("Hatırlatma taslakları", islemler.hatirlatma_taslaklari_olustur)
     elif ad == "teklif_takip":

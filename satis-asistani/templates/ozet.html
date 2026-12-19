@@ -35,6 +35,10 @@
     <h3>3. Tanıtım taslakları</h3>
     <p class="soluk">E-postası olan {{ epostali }} yeni işletme var. Her birine özel mail yazılır, siz onaylamadan gitmez.</p>
     <form method="post" action="{{ url_for('is_baslat', ad='tanitim') }}"><input type="hidden" name="csrf" value="{{ csrf }}">
+      <div style="margin-bottom:8px">
+        <select name="bolge"><option value="">Tüm bölgeler</option>{% for b, n in tanitim_sec.bolgeler.items() %}<option value="{{ b }}">{{ b }} ({{ n }})</option>{% endfor %}</select>
+        <select name="sektor"><option value="">Tüm sektörler</option>{% for k, n in tanitim_sec.sektorler.items() %}<option value="{{ k }}">{{ turler.get(k, k) }} ({{ n }})</option>{% endfor %}</select>
+      </div>
       <input name="adet" value="10" size="3"> işletme için <button>Taslak yaz</button></form>
     <form method="post" action="{{ url_for('is_baslat', ad='hatirlatma') }}" style="margin-top:8px"><input type="hidden" name="csrf" value="{{ csrf }}">
       <button class="ikincil">Cevap vermeyenlere hatırlatma hazırla</button></form>
