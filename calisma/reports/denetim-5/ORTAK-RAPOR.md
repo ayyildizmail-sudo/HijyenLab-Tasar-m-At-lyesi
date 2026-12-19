@@ -226,7 +226,7 @@ Yalnız doğrulamada "doğru" çıkan bulgulardan, öncelik sırasıyla. İlk 10
 2. Telefonda ürün sayfalarında alt WhatsApp/telefon şeridini açılıştan itibaren gösterin (rulo sayfası 360 px dahil).
 3. ~~Yabancı dillerin üst menüsüne, ilk ekranına ve ürün sayfalarına kobalt telefon düğmesi ekleyin.~~ **Kapatıldı (18.12.2026):** kullanıcı 30.11 kararını teyit etti; yabancı dillerde e-posta ile devam.
 4. ~~360×740 telefonda çerez şeridini tek satıra indirin ya da ilk ekran görselini kısaltın; dört düğme ve destek satırı şeridin üstünde kalsın.~~ **Kapatıldı (18.12.2026):** ≤380 px telefonda ilk ekran fotoğrafı kısaldı (paketler orantılı), çerez şeridi inceldi; "Logonuzla fiyat alın" 11 dilde şeridin üstünde. 390 px ve üstü değişmedi.
-5. Atölye kapak videosuna durdur/oynat düğmesi ekleyin ya da birkaç turdan sonra son karede durdurun.
+5. ~~Atölye kapak videosuna durdur/oynat düğmesi ekleyin ya da birkaç turdan sonra son karede durdurun.~~ **Kapatıldı (19.12.2026):** kapak köşesinde durdur/oynat düğmesi (klavyeyle de, 11 dilde ekran okuyucu adı); video 3 turdan sonra son karede durur; "hareketi azalt" açıkken hiç oynamaz.
 6. Yabancı dillerdeki üç Türkçe yazılı paket görselini (40 sayfa) ve 30 paylaşım kartını her dilin çevrilmiş paket görseliyle değiştirin, boş alt metni doldurun.
 7. Arapça ana sayfa paylaşım kartını diğer dillerin şablonuyla (logo, başlık, iki etiket) yeniden üretin.
 8. Arapça ana sayfada yazı tipi sırasına "Noto Sans Arabic"i ekleyin ve ölçümle doğrulayın.
