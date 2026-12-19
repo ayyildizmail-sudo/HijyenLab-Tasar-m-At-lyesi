@@ -13,13 +13,10 @@ import kurallar as kr
 from tests.test_temel import gelen, sahte_cevap, sahte_siniflandirma
 
 LOGO = Path(__file__).resolve().parents[2] / "tanitim" / "varliklar" / "logonuz_siyah.png"
-tarayici_yok = pytest.mark.skipif(tg.tarayici_bul() is None, reason="Chrome/Edge yok")
-
-
 @pytest.fixture
 def sahte_gorsel(monkeypatch, tmp_path):
     """Tarayıcı gerektirmeden: görsel çizimi taklit edilir, hesap gerçek."""
-    def ciz(html_yolu, jpg_yolu):
+    def ciz(v, x, jpg_yolu):
         jpg_yolu.write_bytes(b"\xff\xd8\xff\xe0JPGSAHTE")
         return jpg_yolu
     monkeypatch.setattr(tg, "jpg_ciz", ciz)
@@ -168,8 +165,37 @@ def test_panel_teklif_akisi(sahte_gorsel):
     assert c.get("/teklifler").status_code == 200
 
 
-@tarayici_yok
-def test_gercek_gorsel_cizimi(tmp_path):
-    r = tg.olustur("HL-2026-1125-09", "ÖRNEK RESTORAN", "İstanbul", [tg.Secenek("BM12")], LOGO, tmp_path)
+def test_gercek_gorsel_tarayicisiz_cizilir(tmp_path, monkeypatch):
+    """Chrome/tarayıcı yok: görsel Pillow ile çizilir; dışarıda hiçbir program çalıştırılmaz."""
+    import subprocess
+    monkeypatch.setattr(subprocess, "run", lambda *a, **k: (_ for _ in ()).throw(AssertionError("program çalıştı")))
+    monkeypatch.setenv("PATH", "")
+    r = tg.olustur("HL-2026-1125-09", "ÖRNEK RESTORAN İĞÜŞÇÖ", "İstanbul", [tg.Secenek("BM12")], LOGO, tmp_path)
     from PIL import Image
-    assert Image.open(r["jpg"]).size == (1800, 3900)
+    im = Image.open(r["jpg"])
+    assert im.size == (1800, 3900) and im.format == "JPEG"
+    assert not list(tmp_path.glob("*.html"))
+
+
+def test_turkce_harfler_yazi_tipinde_var():
+    for kalinlik in (400, 600, 700):
+        f = tg._font(30, kalinlik)
+        yok = f.getmask("\uffff").getbbox()
+        for harf in "İıŞşĞğÜüÖöÇç×₺·":
+            assert f.getmask(harf).getbbox() != yok, (kalinlik, harf)
+
+
+def test_uc_secenek_ve_arka_baski_sayfaya_sigar(tmp_path):
+    """Eski Chrome çiziminde 3 seçenek + ön/arka baskıda sayfanın altı kesiliyordu."""
+    sec = [tg.Secenek("BM12"), tg.Secenek("BM21", zemin="lacivert", renkler=["beyaz"], logo_rengi="beyaz"),
+           tg.Secenek("BM545", arka_baski=True)]
+    yakala = {}
+    asil = tg._sayfa
+    def izle(v, x, olcek):
+        c, sigdi = asil(v, x, olcek)
+        yakala["sigdi"] = sigdi
+        return c, sigdi
+    import unittest.mock as um
+    with um.patch.object(tg, "_sayfa", izle):
+        tg.olustur("HL-2026-1125-10", "Mavi Koy Otel", "Bodrum", sec, LOGO, tmp_path)
+    assert yakala["sigdi"]

@@ -1,27 +1,22 @@
-"""Fiyat teklifi görseli: seçenekler → mockup(lar) → HTML → telefon ekranı JPG.
+"""Fiyat teklifi görseli: seçenekler → mockup(lar) → telefon ekranı JPG.
 
 Hakan Bey'in kalıcı teklif şablonu (KURALLAR.md) birebir uygulanır:
 900×1950 px sayfa, 2× → 1800×3900 JPG; zemin #cfe0f1, çizgi #1f5f96, yazı #0b3558.
 Rakamlar YALNIZ teklif_hesapla.py'den gelir; elle tutar yazılmaz.
 
-Görsel, bilgisayarda kurulu Chrome / Edge / Chromium ile çizilir (başka bir programa
-veya internete gerek yok). Tarayıcı bulunamazsa .env içinde CHROME_YOLU verilir.
+Görsel Pillow ile doğrudan çizilir: Chrome/tarayıcı, internet ya da başka bir program gerekmez.
+Yazı tipi pakette gelir (fontlar/Inter, SIL OFL lisanslı; Türkçe karakterleri eksiksiz).
 """
 from __future__ import annotations
 
-import html
-import os
-import shutil
-import subprocess
 import sys
-import tempfile
 from dataclasses import dataclass, field
 from datetime import date, timedelta
-from glob import glob
+from functools import lru_cache
 from pathlib import Path
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageDraw, ImageFont
 
 import teklif_hesapla as TH
 from ayarlar import fiyatlar
@@ -49,31 +44,6 @@ ZEMIN_RGB = {"beyaz": (255, 255, 255), "siyah": (0, 0, 0), "lacivert": (11, 40, 
              "gri": (120, 120, 125), "turuncu": (230, 110, 20), "sarı": (245, 195, 0), "mor": (90, 40, 120)}
 LOGO_RENK = {"siyah": (20, 20, 20), "beyaz": (255, 255, 255), "lacivert": (11, 40, 80), "kırmızı": (214, 30, 36),
              "altın": (196, 154, 32), "yeşil": (20, 110, 60)}
-
-CSS = """*{box-sizing:border-box}html,body{margin:0}body{width:900px;height:1950px;overflow:hidden;background:#fff;font-family:"Inter","Segoe UI","DejaVu Sans",Arial,sans-serif;color:#13294b;display:flex;flex-direction:column}
-.hd{background:#cfe0f1;border-bottom:5px solid #1f5f96;padding:110px 34px 24px;display:flex;justify-content:space-between;align-items:center}
-.hd img{height:70px;mix-blend-mode:multiply}.hd .r{text-align:right}.hd .t{font-size:40px;font-weight:700;color:#0b3558}.hd .m{font-size:21px;color:#1d3555;margin-top:6px;line-height:1.45}
-.w{flex:1;padding:14px 34px 0;display:flex;flex-direction:column;justify-content:space-between}
-.mk{text-align:center;position:relative;z-index:0}.mk img{width:600px;margin:6px 0 -34px}.mk.oa img{width:360px;margin:-4px 0 -8px}
-h2{font-size:48px;margin:0;text-align:center;position:relative;z-index:1}.ab{text-align:center;font-size:26px;color:#1d3555}
-h3{font-size:28px;margin:4px 0 12px;color:#1f4f82;text-align:center}
-.ch{text-align:center}.chip{display:inline-block;background:#e4eef8;border:1px solid #c6d9ec;border-radius:22px;padding:7px 15px;margin:0 4px 9px;font-size:24px}
-table{width:100%;border-collapse:collapse;font-size:30px}td{padding:13px 4px;border-bottom:1px solid #d9e4ef}td:last-child{text-align:right;font-weight:700;white-space:nowrap}
-.tot{background:#cfe0f1;border-left:12px solid #0b3558;border-radius:18px;padding:18px 28px;display:flex;justify-content:space-between;align-items:center;color:#0b3558}
-.tot .l{font-size:28px;font-weight:700}.tot .s{font-size:22px;color:#1d3555;margin-top:4px}.tot .v{font-size:60px;font-weight:700;white-space:nowrap}
-.g div{background:#e4eef8;border:1px solid #c6d9ec;border-radius:14px;padding:11px 22px;font-size:25px;line-height:1.32;margin-bottom:9px}.g b{display:block;font-size:21px;letter-spacing:1.5px;color:#0b3558;margin-bottom:3px}
-.n{font-size:20px;color:#3d5573;margin:2px 2px 12px}
-.ft{background:#cfe0f1;border-top:5px solid #1f5f96;padding:16px 34px 60px;font-size:20px;font-weight:600;color:#1d3555;text-align:center;line-height:1.5}
-.card{border:2px solid #c6d9ec;border-radius:18px;padding:6px 22px 14px;background:#fff}
-.card .im{text-align:center}.card .im img{width:400px;margin:0 0 -18px}
-.card .k{font-size:20px;font-weight:700;color:#fff;background:#1f5f96;border-radius:10px;padding:3px 12px;display:inline-block;letter-spacing:1px}
-.card .p{font-size:26px;font-weight:700;margin:6px 0 4px}.card .d{font-size:20px;line-height:1.5;color:#26405e}.card .d b{float:right;color:#13294b}
-.card .tt{margin-top:6px;border-top:2px solid #c6d9ec;padding-top:6px;display:flex;justify-content:space-between;align-items:baseline}
-.card .tt span{font-size:20px;font-weight:700;color:#0b3558}.card .tt strong{font-size:40px;color:#0b3558}
-.card+.card{margin-top:12px}"""
-
-e = html.escape
-
 
 @dataclass
 class Secenek:
@@ -123,7 +93,7 @@ def logo_hazirla(kaynak: Path, hedef: Path, renk: str = "orijinal") -> Path:
     return hedef
 
 
-# --- Hesap ve HTML ----------------------------------------------------------------
+# --- Hesap ----------------------------------------------------------------
 
 def _renk_metni(renkler: list[str], zemin: str) -> str:
     adlar = [r for r in renkler if r.strip().lower() != "beyaz"]
@@ -158,79 +128,274 @@ def _tablo(h, teslim: str, renk_sayisi: int) -> list[tuple[str, str]]:
     return satir
 
 
-def html_olustur(v: dict, x: list[dict]) -> str:
-    bas = (f'<div class="hd"><img src="{HL_LOGO.as_uri()}"><div class="r"><div class="t">FİYAT TEKLİFİ</div>'
-           f'<div class="m">Tarih {e(v["tarih"])}<br>No {e(v["teklif_no"])}</div></div></div>')
-    ab = f'<div class="ab">{e(v["alt_baslik"])}</div>' if v.get("alt_baslik") else ""
-    sure = 20 if all(s["s"].tekrar_siparis for s in x) else 25
-    alt = (f'<div class="g"><div><b>KOKU</b>{e(v.get("koku") or KOKULAR)}</div><div><b>ÜRETİM SÜRESİ</b>Grafik onayı '
-           f've ön ödeme sonrası yaklaşık {sure} gün.</div><div><b>ÖDEME</b>{ODEME}</div></div>'
-           '<div class="n">Aynı grafikle tekrar siparişte klişe bedeli alınmaz.</div>')
-    ft = ('<div class="ft">İKA Kurumsal Tedarik Hizmetleri Ltd. Şti.<br>'
-          'hijyenlab.com · info@hijyenlab.com · 0 (542) 569 98 69</div>')
+# --- Çizim (Pillow; tarayıcı gerekmez) ----------------------------------------------
+# Ölçüler CSS pikseli gibi düşünülür (sayfa 900×1950), çizim K=2 katında yapılır (1800×3900 JPG).
+
+K = 2
+SAYFA_G, SAYFA_Y = 900, 1950
+FONT_KLASORU = KLASOR / "fontlar"
+FONT_DOSYA = {400: "Inter-Regular.otf", 600: "Inter-SemiBold.otf", 700: "Inter-Bold.otf"}
+R_ZEMIN, R_CIZGI, R_KOYU, R_YAZI = "#cfe0f1", "#1f5f96", "#0b3558", "#13294b"
+R_IKINCIL, R_ACIK, R_KENAR, R_AYRAC = "#1d3555", "#e4eef8", "#c6d9ec", "#d9e4ef"
+
+
+@lru_cache(maxsize=64)
+def _font(boyut: float, kalinlik: int = 400) -> ImageFont.FreeTypeFont:
+    yol = FONT_KLASORU / FONT_DOSYA[kalinlik]
+    if not yol.exists():
+        raise TeklifHatasi(f"Yazı tipi dosyası eksik: {yol}")
+    return ImageFont.truetype(str(yol), round(boyut * K))
+
+
+def _gen(metin: str, boyut: float, kalinlik: int = 400, aralik: float = 0) -> float:
+    """Metin genişliği (CSS px)."""
+    return _font(boyut, kalinlik).getlength(metin) / K + aralik * max(len(metin) - 1, 0)
+
+
+def _sar(metin: str, boyut: float, kalinlik: int, genislik: float) -> list[str]:
+    satirlar, sat = [], ""
+    for kelime in metin.split():
+        aday = f"{sat} {kelime}".strip()
+        if sat and _gen(aday, boyut, kalinlik) > genislik:
+            satirlar.append(sat)
+            sat = kelime
+        else:
+            sat = aday
+    return satirlar + ([sat] if sat else [])
+
+
+class _Tuval:
+    def __init__(self):
+        self.im = Image.new("RGB", (SAYFA_G * K, SAYFA_Y * K), "white")
+        self.d = ImageDraw.Draw(self.im)
+
+    def kutu(self, x, y, g, h, dolgu=None, kenar=None, kalin=1, yaricap=0):
+        k = [round(x * K), round(y * K), round((x + g) * K) - 1, round((y + h) * K) - 1]
+        self.d.rounded_rectangle(k, radius=yaricap * K, fill=dolgu, outline=kenar,
+                                 width=round(kalin * K) if kenar else 0)
+
+    def yazi(self, x, y, metin, boyut, kalinlik=400, renk=R_YAZI, hiza="sol", satir=1.21, aralik=0.0):
+        """y: satır kutusunun üstü. Metin satır kutusunda dikey ortalanır."""
+        g = _gen(metin, boyut, kalinlik, aralik)
+        if hiza == "orta":
+            x -= g / 2
+        elif hiza == "sag":
+            x -= g
+        f = _font(boyut, kalinlik)
+        orta = (y + boyut * satir / 2) * K
+        if not aralik:
+            self.d.text((x * K, orta), metin, font=f, fill=renk, anchor="lm")
+            return
+        for harf in metin:   # harf aralığı (küçük etiketler)
+            self.d.text((x * K, orta), harf, font=f, fill=renk, anchor="lm")
+            x += f.getlength(harf) / K + aralik
+
+    def resim(self, im: Image.Image, x, y, g):
+        h = g * im.height / im.width
+        kucuk = im.resize((round(g * K), round(h * K)), Image.LANCZOS)
+        if kucuk.mode == "RGBA":
+            self.im.paste(kucuk, (round(x * K), round(y * K)), kucuk)
+        else:
+            self.im.paste(kucuk.convert("RGB"), (round(x * K), round(y * K)))
+        return h
+
+
+def _cipler(c: _Tuval | None, ciplar: list[str], y: float, x0: float, gen: float) -> float:
+    """Ortalanmış, satıra sığdırılmış etiketler. Dönüş: kullanılan yükseklik."""
+    boy, ic_x, ic_y, ara = 24, 15, 7, 8
+    satirlar, sat, sat_g = [], [], 0.0
+    for ch in ciplar:
+        w = _gen(ch, boy) + 2 * ic_x + 2
+        if sat and sat_g + ara + w > gen:
+            satirlar.append((sat, sat_g))
+            sat, sat_g = [], 0.0
+        sat_g += (ara if sat else 0) + w
+        sat.append((ch, w))
+    if sat:
+        satirlar.append((sat, sat_g))
+    h_cip = boy * 1.21 + 2 * ic_y + 2
+    for i, (sat, sat_g) in enumerate(satirlar):
+        x = x0 + (gen - sat_g) / 2
+        yy = y + i * (h_cip + 9)
+        for ch, w in sat:
+            if c:
+                c.kutu(x, yy, w, h_cip, dolgu=R_ACIK, kenar=R_KENAR, yaricap=22)
+                c.yazi(x + w / 2, yy + 1 + ic_y, ch, boy, hiza="orta")
+            x += w + ara
+    return len(satirlar) * (h_cip + 9)
+
+
+def _bilgi_kutulari(c, y, x0, gen, koku: str, sure: int) -> float:
+    kutular = [("KOKU", koku or KOKULAR),
+               ("ÜRETİM SÜRESİ", f"Grafik onayı ve ön ödeme sonrası yaklaşık {sure} gün."),
+               ("ÖDEME", ODEME)]
+    yy = y
+    for baslik, metin in kutular:
+        satirlar = _sar(metin, 25, 400, gen - 46)
+        h = 11 + 21 * 1.21 + 3 + len(satirlar) * 25 * 1.32 + 11 + 2
+        if c:
+            c.kutu(x0, yy, gen, h, dolgu=R_ACIK, kenar=R_KENAR, yaricap=14)
+            c.yazi(x0 + 23, yy + 12, baslik, 21, 700, R_KOYU, aralik=1.5)
+            for i, s in enumerate(satirlar):
+                c.yazi(x0 + 23, yy + 12 + 21 * 1.21 + 3 + i * 25 * 1.32, s, 25, satir=1.32)
+        yy += h + 9
+    return yy - y
+
+
+def _sayfa(v: dict, x: list[dict], olcek: float) -> tuple[_Tuval, bool]:
+    """Sayfayı çizer. olcek: ürün görsellerinin küçültme katsayısı. Dönüş: (tuval, sığdı mı)."""
+    c = _Tuval()
+    sol, gen = 34, SAYFA_G - 68
+    # Üst bant
+    bas_h = 110 + 40 * 1.21 + 6 + 2 * 21 * 1.45 + 24
+    c.kutu(0, 0, SAYFA_G, bas_h, dolgu=R_ZEMIN)
+    c.kutu(0, bas_h, SAYFA_G, 5, dolgu=R_CIZGI)
+    blok_y = 110
+    logo = Image.open(HL_LOGO).convert("RGBA")
+    blok_h = 40 * 1.21 + 6 + 2 * 21 * 1.45
+    c.resim(logo, sol, blok_y + (blok_h - 70) / 2, 70 * logo.width / logo.height)
+    c.yazi(SAYFA_G - sol, blok_y, "FİYAT TEKLİFİ", 40, 700, R_KOYU, hiza="sag")
+    c.yazi(SAYFA_G - sol, blok_y + 40 * 1.21 + 6, f"Tarih {v['tarih']}", 21, renk=R_IKINCIL, hiza="sag", satir=1.45)
+    c.yazi(SAYFA_G - sol, blok_y + 40 * 1.21 + 6 + 21 * 1.45, f"No {v['teklif_no']}", 21, renk=R_IKINCIL,
+           hiza="sag", satir=1.45)
+    ust = bas_h + 5 + 14
+    # Alt bant
+    alt_h = 5 + 16 + 2 * 20 * 1.5 + 60
+    alt_y = SAYFA_Y - alt_h
+    c.kutu(0, alt_y, SAYFA_G, 5, dolgu=R_CIZGI)
+    c.kutu(0, alt_y + 5, SAYFA_G, alt_h - 5, dolgu=R_ZEMIN)
+    for i, s in enumerate(("İKA Kurumsal Tedarik Hizmetleri Ltd. Şti.",
+                           "hijyenlab.com · info@hijyenlab.com · 0 (542) 569 98 69")):
+        c.yazi(SAYFA_G / 2, alt_y + 5 + 16 + i * 30, s, 20, 600, R_IKINCIL, hiza="orta", satir=1.5)
+
+    sure = 20 if all(y["s"].tekrar_siparis for y in x) else 25
+    bloklar = []   # (yükseklik, çizim fonksiyonu(y))
+
+    def ekle(h, f):
+        bloklar.append((h, f))
+
     if len(x) == 1:
         h, s = x[0]["h"], x[0]["s"]
-        chips = OZELLIK[s.urun] + [f'{x[0]["renk_metni"]} ({x[0]["renk_sayisi"]} renk)',
-                                   "Beyaz zemin" if s.zemin == "beyaz" else "Selefonlu"]
+        urun_im = Image.open(x[0]["gorsel"]).convert("RGB")
+        im_g = (360 if s.arka_baski else 600) * olcek
+        im_h = im_g * urun_im.height / urun_im.width
+        ust_bosluk, alt_bindirme = (-4, -8) if s.arka_baski else (6, -34)
+        ciplar = OZELLIK[s.urun] + [f'{x[0]["renk_metni"]} ({x[0]["renk_sayisi"]} renk)',
+                                    "Beyaz zemin" if s.zemin == "beyaz" else "Selefonlu"]
         if s.arka_baski:
-            chips.insert(0, "Ön + arka baskı")
-        tablo = "".join(f"<tr><td>{e(a)}</td><td>{e(b)}</td></tr>" for a, b in _tablo(h, v["teslim_yeri"], x[0]["renk_sayisi"]))
-        govde = (f'<div><div class="{"mk oa" if s.arka_baski else "mk"}"><img src="{x[0]["gorsel"].as_uri()}"></div>'
-                 f'<h2>{e(v["musteri"])}</h2>{ab}<h3>{e(h.urun)}</h3><div class="ch">'
-                 + "".join(f'<span class="chip">{e(c)}</span>' for c in chips)
-                 + f'</div></div><table>{tablo}</table><div class="tot"><div><div class="l">Genel toplam</div>'
-                 f'<div class="s">KDV dahil değildir<br>Teklif 15 gün geçerlidir</div></div>'
-                 f'<div class="v">{TH.tl(h.toplam)} TL</div></div>{alt}')
+            ciplar.insert(0, "Ön + arka baskı")
+        cip_h = _cipler(None, ciplar, 0, sol, gen)
+        ab_h = 26 * 1.21 if v.get("alt_baslik") else 0
+        ust_blok_h = max(ust_bosluk, 0) + im_h + alt_bindirme + 48 * 1.21 + ab_h + 4 + 28 * 1.21 + 12 + cip_h
+
+        def ust_blok(y):
+            c.resim(urun_im, SAYFA_G / 2 - im_g / 2, y + ust_bosluk, im_g)
+            y += ust_bosluk + im_h + alt_bindirme
+            c.yazi(SAYFA_G / 2, y, v["musteri"], 48, 700, hiza="orta")
+            y += 48 * 1.21
+            if ab_h:
+                c.yazi(SAYFA_G / 2, y, v["alt_baslik"], 26, renk=R_IKINCIL, hiza="orta")
+                y += ab_h
+            c.yazi(SAYFA_G / 2, y + 4, h.urun, 28, 700, "#1f4f82", hiza="orta")
+            _cipler(c, ciplar, y + 4 + 28 * 1.21 + 12, sol, gen)
+        ekle(ust_blok_h, ust_blok)
+
+        tablo = _tablo(h, v["teslim_yeri"], x[0]["renk_sayisi"])
+        sat_h = 30 * 1.21 + 26 + 1
+
+        def tablo_ciz(y):
+            for i, (a, b) in enumerate(tablo):
+                yy = y + i * sat_h
+                c.yazi(sol + 4, yy + 13, a, 30)
+                c.yazi(sol + gen - 4, yy + 13, b, 30, 700, hiza="sag")
+                c.kutu(sol, yy + sat_h - 1, gen, 1, dolgu=R_AYRAC)
+        ekle(len(tablo) * sat_h, tablo_ciz)
+
+        top_h = 36 + max(28 * 1.21 + 4 + 2 * 22 * 1.21, 60 * 1.21)
+
+        def toplam(y):
+            c.kutu(sol, y, gen, top_h, dolgu=R_ZEMIN, yaricap=18)
+            c.kutu(sol, y, 30, top_h, dolgu=R_KOYU, yaricap=18)
+            c.kutu(sol + 12, y, 24, top_h, dolgu=R_ZEMIN)
+            sol_blok = 28 * 1.21 + 4 + 2 * 22 * 1.21
+            yy = y + (top_h - sol_blok) / 2
+            c.yazi(sol + 12 + 28, yy, "Genel toplam", 28, 700, R_KOYU)
+            c.yazi(sol + 12 + 28, yy + 28 * 1.21 + 4, "KDV dahil değildir", 22, renk=R_IKINCIL)
+            c.yazi(sol + 12 + 28, yy + 28 * 1.21 + 4 + 22 * 1.21, "Teklif 15 gün geçerlidir", 22, renk=R_IKINCIL)
+            c.yazi(sol + gen - 28, y + (top_h - 60 * 1.21) / 2, f"{TH.tl(h.toplam)} TL", 60, 700, R_KOYU, hiza="sag")
+        ekle(top_h, toplam)
     else:
-        kartlar = ""
-        for i, y in enumerate(x, 1):
-            h, s = y["h"], y["s"]
-            satir = _tablo(h, v["teslim_yeri"], y["renk_sayisi"])[3:]
-            d = (f'{TH.tl(h.adet)} adet / {h.koli} koli × {TH.tl(h.birim)} TL<b>{TH.tl(h.urun_bedeli)} TL</b><br>'
-                 + "<br>".join(f"{e(a)}<b>{e(b)}</b>" for a, b in satir))
+        ab_h = 26 * 1.21 if v.get("alt_baslik") else 0
+
+        def baslik(y):
+            c.yazi(SAYFA_G / 2, y, v["musteri"], 48, 700, hiza="orta")
+            if ab_h:
+                c.yazi(SAYFA_G / 2, y + 48 * 1.21, v["alt_baslik"], 26, renk=R_IKINCIL, hiza="orta")
+        ekle(48 * 1.21 + ab_h, baslik)
+        for i, y_ in enumerate(x, 1):
+            h, s = y_["h"], y_["s"]
+            urun_im = Image.open(y_["gorsel"]).convert("RGB")
+            # Genişlik en çok 400; yükseklik sınırı sayfa sığana kadar düşer (uzun ön+arka görseli önce küçülür)
+            im_g = min(400, 330 * olcek * urun_im.width / urun_im.height)
+            im_h = im_g * urun_im.height / urun_im.width
+            satirlar = [(f"{TH.tl(h.adet)} adet / {h.koli} koli × {TH.tl(h.birim)} TL", f"{TH.tl(h.urun_bedeli)} TL")]
+            satirlar += _tablo(h, v["teslim_yeri"], y_["renk_sayisi"])[3:]
             etiket = s.etiket or f"SEÇENEK {i} · {s.zemin.upper()} ZEMİN"
-            kartlar += (f'<div class="card"><div class="im"><img src="{y["gorsel"].as_uri()}"></div>'
-                        f'<span class="k">{e(etiket)}</span><div class="p">{e(h.urun)} · {e(y["renk_metni"])}</div>'
-                        f'<div class="d">{d}</div><div class="tt"><span>Toplam (KDV hariç)</span>'
-                        f'<strong>{TH.tl(h.toplam)} TL</strong></div></div>')
-        govde = (f'<div><h2>{e(v["musteri"])}</h2>{ab}</div>{kartlar}<div class="n" style="text-align:center">'
-                 f'Teklif 15 gün geçerlidir · Renkli zeminde selefon fiyata dahildir</div>{alt}')
-    return (f'<!DOCTYPE html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body>'
-            f'{bas}<div class="w">{govde}</div>{ft}</body></html>')
+            p = f"{h.urun} · {y_['renk_metni']}"
+            kart_h = 6 + im_h - 18 + (20 * 1.21 + 6) + 6 + 26 * 1.21 + 4 + len(satirlar) * 20 * 1.5 + 6 + 2 + 6 + 40 * 1.21 + 14 + 4
+
+            def kart(y, urun_im=urun_im, im_g=im_g, im_h=im_h, satirlar=satirlar, etiket=etiket, p=p, h=h, kart_h=kart_h):
+                c.kutu(sol, y, gen, kart_h, dolgu="white", kenar=R_KENAR, kalin=2, yaricap=18)
+                c.resim(urun_im, SAYFA_G / 2 - im_g / 2, y + 6, im_g)
+                yy = y + 6 + im_h - 18
+                eg = _gen(etiket, 20, 700, 1) + 24
+                c.kutu(sol + 24, yy, eg, 20 * 1.21 + 6, dolgu=R_CIZGI, yaricap=10)
+                c.yazi(sol + 36, yy + 3, etiket, 20, 700, "white", aralik=1)
+                yy += 20 * 1.21 + 6 + 6
+                c.yazi(sol + 24, yy, p, 26, 700)
+                yy += 26 * 1.21 + 4
+                for a, b in satirlar:
+                    c.yazi(sol + 24, yy, a, 20, renk="#26405e", satir=1.5)
+                    c.yazi(sol + gen - 24, yy, b, 20, 700, hiza="sag", satir=1.5)
+                    yy += 20 * 1.5
+                yy += 6
+                c.kutu(sol + 24, yy, gen - 48, 2, dolgu=R_KENAR)
+                yy += 2 + 6
+                c.yazi(sol + 24, yy + 40 * 1.21 - 20 * 1.21 - 4, "Toplam (KDV hariç)", 20, 700, R_KOYU)
+                c.yazi(sol + gen - 24, yy, f"{TH.tl(h.toplam)} TL", 40, 700, R_KOYU, hiza="sag")
+            ekle(kart_h, kart)
+
+        def not_ortada(y):
+            c.yazi(SAYFA_G / 2, y + 2, "Teklif 15 gün geçerlidir · Renkli zeminde selefon fiyata dahildir", 20,
+                   renk="#3d5573", hiza="orta")
+        ekle(2 + 20 * 1.21 + 12, not_ortada)
+
+    bilgi_h = _bilgi_kutulari(None, 0, sol, gen, v.get("koku"), sure)
+    ekle(bilgi_h, lambda y: _bilgi_kutulari(c, y, sol, gen, v.get("koku"), sure))
+    ekle(2 + 20 * 1.21 + 12, lambda y: c.yazi(sol + 2, y + 2, "Aynı grafikle tekrar siparişte klişe bedeli alınmaz.",
+                                             20, renk="#3d5573"))
+
+    toplam_h = sum(b[0] for b in bloklar)
+    bos = alt_y - ust - toplam_h
+    if bos < 0:
+        return c, False
+    ara = bos / (len(bloklar) - 1)
+    y = ust
+    for bh, f in bloklar:
+        f(y)
+        y += bh + ara
+    return c, True
 
 
-# --- Çizim (yerel tarayıcı) -----------------------------------------------------
-
-def tarayici_bul() -> str | None:
-    adaylar = [os.getenv("CHROME_YOLU", "")]
-    for ad in ("google-chrome", "google-chrome-stable", "chromium", "chromium-browser", "msedge", "chrome"):
-        adaylar.append(shutil.which(ad) or "")
-    pf = [os.getenv(k, "") for k in ("PROGRAMFILES", "PROGRAMFILES(X86)", "LOCALAPPDATA")]
-    for kok in filter(None, pf):
-        adaylar += [str(Path(kok) / "Google/Chrome/Application/chrome.exe"),
-                    str(Path(kok) / "Microsoft/Edge/Application/msedge.exe")]
-    adaylar += ["/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
-                "/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge"]
-    adaylar += sorted(glob("/opt/pw-browsers/chromium-*/chrome-linux*/chrome"))
-    return next((a for a in adaylar if a and Path(a).exists()), None)
-
-
-def jpg_ciz(html_yolu: Path, jpg_yolu: Path) -> Path:
-    exe = tarayici_bul()
-    if not exe:
-        raise TeklifHatasi("Teklif görselini çizmek için Chrome veya Edge bulunamadı. "
-                           ".env içinde CHROME_YOLU ile tarayıcının yerini yazın.")
-    png = jpg_yolu.with_suffix(".png")
-    with tempfile.TemporaryDirectory() as profil:
-        komut = [exe, "--headless=new", "--disable-gpu", "--no-sandbox", "--hide-scrollbars",
-                 "--no-first-run", "--disable-extensions", f"--user-data-dir={profil}",
-                 "--window-size=900,1950", "--force-device-scale-factor=2", "--virtual-time-budget=3000",
-                 f"--screenshot={png}", html_yolu.resolve().as_uri()]
-        r = subprocess.run(komut, capture_output=True, text=True, timeout=120)
-    if not png.exists():
-        raise TeklifHatasi(f"Teklif görseli çizilemedi: {(r.stderr or r.stdout)[-300:]}")
-    Image.open(png).convert("RGB").save(jpg_yolu, quality=92)
-    png.unlink()
+def jpg_ciz(v: dict, x: list[dict], jpg_yolu: Path) -> Path:
+    """Teklif görselini Pillow ile çizer (tarayıcı gerekmez). Sığmazsa ürün görselleri küçültülür."""
+    olcek = 1.0
+    while True:
+        c, sigdi = _sayfa(v, x, olcek)
+        if sigdi or olcek <= 0.3:
+            break
+        olcek -= 0.03
+    c.im.save(jpg_yolu, quality=92)
     return jpg_yolu
 
 
@@ -264,10 +429,8 @@ def olustur(teklif_no: str, musteri: str, teslim_yeri: str, secenekler: list[Sec
                       "renk_metni": _renk_metni(s.renkler, s.zemin)})
     v = {"teklif_no": teklif_no, "tarih": tarih.strftime("%d.%m.%Y"), "musteri": musteri.strip(),
          "alt_baslik": alt_baslik.strip(), "teslim_yeri": teslim_yeri.strip(), "koku": koku.strip()}
-    sayfa = dizin / "teklif.html"
-    sayfa.write_text(html_olustur(v, hazir), encoding="utf-8")
     guvenli_ad = "".join(c if c.isalnum() else "_" for c in musteri.strip())[:40].strip("_") or "Teklif"
-    jpg = jpg_ciz(sayfa, dizin / f"{guvenli_ad}_Fiyat_Teklifi_{teklif_no}.jpg")
+    jpg = jpg_ciz(v, hazir, dizin / f"{guvenli_ad}_Fiyat_Teklifi_{teklif_no}.jpg")
     satirlar = [{"urun": y["h"].urun, "kod": y["s"].urun, "zemin": y["s"].zemin, "adet": y["h"].adet,
                  "koli": y["h"].koli, "birim": y["h"].birim, "urun_bedeli": y["h"].urun_bedeli,
                  "kargo": y["h"].kargo, "klise": y["h"].klise, "toplam": y["h"].toplam, "notlar": y["h"].notlar}

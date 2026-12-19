@@ -105,10 +105,16 @@ else
   say "  cd $UYG && $PY calistir.py otomatik >> cron.log 2>&1"
 fi
 
-# 6) Teklif görseli için tarayıcı
+# 6) Teklif görseli: örnek bir teklif çizilir (tarayıcı gerekmez; Pillow + pakette gelen yazı tipi)
 say ""
-TAR="$(cd "$UYG" && "$PY" -c 'import teklif_gorseli as t; print(t.tarayici_bul() or "")' 2>/dev/null)"
-if [ -n "$TAR" ]; then say "Chrome/Chromium: var ($TAR)"; else say "Chrome/Chromium: yok (sorun değil; yalnız teklif görseli çizilmez, bize haber verilecek)"; fi
+TG="$(cd "$UYG" && "$PY" -c '
+import tempfile, pathlib, teklif_gorseli as t
+from PIL import Image
+d = pathlib.Path(tempfile.mkdtemp())
+r = t.olustur("DENEME", "Örnek İşletme", "İstanbul", [t.Secenek("BM12")], t.TANITIM / "varliklar" / "logonuz_siyah.png", d)
+print("%dx%d" % Image.open(r["jpg"]).size)
+' 2>&1 | tail -1)"
+if [ "$TG" = "1800x3900" ]; then say "Teklif görseli: TAMAM (örnek çizildi, 1800x3900)"; else say "Teklif görseli: HATA ($TG)"; fi
 
 # 7) Uygulamayı yeniden başlat ve adresi dene
 mkdir -p "$UYG/tmp" && touch "$UYG/tmp/restart.txt"

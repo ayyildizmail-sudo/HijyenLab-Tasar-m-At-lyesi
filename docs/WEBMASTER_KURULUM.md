@@ -87,7 +87,6 @@ Klasör yapısı (ZIP açılınca):
 Kurulum bitince lütfen şunları yazın:
 - Hangi Python sürümü kuruldu, panel.hijyenlab.com açılıyor mu?
 - pytest sonucu (kaç test geçti / hata varsa çıktısı)
-- Sunucuda Chrome/Chromium çalıştırılabiliyor mu? (aşağıdaki SSS'ye bakın)
 - Cron'un ilk çalışmasından sonra cron.log içeriği
 
 == 5) SORABİLECEĞİNİZ SORULAR ==
@@ -104,8 +103,8 @@ C: info@hijyenlab.com hesabının kendi SMTP'sinden (mail.hijyenlab.com:465, SSL
 S: Gelen kutusunu değiştiriyor mu, mailleri siliyor mu?
 C: Hayır. IMAP salt okunur açılır, mailler "okundu" bile işaretlenmez, hiçbir şey silinmez.
 
-S: Teklif görseli için Chrome neden gerekiyor?
-C: Fiyat teklifini telefon ekranı boyutunda JPG olarak çizmek için sunucudaki headless Chrome/Chromium kullanılıyor. Paylaşımlı hostingde yoksa sorun değil: uygulamanın geri kalanı çalışır, yalnız teklif görseli üretilmez; bize haber verin, tarayıcısız çizime çeviririz. Varsa .env'de CHROME_YOLU= ile yolunu yazın.
+S: Teklif görseli için Chrome gerekiyor mu?
+C: Hayır. Teklif görseli Python'un Pillow kütüphanesiyle doğrudan çizilir; yazı tipi (Inter, SIL OFL lisanslı) satis-asistani/fontlar/ klasöründe pakette gelir. kur.sh örnek bir teklif çizip sonucu rapora yazar.
 
 S: Panel internete açık olunca güvenli mi?
 C: Şifreyle giriliyor; aynı adresten 5 hatalı denemede 15 dakika kilitleniyor (sayaç veritabanında, yeniden başlatmada sıfırlanmaz); http adresi https'e yönlendiriliyor (HSTS açık); tüm formlarda CSRF koruması var; çerezler yalnız HTTPS'te gidiyor (PANEL_HTTPS=1); 30 dakika işlem yapılmazsa ve en geç 8 saatte oturum kapanıyor; arama motorlarına kapalı (robots.txt + noindex); başka sitelerin çerçevesine gömülemiyor. Varsayılan ya da boş şifreyle panel açılmıyor. Yalnız /cik adresi şifresizdir (mail alıcısının tek tıkla listeden çıkması için, kişiye özel uzun bir kodla çalışır).

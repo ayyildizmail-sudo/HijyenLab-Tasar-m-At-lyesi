@@ -48,7 +48,7 @@ Teklifi panelden hazırlarsınız; başka bir programa gerek yoktur.
 
 Teklif isteyen mailde resim eki (logo) varsa asistan onu kaydeder; teklif formunda "Maildeki resimler" altında seçilir, ayrıca dosya yüklemeniz gerekmez.
 
-Teklif dosyaları `teklifler/` klasöründe durur. Görsel, bilgisayardaki Chrome veya Edge ile çizilir; bulunamazsa `.env` içinde `CHROME_YOLU` yazın. Oshibori fiyatı dolar bazlı olduğu için otomatik hesaplanmaz.
+Teklif dosyaları `teklifler/` klasöründe durur. Görsel Pillow ile doğrudan çizilir; tarayıcı (Chrome) gerekmez. Yazı tipi (Inter, SIL OFL lisanslı) `fontlar/` klasöründe pakette gelir. Oshibori fiyatı dolar bazlı olduğu için otomatik hesaplanmaz.
 
 ## Rapor
 

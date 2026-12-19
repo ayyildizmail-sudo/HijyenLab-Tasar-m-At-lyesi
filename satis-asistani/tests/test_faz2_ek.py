@@ -50,7 +50,7 @@ def test_spam_ekleri_kaydedilmez(monkeypatch, tmp_path):
 def test_panel_teklif_maildeki_logoyla(monkeypatch, tmp_path):
     import panel
     import teklif_gorseli as tg
-    monkeypatch.setattr(tg, "jpg_ciz", lambda h, j: (j.write_bytes(b"\xff\xd8"), j)[1])
+    monkeypatch.setattr(tg, "jpg_ciz", lambda v, x, j: (j.write_bytes(b"\xff\xd8"), j)[1])
     monkeypatch.setattr(islemler, "TEKLIF_KLASORU", tmp_path / "t")
     monkeypatch.setattr(islemler, "EK_KLASORU", tmp_path / "e")
     with vt.baglanti() as con:
