@@ -107,6 +107,12 @@ CREATE TABLE IF NOT EXISTS is_kilidi (
     bitis REAL NOT NULL          -- unix zamanı; geçmişse kilit boştur
 );
 
+CREATE TABLE IF NOT EXISTS giris_denemesi (   -- panelde hatalı şifre denemeleri (IP başına engel için)
+    ip TEXT NOT NULL,
+    zaman REAL NOT NULL          -- unix zamanı
+);
+CREATE INDEX IF NOT EXISTS giris_denemesi_ip ON giris_denemesi(ip, zaman);
+
 CREATE TABLE IF NOT EXISTS mail_hata (
     klasor TEXT NOT NULL,
     uid INTEGER NOT NULL,
@@ -191,6 +197,27 @@ def simdi() -> str:
 
 def bugun() -> str:
     return simdi()[:10]
+
+
+# --- Panel giriş engeli (uygulama yeniden başlasa da sürer; IP başına) ------------------
+
+GIRIS_DENEME_SINIRI = 5          # bu kadar hatalı denemede...
+GIRIS_ENGEL_SN = 15 * 60         # ...bu süre boyunca o IP'den giriş denenemez
+
+
+def giris_engelli_mi(con, ip: str, simdi_sn: float) -> bool:
+    con.execute("DELETE FROM giris_denemesi WHERE zaman < ?", (simdi_sn - GIRIS_ENGEL_SN,))
+    n = con.execute("SELECT COUNT(*) FROM giris_denemesi WHERE ip=? AND zaman >= ?",
+                    (ip, simdi_sn - GIRIS_ENGEL_SN)).fetchone()[0]
+    return n >= GIRIS_DENEME_SINIRI
+
+
+def hatali_giris_kaydet(con, ip: str, simdi_sn: float) -> None:
+    con.execute("INSERT INTO giris_denemesi (ip, zaman) VALUES (?, ?)", (ip, simdi_sn))
+
+
+def giris_denemelerini_sil(con, ip: str) -> None:
+    con.execute("DELETE FROM giris_denemesi WHERE ip=?", (ip,))
 
 
 # --- İş kilidi (panel ve saatlik görev aynı işi aynı anda çalıştırmasın) -----------------

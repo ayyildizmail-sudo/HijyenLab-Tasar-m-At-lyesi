@@ -1,4 +1,8 @@
-"""Onay paneli: http://127.0.0.1:5000  (sadece bu bilgisayardan erişilir)."""
+"""Onay paneli. Hosting'de: https://panel.hijyenlab.com (PANEL_HTTPS=1); yerelde: http://127.0.0.1:5000
+
+Güvenlik: şifreyle giriş, IP başına kalıcı hatalı giriş engeli, 30 dk hareketsizlikte ve en geç 8 saatte
+oturum kapanır, HTTPS'e yönlendirme, arama motorlarına kapalı (robots.txt + noindex), güvenlik başlıkları.
+/cik (listeden çıkış) ve /robots.txt şifresizdir."""
 import json
 import os
 import secrets
@@ -41,8 +45,13 @@ app.secret_key = _gizli_anahtar()
 if os.getenv("PANEL_HTTPS") == "1":   # panel internette (ör. https://panel.hijyenlab.com) yayındaysa
     from werkzeug.middleware.proxy_fix import ProxyFix
     app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1, x_host=1)
-    app.config.update(SESSION_COOKIE_SECURE=True, SESSION_COOKIE_HTTPONLY=True, SESSION_COOKIE_SAMESITE="Lax",
-                      PERMANENT_SESSION_LIFETIME=8 * 3600)
+    app.config.update(SESSION_COOKIE_SECURE=True)
+OTURUM_EN_COK_SN = 8 * 3600     # girişten en geç bu kadar sonra oturum kapanır
+app.config.update(SESSION_COOKIE_HTTPONLY=True, SESSION_COOKIE_SAMESITE="Lax",
+                  PERMANENT_SESSION_LIFETIME=OTURUM_EN_COK_SN)
+HTTPS = os.getenv("PANEL_HTTPS") == "1"
+HAREKETSIZ_SN = 30 * 60          # bu kadar işlem yapılmazsa oturum kapanır
+SIFRESIZ_SAYFALAR = ("giris", "cik", "robots", "static")
 VARSAYILAN_SIFRELER = {"", "degistirin"}
 
 # --- Arka plan işi (müşteri bulma, gelen kutusu vb. uzun sürebilir) -------------
@@ -83,9 +92,51 @@ def giris_gerekli(f):
 
 
 @app.before_request
+def https_yonlendir():
+    """Hosting'de HTTP ile gelen her istek HTTPS'e yönlenir (308: POST da korunur)."""
+    if HTTPS and not request.is_secure and os.getenv("HTTPS_YONLENDIRME", "1") != "0":
+        return redirect(request.url.replace("http://", "https://", 1), code=308)
+
+
+@app.before_request
+def oturum_suresi():
+    """30 dk hareketsizlikte veya girişten 8 saat sonra oturum kapanır."""
+    if not session.get("giris"):
+        return None
+    simdi = time.time()
+    if simdi - session.get("son_islem", 0) > HAREKETSIZ_SN or simdi - session.get("giris_zamani", 0) > OTURUM_EN_COK_SN:
+        session.clear()
+        if request.endpoint in SIFRESIZ_SAYFALAR:
+            return None
+        flash("Oturum süresi doldu, lütfen yeniden giriş yapın.")
+        return redirect(url_for("giris"))
+    session["son_islem"] = simdi
+    return None
+
+
+@app.after_request
+def guvenlik_basliklari(yanit):
+    yanit.headers["X-Robots-Tag"] = "noindex, nofollow, noarchive"
+    yanit.headers["X-Content-Type-Options"] = "nosniff"
+    yanit.headers["X-Frame-Options"] = "DENY"
+    yanit.headers["Content-Security-Policy"] = "frame-ancestors 'none'"
+    yanit.headers["Referrer-Policy"] = "same-origin"
+    if HTTPS:
+        yanit.headers["Strict-Transport-Security"] = "max-age=31536000"
+    if session.get("giris"):
+        yanit.headers["Cache-Control"] = "no-store"      # çıkıştan sonra geri tuşuyla müşteri bilgisi görünmesin
+    return yanit
+
+
+@app.route("/robots.txt")
+def robots():
+    return app.response_class("User-agent: *\nDisallow: /\n", mimetype="text/plain")
+
+
+@app.before_request
 def csrf_kontrol():
     session.setdefault("csrf", secrets.token_hex(16))
-    if request.method == "POST" and request.endpoint not in ("giris", "cik"):
+    if request.method == "POST" and request.endpoint not in ("giris", "cik", "robots"):
         if request.form.get("csrf") != session["csrf"]:
             abort(400)
 
@@ -95,9 +146,6 @@ def ortak():
     return {"csrf": session.get("csrf", ""), "deneme": AYAR.deneme_modu, "is_": IS}
 
 
-_HATALI_GIRIS: list[float] = []   # son başarısız giriş zamanları (tahmin denemelerini yavaşlatır)
-
-
 @app.route("/giris", methods=["GET", "POST"])
 def giris():
     if AYAR.panel_sifresi in VARSAYILAN_SIFRELER:
@@ -105,16 +153,21 @@ def giris():
         return render_template("giris.html")
     if request.method == "POST":
         simdi = time.time()
-        _HATALI_GIRIS[:] = [t for t in _HATALI_GIRIS if simdi - t < 300]
-        if len(_HATALI_GIRIS) >= 5:
-            flash("Çok sayıda hatalı deneme. 5 dakika sonra tekrar deneyin.")
-            return render_template("giris.html"), 429
-        if secrets.compare_digest(request.form.get("sifre", "").encode("utf-8"), AYAR.panel_sifresi.encode("utf-8")):
-            session.clear()                      # oturum sabitleme saldırısına karşı yeni oturum
-            session["csrf"] = secrets.token_hex(16)
-            session["giris"] = True
-            return redirect(url_for("ozet"))
-        _HATALI_GIRIS.append(simdi)
+        ip = request.remote_addr or "?"
+        with vt.baglanti() as con:
+            if vt.giris_engelli_mi(con, ip, simdi):
+                flash("Çok sayıda hatalı deneme. 15 dakika sonra tekrar deneyin.")
+                return render_template("giris.html"), 429
+            if secrets.compare_digest(request.form.get("sifre", "").encode("utf-8"),
+                                      AYAR.panel_sifresi.encode("utf-8")):
+                vt.giris_denemelerini_sil(con, ip)
+                session.clear()                      # oturum sabitleme saldırısına karşı yeni oturum
+                session.permanent = True
+                session["csrf"] = secrets.token_hex(16)
+                session["giris"] = True
+                session["giris_zamani"] = session["son_islem"] = simdi
+                return redirect(url_for("ozet"))
+            vt.hatali_giris_kaydet(con, ip, simdi)
         flash("Şifre yanlış.")
     return render_template("giris.html")
 
