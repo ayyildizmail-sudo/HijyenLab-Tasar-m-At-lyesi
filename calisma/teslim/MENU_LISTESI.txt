@@ -88,7 +88,7 @@ Cereți ofertă   →   /ro/#hl-atolye-uygulama   (eklenti ekler; eklenti yoksa 
    └ مناشف مبللة ملفوفة   →   /ar/roll-wet-towels/
    └ مناشف مبللة مطوية   →   /ar/folded-wet-towels/
    └ مناديل مبللة بشعاركم   →   /ar/custom-wet-wipes/
-   └ Oshibori   →   /ar/oshibori/
+   └ أوشيبوري   →   /ar/oshibori/
    └ جهاز تسخين المناشف   →   /ar/hot-towel-warmer/
    └ المناشف الساخنة والباردة   →   /ar/hot-cold-towel-service/
 المدونة   →   /ar/blog/
