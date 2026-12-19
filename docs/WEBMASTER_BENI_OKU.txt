@@ -5,6 +5,10 @@ Küçük bir Python (Flask) paneli: info@hijyenlab.com'a gelen mailleri okuyup t
 Hiçbir mail onaysız gitmez; şu an "deneme modu"nda kurulur, hiç mail göndermez.
 Veritabanı (SQLite), Node, PHP, root GEREKMEZ.
 
+ÖNCEKİ PAKETİ KURDUYSANIZ: bu ZIP'i aynı yere açıp üzerine yazın, sonra yalnız 4. adımı
+(bash ~/hijyenlab-satis-asistani/kur.sh) tekrar çalıştırın ve Setup Python App'te "Restart"a basın.
+.env ve veritabanı korunur. Bu sürümde yapay zekâ yok; .env'de ANTHROPIC_API_KEY satırı varsa silin.
+
 1) Alt alan adı
    cPanel > Domains: panel.hijyenlab.com oluşturun. SSL/TLS Status > Run AutoSSL.
 

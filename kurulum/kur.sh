@@ -83,7 +83,9 @@ for AD in VERITABANI YEDEK_KLASORU; do
 done
 # Dosya izinleri: yalnız hesap sahibi okuyabilsin
 chmod 600 "$UYG/.env" 2>/dev/null
-[ -f "$UYG/satis.db" ] && chmod 600 "$UYG/satis.db"
+# Veritabanını şimdi oluştur (yoksa) ve yalnız hesap sahibine aç (.env'de başka yol yazılıysa o dosya)
+( cd "$UYG" && "$PY" -c "import os, veritabani as vt; from ayarlar import AYAR; vt.kur(); os.chmod(AYAR.veritabani, 0o600)" ) \
+  || say "UYARI: veritabanı oluşturulamadı / izni ayarlanamadı"
 mkdir -p "$UYG/yedekler" && chmod 700 "$UYG/yedekler"
 say "İzinler: .env ve satis.db 600, yedekler/ 700"
 
