@@ -15,10 +15,11 @@ KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 T = os.path.join(KOK, 'teslim')
 
 
-def kart(src, pkt, out):
+def kart(src, pkt, out, rtl=False):
     im = Image.open(src).convert('RGB')
     W, H = im.size
     x0 = 600
+    yer = 0 if rtl else x0  # 19.12.2026: Arapçada (sağdan sola) yazı sağ yarıda, paket sol yarıya
     sag = Image.new('RGB', (W - x0, H))
     d = ImageDraw.Draw(sag)
     for y in range(H):  # açık mavi dikey geçiş
@@ -39,7 +40,7 @@ def kart(src, pkt, out):
     sh.putalpha(sh.split()[3].point(lambda v: int(v * 0.5)))
     sag.alpha_composite(sh)
     sag.alpha_composite(p, (px, py))
-    im.paste(sag.convert('RGB'), (x0, 0))
+    im.paste(sag.convert('RGB'), (yer, 0))
     im.save(out, quality=88)
 
 
@@ -55,7 +56,7 @@ def hepsi():
             fs = [T + '/paylasim/hijyenlab-paylasim-1200x630-%s.jpg' % L]
         for f in fs:
             if os.path.exists(f):
-                kart(f, pkt, f)
+                kart(f, pkt, f, rtl=(L == 'ar'))
     print('ana paylaşım kartlarına paket yerleştirildi')
 
 
