@@ -3257,6 +3257,9 @@
  "Teklif": [
   "experience-ui.js"
  ],
+ "Teklif aşamasında işletme adı, ilgili kişi ve e-posta gerekir.": [
+  "foreign-market.js"
+ ],
  "Teklif aşamasında işletme adı, ilgili kişi ve telefon gerekir.": [
   "persona-ux.js"
  ],

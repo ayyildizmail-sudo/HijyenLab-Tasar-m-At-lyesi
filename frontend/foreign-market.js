@@ -201,7 +201,9 @@
     const w = doc.createTreeWalker(doc.body, root.NodeFilter.SHOW_TEXT);
     for (let n = w.nextNode(); n; n = w.nextNode()) { const k = n.nodeValue.trim(); if (Object.hasOwn(TR_ABROAD, k)) n.nodeValue = n.nodeValue.replace(k, TR_ABROAD[k]); }
   }
-  function tick() { try { scrub(); abroadWording(); links(); customQuantity(); welcome(); build(); sync(); sample(); } catch (error) { root.console?.warn?.('[foreign-market]', error); } }
+  // Yurt dışı formunda telefon isteğe bağlı, e-posta zorunlu; açılıştaki beklenti cümlesi buna uyar.
+  function expectation() { const q = $('personaQuoteExpectation'), s = t('Teklif aşamasında işletme adı, ilgili kişi ve e-posta gerekir.'); if (q && q.textContent !== s) q.textContent = s; }
+  function tick() { try { scrub(); abroadWording(); expectation(); links(); customQuantity(); welcome(); build(); sync(); sample(); } catch (error) { root.console?.warn?.('[foreign-market]', error); } }
   function start() { tick(); for (const id of ['breakdown', 'deliveryNote']) { const e = $(id); if (e && root.MutationObserver) new root.MutationObserver(scrub).observe(e, { childList: true, characterData: true, subtree: true }); } root.setInterval(tick, 700); doc.addEventListener('change', () => setTimeout(tick, 0)); }
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', start, { once: true }); else start();
 })(typeof window !== 'undefined' ? window : globalThis);

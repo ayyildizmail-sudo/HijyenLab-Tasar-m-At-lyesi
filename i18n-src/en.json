@@ -1049,6 +1049,7 @@
  "Tek renk iddiası ön yüz renkleriyle uyuşmuyor.": "The single-colour claim does not match the front colours.",
  "Tek sayfalık ön teklif JPG görseli": "Single-page preliminary quote JPG image",
  "Teklif": "Quote",
+ "Teklif aşamasında işletme adı, ilgili kişi ve e-posta gerekir.": "The business name, contact person and e-mail address are required at the quote stage.",
  "Teklif aşamasında işletme adı, ilgili kişi ve telefon gerekir.": "The business name, contact person and phone number are required at the quote stage.",
  "Teklif değişti. Önizlemeyi yeniden oluşturun.": "The quote has changed. Please regenerate the preview.",
  "Teklif görsel yerleşimi geçerli değil.": "The quote image layout is not valid.",
