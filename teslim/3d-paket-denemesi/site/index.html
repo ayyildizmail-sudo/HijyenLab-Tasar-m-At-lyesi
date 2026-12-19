@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HijyenLab · 3D paket denemesi</title>
+<style>
+@font-face{font-family:Blinker;src:url(fonts/Blinker-Regular.ttf) format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:Blinker;src:url(fonts/Blinker-SemiBold.ttf) format('truetype');font-weight:600;font-display:swap}
+@font-face{font-family:Blinker;src:url(fonts/Blinker-Bold.ttf) format('truetype');font-weight:700;font-display:swap}
+:root{--navy:#0b2286;--cobalt:#1638c4;--ice:#c9f0ff;--ink:#0a1238;--night:#040a26}
+*{box-sizing:border-box;min-width:0}
+html{color-scheme:dark}
+body{margin:0;background:var(--night);color:#fff;font:18px/1.5 Blinker,system-ui,sans-serif}
+.top{position:fixed;inset:0 0 auto 0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:16px clamp(16px,4vw,40px);font-weight:600;letter-spacing:.02em;pointer-events:none}
+.top span{opacity:.7;font-weight:400;font-size:15px}
+.intro,.after{min-height:70vh;display:grid;place-content:center;text-align:center;padding:80px 24px}
+.intro h1{font-weight:700;font-size:clamp(40px,7vw,84px);line-height:1;margin:0 0 14px;letter-spacing:-.01em}
+.intro p{margin:0 auto;max-width:36ch;color:var(--ice);opacity:.85}
+.hint{margin-top:36px;font-size:14px;letter-spacing:.14em;text-transform:uppercase;opacity:.6}
+#imm{position:relative;height:640vh}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:radial-gradient(120% 90% at 50% 40%,#0f2a8e 0%,#071648 48%,#030822 100%)}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.dim{position:absolute;inset:0;background:#02051a;pointer-events:none}
+.copy{position:absolute;left:clamp(20px,6vw,90px);bottom:clamp(28px,9vh,96px);width:min(560px,86vw);pointer-events:none}
+.step{position:absolute;left:0;bottom:0;width:100%;opacity:0}
+.step .k{display:block;font-weight:600;font-size:14px;letter-spacing:.16em;text-transform:uppercase;color:#f2cf7a;margin-bottom:10px}
+.step h2{margin:0;font-weight:700;font-size:clamp(34px,5vw,64px);line-height:1.02;letter-spacing:-.01em}
+.step p{margin:12px 0 0;color:var(--ice);font-size:clamp(17px,1.6vw,20px)}
+.final{pointer-events:auto}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;margin-top:22px;padding:0 26px;border-radius:999px;background:#25d366;color:#fff;font-weight:600;font-size:18px;text-decoration:none}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.bar{position:absolute;right:clamp(16px,3vw,32px);top:50%;width:3px;height:120px;margin-top:-60px;border-radius:3px;background:rgba(255,255,255,.15);overflow:hidden}
+.bar i{position:absolute;left:0;top:0;width:100%;height:0;background:var(--ice)}
+.fallback{display:none;position:absolute;inset:0;place-content:center;text-align:center;padding:24px}
+.fallback img{width:min(560px,86vw);height:auto;margin:0 auto 18px}
+.no3d .fallback{display:grid}.no3d canvas,.no3d .copy,.no3d .dim,.no3d .bar{display:none}.no3d#imm,.no3d #imm{height:auto}
+.after h2{font-weight:700;font-size:clamp(30px,4.4vw,52px);margin:0 0 10px}
+.after p{color:var(--ice);opacity:.85;margin:0}
+@media (max-width:700px){.copy{left:20px;right:20px;width:auto;bottom:calc(26px + env(safe-area-inset-bottom))}.bar{display:none}.stage::after{content:'';position:absolute;inset:auto 0 0 0;height:46%;background:linear-gradient(to top,rgba(3,8,34,.92),rgba(3,8,34,0));pointer-events:none}.copy{z-index:2}}
+@media (prefers-reduced-motion:reduce){#imm{height:auto}.stage{position:relative}}
+</style>
+</head>
+<body>
+<header class="top">HijyenLab <span>3D paket denemesi</span></header>
+
+<section class="intro">
+  <h1>Logonuz, ambalajınızda.</h1>
+  <p>Logolu ıslak havlu paketinin baskıdan masaya yolculuğu.</p>
+  <div class="hint">Aşağı kaydırın</div>
+</section>
+
+<section id="imm" aria-label="Paketin 3D anlatımı">
+  <div class="stage">
+    <canvas id="c" aria-hidden="true"></canvas>
+    <div class="dim" id="dim"></div>
+    <div class="copy">
+      <div class="step" data-a=".06" data-b=".27"><span class="k">Önce</span><h2>Bembeyaz bir paket.</h2></div>
+      <div class="step" data-a=".29" data-b=".47"><span class="k">Baskı</span><h2>Logonuz basılır.</h2><p>Renkleriniz, Pantone'a göre.</p></div>
+      <div class="step" data-a=".5" data-b=".7"><span class="k">Masada</span><h2>Paket açılır,<br>markanız orada.</h2></div>
+      <div class="step final" data-a=".86" data-b="2"><span class="k">HijyenLab</span><h2>Islak havlu, mendil ve oshibori.</h2><p>Logonuzu gönderin, tasarımı ücretsiz hazırlayalım.</p><a class="btn" href="https://wa.me/905425699869">WhatsApp 0542 569 98 69</a></div>
+    </div>
+    <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+    <div class="fallback">
+      <img src="img/paket.webp" width="1000" height="608" alt="Logolu ıslak havlu paketi">
+      <h2>Islak havlu, mendil ve oshibori.</h2>
+      <p>Logonuzu gönderin, tasarımı ücretsiz hazırlayalım.</p>
+      <p><a class="btn" href="https://wa.me/905425699869">WhatsApp 0542 569 98 69</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="after">
+  <h2>Masalarınızda logonuz olsun.</h2>
+  <p>Bu bir tasarım denemesidir.</p>
+</section>
+
+<script type="module">
+const root = document.documentElement, sec = document.getElementById('imm');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let THREE, RoomEnvironment;
+try {
+  THREE = await import('./js/three.module.min.js');
+  ({ RoomEnvironment } = await import('./js/RoomEnvironment.js'));
+  const t = document.createElement('canvas');
+  if (!(t.getContext('webgl2') || t.getContext('webgl'))) throw new Error('no webgl');
+} catch (e) { sec.classList.add('no3d'); throw e; }
+
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const ease = (x) => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const seg = (p, a, b) => ease(clamp((p - a) / (b - a)));
+const mix = (a, b, k) => a + (b - a) * k;
+
+// ---------- renderer, scene, light ----------
+const canvas = document.getElementById('c');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+const scene = new THREE.Scene();
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), .04).texture;
+scene.environmentIntensity = .32;
+const camera = new THREE.PerspectiveCamera(32, 1, .1, 50);
+const key = new THREE.DirectionalLight(0xfff4e6, 2.6); key.position.set(-5, 3.5, 3); scene.add(key);
+const rim = new THREE.DirectionalLight(0x6f8dff, 2.4); rim.position.set(4, 1.5, -3); scene.add(rim);
+const fill = new THREE.DirectionalLight(0xc9f0ff, .5); fill.position.set(2, -3, 4); scene.add(fill);
+
+// ---------- textures ----------
+await document.fonts.load('600 40px Blinker');
+const logoImg = await new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = 'img/logo.svg'; });
+const logoInk = (() => {           // logo recoloured to the site navy
+  const c = document.createElement('canvas'); c.width = 1608; c.height = 618;
+  const x = c.getContext('2d'); x.drawImage(logoImg, 0, 0, c.width, c.height);
+  x.globalCompositeOperation = 'source-in'; x.fillStyle = '#0b2286'; x.fillRect(0, 0, c.width, c.height); return c;
+})();
+function noise(ctx, w, h, a) {
+  const d = ctx.getImageData(0, 0, w, h), v = d.data;
+  for (let i = 0; i < v.length; i += 4) { const n = (Math.random() - .5) * a; v[i] += n; v[i + 1] += n; v[i + 2] += n; }
+  ctx.putImageData(d, 0, 0);
+}
+const FW = 2048, FH = 1000;
+const baseFront = document.createElement('canvas'); baseFront.width = FW; baseFront.height = FH;
+(() => {
+  const x = baseFront.getContext('2d'); x.fillStyle = '#f3f3f0'; x.fillRect(0, 0, FW, FH); noise(x, FW, FH, 5);
+  for (const [a, b] of [[0, .07], [.93, 1]]) for (let px = a * FW; px < b * FW; px += 9) {   // crimped end seals
+    x.fillStyle = 'rgba(0,0,0,.06)'; x.fillRect(px, 0, 3, FH); x.fillStyle = 'rgba(255,255,255,.5)'; x.fillRect(px + 4, 0, 2, FH);
+  }
+})();
+const front = document.createElement('canvas'); front.width = FW; front.height = FH;
+const fx = front.getContext('2d');
+const frontTex = new THREE.CanvasTexture(front); frontTex.colorSpace = THREE.SRGBColorSpace; frontTex.anisotropy = 8;
+let lastPrint = -1;
+function paintFront(k) {           // k: how far the print head has travelled (0..1)
+  if (Math.abs(k - lastPrint) < .002) return; lastPrint = k;
+  fx.drawImage(baseFront, 0, 0);
+  const x0 = .2 * FW, x1 = .8 * FW, sx = mix(x0 - 40, x1 + 40, k);
+  fx.save(); fx.beginPath(); fx.rect(0, 0, sx, FH); fx.clip();
+  const lw = 760, lh = lw * logoInk.height / logoInk.width;
+  fx.drawImage(logoInk, FW / 2 - lw / 2, FH * .5 - lh * .78, lw, lh);
+  fx.fillStyle = '#0b2286'; fx.textAlign = 'center';
+  fx.font = '400 104px Blinker'; fx.fillText('Islak havlu', FW / 2, FH * .5 + lh * .22 + 110);
+  fx.font = '600 36px Blinker'; fx.fillText('25×30 cm', FW / 2, FH * .5 + lh * .22 + 168);
+  fx.restore();
+  if (k > 0 && k < 1) { fx.fillStyle = 'rgba(22,56,196,.55)'; fx.fillRect(sx - 3, FH * .14, 6, FH * .72); }
+  frontTex.needsUpdate = true;
+}
+paintFront(0);
+const back = document.createElement('canvas'); back.width = 1024; back.height = 500;
+(() => {
+  const x = back.getContext('2d'); x.drawImage(baseFront, 0, 0, 1024, 500);
+  x.fillStyle = 'rgba(0,0,0,.05)'; x.fillRect(500, 0, 30, 500); x.fillStyle = 'rgba(255,255,255,.6)'; x.fillRect(504, 0, 3, 500);
+})();
+const backTex = new THREE.CanvasTexture(back); backTex.colorSpace = THREE.SRGBColorSpace;
+const towelC = document.createElement('canvas'); towelC.width = towelC.height = 1024;
+(() => {
+  const x = towelC.getContext('2d'); x.fillStyle = '#f6f6f3'; x.fillRect(0, 0, 1024, 1024);
+  x.strokeStyle = 'rgba(120,130,150,.17)'; x.lineWidth = 2;
+  for (let i = 0; i <= 1024; i += 14) { x.beginPath(); x.moveTo(i, 0); x.lineTo(i, 1024); x.stroke(); x.beginPath(); x.moveTo(0, i); x.lineTo(1024, i); x.stroke(); }
+  x.strokeStyle = 'rgba(110,120,140,.18)'; x.lineWidth = 3; x.setLineDash([10, 8]); x.strokeRect(26, 26, 972, 972);
+  noise(x, 1024, 1024, 10);
+})();
+const towelTex = new THREE.CanvasTexture(towelC); towelTex.colorSpace = THREE.SRGBColorSpace; towelTex.anisotropy = 8;
+
+// ---------- packet: a puffed pillow pack built from (u,v) ----------
+const PW = 3.0, PH = 1.45, D = .52, TEAR = .86;
+const puff = (u, v) => {
+  const fu = Math.pow(Math.sin(Math.PI * clamp((u - .07) / .86)), .42), fv = Math.pow(Math.sin(Math.PI * v), .55);
+  return D * .5 * fu * fv + .004 + .006 * Math.sin(u * 37 + v * 11) * fu * fv;
+};
+function sheet(u0, u1, side, nu = 90, nv = 46) {
+  const pos = [], uv = [], idx = [];
+  for (let j = 0; j <= nv; j++) for (let i = 0; i <= nu; i++) {
+    const u = mix(u0, u1, i / nu), v = j / nv;
+    pos.push((u - .5) * PW, (v - .5) * PH, side * puff(u, v));
+    uv.push(side > 0 ? u : 1 - u, v);
+  }
+  for (let j = 0; j < nv; j++) for (let i = 0; i < nu; i++) {
+    const a = j * (nu + 1) + i, b = a + 1, c = a + nu + 1, d = c + 1;
+    side > 0 ? idx.push(a, b, d, a, d, c) : idx.push(a, d, b, a, c, d);
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+  g.setIndex(idx); g.computeVertexNormals(); return g;
+}
+function crossSection(u) {          // the open mouth after the tear
+  const pts = [[0, 0, 0]], nv = 40;
+  for (let j = 0; j <= nv; j++) { const v = j / nv; pts.push([0, (v - .5) * PH, puff(u, v) * .96]); }
+  for (let j = nv; j >= 0; j--) { const v = j / nv; pts.push([0, (v - .5) * PH, -puff(u, v) * .96]); }
+  const pos = pts.flat(), idx = [];
+  for (let k = 1; k < pts.length - 1; k++) idx.push(0, k, k + 1);
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals(); return g;
+}
+const matFront = new THREE.MeshStandardMaterial({ map: frontTex, roughness: .6, metalness: 0, side: THREE.DoubleSide, transparent: true });
+const matBack = new THREE.MeshStandardMaterial({ map: backTex, roughness: .6, metalness: 0, side: THREE.DoubleSide, transparent: true });
+const matIn = new THREE.MeshStandardMaterial({ color: 0x2a2f3a, roughness: .9, side: THREE.DoubleSide, transparent: true });
+
+const holder = new THREE.Group(); scene.add(holder);        // whole object; returns to identity later
+const shell = new THREE.Group(); holder.add(shell);          // packet body that leaves the scene
+shell.add(new THREE.Mesh(sheet(0, TEAR, 1), matFront), new THREE.Mesh(sheet(0, TEAR, -1), matBack));
+const mouth = new THREE.Mesh(crossSection(TEAR), matIn); mouth.position.x = (TEAR - .5) * PW; mouth.visible = false; shell.add(mouth);
+const capPivot = new THREE.Group(); capPivot.position.x = (TEAR - .5) * PW; shell.add(capPivot);
+const capF = new THREE.Mesh(sheet(TEAR, 1, 1, 20), matFront), capB = new THREE.Mesh(sheet(TEAR, 1, -1, 20), matBack);
+for (const m of [capF, capB]) { m.position.x = -(TEAR - .5) * PW; capPivot.add(m); }
+
+// ---------- towel: a sheet that is rolled, then unrolls toward the viewer ----------
+const L = 3.0, TW = 2.5, R0 = .15, TH = .0095, NS = 220, NW = 40;
+const tGeo = new THREE.BufferGeometry();
+const tPos = new Float32Array((NS + 1) * (NW + 1) * 3), tUv = [], tIdx = [];
+for (let j = 0; j <= NW; j++) for (let i = 0; i <= NS; i++) tUv.push(i / NS, j / NW);
+for (let j = 0; j < NW; j++) for (let i = 0; i < NS; i++) { const a = j * (NS + 1) + i, b = a + 1, c = a + NS + 1, d = c + 1; tIdx.push(a, b, d, a, d, c); }
+tGeo.setAttribute('position', new THREE.BufferAttribute(tPos, 3)); tGeo.setAttribute('uv', new THREE.Float32BufferAttribute(tUv, 2)); tGeo.setIndex(tIdx);
+const towel = new THREE.Mesh(tGeo, new THREE.MeshStandardMaterial({ map: towelTex, bumpMap: towelTex, bumpScale: 2.2, roughness: .95, side: THREE.DoubleSide }));
+const rollG = new THREE.Group(); holder.add(rollG); rollG.add(towel); towel.position.z = -R0;
+function shapeTowel(s0, t, wave) {
+  let k = 0;
+  for (let j = 0; j <= NW; j++) {
+    const w = (j / NW - .5) * TW;
+    for (let i = 0; i <= NS; i++) {
+      const s = i / NS * L; let x, z;
+      if (s <= s0) { x = s; z = wave * .05 * Math.sin(s * 2.2 - t * 1.6) * Math.sin(Math.PI * j / NW); }
+      else { const th = (s - s0) / (R0 - TH * .5 * ((s - s0) / (2 * Math.PI * R0))) , r = Math.max(.02, R0 - TH * th / (2 * Math.PI)); x = s0 + r * Math.sin(th); z = R0 - r * Math.cos(th); }
+      tPos[k++] = x; tPos[k++] = w; tPos[k++] = z;
+    }
+  }
+  tGeo.attributes.position.needsUpdate = true; tGeo.computeVertexNormals();
+}
+
+// ---------- layout + timeline ----------
+function resize() {
+  const w = canvas.clientWidth, h = canvas.clientHeight; renderer.setSize(w, h, false);
+  camera.aspect = w / h; camera.updateProjectionMatrix();
+}
+addEventListener('resize', resize); resize();
+const steps = [...document.querySelectorAll('.step')].map((el) => ({ el, a: +el.dataset.a, b: +el.dataset.b }));
+const dim = document.getElementById('dim'), bar = document.getElementById('bar');
+let target = 0, p = 0;
+const readScroll = () => { const r = sec.getBoundingClientRect(); target = reduce ? 1 : clamp(-r.top / (r.height - innerHeight)); };
+addEventListener('scroll', readScroll, { passive: true }); readScroll();
+
+function frame(now) {
+  const t = now / 1000;
+  p += (target - p) * (reduce ? 1 : .09);
+  const portrait = camera.aspect < 1;
+  // light comes up
+  const lit = seg(p, 0, .16);
+  dim.style.opacity = (1 - lit) * .85; renderer.toneMappingExposure = mix(.35, 1.05, lit);
+  // print
+  paintFront(seg(p, .29, .45));
+  // holder: rise, face, turn to show the end, then settle to the front for the towel
+  const rise = seg(p, 0, .17), turn = seg(p, .4, .52), home = seg(p, .72, .82);
+  const bob = Math.sin(t * .9) * .03 * (1 - home);
+  holder.position.set(mix(mix(0, -.25, turn), 0, home), mix(-2.4, 0, rise) + bob, 0);
+  holder.rotation.set(mix(mix(.4, .06, rise), 0, home), mix(mix(mix(-1.0, .1, rise), -.62, turn), 0, home), mix(.06 * Math.sin(t * .5), 0, home));
+  // tear: the end piece hinges off and fades
+  const tear = seg(p, .52, .62);
+  mouth.visible = tear > .02;
+  capPivot.rotation.set(0, -1.3 * tear, .5 * tear); capPivot.position.set((TEAR - .5) * PW + .9 * tear, .35 * tear, .3 * tear);
+  for (const m of [capF, capB]) m.material === matFront;
+  capF.visible = capB.visible = tear < .99;
+  // shell leaves
+  const leave = seg(p, .68, .82);   // the opened packet settles in the foreground, logo to the viewer
+  const fg = portrait ? [.45, -1.05, 1.2] : [2.05, -.82, 1.05];
+  shell.position.set(fg[0] * leave, fg[1] * leave, fg[2] * leave);
+  shell.rotation.set(-.18 * leave, -.28 * leave + .03 * Math.sin(t * .7) * leave, .1 * leave);
+  shell.scale.setScalar(mix(1, portrait ? .62 : .58, leave));
+  // towel: slide out along the packet, stand up, unroll
+  const out = seg(p, .56, .7), unroll = seg(p, .8, .95);
+  rollG.visible = p > .5;
+  const tx = portrait ? -L / 2 : -L / 2 + 1.3;
+  rollG.position.set(mix(mix(-.1, 1.55, out), tx, home), mix(0, .3, home), mix(0, -.7, home));
+  rollG.rotation.set(mix(0, -.32, home), 0, mix(-Math.PI / 2, 0, home)); rollG.scale.setScalar(mix(1, portrait ? .8 : .78, home));
+  shapeTowel(unroll * L, t, seg(p, .93, 1));
+  // camera
+  const dist = (portrait ? 1.85 / (.2867 * camera.aspect) : 7.2) * mix(1, 1.0, seg(p, .82, 1));
+  camera.position.set(mix(0, .35, home), mix(.2, .45, home), dist); camera.lookAt(0, mix(0, .1, home), 0);
+  if (portrait) camera.lookAt(0, mix(-.25, -.55, home), 0);
+  // copy: a wipe in, a fade out
+  for (const s of steps) {
+    const k = clamp((p - s.a) / .04), o = 1 - clamp((p - s.b) / .04);
+    s.el.style.opacity = Math.min(k, o); s.el.style.clipPath = `inset(0 ${(1 - k) * 100}% 0 0)`;
+    s.el.style.transform = `translateY(${(1 - k) * 14}px)`;
+  }
+  bar.style.height = (p * 100) + '%';
+  renderer.render(scene, camera);
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
