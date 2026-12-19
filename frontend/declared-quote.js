@@ -13,7 +13,7 @@ function snapshotValid(s){
  if(JSON.stringify(s.rules)!==JSON.stringify(canonical))return false;
  }
  if(!['string','number'].includes(typeof s.quantity)||!/^\d+$/.test(String(s.quantity)))return false;
- if(!s.lead||!['customer','contact','phone','province'].every(k=>typeof s.lead[k]==='string'&&s.lead[k].trim())||s.lead.phone.replace(/\D/g,'').length<10)return false;
+ if(!s.lead||!['customer','contact','phone','province'].every(k=>typeof s.lead[k]==='string'&&s.lead[k].trim())||s.lead.phone.replace(/\D/g,'').length<7)return false;
  const locations=typeof require==='function'?require('./shipping-location.js'):root.ShippingLocation;
  if(!locations||locations.error(s.lead.province,s.lead.district))return false;
  if(!['flambau','green_tea','bodrum_mandarin','lemon'].includes(s.fragrance?.id)||s.fragrance.productFamily!==(s.product==='BM21'?'wet_wipes':s.product==='OSHIBORI'?'oshibori':'towels'))return false;

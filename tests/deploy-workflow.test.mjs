@@ -39,3 +39,12 @@ test('hazır eylemler commit kimliğine sabit', () => {
     for (const m of text.matchAll(/uses: ([^\s]+)/g)) assert.match(m[1], /@[0-9a-f]{40}$/, f + ': ' + m[1]);
   }
 });
+
+test('yerel duman testi ve güvenlik taraması derlemeden sonra, göç ve yayından önce koşar', () => {
+  const order = ['Derleme', 'Yerel duman testi', 'Canlı bağımlılık güvenlik taraması', 'Veritabanı göçleri', 'Yayın'].map(n => yml.indexOf('name: ' + n));
+  assert.ok(order.every(i => i > 0), 'adımlar var');
+  assert.deepEqual([...order].sort((a, b) => a - b), order, 'sıra doğru');
+  assert.match(step('Yerel duman testi'), /run: node scripts\/smoke-local\.mjs/);
+  assert.match(step('Canlı bağımlılık güvenlik taraması'), /run: npm audit --omit=dev --audit-level=high/);
+  assert.ok(!step('Yerel duman testi').includes('CLOUDFLARE'), 'duman testi anahtar görmez');
+});

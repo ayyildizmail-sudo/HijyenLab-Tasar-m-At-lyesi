@@ -74,6 +74,11 @@ jobs:
       - name: Derleme
         # Logo kapısı bir üst adımda koştu; burada yalnız dosyalar hazırlanıp derlenir.
         run: node scripts/prepare-legacy-frontend.mjs --preview-only && node scripts/run-framework.mjs build
+      # Test kapısındaki (test.yml) son iki adım yayından önce de koşar; biri düşerse göç ve yayın yapılmaz.
+      - name: Yerel duman testi (yeni yerel D1, sayfalar ve API uçları)
+        run: node scripts/smoke-local.mjs
+      - name: Canlı bağımlılık güvenlik taraması
+        run: npm audit --omit=dev --audit-level=high
       - name: Veritabanı göçleri (uzak D1, önce zorunlu yedek)
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
