@@ -29,7 +29,7 @@ class Ayarlar:
     gunluk_tanitim_limiti: int = int(os.getenv("GUNLUK_TANITIM_LIMITI", "10"))
     alan_adi_gunluk_limit: int = int(os.getenv("ALAN_ADI_GUNLUK_LIMIT", "1"))
     gonderim_penceresi: bool = _bool("GONDERIM_PENCERESI", "1")
-    hatirlatma_gun: int = int(os.getenv("HATIRLATMA_GUN", "7"))
+    hatirlatma_gun: int = int(os.getenv("HATIRLATMA_GUN", "10"))
     teklif_takip_gun: int = int(os.getenv("TEKLIF_TAKIP_GUN", "10"))
     # Olumlu cevaba eklenecek sektör sayfaları ve katalog (varsayılan: depodaki tanitim/ klasörü)
     tanitim_klasoru: str = os.getenv("TANITIM_KLASORU") or str(Path(__file__).resolve().parents[1] / "tanitim")

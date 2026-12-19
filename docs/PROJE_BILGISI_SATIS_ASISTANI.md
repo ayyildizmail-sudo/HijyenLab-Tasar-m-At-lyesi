@@ -11,7 +11,7 @@ HijyenLab için **yapay zeka destekli bir satış asistanı** geliştiriyoruz. A
 
 1. **Gelen mailleri yorumlamak:** info@hijyenlab.com'a gelen mailleri okur ve sınıflandırır: teklif talebi, sipariş, soru, şikâyet, listeden çıkma, spam. Gerekenler için cevap taslağı yazar.
 2. **Potansiyel müşteri bulmak:** Seçilen ilçe veya şehirdeki hedef işletmeleri bulur: restoran, kebapçı, otel, kafe, kuaför vb. İşletmenin web sitesinde herkese açık yayımlanmış kurumsal e-postasını arar.
-3. **Tanıtım maili yazmak:** Her işletmeye sektörüne göre kişiselleştirilmiş, kısa bir tanıtım maili yazar. Cevap gelmezse 7 gün sonra kibar bir hatırlatma hazırlar.
+3. **Tanıtım maili yazmak:** Her işletmeye sektörüne göre kişiselleştirilmiş, kısa bir tanıtım maili yazar. Cevap gelmezse 10 gün sonra kibar bir hatırlatma hazırlar.
 4. **Onaylı gönderim:** Hiçbir mail insan onayı olmadan gitmez. Taslaklar bir web panelinde görülür, düzeltilir, "Onayla ve gönder" ile gönderilir.
 
 Yanında bir **tanıtım kataloğu** (PDF) hazırlandı. Potansiyel müşterilere gönderilecek.

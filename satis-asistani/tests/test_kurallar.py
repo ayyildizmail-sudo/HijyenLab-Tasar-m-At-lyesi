@@ -127,3 +127,25 @@ def test_gelen_mail_bastan_sona_kurallarla_islenir():
         assert t["durum"] == "onay_bekliyor" and t["bulgular"] == "[]" and "Logonuzu" in t["metin"]
         s = con.execute("SELECT * FROM mail WHERE kimden='a@b.com'").fetchone()
         assert s["kategori"] == "sikayet" and s["insan_baksin"] == 1
+
+
+def test_hatirlatma_10_gun_sonra_ve_takilan_kilit_kalkar():
+    """Hakan Bey kararı (19.12.2026): tanıtım hatırlatması 10. gün. Takılı kalan iş kilidi 1 saatte kalkar."""
+    import time
+    from datetime import timedelta
+    import veritabani as vt
+    from ayarlar import AYAR
+    assert AYAR.hatirlatma_gun == 10
+    with vt.baglanti() as con:
+        for ad, gun in (("Dokuz Gün", 9), ("On Gün", 10)):
+            mid = vt.musteri_ekle(con, ad=ad, eposta=f"info@{gun}gun.example", kaynak="elle")
+            once = (vt.simdi_dt() - timedelta(days=gun, minutes=1)).strftime("%Y-%m-%d %H:%M:%S")
+            con.execute("UPDATE musteri SET durum='yazildi', son_temas=? WHERE id=?", (once, mid))
+            con.execute("INSERT INTO mail (yon, musteri_id, kimden, kime, konu, metin, deneme, tarih) "
+                        "VALUES ('giden', ?, 'info@hijyenlab.com', 'x', 'k', 'm', 1, ?)", (mid, once))
+        adlar = [m["ad"] for m in vt.hatirlatma_bekleyenler(con, AYAR.hatirlatma_gun)]
+        assert adlar == ["On Gün"]
+        # Çöken bir işten kalan kilit: süresi geçmişse yeni iş başlar
+        con.execute("INSERT OR REPLACE INTO is_kilidi (ad, sahip, bitis) VALUES ('gelen', 'olu', ?)", (time.time() - 1,))
+    with vt.is_kilidi("gelen"):
+        pass
