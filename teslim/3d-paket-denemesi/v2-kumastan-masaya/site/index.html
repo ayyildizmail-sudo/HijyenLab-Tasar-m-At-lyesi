@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HijyenLab · Kumaştan masaya</title>
+<style>
+@font-face{font-family:Blinker;src:url(fonts/Blinker-Regular.ttf) format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:Blinker;src:url(fonts/Blinker-SemiBold.ttf) format('truetype');font-weight:600;font-display:swap}
+@font-face{font-family:Blinker;src:url(fonts/Blinker-Bold.ttf) format('truetype');font-weight:700;font-display:swap}
+:root{--navy:#0b2286;--cobalt:#1638c4;--ice:#c9f0ff;--night:#050c2e}
+*{box-sizing:border-box;min-width:0}
+html{color-scheme:dark}
+body{margin:0;background:var(--night);color:#fff;font:18px/1.5 Blinker,system-ui,sans-serif}
+.top{position:fixed;inset:0 0 auto 0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:16px clamp(16px,4vw,40px);font-weight:600;letter-spacing:.02em;pointer-events:none}
+.top span{opacity:.7;font-weight:400;font-size:15px}
+.intro,.after{min-height:70vh;display:grid;place-content:center;text-align:center;padding:80px 24px}
+.intro h1{font-weight:700;font-size:clamp(40px,7vw,84px);line-height:1;margin:0 0 14px;letter-spacing:-.01em}
+.intro p{margin:0 auto;max-width:36ch;color:var(--ice);opacity:.85}
+.hint{margin-top:36px;font-size:14px;letter-spacing:.14em;text-transform:uppercase;opacity:.6}
+#imm{position:relative;height:720vh}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:radial-gradient(90% 80% at 62% 58%,#18338f 0%,#0c1f66 38%,#060f3a 72%,#040a28 100%)}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.copy{position:absolute;left:clamp(20px,6vw,90px);top:50%;transform:translateY(-50%);width:min(440px,34vw);height:260px;pointer-events:none}
+.step{position:absolute;left:0;top:0;width:100%;opacity:0}
+.step .k{display:block;font-weight:600;font-size:14px;letter-spacing:.16em;text-transform:uppercase;color:#9fe2ff;margin-bottom:10px}
+.step h2{margin:0;font-weight:700;font-size:clamp(34px,4.4vw,60px);line-height:1.02;letter-spacing:-.01em}
+.step p{margin:12px 0 0;color:var(--ice);font-size:clamp(17px,1.5vw,20px);opacity:.9}
+.final{pointer-events:auto}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;margin-top:22px;padding:0 26px;border-radius:999px;background:#25d366;color:#fff;font-weight:600;font-size:18px;text-decoration:none}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.bar{position:absolute;right:clamp(16px,3vw,32px);top:50%;width:3px;height:120px;margin-top:-60px;border-radius:3px;background:rgba(255,255,255,.15);overflow:hidden}
+.bar i{position:absolute;left:0;top:0;width:100%;height:0;background:var(--ice)}
+.fallback{display:none;position:absolute;inset:0;place-content:center;text-align:center;padding:24px}
+.fallback img{width:min(620px,90vw);height:auto;margin:0 auto 18px}
+.no3d .fallback{display:grid}.no3d canvas,.no3d .copy,.no3d .bar{display:none}
+.after h2{font-weight:700;font-size:clamp(30px,4.4vw,52px);margin:0 0 10px}
+.after p{color:var(--ice);opacity:.85;margin:0}
+@media (max-aspect-ratio:1/1){
+  .copy{left:22px;right:22px;width:auto;top:calc(64px + env(safe-area-inset-top));transform:none;height:200px;z-index:2}
+  .step h2{font-size:clamp(32px,9vw,46px)}
+  .bar{display:none}
+  .stage::before{content:'';position:absolute;inset:0 0 auto 0;height:40%;background:linear-gradient(to bottom,rgba(4,10,40,.85),rgba(4,10,40,0));pointer-events:none;z-index:1}
+}
+@media (prefers-reduced-motion:reduce){#imm{height:auto}.stage{position:relative}}
+</style>
+</head>
+<body>
+<header class="top">HijyenLab <span>Kumaştan masaya</span></header>
+
+<section class="intro">
+  <h1>Kumaştan masaya.</h1>
+  <p>Bir ıslak havlunun yolculuğu: rulo kumaş, kesim, sarma ve paket.</p>
+  <div class="hint">Aşağı kaydırın</div>
+</section>
+
+<section id="imm" aria-label="Islak havlunun 3D anlatımı">
+  <div class="stage">
+    <canvas id="c" aria-hidden="true"></canvas>
+    <div class="copy">
+      <div class="step" data-a=".02" data-b=".2"><span class="k">01 · Kumaş</span><h2>Her şey bir rulo kumaşla başlar.</h2><p>Yumuşak, tüy bırakmayan spunlace.</p></div>
+      <div class="step" data-a=".24" data-b=".36"><span class="k">02 · Kesim</span><h2>25 × 30 cm.</h2><p>Her parça aynı ölçüde kesilir.</p></div>
+      <div class="step" data-a=".4" data-b=".56"><span class="k">03 · Sarma</span><h2>Tek tek sarılır.</h2><p>Sıkı, düzgün, masaya hazır.</p></div>
+      <div class="step" data-a=".6" data-b=".8"><span class="k">04 · Paket</span><h2>Logonuzla paketlenir.</h2><p>Beyaz ya da renkli zemin, sizin markanız.</p></div>
+      <div class="step final" data-a=".86" data-b="2"><span class="k">HijyenLab</span><h2>Islak havlu, mendil ve oshibori.</h2><p>Logonuzu gönderin, tasarımı ücretsiz hazırlayalım.</p><a class="btn" href="https://wa.me/905425699869">WhatsApp 0542 569 98 69</a></div>
+    </div>
+    <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+    <div class="fallback">
+      <img src="img/tahta.webp" width="1400" height="577" alt="Ahşap tabakta sarılmış ıslak havlular">
+      <h2>Islak havlu, mendil ve oshibori.</h2>
+      <p>Logonuzu gönderin, tasarımı ücretsiz hazırlayalım.</p>
+      <p><a class="btn" href="https://wa.me/905425699869">WhatsApp 0542 569 98 69</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="after">
+  <h2>Masalarınızda logonuz olsun.</h2>
+  <p>Bu bir tasarım denemesidir.</p>
+</section>
+
+<script type="module">
+const sec = document.getElementById('imm');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let THREE, RoomEnvironment;
+try {
+  THREE = await import('./js/three.module.min.js');
+  ({ RoomEnvironment } = await import('./js/RoomEnvironment.js'));
+  const t = document.createElement('canvas');
+  if (!(t.getContext('webgl2') || t.getContext('webgl'))) throw new Error('no webgl');
+} catch (e) { sec.classList.add('no3d'); throw e; }
+
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const ease = (x) => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const eo = (x) => 1 - Math.pow(1 - x, 3);
+const seg = (p, a, b) => ease(clamp((p - a) / (b - a)));
+const lin = (p, a, b) => clamp((p - a) / (b - a));
+const mix = (a, b, k) => a + (b - a) * k;
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+
+// ---------- renderer, scene, light ----------
+const canvas = document.getElementById('c');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.0;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.shadowMap.enabled = true;
+const REC = location.search.includes('rec');
+renderer.shadowMap.type = REC ? THREE.PCFSoftShadowMap : THREE.VSMShadowMap;
+renderer.localClippingEnabled = true;
+const scene = new THREE.Scene();
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), .04).texture;
+scene.environmentIntensity = .38;
+const camera = new THREE.PerspectiveCamera(30, 1, .1, 60);
+
+const key = new THREE.DirectionalLight(0xfff0dc, 2.3);
+key.position.set(1.6, 7.0, 2.6); key.castShadow = true;
+key.shadow.mapSize.set(REC ? 1024 : 2048, REC ? 1024 : 2048); key.shadow.radius = 10; key.shadow.blurSamples = 20; key.shadow.bias = -.0006; key.shadow.normalBias = .02;
+Object.assign(key.shadow.camera, { left: -3.5, right: 3.5, top: 3.5, bottom: -3.5, near: .5, far: 16 });
+scene.add(key);
+const rim = new THREE.DirectionalLight(0x9fe2ff, 1.4); rim.position.set(-3.5, 2.2, -4); scene.add(rim);
+scene.add(new THREE.HemisphereLight(0xdaeeff, 0x1a2a6a, .55));
+
+// ---------- textures ----------
+const loader = new THREE.TextureLoader();
+const load = (u) => new Promise((ok, no) => loader.load(u, (t) => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; ok(t); }, undefined, no));
+const [texWoodSide, ...packTex] = await Promise.all(['img/ahsap.webp', 'img/beyaz.webp', 'img/sampanya.webp', 'img/bordo.webp', 'img/petrol.webp'].map(load));
+const maxAniso = renderer.capabilities.getMaxAnisotropy();
+
+function cnv(w, h, draw) { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); return c; }
+// spunlace: soft white with water-jet lines and fine fibres
+const fabricCanvas = cnv(512, 512, (x, w, h) => {
+  x.fillStyle = '#f3f5f7'; x.fillRect(0, 0, w, h);
+  for (let i = 0; i < 9000; i++) {
+    const px = rnd() * w, py = rnd() * h, a = rnd() * Math.PI, l = 3 + rnd() * 10, g = 200 + rnd() * 55;
+    x.strokeStyle = `rgba(${g},${g + 3 > 255 ? 255 : g + 3},${g + 6 > 255 ? 255 : g + 6},.35)`; x.lineWidth = .6 + rnd() * .7;
+    x.beginPath(); x.moveTo(px, py); x.lineTo(px + Math.cos(a) * l, py + Math.sin(a) * l); x.stroke();
+  }
+  for (let y = 0; y < w; y += 16) { const g = x.createLinearGradient(y, 0, y + 16, 0); g.addColorStop(0, 'rgba(196,200,206,.1)'); g.addColorStop(.5, 'rgba(255,255,255,0)'); g.addColorStop(1, 'rgba(196,200,206,.1)'); x.fillStyle = g; x.fillRect(y, 0, 16, h); }
+});
+const bumpCanvas = cnv(512, 512, (x, w, h) => {
+  x.fillStyle = '#808080'; x.fillRect(0, 0, w, h);
+  for (let y = 0; y < w; y += 16) { const g = x.createLinearGradient(y, 0, y + 16, 0); g.addColorStop(0, '#6a6a6a'); g.addColorStop(.5, '#a0a0a0'); g.addColorStop(1, '#6a6a6a'); x.fillStyle = g; x.fillRect(y, 0, 16, h); }
+  for (let i = 0; i < 6000; i++) { const v = 90 + rnd() * 90 | 0; x.fillStyle = `rgba(${v},${v},${v},.5)`; x.fillRect(rnd() * w, rnd() * h, 1 + rnd() * 3, 1 + rnd() * 2); }
+});
+function tex(c, rep = 1, srgb = true) { const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rep, rep); if (srgb) t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = maxAniso; return t; }
+// end of the big roll: wound layers
+const ringsCanvas = cnv(512, 512, (x, w, h) => {
+  x.fillStyle = '#eef1f4'; x.fillRect(0, 0, w, h);
+  for (let r = 22; r < 256; r += 5.5) { x.strokeStyle = `rgba(170,182,196,${.35 + rnd() * .3})`; x.lineWidth = 1 + rnd(); x.beginPath(); x.arc(256 + rnd() - .5, 256 + rnd() - .5, r, 0, 7); x.stroke(); }
+  x.fillStyle = '#c9b48d'; x.beginPath(); x.arc(256, 256, 22, 0, 7); x.fill();
+  x.fillStyle = '#8f7a55'; x.beginPath(); x.arc(256, 256, 12, 0, 7); x.fill();
+});
+// top of the wooden plate: growth rings in the photo's ash colours
+const woodTopCanvas = cnv(1024, 1024, (x, w, h) => {
+  const g = x.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2); g.addColorStop(0, '#dcc39a'); g.addColorStop(1, '#cfae7e');
+  x.fillStyle = g; x.fillRect(0, 0, w, h);
+  const cx = w * .43, cy = h * .58;
+  for (let r = 6; r < w; r += 7 + rnd() * 16) {
+    x.strokeStyle = `rgba(${150 + rnd() * 30 | 0},${112 + rnd() * 25 | 0},${66 + rnd() * 20 | 0},${.18 + rnd() * .3})`; x.lineWidth = 1 + rnd() * 3.5;
+    x.beginPath();
+    for (let a = 0; a <= 6.3; a += .05) { const rr = r * (1 + .05 * Math.sin(a * 3 + r * .02) + .03 * Math.sin(a * 7 + r * .05)); const px = cx + Math.cos(a) * rr * 1.5, py = cy + Math.sin(a) * rr; a ? x.lineTo(px, py) : x.moveTo(px, py); }
+    x.stroke();
+  }
+  for (let i = 0; i < 2500; i++) { x.fillStyle = `rgba(120,90,50,${rnd() * .08})`; x.fillRect(rnd() * w, rnd() * h, 1, 4 + rnd() * 14); }
+});
+// floor: soft pool that fades into the page
+const floorCanvas = cnv(512, 512, (x, w, h) => {
+  const g = x.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2);
+  g.addColorStop(0, '#fff'); g.addColorStop(.55, '#bbb'); g.addColorStop(1, '#000');
+  x.fillStyle = g; x.fillRect(0, 0, w, h);
+});
+
+const fabricMap = tex(fabricCanvas, 1.5), fabricBump = tex(bumpCanvas, 1.5, false);
+const towelMat = new THREE.MeshPhysicalMaterial({
+  color: 0xfffcf6, map: fabricMap, bumpMap: fabricBump, bumpScale: 1.1, roughness: .92,
+  sheen: 1, sheenColor: new THREE.Color(0xfffdf8), sheenRoughness: .55, side: THREE.DoubleSide,
+});
+
+// ---------- floor ----------
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(14, 14), new THREE.ShadowMaterial({ color: 0x020822, opacity: .42 }));
+floor.rotation.x = -Math.PI / 2; floor.position.set(0, 0, -.5); floor.receiveShadow = true; scene.add(floor);
+
+// ---------- three towel pieces (25×30 ratio) ----------
+const W = 1.0, L = 1.2, Z0 = .6, SX = 60, SL = 120, TH = .092, RC = .026;
+const pieces = [];
+const sheetClip = new THREE.Plane(new THREE.Vector3(0, 0, 1), 10);
+const coreGeo = new THREE.CylinderGeometry(1, 1, W - .004, 64, 1, false); coreGeo.rotateZ(Math.PI / 2);
+const coreSide = towelMat.clone();
+const coreCap = new THREE.MeshStandardMaterial({ map: tex(ringsCanvas, 1), roughness: .95 });
+for (let i = 0; i < 3; i++) {
+  const geo = new THREE.PlaneGeometry(W, L, SX, SL);
+  const mat = towelMat.clone(); mat.clippingPlanes = [sheetClip];
+  const mesh = new THREE.Mesh(geo, mat); mesh.castShadow = mesh.receiveShadow = true;
+  const g = new THREE.Group(); g.add(mesh); scene.add(g);
+  // per-vertex: x across, s along (0 at the near edge)
+  const pos = geo.attributes.position, xs = new Float32Array(pos.count), ss = new Float32Array(pos.count);
+  for (let k = 0; k < pos.count; k++) { xs[k] = pos.getX(k); ss[k] = L / 2 - pos.getY(k); }
+  const core = new THREE.Mesh(coreGeo, [coreSide, coreCap, coreCap]); core.castShadow = true; g.add(core);
+  pieces.push({ g, mesh, geo, xs, ss, core, last: -1 });
+}
+// shape: s0 = length still flat; the rest is wound into a spiral sitting on the table
+function rollShape(P, s0) {
+  if (Math.abs(P.last - s0) < 1e-5) return; P.last = s0;
+  const Lr = L - s0, R = Math.sqrt(RC * RC + TH * Lr / Math.PI);
+  const pos = P.geo.attributes.position;
+  for (let k = 0; k < pos.count; k++) {
+    const x = P.xs[k], s = P.ss[k];
+    // a slight natural wobble across the width so it does not read as a CG tube
+    const wob = .006 * Math.sin(x * 9 + s * 5);
+    if (s <= s0) pos.setXYZ(k, x, -R + .001, s0 - s);
+    else {
+      const d = s - s0, rho = Math.sqrt(Math.max(RC * RC, R * R - TH * d / Math.PI)), th = (R - rho) * 2 * Math.PI / TH;
+      pos.setXYZ(k, x, -rho * Math.cos(th) + wob, -rho * Math.sin(th));
+    }
+  }
+  pos.needsUpdate = true; P.geo.computeVertexNormals();
+  P.R = R;
+  const cr = Math.max(.001, R - TH * .55); P.core.scale.set(1, cr, cr); P.core.visible = Lr > .02;
+}
+// the flat mesh lies in the XZ plane, facing up
+for (const P of pieces) { P.mesh.rotation.set(0, 0, 0); }
+
+// ---------- the big fabric roll ----------
+const BR = .3;
+const bigGeo = new THREE.CylinderGeometry(BR, BR, 3 * W + .06, 96, 1, false); bigGeo.rotateZ(Math.PI / 2);
+const ringsTex = tex(ringsCanvas, 1);
+ringsTex.wrapS = ringsTex.wrapT = THREE.ClampToEdgeWrapping;
+const bigSide = towelMat.clone(); bigSide.map = fabricMap.clone(); bigSide.map.repeat.set(1, 6); bigSide.map.needsUpdate = true; bigSide.transparent = true;
+const bigCap = new THREE.MeshStandardMaterial({ map: ringsTex, roughness: .9, transparent: true });
+const bigRoll = new THREE.Mesh(bigGeo, [bigSide, bigCap, bigCap]); bigRoll.castShadow = true; scene.add(bigRoll);
+
+// ---------- cutting lines ----------
+const cutMat = new THREE.MeshBasicMaterial({ color: 0xbfefff, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false });
+const cuts = [-.5, .5].map((x) => {
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(.012, 1), cutMat); m.rotation.x = -Math.PI / 2; m.position.set(x, .004, 0);
+  const head = new THREE.Mesh(new THREE.SphereGeometry(.018, 16, 12), cutMat); head.position.y = .012;
+  const glow = new THREE.PointLight(0x9fe2ff, 0, .5, 2); head.add(glow);
+  scene.add(m, head); return { m, head, glow };
+});
+
+// ---------- wooden plate ----------
+const PR = .9, PH = .2, PZ = -.5;
+const plateClip = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
+texWoodSide.wrapS = THREE.RepeatWrapping; texWoodSide.repeat.set(2, 1);
+const woodSide = new THREE.MeshStandardMaterial({ map: texWoodSide, roughness: .62, clippingPlanes: [plateClip] });
+const woodTopTex = tex(woodTopCanvas, 1); woodTopTex.wrapS = woodTopTex.wrapT = THREE.ClampToEdgeWrapping;
+const woodTop = new THREE.MeshStandardMaterial({ map: woodTopTex, roughness: .58, clippingPlanes: [plateClip] });
+const plate = new THREE.Mesh(new THREE.CylinderGeometry(PR, PR * .985, PH, 128, 1), [woodSide, woodTop, woodTop]);
+// soft rounded top edge
+const lip = new THREE.Mesh(new THREE.TorusGeometry(PR - .012, .012, 12, 160), woodSide); lip.rotation.x = Math.PI / 2; lip.position.y = PH / 2 - .006;
+const plateG = new THREE.Group(); plateG.add(plate, lip); plate.castShadow = plate.receiveShadow = true; lip.castShadow = true;
+plateG.position.set(0, -1, PZ); scene.add(plateG);
+
+// ---------- 25×30 packets (real mockups) ----------
+const PW = 1.02, PHt = PW * 455 / 1000;
+const packGeo = new THREE.PlaneGeometry(PW, PHt, 32, 4);
+{ const p = packGeo.attributes.position; for (let k = 0; k < p.count; k++) { const x = p.getX(k) / (PW / 2); p.setZ(k, -.085 * x * x); } packGeo.computeVertexNormals(); }
+const packs = packTex.map((t, i) => {
+  const m = new THREE.MeshStandardMaterial({ map: t, emissiveMap: t, emissive: 0x555555, roughness: .7, metalness: 0, alphaTest: .5, side: THREE.DoubleSide });
+  const mesh = new THREE.Mesh(packGeo, m);
+  mesh.customDepthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: t, alphaTest: .5 });
+  scene.add(mesh); return mesh;
+});
+// arc behind the plate, as if on a counter display
+const ARC = [[-1.66, 1.0, -1.25, .32, .05], [-.56, 1.2, -1.55, .1, .02], [.56, 1.2, -1.55, -.1, -.02], [1.66, 1.0, -1.25, -.32, -.05]]
+  .map(([x, y, z, ry, rz]) => ({ x, y, z, ry, rz }));
+const ARC_P = [[-.56, 1.95, -1.7, .12, .04], [.56, 1.95, -1.7, -.12, -.04], [-.56, 1.3, -1.45, .1, .02], [.56, 1.3, -1.45, -.1, -.02]]
+  .map(([x, y, z, ry, rz]) => ({ x, y, z, ry, rz }));
+
+// ---------- camera path ----------
+const CK = {
+  pos: [[0, 5.6, 4.4], [.3, 4.6, 4.9], [1.0, 3.4, 5.0], [.6, 2.9, 6.0], [.15, 2.15, 7.3]],
+  tgt: [[0, 0, -.1], [0, 0, 0], [0, .1, .1], [0, .3, -.45], [0, .55, -.75]],
+  at: [0, .22, .42, .62, 1],
+};
+const v3 = (a) => new THREE.Vector3(...a);
+const posCurve = new THREE.CatmullRomCurve3(CK.pos.map(v3), false, 'centripetal');
+const tgtCurve = new THREE.CatmullRomCurve3(CK.tgt.map(v3), false, 'centripetal');
+function camU(p) { // map p to the curve parameter so keys land on their times
+  const a = CK.at; for (let i = 0; i < a.length - 1; i++) if (p <= a[i + 1]) return (i + ease(clamp((p - a[i]) / (a[i + 1] - a[i])))) / (a.length - 1);
+  return 1;
+}
+
+function resize() {
+  const w = canvas.clientWidth, h = canvas.clientHeight; renderer.setSize(w, h, false);
+  camera.aspect = w / h;
+  if (w > h) camera.setViewOffset(w, h, -w * .19, 0, w, h); else camera.setViewOffset(w, h, 0, -h * .13, w, h);
+  camera.updateProjectionMatrix();
+}
+addEventListener('resize', resize); resize();
+const steps = [...document.querySelectorAll('.step')].map((el) => ({ el, a: +el.dataset.a, b: +el.dataset.b }));
+const bar = document.getElementById('bar');
+let target = 0, p = 0, forced = null;
+const readScroll = () => { const r = sec.getBoundingClientRect(); target = reduce ? 1 : clamp(-r.top / (r.height - innerHeight)); };
+addEventListener('scroll', readScroll, { passive: true }); readScroll();
+window.__setP = (v) => { forced = v; };
+
+const tmpA = new THREE.Vector3(), tmpB = new THREE.Vector3();
+function frame(now) {
+  const t = now / 1000;
+  if (forced !== null) p = forced; else p += (target - p) * (reduce ? 1 : .085);
+  const portrait = camera.aspect < 1;
+
+  // A · the big roll unrolls the sheet toward the back
+  const unroll = seg(p, .02, .19), away = seg(p, .17, .27);
+  const rz = mix(Z0, -Z0, unroll) - away * 1.4;
+  bigRoll.position.set(0, BR + away * .9, rz);
+  bigRoll.rotation.x = -(Z0 - rz) / BR;
+  const fade = 1 - lin(p, .19, .27);
+  bigSide.opacity = bigCap.opacity = fade; bigRoll.visible = fade > .01;
+  sheetClip.constant = -mix(Z0, -Z0 - .01, unroll) + (unroll >= 1 ? 1 : 0); // z >= roll position
+
+  // B · two light cuts, then the pieces part
+  const cut = lin(p, .25, .34), part = seg(p, .33, .38);
+  for (const c of cuts) {
+    const zz = mix(Z0, -Z0, cut), on = cut > 0 && cut < 1 ? 1 : 0, fadeOut = 1 - lin(p, .34, .37);
+    c.m.scale.y = Math.max(.0001, Z0 - zz); c.m.position.z = (Z0 + zz) / 2;
+    c.m.visible = cut > 0 && fadeOut > 0; c.head.visible = on;
+    c.head.position.set(c.m.position.x, .012, zz); c.glow.intensity = on * .35;
+  }
+  cutMat.opacity = 1 - lin(p, .34, .37);
+
+  // C · each piece winds up from the far edge, one after another
+  const gap = part * .16;
+  pieces.forEach((P, i) => {
+    const w = seg(p, .39 + i * .045, .5 + i * .045);
+    const s0 = L * (1 - w);
+    rollShape(P, s0);
+    const home = [(i - 1) * (W + gap), P.R, Z0 - s0];
+    // D · lift onto the plate, pyramid like the photo
+    const m = seg(p, .57 + i * .04, .69 + i * .04);
+    const top = PH;
+    const yaw = -.55, d0 = [[-.06, top + P.R, P.R * 1.04], [.05, top + P.R, -P.R * 1.04], [0, top + P.R * 2.72, 0]][i];
+    const dest = [d0[0] * Math.cos(yaw) + d0[2] * Math.sin(yaw), d0[1], PZ - d0[0] * Math.sin(yaw) + d0[2] * Math.cos(yaw)];
+    P.g.position.set(mix(home[0], dest[0], m), mix(home[1], dest[1], m) + Math.sin(Math.PI * m) * .55, mix(home[2], dest[2], m));
+    P.g.rotation.set(-m * Math.PI * 2 * (i === 1 ? 1 : .5), [.05, -.07, .03][i] * m - .55 * m, 0);
+  });
+
+  // plate comes up out of the table
+  const rise = seg(p, .5, .6);
+  plateG.position.y = mix(-PH / 2 - .02, PH / 2, rise);
+  plateG.visible = rise > 0;
+  plateG.rotation.y = mix(-.6, 0, rise);
+
+  // packets glide in and stand in an arc
+  packs.forEach((m, i) => {
+    const k = lin(p, .64 + i * .04, .76 + i * .04), A = (portrait ? ARC_P : ARC)[i];
+    const pop = k <= 0 ? 0 : 1 + 2.4 * Math.pow(k - 1, 3) + 1.4 * Math.pow(k - 1, 2); // ease-out-back
+    const bob = Math.sin(t * 1.1 + i * 1.7) * .025 * k;
+    m.visible = k > 0; m.scale.setScalar(Math.max(.001, pop));
+    m.position.set(A.x, A.y - (1 - eo(k)) * .35 + bob, A.z);
+    m.rotation.set(-.08 + Math.sin(t * .8 + i) * .02 * k, A.ry + (1 - eo(k)) * (i < 2 ? -.9 : .9), A.rz);
+  });
+
+  // E · camera
+  const u = camU(p), sway = Math.sin(t * .35) * .04 * seg(p, .82, 1);
+  posCurve.getPoint(u, tmpA); tgtCurve.getPoint(u, tmpB);
+  if (portrait) { const k = Math.max(1, (1.22 - .46 * seg(p, .6, .9)) / camera.aspect * .95); tmpA.x *= .25; tmpA.sub(tmpB).multiplyScalar(k).add(tmpB); }
+  camera.position.set(tmpA.x + sway, tmpA.y, tmpA.z); camera.lookAt(tmpB);
+
+  // copy: a wipe in, a fade out
+  for (const s of steps) {
+    const k = clamp((p - s.a) / .035), o = 1 - clamp((p - s.b) / .035);
+    s.el.style.opacity = Math.min(k, o); s.el.style.clipPath = `inset(-10px ${(1 - k) * 100}% -10px -10px)`;
+    s.el.style.transform = `translateY(${(1 - k) * 14}px)`;
+  }
+  bar.style.height = (p * 100) + '%';
+  renderer.render(scene, camera);
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
