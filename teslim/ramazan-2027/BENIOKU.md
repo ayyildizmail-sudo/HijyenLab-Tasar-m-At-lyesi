@@ -23,4 +23,4 @@ WhatsApp: 0542 569 98 69
 #ramazan #iftar #logoluıslakhavlu #oshibori #restoran #otel
 
 ## Birleşik sürüm (`birlesik/`)
-Üç alternatifin en iyi yanları: mahya ışıkları ve minareler (1), altta İznik çini şeridi, site kobaltı ve Pantone 2027 Aqua Splash turkuazı (2), ince altın geometrik desen ve hilal (3). Paketler: turkuaz rulo, krem katlı, altın mendil (mat, temiz mockuplardan). Video 12,5 sn, sessiz; mahya ışıkları soldan sağa yanar, paketler ipten iner. Kod: `kaynak/birlesik.py`.
+Üç alternatifin en iyi yanları: mahya ışıkları ve minareler (1), altta İznik çini şeridi, site kobaltı ve Pantone 2027 Aqua Splash turkuazı (2), ince altın geometrik desen ve hilal (3). Paketler: turkuaz rulo, krem katlı, altın mendil (mat, temiz mockuplardan). Ayrıntılar: tepeden sarkan pirinç fenerler, minare şerefelerinde ve külahlarında kandil ışıkları, alt şeridin üstünde yanan pirinç kandiller. Video 12,5 sn, sessiz; mahya ışıkları soldan sağa yanar, paketler ipten iner. Kod: `kaynak/birlesik.py`.

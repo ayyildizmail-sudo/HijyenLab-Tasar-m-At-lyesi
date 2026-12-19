@@ -49,6 +49,36 @@ def minaret(c, x, top, H, sgn):
     cone = sk.Path(); cone.moveTo(x - 30, top + 174); cone.lineTo(x, top); cone.lineTo(x + 30, top + 174); cone.close(); c.drawPath(cone, sil)
     c.drawLine(x, top, x, top - 22, P(0xFFB8964E, .8, stroke=3))
 
+
+def kandil(c, x, y, sc, t, ph):
+    """Brass oil lamp sitting on y, spout to the right, flickering flame."""
+    c.save(); c.translate(x, y); c.scale(sc, sc)
+    fl = .85 + .1 * math.sin(t * 9.1 + ph) + .05 * math.sin(t * 15.7 + ph * 1.7)
+    c.drawCircle(34, -58, 70, P(0xFFFFB24A, .28 * fl, 34))
+    foot = sk.Path(); foot.moveTo(-16, 0); foot.lineTo(16, 0); foot.lineTo(9, -10); foot.lineTo(-9, -10); foot.close()
+    c.drawPath(foot, sk.Paint(AntiAlias=True, Shader=S.metal(-16, 16)))
+    body = sk.Path(); body.moveTo(-34, -22); body.cubicTo(-36, -44, 10, -46, 30, -34); body.lineTo(46, -38)
+    body.lineTo(44, -30); body.cubicTo(30, -14, -30, -6, -34, -22); body.close()
+    c.drawPath(body, sk.Paint(AntiAlias=True, Shader=S.metal(-34, 46)))
+    c.drawOval(sk.Rect(-14, -46, 6, -38), P(0xFF5E4214))
+    hd = sk.Path(); hd.moveTo(-34, -26); hd.cubicTo(-52, -30, -52, -12, -36, -16)
+    c.drawPath(hd, P(0xFF8C6A2C, 1, stroke=3))
+    c.save(); c.translate(46, -40); c.scale(1, fl)
+    fp = sk.Path(); fp.moveTo(0, 0); fp.cubicTo(-9, -8, -5, -22, 1, -34); fp.cubicTo(6, -22, 9, -8, 0, 0); fp.close()
+    c.drawPath(fp, P(0xFFFFC85E, .9, 3))
+    c.drawPath(fp, sk.Paint(AntiAlias=True, Shader=sk.GradientShader.MakeRadial((0, -6), 22, [0xFFFFFFF0, 0xFFFFD27A, 0xFFFF8A2A], [0, .4, 1])))
+    c.restore(); c.restore()
+
+def minaret_lights(c, x, top, a, t):
+    for k in range(9):
+        xx = x - 36 + k * 9
+        S.blit(c, S.STAR, xx, top + 268, 14, .55 * a); c.drawCircle(xx, top + 268, 1.8, P(0xFFFFDFA0, a * (.8 + .2 * math.sin(t * 3 + k))))
+    for k in range(7):
+        u = k / 7
+        for sg in (-1, 1):
+            xx, yy = x + sg * 30 * (1 - u), top + 174 - 174 * u
+            c.drawCircle(xx, yy, 1.6, P(0xFFFFDFA0, .7 * a))
+
 def mahya_dots(W, size, y):
     msg = "HOŞ GELDİN RAMAZAN"
     ms = sk.Surface(W, 200); mc = ms.getCanvas(); mc.clear(0)
@@ -68,6 +98,8 @@ class Layout:
             s.packs = [(RULO, 265, 260, 420, 1.95, 0.0), (KATLI, 560, 420, 470, 2.25, 1.9), (MENDIL, 830, 250, 330, 2.55, 3.3)]
         else:
             s.packs = [(RULO, 270, 230, 330, 1.95, 0.0), (KATLI, 545, 330, 370, 2.25, 1.9), (MENDIL, 820, 240, 260, 2.55, 3.3)]
+        s.lanterns = ([(230, 140, 120, 1.0, .5), (390, 70, 100, 1.2, 2.4), (690, 70, 100, 1.4, 1.2), (850, 140, 120, 1.6, 2.8)] if story
+                      else [(230, 100, 100, 1.0, .5), (380, 50, 80, 1.2, 2.4), (700, 50, 80, 1.4, 1.2), (850, 100, 100, 1.6, 2.8)])
         s.copy_y = 1290 if story else 960
         s.band = (H - 110, H) if story else (H - 80, H)
         s.bg = sk.Paint(Shader=sk.GradientShader.MakeLinear([(0, 0), (0, H)], [0xFF030924, 0xFF071648, 0xFF0B2286], [0, .55, 1]))
@@ -98,6 +130,13 @@ def draw(L, t):
     cres = sk.Op(moon, bite, sk.PathOp.kDifference_PathOp)
     c.drawCircle(mx, my, mr * 2.4, P(0xFFFFE7B0, .09 * p, 80)); c.drawPath(cres, P(0xFFFFE9B8, .55 * p, 16)); c.drawPath(cres, P(0xFFF4D592, p))
     minaret(c, 70, L.min_top, H, 1); minaret(c, 1010, L.min_top, H, -1)
+    lit = arrive(t, .6, 1.6)
+    minaret_lights(c, 70, L.min_top, lit, t); minaret_lights(c, 1010, L.min_top, lit, t)
+    for x, length, h, t0, ph in L.lanterns:
+        if t < t0: continue
+        Lr = S.lowered(t, t0, length + 140) - 140
+        c.save(); c.translate(x, -20); c.rotate(S.swing(t, t0, length, ph))
+        c.drawLine(0, 0, 0, max(0, Lr), P(S.STRING, .85, stroke=1.6)); c.translate(0, Lr); S.lantern(c, h, t, ph); c.restore()
     for x in (88, 992):
         c.drawCircle(x, L.cable + 24, 5, P(0xFFFFD27A, .9 * sky))
     cab = sk.Path(); cab.moveTo(70, L.cable); cab.quadTo(540, L.cable + 80, 1010, L.cable)
@@ -138,6 +177,11 @@ def draw(L, t):
     p = arrive(t, 3.2, 4.2)
     if p > 0:
         c.save(); c.translate(0, (1 - p) * (L.band[1] - L.band[0])); iznik_band(c, W, *L.band, a=1); c.restore()
+    p = arrive(t, 4.2, 5.0)
+    if p > 0:
+        sc = 1.0 if L.story else .8
+        for x, ph in ((110, .3), (205, 2.1), (875, 1.2), (970, 3.4)):
+            c.save(); c.translate(0, (1 - p) * 40); kandil(c, x, L.band[0] + 2, sc * (1 if x in (110, 970) else .82), t, ph); c.restore()
     a = s.makeImageSnapshot().toarray(colorType=sk.kRGBA_8888_ColorType)
     return np.ascontiguousarray(a[:, :, :3])
 
