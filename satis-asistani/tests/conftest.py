@@ -3,7 +3,12 @@ import sys
 import tempfile
 from pathlib import Path
 
+import dotenv
 import pytest
+
+# Testler kurulu sistemin .env dosyasını OKUMAZ: gerçek mail şifresi, PANEL_HTTPS vb. testleri etkilemesin,
+# testler gerçek sunucuya bağlanmasın. (ayarlar.py `from dotenv import load_dotenv` yaptığı için bu yeterli.)
+dotenv.load_dotenv = lambda *a, **k: False
 
 KOK = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(KOK))

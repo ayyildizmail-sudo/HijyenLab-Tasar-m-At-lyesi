@@ -11,6 +11,9 @@ Veritabanı (SQLite), Node, PHP, root GEREKMEZ.
 2) Dosyalar
    cPanel > File Manager: bu ZIP'i EV DİZİNİNE yükleyip (public_html'e DEĞİL) "Extract" yapın.
    hijyenlab-satis-asistani/ klasörü oluşur.
+   Uygulama, .env (şifreler), veritabanı ve yedekler bu klasörde, web kökünün DIŞINDA kalır.
+   (kur.sh bunu kontrol eder: klasör public_html içindeyse kurulumu durdurur.)
+   Not: panel.hijyenlab.com için cPanel'in açtığı "document root" klasörü ayrı bir şeydir, ona dosya koymayın.
 
 3) Setup Python App > Create Application
    Python version ............ 3.11 (ya da en yenisi; en az 3.10)

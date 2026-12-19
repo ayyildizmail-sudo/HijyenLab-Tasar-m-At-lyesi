@@ -82,7 +82,7 @@ Klasör yapısı (ZIP açılınca):
      - overpass-api.de : 443 (OpenStreetMap'ten işletme arama)
      - işletmelerin web siteleri : 443/80 (herkese açık iletişim e-postasını bulmak için, robots.txt'ye uyar, 2 sn arayla)
 
-8. Kontrol: Sanal ortamda uygulama klasöründe  python -m pytest -q  komutu "124 passed" vermeli. Sonra https://panel.hijyenlab.com açılınca giriş sayfası görünmeli.
+8. Kontrol: Sanal ortamda uygulama klasöründe  python -m pytest -q  komutu "... passed" vermeli, "failed" olmamalı. Sonra https://panel.hijyenlab.com açılınca giriş sayfası görünmeli.
 
 == 4) BİZE DÖNÜŞ ==
 
@@ -128,7 +128,7 @@ S: Güncelleme nasıl yapılacak?
 C: Yeni ZIP göndereceğiz; .env, satis.db, yedekler/, teklifler/ ve ekler/ dosyalarına dokunmadan diğer dosyaların üzerine yazıp Setup Python App'te "Restart" demeniz yeterli. Veritabanı yapısı uygulama açılırken kendiliğinden güncellenir.
 
 S: public_html içine koysam olur mu?
-C: Lütfen koymayın; .env ve veritabanı dışarıdan indirilebilir hale gelir. Ev dizininde, Passenger üzerinden yayınlanmalı.
+C: Hayır. .env ve veritabanı dışarıdan indirilebilir hale gelir. Ev dizininde durmalı, Passenger üzerinden yayınlanmalı. kur.sh klasör public_html (www, htdocs) içindeyse kurulumu durdurur; .env'de VERITABANI veya YEDEK_KLASORU web kökünü gösteriyorsa da durur. Ayrıca .env ve satis.db 600, yedekler/ 700 izniyle bırakılır.
 
 S: Hangi portu dinliyor?
 C: Kendisi port açmaz; Passenger üzerinden çalışır. (Yerel denemede 127.0.0.1:5000.)

@@ -18,6 +18,23 @@ say() { echo "$@" | tee -a "$RAPOR"; }
 say "HijyenLab Satış Asistanı kurulum raporu — $(date '+%Y-%m-%d %H:%M')"
 say "Klasör: $KOK"
 
+# 0) Güvenlik: uygulama, .env, veritabanı ve yedekler web kökünde (public_html vb.) OLMAMALI;
+#    yoksa internetten indirilebilir. Öyleyse kurulum durur.
+web_kokunde_mi() {  # $1: yol -> web kökündeyse 0 döner
+  local g; g="$(readlink -m "$1")"
+  case "$g/" in
+    */public_html/*|*/www/*|*/htdocs/*|*/httpdocs/*) return 0 ;;
+  esac
+  return 1
+}
+if web_kokunde_mi "$KOK"; then
+  say "DUR: Bu klasör web kökünün (public_html) içinde: $(readlink -m "$KOK")"
+  say "Böyle kalırsa şifre dosyası (.env) ve veritabanı internetten indirilebilir."
+  say "Lütfen hijyenlab-satis-asistani/ klasörünü ev dizinine taşıyın (ör. $HOME/hijyenlab-satis-asistani) ve tekrar çalıştırın."
+  exit 1
+fi
+say "Konum kontrolü: TAMAM (web kökünün dışında)"
+
 # 1) Setup Python App'in oluşturduğu sanal ortamı bul
 PY="${1:-}"
 if [ -z "$PY" ]; then
@@ -55,6 +72,20 @@ else
   chmod 600 "$UYG/.env"
   say ".env: oluşturuldu (izin 600; MAIL_SIFRESI, ANTHROPIC_API_KEY, PANEL_SIFRESI boş — Hakan Bey dolduracak)"
 fi
+
+# 3b) .env'de veritabanı/yedek yolu değiştirildiyse onlar da web kökünde olmamalı
+for AD in VERITABANI YEDEK_KLASORU; do
+  YOL="$(grep -E "^$AD=" "$UYG/.env" 2>/dev/null | tail -1 | cut -d= -f2-)"
+  if [ -n "$YOL" ] && web_kokunde_mi "$YOL"; then
+    say "DUR: .env içindeki $AD web kökünde: $YOL — lütfen ev dizininde bir yol yazın ve tekrar çalıştırın."
+    exit 1
+  fi
+done
+# Dosya izinleri: yalnız hesap sahibi okuyabilsin
+chmod 600 "$UYG/.env" 2>/dev/null
+[ -f "$UYG/satis.db" ] && chmod 600 "$UYG/satis.db"
+mkdir -p "$UYG/yedekler" && chmod 700 "$UYG/yedekler"
+say "İzinler: .env ve satis.db 600, yedekler/ 700"
 
 # 4) Testler
 say ""
