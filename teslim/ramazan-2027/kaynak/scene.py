@@ -40,9 +40,9 @@ def swing(t, t0, length, ph):
     return 4.0 * math.exp(-x / 2.2) * math.sin(w * x) + .9 * math.sin(w * t * .8 + ph) * min(1, x / 1.5)
 
 PACKS = [  # image, hook x, string length, width, drop time, phase
-    (mock("rulo_beyaz2_hd.png"), 250, 600, 400, 2.05, 0.0),
-    (mock("katli_beyaz2_hd.png"), 590, 860, 430, 2.35, 1.9),
-    (mock("mendil_mavi2_hd.png"), 880, 660, 300, 2.65, 3.3),
+    (mock("r_rulo.png"), 250, 600, 400, 2.05, 0.0),
+    (mock("r_katli.png"), 590, 860, 430, 2.35, 1.9),
+    (mock("r_mendil.png"), 880, 660, 300, 2.65, 3.3),
 ]
 LANTERNS = [  # hook x, string length, height, drop time, phase
     (90, 380, 150, 1.20, .5),
