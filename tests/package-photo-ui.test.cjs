@@ -50,8 +50,8 @@ assert.match(app, /if\(mode==='photo'&&!textureOnlyProposal\)\{photoSourceFiles\
 // Çerçeveye alınan fotoğrafta eski tahmin/yazı okuma yolları çalışmaz.
 for (const src of [product, sign]) assert.match(src, /return root\.PackagePhotoUI\?\.owns\?\.\(f\)\?null:f;/);
 
-// Açıkken model izni ve eski hata kartı ekranı örtmez.
-assert.match(css, /body\.photoFrameOpen #modelConsent/);
+// Açıkken eski hata kartı ekranı örtmez.
+assert.match(css, /body\.photoFrameOpen #photoFailure/);
 // Görsel bu cihazda kalır.
 for (const src of [ui, sep, frame]) assert.ok(!/fetch\(|XMLHttpRequest|sendBeacon|WebSocket|importScripts/.test(src), 'ağ çağrısı olmamalı');
 

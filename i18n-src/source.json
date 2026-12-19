@@ -2252,7 +2252,8 @@
   "visibility-guard.js"
  ],
  "Logonuz temizleniyor ve netleştiriliyor…": [
-  "processing-lifecycle.js"
+  "processing-lifecycle.js",
+  "product-photo-ui.js"
  ],
  "Logonuz özgün renkleriyle korunur": [
   "index.html"

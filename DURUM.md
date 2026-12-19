@@ -198,7 +198,7 @@ Bunlar yapılmadı. Bu ortamda yapılamazlar ya da ürün sahibinin kararını g
 
 | Yol | İçerik |
 |---|---|
-| `frontend/` | Uygulamanın kendisi (düz JavaScript). Görsel işleme dosyaları: `product-photo.js`, `text-redraw.js`, `sign-lettering.js`, `print-inks.js`, `flexo-design-proposal.js`. |
+| `frontend/` | Uygulamanın kendisi (düz JavaScript). Görsel işleme dosyaları: `product-photo.js`, `sign-lettering.js`, `print-inks.js`, `flexo-design-proposal.js`. Uygulamada yapay zekâ modeli yoktur (yazı tanıma modeli 19 Aralık 2026’da kaldırıldı). |
 | `app/`, `server/`, `worker/`, `db/`, `drizzle/` | Cloudflare sunucu tarafı, API uçları ve veritabanı şeması. |
 | `tests/` | `*.test.cjs` ve `*.test.mjs` testleri, `fixtures/` (sentetik/onaylı girdiler). |
 | `scripts/` | Test kapısı, kural eşitleme, dosya sürümleme, derleme yardımcıları. |
