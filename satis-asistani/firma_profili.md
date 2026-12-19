@@ -3,11 +3,11 @@ profil_surumu: 2026-12-10
 fiyat_paylasilabilir: hayir
 ---
 
-# HijyenLab — Firma Profili (yapay zekanın tek bilgi kaynağı)
+# HijyenLab — Firma Profili (satış asistanının bilgi kaynağı)
 
-> Yapay zeka maillerini SADECE bu dosyadaki bilgilere dayanarak yazar.
-> **Fiyatlar burada değil, `fiyatlar.json` dosyasındadır.** Yapay zeka hiçbir zaman kendi başına rakam üretmez;
-> fiyat paylaşımı açıkken rakamları `teklif_hesapla.py` hesaplar ve yapay zekaya hazır olarak verir.
+> Satış asistanı yapay zeka kullanmaz. Mail şablonları (kurallar.py, iletisim_metinleri.py) bu dosyadaki kurallara göre
+> yazılmıştır; imza bu dosyanın 'İmza' bölümünden alınır. Bu dosyayı değiştirirseniz şablonları da gözden geçirin.
+> **Fiyatlar burada değil, `fiyatlar.json` dosyasındadır.** Rakamları yalnız `teklif_hesapla.py` hesaplar.
 > Aşağıdaki ürün tablosu da çalışırken `fiyatlar.json`'dan otomatik doldurulur (tek kaynak).
 > Bu dosyada bir şeyi değiştirdiğinizde üstteki `profil_surumu` tarihini güncelleyin; her taslak hangi sürümle
 > yazıldığını kaydeder.

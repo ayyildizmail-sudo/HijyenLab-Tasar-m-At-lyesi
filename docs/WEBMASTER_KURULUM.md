@@ -11,7 +11,7 @@ Ayrıca hijyenlab.com sitesi için ayrı bir düzeltme listesi var: SITE_DUZELTM
 
 == 1) UYGULAMA NEDİR? ==
 
-"HijyenLab Satış Asistanı": info@hijyenlab.com adresine gelen mailleri okuyup sınıflandıran, cevap taslağı yazan, potansiyel müşterilere tanıtım maili taslağı hazırlayan ve fiyat teklifi görseli üreten küçük bir web paneli. Yapay zeka olarak Anthropic'in Claude API'sini kullanıyor.
+"HijyenLab Satış Asistanı": info@hijyenlab.com adresine gelen mailleri okuyup sınıflandıran, cevap taslağı yazan, potansiyel müşterilere tanıtım maili taslağı hazırlayan ve fiyat teklifi görseli üreten küçük bir web paneli. Yapay zeka KULLANMIYOR: sınıflandırma kurallarla, mailler sabit şablonlarla hazırlanır; hiçbir dış yapay zeka servisine bağlanmaz, API anahtarı gerekmez.
 
 - Hiçbir mail onaysız gitmez: uygulama yalnız taslak hazırlar, Hakan Bey panelden okuyup onaylayınca gider.
 - Şu an "deneme modu"nda kurulacak: hiçbir mail gerçekten gönderilmez, yalnız gelen kutusu okunur ve taslak hazırlanır.
@@ -21,7 +21,7 @@ Ayrıca hijyenlab.com sitesi için ayrı bir düzeltme listesi var: SITE_DUZELTM
 
 - Dil: Python (3.10 veya üstü; 3.11/3.12 tercih). Web çatısı: Flask. WSGI giriş dosyası: satis-asistani/passenger_wsgi.py (değişken adı: application).
 - Veritabanı: SQLite (tek dosya: satis-asistani/satis.db, ilk açılışta kendiliğinden oluşur). MySQL/PostgreSQL GEREKMEZ.
-- Python paketleri: satis-asistani/requirements.txt (anthropic, flask, requests, python-dotenv, pydantic, dnspython, pillow, numpy, scipy, pytest).
+- Python paketleri: satis-asistani/requirements.txt (flask, requests, python-dotenv, dnspython, pillow, numpy, scipy, pytest).
 - Node.js, PHP, Docker, root yetkisi GEREKMEZ.
 - Ayarlar: satis-asistani/.env dosyası (örnek: .env.example). Şifreler yalnız bu dosyada durur.
 - Disk: kurulum yaklaşık 55 MB + Python paketleri (~250 MB). Bellek: istek başına az; arka planda sürekli çalışan süreç yok (saatlik cron dışında).
@@ -58,9 +58,8 @@ Klasör yapısı (ZIP açılınca):
      PANEL_HTTPS=1
      CIKIS_URL_KOK=https://panel.hijyenlab.com/cik
      (CIKIS_URL_KOK zorunludur: https ile başlamazsa uygulama canlı tanıtım maili göndermez.)
-   Şu üç satırı BOŞ bırakın, Hakan Bey kendisi dolduracak (şifreleri bize ve size iletmiyor):
+   Şu iki satırı BOŞ bırakın, Hakan Bey kendisi dolduracak (şifreleri bize ve size iletmiyor):
      MAIL_SIFRESI=   (info@hijyenlab.com'un mail şifresi)
-     ANTHROPIC_API_KEY=   (Claude API anahtarı)
      PANEL_SIFRESI=   (panel giriş şifresi)
    Dosya izni: 600 (yalnız hesap sahibi okuyabilsin). Dosya Yöneticisi'nde .env'i görmek için Settings > Show Hidden Files açık olmalı.
    Şifreler boşken giriş sayfasının açılmaması/uyarı vermesi normaldir. Hakan Bey .env'i doldurduktan sonra Setup Python App ekranında "Restart" yapılmalı.
@@ -78,7 +77,6 @@ Klasör yapısı (ZIP açılınca):
 
 7. Dışa bağlantılar (sunucudan çıkışa açık olmalı):
      - mail.hijyenlab.com : 993 (IMAP SSL) ve 465 (SMTP SSL) - aynı sunucu
-     - api.anthropic.com : 443 (Claude API)
      - overpass-api.de : 443 (OpenStreetMap'ten işletme arama)
      - işletmelerin web siteleri : 443/80 (herkese açık iletişim e-postasını bulmak için, robots.txt'ye uyar, 2 sn arayla)
 
@@ -110,10 +108,10 @@ S: Teklif görseli için Chrome neden gerekiyor?
 C: Fiyat teklifini telefon ekranı boyutunda JPG olarak çizmek için sunucudaki headless Chrome/Chromium kullanılıyor. Paylaşımlı hostingde yoksa sorun değil: uygulamanın geri kalanı çalışır, yalnız teklif görseli üretilmez; bize haber verin, tarayıcısız çizime çeviririz. Varsa .env'de CHROME_YOLU= ile yolunu yazın.
 
 S: Panel internete açık olunca güvenli mi?
-C: Şifreyle giriliyor; 5 hatalı denemede 5 dakika kilitleniyor; tüm formlarda CSRF koruması var; çerezler yalnız HTTPS'te gidiyor (PANEL_HTTPS=1); oturum 8 saat. Varsayılan ya da boş şifreyle panel açılmıyor. Yalnız /cik adresi şifresizdir (mail alıcısının tek tıkla listeden çıkması için, kişiye özel uzun bir kodla çalışır).
+C: Şifreyle giriliyor; aynı adresten 5 hatalı denemede 15 dakika kilitleniyor (sayaç veritabanında, yeniden başlatmada sıfırlanmaz); http adresi https'e yönlendiriliyor (HSTS açık); tüm formlarda CSRF koruması var; çerezler yalnız HTTPS'te gidiyor (PANEL_HTTPS=1); 30 dakika işlem yapılmazsa ve en geç 8 saatte oturum kapanıyor; arama motorlarına kapalı (robots.txt + noindex); başka sitelerin çerçevesine gömülemiyor. Varsayılan ya da boş şifreyle panel açılmıyor. Yalnız /cik adresi şifresizdir (mail alıcısının tek tıkla listeden çıkması için, kişiye özel uzun bir kodla çalışır).
 
-S: Yapay zeka çağrısı ne kadar sürer, sunucuyu yorar mı?
-C: Hesaplama Anthropic'in sunucularında yapılır; bizim sunucu yalnız HTTPS isteği atıp cevabı bekler (birkaç saniye ile bir dakika). İşlemci yükü önemsizdir.
+S: Sunucuyu yorar mı?
+C: Hayır. Yapay zeka yok; mail sınıflandırma basit metin kurallarıdır, saniyeden kısa sürer. En ağır iş teklif görseli çizimidir (birkaç saniye).
 
 S: Cron ne sıklıkla çalışmalı, üst üste binerse ne olur?
 C: Saatte bir yeterli. Önceki çalışma bitmeden yenisi başlarsa uygulama bunu kendisi algılayıp o işi atlar (iş kilidi var).
@@ -134,7 +132,7 @@ S: Hangi portu dinliyor?
 C: Kendisi port açmaz; Passenger üzerinden çalışır. (Yerel denemede 127.0.0.1:5000.)
 
 S: Kişisel veri saklıyor mu?
-C: İşletmelerin herkese açık kurumsal iletişim bilgileri ve gelen mailler SQLite dosyasında tutulur; dışarıya yalnız yapay zeka işlemesi için Anthropic API'sine gönderilir. Dosyalar hesap içinde kalır, 600 izinle korunmalıdır.
+C: İşletmelerin herkese açık kurumsal iletişim bilgileri ve gelen mailler SQLite dosyasında tutulur; hiçbir dış servise gönderilmez (yapay zeka yok). Dosyalar hesap içinde kalır, 600 izinle korunmalıdır.
 
 Teşekkürler,
 Hakan Ayyıldız

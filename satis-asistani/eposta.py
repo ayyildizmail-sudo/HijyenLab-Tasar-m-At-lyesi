@@ -203,7 +203,7 @@ def _ilk_satir(govde: str) -> str:
 
 
 def listeden_cikma_mi(konu: str, govde: str) -> bool:
-    """Kesin listeden çıkma isteği: yapay zekaya sorulmadan kara listeye alınır."""
+    """Kesin listeden çıkma isteği: sınıflandırmaya gerek kalmadan kara listeye alınır."""
     if LISTEDEN_CIK_KONU in konu.upper() or _KESIN.search(_sade(konu)):
         return True
     return bool(_TEK_SATIR.match(_ilk_satir(govde)) or _KESIN.search(_ilk_metin(govde)))

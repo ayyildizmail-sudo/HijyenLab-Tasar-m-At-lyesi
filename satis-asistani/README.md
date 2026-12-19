@@ -1,10 +1,10 @@
 # HijyenLab Satış Asistanı
 
-info@hijyenlab.com için yapay zeka destekli satış asistanı:
+info@hijyenlab.com için satış asistanı (yapay zeka kullanmaz; kurallar ve sabit şablonlarla çalışır):
 
-1. **Gelen kutusu:** Gelen mailleri okur ve sınıflandırır: teklif talebi, sipariş, soru, şikâyet, spam vb. Gerekenler için cevap taslağı yazar.
+1. **Gelen kutusu:** Gelen mailleri kurallarla sınıflandırır: teklif talebi, sipariş, soru, şikâyet, fatura, otomatik yanıt, spam vb. Ürün kodu, adet ve şehri mailden çıkarır (bulamadığını panelde siz doldurursunuz). Gerekenler için sabit şablondan cevap taslağı hazırlar. Emin olamadığı mailleri "Siz bakın" diye işaretler.
 2. **Müşteri bulma:** Seçtiğiniz ilçedeki restoran, kebapçı, fast food, kafe, otel, kuaför/berber, güzellik merkezi, pastane, spa/hamam, catering ve araç kiralama işletmelerini OpenStreetMap'ten bulur. İşletmenin web sitesinde **herkese açık yayımlanmış** kurumsal e-postayı arar.
-3. **Tanıtım maili:** Her işletmeye türüne göre kişisel bir mail yazar. Cevap gelmezse kibar bir hatırlatma hazırlar.
+3. **Tanıtım maili:** Her işletmeye türüne göre sabit şablondan, işletmenin adıyla bir mail hazırlar (sektör cümlesi ve o sektörün izinli referansları). Cevap gelmezse kibar bir hatırlatma hazırlar.
 4. **Onay paneli:** Hiçbir mail siz onaylamadan gitmez. Taslağı panelde okur, düzeltir, "Onayla ve gönder" dersiniz.
 
 ## Güvenlik önlemleri
@@ -18,7 +18,7 @@ info@hijyenlab.com için yapay zeka destekli satış asistanı:
   - `.env` içindeki `YASAK_TERIMLER` (isteğe bağlı: müşteriye yazılmasını istemediğiniz terimler)
 
   Her bulguyu "gördüm" diye işaretlemeden "Onayla ve gönder" düğmesi açılmaz. Siz metni düzeltirseniz, son metin gönderirken yeniden kontrol edilir.
-- **Rakamları kod hesaplar:** Yapay zeka hiçbir zaman kendi başına fiyat yazmaz. Fiyatlar yalnız `fiyatlar.json` dosyasında durur. Fiyat paylaşımı açıksa teklif tutarını `teklif_hesapla.py` hesaplar, yapay zeka yalnız metni yazar.
+- **Rakamları kod hesaplar:** Şablonlarda rakam yoktur. Fiyatlar yalnız `fiyatlar.json` dosyasında durur. Fiyat paylaşımı açıksa teklif tutarını `teklif_hesapla.py` hesaplar.
 - **Deneme modu** varsayılan olarak açıktır: hiçbir mail gerçekten gitmez.
 - **Gönderim sınırları:**
   - Günde en fazla 10 tanıtım maili gider (`GUNLUK_TANITIM_LIMITI`).
@@ -33,11 +33,11 @@ info@hijyenlab.com için yapay zeka destekli satış asistanı:
 - **Hatırlatma kuralı:** Cevap veren müşteriye hatırlatma gitmez.
 - **Gelen kutusu:** Mailler "okundu" olarak işaretlenmez. Son işlenen mail numarası saklandığı için hiçbir mail iki kez işlenmez.
 - **Gönderilmiş klasörü:** Gönderilen mailler mail programınızdaki "Gönderilmiş" klasörüne de kopyalanır. Telefondan bütün yazışmayı görürsünüz.
-- **Denetim izi:** Her gönderim ve ret kaydedilir: kim, ne zaman, hangi profil sürümüyle, hangi bulgular görüldü, yapay zekanın ilk metni ve gönderilen son metin.
+- **Denetim izi:** Her gönderim ve ret kaydedilir: kim, ne zaman, hangi profil sürümüyle, hangi bulgular görüldü, otomatik hazırlanan ilk metin ve gönderilen son metin.
 
 ## Teklifler (panelden)
 
-Teklifi panelden hazırlarsınız; başka bir programa veya yapay zekaya gerek yoktur.
+Teklifi panelden hazırlarsınız; başka bir programa gerek yoktur.
 
 1. **Teklifler → Yeni teklif.** Teklif isteyen bir mail geldiyse onay bekleyenlerdeki "Teklif dosyası" kartında **Bu talepten teklif hazırla** düğmesine basın; firma, e-posta, ürün, adet, şehir ve zemin forma kendiliğinden dolar.
 2. Logoyu yükleyin, ürünü, zemini ve baskı renklerini seçin. Aynı görselde en fazla 3 seçenek ayrı ayrı fiyatlanır (ör. beyaz zemin / lacivert zemin).
@@ -79,7 +79,6 @@ Sonra `.env` dosyasını açıp doldurun:
 |---|---|
 | `MAIL_SIFRESI` | Mail sağlayıcınızın **uygulama şifresi** bölümünden alın. Normal şifrenizi yazmayın. |
 | `IMAP_SUNUCU` / `SMTP_SUNUCU` | Sağlayıcınızın ayar sayfasından alın (aşağıdaki tabloya bakın). |
-| `ANTHROPIC_API_KEY` | console.anthropic.com → API Keys |
 | `YASAK_TERIMLER` | İsteğe bağlı: müşteriye asla yazılmaması gereken terimler, virgülle |
 | `PANEL_SIFRESI` | Kendiniz belirleyin. |
 
@@ -125,14 +124,14 @@ Windows'ta Görev Zamanlayıcı ile `python calistir.py otomatik` komutunu saatl
 
 1. Alan adınızda **SPF, DKIM ve DMARC** kayıtları kurulu olsun. DMARC'a `p=none` ile başlayın. Tanıtım için mümkünse ayrı bir alt alan adı kullanın.
 2. Yeni bir adresten gönderiyorsanız ilk hafta günde 5–10 mail ile "ısındırın" (`GUNLUK_TANITIM_LIMITI`, varsayılan 10).
-3. 6563 sayılı Kanun / İYS ve KVKK aydınlatma metni için mali müşavir veya avukat teyidi alın. Gelen mailler yapay zeka için yurt dışına gönderildiğinden KVKK yurt dışı aktarım şartlarını da teyit ettirin.
+3. 6563 sayılı Kanun / İYS ve KVKK aydınlatma metni için mali müşavir veya avukat teyidi alın. (Yapay zeka kullanılmadığı için gelen mailler hiçbir dış servise gönderilmez; her şey hosting'de kalır.)
 4. Tanıtım maillerinin alt bilgisindeki şirket bilgileri (unvan, MERSİS, vergi dairesi/no, adres) varsayılan olarak doludur; değişirse `.env` içinde `FIRMA_MERSIS`, `FIRMA_VERGI`, `FIRMA_ADRES` ile güncelleyin. Biri boş kalırsa `DENEME_MODU=0` olsa bile hiçbir mail gitmez ve Özet sayfasında kırmızı uyarı çıkar.
 5. Deneme modunda "gönderilmiş gibi" kaydedilenleri sıfırlayın: Özet → **Deneme kayıtlarını sıfırla** (veya `python calistir.py deneme-sifirla`). Böylece o işletmelere ilk tanıtım maili gerçekten gider ve hiç almadıkları bir maile hatırlatma gitmez.
 6. Ondan sonra `DENEME_MODU=0` yapın.
 
 ## Hata durumları
 
-- **İşlenemeyen mail:** Bir mail 3 kontrolde de hata verirse (ör. yapay zeka içeriği reddederse) "işlenemedi" olarak kaydedilir, gelen kutusu diğer maillere devam eder. Özet sayfasında uyarı çıkar; Gelen mailler → İşlenemeyenler'den elle bakın.
+- **İşlenemeyen mail:** Bir mail 3 kontrolde de hata verirse (ör. bozuk biçimli bir mail) "işlenemedi" olarak kaydedilir, gelen kutusu diğer maillere devam eder. Özet sayfasında uyarı çıkar; Gelen mailler → İşlenemeyenler'den elle bakın.
 - **Olası listeden çıkma talebi:** "İstemiyoruz", "listeden çıkarın" gibi ürünle de ilgili olabilecek cümleler otomatik kara listeye alınmaz; Özet sayfasında uyarı çıkar. Gelen mailler → Olası çıkış talepleri'nden **3 iş günü içinde** "Listeden çıkar" ya da "Çıkış talebi değil" deyin. Kesin ifadeler ("ÇIKAR", "beni listenizden çıkarın", "mail almak istemiyorum") yine otomatik işlenir.
 - **Aynı iş iki kez:** Panel ve saatlik görev aynı işi aynı anda başlatmaz; biri çalışıyorsa diğeri atlanır.
 - **İlk bağlantı:** Mail hesabı ilk kez bağlandığında yalnız son 3 günün mailleri işlenir; eski yazışmalara cevap taslağı yazılmaz.

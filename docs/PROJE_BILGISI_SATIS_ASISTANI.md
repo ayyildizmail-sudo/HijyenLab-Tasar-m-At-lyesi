@@ -123,7 +123,7 @@ Yanında bir **tanıtım kataloğu** (PDF) hazırlandı. Potansiyel müşteriler
 | `fiyatlar.json` | Fiyat, koli, minimum adet, klişe, kargo: tek doğru kaynak |
 | `teklif_hesapla.py` | Fiyat / klişe (zemin dahil, beyaz hariç) / kargo (Bodrum ücretsiz) hesaplayıcı |
 | `guvenlik_kontrolu.py` | Taslak denetimi: yasak terimler, medikal iddia, vaat, fiyat kapalıyken rakam, başka müşteri adı, adres uyarısı |
-| `yapay_zeka.py` | Sınıflandırma (güven puanı, teklif bilgileri, eksikler), cevap taslağı, tanıtım/hatırlatma, teklif kartı |
+| `kurallar.py` | Yapay zekasız: kurala dayalı sınıflandırma (güven puanı), ürün kodu/adet/şehir çıkarma, sabit cevap ve tanıtım/hatırlatma şablonları, teklif kartı (19.12.2026'da yapay_zeka.py yerine) |
 | `eposta.py` | IMAP (PEEK + UID/UIDVALIDITY), SMTP, zincir başlıkları, tek tık çıkış, Gönderilmiş klasörüne kopya, bounce ayrıştırma, gönderim penceresi, MX kontrolü |
 | `musteri_bul.py` | OpenStreetMap araması (kebapçı/balıkçı mutfak türünden ayrılır), nazik tarama (robots.txt, 2 sn bekleme), aday puanı, mevcut müşteri listesi, telefon listesi |
 | `islemler.py` | İş akışları: taslak üretme, gelen kutusunu işleme, onaylı gönderim |
@@ -203,7 +203,6 @@ Bir müşteri şu durumlardan birinde olur:
 - [ ] **Gerçek ürün fotoğrafları:** Mevcut mockup'lar yapay zekayla üretilmiş, düşük çözünürlüklü. 7×12 mendil mockup'ı kare görünüyor, gerçekte dikdörtgen.
 - [ ] **Kataloğa son onay:** metinler, sıralama, renkler.
 - [ ] **Mail ayarları** (en sona bırakıldı): sağlayıcı (Google / Microsoft / Yandex / hosting), IMAP ve SMTP sunucuları, uygulama şifresi.
-- [ ] **Claude API anahtarı** (console.anthropic.com).
 - [ ] **`YASAK_TERIMLER`**: üretim partnerinin adı `.env`'ye yazılacak.
 - [x] **Ürün videosu** hazır: `tanitim/video/HijyenLab_kucuk_paketten_buyuk_havlu.mp4` (21,5 sn, dikey, doğal paket sesleriyle, yazılı; bitiş kartına 1,2 sn yavaş geçiş, ortam sesi kademeli kısılır, sonda siyaha yavaş kararma). Videodaki altın desenli ambalaj HijyenLab'ın kendi örnek tasarımıdır; paylaşımında izin sorunu yok. Kaynak video 480p olduğu için kalite telefonda izlemeye uygun düzeyde. Katalogdaki QR kod için videonun yayınlanacağı adres bekleniyor (site, YouTube vb.).
 - [x] **Isıtıcı dolap:** katalogda gereken bilgiler tamam (model, 60–70 paket, 80°C, iki sepet, cam kapak, fiyat/kargo). Ölçü ve güç internette araştırılıp eklendi (23 L, 200 W, 220–230 V, 45,2×28,5×35 cm); garanti yazılmıyor. Fotoğraf kullanımı Hakan Bey'e göre uygun.
@@ -235,7 +234,7 @@ Bir müşteri şu durumlardan birinde olur:
 
 ## 7. Çalışma tercihleri
 
-- **Kendi kendine yeterlilik ilkesi:** Satış asistanı (ve HijyenLab'ın diğer yazılım projeleri) işini kendi içinde yapar. Kullanıcıyı veya müşteriyi başka bir programa ya da yapay zekaya yönlendirmez ("şunu Claude projesine yapıştırın", "Canva'da açın", "atölyeye yükleyin" gibi adımlar yoktur). Yapay zeka (Claude API) yalnız yazılımın içinde, arka planda bir bileşen olarak kullanılır. Teklif görseli de panelin içinde üretilir (Faz 2, tamamlandı).
+- **Kendi kendine yeterlilik ilkesi:** Satış asistanı (ve HijyenLab'ın diğer yazılım projeleri) işini kendi içinde yapar. Kullanıcıyı veya müşteriyi başka bir programa ya da yapay zekaya yönlendirmez ("şunu Claude projesine yapıştırın", "Canva'da açın", "atölyeye yükleyin" gibi adımlar yoktur). Yapay zeka kullanılmaz (kullanıcı kararı, 19.12.2026): sınıflandırma kurallarla, mailler sabit şablonlarla hazırlanır. Teklif görseli de panelin içinde üretilir (Faz 2, tamamlandı).
 - **Satış asistanı ile HijyenLab Tasarım Atölyesi ayrı uygulamalardır.** Şu an aralarında bağlantı yok; satış asistanı müşteriyi atölyeye yönlendirmez. Müşteri logosunu mail veya WhatsApp ile gönderir, görseli HijyenLab hazırlar. Satış asistanı yalnızca bu oturumun bağlı olduğu depoda (`satis-asistani/` klasörü) duruyor.
 
 - **Canva kullanılmaz.** Tasarım ve belgeler Claude'da hazırlanır.

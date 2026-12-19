@@ -61,7 +61,7 @@ CREATE TABLE IF NOT EXISTS taslak (
     musteri_id INTEGER REFERENCES musteri(id),
     gelen_mail_id INTEGER REFERENCES mail(id),
     kime TEXT NOT NULL, konu TEXT NOT NULL, metin TEXT NOT NULL,
-    orijinal_metin TEXT,        -- yapay zekanın yazdığı ilk hali
+    orijinal_metin TEXT,        -- şablondan hazırlanan ilk hali
     profil_surumu TEXT,
     bulgular TEXT,              -- güvenlik kontrolü bulguları (JSON)
     hesaplanan_teklif TEXT,     -- teklif_hesapla.py çıktısı

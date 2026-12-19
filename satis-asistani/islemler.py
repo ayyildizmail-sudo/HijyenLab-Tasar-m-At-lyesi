@@ -11,11 +11,11 @@ import iletisim_metinleri as im
 import teklif_hesapla as th
 import teklif_gorseli as tg
 import veritabani as vt
-import yapay_zeka as yz
+import kurallar as kr
 from ayarlar import AYAR, fiyat_paylasilabilir, fiyatlar, profil_surumu
 
-CEVAPSIZ_KATEGORILER = {yz.Kategori.spam, yz.Kategori.otomatik_yanit, yz.Kategori.tedarikci_veya_fatura,
-                        yz.Kategori.listeden_cikma}
+CEVAPSIZ_KATEGORILER = {kr.Kategori.spam, kr.Kategori.otomatik_yanit, kr.Kategori.tedarikci_veya_fatura,
+                        kr.Kategori.listeden_cikma}
 
 
 # --- Güvenlik kontrolü ------------------------------------------------------------
@@ -24,7 +24,7 @@ def bulgu_anahtari(b: dict) -> str:
     return f"{b['tur']}:{b['parca']}"
 
 
-KELIME_SINIRI = {"tanitim": 110, "hatirlatma": 85}   # istem 50-90 / 70 kelime ister; biraz pay bırakılır
+KELIME_SINIRI = {"tanitim": 110, "hatirlatma": 85}   # şablonlar 50-90 / 70 kelime; elle düzenlemeye pay
 
 
 def denetle(con, metin: str, musteri: dict | None, kime: str, tanitim: bool, tur: str = "",
@@ -119,7 +119,7 @@ def _tanitim_taslaklari(adet: int, ilerleme) -> int:
                 con.execute("UPDATE musteri SET durum='listeden_cikti' WHERE id=?", (m["id"],))
                 continue
             try:
-                mail = yz.tanitim_maili_yaz(dict(m))
+                mail = kr.tanitim_maili_yaz(dict(m))
             except Exception as h:  # bir işletmede hata olursa diğerlerine devam et
                 ilerleme(f"  {m['ad']}: taslak yazılamadı ({h})")
                 continue
@@ -150,7 +150,7 @@ def _hatirlatma_taslaklari(ilerleme) -> int:
             if not onceki:
                 continue
             try:
-                mail = yz.tanitim_maili_yaz(dict(m), hatirlatma=True,
+                mail = kr.tanitim_maili_yaz(dict(m), hatirlatma=True,
                                             onceki=f"Konu: {onceki['konu']}\n\n{onceki['metin']}")
             except Exception as h:
                 ilerleme(f"  {m['ad']}: hatırlatma yazılamadı ({h})")
@@ -194,7 +194,7 @@ def _mail_kimligi(m: dict) -> str:
     return f"<yerel-{ozet}>"
 
 
-def hesaplanan_teklif(s: yz.Siniflandirma) -> str:
+def hesaplanan_teklif(s: kr.Siniflandirma) -> str:
     """Fiyat paylaşımı açık ve bilgiler yeterliyse teklifi KOD hesaplar."""
     t = s.teklif_bilgileri
     if not fiyat_paylasilabilir() or t.urun_kodu not in fiyatlar()["urunler"]:
@@ -242,8 +242,8 @@ CIKIS_INCELE_NOTU = "OLASI LİSTEDEN ÇIKMA TALEBİ (3 iş günü içinde bakın
 
 def gelen_maili_isle(con, m: dict) -> str:
     """Tek bir gelen maili işler, ne yapıldığını döner.
-    Yapay zeka çağrıları veritabanına yazmadan ÖNCE yapılır: uzun süren çağrı sırasında veritabanı kilitli kalmaz,
-    çağrı hata verirse yarım kayıt oluşmaz (mail bir sonraki kontrolde baştan işlenir)."""
+    Sınıflandırma ve taslak veritabanına yazmadan ÖNCE hazırlanır: hata olursa yarım kayıt oluşmaz
+    (mail bir sonraki kontrolde baştan işlenir)."""
     kimlik = _mail_kimligi(m)
     if con.execute("SELECT 1 FROM mail WHERE message_id=?", (kimlik,)).fetchone():
         return "zaten_islendi"
@@ -278,7 +278,7 @@ def gelen_maili_isle(con, m: dict) -> str:
             kaydet("geri_donen", f"Geçici teslim sorunu, adres engellenmedi: {hedef or 'adres bulunamadı'}", 1)
         return "geri_donen"
 
-    # 2) Kesin listeden çıkma ifadeleri (yapay zekaya gitmeden)
+    # 2) Kesin listeden çıkma ifadeleri
     if eposta.listeden_cikma_mi(m["konu"], m["metin"]):
         _hepsini_kara_listeye(con, m, musteri, "listeden çıkmak istedi")
         kaydet("listeden_cikma", "Listeden çıkmak istedi", 2)
@@ -288,27 +288,27 @@ def gelen_maili_isle(con, m: dict) -> str:
         kaydet("otomatik_yanit", "Otomatik yanıt", 1)
         return "otomatik_yanit"
 
-    # 3) Sınıflandırma (küçük model) ve gerekiyorsa cevap taslağı (büyük model): henüz hiçbir şey yazılmadı
+    # 3) Kurala dayalı sınıflandırma ve gerekiyorsa sabit cevap taslağı: henüz hiçbir şey yazılmadı
     onceki = ""
     if musteri_id:
         g = con.execute("SELECT konu, metin FROM mail WHERE yon='giden' AND musteri_id=? ORDER BY id DESC LIMIT 1",
                         (musteri_id,)).fetchone()
         if g:
             onceki = f"Konu: {g['konu']}\n\n{g['metin']}"
-    s = yz.siniflandir(m, onceki)
+    s = kr.siniflandir(m, onceki)
     insan_baksin = s.guven < AYAR.guven_esigi
     olasi_cikis = (eposta.olasi_cikis_mi(m["konu"], m["metin"])
-                   or (s.kategori == yz.Kategori.listeden_cikma and insan_baksin))
-    otomatik_cikis = s.kategori == yz.Kategori.listeden_cikma and not insan_baksin
+                   or (s.kategori == kr.Kategori.listeden_cikma and insan_baksin))
+    otomatik_cikis = s.kategori == kr.Kategori.listeden_cikma and not insan_baksin
 
     c = hesap = ek = None
     if s.cevap_gerekli and s.kategori not in CEVAPSIZ_KATEGORILER and not otomatik_cikis:
-        hesap = hesaplanan_teklif(s) if s.kategori == yz.Kategori.teklif_talebi else ""
-        ek = sektor_eki(con, dict(musteri) if musteri else None) if s.kategori == yz.Kategori.tanitima_olumlu_cevap else None
-        c = yz.cevap_yaz(m, s, onceki, hesap, ek_adi=Path(ek).name if ek else "")
+        hesap = hesaplanan_teklif(s) if s.kategori == kr.Kategori.teklif_talebi else ""
+        ek = sektor_eki(con, dict(musteri) if musteri else None) if s.kategori == kr.Kategori.tanitima_olumlu_cevap else None
+        c = kr.cevap_yaz(m, s, onceki, hesap, ek_adi=Path(ek).name if ek else "")
 
     # 4) Kayıtlar (hızlı, tek seferde)
-    kart = yz.teklif_karti(s, adres, m.get("ekler") or []) if s.kategori == yz.Kategori.teklif_talebi else None
+    kart = kr.teklif_karti(s, adres, m.get("ekler") or []) if s.kategori == kr.Kategori.teklif_talebi else None
     ozet = (CIKIS_INCELE_NOTU + s.ozet) if olasi_cikis and not otomatik_cikis else s.ozet
     mail_id = kaydet(s.kategori.value, ozet, s.onem, s.guven, insan_baksin or olasi_cikis, kart,
                      cikis_incele=olasi_cikis and not otomatik_cikis)
@@ -317,15 +317,15 @@ def gelen_maili_isle(con, m: dict) -> str:
         ek_kaydet(con, mail_id, m.get("gorsel_ekler") or [])
 
     if otomatik_cikis:
-        _hepsini_kara_listeye(con, m, musteri, "listeden çıkmak istedi (yapay zeka)")
+        _hepsini_kara_listeye(con, m, musteri, "listeden çıkmak istedi (kural)")
         return "listeden_cikma"
 
     if musteri_id:
         yeni_durum = {
-            yz.Kategori.tanitima_olumlu_cevap: "ilgileniyor",
-            yz.Kategori.teklif_talebi: "ilgileniyor",
-            yz.Kategori.siparis: "ilgileniyor",
-            yz.Kategori.tanitima_olumsuz_cevap: "olumsuz",
+            kr.Kategori.tanitima_olumlu_cevap: "ilgileniyor",
+            kr.Kategori.teklif_talebi: "ilgileniyor",
+            kr.Kategori.siparis: "ilgileniyor",
+            kr.Kategori.tanitima_olumsuz_cevap: "olumsuz",
         }.get(s.kategori, "cevap_verdi")
         con.execute("UPDATE musteri SET durum=?, son_temas=? WHERE id=? AND durum!='listeden_cikti'",
                     (yeni_durum, vt.simdi(), musteri_id))
@@ -333,7 +333,7 @@ def gelen_maili_isle(con, m: dict) -> str:
                     "WHERE musteri_id=? AND tur IN ('hatirlatma','teklif_takip') AND durum='onay_bekliyor'",
                     (musteri_id,))
         con.execute("UPDATE teklif SET durum='cevap_geldi' WHERE musteri_id=? AND durum='gonderildi'", (musteri_id,))
-    elif s.kategori in (yz.Kategori.teklif_talebi, yz.Kategori.siparis, yz.Kategori.soru):
+    elif s.kategori in (kr.Kategori.teklif_talebi, kr.Kategori.siparis, kr.Kategori.soru):
         musteri_id = vt.musteri_ekle(con, ad=s.firma_adi or m.get("kimden_ad") or adres,
                                      eposta=adres, telefon=s.telefon, kaynak="gelen_mail")
         if musteri_id:

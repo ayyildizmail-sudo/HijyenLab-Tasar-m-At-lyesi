@@ -9,7 +9,7 @@ import eposta
 import islemler
 import teklif_gorseli as tg
 import veritabani as vt
-import yapay_zeka as yz
+import kurallar as kr
 from tests.test_temel import gelen, sahte_cevap, sahte_siniflandirma
 
 LOGO = Path(__file__).resolve().parents[2] / "tanitim" / "varliklar" / "logonuz_siyah.png"
@@ -113,8 +113,8 @@ def test_cevap_gelince_takip_iptal(sahte_gorsel, monkeypatch):
         con.execute("UPDATE teklif SET gonderim=? WHERE id=?",
                     ((datetime.now() - timedelta(days=11)).strftime("%Y-%m-%d %H:%M:%S"), tid))
     islemler.teklif_takip_taslaklari_olustur(10)
-    monkeypatch.setattr(yz, "siniflandir", sahte_siniflandirma(yz.Kategori.soru))
-    monkeypatch.setattr(yz, "cevap_yaz", sahte_cevap())
+    monkeypatch.setattr(kr, "siniflandir", sahte_siniflandirma(kr.Kategori.soru))
+    monkeypatch.setattr(kr, "cevap_yaz", sahte_cevap())
     with vt.baglanti() as con:
         islemler.gelen_maili_isle(con, gelen("info@lezzet.com", "Ynt: teklif", "Renkli zemin ne kadar olur?"))
     with vt.baglanti() as con:

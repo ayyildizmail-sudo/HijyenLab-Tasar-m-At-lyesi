@@ -36,7 +36,7 @@ Veritabanı (SQLite), Node, PHP, root GEREKMEZ.
 
 6) Bitince hijyenlab-satis-asistani/KURULUM_RAPORU.txt dosyasını info@hijyenlab.com'a gönderin.
 
-Bu kadar. Şifreleri (mail şifresi, Claude API anahtarı, panel şifresi) Hakan Bey kendisi girecek;
+Bu kadar. Şifreleri (mail şifresi, panel şifresi) Hakan Bey kendisi girecek;
 size ve bize iletilmiyor.
 
 Ayrıca (kurulumdan bağımsız, uygun olduğunuzda):

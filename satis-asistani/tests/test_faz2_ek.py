@@ -9,7 +9,7 @@ import guvenlik_kontrolu as gk
 import iletisim_metinleri as im
 import islemler
 import veritabani as vt
-import yapay_zeka as yz
+import kurallar as kr
 from tests.test_temel import gelen, sahte_cevap, sahte_siniflandirma
 
 LOGO = Path(__file__).resolve().parents[2] / "tanitim" / "varliklar" / "logonuz_siyah.png"
@@ -27,8 +27,8 @@ def test_gelen_maildeki_resim_eki_kaydedilir(monkeypatch, tmp_path):
     assert [a for a, _ in m["gorsel_ekler"]] == ["../../logo şirket.png"] and len(m["ekler"]) == 2
 
     monkeypatch.setattr(islemler, "EK_KLASORU", tmp_path / "ekler")
-    monkeypatch.setattr(yz, "siniflandir", sahte_siniflandirma(yz.Kategori.teklif_talebi))
-    monkeypatch.setattr(yz, "cevap_yaz", sahte_cevap())
+    monkeypatch.setattr(kr, "siniflandir", sahte_siniflandirma(kr.Kategori.teklif_talebi))
+    monkeypatch.setattr(kr, "cevap_yaz", sahte_cevap())
     m.update(uid=1)
     with vt.baglanti() as con:
         islemler.gelen_maili_isle(con, m)
@@ -41,7 +41,7 @@ def test_gelen_maildeki_resim_eki_kaydedilir(monkeypatch, tmp_path):
 
 def test_spam_ekleri_kaydedilmez(monkeypatch, tmp_path):
     monkeypatch.setattr(islemler, "EK_KLASORU", tmp_path / "ekler")
-    monkeypatch.setattr(yz, "siniflandir", sahte_siniflandirma(yz.Kategori.spam, cevap_gerekli=False))
+    monkeypatch.setattr(kr, "siniflandir", sahte_siniflandirma(kr.Kategori.spam, cevap_gerekli=False))
     with vt.baglanti() as con:
         islemler.gelen_maili_isle(con, gelen("spam@x.com", gorsel_ekler=[("a.png", b"x")]))
     assert not (tmp_path / "ekler").exists()
@@ -188,10 +188,10 @@ def test_rapor_huni():
 # --- Olumlu cevaba sektör sayfası --------------------------------------------------
 
 def test_olumlu_cevaba_sektor_sayfasi_bir_kez_eklenir(monkeypatch):
-    monkeypatch.setattr(yz, "siniflandir", sahte_siniflandirma(yz.Kategori.tanitima_olumlu_cevap))
+    monkeypatch.setattr(kr, "siniflandir", sahte_siniflandirma(kr.Kategori.tanitima_olumlu_cevap))
     gorulen = []
-    monkeypatch.setattr(yz, "cevap_yaz", lambda mail, s, onceki="", hesap="", ek_adi="":
-                        gorulen.append(ek_adi) or yz.CevapTaslagi(konu="", metin="Teşekkürler.", insan_bakmali=""))
+    monkeypatch.setattr(kr, "cevap_yaz", lambda mail, s, onceki="", hesap="", ek_adi="":
+                        gorulen.append(ek_adi) or kr.CevapTaslagi(konu="", metin="Teşekkürler.", insan_bakmali=""))
     with vt.baglanti() as con:
         vt.musteri_ekle(con, ad="Ocakbaşı Usta", tur="kebapci", eposta="info@ocakbasi.com", kaynak="elle")
         islemler.gelen_maili_isle(con, gelen("info@ocakbasi.com", metin="İlgileniyoruz, bilgi verir misiniz?"))
@@ -209,13 +209,16 @@ def test_tanitim_maili_eksiz_gider():
 
 # --- Tanıtım maili: açılış, kanıt, çağrı ---------------------------------------------
 
-def test_tanitim_talimati_sektor_referanslarini_verir(monkeypatch):
-    gorulen = {}
-    monkeypatch.setattr(yz, "_sor", lambda istem, tip, model, effort="": gorulen.setdefault("istem", istem))
-    yz.tanitim_maili_yaz({"ad": "Mavi Koy Otel", "tur": "otel", "ilce": "Bodrum"})
-    i = gorulen["istem"]
-    assert "Çırağan Palace Kempinski" in i and "Four Seasons" in i and "Gürkan Şef" not in i
-    assert "50-90 kelime" in i and "HijyenLab olarak" in i      # açılış yasağı talimatta
+def test_tanitim_sablonu_sektor_referanslarini_kullanir():
+    t = kr.tanitim_maili_yaz({"ad": "Mavi Koy Otel", "tur": "otel", "ilce": "Bodrum"})
+    anilan = [r for r in im.TUM_REFERANSLAR if r in t.metin]
+    assert len(anilan) == 3 and set(anilan) <= set(im.referanslar("otel")) and "Gürkan Şef" not in t.metin
+    govde = t.metin.split("Saygılarımızla")[0]
+    ilk = govde.split("\n\n")[1]
+    assert ilk.startswith("Mavi Koy Otel için") and not ilk.startswith("HijyenLab olarak")
+    assert 40 <= len(govde.split()) <= 90
+    assert "Mavi Koy Otel" in t.konu and len(t.konu) <= 45 and "?" not in t.konu
+    assert "iletmeniz yeterli" in t.metin                         # otele özel cümle
 
 
 def test_izinli_referans_adi_baska_musteri_sayilmaz():
