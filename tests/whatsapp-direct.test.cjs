@@ -3,9 +3,9 @@
 // teklif görselini paylaşma ikincil, ince düğme; iframe adresindeki &kaynak=… kodu mesaja "(#KOD)" olarak eklenir.
 const test = require('node:test'), assert = require('node:assert/strict'), fs = require('node:fs'), vm = require('node:vm');
 const helpSrc = fs.readFileSync('frontend/contact-help.js', 'utf8'), expSrc = fs.readFileSync('frontend/experience-ui.js', 'utf8');
-function help(search) {
+function help(search, extra = {}) {
   const c = { module: { exports: {} }, URLSearchParams, location: { search },
-    getHijyenLabSummaryHelpContext: () => ({ printMode: 'printed', product: '25 × 30 cm Rulo Islak Havlu', quantity: 10000, fragrance: 'Limon', business: '', price: [] }),
+    getHijyenLabSummaryHelpContext: () => ({ printMode: 'printed', product: '25 × 30 cm Rulo Islak Havlu', quantity: 10000, fragrance: 'Limon', business: '', price: [], ...extra }),
     HijyenLabReorder: { code: () => 'HL-ABC234' } };
   vm.runInNewContext(helpSrc, c); return c.module.exports;
 }
@@ -25,6 +25,17 @@ test('teklif mesajı: teklif kodu ve varsa kaynak kodu; doğrudan bağlantı Hij
   assert.equal(url.searchParams.get('text'), text);
   h = help('?kaynak=%3Cx%3E'); assert(!/\(#/.test(h.summaryDraftText()), 'geçersiz kaynak eklenmez');
   h = help(''); assert(!/\(#/.test(h.summaryDraftText()));
+});
+// Kurul 17.12.2026 madde 13: formdaki işletme, yetkili ve telefon mesaja girer; geçersiz telefon girmez.
+test('teklif mesajı: işletme, yetkili adı ve telefon mesajda', () => {
+  let text = help('', { business: 'Deniz Lokantası', contact: 'Ayşe Yılmaz', phone: '0532 111 22 33' }).summaryDraftText();
+  assert.match(text, /\nİşletme: Deniz Lokantası\nYetkili: Ayşe Yılmaz\nTelefon: 0532 111 22 33\n/);
+  text = help('', { contact: 'Ali\nVeli', phone: '<script>' }).summaryDraftText();
+  assert.match(text, /\nYetkili: Ali Veli\n/); assert(!/Telefon:/.test(text), 'geçersiz telefon eklenmez');
+  assert(!/Yetkili:|Telefon:/.test(help('').summaryDraftText()), 'boşsa satır yok');
+  const app = fs.readFileSync('frontend/app.js', 'utf8');
+  assert.match(app, /contact:leadFieldValid\('contactName'/); assert.match(app, /phone:leadFieldValid\('contactPhone'/);
+  assert(!/otomatik eklenmez/.test(helpSrc), 'ad/telefon eklenmez diyen eski not kalmadı');
 });
 function screen({ coarse, canShare }) {
   const nodes = new Map(), opened = [], sent = []; let drafts = 0;
