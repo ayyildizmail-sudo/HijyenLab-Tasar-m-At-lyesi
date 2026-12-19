@@ -56,6 +56,8 @@
     <p><a class="dugme" href="{{ url_for('taslaklar') }}">Taslaklara git</a></p></div>
   <div class="kart"><h3>Yedek</h3>
     <p class="soluk">Veritabanı, teklif görselleri ve mail ekleri. Günde bir kez kendiliğinden alınır; son 30 yedek saklanır.</p>
+    <p class="soluk">Haftalık şifreli dış yedek: {% if dis.acik %}açık{% if dis.son_basari %}, son gönderim {{ dis.son_basari[:10] }}{% else %}, henüz gönderilmedi{% endif %}{% else %}kapalı{% endif %}.</p>
+    {% if dis.uyari %}<div class="uyari">{{ dis.uyari }}</div>{% endif %}
     {% for y in yedekler %}<div><a href="{{ url_for('yedek_indir', ad=y.name) }}">{{ y.name[12:27] }}</a> <span class="soluk">{{ (y.stat().st_size // 1024) }} KB</span></div>{% else %}<div class="soluk">Henüz yedek yok.</div>{% endfor %}
     <form method="post" action="{{ url_for('yedek_al') }}" style="margin-top:8px"><input type="hidden" name="csrf" value="{{ csrf }}">
       <button class="ikincil">Şimdi yedek al</button></form></div>

@@ -10,9 +10,13 @@
   python calistir.py yedek                 Veritabanı + teklifler + ekler yedeği (yedekler/ klasörü)
   python calistir.py birlestir             Eski mükerrer müşteri kayıtlarını birleştirir
   python calistir.py otomatik              Gelen kutusu + hatırlatma + teklif takibi + günlük yedek
+                                           + haftalık şifreli dış yedek (DIS_YEDEK_ADRESI yazılıysa)
+  python calistir.py dis-yedek             Şifreli dış yedeği şimdi gönderir (haftayı beklemeden)
+  python calistir.py yedek-coz dosya.enc   Şifreli dış yedeği açar (şifre sorulur, ekranda görünmez)
   python calistir.py deneme-sifirla        Deneme modu kayıtlarını sıfırlar (gerçek gönderime geçmeden önce)
 
-Hiçbir komut mail GÖNDERMEZ; gönderim yalnızca panelden onayla yapılır.
+Müşteriye hiçbir komut mail GÖNDERMEZ; gönderim yalnızca panelden onayla yapılır. (Tek istisna: şifreli
+dış yedek, .env'deki DIS_YEDEK_ADRESI'ne, yani kendi adresinize gider.)
 """
 import sys
 
@@ -51,6 +55,13 @@ def main(arg: list[str]) -> None:
             yedek.gunluk_yedek()
         except Exception as h:      # yedek hatası diğer işleri durdurmasın
             print("Yedek: HATA:", h)
+        import dis_yedek
+        try:
+            print("Dış yedek:", dis_yedek.haftalik_dis_yedek())
+        except vt.IsMesgul as h:
+            print("Dış yedek:", h)
+        except Exception as h:
+            print("Dış yedek: HATA:", h)
         for ad, is_ in (("Gelen kutusu", islemler.gelen_kutusunu_isle),
                         ("Hatırlatma", islemler.hatirlatma_taslaklari_olustur),
                         ("Teklif takibi", islemler.teklif_takip_taslaklari_olustur)):
@@ -60,6 +71,19 @@ def main(arg: list[str]) -> None:
                 print(ad + ":", h)
             except Exception as h:     # ör. şifreler henüz girilmemişse; sonraki iş yine çalışır
                 print(ad + ": HATA:", h)
+    elif komut == "dis-yedek":
+        import dis_yedek
+        print("Dış yedek:", dis_yedek.haftalik_dis_yedek(zorla=True))
+    elif komut == "yedek-coz" and len(arg) > 1:
+        import getpass
+        from pathlib import Path
+        import dis_yedek
+        kaynak = Path(arg[1])
+        hedef = Path(arg[2]) if len(arg) > 2 else kaynak.with_name(kaynak.name.removesuffix(".enc"))
+        if hedef.exists():
+            sys.exit(f"{hedef} zaten var; başka bir çıktı adı verin.")
+        hedef.write_bytes(dis_yedek.coz(kaynak.read_bytes(), getpass.getpass("Yedek şifresi: ")))
+        print(f"Açıldı: {hedef}")
     elif komut == "deneme-sifirla":
         with vt.baglanti() as con:
             print(vt.deneme_kayitlarini_sifirla(con), "işletme yeniden 'yeni' yapıldı")

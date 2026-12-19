@@ -6,5 +6,7 @@ pytest>=8.0
 dnspython>=2.6
 # Teklif görseli (mockup + resim işleme)
 pillow>=10.0
+# Haftalık dış yedeğin şifrelenmesi (AES-256)
+cryptography>=42
 numpy>=1.26
 scipy>=1.11

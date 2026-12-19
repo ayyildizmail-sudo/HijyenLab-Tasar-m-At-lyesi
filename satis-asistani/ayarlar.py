@@ -43,6 +43,8 @@ class Ayarlar:
     veritabani: str = os.getenv("VERITABANI", str(KLASOR / "satis.db"))
     profil_dosyasi: str = os.getenv("PROFIL_DOSYASI", str(KLASOR / "firma_profili.md"))
     fiyat_dosyasi: str = os.getenv("FIYAT_DOSYASI", str(KLASOR / "fiyatlar.json"))
+    dis_yedek_adresi: str = os.getenv("DIS_YEDEK_ADRESI", "").strip()   # boşsa haftalık dış yedek kapalı
+    yedek_sifresi: str = os.getenv("YEDEK_SIFRESI", "")
     guven_esigi: float = float(os.getenv("GUVEN_ESIGI", "0.7"))
     user_agent: str = os.getenv("USER_AGENT", "HijyenLabSatisAsistani/1.0 (+https://hijyenlab.com)")
     tarama_bekleme_sn: float = float(os.getenv("TARAMA_BEKLEME_SN", "2"))

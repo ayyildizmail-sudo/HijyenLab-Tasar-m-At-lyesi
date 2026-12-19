@@ -21,7 +21,7 @@ Ayrıca hijyenlab.com sitesi için ayrı bir düzeltme listesi var: SITE_DUZELTM
 
 - Dil: Python (3.10 veya üstü; 3.11/3.12 tercih). Web çatısı: Flask. WSGI giriş dosyası: satis-asistani/passenger_wsgi.py (değişken adı: application).
 - Veritabanı: SQLite (tek dosya: satis-asistani/satis.db, ilk açılışta kendiliğinden oluşur). MySQL/PostgreSQL GEREKMEZ.
-- Python paketleri: satis-asistani/requirements.txt (flask, requests, python-dotenv, dnspython, pillow, numpy, scipy, pytest).
+- Python paketleri: satis-asistani/requirements.txt (flask, requests, python-dotenv, dnspython, pillow, numpy, scipy, cryptography, pytest).
 - Node.js, PHP, Docker, root yetkisi GEREKMEZ.
 - Ayarlar: satis-asistani/.env dosyası (örnek: .env.example). Şifreler yalnız bu dosyada durur.
 - Disk: kurulum yaklaşık 55 MB + Python paketleri (~250 MB). Bellek: istek başına az; arka planda sürekli çalışan süreç yok (saatlik cron dışında).
@@ -88,6 +88,10 @@ Kurulum bitince lütfen şunları yazın:
 - Hangi Python sürümü kuruldu, panel.hijyenlab.com açılıyor mu?
 - pytest sonucu (kaç test geçti / hata varsa çıktısı)
 - Cron'un ilk çalışmasından sonra cron.log içeriği
+- Haftalık dış yedek: panel her hafta şifreli bir yedek dosyasını (en fazla ~18 MB) mail olarak gönderecek. Bizim mail
+  kutularımız panelle aynı sunucuda olduğu için hosting çökerse ya da cPanel ele geçirilirse yedek de kaybolur.
+  Hosting'den bağımsız bir adres mi önerirsiniz (ör. Gmail), yoksa sunucunun başka bir veri merkezine dış yedeği var mı?
+  (Adresi .env'deki DIS_YEDEK_ADRESI satırına Hakan Bey yazacak; şimdilik boş kalsın.)
 
 == 5) SORABİLECEĞİNİZ SORULAR ==
 

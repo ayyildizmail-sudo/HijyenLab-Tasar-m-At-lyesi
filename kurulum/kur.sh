@@ -70,7 +70,7 @@ else
       -e 's|^DENEME_MODU=.*|DENEME_MODU=1|' \
       "$UYG/.env.example" > "$UYG/.env"
   chmod 600 "$UYG/.env"
-  say ".env: oluşturuldu (izin 600; MAIL_SIFRESI ve PANEL_SIFRESI boş — Hakan Bey dolduracak)"
+  say ".env: oluşturuldu (izin 600; MAIL_SIFRESI, PANEL_SIFRESI, DIS_YEDEK_ADRESI ve YEDEK_SIFRESI boş — Hakan Bey dolduracak)"
 fi
 
 # 3b) .env'de veritabanı/yedek yolu değiştirildiyse onlar da web kökünde olmamalı

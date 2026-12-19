@@ -59,7 +59,8 @@ Müşteri bulmada **Toptancı** ve **Reklam/promosyon ajansı** da seçilebilir.
 ## Mükerrer kayıt ve yedek
 
 - **Mükerrer kayıt:** Aynı telefon, aynı web sitesi veya aynı ilçede aynı ad ile gelen işletme yeniden eklenmez; eksik bilgileri (ör. sonradan bulunan e-posta) mevcut kayda eklenir. Eski kayıtlar için Müşteriler → **Mükerrerleri birleştir** (yazışması olan kayıt silinmez).
-- **Yedek:** Veritabanı, teklif görselleri ve mail ekleri günde bir kez `yedekler/` klasörüne ZIP olarak alınır (son 30 yedek). Özet sayfasından **Şimdi yedek al** ve indir. Şifreler (.env) yedeğe konmaz. Geri yüklemek için paneli kapatıp ZIP'teki `satis.db` dosyasını asistan klasörüne koyun. Yedekleri ara sıra bilgisayar dışına (USB, bulut) kopyalayın.
+- **Yedek:** Veritabanı, teklif görselleri ve mail ekleri günde bir kez `yedekler/` klasörüne ZIP olarak alınır (son 30 yedek). Özet sayfasından **Şimdi yedek al** ve indir. Şifreler (.env) yedeğe konmaz. Geri yüklemek için paneli kapatıp ZIP'teki `satis.db` dosyasını asistan klasörüne koyun.
+- **Haftalık şifreli dış yedek:** `.env` içinde `DIS_YEDEK_ADRESI` (hosting dışındaki bir adres) ve `YEDEK_SIFRESI` (en az 12 karakter) yazılırsa yedek haftada bir AES-256 ile şifrelenip o adrese mail olarak gider (deneme modunda da; müşteriye değil size gider). Mail sınırını aşarsa yalnız veritabanı gider ve Özet'te uyarı çıkar. Açmak için `python calistir.py yedek-coz dosya.zip.enc` ya da `openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -md sha256 -in dosya.zip.enc -out yedek.zip`. **Şifre kaybolursa yedekler açılamaz.**
 
 ## Kurulum (bir kez)
 

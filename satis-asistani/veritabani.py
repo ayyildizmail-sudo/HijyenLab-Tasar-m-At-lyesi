@@ -113,6 +113,15 @@ CREATE TABLE IF NOT EXISTS giris_denemesi (   -- panelde hatalı şifre denemele
 );
 CREATE INDEX IF NOT EXISTS giris_denemesi_ip ON giris_denemesi(ip, zaman);
 
+CREATE TABLE IF NOT EXISTS dis_yedek (       -- haftalık şifreli dış yedek denemeleri
+    id INTEGER PRIMARY KEY,
+    tarih TEXT NOT NULL,
+    basarili INTEGER NOT NULL,
+    sadece_db INTEGER NOT NULL DEFAULT 0,
+    boyut INTEGER,
+    aciklama TEXT
+);
+
 CREATE TABLE IF NOT EXISTS mail_hata (
     klasor TEXT NOT NULL,
     uid INTEGER NOT NULL,

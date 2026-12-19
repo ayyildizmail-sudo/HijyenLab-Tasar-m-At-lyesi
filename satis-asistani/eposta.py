@@ -319,6 +319,16 @@ def gonder(msg: EmailMessage) -> str | None:
     """DENEME_MODU açıkken hiçbir şey göndermez. Dönüş: varsa uyarı metni."""
     if AYAR.deneme_modu:
         return None
+    smtp_ile_gonder(msg)
+    try:
+        gonderilmise_kopyala(msg)
+    except Exception as h:  # gönderim başarılı; kopya hatası gönderimi bozmaz
+        return f"Mail gönderildi ama Gönderilmiş klasörüne kopyalanamadı: {h}"
+    return None
+
+
+def smtp_ile_gonder(msg: EmailMessage) -> None:
+    """Maili SMTP ile gönderir (deneme modu kontrolü YOK; yalnız kendi adresimize giden dış yedek kullanır)."""
     if not (AYAR.smtp_sunucu and AYAR.mail_sifresi):
         raise RuntimeError("SMTP ayarları eksik (.env dosyasında SMTP_SUNUCU ve MAIL_SIFRESI).")
     baglam = ssl.create_default_context()
@@ -331,11 +341,6 @@ def gonder(msg: EmailMessage) -> str | None:
             s.starttls(context=baglam)
             s.login(AYAR.mail_adresi, AYAR.mail_sifresi)
             s.send_message(msg)
-    try:
-        gonderilmise_kopyala(msg)
-    except Exception as h:  # gönderim başarılı; kopya hatası gönderimi bozmaz
-        return f"Mail gönderildi ama Gönderilmiş klasörüne kopyalanamadı: {h}"
-    return None
 
 
 # --- Gönderim öncesi kontroller -----------------------------------------------------
