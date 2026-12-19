@@ -1,0 +1,19 @@
+/* HijyenLab · Müşteri panelleri
+   Her müşteri tam ekran bir panel. Panellerin içinde her kaydırma tam bir panel ilerletir. */
+.mp-panel{position:relative;height:100svh;overflow:hidden;background:var(--g);color:var(--k);font-family:Inter,system-ui,sans-serif}
+.mp-big{position:absolute;left:50%;top:43%;width:max-content;white-space:nowrap;font-weight:900;letter-spacing:-.055em;line-height:.8;color:var(--wc);transform:translate(-50%,-50%);pointer-events:none}
+.mp-big[data-v]{top:47%;transform:translate(-50%,-50%) rotate(-90deg)}
+.mp-pack{position:absolute;left:50%;top:57%;width:min(84vw,660px,110svh);height:auto;transform:translate(-50%,-50%)}
+.mp-shadow{position:absolute;left:50%;top:calc(57% + min(84vw,660px,110svh) * .25);width:min(70vw,540px,92svh);height:min(7vw,60px);transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.38),rgba(0,0,0,0))}
+.mp-who{position:absolute;left:clamp(16px,4vw,40px);right:120px;bottom:clamp(22px,5svh,44px);font-weight:700;font-size:clamp(17px,1.6vw,21px);letter-spacing:-.02em}
+.mp-who small{display:block;font-weight:500;font-size:13px;letter-spacing:.06em;text-transform:uppercase;opacity:.7;margin-bottom:6px}
+.mp-num{position:absolute;right:clamp(16px,4vw,40px);bottom:clamp(22px,5svh,44px);font-weight:800;font-size:clamp(28px,3.4vw,46px);line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.mp-num span{font-weight:500;opacity:.55;font-size:.5em;letter-spacing:0}
+@media(max-width:760px){.mp-pack{top:50%}.mp-shadow{top:calc(50% + 84vw * .25)}}
+/* geliş: önce dev isim, sonra paket aşağıdan yerine oturur (her panelde aynı) */
+.mp-js .mp-big{opacity:0;translate:0 5vh;transition:opacity .45s ease,translate .6s cubic-bezier(.22,1,.36,1)}
+.mp-js .mp-pack{opacity:0;translate:0 22vh;transition:opacity .35s ease .3s,translate .75s cubic-bezier(.22,1,.36,1) .3s}
+.mp-js .mp-shadow{opacity:0;transition:opacity .6s ease .45s}
+.mp-js .mp-panel.on .mp-big,.mp-js .mp-panel.on .mp-pack{opacity:1;translate:0 0}
+.mp-js .mp-panel.on .mp-shadow{opacity:1}
+@media(prefers-reduced-motion:reduce){.mp-js .mp-big,.mp-js .mp-pack,.mp-js .mp-shadow{opacity:1;translate:none;transition:none}}
