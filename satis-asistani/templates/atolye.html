@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block icerik %}
+<h2>Atölye'den gelen talepler</h2>
+<div class="kart"><p class="soluk">Bu talepler için hiçbir mail gönderilmedi, hiçbir kayıt değiştirilmedi. Müşteriyle siz iletişime geçin.</p></div>
+<div class="kart tablo"><table><tr><th>Tarih</th><th>Firma / Ad</th><th>İletişim</th><th>Şehir</th><th>Ürün / Adet</th><th>Not</th><th></th></tr>
+{% for t in talepler %}<tr{% if t.bakildi %} class="soluk"{% endif %}>
+  <td>{{ t.zaman[:16] }}</td><td>{{ t.firma }}<br>{{ t.ad }}</td><td>{{ t.eposta }}<br>{{ t.telefon }}</td>
+  <td>{{ t.sehir }}</td><td>{{ t.urun }} {{ t.adet }}{% if t.tasarim_no %}<br><span class="soluk">Tasarım: {{ t.tasarim_no }}</span>{% endif %}</td>
+  <td>{{ t.notlar }}</td>
+  <td>{% if t.bakildi %}Bakıldı{% else %}<form method="post" action="{{ url_for('atolye_bakildi', tid=t.id) }}"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="ikincil">Baktım</button></form>{% endif %}</td></tr>
+{% else %}<tr><td colspan="7" class="soluk">Henüz talep yok.</td></tr>{% endfor %}</table></div>
+{% endblock %}

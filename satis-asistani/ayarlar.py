@@ -45,6 +45,7 @@ class Ayarlar:
     fiyat_dosyasi: str = os.getenv("FIYAT_DOSYASI", str(KLASOR / "fiyatlar.json"))
     dis_yedek_adresi: str = os.getenv("DIS_YEDEK_ADRESI", "").strip()   # boşsa haftalık dış yedek kapalı
     yedek_sifresi: str = os.getenv("YEDEK_SIFRESI", "")
+    atolye_anahtari: str = os.getenv("ATOLYE_ANAHTARI", "").strip()   # boşsa Atölye kapısı kapalı (404)
     guven_esigi: float = float(os.getenv("GUVEN_ESIGI", "0.7"))
     user_agent: str = os.getenv("USER_AGENT", "HijyenLabSatisAsistani/1.0 (+https://hijyenlab.com)")
     tarama_bekleme_sn: float = float(os.getenv("TARAMA_BEKLEME_SN", "2"))

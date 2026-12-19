@@ -2,7 +2,8 @@
 
 Güvenlik: şifreyle giriş, IP başına kalıcı hatalı giriş engeli, 30 dk hareketsizlikte ve en geç 8 saatte
 oturum kapanır, HTTPS'e yönlendirme, arama motorlarına kapalı (robots.txt + noindex), güvenlik başlıkları.
-/cik (listeden çıkış) ve /robots.txt şifresizdir."""
+/cik (listeden çıkış) ve /robots.txt şifresizdir. /atolye/talep yalnız ATOLYE_ANAHTARI yazılıysa
+vardır ve yalnız o anahtarla imzalı istek kabul eder (atolye_kapisi.py)."""
 import json
 import os
 import secrets
@@ -14,6 +15,7 @@ from pathlib import Path
 
 from flask import Flask, abort, flash, redirect, render_template, request, send_file, session, url_for
 
+import atolye_kapisi
 import iletisim_metinleri as im
 import islemler
 import musteri_bul
@@ -51,7 +53,7 @@ app.config.update(SESSION_COOKIE_HTTPONLY=True, SESSION_COOKIE_SAMESITE="Lax",
                   PERMANENT_SESSION_LIFETIME=OTURUM_EN_COK_SN)
 HTTPS = os.getenv("PANEL_HTTPS") == "1"
 HAREKETSIZ_SN = 30 * 60          # bu kadar işlem yapılmazsa oturum kapanır
-SIFRESIZ_SAYFALAR = ("giris", "cik", "robots", "static")
+SIFRESIZ_SAYFALAR = ("giris", "cik", "robots", "static", "atolye_talep")
 VARSAYILAN_SIFRELER = {"", "degistirin"}
 
 # --- Arka plan işi (müşteri bulma, gelen kutusu vb. uzun sürebilir) -------------
@@ -135,10 +137,47 @@ def robots():
 
 @app.before_request
 def csrf_kontrol():
+    if request.endpoint == "atolye_talep":      # oturum/çerez yok; imzayla korunur
+        return None
     session.setdefault("csrf", secrets.token_hex(16))
     if request.method == "POST" and request.endpoint not in ("giris", "cik", "robots"):
         if request.form.get("csrf") != session["csrf"]:
             abort(400)
+
+
+@app.post("/atolye/talep")
+def atolye_talep():
+    """Atölye'den imzalı talep. Hiçbir şey göndermez; yalnız 'siz bakın' kaydı düşer."""
+    simdi = time.time()
+    h = request.headers
+    try:
+        t = atolye_kapisi.dogrula(AYAR.atolye_anahtari, h.get("X-Atolye-Zaman", ""), h.get("X-Atolye-Nonce", ""),
+                                  h.get("X-Atolye-Imza", ""), request.get_data(cache=False), simdi)
+    except atolye_kapisi.Red as r:
+        if r.kod == 404:
+            abort(404)
+        return app.response_class("", status=r.kod)
+    with vt.baglanti() as con:
+        if not vt.atolye_nonce_kullan(con, h["X-Atolye-Nonce"], simdi, atolye_kapisi.ZAMAN_PENCERESI_SN):
+            return app.response_class("", status=409)
+        tid = vt.atolye_talep_ekle(con, t)
+    return {"tamam": True, "no": tid}
+
+
+@app.route("/atolye")
+@giris_gerekli
+def atolye_talepleri():
+    with vt.baglanti() as con:
+        talepler = con.execute("SELECT * FROM atolye_talep ORDER BY bakildi, id DESC LIMIT 200").fetchall()
+    return render_template("atolye.html", talepler=talepler)
+
+
+@app.post("/atolye/<int:tid>/bakildi")
+@giris_gerekli
+def atolye_bakildi(tid):
+    with vt.baglanti() as con:
+        con.execute("UPDATE atolye_talep SET bakildi=1 WHERE id=?", (tid,))
+    return redirect(url_for("atolye_talepleri"))
 
 
 @app.context_processor
@@ -185,13 +224,15 @@ def ozet():
         cikis = con.execute("SELECT COUNT(*) FROM mail WHERE cikis_incele=1").fetchone()[0]
         islenemeyen = con.execute("SELECT COUNT(*) FROM mail WHERE kategori='islenemedi' AND insan_baksin=1").fetchone()[0]
         deneme_kayit = vt.deneme_kaydi_sayisi(con)
+        atolye_bekleyen = con.execute("SELECT COUNT(*) FROM atolye_talep WHERE bakildi=0").fetchone()[0]
     eksikler = [] if AYAR.deneme_modu else islemler.canli_gonderim_eksikleri()
     import dis_yedek
     dis = dis_yedek.son_durum()
     return render_template("ozet.html", durumlar=durumlar, bekleyen=bekleyen, bugun=bugun,
                            limit=AYAR.gunluk_tanitim_limiti, epostali=epostali, turler=musteri_bul.TURLER,
                            yedekler=yedek.yedekleri_listele()[:5], cikis=cikis, islenemeyen=islenemeyen,
-                           deneme_kayit=deneme_kayit, eksikler=eksikler, dis=dis)
+                           deneme_kayit=deneme_kayit, eksikler=eksikler, dis=dis,
+                           atolye_bekleyen=atolye_bekleyen)
 
 
 @app.post("/deneme-sifirla")

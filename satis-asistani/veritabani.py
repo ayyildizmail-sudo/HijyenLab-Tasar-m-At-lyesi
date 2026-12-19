@@ -122,6 +122,19 @@ CREATE TABLE IF NOT EXISTS dis_yedek (       -- haftalık şifreli dış yedek d
     aciklama TEXT
 );
 
+CREATE TABLE IF NOT EXISTS atolye_talep (    -- Atölye'den gelen talepler: hiçbir şey gönderilmez, siz bakarsınız
+    id INTEGER PRIMARY KEY,
+    zaman TEXT NOT NULL,
+    firma TEXT, ad TEXT, eposta TEXT, telefon TEXT, sehir TEXT,
+    urun TEXT, adet TEXT, notlar TEXT, tasarim_no TEXT,
+    bakildi INTEGER NOT NULL DEFAULT 0
+);
+
+CREATE TABLE IF NOT EXISTS atolye_nonce (    -- kullanılmış istek numaraları (tekrar gönderme işe yaramasın)
+    nonce TEXT PRIMARY KEY,
+    zaman REAL NOT NULL
+);
+
 CREATE TABLE IF NOT EXISTS mail_hata (
     klasor TEXT NOT NULL,
     uid INTEGER NOT NULL,
@@ -227,6 +240,27 @@ def hatali_giris_kaydet(con, ip: str, simdi_sn: float) -> None:
 
 def giris_denemelerini_sil(con, ip: str) -> None:
     con.execute("DELETE FROM giris_denemesi WHERE ip=?", (ip,))
+
+
+# --- Atölye kapısı -------------------------------------------------------------------
+
+def atolye_nonce_kullan(con, nonce: str, simdi_sn: float, pencere_sn: float) -> bool:
+    """Nonce ilk kez kullanılıyorsa kaydeder ve True döner; daha önce kullanıldıysa False."""
+    con.execute("DELETE FROM atolye_nonce WHERE zaman < ?", (simdi_sn - 2 * pencere_sn,))
+    try:
+        con.execute("INSERT INTO atolye_nonce (nonce, zaman) VALUES (?, ?)", (nonce, simdi_sn))
+        return True
+    except sqlite3.IntegrityError:
+        return False
+
+
+def atolye_talep_ekle(con, t: dict) -> int:
+    cur = con.execute(
+        "INSERT INTO atolye_talep (zaman, firma, ad, eposta, telefon, sehir, urun, adet, notlar, tasarim_no) "
+        "VALUES (?,?,?,?,?,?,?,?,?,?)",
+        (simdi(), t["firma"], t["ad"], t["eposta"], t["telefon"], t["sehir"], t["urun"], t["adet"],
+         t["not"], t["tasarim_no"]))
+    return cur.lastrowid
 
 
 # --- İş kilidi (panel ve saatlik görev aynı işi aynı anda çalıştırmasın) -----------------
