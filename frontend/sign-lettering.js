@@ -18,9 +18,18 @@ const binNear=(a,b)=>Math.min(Math.abs(a-b),36-Math.abs(a-b))<=1;
 // Renk grubunun maskesi (3×3 çoğunluk süzgeciyle tek piksel gürültüsü atılır)
 // Renksiz mürekkep (beyaz pano yazısı / siyah yazı): ayrı aday maskeler
 const LIGHT='light',DARK='dark',achroma={[LIGHT]:(s,v)=>s<.2&&v>.8,[DARK]:(s,v)=>v<.28};
+// Piksel sınıfları görsel başına bir kez hesaplanır (renk grubu sayısı kadar tekrar edilmez; telefonda donmayı azaltır).
+// Bayraklar: 1 renkli mürekkep, 2 açık renksiz, 4 koyu renksiz, 8 opak. Sonuç eskisiyle birebir aynıdır.
+const pixelClasses=new WeakMap();
+function classesOf(img){
+ let c=pixelClasses.get(img);if(c)return c;
+ const {width:w,height:h,data}=img,bin=new Uint8Array(w*h),flag=new Uint8Array(w*h);
+ for(let p=0,i=0;p<w*h;p++,i+=4){const [hh,s,v]=hsv(data[i],data[i+1],data[i+2]);bin[p]=hueBin(hh);flag[p]=(inkLike(s,v)?1:0)|(achroma[LIGHT](s,v)?2:0)|(achroma[DARK](s,v)?4:0)|(data[i+3]>200?8:0);}
+ c={bin,flag};pixelClasses.set(img,c);return c;
+}
 function maskFor(img,bin){
- const {width:w,height:h,data}=img,raw=new Uint8Array(w*h),out=new Uint8Array(w*h),pred=achroma[bin];
- for(let p=0,i=0;p<w*h;p++,i+=4){const [hh,s,v]=hsv(data[i],data[i+1],data[i+2]);if(data[i+3]>200&&(pred?pred(s,v):(inkLike(s,v)&&binNear(hueBin(hh),bin))))raw[p]=1;}
+ const {width:w,height:h}=img,raw=new Uint8Array(w*h),out=new Uint8Array(w*h),{bin:bins,flag}=classesOf(img),need=bin===LIGHT?2:bin===DARK?4:1;
+ for(let p=0;p<w*h;p++){const f=flag[p];if((f&8)&&(f&need)&&(need!==1||binNear(bins[p],bin)))raw[p]=1;}
  for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){let n=0;for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++)n+=raw[(y+dy)*w+x+dx];out[y*w+x]=n>=5?1:0;}
  out.raw=raw;return out;
 }
@@ -62,7 +71,7 @@ function glyphRow(comps,w,h){return glyphRows(comps,w,h)[0]||[];}
 // Aday harf satırları: renk gruplarından ve renksiz (beyaz/siyah) mürekkepten; her aday ayrı doğrulanır, sonuç sırayla tanımaya girer
 function findRows(img,limit=8){
  const {width:w,height:h,data}=img,counts=new Array(36).fill(0);
- for(let y=0;y<h;y+=2)for(let x=0;x<w;x+=2){const i=(y*w+x)*4,[hh,s,v]=hsv(data[i],data[i+1],data[i+2]);if(inkLike(s,v))counts[hueBin(hh)]++;}
+ const {bin:pb,flag}=classesOf(img);for(let y=0;y<h;y+=2)for(let x=0;x<w;x+=2){const p=y*w+x;if(flag[p]&1)counts[pb[p]]++;}
  const bins=[...counts.map((n,b)=>[n,b]).filter(([n])=>n>0).sort((a,b)=>b[0]-a[0]).slice(0,6).map(([,b])=>b),LIGHT,DARK],out=[];
  for(const bin of bins){const mask=maskFor(img,bin),{comps,list}=components(mask,w,h);
   for(const row0 of glyphRows(comps,w,h).slice(0,3)){const cand={bin,mask,row:row0,list,comps,rawLen:row0.length};
