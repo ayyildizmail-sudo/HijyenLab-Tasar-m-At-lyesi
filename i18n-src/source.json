@@ -1932,9 +1932,6 @@
  "Kesin renk bilgisi gönderilmiyor": [
   "visitor-requests.js"
  ],
- "Kişisel bilgi içermeyen kullanım ölçümüne izin veriyorum.": [
-  "visitor-requests.js"
- ],
  "Kişisel kullanım / özel etkinlik": [
   "product-advisor-config.js"
  ],
@@ -3506,9 +3503,6 @@
  ],
  "Yalnız basılmasını istediğiniz logo ve marka yazıları kaldı mı?": [
   "app.js"
- ],
- "Yalnız bu sayfadaki izinli oturum, uygulama aşamaları ve iletişim bağlantısı tıklamaları ölçülür. Tıklama, mesaj gönderildiği veya arama yapıldığı anlamına gelmez. İzni kaldırınca yeni ölçüm durur; daha önce gönderilen kayıtlar silinmiş sayılmaz.": [
-  "visitor-requests.js"
  ],
  "Yalnız isminizi yazmanız yeterli.": [
   "logo-design-ui.js"

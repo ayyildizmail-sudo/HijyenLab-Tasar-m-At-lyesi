@@ -34,7 +34,6 @@ Scope: the separate HijyenLab Tasarım Atölyesi application only. Screen presen
 | Cliché / ink correction, fragrance change, conditions | `.simpleTechnical`, `#fragrancePriceSummary`, `.priceNotes` |
 | Summary / download / retry / JPG / edit | `#summary`, first article (default), `#summaryDiscussion`; dynamically composed quote content inherits its stable article |
 | Optional draft / restore choices / consent | `#welcomeDraftOptions`, `#draftPanel`, `#personaDraftPrompt` |
-| Optional analytics choice if enabled | `#analyticsChoice` |
 | Help and actual native dialogs | `#contactHelp`; body-level `#productAdvisorDialog`, `#contactHelpDialog`, late conditional `#visitorRequestDialog` |
 
 The disabled technical front-region route is not enabled or promoted; its existing container can be framed if it is ever legitimately visible. Admin routes are outside this customer-journey scope.

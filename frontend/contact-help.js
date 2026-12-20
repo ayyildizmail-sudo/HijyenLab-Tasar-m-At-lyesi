@@ -1,4 +1,4 @@
-/* Direct contact only: no widget, analytics, or automatic send. Summary message carries the business, contact name and phone the customer typed
+/* Direct contact only: no widget, measurement, or automatic send. Summary message carries the business, contact name and phone the customer typed
  * (kurul 17.12.2026 madde 13); the customer sees the message in WhatsApp and presses Send.
  * Format: https://faq.whatsapp.com/5913398998672934
  * Small-viewport unfixing: https://www.w3.org/WAI/WCAG21/Techniques/css/C34

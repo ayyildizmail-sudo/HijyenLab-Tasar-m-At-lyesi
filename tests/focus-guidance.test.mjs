@@ -311,7 +311,7 @@ test('source/CSS contract preserves performance, navigation, safety, sensory col
   assert.match(css, /@media print/); assert.match(css, /filter: none !important/);
   assert(!/backdrop-filter|pointer-events|position:\s*fixed|z-index|animation:|\.fragranceCard[^}]*background|\.fragranceCard[^}]*color/.test(css));
   const registered = fixture().model.GROUPS.map(pair => pair[1]).join(' ');
-  for (const selector of ['.productPicker', '.simplePrimary', '#personaNoLogo', '#pdfPicker', '#photoEditor', '#whiteCarrierPanel', '#bgPanel', '#leadFields', '#rearQrFields', '#rearSponsorRegionPanel', '#rearMultiLogos', '#fragrancePanel', '#pricing', '#summary', '#welcomeDraftOptions', '#analyticsChoice', '#productAdvisorDialog', '#contactHelpDialog', '#visitorRequestDialog']) assert(registered.includes(selector), selector);
+  for (const selector of ['.productPicker', '.simplePrimary', '#personaNoLogo', '#pdfPicker', '#photoEditor', '#whiteCarrierPanel', '#bgPanel', '#leadFields', '#rearQrFields', '#rearSponsorRegionPanel', '#rearMultiLogos', '#fragrancePanel', '#pricing', '#summary', '#welcomeDraftOptions', '#productAdvisorDialog', '#contactHelpDialog', '#visitorRequestDialog']) assert(registered.includes(selector), selector);
 });
 
 

@@ -39,8 +39,6 @@ const ownDeployConfig = ownCloudflare
         HOSTING: "own-cloudflare",
         LEAD_COLLECTION_ENABLED: process.env.HL_LEAD_COLLECTION_ENABLED || "true",
         LEAD_RETENTION_DAYS: process.env.HL_LEAD_RETENTION_DAYS || "365",
-        ANALYTICS_ENABLED: process.env.HL_ANALYTICS_ENABLED || "false",
-        ANALYTICS_RETENTION_DAYS: process.env.HL_ANALYTICS_RETENTION_DAYS || "30",
         ACCESS_TEAM_DOMAIN: process.env.HL_ACCESS_TEAM_DOMAIN || "",
         ACCESS_AUD: process.env.HL_ACCESS_AUD || "",
         ADMIN_USER_IDS: process.env.HL_ADMIN_USER_IDS || "[]",

@@ -8,7 +8,7 @@ if (!/^https:\/\/[^/]+$|^http:\/\/127\.0\.0\.1:\d+$/.test(base)) { console.error
 const fake = { 'oai-authenticated-user-id': 'user-spoof-' + Math.random().toString(36).slice(2), 'oai-authenticated-user-email': 'spoof@example.invalid',
   // Kendi Cloudflare hesabı: Access önünde değilse imzasız sahte belirteç de reddedilmelidir.
   'cf-access-jwt-assertion': 'eyJhbGciOiJSUzI1NiIsImtpZCI6InNwb29mIn0.eyJlbWFpbCI6InNwb29mQGV4YW1wbGUuaW52YWxpZCJ9.c3Bvb2Y', 'cf-access-authenticated-user-email': 'spoof@example.invalid' };
-const paths = ['/api/admin/leads', '/api/admin/stats?days=30', '/admin'];
+const paths = ['/api/admin/leads', '/admin'];
 let bad = 0;
 const ok = (name, pass, detail) => { if (!pass) bad++; console.log((pass ? 'GEÇTİ ' : 'KALDI ') + name + ' — ' + detail); };
 const body = async r => (await r.text()).slice(0, 2000);

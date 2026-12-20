@@ -1,8 +1,7 @@
 import { guardTransmission } from '../lib/content-safety-server.mjs';
 import { COMMERCIAL_RULES } from './commercial-rules.generated.mjs';
-// Same-Site lead intake and opt-in aggregate analytics. Server authorization is mandatory.
-export const LEAD_CONSENT_VERSION='lead-v1',ANALYTICS_CONSENT_VERSION='analytics-v1';
-export const EVENTS=Object.freeze(['visit','design_started','design_ready','fragrance_selected','quote_viewed','whatsapp_clicked','phone_clicked']);
+// Same-Site lead intake only. Server authorization is mandatory. Ziyaret adımı sayımı (analytics) kaldırıldı (Madde 18c).
+export const LEAD_CONSENT_VERSION='lead-v1';
 export const STATUSES=Object.freeze(['new','contacted','quote_sent','closed']);
 // Product ids, scents, minimums and carton sizes come from the catalog (generated copy).
 const PRODUCTS=COMMERCIAL_RULES.products,FRAGRANCES=COMMERCIAL_RULES.fragrances;
@@ -23,7 +22,7 @@ export function quoteTotal(lead){const q=lead?.quoteTotal;return !!lead&&lead.ki
 const UUID=/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i,DAY=86400000;
 export function adminIds(env={}){try{const ids=JSON.parse(env.ADMIN_USER_IDS||'[]');return Array.isArray(ids)&&ids.length>0&&ids.length<=10&&ids.every(x=>typeof x==='string'&&x.length>0&&x.length<=256&&x.trim()===x)?ids:[];}catch{return [];}}
 const days=(value,max)=>typeof value==='string'&&/^\d+$/.test(value)&&+value>=1&&+value<=max?+value:null;
-export function capabilities(env={}){const configured=adminIds(env).length>0,leadRetentionDays=days(env.LEAD_RETENTION_DAYS,365),analyticsRetentionDays=days(env.ANALYTICS_RETENTION_DAYS,90);return {leadEnabled:configured&&env.LEAD_COLLECTION_ENABLED==='true'&&leadRetentionDays!==null,analyticsEnabled:configured&&env.ANALYTICS_ENABLED==='true'&&analyticsRetentionDays!==null,imagesEnabled:false,emailEnabled:false,leadConsentVersion:LEAD_CONSENT_VERSION,analyticsConsentVersion:ANALYTICS_CONSENT_VERSION};}
+export function capabilities(env={}){const configured=adminIds(env).length>0,leadRetentionDays=days(env.LEAD_RETENTION_DAYS,365);return {leadEnabled:configured&&env.LEAD_COLLECTION_ENABLED==='true'&&leadRetentionDays!==null,imagesEnabled:false,emailEnabled:false,leadConsentVersion:LEAD_CONSENT_VERSION};}
 export function ownerAllowed(identity,env={}){return !!identity&&typeof identity.userId==='string'&&adminIds(env).includes(identity.userId);}
 function reply(data,status=200){return new Response(JSON.stringify(data),{status,headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff','Vary':'Origin'}});}
 const error=(code,status)=>reply({error:code},status);
@@ -111,17 +110,7 @@ export async function handleLeadIngest(request,env,db,now=Date.now(),moderationO
  return reply({accepted:true,requestId:id},created?201:200);
  }catch{return error('service_unavailable',503);}
 }
-export function validateAnalytics(value){return exact(value,['eventId','sessionId','consent','event','productId'])&&uuid(value.eventId)&&uuid(value.sessionId)&&consent(value.consent,ANALYTICS_CONSENT_VERSION)&&EVENTS.includes(value.event)&&(value.productId===null||PRODUCTS.includes(value.productId));}
-export async function handleAnalytics(request,env,db,now=Date.now()){
- if(request.method!=='POST')return error('method_not_allowed',405);if(!capabilities(env).analyticsEnabled)return error('collection_disabled',503);if(!mutationAllowed(request))return error('origin_not_allowed',403);if(new URL(request.url).search)return error('invalid_request',400);
- let value;try{value=await body(request,1024);}catch{return error('invalid_request',400);}if(!validateAnalytics(value))return error('invalid_request',400);
- const id=value.eventId.toLowerCase(),session=value.sessionId.toLowerCase(),day=new Date(now).toISOString().slice(0,10),key=[day,session,value.event,value.productId||'-'].join('|');
- try{const results=successful(await db.batch([
-  db.prepare(`INSERT OR IGNORE INTO lead_analytics_events (event_id,session_id,event_name,product_id,day,occurred_at,expires_at,dedup_key,consent_version) SELECT ?,?,?,?,?,?,?,?,? WHERE (SELECT COUNT(*) FROM lead_analytics_events WHERE occurred_at>=?)<600 AND (SELECT COUNT(*) FROM lead_analytics_events WHERE session_id=? AND occurred_at>=?)<60`).bind(id,session,value.event,value.productId,day,now,now+days(env.ANALYTICS_RETENTION_DAYS,90)*DAY,key,ANALYTICS_CONSENT_VERSION,now-60000,session,now-60000),
-  db.prepare('SELECT event_id,session_id,event_name,product_id,dedup_key FROM lead_analytics_events WHERE event_id=? OR dedup_key=?').bind(id,key)
- ]));const rows=results[1].results||[],existing=rows.find(r=>r.event_id===id);if(existing&&(existing.session_id!==session||existing.event_name!==value.event||existing.product_id!==value.productId||existing.dedup_key!==key))return error('idempotency_conflict',409);if(!rows.some(r=>r.dedup_key===key))return error('rate_limited',429);return reply({accepted:true,eventId:id});
- }catch{return error('service_unavailable',503);}
-}
+// Eski lead_analytics_events kayıtları süresi dolunca temizlenir; uygulama artık bu tabloya yazmaz (Madde 18c).
 export async function purgeExpired(db,now=Date.now()){return successful(await db.batch([db.prepare('DELETE FROM lead_status_audit WHERE lead_id IN (SELECT id FROM leads WHERE expires_at<=?)').bind(now),db.prepare('DELETE FROM leads WHERE expires_at<=?').bind(now),db.prepare('DELETE FROM lead_analytics_events WHERE expires_at<=?').bind(now)]));}
 function leadRow(row){return {id:row.id,kind:row.kind,printMode:row.print_mode,createdAt:row.created_at,expiresAt:row.expires_at,status:row.status,revision:row.revision,productId:row.product_id,quantity:row.quantity,fragrance:row.fragrance,contact:JSON.parse(row.contact_json),design:row.design_json===null?null:JSON.parse(row.design_json),heaterQuantity:row.heater_quantity??null,lang:row.lang??'tr',market:row.market_json?JSON.parse(row.market_json):null,isRepeat:row.is_repeat===1,customFragrance:row.custom_fragrance??null,quoteCode:row.quote_code??null,quoteTotal:row.quote_json?JSON.parse(row.quote_json):null};}
 export async function handleAdminLeads(request,env,db,identity,now=Date.now()){
@@ -139,12 +128,4 @@ export async function handleAdminStatus(request,env,db,identity,id,now=Date.now(
   db.prepare('UPDATE leads SET status=?,revision=revision+1 WHERE id=? AND revision=? AND expires_at>?').bind(value.status,id,value.revision,now),
   db.prepare('SELECT id,status,revision FROM leads WHERE id=? AND expires_at>?').bind(id,now)
  ]));const row=results[2].results?.[0];if(!row)return error('not_found',404);if(results[1].meta?.changes!==1)return error('revision_conflict',409);return reply({updated:true,id:row.id,status:row.status,revision:row.revision});}catch{return error('service_unavailable',503);}
-}
-export async function handleAdminStats(request,env,db,identity,now=Date.now()){
- const denied=ownerError(identity,env);if(denied)return denied;if(request.method!=='GET')return error('method_not_allowed',405);const q=new URL(request.url).searchParams,window=q.get('days')||'30';if([...q.keys()].some(k=>k!=='days')||q.getAll('days').length>1||!/^\d+$/.test(window)||+window<1||+window>90)return error('invalid_request',400);
- try{await purgeExpired(db,now);const results=successful(await db.batch([
-  db.prepare('SELECT COUNT(DISTINCT session_id) AS count FROM lead_analytics_events WHERE occurred_at>=? AND expires_at>?').bind(now-(+window)*DAY,now),
-  db.prepare('SELECT event_name,COUNT(DISTINCT session_id) AS count FROM lead_analytics_events WHERE occurred_at>=? AND expires_at>? GROUP BY event_name').bind(now-(+window)*DAY,now),
-  db.prepare('SELECT day,event_name,COUNT(DISTINCT session_id) AS count FROM lead_analytics_events WHERE occurred_at>=? AND expires_at>? GROUP BY day,event_name ORDER BY day').bind(now-(+window)*DAY,now)
- ]));const counts=Object.fromEntries(EVENTS.map(e=>[e,0])),daily=new Map();for(const row of results[1].results)if(EVENTS.includes(row.event_name))counts[row.event_name]=row.count;for(const row of results[2].results){if(!daily.has(row.day))daily.set(row.day,Object.fromEntries(EVENTS.map(e=>[e,0])));if(EVENTS.includes(row.event_name))daily.get(row.day)[row.event_name]=row.count;}const cap=capabilities(env);return reply({windowDays:+window,retentionDays:days(env.ANALYTICS_RETENTION_DAYS,90),collectionEnabled:cap.leadEnabled,analyticsEnabled:cap.analyticsEnabled,emailEnabled:false,imagesEnabled:false,sessionCount:results[0].results[0].count,counts,byDay:[...daily].map(([day,counts])=>({day,counts})),meaning:'anonymous_session_stage_reach'});}catch{return error('service_unavailable',503);}
 }

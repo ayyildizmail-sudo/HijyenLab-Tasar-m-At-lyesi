@@ -675,7 +675,7 @@ globalThis.getHijyenLabQuoteTotalSnapshot=function(){
  if(globalThis.HLI18n?.abroad===true||!globalThis.getHijyenLabSummaryHelpContext()||!latest||!Number.isFinite(latest.subtotal))return null;
  const totalKurus=Math.round(latest.subtotal);return Number.isSafeInteger(totalKurus)&&totalKurus>0?{totalKurus,plateIncluded:!latest.plateUnknown}:null;
 };
-// Explicit request payload only; never called for analytics and never includes source images or prices.
+// Explicit request payload only; never includes source images or prices.
 globalThis.getHijyenLabLeadRequestContext=function(kind){
  if(!['complete','contact_request'].includes(kind))return null;
  const complete=kind==='complete',summary=complete?globalThis.getHijyenLabSummaryHelpContext():null;
@@ -694,10 +694,4 @@ globalThis.getHijyenLabLeadRequestContext=function(kind){
  const design=declared?{source:'declared',ground:state.declaration.ground,inkCount:state.declaration.count}:hasDesign?{background:state.bg,frontInkColors:state.logoDesign?(globalThis.HijyenLabLogoDesignUI?.paletteEstimate()?.colors||[]):state.textDesign?[TextDesign.INK]:state.recolorApplied?[state.color]:[],frontText,frontFont,...(state.textDesign?{frontTextStyle:state.textDesign.style}:{}),rearText,rearInkColor:rearContent.inkColor||'',qrEnabled:rearContent.qrEnabled,qrUrl:rearContent.qrEnabled?rearContent.qrUrl:'',...(typeof inkAdaptationSummary==='function'&&inkAdaptationSummary()?{originalInkCount:inkAdaptationSummary().originalInkCount}:{}),...(typeof pantoneGroundInk==='function'&&typeof effectiveBackground==='function'&&pantoneGroundInk()?{groundPantone:pantoneGroundInk().code.replace(/[\r\n\t]+/g,' ').slice(0,40)}:{})}:null;
  if(complete&&!isUnprinted()&&!design)return null;
  return{kind,printMode:isUnprinted()?'unprinted':'printed',productId:currentProduct().id,quantity:(isUnprinted()?UnprintedFlow.validQuantity(q,productRules()):Number.isSafeInteger(q)&&q>0&&q<=1000000&&(!customFragrance||q>=customMinimum))?q:null,fragrance:['flambau','green_tea','bodrum_mandarin','lemon'].includes(choice?.id)?choice.id:null,...(customFragrance?{customFragrance}:{}),contact:{companyName:lead.customer.trim(),contactName:lead.contact.trim(),phone:lead.phone.trim(),email:'',province:lead.province,district:lead.district},design,heaterQuantity:globalThis.HijyenLabHeaterOffer?.requestedQuantity(currentProduct().id)||null};
-};
-// Measurement context contains only an enum stage and product ID, never form or design content.
-globalThis.getHijyenLabAnalyticsContext=function(){
- const visible=id=>!!$(id)&&!$(id).hidden;
- let stage='design';if(visible('summary'))stage='quote_viewed';else if(visible('rearPreview')||visible('fragrancePanel'))stage='design_ready';
- return{productId:currentProduct().id,stage};
 };

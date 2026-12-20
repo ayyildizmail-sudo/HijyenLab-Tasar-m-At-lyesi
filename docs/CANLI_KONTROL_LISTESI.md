@@ -14,7 +14,7 @@ Ayrıntılı adımlar `docs/CLOUDFLARE_KURULUM.md` içindedir; parantezdeki numa
 - [ ] D1 veritabanı `hijyenlab-atolye` açıldı, Database ID not edildi. (§2)
 - [ ] API anahtarı yalnız gerekli izinlerle oluşturuldu. (§3)
 - [ ] Cloudflare Access uygulaması kuruldu: `/admin`, `/api/admin`, `/api/logo-source-search` korunuyor; izin yalnız sahibin e-postasına. (§4)
-- [ ] WAF hız sınırı kuralı `atolye-talep-siniri` açıldı (POST `/api/leads`, `/api/analytics`). Security → Events ekranında görünüyor. (§4a)
+- [ ] WAF hız sınırı kuralı `atolye-talep-siniri` açıldı (POST `/api/leads`). Security → Events ekranında görünüyor. (§4a)
 - [ ] GitHub Secrets: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`. (§5)
 - [ ] GitHub Variables: `HL_D1_DATABASE_ID`, `HL_ACCESS_TEAM_DOMAIN`, `HL_ACCESS_AUD`, `HL_ADMIN_USER_IDS` (JSON dizi, küçük harf), `HL_DOMAIN`. (§5)
 - [ ] `production` ortamında "Required reviewers" = site sahibi. (§5)

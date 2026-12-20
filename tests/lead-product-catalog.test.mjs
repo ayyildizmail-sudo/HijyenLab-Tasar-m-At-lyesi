@@ -11,7 +11,7 @@ const require=createRequire(import.meta.url);
 const catalog=require('../frontend/product-catalog.js');
 const moderation={adapter:{async assess({revision,policyVersion}){return {state:'approved',revision,policyVersion};}}};
 const origin='https://example.chatgpt.site',now=1800000000000;
-const env={ADMIN_USER_IDS:JSON.stringify(['fixture-owner']),LEAD_COLLECTION_ENABLED:'true',ANALYTICS_ENABLED:'true',LEAD_RETENTION_DAYS:'30',ANALYTICS_RETENTION_DAYS:'14'};
+const env={ADMIN_USER_IDS:JSON.stringify(['fixture-owner']),LEAD_COLLECTION_ENABLED:'true',LEAD_RETENTION_DAYS:'30'};
 const migrations=readdirSync(new URL('../drizzle/',import.meta.url)).filter(f=>f.endsWith('.sql')).sort();
 function sqlite(files){const sql=new DatabaseSync(':memory:');sql.exec('PRAGMA foreign_keys=ON');for(const f of files)sql.exec(readFileSync(new URL('../drizzle/'+f,import.meta.url),'utf8'));return sql;}
 function d1(sql){return{sql,prepare(query){return{query,args:[],bind(...args){this.args=args;return this;},async all(){return{success:true,results:sql.prepare(query).all(...this.args)};}};},async batch(statements){sql.exec('BEGIN');try{const result=statements.map(s=>{const st=sql.prepare(s.query);if(/^SELECT/.test(s.query))return{success:true,results:st.all(...s.args)};const out=st.run(...s.args);return{success:true,results:[],meta:{changes:Number(out.changes)}};});sql.exec('COMMIT');return result;}catch(e){sql.exec('ROLLBACK');throw e;}}};}

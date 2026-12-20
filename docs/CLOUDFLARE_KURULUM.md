@@ -61,7 +61,7 @@ Cloudflare kuralını açmak için:
 
 1. Cloudflare → hijyenlab.com → Security → WAF → **Rate limiting rules** → Create rule.
 2. Kural adı: `atolye-talep-siniri`.
-3. Eşleşme: **Request Method** equals `POST` **ve** **URI Path** is in `/api/leads`, `/api/analytics`. (Alan adını kısıtlamak için ayrıca Hostname equals `atolye.hijyenlab.com`.)
+3. Eşleşme: **Request Method** equals `POST` **ve** **URI Path** equals `/api/leads`. (Alan adını kısıtlamak için ayrıca Hostname equals `atolye.hijyenlab.com`.)
 4. Sayım: **IP** başına. Ücretsiz planda 10 saniyede 2 istek; ücretli planda 10 dakikada 10 istek önerilir.
 5. Eylem: **Block**; süre: planın izin verdiği en uzun süre.
 6. Kaydedin. Ardından Security → Events ekranında kuralın göründüğünü kontrol edin.
@@ -216,9 +216,6 @@ npx wrangler d1 time-travel info hijyenlab-atolye
 
 ## Saklama süreleri
 
-KVKK metniyle uyumlu varsayılanlar:
+KVKK metniyle uyumlu varsayılan: talep kayıtları 365 gün. Kullanım ölçümü (ziyaret adımı sayımı) uygulamadan kaldırıldı.
 
-- talep kayıtları 365 gün;
-- kullanım ölçümü kapalı (açılırsa 30 gün; en fazla 90).
-
-Değiştirmek için `HL_LEAD_RETENTION_DAYS` ve `HL_ANALYTICS_RETENTION_DAYS` değişkenlerini kullanın. KVKK metnindeki sürelerin üstüne çıkmayın.
+Değiştirmek için `HL_LEAD_RETENTION_DAYS` değişkenini kullanın. KVKK metnindeki sürelerin üstüne çıkmayın.
