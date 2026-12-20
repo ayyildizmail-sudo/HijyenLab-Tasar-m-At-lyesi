@@ -1,4 +1,4 @@
-/* 20.12.2026 müşteri panelleri (yalnız Türkçe ana sayfa): masaüstünde panel panel, telefonda yana kayan ve 3 saniyede bir kendiliğinden geçen tek ekran */
+/* 20.12.2026 müşteri panelleri (11 dil; yabancı dillerde uluslararası markalar): masaüstünde panel panel, telefonda yana kayan ve 3 saniyede bir kendiliğinden geçen tek ekran */
 .mp{--hh:0px;margin:8px 0 28px}
 .mp-panel{position:relative;height:calc(100svh - var(--hh));overflow:hidden;background:var(--g);color:var(--k);font-family:Blinker,Helvetica,Arial,sans-serif}
 .mp-big{position:absolute;left:50%;top:43%;width:max-content;white-space:nowrap;font-weight:700;letter-spacing:-.04em;line-height:.8;color:var(--wc);transform:translate(-50%,-50%);pointer-events:none}
