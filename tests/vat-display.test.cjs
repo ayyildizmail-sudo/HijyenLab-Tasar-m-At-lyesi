@@ -20,7 +20,7 @@ function setup(price,inks='1'){
  check('Bodrum shipping and exclusive subtotal unchanged',()=>{assert.equal(bodrum.shipping,0);assert.equal(bodrum.subtotal,1608000);});
  for(const [name,price]of [['white',white],['colored',colored]]){
   const h=setup(price);await h.context.renderQuote();const texts=h.drawn.map(x=>x.text);
-  check(`${name} JPEG keeps verified legal identity and contact details`,()=>{assert.ok(texts.includes('İKA Kurumsal Tedarik Hizmetleri Ltd. Şti.'));assert.ok(texts.includes('info@hijyenlab.com · www.hijyenlab.com'));});
+  check(`${name} JPEG keeps verified legal identity and contact details`,()=>{assert.ok(texts.includes('İKA Kurumsal Tedarik Hizmetleri Ltd. Şti.'));assert.ok(texts.includes('info@hijyenlab.com · www.hijyenlab.com · +90 542 569 98 69'),'Madde 19a: satıcı telefonu teklif görselinde');});
   check(`${name} actual JPEG renderer shows exclusive subtotal`,()=>{assert.ok(texts.includes(h.context.money(price.subtotal)));assert.ok(!texts.includes(h.context.money(price.total)));});
   check(`${name} actual JPEG renderer includes rule-based carton content`,()=>assert.ok(texts.includes('Koli içi: 400 adet · '+price.boxes+' koli')));
   check(`${name} actual JPEG renderer labels exclusive and exact note`,()=>{assert.ok(texts.includes('Toplam (KDV hariç)'));assert.ok(texts.includes('Fiyatlara %20 KDV dahil değildir.'));assert.ok(!texts.includes('KDV (%20)'));});
