@@ -395,16 +395,16 @@ SEO = {
         'Мокри кърпички с лого за конгреси, изложения, гала вечери и фестивали: къде се раздават, колко са нужни и кога да поръчате? Без печат за малки събития.',
     'Worauf kommt es beim Päckchen für Erfrischungstücher mit Logo an? Logogröße, weißer oder farbiger Grund, Kontrast, Pantone-Farbe und Prüfung vor der Freigabe.':
         'Worauf kommt es beim Päckchen für Erfrischungstücher mit Logo an? Logogröße, weißer oder farbiger Grund, Kontrast, Pantone und Prüfung vor der Freigabe.',
-    'Wie lange sind Feucht- und Erfrischungstücher haltbar, warum trocknen sie aus und wie lagert man sie? Verpackt bleiben sie 2 Jahre feucht. Tipps zur Lagerung.':
-        'Wie lange sind Feucht- und Erfrischungstücher haltbar, warum trocknen sie aus und wie lagert man sie? Verpackt bleiben sie 2 Jahre feucht. Lagertipps.',
+    'Wie lange sind Feucht- und Erfrischungstücher haltbar, warum trocknen sie aus und wie lagert man sie? Verpackt behalten sie 2 Jahre Feuchtigkeit und Duft. Tipps zur Lagerung.':
+        'Wie lange sind Feuchttücher haltbar, warum trocknen sie aus, wie lagert man sie? Verpackt behalten sie 2 Jahre Feuchtigkeit und Duft. Lagertipps.',
     'Ζεστή και κρύα πετσέτα σε αεροπορικές εταιρείες και θαλαμηγούς: πότε σερβίρεται, ποιο προϊόν να επιλέξετε, πώς ζεσταίνεται; Oshibori, πετσέτα ρολό, λογότυπο.':
         'Ζεστή και κρύα πετσέτα σε αεροπλάνα και θαλαμηγούς: πότε σερβίρεται, ποιο προϊόν να επιλέξετε, πώς ζεσταίνεται; Oshibori, πετσέτα ρολό, λογότυπο.',
     'Τι προσέχετε στο σχέδιο πακέτου για υγρά μαντηλάκια και υγρές πετσέτες με λογότυπο; Μέγεθος λογοτύπου, λευκό ή χρωματιστό φόντο, αντίθεση, Pantone, έλεγχος.':
         'Τι προσέχετε στο σχέδιο πακέτου για υγρά μαντηλάκια και πετσέτες με λογότυπο; Μέγεθος λογοτύπου, λευκό ή χρωματιστό φόντο, αντίθεση, Pantone, έλεγχος.',
     'Ποια υγρή πετσέτα, ποια διάσταση και ποιο άρωμα για ψητοπωλεία και ψαροταβέρνες; Ζεστό και κρύο σερβίρισμα, delivery και προτάσεις για παραγγελία με λογότυπο.':
         'Ποια υγρή πετσέτα, διάσταση και άρωμα για ψητοπωλεία και ψαροταβέρνες; Ζεστό και κρύο σερβίρισμα, delivery και προτάσεις για παραγγελία με λογότυπο.',
-    'Πόση είναι η διάρκεια ζωής των υγρών πετσετών και μαντηλιών, γιατί στεγνώνουν, πώς αποθηκεύονται; Μένουν υγρές 2 χρόνια· συμβουλές αποθήκευσης και αποθέματος.':
-        'Πόση είναι η διάρκεια ζωής των υγρών πετσετών και μαντηλιών, γιατί στεγνώνουν, πώς αποθηκεύονται; Μένουν υγρές 2 χρόνια· συμβουλές αποθήκευσης.',
+    'Πόση είναι η διάρκεια ζωής των υγρών πετσετών και μαντηλιών, γιατί στεγνώνουν, πώς αποθηκεύονται; Διατηρούν υγρασία και άρωμα 2 χρόνια· συμβουλές αποθήκευσης και αποθέματος.':
+        'Διάρκεια ζωής υγρών πετσετών και μαντηλιών: γιατί στεγνώνουν, πώς αποθηκεύονται; Διατηρούν υγρασία και άρωμα 2 χρόνια· συμβουλές αποθήκευσης.',
     'Hot and cold towel service on airlines and yachts: when to serve, which product to choose and how to heat it. Oshibori, roll wet towels and custom printing.':
         'Hot and cold towel service on airlines and yachts: when to serve, which product to choose, how to heat it. Oshibori, roll wet towels and custom printing.',
     'What makes a good custom-printed wet wipe or wet towel pack? Logo size, white or coloured background, contrast, Pantone colour and checks before you approve.':
@@ -429,8 +429,8 @@ SEO = {
         'Quelle serviette humide, format et parfum pour un restaurant de kebab, de grillades ou de poisson ? Service chaud et froid, vente à emporter et logo.',
     'Lingettes personnalisées pour congrès, salons, galas et festivals : où les distribuer, quelle quantité prévoir et quand commander ? Commande minimum expliquée.':
         'Lingettes personnalisées pour congrès, salons, galas et festivals : où les distribuer, quelle quantité prévoir et quand commander ? Commande minimum.',
-    'Combien de temps se conservent serviettes et lingettes humides, pourquoi sèchent-elles, comment les stocker ? En sachet, 2 ans d’humidité. Conseils de stockage.':
-        'Combien de temps se conservent serviettes et lingettes humides, pourquoi sèchent-elles, comment les stocker ? En sachet, elles restent humides 2 ans.',
+    'Combien de temps se conservent serviettes et lingettes humides, pourquoi sèchent-elles, comment les stocker ? En sachet, humidité et parfum 2 ans. Conseils de stockage.':
+        'Combien de temps se conservent serviettes et lingettes humides, pourquoi sèchent-elles, comment les stocker ? En sachet, elles gardent humidité et parfum 2 ans.',
     'Come creare una buona confezione di salviettine con logo? Misura del logo, fondo bianco o colorato, contrasto, colore Pantone e controlli prima di approvare.':
         'Come creare una buona confezione di salviettine con logo? Misura del logo, fondo bianco o colorato, contrasto, Pantone e controlli prima di approvare.',
     'Instalarea, utilizarea și curățarea încălzitorului de șervețele umede. BM41: 70–80°C, 60–70 de pachete, 23 de litri. Fără încălzitor: 10 secunde la microunde.':

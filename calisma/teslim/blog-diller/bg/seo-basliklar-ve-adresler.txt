@@ -109,4 +109,4 @@ Nereye: WordPress sayfa adresi (kalıcı bağlantı) + Yoast SEO başlığı ve 
 21  Adres:     /bg/blog/srok-na-godnost-i-sahranenie-na-mokri-karpi/
     Dosya:     21-srok-na-godnost-i-sahranenie-na-mokri-karpi.html
     Başlık:    Колко издържа мократа кърпа? Срок и съхранение | HijyenLab
-    Açıklama:  Какъв е срокът на годност на мокрите кърпи и кърпички, защо изсъхват и как се съхраняват? Остават влажни 2 години; съвети за правилно съхранение и запас.
+    Açıklama:  Срок на годност на мокрите кърпи и кърпички: защо изсъхват и как се съхраняват? Запазват влагата и аромата си 2 години; съвети за съхранение и запас.

@@ -109,4 +109,4 @@ Nereye: WordPress sayfa adresi (kalıcı bağlantı) + Yoast SEO başlığı ve 
 21  Adres:     /el/blog/diarkeia-zois-kai-apothikefsi-ygron-petseton/
     Dosya:     21-diarkeia-zois-kai-apothikefsi-ygron-petseton.html
     Başlık:    Πόσο διατηρείται η υγρή πετσέτα; Αποθήκευση | HijyenLab
-    Açıklama:  Πόση είναι η διάρκεια ζωής των υγρών πετσετών και μαντηλιών, γιατί στεγνώνουν, πώς αποθηκεύονται; Μένουν υγρές 2 χρόνια· συμβουλές αποθήκευσης.
+    Açıklama:  Διάρκεια ζωής υγρών πετσετών και μαντηλιών: γιατί στεγνώνουν, πώς αποθηκεύονται; Διατηρούν υγρασία και άρωμα 2 χρόνια· συμβουλές αποθήκευσης.
