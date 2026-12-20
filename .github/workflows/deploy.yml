@@ -1,5 +1,5 @@
 # Kendi Cloudflare hesabına yayın. YALNIZ elle başlatılır (Actions → "Cloudflare yayını" → Run workflow).
-# Gönderimle (push) asla kendiliğinden çalışmaz.
+# Gönderimle (push) asla kendiliğinden çalışmaz. Yalnız main dalı seçilince çalışır; yayından sonra canlı adres salt okunur kontrol edilir.
 # Gerekenler (Settings → Secrets and variables → Actions):
 #   Secrets: CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID
 #   Variables: HL_D1_DATABASE_ID, HL_ACCESS_TEAM_DOMAIN, HL_ACCESS_AUD, HL_ADMIN_USER_IDS
@@ -27,7 +27,8 @@ concurrency:
 
 jobs:
   deploy:
-    if: ${{ inputs.onay == 'YAYINLA' }}
+    # Yalnız main dalından yayın; başka dal seçilirse iş hiç başlamaz.
+    if: ${{ github.ref == 'refs/heads/main' && inputs.onay == 'YAYINLA' }}
     runs-on: ubuntu-latest
     timeout-minutes: 40
     environment: production
@@ -91,4 +92,12 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: npx wrangler deploy --config dist/server/wrangler.json
+        # pipefail: wrangler hata verirse tee onu gizlemez, yayın adımı kırmızı olur.
+        run: set -o pipefail; npx wrangler deploy --config dist/server/wrangler.json 2>&1 | tee wrangler-deploy.log
+      # Yayından sonra canlı adreste salt okunur kontrol (yalnız GET; anahtar görmez). Biri düşerse iş kırmızı olur.
+      - name: Canlı kontrol
+        run: |
+          url="${HL_DOMAIN:+https://$HL_DOMAIN}"
+          test -n "$url" || url="$(grep -oE 'https://[a-z0-9.-]+\.workers\.dev' wrangler-deploy.log | head -1)"
+          test -n "$url" || { echo "Canlı adres bulunamadı"; exit 1; }
+          node scripts/smoke-live.mjs "$url"

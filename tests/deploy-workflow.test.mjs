@@ -10,7 +10,7 @@ const step = name => steps.find(s => s.startsWith('name: ' + name));
 test('yayın yalnız elle ve YAYINLA onayıyla başlar', () => {
   assert.match(yml, /on:\n  workflow_dispatch:/);
   assert.ok(!/\n  push:/.test(yml));
-  assert.match(yml, /if: \$\{\{ inputs\.onay == 'YAYINLA' \}\}/);
+  assert.match(yml, /if: \$\{\{ github\.ref == 'refs\/heads\/main' && inputs\.onay == 'YAYINLA' \}\}/);
 });
 
 test('testlerden önce Playwright, yazı tipleri ve Python görsel kütüphanesi kurulur', () => {
@@ -47,4 +47,8 @@ test('yerel duman testi ve güvenlik taraması derlemeden sonra, göç ve yayın
   assert.match(step('Yerel duman testi'), /run: node scripts\/smoke-local\.mjs/);
   assert.match(step('Canlı bağımlılık güvenlik taraması'), /run: npm audit --omit=dev --audit-level=high/);
   assert.ok(!step('Yerel duman testi').includes('CLOUDFLARE'), 'duman testi anahtar görmez');
+});
+
+test('yayın adımı hata gizlemez (pipefail)', () => {
+  assert.match(step('Yayın'), /set -o pipefail; npx wrangler deploy/);
 });

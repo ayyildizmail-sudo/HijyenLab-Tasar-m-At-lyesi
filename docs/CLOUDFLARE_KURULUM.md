@@ -180,7 +180,7 @@ Canlıda elle tetikleme gerekmez; doğrulama için yukarıdaki Triggers ve Logs 
 ## 6. Yayın
 
 1. Actions → **Cloudflare yayını** → Run workflow yolunu izleyin.
-2. Dal olarak onaylanmış yayın dalını seçin.
+2. Dal olarak `main` seçin. Onaylanmış yayın adayı (`yayin/hazirlik`) önce `main`'e birleştirilir; başka bir dal seçilirse iş hiç başlamaz.
 3. Onay kutusuna `YAYINLA` yazın.
 
 İş akışı şunları yapar:
@@ -189,6 +189,7 @@ Canlıda elle tetikleme gerekmez; doğrulama için yukarıdaki Triggers ve Logs 
 2. Uygulamayı derler.
 3. Veritabanı göçlerini uygular.
 4. Worker'ı yayına alır.
+5. Canlı adresi salt okunur kontrol eder (`scripts/smoke-live.mjs`: sayfa açılıyor mu, güvenlik başlıkları yerinde mi, talep alma açık mı, panel girişsiz kapalı mı). Yalnız GET isteği atar; talep kaydetmez. Biri düşerse iş kırmızı görünür; yayın geri alınmaz, siteyi elle kontrol edin.
 
 Gönderimle kendiliğinden yayın olmaz.
 

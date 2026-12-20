@@ -1,47 +1,73 @@
 # Tasarım Atölyesi'ni WordPress sitesine gömme
 
-Bu not, siteyi yapan kişiye verilecek.
+Bu not, siteyi yapan kişiye verilir. Site oturumunun site paketindeki kurulumuna göre yazıldı (19.12.2026);
+canlı WordPress'teki kurulum webmaster tarafından ayrıca doğrulanmalıdır.
 
-## 1. Önce: uygulamanın adresi
+## 1. Uygulamanın adresi
 
-- Önerilen adres: `https://atolye.hijyenlab.com`
-- Kurulum (ChatGPT Sites):
-  1. Site ayarları → **Add domain** → `atolye.hijyenlab.com` yazılır.
-  2. Sites'ın verdiği DNS kayıtları (doğrulama TXT kaydı dahil), hijyenlab.com'un DNS'inin yönetildiği yere eklenir.
-  3. Birkaç dakika sonra ayarlardan durum yenilenir.
-- Not: Bazı kullanıcılarda onay 48 saate kadar sürmüş. Bu yüzden bu adım sitenin bitmesini beklemeden yapılmalı.
-- Ana site (hijyenlab.com) WordPress'te kalır; değişmez. Yalnız `atolye` alt adresi eklenir.
+- Atölye Cloudflare'de çalışır (Worker). Hedef adres: `https://atolye.hijyenlab.com`.
+- hijyenlab.com'un DNS'i hostingde (cPanel) duruyor; e-posta kayıtları (MX, SPF, DKIM) orada kalmalı.
+  Atölye adresinin nasıl bağlanacağı (ör. Cloudflare for SaaS ile yalnız CNAME + doğrulama TXT kaydı, ya da geçici
+  `workers.dev` adresi) webmaster ile birlikte kararlaştırılır. DNS'in tamamı Cloudflare'e taşınmaz.
+- Ana site (hijyenlab.com) WordPress'te kalır; değişmez.
 
-## 2. WordPress'e eklenecek kod
+## 2. Adresler (dil başına)
 
-Sayfada atölyenin görüneceği yere **Özel HTML** (Custom HTML) bloğu eklenir ve şu kod yapıştırılır:
+| Sayfa | iframe adresi |
+|---|---|
+| Türkçe ana sayfa `/` | `https://atolye.hijyenlab.com/?lang=tr` |
+| Yabancı dil ana sayfaları `/en/`, `/de/`, `/fr/`, `/es/`, `/ru/`, `/ro/`, `/ar/`, `/el/`, `/bg/`, `/it/` | `https://atolye.hijyenlab.com/yd/?lang=<dil>` |
+
+`/yd/` yurt dışı sürümüdür: TL fiyat göstermez, "teklif iste" akışıyla çalışır. Ayrı bir WordPress sayfası yoktur;
+her dilin kendi ana sayfasındaki atölye bölümüne gömülür.
+
+## 3. WordPress'e eklenen kod (Elementor HTML bileşeni, dil başına tek dosya)
+
+Bölüm her dilde aynı yapıdadır; iframe tıklanınca yüklenir (`data-src`, başta `hidden`):
 
 ```html
-<section id="tasarim-atolyesi" style="max-width:1200px;margin:0 auto;padding:0 12px">
-  <iframe
-    src="https://atolye.hijyenlab.com/"
-    title="HijyenLab Tasarım Atölyesi"
-    style="display:block;width:100%;height:85vh;min-height:640px;border:0;border-radius:12px;background:#f6f8fb"
-    allow="clipboard-write"
-    referrerpolicy="strict-origin-when-cross-origin"
-    loading="lazy"></iframe>
-  <p style="text-align:center;margin:8px 0 0;font-size:14px">
-    <a href="https://atolye.hijyenlab.com/" target="_blank" rel="noopener">Atölyeyi tam ekranda aç</a>
-  </p>
+<section class="hl-at" id="tasarim-atolyesi"><!-- id dile göre değişir, aşağıya bakın -->
+  <div class="hl-uygulama" id="hl-atolye-uygulama">
+    <iframe class="hl-cerceve"
+      data-src="https://atolye.hijyenlab.com/?lang=tr"
+      title="HijyenLab Tasarım Atölyesi"
+      allow="web-share; clipboard-write"
+      referrerpolicy="strict-origin-when-cross-origin"
+      hidden></iframe>
+  </div>
 </section>
 ```
 
-- `id="tasarim-atolyesi"` kalmalı: tam ekrandan "HijyenLab'a dön" bağlantısı bu bölüme geri getirir.
+- `allow="web-share; clipboard-write"`: teklif görselini paylaşma ve bağlantı kopyalama için gerekir.
 - `sandbox` özelliği **eklenmemeli**: dosya yükleme, indirme ve WhatsApp bağlantıları çalışmaz.
-- Menüye "Tasarım Atölyesi" bağlantısı eklenecekse adresi `/#tasarim-atolyesi` olur.
+- Bölüm `id`'si dile göre değişir: tr `tasarim-atolyesi`, en `design-studio`, de `designstudio`, fr/it/ro `atelier-design`,
+  es `taller-diseno`, ru `dizain-studiya`, bg `dizain-studio`, el `ergastirio-schediasmou`, ar `warshat-tasmim`.
+- Menüdeki ve sayfa içindeki "Fiyat alın" bağlantıları her dilde aynı çapaya gider: `/#hl-atolye-uygulama`
+  (yabancı dilde `/<dil>/#hl-atolye-uygulama`). Bu çapa (`hl-atolye-uygulama`) değiştirilmemeli.
 
-## 3. Bilinmesi gerekenler
+## 4. Yükseklik
 
-- Uygulama güvenlik için **yalnız** `https://hijyenlab.com` ve `https://www.hijyenlab.com` içinde açılır.
-  - Site deneme adresinde (ör. `hijyenlab.wpengine.com`, `staging.hijyenlab.com`) kuruluyorsa çerçeve boş görünür. Bu bir hata değildir. O adres bize bildirilirse geçici olarak eklenir.
-- Önbellek / güvenlik eklentileri (WP Rocket, Wordfence vb.) iframe'i engellememeli; "lazy load iframe" ayarı açıksa sorun çıkarmaz.
-- KVKK: Uygulamanın kendi aydınlatma metni var (atölyenin alt kısmında bağlantı). Sitenin genel KVKK/çerez metnine "Tasarım Atölyesi" için bu sayfaya bağlantı eklenebilir: `https://atolye.hijyenlab.com/kvkk.html`
+- CSS ile sabittir: `.hl-at .hl-cerceve{height:100vh;min-height:640px}`; 560 px altı ekranda `height:85vh;min-height:520px`.
+- Atölye kendi içerik yüksekliğini `postMessage` ile bildirir
+  (`{type:'hl_atolye', event:'hl_atolye_yukseklik', params:{yukseklik:N}}`). Site çerçeveyi yalnız **küçültür**
+  (`min(N, CSS yüksekliği)`, en az 320 px); büyütmez. Çerçeveyi içerik boyuna uzatmak önerilmez: atölyenin açılır
+  pencereleri çerçevenin ortasında açılır ve telefonda ekranın dışına düşebilir.
+- Mesajlar yalnız `e.source === iframe.contentWindow` ve `e.origin === 'https://atolye.hijyenlab.com'` ise kabul edilir.
+  Dinlenen olaylar: `hl_atolye_hazir`, `hl_atolye_yukseklik`, `hl_atolye_tasarim`, `hl_atolye_logo`, `hl_atolye_teklif`,
+  `hl_atolye_urun_hazir`, `hl_atolye_urun_alindi`. Analitik (GA4) olayları yalnız atölye siteye gömülüyken gelir;
+  atölye kendisi analitik yüklemez.
 
-## 4. Yayın günü kontrol listesi
+## 5. Bilinmesi gerekenler
+
+- Atölye güvenlik için **yalnız** `https://hijyenlab.com` ve `https://www.hijyenlab.com` içinde açılır.
+  Deneme adresinde (ör. `staging.hijyenlab.com`) çerçeve boş görünür; bu bir hata değildir. O adres bize bildirilirse
+  geçici olarak eklenir.
+- Atölye doğrudan (tam ekran) açılınca üstte "← HijyenLab'a dön" şeridi çıkar; seçili dilin ana sayfasına
+  (`https://www.hijyenlab.com/` veya `/<dil>/`) götürür. Site `?geri=<HijyenLab sayfa adresi>` verirse o sayfaya döner.
+- Önbellek / güvenlik eklentileri (WP Rocket, Wordfence vb.) iframe'i engellememeli.
+- KVKK: atölyenin kendi aydınlatma metni var: `https://atolye.hijyenlab.com/kvkk.html`. Sitenin genel KVKK/çerez
+  metninden bu sayfaya bağlantı verilebilir.
+
+## 6. Yayın günü kontrol listesi
 
 Güncel ve tam liste: `docs/CANLI_KONTROL_LISTESI.md` (web yöneticisi + site sahibi + geri dönüş).
