@@ -235,7 +235,7 @@ Yalnız doğrulamada "doğru" çıkan bulgulardan, öncelik sırasıyla. İlk 10
 11. ~~Isıtıcı sayfasının WhatsApp mesajını 11 dilde ürün adlı yapın.~~ **Kapatıldı (20.12.2026):** 11 dilde mesaj ürün adı ve BM41 (RTD-23A) ile; ad her dilin ısıtıcı sayfası başlığından.
 12. ~~Ürün sayfası numune bağlantılarına data-hl-numune ekleyin ya da "numune=1" içeren adresleri hl_numune sayın.~~ **Kapatıldı (20.12.2026):** ölçüm kodunda adresinde "numune=1" olan bağlantılar hl_numune sayılıyor (319 sayfa ve araclar/uzman_d10_numune.py). Önizlemede TR/EN rulo sayfasında numune → hl_numune, fiyat → hl_atolye doğrulandı.
 13. ~~Bulgarca WhatsApp mesajlarında "с Вашето лого"yu "с лого" yapın.~~ **Kapatıldı (20.12.2026):** BG rulo, katlı ve mendil sayfalarının hazır mesajı "… с лого" (sayfa metnindeki "Вашето лого" bilerek kaldı).
-14. Rusça rulo ürününe tek ad verin (H1, menü ve WhatsApp mesajında aynı).
+14. ~~Rusça rulo ürününe tek ad verin (H1, menü ve WhatsApp mesajında aynı).~~ **Kapatıldı (20.12.2026):** WhatsApp mesajı da "Свёрнутые влажные полотенца" (H1 ve menüyle aynı). Adres ve blogdaki "рулонное" açıklaması bilerek kaldı.
 15. Sıcak/soğuk sayfasındaki "dilediğiniz sürece saklayın" cümlesini bütün dillerde 2 yıllık raf ömrüyle uyumlu yazın.
 16. Telefonda belge rozetlerini 4×2 ızgaraya alın ya da kaydırma ipucu koyun; fr rozet alt yazısının çakışmasını giderin.
 17. Telefonda açılış bölümünde HTML sırasını görsel sırayla aynı yapın (zıplama ve klavye sırası birlikte düzelir).
