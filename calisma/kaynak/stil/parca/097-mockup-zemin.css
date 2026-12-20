@@ -9,6 +9,9 @@
 .hl-blog figure:not(.kapak){background:none!important}
 /* 17.12.2026 ilk ekran paketleri: referanslar bölümündeki görseller (hepsi aynı boy); dört paket sütuna sığar */
 .hl-ac .hl-grup img{width:auto!important;max-width:88%;max-height:calc(25% - 12px);object-fit:contain}
+/* 20.12.2026 ilk ekran paketleri yeniden büyük: kenarı kırpılmış görseller (ilk-ekran-*), dördü çerçeveye sığar */
+html body .hl-ac .hl-grup{gap:6px}
+html body .hl-ac .hl-grup img{width:auto!important;max-width:92%;max-height:calc(25% - 5px)}
 /* 17.12.2026 yılın rengi kartı: 2027 bir kez yazılır, "Yeni" yılın yanında küçük etiket */
 .hl-yr .yr-m b.yr-yil{display:flex;align-items:center;flex-wrap:wrap;gap:4px 6px;color:#0b6d71;font-size:14px;font-weight:800;letter-spacing:0}
 .hl-yr .yr-yeni2{background:#e3f6f6;color:#0b6d71;border-radius:999px;padding:2px 7px;font-size:12px;letter-spacing:0;font-weight:700}
@@ -114,3 +117,5 @@ html body .hl-sss .hl-toptan p{max-width:62ch}
 html body :is(.hl-ac,.hl-urunler,.hl-sr,.hl-sss,.hl-bk,.hl-at,.hl-ref,.hl-ek-u,.hl-ek-b) p,html body :is(.bolum,.bant,.adim,details) p{text-wrap:pretty}
 html body :is(.hl-ac,.hl-urunler,.hl-sr,.hl-sss,.hl-bk,.hl-at,.hl-ref,.hl-ek-u,.hl-ek-b,.bolum,.bant) :is(h2,h3){text-wrap:balance}
 html body .hl-sr .hl-belgeler .hl-muhur:not(.hl-muhur-logo){background:rgba(255,255,255,.06)!important}
+/* 20.12.2026 tablet ilk ekran: fotoğraf çerçevesi biraz uzun, dört paket daha iri (146 → 208 px) */
+@media(min-width:561px) and (max-width:980px){html body .hl-ac .hl-sag{height:460px!important;min-height:460px!important}html body .hl-ac .hl-sag .hl-cerceve{height:100%!important}html body .hl-ac .hl-pk{height:420px!important}}
