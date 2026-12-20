@@ -623,6 +623,16 @@ if(location.hash==='#gizlilik')ac();})();
   // telefonda yana kaydırınca da gelişi oynat
   const nok = document.querySelector('.mp-nok'), dots = nok ? [...nok.children] : [];
   box.addEventListener('scroll', () => { const i = Math.round(box.scrollLeft / box.clientWidth); const k = Math.abs(i); panels[k] && panels[k].classList.add('on'); dots.forEach((d, j) => d.classList.toggle('on', j === k)); }, { passive: true });
+  // telefon: görünürken birkaç saniyede bir sıradaki panele geç; dokununca tamamen durur
+  if (!reduced) {
+    let gor = false, dur = false;
+    const rtl = getComputedStyle(box).direction === 'rtl' ? -1 : 1;
+    if ('IntersectionObserver' in window) new IntersectionObserver(es => { gor = es[0].isIntersecting; }, { threshold: 0.6 }).observe(box);
+    ['pointerdown', 'touchstart', 'wheel', 'keydown'].forEach(t => box.addEventListener(t, () => { dur = true; }, { passive: true }));
+    setInterval(() => { if (dur || !gor || !tel() || document.hidden) return;
+      const w = box.clientWidth, i = Math.round(Math.abs(box.scrollLeft) / w), n = (i + 1) % panels.length;
+      box.scrollTo({ left: rtl * n * w, behavior: 'smooth' }); }, 3000);
+  }
   const fit = () => { setH(); bigs.forEach(el => { const p = el.parentElement; el.style.fontSize = '100px'; const vert = tel(); el.style.transform = vert ? 'translate(-50%,-50%) rotate(-90deg)' : '';
     el.style.fontSize = vert ? `${Math.min(p.clientHeight * .9 / el.scrollWidth * 100, p.clientWidth * 1.1)}px` : `${Math.min(p.clientWidth * .96 / el.scrollWidth * 100, p.clientHeight * .42)}px`; }); };
   addEventListener('resize', fit); document.fonts?.ready.then(fit); fit();
