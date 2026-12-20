@@ -43,9 +43,9 @@ const col = cnv(512, 512, (x, w, h) => {
 });
 const T = (c, srgb) => { const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; if (srgb) t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 16; return t; };
 // sheet: 25×30 folded in half lengthwise → 12.5 × 30, then rolled
-const W = .64, L = 1.53, TH = .0135, RC = .012;
+const W = .64, L = 1.53, TH = .0058, RC = .013;
 const mapC = T(col, true), mapB = T(bump, false);
-const CELL_X = .021, CELL_S = .017; mapC.repeat.set(W / (CELL_X * 512 / CW), L / (CELL_S * 512 / CH)); mapB.repeat.copy(mapC.repeat);
+const CELL_X = .0135, CELL_S = .011; mapC.repeat.set(W / (CELL_X * 512 / CW), L / (CELL_S * 512 / CH)); mapB.repeat.copy(mapC.repeat);
 const damp = cnv(512, 512, (x, w, h) => {
   x.drawImage(col, 0, 0);
   for (let i = 0; i < 40; i++) { const px = rnd() * w, py = rnd() * h, r = 30 + rnd() * 90, g = x.createRadialGradient(px, py, 0, px, py, r);
@@ -63,11 +63,11 @@ function towel(s0 = 0, inset = 0) {
   for (let k = 0; k < p.count; k++) {
     const x = p.getX(k), s = L / 2 - p.getY(k), e = Math.abs(x) / (W / 2);
     // embossed ridges in the silhouette too
-    const rib = .0012 * Math.cos(x / CELL_X * Math.PI * 2);
+    const rib = .00045 * Math.cos(x / CELL_X * Math.PI * 2);
     if (s <= s0) { p.setXYZ(k, x, -R + rib, s0 - s); continue; }
     const d = s - s0, rho0 = Math.sqrt(Math.max(RC * RC, R * R - TH * d / Math.PI)), th = (R - rho0) * 2 * Math.PI / TH;
     const depth = 1 - rho0 / R;
-    const tele = Math.pow(e, 12) * Math.sign(x) * .012 * depth;
+    const tele = Math.pow(e, 12) * Math.sign(x) * .008 * depth;
     const soft = 1 + .018 * Math.sin(x * 7 + 1.3) * Math.sin(th * .5) + .025 * Math.sin(th * 1.7 + d * 9) * depth;
     const rho = (rho0 + rib) * soft * (1 - .05 * Math.pow(e, 10)) - inset;
     const bend = .012 * (1 - (2 * x / W) ** 2);  // slight sag along the length
@@ -78,7 +78,7 @@ function towel(s0 = 0, inset = 0) {
   const m = new THREE.Mesh(geo, mat); m.castShadow = m.receiveShadow = true;
   m.userData.R = R; return m;
 }
-const t1 = towel(), t2 = towel(0, TH * .72);
+const t1 = towel(), t2 = towel(0, TH * .5);
 const g = new THREE.Group(); g.add(t1, t2); scene.add(g);
 // end faces: fill the thickness between the two shells at both ends
 {
@@ -86,11 +86,11 @@ const g = new THREE.Group(); g.add(t1, t2); scene.add(g);
   const verts = [], idx = [];
   for (const col of [0, SX1 - 1]) {
     const base = verts.length / 3;
-    for (let r = 0; r < rows; r++) { const k = r * SX1 + col; verts.push(a1.getX(k), a1.getY(k), a1.getZ(k), a2.getX(k), a2.getY(k), a2.getZ(k)); }
+    for (let r = 0; r < rows; r++) { const k = r * SX1 + col, j = .0009 * Math.sin(r * .37) + .0005 * Math.sin(r * 1.13); verts.push(a1.getX(k) + j, a1.getY(k), a1.getZ(k), a2.getX(k) + j * .6, a2.getY(k), a2.getZ(k)); }
     for (let r = 0; r < rows - 1; r++) { const i = base + r * 2; idx.push(i, i + 1, i + 2, i + 1, i + 3, i + 2); }
   }
   const eg = new THREE.BufferGeometry(); eg.setAttribute('position', new THREE.Float32BufferAttribute(verts, 3)); eg.setIndex(idx); eg.computeVertexNormals();
-  const em = new THREE.Mesh(eg, new THREE.MeshStandardMaterial({ color: 0xeef0f2, roughness: 1, side: THREE.DoubleSide, bumpMap: mapB, bumpScale: 4 }));
+  const em = new THREE.Mesh(eg, new THREE.MeshStandardMaterial({ color: 0xf3f4f5, roughness: 1, side: THREE.DoubleSide, bumpMap: mapB, bumpScale: 1.5 }));
   g.add(em);
 }
 const R = t1.userData.R;
@@ -112,14 +112,14 @@ else { g.position.set(0, R * .93, 0); g.rotation.y = -.62; }
 const floor = new THREE.Mesh(new THREE.PlaneGeometry(10, 10), new THREE.ShadowMaterial({ opacity: .35, color: 0x000522 }));
 floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
 
-if (VIEW === 'yakin') { cam.position.set(.55, .32, .62); cam.lookAt(.06, .07, 0); }
+if (VIEW === 'yakin') { cam.position.set(.5, .27, .6); cam.lookAt(.04, .045, 0); }
 else if (VIEW === 'uc') { g.rotation.y = -1.25; cam.position.set(.42, .2, .28); cam.lookAt(.12, .08, 0); }
-else if (VIEW === 'tabak') { cam.position.set(.75, .62, 1.1); cam.lookAt(-.02, .16, 0); }
+else if (VIEW === 'tabak') { cam.position.set(.6, .52, .88); cam.lookAt(-.02, .15, 0); }
 if (WET) {
   const dm = new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: .05, transmission: 1, thickness: .01, ior: 1.33, clearcoat: 1 });
   for (let i = 0; i < 70; i++) {
     const x = (rnd() - .5) * W * .92, a = -.2 - rnd() * 2.4, r = R * .9;
-    const d = new THREE.Mesh(new THREE.SphereGeometry(.004 + rnd() * .007, 20, 12), dm); d.scale.y = .55;
+    const d = new THREE.Mesh(new THREE.SphereGeometry(.003 + rnd() * .005, 20, 12), dm); d.scale.y = .55;
     d.position.set(x, -r * Math.cos(a) * .86 + .002, -r * Math.sin(a) * 1.05); d.lookAt(d.position.clone().multiplyScalar(3)); t1.add(d);
   }
   if (VIEW === 'tabak') {
@@ -130,7 +130,7 @@ if (WET) {
 }
 renderer.render(scene, cam);
 // slow orbit for video capture: u in 0..1
-const TGT = VIEW === 'tabak' ? new THREE.Vector3(-.02, .16, 0) : VIEW === 'uc' ? new THREE.Vector3(.12, .08, 0) : new THREE.Vector3(.06, .07, 0);
+const TGT = VIEW === 'tabak' ? new THREE.Vector3(-.02, .15, 0) : VIEW === 'uc' ? new THREE.Vector3(.12, .08, 0) : new THREE.Vector3(.04, .045, 0);
 const off0 = cam.position.clone().sub(TGT);
 window.__orbit = (u) => {
   const a = (u - .5) * 1.1, o = off0.clone().applyAxisAngle(new THREE.Vector3(0, 1, 0), a).multiplyScalar(1 - .08 * u);
