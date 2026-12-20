@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="tr"><head><meta charset="utf-8"><title>Havlu modeli</title>
-<style>html,body{margin:0;height:100%;background:transparent}canvas{display:block;width:100%;height:100%}</style></head>
+<style>@font-face{font-family:Blinker;src:url(fonts/Blinker-Bold.ttf);font-weight:700}html,body{margin:0;height:100%;background:transparent}canvas{display:block;width:100%;height:100%}</style></head>
 <body><canvas id="c"></canvas>
 <script type="module">
 import * as THREE from './js/three.module.min.js';
@@ -129,5 +129,15 @@ if (WET) {
   }
 }
 renderer.render(scene, cam);
+// slow orbit for video capture: u in 0..1
+const TGT = VIEW === 'tabak' ? new THREE.Vector3(-.02, .16, 0) : VIEW === 'uc' ? new THREE.Vector3(.12, .08, 0) : new THREE.Vector3(.06, .07, 0);
+const off0 = cam.position.clone().sub(TGT);
+window.__orbit = (u) => {
+  const a = (u - .5) * 1.1, o = off0.clone().applyAxisAngle(new THREE.Vector3(0, 1, 0), a).multiplyScalar(1 - .08 * u);
+  cam.position.copy(TGT).add(o); cam.lookAt(TGT); renderer.render(scene, cam);
+};
+window.__orbit(0);
+const lab = Q.get('lab');
+if (lab) { const d = document.createElement('div'); d.textContent = lab; d.style.cssText = 'position:fixed;left:40px;top:32px;font:700 42px Blinker,sans-serif;color:#fff;letter-spacing:.01em'; document.body.append(d); }
 document.title = 'ok';
 </script></body></html>
