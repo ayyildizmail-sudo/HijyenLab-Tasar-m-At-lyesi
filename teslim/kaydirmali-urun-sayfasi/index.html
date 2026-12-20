@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paketten masaya</title>
+<meta name="claude:search" content="Kaydırdıkça oynayan bir ürün hikâyesi sayfası: tek tek paketli rulo ıslak havlunun paketi açılır, rulo çıkar, kumaş açılır ve kullanılır. Koyu lacivert zemin, beyaz başlıklar, buz mavisi vurgular; Apple ürün sayfaları gibi kaydırmaya bağlı görüntü dizisi. Ambalaj, koku, ölçü, doku ve servis bilgileri sırayla belirir, sonda iletişim bölümü vardır.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Blinker:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--navy:#0b163c;--deep:#070e26;--cob:#1638c4;--ice:#9fe2ff;--soft:#d6e2ff;--pink:#ffc6e2}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--deep);color:#fff;font:17px/1.5 Blinker,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+header{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:16px clamp(16px,4vw,40px);background:linear-gradient(var(--deep),transparent)}
+header img{height:34px;filter:brightness(0) invert(1)}
+.wa{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:99px;background:#fff;color:var(--cob);font-weight:700;text-decoration:none}
+.wa::before{content:"";width:10px;height:10px;border-radius:50%;background:#25d366}
+#story{position:relative;height:760vh}
+.stage{position:sticky;top:0;height:100vh;height:100svh;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:clamp(24px,5vw,80px);padding:80px clamp(16px,6vw,96px) 40px;background:radial-gradient(120% 90% at 70% 40%,#13245e 0%,var(--navy) 45%,var(--deep) 100%)}
+.frame{position:relative;height:min(82vh,82svh);aspect-ratio:9/16;border-radius:28px;overflow:hidden;box-shadow:0 40px 90px #0009,0 0 0 1px #ffffff14}
+canvas{display:block;width:100%;height:100%}
+.copy{position:relative;height:60vh}
+.step{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;opacity:0;transform:translateY(30px);transition:opacity .5s cubic-bezier(.23,1,.32,1),transform .6s cubic-bezier(.23,1,.32,1);pointer-events:none}
+.step.on{opacity:1;transform:none}
+.lab{color:var(--ice);font-weight:600;font-size:17px;display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.lab::before{content:"";width:40px;height:3px;background:var(--ice);border-radius:2px}
+h1,h2{font-weight:800;line-height:1.02;margin:0;letter-spacing:-.01em}
+h1{font-size:clamp(44px,7vw,96px)}
+h2{font-size:clamp(40px,5.6vw,80px)}
+.step p{color:var(--soft);font-size:clamp(17px,1.6vw,21px);max-width:30ch;margin:16px 0 0}
+.card{position:absolute;right:16px;top:16px;width:min(300px,80%);padding:16px 18px;border-radius:20px;background:#0b163c99;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid #ffffff30;opacity:0;transform:translateY(16px) scale(.97);transition:opacity .5s cubic-bezier(.23,1,.32,1),transform .6s cubic-bezier(.23,1,.32,1)}
+.card.on{opacity:1;transform:none}
+.card small{display:block;color:var(--ice);font-weight:600;font-size:14px}
+.card b{display:block;font-size:30px;line-height:1.1;font-weight:800}
+.card span{color:var(--soft);font-size:15px}
+.film{position:absolute;right:18px;top:20px;width:52px;height:34px}
+.film i{position:absolute;left:0;right:0;height:3px;background:var(--ice);border-radius:2px}
+.film i:first-child{top:9px}.film i:last-child{top:22px}
+.flower{position:absolute;right:18px;top:16px;width:40px;height:40px}
+.size{position:absolute;right:18px;top:18px;text-align:right;opacity:0;transform:translateY(16px);transition:.6s cubic-bezier(.23,1,.32,1)}
+.size.on{opacity:1;transform:none}
+.size .rule{height:3px;background:var(--ice);margin-bottom:8px;position:relative;transform-origin:left;transform:scaleX(0);transition:transform .9s cubic-bezier(.23,1,.32,1) .15s}
+.size.on .rule{transform:scaleX(1)}
+.size .rule::before,.size .rule::after{content:"";position:absolute;top:-8px;width:3px;height:19px;background:var(--ice)}
+.size .rule::after{right:0}
+.size b{font-size:clamp(40px,4vw,58px);font-weight:800;line-height:1;text-shadow:0 4px 20px #0008}
+.size em{font-style:normal;color:var(--ice);font-weight:600;font-size:20px;margin-left:6px}
+.mag{position:absolute;right:16px;top:70px;width:46%;aspect-ratio:1;border-radius:50%;border:4px solid #fff;background:url(doku.jpg) center/cover;box-shadow:0 18px 40px #000a;opacity:0;transform:scale(.6);transition:.7s cubic-bezier(.23,1,.32,1)}
+.mag.on{opacity:1;transform:none}
+.mag span{position:absolute;left:50%;bottom:-38px;transform:translateX(-50%);white-space:nowrap;font-weight:600;font-size:15px;text-shadow:0 2px 8px #000}
+.temps{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+.temps span{padding:10px 18px;border-radius:99px;font-weight:700;font-size:17px}
+.hot{background:linear-gradient(90deg,#ff7a45,#ffb347);color:#3a1300}
+.cold{background:linear-gradient(90deg,#9fe2ff,#d6f4ff);color:#08214f}
+#scent{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity .6s}
+#scent.on{opacity:1}
+.dots{position:absolute;left:clamp(16px,6vw,96px);bottom:40px;display:flex;gap:8px}
+.dots i{width:40px;height:4px;border-radius:2px;background:#ffffff40;overflow:hidden}
+.dots i b{display:block;height:100%;width:0;background:var(--ice)}
+#load{position:fixed;inset:0;z-index:30;display:grid;place-items:center;background:var(--deep);transition:opacity .5s}
+#load div{width:min(240px,60vw);height:4px;background:#ffffff20;border-radius:2px;overflow:hidden}
+#load b{display:block;height:100%;width:0;background:var(--ice);transition:width .2s}
+#load p{margin:14px 0 0;color:var(--soft);text-align:center}
+.hint{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);color:var(--soft);font-size:15px;transition:opacity .4s}
+footer{min-height:100vh;display:grid;place-items:center;text-align:center;padding:80px 20px;background:radial-gradient(90% 70% at 50% 40%,var(--cob),#0c1d6e 70%,var(--deep))}
+footer img{width:min(420px,70vw);filter:brightness(0) invert(1)}
+footer h2{margin:36px 0 10px}
+footer p{color:var(--ice);font-weight:600;margin:0 0 30px}
+footer .wa{font-size:20px;padding:0 28px;min-height:56px}
+footer small{display:block;margin-top:14px;color:var(--soft)}
+@media(max-width:820px){
+ .stage{grid-template-columns:1fr;padding:0}
+ .frame{position:absolute;inset:0;height:100%;width:100%;aspect-ratio:auto;border-radius:0;box-shadow:none}
+ canvas{object-fit:cover}
+ .frame::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,#070e26e6 82%)}
+ .copy{position:absolute;left:20px;right:20px;bottom:60px;height:46vh;z-index:2}
+ .step{justify-content:flex-end}
+ .card,.size{top:72px}.mag{top:120px;width:52%}
+ .dots{left:20px;bottom:28px;z-index:3}
+ .hint{display:none}
+}
+@media(prefers-reduced-motion:reduce){.step,.card,.size,.mag,.size .rule{transition:none}}
+</style>
+</head>
+<body>
+<div id="load"><div><div><b id="bar"></b></div><p id="pct">Yükleniyor</p></div></div>
+<header><img src="logo.svg" alt="HijyenLab"><a class="wa" href="https://wa.me/905425699869">WhatsApp</a></header>
+
+<section id="story">
+ <div class="stage">
+  <div class="copy">
+   <div class="step on" data-s="0"><div class="lab">HijyenLab ıslak havlu</div><h1>Hijyen,<br>ambalajında<br>başlar.</h1><p>Aşağı kaydırın; paketi birlikte açalım.</p></div>
+   <div class="step" data-s="1"><div class="lab">Ambalaj</div><h2>Tek tek<br>paketli.</h2><p>Her misafire kendi kapalı paketi.</p></div>
+   <div class="step" data-s="2"><div class="lab">Açılış</div><h2>İlk dokunuş<br>misafirin.</h2><p>Paketi masada kendisi açar.</p></div>
+   <div class="step" data-s="3"><div class="lab">Rulo</div><h2>İnce rulo,<br>geniş havlu.</h2><p>Açılınca 25 × 30 cm.</p></div>
+   <div class="step" data-s="4"><div class="lab">Doku</div><h2>Yumuşak,<br>ince, hafif.</h2><p>Nonwoven kumaş, çapraz dokulu yüzey.</p></div>
+   <div class="step" data-s="5"><div class="lab">Servis</div><h2>Sıcak ya da<br>soğuk servis.</h2><p>Isıtıcıda ısıtılır, dolapta soğutulur.</p><div class="temps"><span class="hot">Sıcak</span><span class="cold">Soğuk</span></div></div>
+  </div>
+  <div class="frame">
+   <canvas id="cv" width="540" height="960"></canvas>
+   <canvas id="scent" width="540" height="960"></canvas>
+   <div class="card" data-c="1"><small>Ambalaj</small><b>50 mikron OPP</b><span>Tekli, kapalı, hijyenik.</span><div class="film"><i></i><i></i></div></div>
+   <div class="card" data-c="2"><small>Koku</small><b>Flambau çiçeği</b><span>En çok tercih edilen koku.</span>
+    <svg class="flower" viewBox="0 0 40 40"><g fill="#ffc6e2"><ellipse cx="20" cy="9" rx="6" ry="8"/><ellipse cx="30.5" cy="16.6" rx="6" ry="8" transform="rotate(72 30.5 16.6)"/><ellipse cx="26.5" cy="29" rx="6" ry="8" transform="rotate(144 26.5 29)"/><ellipse cx="13.5" cy="29" rx="6" ry="8" transform="rotate(216 13.5 29)"/><ellipse cx="9.5" cy="16.6" rx="6" ry="8" transform="rotate(288 9.5 16.6)"/></g><circle cx="20" cy="20" r="5" fill="#9fe2ff"/></svg></div>
+   <div class="size" data-c="3"><div class="rule"></div><b>25 × 30</b><em>cm</em></div>
+   <div class="mag" data-c="4"><span>Çapraz doku</span></div>
+  </div>
+  <div class="dots"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
+  <div class="hint" id="hint">↓ Kaydırın</div>
+ </div>
+</section>
+
+<footer>
+ <div>
+  <img src="logo.svg" alt="HijyenLab">
+  <h2>Logonuzla basılı<br>ıslak havlu.</h2>
+  <p>Restoran · Kafe · Otel · Kurumsal</p>
+  <a class="wa" href="https://wa.me/905425699869">WhatsApp ile yazın</a>
+  <small>0542 569 98 69</small>
+ </div>
+</footer>
+
+<script>
+{
+const N=160, imgs=new Array(N);
+// chapter boundaries as fraction of the film (from the edit timeline)
+const CH=[0,.093,.236,.424,.636,.832,1];
+const cv=document.getElementById('cv'), cx=cv.getContext('2d');
+const sc=document.getElementById('scent'), sx=sc.getContext('2d');
+const steps=[...document.querySelectorAll('.step')], cards=[...document.querySelectorAll('[data-c]')];
+const dots=[...document.querySelectorAll('.dots b')], story=document.getElementById('story'), hint=document.getElementById('hint');
+let loaded=0, cur=0, target=0, chap=-1;
+
+function draw(f){
+  const i=Math.floor(f), a=f-i, A=imgs[i], B=imgs[Math.min(i+1,N-1)];
+  if(!A||!A.complete) return;
+  cx.globalAlpha=1; cx.drawImage(A,0,0,540,960);
+  if(a>0.02&&B&&B.complete){cx.globalAlpha=a; cx.drawImage(B,0,0,540,960); cx.globalAlpha=1;}
+}
+function progress(){
+  const r=story.getBoundingClientRect(), span=story.offsetHeight-innerHeight;
+  return Math.min(1,Math.max(0,-r.top/span));
+}
+function setChapter(p){
+  let k=0; while(k<CH.length-2&&p>=CH[k+1]) k++;
+  if(k!==chap){
+    chap=k;
+    steps.forEach(s=>s.classList.toggle('on',+s.dataset.s===k));
+    cards.forEach(c=>c.classList.toggle('on',+c.dataset.c===k));
+    sc.classList.toggle('on',k===2);
+  }
+  dots.forEach((d,i)=>{const a=CH[i+1],b=CH[i+2];d.style.width=(p<=a?0:p>=b?100:(p-a)/(b-a)*100)+'%'});
+  hint.style.opacity=p>0.02?0:1;
+}
+// scent ribbons + petals (drawn over the film while the pack opens)
+const petals=Array.from({length:18},(_,i)=>({o:Math.random(),s:.6+Math.random()*.7,ph:Math.random()*6.3,y:Math.random()*2-1,r:5+Math.random()*6}));
+function scent(t){
+  sx.clearRect(0,0,540,960);
+  if(chap!==2) return;
+  const ox=200, oy=430;
+  sx.lineCap='round';
+  for(let r=0;r<3;r++){
+    sx.beginPath();
+    for(let j=0;j<=60;j++){
+      const s=j/60, x=ox+190*s+28*Math.sin(s*7+t*1.6+r*2.1)*(1-s*.5), y=oy-260*s+10*r;
+      j?sx.lineTo(x,y):sx.moveTo(x,y);
+    }
+    sx.strokeStyle='rgba(255,198,226,.55)'; sx.lineWidth=3; sx.shadowColor='#ffc6e2'; sx.shadowBlur=12; sx.stroke();
+  }
+  for(const p of petals){
+    const u=(t*.18*p.s+p.o)%1, x=ox+190*u+22*Math.sin(u*9+p.ph), y=oy-260*u+16*p.y;
+    sx.globalAlpha=Math.sin(Math.PI*u)*.9; sx.fillStyle='#ffd9ec';
+    sx.beginPath(); sx.ellipse(x,y,p.r,p.r*.55,p.ph+t,0,6.3); sx.fill();
+  }
+  sx.globalAlpha=1; sx.shadowBlur=0;
+}
+function tick(ts){
+  const p=progress(); target=p*(N-1);
+  cur+=(target-cur)*0.2; if(Math.abs(target-cur)<0.01) cur=target;
+  draw(cur); setChapter(p); scent(ts/1000);
+  requestAnimationFrame(tick);
+}
+const bar=document.getElementById('bar'), pct=document.getElementById('pct');
+for(let i=0;i<N;i++){
+  const im=new Image(); im.decoding='async';
+  im.onload=im.onerror=()=>{loaded++; bar.style.width=(loaded/N*100)+'%'; pct.textContent='Yükleniyor %'+Math.round(loaded/N*100);
+    if(i===0) draw(0);
+    if(loaded===N){const l=document.getElementById('load'); l.style.opacity=0; setTimeout(()=>l.remove(),500);}};
+  im.src='frames/f'+String(i).padStart(3,'0')+'.webp'; imgs[i]=im;
+}
+requestAnimationFrame(tick);
+}
+</script>
+</body>
+</html>
