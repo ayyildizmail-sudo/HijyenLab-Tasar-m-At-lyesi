@@ -33,7 +33,7 @@ TIK_V1 = ("document.addEventListener('click',function(e){var a=e.target.closest&
           "ac(a.getAttribute('data-urun'));});")
 # GA: numune düğmesi ve e-posta bağlantısı hl_numune (atölye açılışı olarak sayılmasın)
 GA_ESKI = "if(a.closest('.hl-dil')){gonder('hl_dil_secimi',a);return;}"
-GA_YENI = GA_ESKI + "\nif(a.hasAttribute('data-hl-numune')||a.hasAttribute('data-numune')){gonder('hl_numune',a);return;}"
+GA_YENI = GA_ESKI + "\nif(a.hasAttribute('data-hl-numune')||a.hasAttribute('data-numune')||h.indexOf('numune=1')>-1){gonder('hl_numune',a);return;}"
 
 
 def dil(t):
