@@ -347,9 +347,6 @@
  "Ana marka ve işletme bilgileri ürün üzerinde fikir vermek için uyarlandı. Çerçeve dışındaki küçük öğeler yoruma alınmadı; bunlar markanıza ait de olabilir. Turuncu alanların ayrımı belirsizdir. Özgün fotoğrafla karşılaştırın. Görünüm uygun mu? Bu bir baskı hazırlığı değildir.": [
   "flexo-design-ui.js"
  ],
- "Anonim tercih kimliği bu tarayıcıda saklanamıyor.": [
-  "fragrance-ui.js"
- ],
  "Ara toplam (KDV ve klişe hariç)": [
   "app.js"
  ],
@@ -1034,9 +1031,6 @@
  "Bu ürünün tasarım seçeneği hazırlanıyor. Henüz bu ekranda tasarlanamaz veya fiyatlandırılamaz.": [
   "product-advisor.js"
  ],
- "Bu ürünün tercihi havlu istatistiğine gönderilmez.": [
-  "fragrance-ui.js"
- ],
  "Bugün onaylarsanız tahmini teslim:": [
   "welcome-layout.js"
  ],
@@ -1714,9 +1708,6 @@
  "Güncel tasarımı kontrol edip yeniden deneyin": [
   "visitor-requests.js"
  ],
- "Güncel tercih istatistiği doğrulanamadı.": [
-  "fragrance.js"
- ],
  "Güçlü": [
   "text-design.js",
   "visitor-requests.js"
@@ -2018,9 +2009,6 @@
  ],
  "Koku tercihiniz (isteğe bağlı)": [
   "sample-request.js"
- ],
- "Koku tercihiniz anonim olarak kaydedildi.": [
-  "fragrance-ui.js"
  ],
  "Koku tercihiniz korundu.": [
   "product-ui.js"
@@ -2471,9 +2459,6 @@
  "Onaylanan düz renkli tasarım önerisi · Özgün görselin baskı ayrımı değildir.": [
   "app.js"
  ],
- "Onaylanan koku tercihi anonim tarayıcı kimliğiyle kaydedilir. İsim, telefon ve görsel gönderilmez.": [
-  "fragrance-ui.js"
- ],
  "Onaylanan renk önerisine dön": [
   "rear-preview.js"
  ],
@@ -2756,9 +2741,6 @@
  ],
  "SVG, mevcut düz renkli piksellerin sınırlarını korur. Yeni ayrıntı üretmez; baskı onayı değildir.": [
   "processing-lifecycle.js"
- ],
- "Sabit ürün kokusu tercih istatistiğine kaydedilmez.": [
-  "fragrance-ui.js"
  ],
  "Sade": [
   "index.html",
@@ -3397,18 +3379,6 @@
  ],
  "Telefonun ekran kontrolleri ayrıldı. Logo, çerçeve ve tüm marka yazılarının kaldığını kontrol edip onaylayın.": [
   "app.js"
- ],
- "Tercih güncel kayıt olarak onaylanmadı.": [
-  "fragrance-ui.js"
- ],
- "Tercih kayıt sürümü oluşturulamadı.": [
-  "fragrance-ui.js"
- ],
- "Tercih servisine ulaşılamadı.": [
-  "fragrance-ui.js"
- ],
- "Tercih yüzdeleri tutarlı değil.": [
-  "fragrance.js"
  ],
  "Tercihimi onayla ve fiyatı gör": [
   "fragrance-ui.js"
@@ -4242,9 +4212,6 @@
  "Örneğin: farklı ölçü veya ambalaj biçimi": [
   "product-advisor.js"
  ],
- "Özel koku anonim tercih istatistiğine gönderilmez.": [
-  "fragrance-ui.js"
- ],
  "Özel koku için en az 2 palet (72 koli) gerekir.": [
   "foreign-market.js"
  ],
@@ -4664,7 +4631,6 @@
  "Dik": [],
  "Denge": [],
  "Taslak bu cihazda kaydediliyor…": [],
- "Tercihiniz kaydediliyor…": [],
  "Talebiniz iletiliyor…": [],
  "Logom yok": [
     "no-logo-menu.js"

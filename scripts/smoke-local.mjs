@@ -59,7 +59,6 @@ try {
     check('owner sees the lead with heater quantity', Array.isArray(rows) && rows.some(r => r.id === lead.requestId && r.heaterQuantity === 1));
     const abuse = await fetch(origin + '/api/leads', { method: 'POST', headers: { origin, 'content-type': 'application/json' }, body: JSON.stringify({ ...lead, requestId: crypto.randomUUID(), contact: { ...lead.contact, contactName: 'fuck you', phone: '0555 000 00 01' } }) });
     check('abusive lead is blocked', abuse.status === 422, 'status ' + abuse.status);
-    const frag = await fetch(origin + '/api/fragrance-preferences'); check('fragrance preferences route answers', frag.status < 500, 'status ' + frag.status);
   }
 } finally { stop(); }
 console.log(failures.length ? '\nSMOKE FAIL: ' + failures.join(', ') : '\nSMOKE PASS');

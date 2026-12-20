@@ -27,7 +27,7 @@ const Fragrance = require('../frontend/fragrance.js');
  assert.equal(order(),'green_tea,flambau,bodrum_mandarin,lemon,other');
  assert.equal(recommended(),'green_tea');
  assert.equal($('changeFragrance').hidden,false);
- c.showFragrance();assert.equal($('fragrancePrivacyNote').hidden,true);
+ c.showFragrance();
  await $('fragranceContinue').onclick();assert.equal(c.fragranceReady(),true);assert.equal(c.lastGo,2);
  for(const mode of ['printed','unprinted']){
   c.selectedPrintMode=mode;c.resetFragrance();
@@ -45,8 +45,6 @@ const Fragrance = require('../frontend/fragrance.js');
   if(mode==='unprinted'){c.showFragrance();$('fragranceBack').onclick();assert.equal(c.lastGo,1);}
  }
  assert.equal(calls.length,0,'No Oshibori GET/POST preference service calls');
- assert.throws(()=>c.fragranceSubmission('green_tea'),/havlu istatistiğine/);
- await assert.rejects(()=>c.fragranceFetch({method:'GET'}),/havlu istatistiğine/);
  c.selectedProductId='BM12';c.resetFragrance();assert.equal(c.fragranceSnapshot().id,'flambau');assert.equal(c.fragranceSnapshot().fixed,true);
  assert.equal(recommended(),'flambau');assert.equal(order(),'flambau,green_tea,bodrum_mandarin,lemon,other');assert.equal($('changeFragrance').hidden,true);
  c.selectedProductId='BM21';c.resetFragrance();assert.equal(c.fragranceSnapshot().id,'green_tea');assert.equal(c.fragranceSnapshot().fixed,true);

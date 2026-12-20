@@ -9,6 +9,5 @@ declare namespace Cloudflare {
     BUCKET?: R2Bucket;
     // Workers Rate Limiting bağlamaları (vite.config.ts → ratelimits).
     LEADS_RL?: { limit(options: { key: string }): Promise<{ success: boolean }> };
-    FRAGRANCE_RL?: { limit(options: { key: string }): Promise<{ success: boolean }> };
   }
 }

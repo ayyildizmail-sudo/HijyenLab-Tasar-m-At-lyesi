@@ -95,7 +95,6 @@ for (const [id, , expected, label] of clarified) {
     c.showFragrance();
     assert.equal(c.lastGo, 2);
     assert.equal(vm.runInContext('fragrancePanel.hidden', c), true);
-    await c.refreshFragranceStats();
     await $('fragranceContinue').onclick();
     assert.equal(calls.length, 0, 'fixed scent never sends preference statistics');
     for (const field of ['unprintedInfo', 'previewCaption', 'minimumNote', 'fragrancePriceValue']) assert.ok($(field).textContent.includes(label), field);

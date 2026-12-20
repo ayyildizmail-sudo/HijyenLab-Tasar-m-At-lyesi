@@ -89,7 +89,7 @@ export const IP_WINDOW_MS=10*60*1000,IP_MAX=5;
 // "tekrar/şüpheli" (is_repeat=1) olarak kaydedilir; panelde rozetle görünür, bildirim e-postası gitmez.
 // Yalnız dakikada 200'ü aşan aşırı selde 429 (veritabanı kotasını korur). Aynı telefon/e-posta 24 saatte 3'ten fazla gelirse de is_repeat=1.
 export const GLOBAL_PER_MINUTE=20,GLOBAL_HARD_PER_MINUTE=200,PHONE_REPEAT_AFTER=3;
-// Kalıcı, adres başına sınır: Cloudflare Workers Rate Limiting bağlaması (env.LEADS_RL / env.FRAGRANCE_RL).
+// Kalıcı, adres başına sınır: Cloudflare Workers Rate Limiting bağlaması (env.LEADS_RL).
 // Bağlama yoksa (yerel geliştirme) ya da hata verirse yalnız bellek içi fren kalır; müşteri hiçbir zaman bu yüzden engellenmez.
 export async function durableAllowed(limiter,key){if(!limiter||typeof limiter.limit!=='function'||!key)return true;try{const r=await limiter.limit({key:String(key)});return !r||r.success!==false;}catch{return true;}}
 const ipHits=new Map();

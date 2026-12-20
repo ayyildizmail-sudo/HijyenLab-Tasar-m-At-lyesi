@@ -61,7 +61,7 @@ Cloudflare kuralını açmak için:
 
 1. Cloudflare → hijyenlab.com → Security → WAF → **Rate limiting rules** → Create rule.
 2. Kural adı: `atolye-talep-siniri`.
-3. Eşleşme: **Request Method** equals `POST` **ve** **URI Path** is in `/api/leads`, `/api/fragrance-preferences`, `/api/analytics`. (Alan adını kısıtlamak için ayrıca Hostname equals `atolye.hijyenlab.com`.)
+3. Eşleşme: **Request Method** equals `POST` **ve** **URI Path** is in `/api/leads`, `/api/analytics`. (Alan adını kısıtlamak için ayrıca Hostname equals `atolye.hijyenlab.com`.)
 4. Sayım: **IP** başına. Ücretsiz planda 10 saniyede 2 istek; ücretli planda 10 dakikada 10 istek önerilir.
 5. Eylem: **Block**; süre: planın izin verdiği en uzun süre.
 6. Kaydedin. Ardından Security → Events ekranında kuralın göründüğünü kontrol edin.

@@ -18,8 +18,8 @@ name('   ');assert.equal(c.fragranceSnapshot(),null);assert.equal($('fragranceCo
 name('  Lavanta  çiçeği  ');assert.equal(c.fragranceSnapshot().customName,'Lavanta çiçeği');assert.equal(c.fragranceSnapshot().label,'Diğer: Lavanta çiçeği');assert.equal($('customFragranceName').value,'  Lavanta  çiçeği  ','no per-keystroke trim/writeback');assert.equal($('fragranceContinue').disabled,true);
 await $('fragranceContinue').onclick();assert.equal(c.lastGo,undefined);assert.equal($('qty').value,'10000','never silently increases quantity');
 $('customFragranceQuantity').onclick();assert.equal($('qty').value,'20000');assert.deepEqual(events,['input','change']);assert.equal($('fragranceContinue').disabled,false);
-await $('fragranceContinue').onclick();assert.equal(c.lastGo,2);assert.equal(c.fragranceReady(),true);assert.equal(calls.length,0);assert.equal($('fragrancePrivacyNote').hidden,true);
-assert.throws(()=>c.fragranceSubmission('other'),/Özel koku/);await assert.rejects(()=>c.fragranceFetch({method:'POST',body:JSON.stringify({fragrance:'other',customName:'Lavanta'})}),/Özel koku/);assert.equal(calls.length,0);
+await $('fragranceContinue').onclick();assert.equal(c.lastGo,2);assert.equal(c.fragranceReady(),true);assert.equal(calls.length,0);
+assert.equal(calls.length,0);
 $('qty').value='19999';$('qty').dispatchEvent(new Event('change'));assert.equal(c.fragranceReady(),false);assert.equal($('fragranceContinue').disabled,true);
 $('qty').value='20000';$('qty').dispatchEvent(new Event('change'));assert.equal(c.fragranceReady(),false,'lowering quantity revokes confirmation');await $('fragranceContinue').onclick();assert(c.fragranceReady());
 name('<img src=x onerror=alert(1)>');assert.equal(c.fragranceReady(),false);assert.equal($('fragrancePriceValue').textContent,'Koku: Diğer: <img src=x onerror=alert(1)>','untrusted name is text, not HTML');
