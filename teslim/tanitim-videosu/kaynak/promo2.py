@@ -32,10 +32,10 @@ def src_at(t):
 
 # chapters: list of (pieces[(s,e,speed)], label, head, sub, fx)
 CH=[([(0.3,3.8,1.4)],None,None,None,'hook'),
-    ([(3.8,8.8,1.25)],'01 — AMBALAJ','Tek tek\npaketli.','Her misafire kendi kapalı paketi.',None),
-    ([(9.6,15.6,1.15)],'02 — AÇILIŞ','İlk dokunuş\nmisafirin.','Paketi masada kendisi açar.',None),
+    ([(3.8,8.8,1.25)],'01 — AMBALAJ','Tek tek\npaketli.','Her misafire kendi kapalı paketi.','opp'),
+    ([(9.6,15.6,1.15)],'02 — AÇILIŞ','İlk dokunuş\nmisafirin.','Paketi masada kendisi açar.','scent'),
     ([(15.6,17.5,1.0),(17.5,19.5,0.7),(19.5,20.6,1.0)],'03 — RULO','İnce rulo,\ngeniş havlu.','Açılınca 25 × 30 cm.','size'),
-    ([(22.4,26.6,0.75)],'04 — DOKU','Yumuşak,\nince, hafif.','Dokunmamış kumaş, mikro kabartmalı yüzey.','mag'),
+    ([(22.4,26.6,0.75)],'04 — DOKU','Yumuşak,\nince, hafif.','Nonwoven kumaş, çapraz dokulu yüzey.','mag'),
     ([(28.5,34.6,1.3)],'05 — SERVİS','Sıcak ya da\nsoğuk servis.','Isıtıcıda ısıtılır, dolapta soğutulur.',None)]
 XF=0.35
 chap=[]; t=0
@@ -150,7 +150,7 @@ yy2,xx2=np.mgrid[0:2*CR,0:2*CR]; rr=np.sqrt((xx2-CR+.5)**2+(yy2-CR+.5)**2)
 CMASK=np.clip(CR-rr,0,1)[...,None].astype(np.float32)
 RING=(np.clip(1-abs(rr-(CR-3))/3.5,0,1))[...,None].astype(np.float32)
 SHAD=cv2.GaussianBlur(np.pad(CMASK[...,0],40),(0,0),18)[...,None]
-MAGL=rgba('Mikro kabartma',fS(34),WHITE,track=2)
+MAGL=rgba('Çapraz doku',fS(34),WHITE,track=2)
 MAGF=None
 def magnifier(im,frame,u,dur):
     p=EO(cl((u-1.9)/0.7))*(1-EI(cl((u-(dur-0.6))/0.45)))
@@ -192,6 +192,86 @@ def grain(im,i):
     n=cv2.resize(NOISE[i%6],(W,H),interpolation=cv2.INTER_LINEAR)[...,None]*3.2
     return im+n
 
+
+# ---- glass info cards
+def card_assets(lab,big,small,w=470):
+    L=rgba(lab,fS(30),ICE,track=5); B=rgba(big,fB(64),WHITE); S=rgba(small,fR(34),SOFT)
+    h=40+L.shape[0]+B.shape[0]-6+S.shape[0]+30
+    m=Image.new('L',(w,h),0); ImageDraw.Draw(m).rounded_rectangle((0,0,w-1,h-1),radius=34,fill=255)
+    M=np.array(m).astype(np.float32)[...,None]/255
+    bd=Image.new('L',(w,h),0); ImageDraw.Draw(bd).rounded_rectangle((0,0,w-1,h-1),radius=34,outline=255,width=2)
+    BD=np.array(bd).astype(np.float32)[...,None]/255
+    return dict(L=L,B=B,S=S,M=M,BD=BD,w=w,h=h)
+def glass(im,A,X,Y,p,icon=None):
+    if p<=0: return
+    w,h=A['w'],A['h']; X,Y=int(X),int(Y)
+    Y=int(Y+30*(1-p))
+    reg=im[Y:Y+h,X:X+w]
+    bl=cv2.GaussianBlur(reg,(0,0),18)
+    tint=bl*0.55+NAVYBG*0.45
+    a=A['M']*p
+    reg[:]=reg*(1-a)+tint*a
+    reg[:]=reg*(1-A['BD']*0.35*p)+255*A['BD']*0.35*p
+    x=X+34; y=Y+30
+    if icon is not None: icon(im,X+w-34-90,Y+34,p)
+    comp(im,A['L'],x-4,y,p); y+=A['L'].shape[0]
+    comp(im,A['B'],x-4,y,p); y+=A['B'].shape[0]-6
+    comp(im,A['S'],x-4,y,p)
+
+OPPC=card_assets('AMBALAJ','50 mikron OPP','Tekli, kapalı, hijyenik.',w=590)
+def opp_icon(im,x,y,p):
+    # two film layers with thickness arrows
+    c=np.array([255,226,159],np.float32)
+    for k,yy0 in enumerate((y+18,y+40)):
+        im[yy0:yy0+4,x:x+90]=im[yy0:yy0+4,x:x+90]*(1-p)+c*p
+    cx=x+45
+    im[y:y+16,cx-1:cx+2]=im[y:y+16,cx-1:cx+2]*(1-p)+c*p
+    im[y+46:y+62,cx-1:cx+2]=im[y+46:y+62,cx-1:cx+2]*(1-p)+c*p
+def oppcard(im,u,dur):
+    p=EO(cl((u-1.0)/0.7))*(1-EI(cl((u-(dur-0.5))/0.4)))
+    glass(im,OPPC,W-64-OPPC['w'],230,p,opp_icon)
+
+SCC=card_assets('KOKU','Flambau çiçeği','En çok tercih edilen koku.',w=590)
+PINK=np.array([226,198,255],np.float32)  # BGR soft floral pink-lilac
+rngp=np.random.default_rng(11)
+PETALS=[(rngp.uniform(0,1),rngp.uniform(-1,1),rngp.uniform(7,15),rngp.uniform(0,6.28),rngp.uniform(.6,1.2)) for _ in range(22)]
+def scent(im,u,dur):
+    p=EO(cl((u-1.4)/0.8))*(1-EI(cl((u-(dur-0.5))/0.4)))
+    if p<=0: return
+    # flowing scent ribbons rising from the opened pack (lower centre) towards the card
+    lay=np.zeros((H,W),np.float32)
+    ox,oy=W*0.40,H*0.42
+    for r in range(3):
+        pts=[]
+        for j in range(60):
+            s_=j/59
+            if s_>cl((u-1.2-0.15*r)/1.6): break
+            x=ox+ (W*0.36)*s_ + 60*np.sin(s_*7+u*1.6+r*2.1)*(1-s_*0.5)
+            y=oy- (H*0.24)*s_ + 18*r
+            pts.append((x,y))
+        if len(pts)>1:
+            cv2.polylines(lay,[np.int32(pts)],False,0.8,6,cv2.LINE_AA)
+    for fx,fy,sz,ph,sp in PETALS:
+        tt=(u*0.35*sp+fx)%1.0
+        x=ox+W*0.36*tt+40*np.sin(tt*9+ph); y=oy-H*0.24*tt+30*fy
+        a=np.sin(np.pi*tt)*0.9
+        cv2.ellipse(lay,(int(x),int(y)),(int(sz),int(sz*0.55)),np.degrees(ph+u),0,360,a,-1,cv2.LINE_AA)
+    lay=cv2.GaussianBlur(lay,(0,0),2.2)
+    glow=cv2.GaussianBlur(lay,(0,0),14)*1.2
+    al=np.clip(lay*0.9+glow*0.8,0,1)[...,None]*p
+    im[:]=im*(1-al)+PINK*al
+    glass(im,SCC,W-64-SCC['w'],230,p,flower_icon)
+def flower_icon(im,x,y,p):
+    lay=np.zeros((80,90),np.float32)
+    for k in range(5):
+        a=k*2*np.pi/5-np.pi/2
+        cv2.ellipse(lay,(45+int(17*np.cos(a)),38+int(17*np.sin(a))),(14,9),np.degrees(a),0,360,1,-1,cv2.LINE_AA)
+    cv2.circle(lay,(45,38),7,0.0,-1,cv2.LINE_AA)
+    lay=cv2.GaussianBlur(lay,(0,0),0.8)[...,None]*p
+    reg=im[y:y+80,x:x+90]; reg[:]=reg*(1-lay)+PINK*lay
+    c=np.zeros((80,90),np.float32); cv2.circle(c,(45,38),6,1,-1,cv2.LINE_AA); c=c[...,None]*p
+    reg[:]=reg*(1-c)+np.array([159,226,255],np.float32)*c
+
 def main_frame(tt,i):
     im=footage(tt).astype(np.float32)
     raw=im.copy()
@@ -217,6 +297,8 @@ def main_frame(tt,i):
             progress(im,c['k'],u,dur,EO(cl(u/0.5)))
         if c['fx']=='mag': magnifier(im,raw,u,dur)
         if c['fx']=='size': sizebadge(im,u,dur)
+        if c['fx']=='opp': oppcard(im,u,dur)
+        if c['fx']=='scent': scent(im,u,dur)
     return im
 
 # ---------- end card
