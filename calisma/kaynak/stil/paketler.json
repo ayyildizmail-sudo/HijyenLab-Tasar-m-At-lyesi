@@ -44,7 +44,8 @@
    "097-mockup-zemin.css",
    "098-toptan.css",
    "100-atolye-yedek.css",
-   "113-musteri-panelleri.css"
+   "113-musteri-panelleri.css",
+   "114-ana-dugme-kenar.css"
   ],
   "ana-bg": [
    "001-d7-mobil.css",
@@ -90,7 +91,8 @@
    "097-mockup-zemin.css",
    "098-toptan.css",
    "100-atolye-yedek.css",
-   "113-musteri-panelleri.css"
+   "113-musteri-panelleri.css",
+   "114-ana-dugme-kenar.css"
   ],
   "ana-de": [
    "001-d7-mobil.css",
@@ -136,7 +138,8 @@
    "097-mockup-zemin.css",
    "098-toptan.css",
    "100-atolye-yedek.css",
-   "113-musteri-panelleri.css"
+   "113-musteri-panelleri.css",
+   "114-ana-dugme-kenar.css"
   ],
   "ana-el": [
    "001-d7-mobil.css",
@@ -182,7 +185,8 @@
    "097-mockup-zemin.css",
    "098-toptan.css",
    "100-atolye-yedek.css",
-   "113-musteri-panelleri.css"
+   "113-musteri-panelleri.css",
+   "114-ana-dugme-kenar.css"
   ],
   "ana-en": [
    "001-d7-mobil.css",
@@ -228,7 +232,8 @@
    "097-mockup-zemin.css",
    "098-toptan.css",
    "100-atolye-yedek.css",
-   "113-musteri-panelleri.css"
+   "113-musteri-panelleri.css",
+   "114-ana-dugme-kenar.css"
   ],
   "ana-es": [
    "001-d7-mobil.css",
@@ -274,7 +279,8 @@
    "097-mockup-zemin.css",
    "098-toptan.css",
    "100-atolye-yedek.css",
-   "113-musteri-panelleri.css"
+   "113-musteri-panelleri.css",
+   "114-ana-dugme-kenar.css"
   ],
   "ana-fr": [
    "001-d7-mobil.css",
@@ -320,7 +326,8 @@
    "097-mockup-zemin.css",
    "098-toptan.css",
    "100-atolye-yedek.css",
-   "113-musteri-panelleri.css"
+   "113-musteri-panelleri.css",
+   "114-ana-dugme-kenar.css"
   ],
   "ana-it": [
    "001-d7-mobil.css",
@@ -366,7 +373,8 @@
    "097-mockup-zemin.css",
    "098-toptan.css",
    "100-atolye-yedek.css",
-   "113-musteri-panelleri.css"
+   "113-musteri-panelleri.css",
+   "114-ana-dugme-kenar.css"
   ],
   "ana-ro": [
    "001-d7-mobil.css",
@@ -412,7 +420,8 @@
    "097-mockup-zemin.css",
    "098-toptan.css",
    "100-atolye-yedek.css",
-   "113-musteri-panelleri.css"
+   "113-musteri-panelleri.css",
+   "114-ana-dugme-kenar.css"
   ],
   "ana-ru": [
    "001-d7-mobil.css",
@@ -458,7 +467,8 @@
    "097-mockup-zemin.css",
    "098-toptan.css",
    "100-atolye-yedek.css",
-   "113-musteri-panelleri.css"
+   "113-musteri-panelleri.css",
+   "114-ana-dugme-kenar.css"
   ],
   "ana-tr": [
    "001-d7-mobil.css",
@@ -503,7 +513,8 @@
    "097-mockup-zemin.css",
    "098-toptan.css",
    "100-atolye-yedek.css",
-   "113-musteri-panelleri.css"
+   "113-musteri-panelleri.css",
+   "114-ana-dugme-kenar.css"
   ],
   "urun-01": [
    "002-kesit.css",

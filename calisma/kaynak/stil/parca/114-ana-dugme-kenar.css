@@ -1,0 +1,2 @@
+/* 21.12.2026 Denetim 5 madde 18 (kullanıcı onayı): ilk ekrandaki petrol ana düğmeye açık turkuaz kenar (#c9f0ff), mavi zeminle karşıtlık ≥3:1. Kenar 1 px + 1 px gölge halkası: düğmenin boyu değişmez, alttaki düğme kaymaz. */
+html body section.hl-ac a.hl-fiyat.hl-fiyat{border-color:#c9f0ff!important;box-shadow:0 0 0 1px #c9f0ff,0 8px 20px rgba(4,12,48,.28)!important}
