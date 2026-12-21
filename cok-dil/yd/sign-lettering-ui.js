@@ -72,17 +72,7 @@ async function attempt(){
 async function fallback(file){
  if(!file||states.get(file)!=='deferred')return false;const d=deferred.get(file);deferred.delete(file);states.set(file,'failed');
  const still=()=>sameAs(file)&&(placementFailed()||photoTakenAsLogo(currentFile()));if(!still())return false;
- let shown=false;
- try{
-  if(d?.result){if(await place(file,d.result)){states.set(file,'placed');return true;}return false;}
-  const kit=await root.HijyenLabProductPhotoUI?.recognizer?.();if(!kit||!still())return false;
-  showBusy(true);shown=true;
-  const image=await decode(root.HijyenLabOriginalSource?.(file)||file);
-  const read=async(img,box)=>{const r=kit.TR.recTensor(img,box),out=await kit.recognize(r.tensor,r.width);const ch=kit.TR.ctcDecode(out.probs,out.T,out.C,out.keys);if(!ch.length)return null;return {text:ch.map(c=>c.ch).join(''),conf:ch.reduce((a,c)=>a+c.p,0)/ch.length};};
-  const r=await root.SignLettering.fromImageAsync(image,{createCanvas:makeCanvas,read});if(typeof image.close==='function')image.close();
-  if(r.ok&&r.reader==='ocr'&&r.otherRows===0&&(!d?.misread||looksLikeScene(r))&&still()&&await place(file,r)){states.set(file,'placed');return true;}
- }catch(error){lastError=String(error?.message||error);}
- finally{if(shown)showBusy(false);}
+ try{if(d?.result&&await place(file,d.result)){states.set(file,'placed');return true;}}catch(error){lastError=String(error?.message||error);}
  return false;
 }
 const previous=showDesignIssue;

@@ -260,7 +260,7 @@ function snapshotValid(s){
  if(JSON.stringify(s.rules)!==JSON.stringify(canonical))return false;
  }
  if(!['string','number'].includes(typeof s.quantity)||!/^\d+$/.test(String(s.quantity)))return false;
- if(!s.lead||!['customer','contact','phone','province'].every(k=>typeof s.lead[k]==='string'&&s.lead[k].trim())||s.lead.phone.replace(/\D/g,'').length<10)return false;
+ if(!s.lead||!['customer','contact','phone','province'].every(k=>typeof s.lead[k]==='string'&&s.lead[k].trim())||s.lead.phone.replace(/\D/g,'').length<7)return false;
  const locations=typeof require==='function'?require('./shipping-location.js'):root.ShippingLocation;
  if(!locations||locations.error(s.lead.province,s.lead.district))return false;
  if(!['flambau','green_tea','bodrum_mandarin','lemon'].includes(s.fragrance?.id)||s.fragrance.productFamily!==(s.product==='BM21'?'wet_wipes':s.product==='OSHIBORI'?'oshibori':'towels'))return false;
@@ -712,7 +712,8 @@ const api={rgbToLab,deltaE76,deltaE2000,suggest,extractInks,lookup};if(typeof mo
     tramPerp: 0.2,         // zemin–beyaz doğrusundan en çok sapma (uzaklığa oranla): aynı mürekkebin açık tonu
     tramHalo: 0.006,       // mürekkep kenarından bu kadar (kısa kenara oranla) içerisi tram sayılmaz (kenar yumuşaması)
     tramParts: 6,          // tram deseni en az bu kadar benzer boyda parçanın tekrarıdır (parlama tek büyük lekedir)
-    tramShare: 0.02        // ve kesitin en az %2'sini kaplar
+    tramShare: 0.02,       // ve kesitin en az %2'sini kaplar
+    groundTone: 40         // zemin renk kümesine bu RGB uzaklığından yakın renksiz piksel zemindir (koyu mürekkep sayılmaz)
   });
   const DARK_RGB = [25, 25, 25], LIGHT_RGB = [255, 255, 255];
 
@@ -1063,10 +1064,12 @@ const api={rgbToLab,deltaE76,deltaE2000,suggest,extractInks,lookup};if(typeof mo
     const groundMajor = groundCluster >= 0 && share[groundCluster] / N > 0.55;
     const gLum = groundMajor ? clusterRgb[groundCluster].map(a => medianOf(a, a.length)).reduce((u, v) => u + v, 0) / 3 : 0;
     const groundLike = p => groundMajor && clusterOf[p] === groundCluster && lum[p] >= gLum - LIMITS.lumDelta;
+    const gMed = groundCluster >= 0 ? clusterRgb[groundCluster].map(a => medianOf(a, a.length)) : null;
+    const groundTone = p => !!gMed && Math.hypot(data[4 * p] - gMed[0], data[4 * p + 1] - gMed[1], data[4 * p + 2] - gMed[2]) < LIMITS.groundTone;
     let darkN = 0, lightN = 0; const bl = [];
     for (let p = 0; p < N; p++) {
       if (chromInk[p]) continue;
-      if (isDark(p) && !groundLike(p)) darkN++;
+      if (isDark(p) && !groundLike(p) && !groundTone(p)) darkN++;
       if (isLight(p)) lightN++;
       if (border(p)) bl.push(lum[p]);
     }
@@ -1094,7 +1097,7 @@ const api={rgbToLab,deltaE76,deltaE2000,suggest,extractInks,lookup};if(typeof mo
     for (let p = 0; p < N; p++) {
       const c = clusterOf[p], k = c >= 0 ? inkClusters.indexOf(c) : -1;
       if (k >= 0) label[p] = k + 1;
-      else if (wantDark && isDark(p) && !groundLike(p)) { const t = nearInk(p); label[p] = t >= 0 ? t + 1 : DARK; }
+      else if (wantDark && isDark(p) && !groundLike(p) && !groundTone(p)) { const t = nearInk(p); label[p] = t >= 0 ? t + 1 : DARK; }
       else if (wantLight && isLight(p)) label[p] = LIGHT;
     }
     let clean = modeFilter(label, w, h, K, 1);
@@ -2691,7 +2694,8 @@ function proposePixels(data,width,height){
  if(flattenedGradientFamilies>=3||(substantial.length>=6&&stableIds.length>=9))return decline('full-color-illustration-preserved');
  while(clusters.length>3){
   let pair=null,cost=Infinity;
-  for(let i=0;i<clusters.length;i++)for(let j=i+1;j<clusters.length;j++)if(!conflicting(clusters[i],clusters[j])){const value=similarity(clusters[i],clusters[j]);if(value<cost){pair=[i,j];cost=value;}}
+  for(let i=0;i<clusters.length;i++)for(let j=i+1;j<clusters.length;j++)if(!conflicting(clusters[i],clusters[j])&&sameFamily(clusters[i].color,clusters[j].color)){const value=similarity(clusters[i],clusters[j]);if(value<cost){pair=[i,j];cost=value;}}
+  if(!pair){let area=Infinity;for(let i=0;i<clusters.length;i++)for(let j=i+1;j<clusters.length;j++)if(!conflicting(clusters[i],clusters[j])){const small=Math.min(clusters[i].weight,clusters[j].weight),value=distance(clusters[i].color,clusters[j].color);if(small<area||(small===area&&value<cost)){pair=[i,j];area=small;cost=value;}}}
   if(!pair)return decline('contrasting-adjacencies-need-more-than-three-inks');
   const [i,j]=pair,a=clusters[i],b=clusters[j];clusters[i]={ids:a.ids.concat(b.ids),weight:a.weight+b.weight,color:a.weight>=b.weight?a.color:b.color};clusters.splice(j,1);
  }

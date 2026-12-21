@@ -1,7 +1,7 @@
 (function(root){'use strict';
 if(typeof document==='undefined'||!root.ProductPhoto||typeof showDesignIssue!=='function'||typeof routeUploadedFile!=='function'||typeof state==='undefined')return;
 const PREFIX='urun-fotografi-',isGenerated=f=>typeof f?.name==='string'&&f.name.startsWith(PREFIX);
-const tried=new WeakSet(),claimed=new WeakSet();let running=false,lastError=null,lastResult=null,noteFor=null,modelPromise=null,ortPromise=null,recPromise=null;
+const tried=new WeakSet(),claimed=new WeakSet();let running=false,lastError=null,lastResult=null,noteFor=null;
 const note=document.createElement('p');note.id='productPhotoNote';note.className='hint';note.setAttribute('role','status');note.hidden=true;
 (document.querySelector('.simplePrimary')||document.getElementById('status')||document.body).before(note);
 if(!root.HijyenLabPhotoBusy){let count=0;const bar=document.createElement('div');bar.id='photoBusyBanner';bar.setAttribute('role','status');bar.setAttribute('aria-live','polite');bar.hidden=true;
@@ -21,41 +21,6 @@ function placementFailed(){
  if(state.technicalSheetDetected)return !state.logo; // teknik çizim: sayfa konmaz, içindeki paket tasarımı aranır (yalnız müşteri onayıyla)
  if(typeof isReferencePreview==='function'&&isReferencePreview())return true;
  return !!state.designBlocked&&!state.logo&&!state.photoLayout&&!state.screenSelectionRequired;
-}
-function loadScript(src){return new Promise((resolve,reject)=>{const s=document.createElement('script');s.src=src;s.async=true;s.onload=resolve;s.onerror=()=>reject(new Error('script'));document.head.append(s);});}
-function orientationModel(){
- if(!modelPromise)modelPromise=(async()=>{
-  const ort=await runtime();if(!ort)return null;
-  const session=await ort.InferenceSession.create(new URL('models/ppocr-mobile-v2-cls.onnx',document.baseURI).href,{executionProviders:['wasm']});
-  return async tensors=>{const out=[];for(const t of tensors){await pause();const r=await session.run({[session.inputNames[0]]:new ort.Tensor('float32',t,[1,3,48,192])});out.push(r[session.outputNames[0]].data[0]);}return out;};
- })().catch(error=>{lastError='orientation-model:'+String(error?.message||error);return null;});
- return modelPromise;
-}
-function runtime(){
- if(!ortPromise)ortPromise=(async()=>{if(typeof WebAssembly==='undefined')return null;const gate=root.HijyenLabModelGate;if(gate&&!(await gate.consent()))return null;const base='vendor/onnxruntime-web-1.20.1/';if(!root.ort)await loadScript(base+'ort.wasm.min.js');
-  const ort=root.ort;if(!ort)return null;ort.env.wasm.wasmPaths=new URL(base,document.baseURI).href;ort.env.wasm.numThreads=1;ort.env.wasm.proxy=false;return ort;})().catch(()=>null);
- return ortPromise;
-}
-function recognizer(){
- if(!recPromise)recPromise=(async()=>{const TR=root.TextRedraw;if(!TR)return null;const ort=await runtime();if(!ort)return null;
-  const [session,keysText]=await Promise.all([ort.InferenceSession.create(new URL('models/ppocr-v3-rec.onnx',document.baseURI).href,{executionProviders:['wasm']}),fetch(new URL('models/ppocr-v3-rec-keys.txt',document.baseURI).href).then(r=>{if(!r.ok)throw new Error('keys');return r.text();})]);
-  const keys=['blank',...keysText.split('\n'),' '];
-  const recognize=async(tensor,width)=>{const r=await session.run({[session.inputNames[0]]:new ort.Tensor('float32',tensor,[1,3,48,width])});const o=r[session.outputNames[0]];return {probs:o.data,T:o.dims[1],C:o.dims[2],keys};};
-  return {recognize:async(tensor,width)=>{await pause();return recognize(tensor,width);},TR};
- })().catch(error=>{lastError='text-model:'+String(error?.message||error);return null;});
- return recPromise;
-}
-let fontPromise=null;
-function redrawFonts(){
- if(!fontPromise)fontPromise=(async()=>{const TR=root.TextRedraw;if(!TR||typeof FontFace==='undefined'||!document.fonts)return [];
-  await Promise.all(TR.FONTS.map(f=>new FontFace(f.family,`url(${new URL('assets/fonts/redraw/'+f.file+'.woff2',document.baseURI).href})`).load().then(face=>document.fonts.add(face)).catch(()=>null)));
-  return TR.FONTS.filter(f=>document.fonts.check(`20px "${f.family}"`));})().catch(()=>[]);
- return fontPromise;
-}
-async function textRedrawKit(){
- const rk=await recognizer();if(!rk)return null;const TR=rk.TR;
- const createCanvas=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c;};
- return {recognize:rk.recognize,createCanvas,redrawText:{...TR,redraw:async opts=>{const loaded=await redrawFonts();if(!loaded.length)return {replaced:0,lines:[]};return TR.redraw({...opts,pause:breathe,fonts:opts.fonts?opts.fonts.filter(f=>loaded.includes(f)):loaded});}}};
 }
 const MISREAD_MIN_SCORE=.2;
 function photoTakenAsLogo(file){const method=state.processingResult?.method||'native-logo';return method==='native-logo'&&!state.designProcessing&&!state.textDesign&&!state.logoDesign&&!!state.logo&&!state.photoLayout&&!state.technicalSheetDetected&&/^image\/(jpeg|heic|heif)$/i.test(file?.type||'')&&!isGenerated(file)&&!(typeof lastUploadedFile!=='undefined'&&isGenerated(lastUploadedFile));}
@@ -87,10 +52,10 @@ async function attempt(){
   const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(image,0,0,c.width,c.height);if(typeof image.close==='function')image.close();
   const same=()=>{const x=currentFile();return !!x&&(x===file||(x.name===file.name&&x.size===file.size));};if(!same()||!stillValid())return;
   if(misread){const sf=root.ProductPhoto.findSurface(g.getImageData(0,0,c.width,c.height).data,c.width,c.height).best;if(!sf||sf.score<MISREAD_MIN_SCORE||sf.rectangularity<.8||sf.area>.75)return;}
-  await pause();const [classify,kit]=await Promise.all([orientationModel(),textRedrawKit()]);if(!same()||!stillValid())return;
+  await pause();if(!same()||!stillValid())return;
   await step(3,'Baskı düzleştiriliyor.');
-  const progress=async stage=>{if(stage==='clean')await step(4,'Yazılar okunuyor ve temizleniyor.');else await pause();};
-  const result=await root.ProductPhoto.extract(g.getImageData(0,0,c.width,c.height).data,c.width,c.height,{classify,...(kit||{}),progress});lastResult=result;
+  const progress=async stage=>{if(stage==='clean')await step(4,'Logonuz temizleniyor ve netleştiriliyor…');else await pause();};
+  const result=await root.ProductPhoto.extract(g.getImageData(0,0,c.width,c.height).data,c.width,c.height,{progress});lastResult=result;
   if(!result.ok||!same()||!stillValid())return;
   let out=document.createElement('canvas');out.width=result.image.w;out.height=result.image.h;out.getContext('2d').putImageData(new ImageData(result.image.data,result.image.w,result.image.h),0,0);
   const confidence=result.confidence??0,raw=result.glyphFractionRaw??result.glyphFraction??0,glyph=result.glyphFraction??0,sheet=!!state.technicalSheetDetected;
@@ -114,5 +79,5 @@ async function attempt(){
 const previous=showDesignIssue;showDesignIssue=function(...args){const out=previous.apply(this,args);setTimeout(attempt,0);return out;};
 if(typeof refresh==='function'){const previousRefresh=refresh;refresh=function(...args){const out=previousRefresh.apply(this,args);syncNote();syncFailure();const f=currentFile();if(!running&&f&&!tried.has(f)&&!isGenerated(f)&&(placementFailed()||photoTakenAsLogo(f)))setTimeout(attempt,0);return out;};}
 const ppWants=f=>!!f&&!tried.has(f)&&!isGenerated(f)&&/^image\/(jpeg|png|webp|heic|heif|bmp|avif)$/i.test(f.type||'')&&(placementFailed()||photoTakenAsLogo(f));
-root.HijyenLabProductPhotoUI=Object.freeze({asking:()=>!card.hidden,attempt,recognizer,wants:ppWants,placementFailed,claims:f=>!!f&&claimed.has(f),busy:()=>running,lastError:()=>lastError,lastResult:()=>lastResult&&{ok:lastResult.ok,reason:lastResult.reason,diagnostics:lastResult.diagnostics}});
+root.HijyenLabProductPhotoUI=Object.freeze({asking:()=>!card.hidden,attempt,wants:ppWants,placementFailed,claims:f=>!!f&&claimed.has(f),busy:()=>running,lastError:()=>lastError,lastResult:()=>lastResult&&{ok:lastResult.ok,reason:lastResult.reason,diagnostics:lastResult.diagnostics}});
 })(globalThis);

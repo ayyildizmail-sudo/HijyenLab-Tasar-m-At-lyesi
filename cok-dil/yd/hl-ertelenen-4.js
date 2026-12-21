@@ -1,4 +1,4 @@
-/* HijyenLab atölye paketi: qr-preview.js, rear-layout.js, rear-logo.js, rear-photo.js, rear-contrast.js, rear-preview.js, print-policy-ui.js, fragrance.js, fragrance-ui.js, product-advisor-config.js, product-advisor.js, product-ui.js, oshibori-fx-ui.js, unprinted-ui.js, contact-help.js, logo-row.js, multi-logo-model.js, multi-logo-ui.js, text-design-ui.js, logo-design-ui.js, draft-store.js, draft-ui.js, experience-ui.js, visitor-requests.js, customer-focus.js, welcome-layout.js, sample-request.js, reorder.js, heater-offer.js, persona-ux.js, reference-recovery.js, vector-trace.js, product-photo.js, text-redraw.js, photo-model-gate.js, product-photo-ui.js, sign-lettering.js, sign-lettering-ui.js, experimental-colored-packet.js, experimental-packet-grouping.js, adapted-photo-proposal.js, adapted-photo-ui.js, local-emblem.js, independent-emblem-ui.js, lowres-wordmark.js, lowres-wordmark-ui.js, ink-adaptation.js, flexo-design-ui.js, customer-theme.js, responsive-journey.js, focus-guidance.js, preview-sources.js, gallery-raster.js, opening-examples.js, first-viewport.js, foreign-market.js, delivery-place.js, step-history.js, package-photo-ui.js, heater-product.js, design-share.js, no-logo-menu.js, quote-more.js, boot-ready.js */
+/* HijyenLab atölye paketi: qr-preview.js, rear-layout.js, rear-logo.js, rear-photo.js, rear-contrast.js, rear-preview.js, print-policy-ui.js, fragrance.js, fragrance-ui.js, product-advisor-config.js, product-advisor.js, product-ui.js, oshibori-fx-ui.js, unprinted-ui.js, contact-help.js, logo-row.js, multi-logo-model.js, multi-logo-ui.js, text-design-ui.js, logo-design-ui.js, draft-store.js, draft-ui.js, experience-ui.js, visitor-requests.js, customer-focus.js, welcome-layout.js, sample-request.js, reorder.js, heater-offer.js, persona-ux.js, reference-recovery.js, vector-trace.js, product-photo.js, photo-model-gate.js, product-photo-ui.js, sign-lettering.js, sign-lettering-ui.js, experimental-colored-packet.js, experimental-packet-grouping.js, adapted-photo-proposal.js, adapted-photo-ui.js, local-emblem.js, independent-emblem-ui.js, lowres-wordmark.js, lowres-wordmark-ui.js, ink-adaptation.js, flexo-design-ui.js, customer-theme.js, responsive-journey.js, focus-guidance.js, preview-sources.js, gallery-raster.js, opening-examples.js, first-viewport.js, foreign-market.js, delivery-place.js, step-history.js, package-photo-ui.js, heater-product.js, design-share.js, no-logo-menu.js, quote-more.js, boot-ready.js */
 ;
 (function(root){'use strict';
 const MAX_URL_LENGTH=512,QUIET_ZONE=4;
@@ -546,10 +546,10 @@ for(const id of rearTextFieldIds){
 ;
 (function(root){'use strict';
 const OPTIONS=Object.freeze([
- {id:'flambau',label:'Flambeau çiçeği',seed:315},
- {id:'green_tea',label:'Yeşil çay',seed:95},
- {id:'bodrum_mandarin',label:'Bodrum mandalinası',seed:55},
- {id:'lemon',label:'Limon',seed:35}
+ {id:'flambau',label:'Flambeau çiçeği'},
+ {id:'green_tea',label:'Yeşil çay'},
+ {id:'bodrum_mandarin',label:'Bodrum mandalinası'},
+ {id:'lemon',label:'Limon'}
 ].map(Object.freeze));
 const CUSTOM_MINIMUM=20000,CUSTOM_PALLETS=2;
 const CUSTOM_BY_PRODUCT=Object.freeze({OSHIBORI:Object.freeze({minimum:10000,pallets:1})});
@@ -559,14 +559,7 @@ const CHOICES=Object.freeze([...OPTIONS,Object.freeze({id:'other',label:'Diğer'
 function customName(value){return typeof value==='string'?value.replace(/[\u0000-\u001f\u007f]/g,' ').replace(/\s+/g,' ').trim().slice(0,60):'';}
 function validChoice(id){return id==='other'||validId(id);}
 function validId(id){return OPTIONS.some(item=>item.id===id);}
-function seedStats(){return {productFamily:'towels',seedVersion:'500-v1',source:'seed',percentages:Object.fromEntries(OPTIONS.map(item=>[item.id,item.seed/5]))};}
-function normalizeStats(payload){
- if(!payload||payload.productFamily!=='towels'||payload.seedVersion!=='500-v1'||payload.source!=='shared'||!payload.percentages||typeof payload.percentages!=='object')throw Error('Güncel tercih istatistiği doğrulanamadı.');
- const p=payload.percentages,keys=Object.keys(p);
- if(keys.length!==4||keys.some(key=>!validId(key))||OPTIONS.some(item=>!Number.isInteger(p[item.id])||p[item.id]<0||p[item.id]>100)||Object.values(p).reduce((a,b)=>a+b,0)!==100)throw Error('Tercih yüzdeleri tutarlı değil.');
- return {productFamily:'towels',seedVersion:'500-v1',source:'shared',percentages:Object.fromEntries(OPTIONS.map(item=>[item.id,p[item.id]]))};
-}
-const api={OPTIONS,CHOICES,CUSTOM_MINIMUM,CUSTOM_PALLETS,CUSTOM_BY_PRODUCT,customMinimum,customPallets,customName,validChoice,validId,seedStats,normalizeStats};if(typeof module!=='undefined')module.exports=api;else root.Fragrance=api;
+const api={OPTIONS,CHOICES,CUSTOM_MINIMUM,CUSTOM_PALLETS,CUSTOM_BY_PRODUCT,customMinimum,customPallets,customName,validChoice,validId};if(typeof module!=='undefined')module.exports=api;else root.Fragrance=api;
 })(typeof globalThis!=='undefined'?globalThis:this);
 ;
 function isWetWipe(){return globalThis.selectedProductId==='BM21';}
@@ -574,14 +567,13 @@ function isOshibori(){return globalThis.selectedProductId==='OSHIBORI';}
 function hasFixedProductFragrance(){return typeof isUnprinted==='function'&&isUnprinted()&&!isOshibori();}
 function fragranceProductFamily(){return isOshibori()?'oshibori':isWetWipe()?'wet_wipes':'towels';}
 function recommendedFragranceId(){return isOshibori()?'green_tea':'flambau';}
-function localOnlyFragrance(){return isWetWipe()||isOshibori();}
 function fixedProductFragrance(){return isWetWipe()?{productFamily:'wet_wipes',id:'green_tea',label:'Yeşil çay',fixed:true}:{productFamily:'towels',id:'flambau',label:'Flambeau',fixed:true};}
-let fragranceCustomName='',fragranceChoice='',fragranceConfirmed='',fragranceStats=Fragrance.seedStats(),fragranceSyncMessage='',fragranceRequest=0,fragranceStatsRequest=0,fragranceSending=false;
+let fragranceCustomName='',fragranceChoice='',fragranceConfirmed='';
 const fragrancePanel=document.createElement('section');fragrancePanel.id='fragrancePanel';fragrancePanel.hidden=true;
-fragrancePanel.innerHTML='<h1 id="fragranceTitle" tabindex="-1">Hangi kokuyu tercih edersiniz?</h1><p class="subtitle">Kokunuzu seçin, teklif bilgilerine geçin.</p><div id="fragranceCards" class="fragranceCards" role="radiogroup" aria-label="Koku tercihi"></div><div id="customFragranceFields" hidden><label for="customFragranceName">İstediğiniz kokunun adı</label><input id="customFragranceName" type="text" maxlength="60" autocomplete="off" aria-describedby="customFragranceNotice customFragranceError"><p id="customFragranceNotice" class="notice light">Farklı koku en az 20.000 adet üretilebilir. Koku adını yazın ve devam etmeden önce adedi kontrol edin.</p><p id="customFragranceError" class="hint" role="status"></p><button id="customFragranceQuantity" class="outline" type="button">Adedi 20.000 yap</button></div><p id="fragrancePrivacyNote" class="hint">Onaylanan koku tercihi anonim tarayıcı kimliğiyle kaydedilir. İsim, telefon ve görsel gönderilmez.</p><p id="fragranceSyncStatus" class="notice light" role="status" hidden></p><div class="rearActions fragranceActions"><button id="fragranceContinue" class="primary" type="button" aria-describedby="fragrancePrivacyNote" disabled>Tercihimi onayla ve fiyatı gör</button><button id="fragranceBack" class="outline" type="button">← Arka yüze dön</button></div>';
+fragrancePanel.innerHTML='<h1 id="fragranceTitle" tabindex="-1">Hangi kokuyu tercih edersiniz?</h1><p class="subtitle">Kokunuzu seçin, teklif bilgilerine geçin.</p><div id="fragranceCards" class="fragranceCards" role="radiogroup" aria-label="Koku tercihi"></div><div id="customFragranceFields" hidden><label for="customFragranceName">İstediğiniz kokunun adı</label><input id="customFragranceName" type="text" maxlength="60" autocomplete="off" aria-describedby="customFragranceNotice customFragranceError"><p id="customFragranceNotice" class="notice light">Farklı koku en az 20.000 adet üretilebilir. Koku adını yazın ve devam etmeden önce adedi kontrol edin.</p><p id="customFragranceError" class="hint" role="status"></p><button id="customFragranceQuantity" class="outline" type="button">Adedi 20.000 yap</button></div><div class="rearActions fragranceActions"><button id="fragranceContinue" class="primary" type="button" disabled>Tercihimi onayla ve fiyatı gör</button><button id="fragranceBack" class="outline" type="button">← Arka yüze dön</button></div>';
 $('pricing').before(fragrancePanel);
 const fragranceButtons=new Map();
-for(const item of Fragrance.CHOICES){const label=document.createElement('label');label.className='fragranceCard'+(item.id==='flambau'?' fragranceRecommended':'');const radio=document.createElement('input');radio.type='radio';radio.name='fragrance';radio.value=item.id;const copy=document.createElement('span');copy.className='fragranceCardCopy';const title=document.createElement('strong');const icon=document.createElement('span');icon.className='fragranceIcon';icon.ariaHidden='true';icon.textContent=({flambau:'🌸',green_tea:'🍵',bodrum_mandarin:'🍊',lemon:'🍋'}[item.id]||'');const name=document.createElement('span');name.textContent=item.label;title.append(...(icon.textContent?[icon]:[]),name);copy.append(title);const badge=document.createElement('span');badge.className='fragranceRecommendation';badge.textContent='HijyenLab önerisi';badge.hidden=item.id!==recommendedFragranceId();copy.append(badge);label.append(radio,copy);$('fragranceCards').append(label);fragranceButtons.set(item.id,{radio,label,badge});radio.onchange=()=>{if(hasFixedProductFragrance()||!radio.checked)return;fragranceRequest++;fragranceStatsRequest++;fragranceSending=false;fragranceChoice=item.id;fragranceConfirmed='';fragranceSyncMessage='';invalidateQuote();latest=null;syncFragrance();globalThis.HijyenLabJourneyMotion?.fragrance(label);};}
+for(const item of Fragrance.CHOICES){const label=document.createElement('label');label.className='fragranceCard'+(item.id==='flambau'?' fragranceRecommended':'');const radio=document.createElement('input');radio.type='radio';radio.name='fragrance';radio.value=item.id;const copy=document.createElement('span');copy.className='fragranceCardCopy';const title=document.createElement('strong');const icon=document.createElement('span');icon.className='fragranceIcon';icon.ariaHidden='true';icon.textContent=({flambau:'🌸',green_tea:'🍵',bodrum_mandarin:'🍊',lemon:'🍋'}[item.id]||'');const name=document.createElement('span');name.textContent=item.label;title.append(...(icon.textContent?[icon]:[]),name);copy.append(title);const badge=document.createElement('span');badge.className='fragranceRecommendation';badge.textContent='HijyenLab önerisi';badge.hidden=item.id!==recommendedFragranceId();copy.append(badge);label.append(radio,copy);$('fragranceCards').append(label);fragranceButtons.set(item.id,{radio,label,badge});radio.onchange=()=>{if(hasFixedProductFragrance()||!radio.checked)return;fragranceChoice=item.id;fragranceConfirmed='';invalidateQuote();latest=null;syncFragrance();globalThis.HijyenLabJourneyMotion?.fragrance(label);};}
 const FRAGRANCE_PALLET_CARTONS=36;
 function fragranceForeign(){return !!globalThis.HLI18n?.abroad;}
 function fragranceProductId(){return globalThis.selectedProductId||'BM12';}
@@ -608,47 +600,20 @@ function fragranceError(){if(!fragranceMinimumQuantity())return '';if(!Fragrance
 function fragranceSnapshot(){if(hasFixedProductFragrance())return fixedProductFragrance();if(fragranceChoice==='other'){const customName=Fragrance.customName(fragranceCustomName);return customName?{productFamily:fragranceProductFamily(),id:'other',label:'Diğer: '+customName,customName,minimumQuantity:Fragrance.customMinimum(fragranceProductId())}:null;}if(!Fragrance.validId(fragranceChoice))return null;return {productFamily:fragranceProductFamily(),id:fragranceChoice,label:Fragrance.OPTIONS.find(item=>item.id===fragranceChoice).label};}
 function fragranceReady(){if(hasFixedProductFragrance())return true;if(fragranceChoice==='other')return !fragranceError()&&fragranceConfirmed==='other';if(isOshibori()&&typeof isUnprinted==='function'&&isUnprinted())return Fragrance.validId(fragranceChoice);return Fragrance.validId(fragranceChoice)&&fragranceConfirmed===fragranceChoice;}
 function restoreFragrance(snapshot,confirmed=false){resetFragrance();const id=typeof snapshot==='string'?snapshot:snapshot?.id;if(!Fragrance.validChoice(id)||hasFixedProductFragrance())return;fragranceChoice=id;fragranceCustomName=id==='other'?Fragrance.customName(snapshot?.customName):'';fragranceConfirmed=confirmed&&!fragranceError()?id:'';syncFragrance();}
-function resetFragrance(){fragranceRequest++;fragranceStatsRequest++;fragranceCustomName='';fragranceChoice=isOshibori()?'green_tea':'';fragranceConfirmed='';fragranceSending=false;fragranceSyncMessage='';hideFragrance();syncFragrance();}
+function resetFragrance(){fragranceCustomName='';fragranceChoice=isOshibori()?'green_tea':'';fragranceConfirmed='';hideFragrance();syncFragrance();}
 function hideFragrance(){fragrancePanel.hidden=true;}
 function sortFragranceCards(){for(const item of [...Fragrance.CHOICES].sort((a,b)=>Number(b.id===recommendedFragranceId())-Number(a.id===recommendedFragranceId())))$('fragranceCards').append(fragranceButtons.get(item.id).label);}
-function syncFragrance(){const backLabel=typeof isUnprinted==='function'&&isUnprinted()?'← Baskısız ürüne dön':typeof isDeclaredQuote==='function'&&isDeclaredQuote()?'← Renk seçimine dön':typeof isReferencePreview==='function'&&isReferencePreview()?'← Görsele dön':'← Arka yüze dön';if($('fragranceBack').textContent!==backLabel)$('fragranceBack').textContent=backLabel;const fixed=hasFixedProductFragrance();if($('changeFragrance'))$('changeFragrance').hidden=fixed;for(const item of Fragrance.CHOICES){const {radio,label,badge}=fragranceButtons.get(item.id);const recommended=item.id===recommendedFragranceId();label.className='fragranceCard'+(recommended?' fragranceRecommended':'');badge.hidden=!recommended;radio.checked=fragranceChoice===item.id;radio.disabled=fixed;label.hidden=fixed&&item.id==='other';} if(fragrancePanel.hidden)sortFragranceCards();const custom=!fixed&&fragranceChoice==='other';$('customFragranceFields').hidden=!custom;$('customFragranceName').required=custom;if($('customFragranceName').value!==fragranceCustomName)$('customFragranceName').value=fragranceCustomName;$('customFragranceError').textContent=custom?fragranceError():'';const orderMinimum=fragranceOrderMinimum(),noticeText=customFragranceText('notice'),buttonText=customFragranceText('button');if($('customFragranceNotice').textContent!==noticeText)$('customFragranceNotice').textContent=noticeText;if($('customFragranceQuantity').textContent!==buttonText)$('customFragranceQuantity').textContent=buttonText;$('customFragranceQuantity').hidden=!custom||Number($('qty')?.value)>=orderMinimum;$('fragranceContinue').disabled=fragranceSending||!Fragrance.validChoice(fragranceChoice)||!!fragranceError();$('fragranceContinue').textContent=fragranceSending?'Tercihiniz kaydediliyor…':'Tercihimi onayla ve fiyatı gör';$('fragrancePrivacyNote').hidden=localOnlyFragrance()||custom;$('fragranceSyncStatus').textContent=fragranceSyncMessage;$('fragranceSyncStatus').hidden=!fragranceSyncMessage;const scent=fragranceSnapshot(),scentId=scent?.id||'';fragrancePanel.setAttribute?.('data-fragrance',scentId);$('fragrancePriceSummary')?.setAttribute?.('data-fragrance',scentId);const label=scent?.label||'Henüz seçilmedi';if($('fragrancePriceValue'))$('fragrancePriceValue').textContent='Koku: '+label+(fixed?' · Baskısız üründe sabit':'');if($('fragrancePriceSync')){$('fragrancePriceSync').textContent=fragranceSyncMessage;$('fragrancePriceSync').hidden=fixed||!fragranceSyncMessage;}}
-function showFragrance(){globalThis.HijyenLabJourneyMotion?.cancelAll();if(hasFixedProductFragrance()){hideFragrance();go(2);return true;}const blank=typeof isUnprinted==='function'&&isUnprinted();if(!blank&&designIssue()){showDesignIssue();return false;}if(!blank&&typeof rearQuoteReady==='function'&&!rearQuoteReady()){showRearPreview();return false;}['design','pricing','summary','photoEditor','pdfPicker','whiteCarrierPanel','uploadStart'].forEach(id=>{if($(id))$(id).hidden=true;});if(typeof hideRearPreview==='function')hideRearPreview();$('simpleTools').hidden=true;$('simpleDetails').hidden=true;if(fragrancePanel.hidden)sortFragranceCards();fragrancePanel.hidden=false;step=5;if(!fragranceChoice)fragranceChoice=recommendedFragranceId();syncFragrance();globalThis.HijyenLabResponsiveJourney?.enter('fragrancePanel');refreshFragranceStats();return true;}
-async function fragranceFetch(options){if(options.method==='POST'&&!Fragrance.validId(JSON.parse(options.body||'{}').fragrance))throw Error('Özel koku anonim tercih istatistiğine gönderilmez.');if(localOnlyFragrance())throw Error('Bu ürünün tercihi havlu istatistiğine gönderilmez.');if(options.method==='POST'&&typeof isUnprinted==='function'&&isUnprinted())throw Error('Sabit ürün kokusu tercih istatistiğine kaydedilmez.');const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),6000);try{const response=await fetch('/api/fragrance-preferences'+(options.method==='GET'?'?productFamily=towels':''),{...options,signal:controller.signal,cache:'no-store',credentials:'same-origin'});if(!response.ok)throw Error('Tercih servisine ulaşılamadı.');const payload=await response.json();if(options.method==='POST'&&(payload.accepted!==true||payload.revision!==JSON.parse(options.body).revision))throw Error('Tercih güncel kayıt olarak onaylanmadı.');return Fragrance.normalizeStats(payload);}finally{clearTimeout(timer);}}
-async function refreshFragranceStats(){if(localOnlyFragrance()||fragranceChoice==='other')return;if(typeof isUnprinted==='function'&&isUnprinted())return;const ticket=++fragranceStatsRequest,writeTicket=fragranceRequest;try{const result=await fragranceFetch({method:'GET'});if(ticket!==fragranceStatsRequest||writeTicket!==fragranceRequest)return;fragranceStats=result;syncFragrance();}catch(e){if(ticket!==fragranceStatsRequest||writeTicket!==fragranceRequest)return;fragranceStats=Fragrance.seedStats();syncFragrance();}}
-function fragranceAnonymousId(){const key='hijyenlab-fragrance-anonymous-v1';let value;try{value=localStorage.getItem(key);}catch(e){throw Error('Anonim tercih kimliği bu tarayıcıda saklanamıyor.');}if(!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(value||'')){value=crypto.randomUUID();localStorage.setItem(key,value);}return value;}
-function fragranceSubmission(choice){if(!Fragrance.validId(choice))throw Error('Özel koku anonim tercih istatistiğine gönderilmez.');if(localOnlyFragrance())throw Error('Bu ürünün tercihi havlu istatistiğine gönderilmez.');
- if(typeof isUnprinted==='function'&&isUnprinted())throw Error('Sabit ürün kokusu tercih istatistiğine kaydedilmez.');
- const anonymousId=fragranceAnonymousId(),key='hijyenlab-fragrance-revision-v1';
- let previous=null;try{previous=JSON.parse(localStorage.getItem(key)||'null');}catch(e){}
- const valid=previous&&previous.anonymousId===anonymousId&&Number.isSafeInteger(previous.revision)&&previous.revision>0;
- const revision=valid?(previous.fragrance===choice?previous.revision:previous.revision+1):1;
- if(!Number.isSafeInteger(revision))throw Error('Tercih kayıt sürümü oluşturulamadı.');
- const submission={productFamily:'towels',anonymousId,fragrance:choice,revision};
- localStorage.setItem(key,JSON.stringify(submission));return submission;
-}
-$('fragranceContinue').onclick=async()=>{
- if(hasFixedProductFragrance()||fragranceSending||!Fragrance.validChoice(fragranceChoice)||fragranceError())return;
- const chosen=fragranceChoice,ticket=++fragranceRequest;fragranceStatsRequest++;
- fragranceConfirmed=chosen;if(localOnlyFragrance()||chosen==='other'){fragranceSending=false;fragranceSyncMessage='';syncFragrance();go(2);return;}fragranceSending=true;
- fragranceSyncMessage='';
- syncFragrance();go(2);
- try{
-  const submission=fragranceSubmission(chosen);
-  const result=await fragranceFetch({method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(submission)});
-  if(ticket!==fragranceRequest||fragranceChoice!==chosen||fragranceConfirmed!==chosen)return;
-  fragranceStatsRequest++;fragranceStats=result;fragranceSyncMessage='Koku tercihiniz anonim olarak kaydedildi.';
- }catch(e){
-  if(ticket!==fragranceRequest||fragranceChoice!==chosen||fragranceConfirmed!==chosen)return;
-  fragranceSyncMessage='';
- }
- if(ticket!==fragranceRequest)return;
- fragranceSending=false;syncFragrance();
+function syncFragrance(){const backLabel=typeof isUnprinted==='function'&&isUnprinted()?'← Baskısız ürüne dön':typeof isDeclaredQuote==='function'&&isDeclaredQuote()?'← Renk seçimine dön':typeof isReferencePreview==='function'&&isReferencePreview()?'← Görsele dön':'← Arka yüze dön';if($('fragranceBack').textContent!==backLabel)$('fragranceBack').textContent=backLabel;const fixed=hasFixedProductFragrance();if($('changeFragrance'))$('changeFragrance').hidden=fixed;for(const item of Fragrance.CHOICES){const {radio,label,badge}=fragranceButtons.get(item.id);const recommended=item.id===recommendedFragranceId();label.className='fragranceCard'+(recommended?' fragranceRecommended':'');badge.hidden=!recommended;radio.checked=fragranceChoice===item.id;radio.disabled=fixed;label.hidden=fixed&&item.id==='other';} if(fragrancePanel.hidden)sortFragranceCards();const custom=!fixed&&fragranceChoice==='other';$('customFragranceFields').hidden=!custom;$('customFragranceName').required=custom;if($('customFragranceName').value!==fragranceCustomName)$('customFragranceName').value=fragranceCustomName;$('customFragranceError').textContent=custom?fragranceError():'';const orderMinimum=fragranceOrderMinimum(),noticeText=customFragranceText('notice'),buttonText=customFragranceText('button');if($('customFragranceNotice').textContent!==noticeText)$('customFragranceNotice').textContent=noticeText;if($('customFragranceQuantity').textContent!==buttonText)$('customFragranceQuantity').textContent=buttonText;$('customFragranceQuantity').hidden=!custom||Number($('qty')?.value)>=orderMinimum;$('fragranceContinue').disabled=!Fragrance.validChoice(fragranceChoice)||!!fragranceError();const scent=fragranceSnapshot(),scentId=scent?.id||'';fragrancePanel.setAttribute?.('data-fragrance',scentId);$('fragrancePriceSummary')?.setAttribute?.('data-fragrance',scentId);const label=scent?.label||'Henüz seçilmedi';if($('fragrancePriceValue'))$('fragrancePriceValue').textContent='Koku: '+label+(fixed?' · Baskısız üründe sabit':'');}
+function showFragrance(){globalThis.HijyenLabJourneyMotion?.cancelAll();if(hasFixedProductFragrance()){hideFragrance();go(2);return true;}const blank=typeof isUnprinted==='function'&&isUnprinted();if(!blank&&designIssue()){showDesignIssue();return false;}if(!blank&&typeof rearQuoteReady==='function'&&!rearQuoteReady()){showRearPreview();return false;}['design','pricing','summary','photoEditor','pdfPicker','whiteCarrierPanel','uploadStart'].forEach(id=>{if($(id))$(id).hidden=true;});if(typeof hideRearPreview==='function')hideRearPreview();$('simpleTools').hidden=true;$('simpleDetails').hidden=true;if(fragrancePanel.hidden)sortFragranceCards();fragrancePanel.hidden=false;step=5;if(!fragranceChoice)fragranceChoice=recommendedFragranceId();syncFragrance();globalThis.HijyenLabResponsiveJourney?.enter('fragrancePanel');return true;}
+$('fragranceContinue').onclick=()=>{
+ if(hasFixedProductFragrance()||!Fragrance.validChoice(fragranceChoice)||fragranceError())return;
+ fragranceConfirmed=fragranceChoice;syncFragrance();go(2);
 };
-$('customFragranceName').oninput=()=>{fragranceCustomName=$('customFragranceName').value.slice(0,80);fragranceConfirmed='';fragranceRequest++;fragranceStatsRequest++;fragranceSending=false;fragranceSyncMessage='';invalidateQuote();latest=null;syncFragrance();};
+$('customFragranceName').oninput=()=>{fragranceCustomName=$('customFragranceName').value.slice(0,80);fragranceConfirmed='';invalidateQuote();latest=null;syncFragrance();};
 $('customFragranceQuantity').onclick=()=>{if(!fragranceMinimumQuantity())return;const qty=$('qty');if(!qty)return;const box=typeof productRules==='function'?Number(productRules().unitsPerBox)||1:1;qty.value=String(Math.ceil(Math.max(fragranceOrderMinimum(),Number(qty.value)||0)/box)*box);invalidateQuote();latest=null;fragranceConfirmed='';if(typeof Event==='function'&&qty.dispatchEvent){qty.dispatchEvent(new Event('input',{bubbles:true}));qty.dispatchEvent(new Event('change',{bubbles:true}));}syncFragrance();};
 if($('qty')?.addEventListener)for(const event of ['input','change'])$('qty').addEventListener(event,()=>{if(fragranceMinimumQuantity()){if(fragranceError())fragranceConfirmed='';syncFragrance();}});
 $('fragranceBack').onclick=()=>{hideFragrance();if((typeof isUnprinted==='function'&&isUnprinted())||isDeclaredQuote()||(typeof isReferencePreview==='function'&&isReferencePreview()))go(1);else showRearPreview();};
-const fragrancePrice=document.createElement('div');fragrancePrice.id='fragrancePriceSummary';fragrancePrice.className='fragrancePriceSummary';fragrancePrice.innerHTML='<strong id="fragrancePriceValue"></strong> <button id="changeFragrance" class="textButton" type="button">Kokuyu değiştir</button><p id="fragrancePriceSync" class="hint" hidden></p>';$('pricing').querySelector('article').before(fragrancePrice);$('changeFragrance').onclick=()=>showFragrance();syncFragrance();
+const fragrancePrice=document.createElement('div');fragrancePrice.id='fragrancePriceSummary';fragrancePrice.className='fragrancePriceSummary';fragrancePrice.innerHTML='<strong id="fragrancePriceValue"></strong> <button id="changeFragrance" class="textButton" type="button">Kokuyu değiştir</button>';$('pricing').querySelector('article').before(fragrancePrice);$('changeFragrance').onclick=()=>showFragrance();syncFragrance();
 ;
 (function (root) {
   'use strict';
@@ -973,7 +938,7 @@ syncUnprintedUI();
     try { context = root.getHijyenLabSummaryHelpContext?.(); } catch { return null; }
     if (!context || typeof context.product !== 'string' || !context.product.trim() || typeof context.fragrance !== 'string' || !context.fragrance.trim() || !Number.isSafeInteger(context.quantity) || context.quantity <= 0 || context.quantity > 1000000) return null;
     const line = v => typeof v === 'string' ? v.replace(/[\r\n\t]+/g, ' ').trim().slice(0, 120) : '';
-    return { printMode: ['printed', 'unprinted'].includes(context.printMode) ? context.printMode : null, product: context.product.trim().slice(0, 140), quantity: context.quantity, fragrance: context.fragrance.trim().slice(0, 140), business: line(context.business).slice(0, 80), price: [line(context.plateLine), line(context.shippingLine), line(context.totalLine)].filter(Boolean) };
+    return { printMode: ['printed', 'unprinted'].includes(context.printMode) ? context.printMode : null, product: context.product.trim().slice(0, 140), quantity: context.quantity, fragrance: context.fragrance.trim().slice(0, 140), business: line(context.business).slice(0, 80), contact: line(context.contact).slice(0, 80), phone: /^[+\d\s().-]{7,24}$/.test(line(context.phone)) ? line(context.phone) : '', price: [line(context.plateLine), line(context.shippingLine), line(context.totalLine)].filter(Boolean) };
   }
   function reorderLine() {
     let code = null; try { code = root.HijyenLabReorder?.code?.(); } catch { code = null; }
@@ -992,7 +957,7 @@ syncUnprintedUI();
   function summaryDraftText() {
     const context = summaryContext();
     if (!context) return null;
-    return (context.printMode === 'unprinted' ? 'Merhaba, baskısız ürün teklifini görüşmek istiyorum.\nBaskısız; klişe uygulanmaz.' : 'Merhaba, bu tasarımı görüşmek istiyorum.') + (context.business ? '\nİşletme: ' + context.business : '') + '\nÜrün: ' + context.product + '\nAdet: ' + (Number.isFinite(Number(context.quantity)) ? Number(context.quantity).toLocaleString('tr-TR') : context.quantity) + '\nKoku: ' + context.fragrance + (context.price.length ? '\n' + context.price.join('\n') + '\nBu ön teklif 15 gün geçerlidir.' : '') + reorderLine() + heaterLine() + sourceLine();
+    return (context.printMode === 'unprinted' ? 'Merhaba, baskısız ürün teklifini görüşmek istiyorum.\nBaskısız; klişe uygulanmaz.' : 'Merhaba, bu tasarımı görüşmek istiyorum.') + (context.business ? '\nİşletme: ' + context.business : '') + (context.contact ? '\nYetkili: ' + context.contact : '') + (context.phone ? '\nTelefon: ' + context.phone : '') + '\nÜrün: ' + context.product + '\nAdet: ' + (Number.isFinite(Number(context.quantity)) ? Number(context.quantity).toLocaleString('tr-TR') : context.quantity) + '\nKoku: ' + context.fragrance + (context.price.length ? '\n' + context.price.join('\n') + '\nBu ön teklif 15 gün geçerlidir.' : '') + reorderLine() + heaterLine() + sourceLine();
   }
   function summaryDirectLink() { const text = summaryDraftText(); return text ? messageLink(text) : null; }
   function openSummaryDraft(options) {
@@ -1093,7 +1058,7 @@ syncUnprintedUI();
     actions.append(wa, phone);
     const note = doc.createElement('p');
     note.id = 'contactHelpNote';
-    note.textContent = 'Mesajı önce görüp düzenlersiniz. Adınız, telefonunuz ve görseliniz otomatik eklenmez.';
+    note.textContent = 'Mesajı önce görüp düzenlersiniz. Görsel otomatik gönderilmez; isterseniz JPG’yi indirip WhatsApp’ta kendiniz ekleyebilirsiniz.';
     wa.setAttribute('aria-describedby', note.id);
     inner.append(prompt, actions, note);
     bar.append(inner);
@@ -1108,7 +1073,7 @@ syncUnprintedUI();
     heading.tabIndex = -1;
     const draftNote = doc.createElement('p');
     draftNote.id = 'contactDraftNote';
-    draftNote.textContent = 'İsterseniz mesajı değiştirin. Adınız, telefonunuz ve görseliniz otomatik eklenmez. WhatsApp açıldığında Gönder’e siz basarsınız. Bu, otomatik bir işletme yanıtı değildir.';
+    draftNote.textContent = 'İsterseniz mesajı değiştirin. WhatsApp açıldığında Gönder’e siz basarsınız. Bu, otomatik bir işletme yanıtı değildir.';
     const label = doc.createElement('label');
     label.htmlFor = 'contactMessage';
     label.textContent = 'Göndermek istediğiniz mesaj';
@@ -1895,6 +1860,9 @@ api.save=save;api.restore=restore;api.remove=remove;
     if (/Görsel boyutları bu cihaz/.test(raw)) return { short: 'Görsel boyutu uygun değil. Daha küçük bir görsel seçin.', raw };
     if (/Bu dosyanın görsel içeriği tanınamadı|Bu dosya çözülemedi|Görsel okunamadı|Görsel dönüştürülemedi|JPEG (başlığı geçersiz|dosyası eksik|boyutu eksik)|WebP dosyası eksik|HEIF\/AVIF başlığı geçersiz|Bu BMP çeşidi desteklenmiyor/.test(raw)) return { short: 'Bu dosya açılamadı. PNG, JPG veya PDF olarak yeniden seçin.', raw };
     if (/Bu görselden temiz logo ayrılamadı|Bu fotoğraftaki marka ayrıntılarının tamamını/.test(raw)) return { short: 'Logo net ayrılamadı. Daha net bir görsel veya logo dosyası seçin.', raw };
+    if (/^SVG |Geçerli bir SVG seçin/.test(raw)) return { short: 'Bu SVG dosyası açılamadı. PNG, JPG veya PDF olarak yükleyin.', raw };
+    if (/Dosya türü desteklenmiyor|Yalnızca PNG, JPG veya SVG yükleyin/.test(raw)) return { short: 'Bu dosya türü açılamıyor. PNG, JPG, SVG veya PDF seçin.', raw };
+    if (/en fazla 12 sayfalık PDF/.test(raw)) return { short: 'PDF en fazla 12 sayfa olabilir. İlgili sayfayı ayrı PDF olarak yükleyin.', raw };
     if (/^PDF sayfası açılamadı:/.test(raw)) return { short: 'PDF sayfası açılamadı. Başka bir sayfa veya dosya seçin.', raw };
     return null;
   }
@@ -2025,12 +1993,8 @@ api.save=save;api.restore=restore;api.remove=remove;
 })(typeof window !== 'undefined' ? window : globalThis);
 ;
 (function(root){'use strict';
-const UUID=/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
-const EVENTS=['visit','design_started','design_ready','fragrance_selected','quote_viewed','whatsapp_clicked','phone_clicked'];
-function capabilities(value){return{leadEnabled:value?.leadEnabled===true&&value.leadConsentVersion==='lead-v1',analyticsEnabled:value?.analyticsEnabled===true&&value.analyticsConsentVersion==='analytics-v1'};}
+function capabilities(value){return{leadEnabled:value?.leadEnabled===true&&value.leadConsentVersion==='lead-v1'};}
 async function post(path,payload,key,fetcher=root.fetch){const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),10000);try{const response=await fetcher(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),credentials:'same-origin',cache:'no-store',signal:controller.signal});if(!response.ok){let reason;try{reason=await response.json();}catch{}if(['content_blocked','content_review_needed','content_check_unavailable'].includes(reason?.error)){const error=Error('İçerik kontrolü tamamlanmadı; talebiniz gönderilmedi. Metni düzenleyebilir veya destek isteyebilirsiniz.');error.contentSafety=true;throw error;}const failure=Error(response.status===429?'Çok sık deneme yapıldı. Biraz sonra yeniden deneyin.':'Kayıt onayı alınamadı.');failure.rateLimited=response.status===429;throw failure;}const result=await response.json();if(result.accepted!==true||result[key]!==payload[key])throw Error('Kayıt onayı doğrulanamadı.');return result;}finally{clearTimeout(timeout);}}
-function createAnalytics({fetcher=root.fetch,uuid=()=>root.crypto.randomUUID(),context=()=>null}={}){let permitted=false,sessionId=null,baseline='';const seen=new Set();function emit(event){if(!permitted||!EVENTS.includes(event))return Promise.resolve(false);const c=context(),productId=['BM12','BM11','BM13','BM15','BM545','BM21','OSHIBORI'].includes(c?.productId)?c.productId:null,key=event+'|'+productId;if(seen.has(key))return Promise.resolve(false);seen.add(key);const eventId=uuid();if(!UUID.test(eventId)||!UUID.test(sessionId))return Promise.resolve(false);const payload={eventId,sessionId,consent:{accepted:true,version:'analytics-v1'},event,productId};return post('/api/analytics',payload,'eventId',fetcher).then(()=>true,()=>false);}
-return{enable(){if(permitted)return;permitted=true;sessionId=uuid();seen.clear();baseline=context()?.stage||'';emit('visit');},disable(){permitted=false;sessionId=null;seen.clear();baseline='';},emit,observe(){const stage=context()?.stage||'';if(!permitted||stage===baseline)return;baseline=stage;if(['design_ready','quote_viewed'].includes(stage))emit(stage);},isEnabled:()=>permitted};}
 function foreignMarket(){return root.HLI18n?.abroad===true;}
 const QUOTE_CODE=/^HL-[A-HJ-NP-Z2-9]{6}$/;
 function quoteExtras(kind){const out={};let code=null,total=null;try{code=root.HijyenLabReorder?.code?.();}catch{}if(typeof code==='string'&&QUOTE_CODE.test(code))out.quoteCode=code;if(kind==='complete'&&!foreignMarket()){try{total=root.getHijyenLabQuoteTotalSnapshot?.();}catch{}if(total&&Number.isSafeInteger(total.totalKurus)&&total.totalKurus>0&&typeof total.plateIncluded==='boolean')out.quoteTotal={totalKurus:total.totalKurus,plateIncluded:total.plateIncluded};}return out;}
@@ -2058,9 +2022,8 @@ function requestError(p){
 }
 const BUSY_MESSAGE='Şu anda çok sayıda talep geliyor; talebiniz kaydedilemedi. Bilgilerinizi WhatsApp ile hemen iletebilirsiniz.',BUSY_WHATSAPP='Merhaba, teklif talebimi formdan gönderemedim. Talebimi WhatsApp üzerinden iletmek istiyorum.';
 function busyWhatsAppLink(p){const help=root.HijyenLabContactHelp;if(!help||typeof help.messageLink!=='function')return '';const products={BM12:'25 × 30 cm rulo havlu',BM11:'30 × 30 cm rulo havlu',BM13:'30 × 35 cm rulo havlu',BM15:'25 × 25 cm rulo havlu',BM545:'20 × 25 cm katlı havlu',BM21:'7 × 12 cm ıslak mendil',OSHIBORI:'22,5 × 24,5 cm Oshibori'};const lines=[BUSY_WHATSAPP];if(products[p?.productId])lines.push('Ürün: '+products[p.productId]);if(Number.isSafeInteger(p?.quantity))lines.push('Adet: '+p.quantity);return help.messageLink(lines.join('\n'));}
-const api={capabilities,createAnalytics,post,requestError,quoteExtras,quoteLines,BUSY_MESSAGE,busyWhatsAppLink};if(typeof module!=='undefined'&&module.exports)module.exports=api;root.HijyenLabVisitorRequests=api;
-function mount(doc,flags){if(doc.getElementById('visitorRequestDialog')||doc.getElementById('analyticsChoice'))return;
-if(flags.analyticsEnabled){const telemetry=createAnalytics({context:()=>root.getHijyenLabAnalyticsContext?.()||null});const block=doc.createElement('section');block.id='analyticsChoice';block.className='visitorPrivacy';block.innerHTML='<label><input id="analyticsConsent" type="checkbox"> Kişisel bilgi içermeyen kullanım ölçümüne izin veriyorum.</label><p class="hint">Yalnız bu sayfadaki izinli oturum, uygulama aşamaları ve iletişim bağlantısı tıklamaları ölçülür. Tıklama, mesaj gönderildiği veya arama yapıldığı anlamına gelmez. İzni kaldırınca yeni ölçüm durur; daha önce gönderilen kayıtlar silinmiş sayılmaz. <a href="kvkk.html" target="_blank" rel="noopener">KVKK Aydınlatma Metni</a></p>';(doc.querySelector('footer')||doc.querySelector('main')).before(block);doc.getElementById('analyticsConsent').onchange=e=>e.target.checked?telemetry.enable():telemetry.disable();doc.addEventListener('change',e=>{if(!telemetry.isEnabled())return;if(['upload','unifiedUpload','photoUpload'].includes(e.target.id))telemetry.emit('design_started');if(e.target.name==='fragrance')telemetry.emit('fragrance_selected');telemetry.observe();});doc.addEventListener('click',e=>{if(!telemetry.isEnabled())return;const a=e.target.closest?.('a[href]');if(a){const href=a.getAttribute('href')||'';if(/^https:\/\/wa\.me\//.test(href))telemetry.emit('whatsapp_clicked');else if(/^tel:/.test(href))telemetry.emit('phone_clicked');}queueMicrotask(()=>telemetry.observe());});const observer=new MutationObserver(()=>telemetry.observe());observer.observe(doc.querySelector('main'),{subtree:true,attributes:true,attributeFilter:['hidden']});}
+const api={capabilities,post,requestError,quoteExtras,quoteLines,BUSY_MESSAGE,busyWhatsAppLink};if(typeof module!=='undefined'&&module.exports)module.exports=api;root.HijyenLabVisitorRequests=api;
+function mount(doc,flags){if(doc.getElementById('visitorRequestDialog'))return;
 if(!flags.leadEnabled)return;
 const dialog=doc.createElement('dialog');dialog.id='visitorRequestDialog';dialog.className='visitorRequestDialog';dialog.setAttribute('aria-labelledby','visitorRequestTitle');dialog.innerHTML='<h2 id="visitorRequestTitle" tabindex="-1">Talebinizi kontrol edin</h2><p id="visitorRequestKind"></p><label>İşletme adı <input id="requestCompany" maxlength="120" autocomplete="organization"></label><label>Adınız <input id="requestName" maxlength="120" autocomplete="name" required></label><label>Telefon <input id="requestPhone" type="tel" maxlength="32" autocomplete="tel" required></label><details open><summary>Gönderilecek bilgiler</summary><pre id="requestPreview"></pre></details><p class="hint">Görsel dosyanız ve JPG teklif gönderilmez; yalnız aşağıda listelenen metin bilgileri iletilir. E-posta gönderimi ve ödeme yoktur. Bu form sipariş değildir. Bilgiler yalnız HijyenLab’ın yetkili talep paneline iletilir.</p><label class="requestConsent"><input id="requestConsent" type="checkbox"> Yukarıdaki bilgilerle talebimin kaydedilmesine ve talebim için benimle iletişime geçilmesine izin veriyorum.</label><p class="hint">Verilerinizin nasıl işlendiğini <a href="kvkk.html" target="_blank" rel="noopener">KVKK Aydınlatma Metni’nde</a> okuyabilirsiniz.</p><p id="requestStatus" role="status"></p><a id="requestWhatsApp" class="outline full requestWhatsApp waButton" target="_blank" rel="noopener" hidden>WhatsApp ile devam et</a><div class="requestActions"><button id="requestCancel" type="button" class="outline">Vazgeç</button><button id="requestSend" type="button" class="primary">Talebimi gönder</button></div>';
 doc.body.append(dialog);let base=null,kind='contact_request',submission=null,busy=false,submitted=false,trigger=null;
@@ -2074,7 +2037,7 @@ if(!foreignMarket()){const help=doc.createElement('button');help.type='button';h
 const complete=doc.createElement('button');complete.type='button';complete.id='requestComplete';complete.className='outline full';complete.textContent='Talebimi HijyenLab’a ilet';complete.onclick=()=>open('complete',complete);doc.getElementById('summary').append(complete);function sync(){let ready=false;try{ready=!!root.getHijyenLabLeadRequestContext?.('complete');}catch{}complete.disabled=!ready;}new MutationObserver(sync).observe(doc.getElementById('summary'),{subtree:true,attributes:true,attributeFilter:['hidden','src']});root.addEventListener('hijyenlab:quote-state',sync);sync();}
 api.mount=mount;
 if(typeof document!=='undefined'){const footer=document.querySelector('footer');if(footer&&!document.getElementById('privacyLink')){const link=document.createElement('a');link.id='privacyLink';link.href='kvkk.html';link.target='_blank';link.rel='noopener';link.textContent='KVKK Aydınlatma Metni';footer.append(' · ',link);}}
-if(typeof document!=='undefined')root.fetch('/api/lead-capabilities',{credentials:'same-origin',cache:'no-store'}).then(r=>r.ok?r.json():null).then(value=>{const flags=capabilities(value);if(flags.leadEnabled||flags.analyticsEnabled)mount(document,flags);}).catch(()=>{});
+if(typeof document!=='undefined')root.fetch('/api/lead-capabilities',{credentials:'same-origin',cache:'no-store'}).then(r=>r.ok?r.json():null).then(value=>{const flags=capabilities(value);if(flags.leadEnabled)mount(document,flags);}).catch(()=>{});
 })(globalThis);
 ;
 (function (root) {
@@ -2101,7 +2064,7 @@ if(typeof document!=='undefined')root.fetch('/api/lead-capabilities',{credential
     const main = doc.querySelector('main'); if (!main) return;
     const get = id => doc.getElementById(id);
     const upload = doc.querySelector('.simplePrimary label'); if (upload) {
-      upload.id = 'focusUpload'; upload.tabIndex = 0; upload.setAttribute('role', 'button');
+      upload.id = 'focusUpload'; upload.tabIndex = 0;
       upload.addEventListener('keydown', event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); get('unifiedUpload')?.click(); } });
     }
     const note = doc.createElement('p'); note.id = 'commercialChange'; note.className = 'commercialChange'; note.setAttribute('role', 'status'); note.setAttribute('aria-live', 'polite'); note.setAttribute('aria-atomic', 'true');
@@ -2274,7 +2237,7 @@ if(typeof document!=='undefined')root.fetch('/api/lead-capabilities',{credential
     const name = clean(input.name, 80), phone = clean(input.phone, 25), address = clean(input.address, 300);
     if (name.length < 3 || !/\s/.test(name)) return { field: 'sampleName', message: 'Adınızı ve soyadınızı yazın.' };
     const digits = phone.replace(/\D/g, '');
-    if (!/^\+?[0-9 ()-]+$/.test(phone) || digits.length < 10 || digits.length > 15) return { field: 'samplePhone', message: 'Geçerli bir telefon numarası yazın.' };
+    if (!/^\+?[0-9 ()-]+$/.test(phone) || digits.length < 7 || digits.length > 15) return { field: 'samplePhone', message: 'Geçerli bir telefon numarası yazın.' };
     if (address.length < 10) return { field: 'sampleAddress', message: 'Numunenin gönderileceği açık adresi yazın.' };
     const products = (input.products || []).filter(id => PRODUCTS.some(p => p[0] === id));
     if (!products.length) return { field: 'sampleProducts', message: 'İlgilendiğiniz en az bir ürünü işaretleyin.' };
@@ -2421,6 +2384,11 @@ if(typeof document!=='undefined')root.fetch('/api/lead-capabilities',{credential
   }
   const saveImage = (code, image) => withStore('readwrite', s => s.put({ code, image, at: Date.now() }));
   const loadImage = code => withStore('readonly', s => s.get(code));
+  const IMAGE_TTL_MS = 7 * 24 * 60 * 60 * 1000;
+  const fresh = (rec, now) => !!rec && Number.isFinite(rec.at) && rec.at <= now && now - rec.at < IMAGE_TTL_MS;
+  const pruneImages = (now = Date.now()) => withStore('readwrite', s => {
+    const all = s.getAll(); all.onsuccess = () => { for (const rec of all.result || []) if (!fresh(rec, now)) s.delete(rec.code); }; return all;
+  });
 
   let current = null, currentKey = '';
   function code() { return current ? current.c : null; }
@@ -2437,6 +2405,7 @@ if(typeof document!=='undefined')root.fetch('/api/lead-capabilities',{credential
   function fileName() { const c = code(); return c ? 'HijyenLab-On-Teklif-' + c + '.jpg' : 'HijyenLab-On-Teklif.jpg'; }
 
   function mount(doc) {
+    pruneImages().catch(() => {});
     const summary = doc.getElementById('summary');
     if (summary && !doc.getElementById('reorderPanel')) {
       const panel = doc.createElement('section'); panel.id = 'reorderPanel'; panel.hidden = true;
@@ -2503,10 +2472,10 @@ if(typeof document!=='undefined')root.fetch('/api/lead-capabilities',{credential
     other.addEventListener('click', () => { box.remove(); try { root.history.replaceState(null, '', root.location.pathname + root.location.search); } catch {} });
     box.append(h, figure, facts, label, error, send, note, other);
     const nav = main.querySelector('nav'); if (nav) nav.before(box); else main.prepend(box);
-    loadImage(order.c).then(rec => { if (rec && typeof rec.image === 'string' && rec.image.startsWith('data:image/')) { figure.src = rec.image; figure.hidden = false; } }).catch(() => {});
+    loadImage(order.c).then(rec => { if (fresh(rec, Date.now()) && typeof rec.image === 'string' && rec.image.startsWith('data:image/')) { figure.src = rec.image; figure.hidden = false; } }).catch(() => {});
   }
 
-  const api = { newCode, encode, decode, linkFor, fromHash, message, normalize, minimumFor, code, ensure, fileName, mount };
+  const api = { newCode, encode, decode, linkFor, fromHash, message, normalize, minimumFor, code, ensure, fileName, mount, pruneImages, IMAGE_TTL_MS };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else {
     root.HijyenLabReorder = api;
@@ -3255,9 +3224,6 @@ function rotateBy(img,mask,angle){ // img: RGBA, mask: 0/1; açı radyan (poziti
   const ix=Math.min(w-2,Math.floor(x)),iy=Math.min(h-2,Math.floor(y)),fx=x-ix,fy=y-iy;for(let k=0;k<3;k++){const i00=(iy*w+ix)*4+k;out[o+k]=(img.data[i00]*(1-fx)+img.data[i00+4]*fx)*(1-fy)+(img.data[i00+w*4]*(1-fx)+img.data[i00+w*4+4]*fx)*fy;}out[o+3]=255;
   om[Y*W+X]=mask[Math.round(y)*w+Math.round(x)];}
  return {img:{data:out,w:W,h:H},mask:{m:om,w:W,h:H}};}
-function clsTensor(img,box){const [x0,y0,x1,y1]=box,pad=Math.round((y1-y0)*.15),X0=Math.max(0,x0-pad),Y0=Math.max(0,y0-pad),X1=Math.min(img.w,x1+pad),Y1=Math.min(img.h,y1+pad),cw=X1-X0,ch=Y1-Y0,W=Math.min(192,Math.ceil(48*cw/ch)),t=new Float32Array(3*48*192);
- for(let y=0;y<48;y++)for(let x=0;x<W;x++){const sx=X0+Math.min(cw-1,Math.floor(x*cw/W)),sy=Y0+Math.min(ch-1,Math.floor(y*ch/48)),j=(sy*img.w+sx)*4;t[y*192+x]=(img.data[j+2]/127.5)-1;t[48*192+y*192+x]=(img.data[j+1]/127.5)-1;t[2*48*192+y*192+x]=(img.data[j]/127.5)-1;}
- return {tensor:t,weight:x1-x0};}
 function palette(img,m,maxColors=4){const {data,w,h}=img,pts=[];for(let i=0;i<w*h;i+=Math.max(1,Math.floor(w*h/40000)))if(m[i]){const j=i*4;pts.push(toLab(data[j],data[j+1],data[j+2]));}
  if(!pts.length)return [];let best=null;
  for(let k=1;k<=maxColors;k++){const L=pts.map(p=>p[0]).sort((a,b)=>a-b);let cent=[...Array(k)].map((_,j)=>{const t=L[Math.floor((j+.5)/k*L.length)];return pts.reduce((b,p)=>Math.abs(p[0]-t)<Math.abs(b[0]-t)?p:b,pts[0]).slice();});
@@ -3324,9 +3290,9 @@ function dewarpLines(img,mask){const curves=baselineCurves(mask.m,mask.w,mask.h)
    for(let k=0;k<3;k++)out[o+k]=img.data[(iy*w+X)*4+k]*(1-fy)+img.data[((iy+1)*w+X)*4+k]*fy;out[o+3]=255;om[Y*w+X]=mask.m[Math.round(y)*w+X];}}
  const after=baselineCurves(om,w,h),score=cs=>cs.reduce((a,c)=>a+dev(c),0)/Math.max(1,cs.length);if(!(score(after)<score(curves)*.9))return null;
  return {img:{data:out,w,h},mask:{m:om,w,h}};}
-async function uprightView(v,classify){if(v.kind!=='frontal')return v;const flip={img:rotateRGBA(v.img,2),mask:rotateMask(v.mask.m,v.mask.w,v.mask.h,2),kind:v.kind+'+180'};
- const score=async c=>{const gl=glyphLines(c.mask.m,c.mask.w,c.mask.h).slice(0,6);if(!gl.length)return null;if(classify){const items=gl.map(l=>({...clsTensor(c.img,l.box),weight:l.count*l.height}));const P=await classify(items.map(i=>i.tensor));let s=0,w=0;P.forEach((p,i)=>{s+=p*items[i].weight;w+=items[i].weight;});return w?s/w:null;}return uprightEvidence(c.mask.m,c.mask.w,c.mask.h);};
- const a=await score(v),b=await score(flip);return a!=null&&b!=null&&b>a+(classify?.3:5)?flip:v;}
+async function uprightView(v){if(v.kind!=='frontal')return v;const flip={img:rotateRGBA(v.img,2),mask:rotateMask(v.mask.m,v.mask.w,v.mask.h,2),kind:v.kind+'+180'};
+ const score=async c=>{const gl=glyphLines(c.mask.m,c.mask.w,c.mask.h).slice(0,6);if(!gl.length)return null;return uprightEvidence(c.mask.m,c.mask.w,c.mask.h);};
+ const a=await score(v),b=await score(flip);return a!=null&&b!=null&&b>a+5?flip:v;}
 function restoreOutline(out,palRgb){const {data,w:W,h:H}=out;if(!palRgb||palRgb.length<2)return 0;const lum=p=>.3*p[0]+.59*p[1]+.11*p[2];
  const N=W*H,lab=new Int8Array(N).fill(-1);for(let i=0;i<N;i++){if(data[i*4+3]<128)continue;let bi=0,bd=1e9;palRgb.forEach((p,q)=>{const d=(data[i*4]-p[0])**2+(data[i*4+1]-p[1])**2+(data[i*4+2]-p[2])**2;if(d<bd){bd=d;bi=q;}});lab[i]=bi;}
  const cnt=palRgb.map(()=>0);for(const v of lab)if(v>=0)cnt[v]++;let O=0;palRgb.forEach((p,q)=>{if(lum(p)<lum(palRgb[O]))O=q;});let F=-1;cnt.forEach((n,q)=>{if(q!==O&&lum(palRgb[q])>lum(palRgb[O])+50&&(F<0||n>cnt[F]))F=q;});if(F<0||cnt[F]<500)return 0;
@@ -3420,7 +3386,7 @@ function annotatedPrint(data,w,h){const N=w*h,red=new Uint8Array(N),lum=new Floa
  let out;if(VT2){try{const vr=VT2.render([{field:F,color:col}],cw,ch,W2,H2,{minArea:3,tol:.5});out={data:vr.data,w:W2,h:H2,svg:vr.svg,vector:true};}catch(e){}}
  if(!out){const d=new Uint8ClampedArray(cw*ch*4);for(let i=0;i<cw*ch;i++){d[i*4]=col[0];d[i*4+1]=col[1];d[i*4+2]=col[2];d[i*4+3]=F[i]>.5?255:0;}out={data:d,w:cw,h:ch};}
  return {ok:true,svg:out.svg||null,vector:!!out.vector,annotated:true,confidence:.5,glyphFraction:1,glyphFractionRaw:1,image:out,palette:['#'+col.map(v=>v.toString(16).padStart(2,'0')).join('')],surface:'#ffffff',quarterTurns:0,orientationSource:'annotation',method:'local-annotated-print',diagnostics:[{annotated:true,marks:marks.length}]};}
-async function extract(data,w,h,{classify=null,candidates=3,recognize=null,createCanvas=null,redrawText=null,progress=null}={}){
+async function extract(data,w,h,{candidates=3,progress=null}={}){
  const stage=async name=>{if(progress)await progress(name);};
  {const d=downscale(data,w,h,2048);data=d.data;w=d.w;h=d.h;}
  {const an=annotatedPrint(data,w,h);if(an)return an;}
@@ -3449,9 +3415,7 @@ async function extract(data,w,h,{classify=null,candidates=3,recognize=null,creat
   const inkFrac=ink/(rect.w*rect.h);if(inkFrac<.004||inkFrac>.6){tried.push({reason:'ink-out-of-range',inkFrac});continue;}
   await stage('candidate');
   const o=orientation(mask,rect.w,rect.h);let q=o.quarterTurns,source='geometry',confidence=0;
-  if(classify){const P=[];const turns=[o.base,o.base+2];for(const turn of turns){const img=rotateRGBA(flat,turn),mm=rotateMask(mask,rect.w,rect.h,turn).m,gl=glyphLines(mm,img.w,img.h).slice(0,8);if(!gl.length){P.push(null);continue;}
-    const items=gl.map(l=>({...clsTensor(img,l.box),weight:Math.max(.5,l.count-2)**1.5*l.height}));const probs=await classify(items.map(i=>i.tensor));let s=0,wt=0;probs.forEach((p,i)=>{s+=p*items[i].weight;wt+=items[i].weight;});P.push(wt?s/wt:null);}
-   const valid=P.map((p,i)=>({p,t:turns[i]%4})).filter(v=>v.p!=null).sort((a,b)=>b.p-a.p);if(valid.length>=2){confidence=valid[0].p-valid[1].p;const opposite=valid.find(v=>(v.t+2)%4===valid[0].t);if(opposite)confidence=Math.min(confidence*2,valid[0].p-opposite.p);if(confidence>=.25){q=valid[0].t;source='local-orientation-model';}}}else confidence=.5;
+  confidence=.5;
   const {comps}=components(mask,rect.w,rect.h);const maxShare=comps.reduce((m,c)=>Math.max(m,c.n),0)/Math.max(1,ink);const lines=textLines(rotateMask(mask,rect.w,rect.h,q).m,q%2?rect.h:rect.w,q%2?rect.w:rect.h).length;
   const rm=rotateMask(mask,rect.w,rect.h,q),gls=glyphLines(rm.m,rm.w,rm.h);let glyphInk=0;{const inBox=new Uint8Array(rm.w*rm.h);for(const l of gls){const [x0,y0,x1,y1]=l.box;for(let y=y0;y<y1;y++)for(let x=x0;x<x1;x++)inBox[y*rm.w+x]=1;}for(let i=0;i<inBox.length;i++)if(inBox[i]&&rm.m[i])glyphInk++;}
   const glyphFrac=glyphInk/Math.max(1,ink);
@@ -3463,7 +3427,7 @@ async function extract(data,w,h,{classify=null,candidates=3,recognize=null,creat
  {let {cand,rect,flat,mask,surface,q,source,inkFrac,quality}=ok[0];
   if(.3*surface[0]+.59*surface[1]+.11*surface[2]<80){const m2=cleanInk(inkMaskLightOnDark(flat,true),rect.w,rect.h),gN=m=>glyphLines(m,rect.w,rect.h).filter(l=>l.count>=3).reduce((t,l)=>t+l.count,0);if(gN(m2)>gN(mask)+1)mask=m2;}
   if(Math.max(rect.w,rect.h)<1100&&.3*surface[0]+.59*surface[1]+.11*surface[2]>=140){const r2=rectify(data,w,h,cand.quad,1400,2.5);if(Math.max(r2.w,r2.h)>Math.max(rect.w,rect.h)*1.2){const s2=surfaceColor(r2.data,r2.w,r2.h),f2=flatten(r2,s2),m2=cleanInk(inkMask(f2,s2),r2.w,r2.h);let n2=0;for(const v of m2)n2+=v;if(n2>0){rect=r2;surface=s2;flat=f2;mask=m2;}}}
-  globalThis.__frontal=null;const img0=rotateRGBA(flat,q),mm0=rotateMask(mask,rect.w,rect.h,q),mmA={...mm0,m:brandGroup(dropOutliers(mm0.m,mm0.w,mm0.h,inkContrast(img0,surface),img0),mm0.w,mm0.h)},view0=(await stage('frontal'),frontalChoose(img0,mmA)),viewU=await uprightView(view0,classify),dw=(await stage('dewarp'),dewarpLines(viewU.img,viewU.mask)),view=dw?{...viewU,img:dw.img,mask:dw.mask}:viewU,img=view.img,mm=view.mask,core=boxErode(mm.m,mm.w,mm.h,1);let coreN=0;for(const v of core)coreN+=v;const pal=palette(img,coreN>200?core:mm.m);// Koyu zemin üzerindeki açık baskı (tabela, neon): yüzey rengi de tasarımın parçasıdır; düz, tam kaplayan zeminle çizilir
+  globalThis.__frontal=null;const img0=rotateRGBA(flat,q),mm0=rotateMask(mask,rect.w,rect.h,q),mmA={...mm0,m:brandGroup(dropOutliers(mm0.m,mm0.w,mm0.h,inkContrast(img0,surface),img0),mm0.w,mm0.h)},view0=(await stage('frontal'),frontalChoose(img0,mmA)),viewU=await uprightView(view0),dw=(await stage('dewarp'),dewarpLines(viewU.img,viewU.mask)),view=dw?{...viewU,img:dw.img,mask:dw.mask}:viewU,img=view.img,mm=view.mask,core=boxErode(mm.m,mm.w,mm.h,1);let coreN=0;for(const v of core)coreN+=v;const pal=palette(img,coreN>200?core:mm.m);// Koyu zemin üzerindeki açık baskı (tabela, neon): yüzey rengi de tasarımın parçasıdır; düz, tam kaplayan zeminle çizilir
   const lumS=.3*surface[0]+.59*surface[1]+.11*surface[2],lumInk=pal.length?Math.max(...pal.map(p=>p[0]))*2.55:0,lightOnDark=lumS<110&&lumInk>lumS+40;
   const repair=(()=>{const G=glyphLines(mm.m,mm.w,mm.h),W2=mm.w,H2=mm.h,mask=mm.m.slice(),solid=new Uint8Array(W2*H2);if(!G.length)return {mask,solid:null};
    for(const l of G){const [x0,y0,x1,y1]=l.box,pad=Math.round(l.height*.15),X0=Math.max(0,x0-pad),Y0=Math.max(0,y0-pad),X1=Math.min(W2,x1+pad),Y1=Math.min(H2,y1+pad),w2=X1-X0,h2=Y1-Y0;if(w2<4||h2<4)continue;
@@ -3487,12 +3451,7 @@ async function extract(data,w,h,{classify=null,candidates=3,recognize=null,creat
   const out=renderClean(img,repair.mask,surface.map(Math.round),pal,2000,lightOnDark,repair.solid,showRgb);if(!out)return {ok:false,reason:'empty'};
   const veryDark=.3*surface[0]+.59*surface[1]+.11*surface[2]<70; // gerçek koyu tabela/neon (gri ambalaj zemini değil)
   const outlineFixed=lightOnDark?(veryDark?removeGlow(out,pal.map(labToRgb),surface.map(Math.round)):0):restoreOutline(out,showRgb||pal.map(labToRgb));
-  let textRedraw=null;const TR=redrawText||(typeof root!=='undefined'&&root.TextRedraw);if(recognize&&createCanvas&&TR){try{const rd=(()=>{if(!lightOnDark||pal.length<2)return {m:repair.mask,pal:pal.map(labToRgb)};
-   const P=pal.map(labToRgb),L=p=>.3*p[0]+.59*p[1]+.11*p[2],core=P.reduce((b,p,k)=>L(p)>L(P[b])?k:b,0),cm=new Uint8Array(repair.mask.length);
-   for(let i=0;i<cm.length;i++){if(!repair.mask[i])continue;const j=i*4;let bi=0,bd=1e9;P.forEach((p,q)=>{const d=(img.data[j]-p[0])**2+(img.data[j+1]-p[1])**2+(img.data[j+2]-p[2])**2;if(d<bd){bd=d;bi=q;}});if(bi===core)cm[i]=1;}
-   return {m:cm,pal:[P[core]]};})();
-  const neonFonts=lightOnDark&&outlineFixed&&TR.FONTS?TR.FONTS.filter(f=>/quicksand|comfortaa|varela-round|m-plus-rounded/.test(f.family)&&f.weight<=500):null; // neon: yuvarlak, tek çizgili yazı tipleri
-  textRedraw=await TR.redraw({...(neonFonts&&neonFonts.length?{fonts:neonFonts,relaxed:true}:{}),img,mask:{m:rd.m,w:mm.w,h:mm.h},out,palette:rd.pal,drawPalette:lightOnDark?null:showRgb,surface,opaqueGround:lightOnDark,recognize,createCanvas});}catch(e){textRedraw={error:String(e&&e.message||e)};}}
+  const textRedraw=null; // yazılar yeniden çizilmez (model yok); fotoğraftaki temizlenmiş hâli kalır
   const isoRemoved=lightOnDark&&veryDark?dropIsolated(out):0;
   if(lightOnDark&&(outlineFixed||isoRemoved||(textRedraw&&textRedraw.replaced))){const {data:D,w:W,h:H}=out,g=[D[0],D[1],D[2]];let x0=W,y0=H,x1=-1,y1=-1;for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=(y*W+x)*4;if(Math.abs(D[i]-g[0])+Math.abs(D[i+1]-g[1])+Math.abs(D[i+2]-g[2])>=30){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;}}
    if(x1>x0&&y1>y0){const pd=Math.round(Math.max(x1-x0,y1-y0)*.04);x0=Math.max(0,x0-pd);y0=Math.max(0,y0-pd);x1=Math.min(W-1,x1+pd);y1=Math.min(H-1,y1+pd);const nw=x1-x0+1,nh=y1-y0+1;
@@ -3502,336 +3461,31 @@ async function extract(data,w,h,{classify=null,candidates=3,recognize=null,creat
   return {ok:true,svg:out.svg||null,vector:!!out.vector,textRedraw,lightOnDark,confidence:ok[0].diag.confidence,glyphFractionRaw:ok[0].diag.glyphFrac,glyphFraction:+(finalGlyph/Math.max(1,finalInk)).toFixed(2),quality,alternatives:ok.length-1,diagnostics:ok.map(t=>({...t.diag,quality:+t.quality.toFixed(4)})),image:out,palette:pal.map(labToRgb).map(c=>'#'+c.map(v=>v.toString(16).padStart(2,'0')).join('')),surface:'#'+surface.map(v=>Math.round(v).toString(16).padStart(2,'0')).join(''),quad:cand.quad,quarterTurns:q,orientationSource:source,inkFraction:inkFrac,surfaceScore:cand.score,method:'local-product-photo-v1'};
  }
 }
-const api=Object.freeze({_conic:conicRatio,frontalize,frontalMetrics,textGeometry,collectFeatures,frontalTransform,refineQuad,glyphLines,extract,findSurface,textLines,clsTensor,palette,renderClean,rectify,surfaceColor,flatten,inkMask,cleanInk,orientation,rotateRGBA,_internal:{homography,rotateMask,uprightEvidence,lineScore,downscale,kmeans,closeMask,components,fillHoles,hull,minAreaRect,bestQuad,toLab}});
+const api=Object.freeze({_conic:conicRatio,frontalize,frontalMetrics,textGeometry,collectFeatures,frontalTransform,refineQuad,glyphLines,extract,findSurface,textLines,palette,renderClean,rectify,surfaceColor,flatten,inkMask,cleanInk,orientation,rotateRGBA,_internal:{homography,rotateMask,uprightEvidence,lineScore,downscale,kmeans,closeMask,components,fillHoles,hull,minAreaRect,bestQuad,toLab}});
 if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.ProductPhoto=api;
-})(typeof globalThis!=='undefined'?globalThis:this);
-;
-(function(root){'use strict';
-const PP=typeof module!=='undefined'&&module.exports?require('./product-photo.js'):root.ProductPhoto;
-const FONTS=[
- {family:'HLR Inter',file:'Inter-Regular',kind:'sans',weight:400},{family:'HLR Inter SemiBold',file:'Inter-SemiBold',kind:'sans',weight:600},
- {family:'HLR Inter Bold',file:'Inter-Bold',kind:'sans',weight:700},{family:'HLR Inter Black',file:'Inter-Black',kind:'sans',weight:900},
- {family:'HLR DejaVu Sans',file:'DejaVuSans',kind:'sans',weight:400},{family:'HLR DejaVu Sans Bold',file:'DejaVuSans-Bold',kind:'sans',weight:700},
- {family:'HLR Carlito',file:'Carlito-Regular',kind:'sans',weight:400},{family:'HLR Carlito Bold',file:'Carlito-Bold',kind:'sans',weight:700},
- {family:'HLR DejaVu Serif',file:'DejaVuSerif',kind:'serif',weight:400},{family:'HLR DejaVu Serif Bold',file:'DejaVuSerif-Bold',kind:'serif',weight:700},
- {family:'HLR Caladea',file:'Caladea-Regular',kind:'serif',weight:400},{family:'HLR Caladea Bold',file:'Caladea-Bold',kind:'serif',weight:700}];
-const EXTRA_FONTS=[{family:'HLR bebas-neue 400',file:'fs-bebas-neue-400',kind:'sans',weight:400},{family:'HLR cinzel 400',file:'fs-cinzel-400',kind:'serif',weight:400},{family:'HLR cinzel 500',file:'fs-cinzel-500',kind:'serif',weight:500},{family:'HLR cinzel 600',file:'fs-cinzel-600',kind:'serif',weight:600},{family:'HLR cinzel 700',file:'fs-cinzel-700',kind:'serif',weight:700},{family:'HLR cinzel 800',file:'fs-cinzel-800',kind:'serif',weight:800},{family:'HLR cormorant-garamond 400',file:'fs-cormorant-garamond-400',kind:'serif',weight:400},{family:'HLR cormorant-garamond 500',file:'fs-cormorant-garamond-500',kind:'serif',weight:500},{family:'HLR cormorant-garamond 600',file:'fs-cormorant-garamond-600',kind:'serif',weight:600},{family:'HLR cormorant-garamond 700',file:'fs-cormorant-garamond-700',kind:'serif',weight:700},{family:'HLR josefin-sans 400',file:'fs-josefin-sans-400',kind:'sans',weight:400},{family:'HLR josefin-sans 500',file:'fs-josefin-sans-500',kind:'sans',weight:500},{family:'HLR josefin-sans 600',file:'fs-josefin-sans-600',kind:'sans',weight:600},{family:'HLR josefin-sans 700',file:'fs-josefin-sans-700',kind:'sans',weight:700},{family:'HLR jost 400',file:'fs-jost-400',kind:'sans',weight:400},{family:'HLR jost 500',file:'fs-jost-500',kind:'sans',weight:500},{family:'HLR jost 600',file:'fs-jost-600',kind:'sans',weight:600},{family:'HLR jost 700',file:'fs-jost-700',kind:'sans',weight:700},{family:'HLR jost 800',file:'fs-jost-800',kind:'sans',weight:800},{family:'HLR kumbh-sans 400',file:'fs-kumbh-sans-400',kind:'sans',weight:400},{family:'HLR kumbh-sans 500',file:'fs-kumbh-sans-500',kind:'sans',weight:500},{family:'HLR kumbh-sans 600',file:'fs-kumbh-sans-600',kind:'sans',weight:600},{family:'HLR kumbh-sans 700',file:'fs-kumbh-sans-700',kind:'sans',weight:700},{family:'HLR kumbh-sans 800',file:'fs-kumbh-sans-800',kind:'sans',weight:800},{family:'HLR lato 400',file:'fs-lato-400',kind:'sans',weight:400},{family:'HLR lato 700',file:'fs-lato-700',kind:'sans',weight:700},{family:'HLR league-spartan 400',file:'fs-league-spartan-400',kind:'sans',weight:400},{family:'HLR league-spartan 500',file:'fs-league-spartan-500',kind:'sans',weight:500},{family:'HLR league-spartan 600',file:'fs-league-spartan-600',kind:'sans',weight:600},{family:'HLR league-spartan 700',file:'fs-league-spartan-700',kind:'sans',weight:700},{family:'HLR league-spartan 800',file:'fs-league-spartan-800',kind:'sans',weight:800},{family:'HLR lora 400',file:'fs-lora-400',kind:'serif',weight:400},{family:'HLR lora 500',file:'fs-lora-500',kind:'serif',weight:500},{family:'HLR lora 600',file:'fs-lora-600',kind:'serif',weight:600},{family:'HLR lora 700',file:'fs-lora-700',kind:'serif',weight:700},{family:'HLR merriweather 400',file:'fs-merriweather-400',kind:'serif',weight:400},{family:'HLR merriweather 500',file:'fs-merriweather-500',kind:'serif',weight:500},{family:'HLR merriweather 600',file:'fs-merriweather-600',kind:'serif',weight:600},{family:'HLR merriweather 700',file:'fs-merriweather-700',kind:'serif',weight:700},{family:'HLR merriweather 800',file:'fs-merriweather-800',kind:'serif',weight:800},{family:'HLR montserrat 400',file:'fs-montserrat-400',kind:'sans',weight:400},{family:'HLR montserrat 500',file:'fs-montserrat-500',kind:'sans',weight:500},{family:'HLR montserrat 600',file:'fs-montserrat-600',kind:'sans',weight:600},{family:'HLR montserrat 700',file:'fs-montserrat-700',kind:'sans',weight:700},{family:'HLR montserrat 800',file:'fs-montserrat-800',kind:'sans',weight:800},{family:'HLR nunito 400',file:'fs-nunito-400',kind:'sans',weight:400},{family:'HLR nunito 500',file:'fs-nunito-500',kind:'sans',weight:500},{family:'HLR nunito 600',file:'fs-nunito-600',kind:'sans',weight:600},{family:'HLR nunito 700',file:'fs-nunito-700',kind:'sans',weight:700},{family:'HLR nunito 800',file:'fs-nunito-800',kind:'sans',weight:800},{family:'HLR open-sans 400',file:'fs-open-sans-400',kind:'sans',weight:400},{family:'HLR open-sans 500',file:'fs-open-sans-500',kind:'sans',weight:500},{family:'HLR open-sans 600',file:'fs-open-sans-600',kind:'sans',weight:600},{family:'HLR open-sans 700',file:'fs-open-sans-700',kind:'sans',weight:700},{family:'HLR open-sans 800',file:'fs-open-sans-800',kind:'sans',weight:800},{family:'HLR oswald 400',file:'fs-oswald-400',kind:'sans',weight:400},{family:'HLR oswald 500',file:'fs-oswald-500',kind:'sans',weight:500},{family:'HLR oswald 600',file:'fs-oswald-600',kind:'sans',weight:600},{family:'HLR oswald 700',file:'fs-oswald-700',kind:'sans',weight:700},{family:'HLR outfit 400',file:'fs-outfit-400',kind:'sans',weight:400},{family:'HLR outfit 500',file:'fs-outfit-500',kind:'sans',weight:500},{family:'HLR outfit 600',file:'fs-outfit-600',kind:'sans',weight:600},{family:'HLR outfit 700',file:'fs-outfit-700',kind:'sans',weight:700},{family:'HLR outfit 800',file:'fs-outfit-800',kind:'sans',weight:800},{family:'HLR playfair-display 400',file:'fs-playfair-display-400',kind:'serif',weight:400},{family:'HLR playfair-display 500',file:'fs-playfair-display-500',kind:'serif',weight:500},{family:'HLR playfair-display 600',file:'fs-playfair-display-600',kind:'serif',weight:600},{family:'HLR playfair-display 700',file:'fs-playfair-display-700',kind:'serif',weight:700},{family:'HLR playfair-display 800',file:'fs-playfair-display-800',kind:'serif',weight:800},{family:'HLR poppins 400',file:'fs-poppins-400',kind:'sans',weight:400},{family:'HLR poppins 500',file:'fs-poppins-500',kind:'sans',weight:500},{family:'HLR poppins 600',file:'fs-poppins-600',kind:'sans',weight:600},{family:'HLR poppins 700',file:'fs-poppins-700',kind:'sans',weight:700},{family:'HLR poppins 800',file:'fs-poppins-800',kind:'sans',weight:800},{family:'HLR quicksand 400',file:'fs-quicksand-400',kind:'sans',weight:400},{family:'HLR quicksand 500',file:'fs-quicksand-500',kind:'sans',weight:500},{family:'HLR quicksand 600',file:'fs-quicksand-600',kind:'sans',weight:600},{family:'HLR quicksand 700',file:'fs-quicksand-700',kind:'sans',weight:700},{family:'HLR raleway 400',file:'fs-raleway-400',kind:'sans',weight:400},{family:'HLR raleway 500',file:'fs-raleway-500',kind:'sans',weight:500},{family:'HLR raleway 600',file:'fs-raleway-600',kind:'sans',weight:600},{family:'HLR raleway 700',file:'fs-raleway-700',kind:'sans',weight:700},{family:'HLR raleway 800',file:'fs-raleway-800',kind:'sans',weight:800},{family:'HLR roboto 400',file:'fs-roboto-400',kind:'sans',weight:400},{family:'HLR roboto 500',file:'fs-roboto-500',kind:'sans',weight:500},{family:'HLR roboto 600',file:'fs-roboto-600',kind:'sans',weight:600},{family:'HLR roboto 700',file:'fs-roboto-700',kind:'sans',weight:700},{family:'HLR roboto 800',file:'fs-roboto-800',kind:'sans',weight:800},{family:'HLR baloo-2 400',file:'fs-baloo-2-400',kind:'sans',weight:400},{family:'HLR baloo-2 500',file:'fs-baloo-2-500',kind:'sans',weight:500},{family:'HLR baloo-2 600',file:'fs-baloo-2-600',kind:'sans',weight:600},{family:'HLR baloo-2 700',file:'fs-baloo-2-700',kind:'sans',weight:700},{family:'HLR baloo-2 800',file:'fs-baloo-2-800',kind:'sans',weight:800},{family:'HLR baloo-bhai-2 400',file:'fs-baloo-bhai-2-400',kind:'sans',weight:400},{family:'HLR baloo-bhai-2 500',file:'fs-baloo-bhai-2-500',kind:'sans',weight:500},{family:'HLR baloo-bhai-2 600',file:'fs-baloo-bhai-2-600',kind:'sans',weight:600},{family:'HLR baloo-bhai-2 700',file:'fs-baloo-bhai-2-700',kind:'sans',weight:700},{family:'HLR baloo-bhai-2 800',file:'fs-baloo-bhai-2-800',kind:'sans',weight:800},{family:'HLR chakra-petch 400',file:'fs-chakra-petch-400',kind:'sans',weight:400},{family:'HLR chakra-petch 500',file:'fs-chakra-petch-500',kind:'sans',weight:500},{family:'HLR chakra-petch 600',file:'fs-chakra-petch-600',kind:'sans',weight:600},{family:'HLR chakra-petch 700',file:'fs-chakra-petch-700',kind:'sans',weight:700},{family:'HLR comfortaa 400',file:'fs-comfortaa-400',kind:'sans',weight:400},{family:'HLR comfortaa 500',file:'fs-comfortaa-500',kind:'sans',weight:500},{family:'HLR comfortaa 600',file:'fs-comfortaa-600',kind:'sans',weight:600},{family:'HLR comfortaa 700',file:'fs-comfortaa-700',kind:'sans',weight:700},{family:'HLR days-one 400',file:'fs-days-one-400',kind:'sans',weight:400},{family:'HLR dosis 400',file:'fs-dosis-400',kind:'sans',weight:400},{family:'HLR dosis 500',file:'fs-dosis-500',kind:'sans',weight:500},{family:'HLR dosis 600',file:'fs-dosis-600',kind:'sans',weight:600},{family:'HLR dosis 700',file:'fs-dosis-700',kind:'sans',weight:700},{family:'HLR dosis 800',file:'fs-dosis-800',kind:'sans',weight:800},{family:'HLR exo-2 400',file:'fs-exo-2-400',kind:'sans',weight:400},{family:'HLR exo-2 500',file:'fs-exo-2-500',kind:'sans',weight:500},{family:'HLR exo-2 600',file:'fs-exo-2-600',kind:'sans',weight:600},{family:'HLR exo-2 700',file:'fs-exo-2-700',kind:'sans',weight:700},{family:'HLR exo-2 800',file:'fs-exo-2-800',kind:'sans',weight:800},{family:'HLR exo-2 900',file:'fs-exo-2-900',kind:'sans',weight:900},{family:'HLR fredoka 400',file:'fs-fredoka-400',kind:'sans',weight:400},{family:'HLR fredoka 500',file:'fs-fredoka-500',kind:'sans',weight:500},{family:'HLR fredoka 600',file:'fs-fredoka-600',kind:'sans',weight:600},{family:'HLR fredoka 700',file:'fs-fredoka-700',kind:'sans',weight:700},{family:'HLR kanit 400',file:'fs-kanit-400',kind:'sans',weight:400},{family:'HLR kanit 500',file:'fs-kanit-500',kind:'sans',weight:500},{family:'HLR kanit 600',file:'fs-kanit-600',kind:'sans',weight:600},{family:'HLR kanit 700',file:'fs-kanit-700',kind:'sans',weight:700},{family:'HLR kanit 800',file:'fs-kanit-800',kind:'sans',weight:800},{family:'HLR kanit 900',file:'fs-kanit-900',kind:'sans',weight:900},{family:'HLR lilita-one 400',file:'fs-lilita-one-400',kind:'sans',weight:400},{family:'HLR m-plus-rounded-1c 400',file:'fs-m-plus-rounded-1c-400',kind:'sans',weight:400},{family:'HLR m-plus-rounded-1c 500',file:'fs-m-plus-rounded-1c-500',kind:'sans',weight:500},{family:'HLR m-plus-rounded-1c 700',file:'fs-m-plus-rounded-1c-700',kind:'sans',weight:700},{family:'HLR m-plus-rounded-1c 800',file:'fs-m-plus-rounded-1c-800',kind:'sans',weight:800},{family:'HLR m-plus-rounded-1c 900',file:'fs-m-plus-rounded-1c-900',kind:'sans',weight:900},{family:'HLR righteous 400',file:'fs-righteous-400',kind:'sans',weight:400},{family:'HLR rubik 400',file:'fs-rubik-400',kind:'sans',weight:400},{family:'HLR rubik 500',file:'fs-rubik-500',kind:'sans',weight:500},{family:'HLR rubik 600',file:'fs-rubik-600',kind:'sans',weight:600},{family:'HLR rubik 700',file:'fs-rubik-700',kind:'sans',weight:700},{family:'HLR rubik 800',file:'fs-rubik-800',kind:'sans',weight:800},{family:'HLR rubik 900',file:'fs-rubik-900',kind:'sans',weight:900},{family:'HLR russo-one 400',file:'fs-russo-one-400',kind:'sans',weight:400},{family:'HLR saira 400',file:'fs-saira-400',kind:'sans',weight:400},{family:'HLR saira 500',file:'fs-saira-500',kind:'sans',weight:500},{family:'HLR saira 600',file:'fs-saira-600',kind:'sans',weight:600},{family:'HLR saira 700',file:'fs-saira-700',kind:'sans',weight:700},{family:'HLR saira 800',file:'fs-saira-800',kind:'sans',weight:800},{family:'HLR saira 900',file:'fs-saira-900',kind:'sans',weight:900},{family:'HLR signika 400',file:'fs-signika-400',kind:'sans',weight:400},{family:'HLR signika 500',file:'fs-signika-500',kind:'sans',weight:500},{family:'HLR signika 600',file:'fs-signika-600',kind:'sans',weight:600},{family:'HLR signika 700',file:'fs-signika-700',kind:'sans',weight:700},{family:'HLR sofia-sans 400',file:'fs-sofia-sans-400',kind:'sans',weight:400},{family:'HLR sofia-sans 500',file:'fs-sofia-sans-500',kind:'sans',weight:500},{family:'HLR sofia-sans 600',file:'fs-sofia-sans-600',kind:'sans',weight:600},{family:'HLR sofia-sans 700',file:'fs-sofia-sans-700',kind:'sans',weight:700},{family:'HLR sofia-sans 800',file:'fs-sofia-sans-800',kind:'sans',weight:800},{family:'HLR sofia-sans 900',file:'fs-sofia-sans-900',kind:'sans',weight:900},{family:'HLR sora 400',file:'fs-sora-400',kind:'sans',weight:400},{family:'HLR sora 500',file:'fs-sora-500',kind:'sans',weight:500},{family:'HLR sora 600',file:'fs-sora-600',kind:'sans',weight:600},{family:'HLR sora 700',file:'fs-sora-700',kind:'sans',weight:700},{family:'HLR sora 800',file:'fs-sora-800',kind:'sans',weight:800},{family:'HLR tilt-warp 400',file:'fs-tilt-warp-400',kind:'sans',weight:400},{family:'HLR titillium-web 400',file:'fs-titillium-web-400',kind:'sans',weight:400},{family:'HLR titillium-web 600',file:'fs-titillium-web-600',kind:'sans',weight:600},{family:'HLR titillium-web 700',file:'fs-titillium-web-700',kind:'sans',weight:700},{family:'HLR titillium-web 900',file:'fs-titillium-web-900',kind:'sans',weight:900},{family:'HLR varela-round 400',file:'fs-varela-round-400',kind:'sans',weight:400}];FONTS.push(...EXTRA_FONTS);
-const MIN_CONF=.85,MIN_IOU=.78;
-function recTensor(img,box){const [x0,y0,x1,y1]=box,pad=Math.round((y1-y0)*.25),X0=Math.max(0,x0-pad),Y0=Math.max(0,y0-pad),X1=Math.min(img.w,x1+pad),Y1=Math.min(img.h,y1+pad),cw=X1-X0,ch=Y1-Y0,W=Math.min(1280,Math.max(48,Math.round(48*cw/ch)));
- const t=new Float32Array(3*48*W);for(let y=0;y<48;y++)for(let x=0;x<W;x++){const sx=X0+Math.min(cw-1,Math.floor(x*cw/W)),sy=Y0+Math.min(ch-1,Math.floor(y*ch/48)),j=(sy*img.w+sx)*4;t[y*W+x]=img.data[j+2]/127.5-1;t[48*W+y*W+x]=img.data[j+1]/127.5-1;t[2*48*W+y*W+x]=img.data[j]/127.5-1;}
- return {tensor:t,width:W,crop:[X0,Y0,X1,Y1]};}
-function ctcDecode(probs,T,C,keys){let s=[],prev=0;for(let k=0;k<T;k++){let bi=0,bv=-1;for(let q=0;q<C;q++){const v=probs[k*C+q];if(v>bv){bv=v;bi=q;}}if(bi!==prev&&bi!==0)s.push({ch:keys[bi]||'',p:bv,x:(k+.5)/T});prev=bi;}return s;}
-const TR_ABOVE={S:null,C:null,G:'Ğ',I:'İ',O:'Ö',U:'Ü',g:'ğ',o:'ö',u:'ü'},TR_BELOW={S:'Ş',C:'Ç',s:'ş',c:'ç'};
-function turkish(chars,line,comps,cropX0,cropW,m,w,h){const [x0,y0,x1,y1]=line.box,H=y1-y0;
- const inside=comps.filter(c=>{const b=c.box;return b[0]>=x0-1&&b[2]<=x1+1&&b[1]>=y0-H&&b[3]<=y1+H&&(b[3]-b[1])>=H*.5;});
- const med=a=>{const s=a.slice().sort((p,q)=>p-q);return s.length?s[s.length>>1]:0;};const top=inside.length?med(inside.map(c=>c.box[1])):y0,base=inside.length?med(inside.map(c=>c.box[3])):y1,CH=Math.max(4,base-top);
- const rowInk=(cx,hw,y)=>{let n=0;for(let x=Math.max(0,Math.round(cx-hw));x<Math.min(w,Math.round(cx+hw));x++)n+=m[y*w+x];return n;};
- const mark=(cx,hw,dir)=>{const start=Math.round(dir<0?top+CH*.3:base-CH*.3),lim=Math.round(dir<0?top-CH*.65:base+CH*.55);let y=start,body=-1;
-  for(;dir<0?y>=Math.max(0,lim):y<Math.min(h,lim);y+=dir){const r=rowInk(cx,hw,y);if(r>0)body=y;else if(body>=0&&Math.abs(y-body)>=1)break;}
-  if(body<0)return 0;const edge=body; // gövdenin bittiği satır
-  if(dir<0?edge<top-CH*.12:edge>base+CH*.12)return 0; // gövde ortak çizginin çok dışına taşıyorsa (büyük harf/uzun harf) işaret değil
-  let ink=0,rows=0;for(y=edge+dir*2;dir<0?y>=Math.max(0,lim):y<Math.min(h,lim);y+=dir){const r=rowInk(cx,hw,y);if(r){ink+=r;rows++;}else if(rows)break;}
-  return rows>=2&&rows<=CH*.4&&ink<=CH*CH*.2?ink:0;};
- const markAbove=(cx,hw)=>mark(cx,hw,-1),markBelow=(cx,hw)=>mark(cx,hw,1);
- const inkIn=(cx,hw,ya,yb)=>{let n=0;for(let y=Math.max(0,Math.round(ya));y<Math.min(h,Math.round(yb));y++)for(let x=Math.max(0,Math.round(cx-hw));x<Math.min(w,Math.round(cx+hw));x++)n+=m[y*w+x];return n;};
- const step=cropW/Math.max(2,chars.length+1);
- return chars.map(c=>{const cx=cropX0+c.x*cropW,hw=Math.max(CH*.18,step*.32),thr=Math.max(3,CH*CH*.004);let ch=c.ch;
-  const up=markAbove(cx,hw),dn=markBelow(cx,hw);
-  if(TR_ABOVE[ch]&&up>=thr)ch=TR_ABOVE[ch];else if(TR_BELOW[ch]&&dn>=thr)ch=TR_BELOW[ch];return {...c,ch};});}
-function normalize(text){let t=text.normalize('NFKC').replace(/\s+/g,' ').trim();
- t=t.split(' ').map(w=>{const up=(w.match(/[A-ZÇĞİÖŞÜ]/g)||[]).length,lo=(w.match(/[a-zçğıöşü]/g)||[]).length;return up>=2&&up>lo?w.replace(/i/g,'İ'):w;}).join(' ');return t;}
-function lineMask(m,w,box,lab,keepIds){const [x0,y0,x1,y1]=box,W=x1-x0,H=y1-y0,o=new Uint8Array(W*H);for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=(y+y0)*w+(x+x0);if(m[i]&&(!keepIds||keepIds.has(lab[i])))o[y*W+x]=1;}return {m:o,w:W,h:H};}
-function renderText(createCanvas,font,text,W,H){ // metni W×H kutuya mürekkep sınırlarıyla oturtur
- const big=200,c=createCanvas(Math.ceil(big*Math.max(1,text.length)*.9+40),Math.ceil(big*1.8)),g=c.getContext('2d');g.font=`${big}px "${font.family}"`;g.textBaseline='alphabetic';
- const m=g.measureText(text),ax=m.actualBoundingBoxLeft,aw=m.actualBoundingBoxLeft+m.actualBoundingBoxRight,ah=m.actualBoundingBoxAscent+m.actualBoundingBoxDescent;if(!(aw>0&&ah>0))return null;
- const sx=W/aw,sy=H/ah;return {sx,sy,ax,asc:m.actualBoundingBoxAscent,draw:(gg,X,Y,scaleX,scaleY)=>{gg.save();gg.translate(X,Y);gg.scale(scaleX,scaleY);gg.font=`${big}px "${font.family}"`;gg.textBaseline='alphabetic';gg.fillText(text,ax,m.actualBoundingBoxAscent);gg.restore();}};}
-function maskOf(createCanvas,W,H,drawFn){const c=createCanvas(W,H),g=c.getContext('2d');g.fillStyle='#000';drawFn(g);const d=g.getImageData(0,0,W,H).data,o=new Uint8Array(W*H);for(let i=0;i<W*H;i++)o[i]=d[i*4+3]>110?1:0;return o;}
-function dil(a,W,H){const o=new Uint8Array(W*H);for(let y=0;y<H;y++)for(let x=0;x<W;x++){if(!a[y*W+x])continue;for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const X=x+dx,Y=y+dy;if(X>=0&&Y>=0&&X<W&&Y<H)o[Y*W+X]=1;}}return o;}
-function compCount(mk,W,H,minN,maxH){const {comps}=PP._internal.components(mk,W,H);return comps.filter(c=>c.n>=minN&&(c.box[3]-c.box[1])<maxH).length;}
-function iou(a,b,W,H){const da=dil(a,W,H),db=dil(b,W,H);let na=0,nb=0,ta=0,tb=0;for(let k=0;k<a.length;k++){if(a[k]){na++;if(db[k])ta++;}if(b[k]){nb++;if(da[k])tb++;}}const p=nb?tb/nb:0,r=na?ta/na:0;return p+r?2*p*r/(p+r):0;}
-async function redraw({img,mask,out,palette,drawPalette=null,relaxed=false,surface,opaqueGround,recognize,createCanvas,fonts=FONTS,pause=null}){
- const breathe=async()=>{const w=pause&&pause();if(w)await w;};
- if(!recognize||!createCanvas||!out)return {replaced:0,lines:[]};
- const {w,h}=mask,m=mask.m;let maxLineH=0;const {lab,comps:allComps}=PP._internal.components(m,w,h),lines=PP.glyphLines(m,w,h).filter(l=>l.count>=2&&l.height>=10),report=[];for(const l of lines)maxLineH=Math.max(maxLineH,l.height);
- const [bx0,by0,bx1,by1]=out.box,k=out.w/(bx1-bx0);
- const oc=createCanvas(out.w,out.h),og=oc.getContext('2d'),id=og.createImageData(out.w,out.h);id.data.set(out.data);og.putImageData(id,0,0);let replaced=0;
- const used=[],done=new Set(),ALLF=fonts;let domW=null;const run=async(lineList,fonts,needMin,dry)=>{
- const Q=[...lineList];for(let qi=0;qi<Q.length;qi++){const line=Q[qi];
-  const r=recTensor(img,line.box);let rec;try{rec=await recognize(r.tensor,r.width);}catch{continue;}if(!rec)continue;
-  const chars=ctcDecode(rec.probs,rec.T,rec.C,rec.keys);if(chars.length<2)continue;const conf=chars.reduce((a,c)=>a+c.p,0)/chars.length;
-  if(chars.some(c=>/[^ -ɏ]/.test(c.ch.normalize('NFKC')))){report.push({skip:'non-latin'});continue;}
-  const plain=t=>t.normalize('NFKC').replace(/[ŞşÇçĞğÖöÜü]/g,c=>({Ş:'S',ş:'s',Ç:'C',ç:'c',Ğ:'G',ğ:'g',Ö:'O',ö:'o',Ü:'U',ü:'u'}[c])).replace(/İ/g,'I');
-  const cropX0=r.crop[0],cropW=r.crop[2]-r.crop[0],[lx0,ly0,lx1,ly1]=line.box,lh=ly1-ly0;
-  const bandY0=Math.max(0,Math.floor(ly0-lh*.08)),bandY1=Math.min(h,Math.ceil(ly1+lh*.08)),span=new Map();
-  const allC=allComps.map(c=>{const b=c.box;if(b[3]-b[1]<=lh*1.3||b[3]<=ly0||b[1]>=ly1||b[2]<lx0||b[0]>lx1)return c;let X0=1e9,Y0=1e9,X1=-1,Y1=-1,n=0;
-   for(let y=Math.max(b[1],bandY0);y<Math.min(b[3],bandY1);y++)for(let x=b[0];x<b[2];x++)if(lab[y*w+x]===c.id){n++;if(x<X0)X0=x;if(x>X1)X1=x;if(y<Y0)Y0=y;if(y>Y1)Y1=y;}
-   if(!n)return c;span.set(c.id,true);return {...c,n,box:[X0,Y0,X1+1,Y1+1]};});
-  const dustMax=(lh*.045)**2,comps=allC.filter(c=>{if(c.n>dustMax)return true;const cy=(c.box[1]+c.box[3])/2;return cy>=ly0+lh*.1&&cy<=ly1+lh*.02;});
-  const clusters0=(()=>{const cs=comps.filter(c=>{const b=c.box,bh=b[3]-b[1],ov=Math.min(b[3],ly1)-Math.max(b[1],ly0);if(b[0]<lx0-2||b[2]>lx1+2||c.n<3)return false;
-    if(ov>=bh*.5)return true;if(!(bh<lh*.45&&b[3]>=ly0-lh*.6&&b[1]<=ly1+lh*.5))return false;
-    {const cx=(b[0]+b[2])/2,cy=(b[1]+b[3])/2;if(lines.some(L2=>L2!==line&&cx>=L2.box[0]&&cx<=L2.box[2]&&cy>=L2.box[1]&&cy<=L2.box[3]&&(L2.box[3]-L2.box[1])>=bh*.7))return false;}
-    if(b[1]>=ly1-lh*.1&&lines.some(L2=>L2!==line&&L2.box[1]>ly1-lh*.1&&b[3]<=L2.box[1]+(L2.box[3]-L2.box[1])*.3&&b[1]>=L2.box[1]-(L2.box[3]-L2.box[1])*.75))return false;
-    return true;}).map(c=>({x0:c.box[0],x1:c.box[2],y0:c.box[1],y1:c.box[3]})).sort((a,b)=>a.x0-b.x0),out=[];
-   for(const c of cs){const last=out[out.length-1];if(last){const ov=Math.min(last.x1,c.x1)-Math.max(last.x0,c.x0);const small=q=>q.y1-q.y0<lh*.45&&q.x1-q.x0<lh*.3;const thin=q=>q.x1-q.x0<lh*.2;if(ov>=Math.min(c.x1-c.x0,last.x1-last.x0)*.5||(ov>0&&(small(c)||small(last)))||(ov>-Math.max(2,lh*.02)&&(thin(c)||thin(last))&&c.y1-c.y0>lh*.4&&!last.sm&&!small(c))){last.sm=last.sm&&small(c);last.x0=Math.min(last.x0,c.x0);last.x1=Math.max(last.x1,c.x1);last.y0=Math.min(last.y0,c.y0);last.y1=Math.max(last.y1,c.y1);continue;}}out.push({...c,sm:(c.y1-c.y0<lh*.45&&c.x1-c.x0<lh*.3)});}
-   return out.filter(c=>!(c.y1<ly0+lh*.25||c.y0>ly1-lh*.25)&&!((c.x1-c.x0)<lh*.12&&(c.y1-c.y0)<lh*.3&&(c.y1<ly1-lh*.35)));})(); // küçük toz kümeleri sayılmaz (nokta/virgül taban çizgisindedir, kalır)
-  const clusters=(()=>{const ns=chars.filter(c=>c.ch!==' ');if(ns.length<=clusters0.length||ns.length>clusters0.length*1.4)return clusters0;
-   const cx=ns.map(c=>cropX0+c.x*cropW),own=clusters0.map(()=>[]);
-   for(let j=0;j<cx.length;j++){let bi=-1,bd=1e9;clusters0.forEach((c,q)=>{const d=cx[j]<c.x0?c.x0-cx[j]:cx[j]>c.x1?cx[j]-c.x1:0;if(d<bd){bd=d;bi=q;}});if(bd>lh*.5)return clusters0;own[bi].push(j);}
-   if(own.some(o=>!o.length))return clusters0;if(cx[0]>clusters0[0].x1+lh*.2||cx[cx.length-1]<clusters0[clusters0.length-1].x0-lh*.2)return clusters0;
-   for(let q=1;q<own.length;q++)if(own[q][0]<own[q-1][own[q-1].length-1])return clusters0;
-   const colInk=(x,y0,y1)=>{let n=0;for(let y=Math.max(0,y0);y<Math.min(h,y1);y++)n+=m[y*w+x];return n;},out=[];
-   clusters0.forEach((c,q)=>{const o=own[q];if(o.length===1){out.push(c);return;}
-    const W=c.x1-c.x0,step=W/o.length,cuts=[];let prev=c.x0;
-    for(let k=1;k<o.length;k++){const exp=Math.max(prev+step*.5,Math.min(c.x1-step*.5,(cx[o[k-1]]+cx[o[k]])/2*.5+(c.x0+step*k)*.5)),r=Math.max(2,Math.round(step*.35));let bx=Math.round(exp),bv=1e9;
-     for(let x=Math.round(exp-r);x<=Math.round(exp+r);x++){if(x<=prev+2||x>=c.x1-2)continue;const v=colInk(x,Math.round(ly0),Math.round(ly1))+Math.abs(x-exp)*.02;if(v<bv){bv=v;bx=x;}}
-     cuts.push(bx);prev=bx;}
-    const xs=[c.x0,...cuts,c.x1];for(let k=0;k<o.length;k++){const a0=xs[k],a1=xs[k+1];let y0=1e9,y1=-1,x0=1e9,x1=-1;
-     for(let y=Math.max(0,c.y0);y<Math.min(h,c.y1);y++)for(let x=a0;x<a1;x++)if(m[y*w+x]){if(y<y0)y0=y;if(y>y1)y1=y;if(x<x0)x0=x;if(x>x1)x1=x;}
-     if(y1<0)return;out.push({x0,x1:x1+1,y0,y1:y1+1,split:true});}});
-   return out.length===ns.length?out:clusters0;})(),wasSplit=clusters!==clusters0;
-  const cgw=[];for(let q=1;q<clusters.length;q++)cgw.push(clusters[q].x0-clusters[q-1].x1);const cgm=cgw.slice().sort((a,b)=>a-b)[cgw.length>>1]||0;
-  const ocrSpaces=chars.filter(c=>c.ch===' ').length,order=cgw.map((g,q)=>[g,q]).sort((a,b)=>b[0]-a[0]);
-  const spaceSet=new Set(ocrSpaces?order.slice(0,ocrSpaces).map(o=>o[1]+1):order.filter(o=>o[0]>=Math.max(cgm*1.9,lh*.12)).map(o=>o[1]+1));
-  const withSpaces=cs0=>{const cs=cs0.filter(c=>c.ch!==' ');if(cs.length!==clusters.length)return null;return cs.map((c,q)=>(spaceSet.has(q)?' ':'')+c.ch).join('');};
-  const gaps=[...spaceSet].sort((a,b)=>a-b).map(q=>[clusters[q-1].x1,clusters[q].x0]);
-  const marks=(()=>{ // bileşen yöntemi: harfin üstünde/altında ayrı küçük leke
-   const small=comps.filter(c=>{const b=c.box;return b[2]-b[0]<lh*.8&&b[3]-b[1]<lh*.45&&b[2]>lx0-lh*.2&&b[0]<lx1+lh*.2&&c.n>=3;});
-   const up=small.filter(c=>c.box[3]<=ly0+lh*.2&&c.box[1]>=ly0-lh*.7),dn=small.filter(c=>c.box[1]>=ly1-lh*.2&&c.box[3]<=ly1+lh*.6),step=cropW/Math.max(2,chars.length+1);
-   return chars.map(c=>{const cx=cropX0+c.x*cropW,hw=Math.max(lh*.3,step*.55),near=L=>L.some(q=>Math.abs((q.box[0]+q.box[2])/2-cx)<=hw);let ch=c.ch;
-    if(TR_ABOVE[ch]&&near(up))ch=TR_ABOVE[ch];else if(TR_BELOW[ch]&&near(dn))ch=TR_BELOW[ch];return {...c,ch};});})();
-  const dotless=cs0=>{const cs=cs0.filter(c=>c.ch!==' ');if(cs.length!==clusters.length)return cs0;return cs.map((c,q)=>{if(c.ch!=='i'||!(q>0&&/[a-zçğıöşü]/.test(cs[q-1].ch)))return c;const cl=clusters[q];const n=allComps.filter(o=>o.box[0]>=cl.x0-2&&o.box[2]<=cl.x1+2&&o.box[3]<=cl.y1+1&&o.box[1]>=cl.y0-lh*.3&&o.n>=2).length;return n<=1?{...c,ch:'ı'}:c;});};
-  const ws=cs=>{const d=dotless(cs);return withSpaces(d)??d.map(c=>c.ch).join('');};
-  if(clusters.length!==chars.filter(c=>c.ch!==' ').length&&!ocrSpaces){const big=order.filter(o=>o[0]>=Math.max(cgm*2.5,lh*.15));if(big.length===1){/* tek belirgin boşluk: yaklaşık konumdan kelimeyi böl */const xg=(clusters[big[0][1]].x1+clusters[big[0][1]+1].x0)/2,frac=(xg-lx0)/(lx1-lx0);chars.splice(Math.max(1,Math.min(chars.length-1,Math.round(frac*chars.length))),0,{ch:' ',p:1,x:0});}}
-  const trText=normalize(ws(turkish(chars,line,comps,cropX0,cropW,m,w,h))),trText2=normalize(ws(marks)),text=normalize(plain(ws(chars))),cands=[...new Set([trText,trText2,text])];
-  if(!dry&&/^(düzenle|duzenle|paylaş|paylas|kaydet|edit|share|save|done|bitti|iptal|cancel|sil|delete)$/i.test(text.replace(/\s+/g,''))){
-   const pad=Math.round(lh*.6),X0=Math.max(0,lx0-pad),Y0=Math.max(0,ly0-pad),X1=Math.min(w,lx1+pad),Y1=Math.min(h,ly1+pad);
-   og.save();og.beginPath();og.rect((X0-bx0)*k,(Y0-by0)*k,(X1-X0)*k,(Y1-Y0)*k);og.clip();if(opaqueGround){og.fillStyle=`rgb(${surface.map(Math.round)})`;og.fillRect(0,0,out.w,out.h);}else og.clearRect(0,0,out.w,out.h);og.restore();
-   replaced++;done.add(line);report.push({text,skip:'ui-button-removed'});continue;}
-  if(/[@©®]/.test(text)&&!/\S@\S+\.\S/.test(text)){report.push({text,skip:'symbol'});continue;}
-  {const xs=chars.filter(c=>c.ch!==' ').map(c=>cropX0+c.x*cropW),lhh=line.box[3]-line.box[1];if(/^[.,:;]/.test(text)||(xs.length&&(xs[0]-line.box[0]>lhh*1.1||line.box[2]-xs[xs.length-1]>lhh*1.1))){report.push({text,skip:'text-missing'});continue;}}
-  if(conf<MIN_CONF||text.replace(/\s/g,'').length<2){report.push({text,conf:+conf.toFixed(2),skip:'low-confidence'});
-   if(!line.sub){const [bx0,by0,bx1,by1]=line.box,lhh=by1-by0,col=x=>{let n=0;for(let y=by0;y<by1;y++)n+=m[y*w+x];return n;};let best=null,run=0;
-    for(let x=bx0+1;x<bx1-1;x++){if(col(x)===0){run++;}else{if(run>=lhh*.12&&(!best||run>best[1]-best[0]))best=[x-run,x];run=0;}}
-    if(best){const lw=best[0]-bx0,rw=bx1-best[1];if(lw<=lhh*1.2&&rw>lhh*2)Q.push({box:[best[1],by0,bx1,by1],height:lhh,count:2,sub:true,parent:line});else if(rw<=lhh*1.2&&lw>lhh*2)Q.push({box:[bx0,by0,best[0],by1],height:lhh,count:2,sub:true,parent:line});}}
-   continue;}
-  const [x0,y0,x1,y1]=line.box,hh=y1-y0,ext=[Math.max(0,x0-2),Math.max(0,Math.round(y0-hh*.45)),Math.min(w,x1+2),Math.min(h,Math.round(y1+hh*.35))];
-  const ids=new Set(),spanIds=new Set(span.keys());for(const c of comps){if(spanIds.has(c.id))continue;const b=c.box;{const cy=(b[1]+b[3])/2,cx=(b[0]+b[2])/2;if((cy<ly0||cy>ly1)&&lines.some(L2=>L2!==line&&cy>=L2.box[1]&&cy<=L2.box[3]&&cx>=L2.box[0]&&cx<=L2.box[2]))continue;if(b[3]<ly0-lh*.2)continue;} /* komşu satırın parçası (ör. üstteki satırın noktası) bu satıra katılmaz */if(b[0]>=ext[0]-1&&b[2]<=ext[2]+1&&b[1]>=ext[1]-1&&b[3]<=ext[3]+1)ids.add(c.id);}
-  const LM=lineMask(m,w,ext,lab,ids);if(spanIds.size)for(let y=Math.max(ext[1],bandY0);y<Math.min(ext[3],bandY1);y++)for(let x=ext[0];x<ext[2];x++){const i=y*w+x;if(m[i]&&spanIds.has(lab[i]))LM.m[(y-ext[1])*LM.w+(x-ext[0])]=1;}let ix0=LM.w,iy0=LM.h,ix1=0,iy1=0;for(let y=0;y<LM.h;y++)for(let x=0;x<LM.w;x++)if(LM.m[y*LM.w+x]){if(x<ix0)ix0=x;if(x>ix1)ix1=x;if(y<iy0)iy0=y;if(y>iy1)iy1=y;}if(ix1<=ix0)continue;
-  {const cn=palette.map(()=>0);let tot=0;for(let y=0;y<LM.h;y+=2)for(let x=0;x<LM.w;x+=2){const ii=y*LM.w+x;if(!LM.m[ii]||x<1||y<1||x>=LM.w-1||y>=LM.h-1||!LM.m[ii-1]||!LM.m[ii+1]||!LM.m[ii-LM.w]||!LM.m[ii+LM.w])continue;const j=((y+ext[1])*img.w+(x+ext[0]))*4;let bi=0,bd=1e9;palette.forEach((p,q)=>{const d=(img.data[j]-p[0])**2+(img.data[j+1]-p[1])**2+(img.data[j+2]-p[2])**2;if(d<bd){bd=d;bi=q;}});cn[bi]++;tot++;}
-   const sh=cn.map(v=>v/Math.max(1,tot)).sort((a,b)=>b-a);if(tot>=40&&sh[1]>=.15){report.push({text,skip:'multi-color'});continue;}}
-  if(/^[\dA-ZÇĞİÖŞÜ\s.:\/()+-]+$/.test(text)){const hs=clusters0.map(c=>c.y1-c.y0).filter(v=>v>=lh*.5).sort((a,b)=>a-b);const md=hs[hs.length>>1];if(hs.length>=4&&hs.filter(v=>v<md*.82).length>=Math.max(2,hs.length*.25)){report.push({text,skip:'mixed-size'});continue;}}
-  const IW=ix1-ix0+1,IH=iy1-iy0+1;let best=null,bestGlyph=null;
-  const minN=Math.max(3,Math.round((lh*.07)**2)),targetCC=compCount(LM.m,LM.w,LM.h,minN,lh*.4),ccPen=tm=>Math.abs(compCount(tm,LM.w,LM.h,minN,lh*.4)-targetCC);
-  const inkN=LM.m.reduce((a,v)=>a+v,0),inkPen=tm=>{let a=0;for(const v of tm)a+=v;return Math.max(0,Math.abs(Math.log(Math.max(1,a)/Math.max(1,inkN)))-.08)*.5;}; // kalınlık: çizilen mürekkep miktarı fotoğraftakine yakın olmalı
-  const nonSpace=chars.filter(c=>c.ch!==' ').length,lineModeOk=clusters.length<=nonSpace+1&&clusters.length>=nonSpace-2;
-  const geomText=(()=>{if(wasSplit&&/[SCGIOUscgouiı]/.test(text))return null; // bölünmüş harflerde işaret konumu güvenilmez; işaretsiz metinde sorun yok
-  let base0=chars.filter(c=>c.ch!==' ').map(c=>plain(c.ch).replace('ı','i'));if(base0.length!==clusters.length)return null;
-   {const up=base0.filter(c=>/[A-Z]/.test(c)).length,lo=base0.filter(c=>/[a-z]/.test(c)).length;if(up>=2&&up>lo)base0=base0.map(c=>c==='i'?'I':c);} // büyük harfli satırda i → I
-   const med=a=>{const q=a.slice().sort((x,y)=>x-y);return q.length?q[q.length>>1]:null;};
-   const capRef=med(clusters.filter((c,q)=>/[A-HJ-NP-RT-Z0-9]/.test(base0[q])).map(c=>c.y0))??med(clusters.map(c=>c.y0)),xRef=med(clusters.filter((c,q)=>/[acemnrsvwxz]/.test(base0[q])).map(c=>c.y0)),baseRef=med(clusters.map(c=>c.y1));
-   const inkRect=(x0,y0,x1,y1)=>{let n=0;for(let y=Math.max(0,Math.round(y0));y<Math.min(h,Math.round(y1));y++)for(let x=Math.max(0,Math.round(x0));x<Math.min(w,Math.round(x1));x++)n+=m[y*w+x];return n;};
-   const sc=Math.min(lh,capRef!=null&&baseRef-capRef>lh*.3?baseRef-capRef:(xRef!=null?(baseRef-xRef)*1.4:lh));
-   const up=(c,ref)=>ref!=null&&c.y0<ref-sc*.12&&inkRect(c.x0,c.y0,c.x1,ref-sc*.06)>=(sc*.07)**2,down=c=>c.y1>baseRef+sc*.1&&inkRect(c.x0+(c.x1-c.x0)*.2,baseRef+sc*.04,c.x1-(c.x1-c.x0)*.2,c.y1+1)>=(sc*.08)**2;
-   const faintDots=(c,ref)=>{const y0=Math.max(0,Math.round(ref-lh*.4)),y1=Math.max(0,Math.round(ref-lh*.06)),cw=c.x1-c.x0;if(y1-y0<4||cw<6)return false;
-    const L=(x,y)=>{const j=(y*img.w+x)*4;return .299*img.data[j]+.587*img.data[j+1]+.114*img.data[j+2];};
-    const half=(xa,xb)=>{const v=[];for(let y=y0;y<y1;y++)for(let x=Math.max(0,Math.round(xa));x<Math.min(w,Math.round(xb));x++)v.push(L(x,y));if(v.length<16)return false;const so=v.slice().sort((a,b)=>a-b),med=so[so.length>>1];
-     const thr=med-18;let n=0;for(const q of v)if(q<thr)n++;return n>=Math.max(4,(lh*.03)**2)&&n<=v.length*.25;};
-    return half(c.x0,c.x0+cw*.5)&&half(c.x0+cw*.5,c.x1);};
-   const res=[];const harmonyFront=q=>{for(let j=q-1;j>=0;j--){if(spaceSet.has(j+1)&&j+1<=q)break;const v=res[j];if(/[ÜÖ]/.test(v))return true;if(/[AEIOUİ]/.test(v))return false;}return false;};
-   return base0.map((ch,q)=>{const r0=(()=>{const c=clusters[q];
-    if(ch==='i'&&base0.filter(x=>/[A-Za-z]/.test(x)).length&&((q>0&&/[A-Z]/.test(base0[q-1]))&&(q+1<base0.length&&/[A-Z]/.test(base0[q+1]))))ch='I';
-    if(/[OUGI]/.test(ch)){if(up(c,capRef))return {O:'Ö',U:'Ü',G:'Ğ',I:'İ'}[ch];if(ch==='U'&&capRef!=null&&harmonyFront(q)&&faintDots(c,capRef))return 'Ü';return ch;}
-    if(/[SC]/.test(ch))return down(c)?{S:'Ş',C:'Ç'}[ch]:ch;
-    if(/[ougs c]/.test(ch)&&ch!==' '){if(/[ou]/.test(ch))return up(c,xRef)?{o:'ö',u:'ü'}[ch]:ch;if(ch==='g')return up(c,xRef)?'ğ':ch;if(/[sc]/.test(ch))return down(c)?{s:'ş',c:'ç'}[ch]:ch;}
-    if(ch==='i'){const dot=allComps.some(o=>o.box[0]>=c.x0-2&&o.box[2]<=c.x1+2&&o.box[3]<c.y1-lh*.15&&o.box[1]>=c.y0-lh*.4);return (dot||c.y0<(xRef??c.y0)-lh*.08)?'i':'ı';}
-    return ch;})();res.push(r0);return r0;});})();
-  const noMarks=(()=>{const t=text.replace(/[^A-Za-z]/g,'');if(t.length<2||t!==t.toUpperCase())return false;let n=0;const thr=(lh*.04)**2;
-   for(const c of allComps){const b=c.box,cx=(b[0]+b[2])/2,cy=(b[1]+b[3])/2;if(cx<lx0||cx>lx1)continue;if(!((b[3]<=ly0+lh*.04&&b[1]>=ly0-lh*.45)||(b[1]>=ly1-lh*.04&&b[3]<=ly1+lh*.4)))continue;
-    if(lines.some(L2=>L2!==line&&cy>=L2.box[1]&&cy<=L2.box[3]))continue;n+=c.n;}return n<thr;})();
-  const LAY=(()=>{if(geomText||lh<22||(lh>maxLineH*.6&&!(noMarks&&relaxed))||!/[SCGIOUscgouiı]/.test(text))return null;const t=text.replace(/ı/g,'i');const words=t.split(' ').filter(Boolean);if(!words.length)return null;
-   const big=200,ff=ALLF.find(f=>f.kind==='sans')||ALLF[0],mc=createCanvas(10,10).getContext('2d');mc.font=`${big}px "${ff.family}"`;
-   const C=clusters0;if(C.length<2)return null;
-   const g0=[];for(let q=1;q<C.length;q++)g0.push([C[q].x0-C[q-1].x1,q]);g0.sort((a,b)=>b[0]-a[0]);const cutsQ=g0.slice(0,words.length-1).map(v=>v[1]).sort((a,b)=>a-b);
-   const colInkB=x=>{let n=0;for(let y=Math.max(0,Math.round(ly0));y<Math.min(h,Math.round(ly1));y++)n+=m[y*w+x];return n;};
-   const sp=chars.filter(c=>c.ch===' '&&c.x>0).map(c=>cropX0+c.x*cropW);let bnds;
-   
-   if(sp.length===words.length-1){bnds=sp.map(sx=>{let best=null,bg=-1;for(let q=1;q<C.length;q++){const mid=(C[q].x0+C[q-1].x1)/2,d=Math.abs(mid-sx),gw=C[q].x0-C[q-1].x1;if(d<lh*.6&&gw>=1&&gw-d*.05>bg){bg=gw-d*.05;best=mid;}}if(best!=null)return best;let bx=sx,bv=1e9;for(let x=Math.round(sx-lh*.3);x<=Math.round(sx+lh*.3);x++){const v=colInkB(x);if(v<bv){bv=v;bx=x;}}return bx;});}
-   else bnds=cutsQ.map(q=>(C[q].x0+C[q-1].x1)/2);
-   bnds=[C[0].x0-1,...bnds,C[C.length-1].x1+1];for(let k=1;k<bnds.length;k++)if(bnds[k]<=bnds[k-1])return null;
-   const segX=[];for(let k=0;k+1<bnds.length;k++){let a=-1,b=-1;for(let x=Math.max(0,Math.round(bnds[k]));x<Math.min(w,Math.round(bnds[k+1]));x++)if(colInkB(x)){if(a<0)a=x;b=x+1;}if(a<0)return null;segX.push([a,b]);}
-   if(segX.length!==words.length)return null;
-   {const gs=[];for(let q=1;q<C.length;q++)gs.push(C[q].x0-C[q-1].x1);const gm=gs.slice().sort((a,b)=>a-b)[gs.length>>1]||0,bigN=gs.filter(g=>g>=Math.max(gm*2.2,lh*.15)).length;if(bigN>words.length-1)return null;} // fotoğrafta modelin boşluklarından fazla belirgin boşluk varsa metin eksik
-   const photoCol=(a,b)=>{const v=[];for(let x=a;x<b;x++)v.push(colInkB(x));return v;},corr=(p,q)=>{const n=Math.min(p.length,q.length);let mp=0,mq=0;for(let i=0;i<n;i++){mp+=p[i];mq+=q[i];}mp/=n;mq/=n;let sp=0,sq=0,sx=0;for(let i=0;i<n;i++){const a=p[i]-mp,b=q[i]-mq;sx+=a*b;sp+=a*a;sq+=b*b;}return sp&&sq?sx/Math.sqrt(sp*sq):0;};
-   const layoutWith=f=>{mc.font=`${big}px "${f.family}"`;const P=[];let score=0,tot=0;words.forEach((wd,k)=>{const xa=segX[k][0],xb=segX[k][1],mw=mc.measureText(wd),L=mw.actualBoundingBoxLeft,Wn=L+mw.actualBoundingBoxRight,sc=(xb-xa)/Math.max(1,Wn);
-     for(let j=0;j<wd.length;j++){const a0=mc.measureText(wd.slice(0,j)).width,a1=mc.measureText(wd.slice(0,j+1)).width;P.push({ch:wd[j],w:k,x0:xa+(L+a0)*sc,x1:xa+(L+a1)*sc});}
-     if(xb-xa>=4){const H=60,tm=maskOf(createCanvas,xb-xa,H,g=>{g.save();g.font=`${big}px "${f.family}"`;g.textBaseline='alphabetic';g.translate(L*sc,H*.8);g.scale(sc,H*.6/big*1.4);g.fillText(wd,0,0);g.restore();});
-      const rc=[];for(let x=0;x<xb-xa;x++){let n=0;for(let y=0;y<H;y++)n+=tm[y*(xb-xa)+x];rc.push(n);}score+=corr(rc,photoCol(xa,xb))*(xb-xa);tot+=xb-xa;}});return {P,score:tot?score/tot:0};};
-   let LB=null;for(const f of ALLF.filter(f=>f.kind==='sans')){const r=layoutWith(f);if(!LB||r.score>LB.score)LB=r;}if(!LB)return null;const pos=LB.P;
-   const med=a=>{const q=a.slice().sort((x,y)=>x-y);return q.length?q[q.length>>1]:null;};
-   const clsOf=c=>{const cx=(c.x0+c.x1)/2,p=pos.filter(o=>o.x1>c.x0&&o.x0<c.x1);return p.map(o=>o.ch).join('');};
-   const capRef=med(C.filter(c=>{const s=clsOf(c);return s&&/^[A-HJ-NP-RT-Z0-9bdfhklt]+$/.test(s);}).map(c=>c.y0)),xRef=med(C.filter(c=>{const s=clsOf(c);return s&&/^[aemnrvwxz]+$/.test(s);}).map(c=>c.y0)),baseRef=med(C.filter(c=>{const s=clsOf(c);return s&&/^[A-Za-bd-fh-ik-or-xz0-9]+$/.test(s);}).map(c=>c.y1));
-   if(baseRef==null||(capRef==null&&xRef==null))return null;
-   const smalls=allComps.filter(c=>{const b=c.box;return b[3]-b[1]<lh*.32&&b[2]-b[0]<lh*.5&&c.n>=Math.max(3,(lh*.04)**2);});
-   const inkRect=(x0,y0,x1,y1)=>{let n=0;for(let y=Math.max(0,Math.round(y0));y<Math.min(h,Math.round(y1));y++)for(let x=Math.max(0,Math.round(x0));x<Math.min(w,Math.round(x1));x++)n+=m[y*w+x];return n;};
-   let unsure=false;
-   const upMark=(o,ref,round=false)=>{if(ref==null)return null;const a2=Math.round(o.x0+(o.x1-o.x0)*.15),b2=Math.round(o.x1-(o.x1-o.x0)*.15);if(b2<=a2)return null;
-    const row=y=>{let n=0;for(let x=a2;x<b2;x++)n+=m[y*w+x];return n;};
-    let y=Math.round(baseRef-lh*.15),top=-1;const stop=Math.round(ref-lh*.55);for(;y>stop;y--){if(row(y)===0){top=y+1;break;}}
-    if(top>0){let n=0,yy=top-1;while(yy>top-lh*.08&&row(yy)===0)yy--;for(let k=yy;k>Math.max(0,top-lh*.5);k--)n+=row(k);const thr=(lh*.04)**2;
-     if(n>=thr)return true;let half=n>=thr*.15;
-     const rise=ref-top;if(rise>=lh*.12)return true;if(round&&rise<=lh*.1&&!half)return false; /* o/u/g: noktalı hâl belirgin yüksektir */if(rise>lh*.05||half)return null;return false;}
-    const n=inkRect(a2,ref-lh*.42,b2,ref-lh*.09),thr=(lh*.05)**2;if(n>=thr*.5&&n<thr*1.5)return null;return n>=thr;};
-   const downMark=o=>{const a=o.x0+(o.x1-o.x0)*.25,b=o.x1-(o.x1-o.x0)*.25,n=inkRect(a,baseRef+lh*.05,b,baseRef+lh*.32),thr=(lh*.05)**2;if(n>=thr*.15&&n<thr*1.5)unsure=true;return n>=thr;};
-   const upperLine=words.join('').replace(/[^A-Za-z]/g,'');let mostlyUpper=upperLine&&upperLine.replace(/[^A-Z]/g,'').length>upperLine.length*.6;
-   {const hs=C.map(c=>c.y1-c.y0).filter(v=>v>lh*.4).sort((a,b)=>a-b);if(hs.length>=3&&hs[0]>=hs[hs.length-1]*.85)mostlyUpper=true;} // harf boyları eşit: büyük harfli satır
-   const outC=[];const prevVowel=j=>{for(let k=j-1;k>=0&&pos[k].w===pos[j].w;k--){const v=outC[k];if(/[aeıioöuüAEIİOÖUÜ]/.test(v))return v;}return null;};
-   const front=v=>/[eiöüEİÖÜ]/.test(v);
-   pos.forEach((o,j)=>{let ch=o.ch;if(noMarks){outC.push(ch==='i'?'I':ch);return;}const prev=pos[j-1]&&pos[j-1].w===o.w?pos[j-1].ch:'',next=pos[j+1]&&pos[j+1].w===o.w?pos[j+1].ch:'';
-    if(ch==='i'&&(mostlyUpper||(/[A-Z]/.test(prev)&&/[A-Z]/.test(next))))ch='I';
-    const dec=(res,yes,no,harm)=>{if(res===true)return yes;if(res===false)return no;const pv=prevVowel(j);if(harm&&pv){return front(pv)?yes:no;}unsure=true;return no;};
-    let r=ch;
-    if(/[OUG]/.test(ch))r=dec(upMark(o,capRef,true),{O:'Ö',U:'Ü',G:'Ğ'}[ch],ch,ch==='U');
-    else if(ch==='I')r=dec(upMark(o,capRef),'İ','I',true);
-    else if(ch==='u')r=dec(upMark(o,xRef,true),'ü','u',true);
-    else if(ch==='o')r=dec(upMark(o,xRef,true),'ö','o',false);
-    else if(ch==='g')r=dec(upMark(o,xRef,true),'ğ','g',false);
-    else if(ch==='i'){let res=upMark(o,xRef);if(res===false&&xRef!=null){const wd=o.x1-o.x0,n=inkRect(o.x0-wd*.4,xRef-lh*.45,o.x1+wd*.4,xRef-lh*.06);if(n>=(lh*.04)**2*.3)res=null;}r=dec(res,'i','ı',true);}
-    else if(/[SCsc]/.test(ch))r=downMark(o)?{S:'Ş',C:'Ç',s:'ş',c:'ç'}[ch]:ch;
-    outC.push(r);});
-   if(mostlyUpper)for(let j=0;j<outC.length;j++){const c=outC[j];outC[j]=c==='i'?'İ':c==='ı'?'I':c.toLocaleUpperCase('tr');}
-   if(unsure)return null;let r='',k=0;const outW=[];words.forEach((wd,i)=>{if(i)r+=' ';const ww=outC.slice(k,k+wd.length).join('');outW.push(ww);r+=ww;k+=wd.length;});return {text:r,words:outW,segX,capRef,xRef,baseRef};})(),layoutText=LAY&&LAY.text;
-  const eligible=/[SCGIOUscgoui]/.test(plain(text)),markSafe=geomText&&lh>=28;
-  const glyphCands=markSafe?[geomText.join('')]:(!eligible&&geomText?[geomText.join('')]:[]);
-  if(!markSafe&&eligible){cands.length=0;if(layoutText)cands.push(layoutText);}
-  else if(markSafe){const g=geomText.join('');cands.length=0;const sp=[...spaceSet].sort((a,b)=>a-b);let t='',k=0;[...g].forEach((ch,q)=>{if(sp.includes(q))t+=' ';t+=ch;});cands.push(t);}
-  for(const cand of glyphCands){const glyphs=[...cand];if(glyphs.length!==clusters.length||glyphs.length<2)continue;
-   const big=200,base=(()=>{const b=clusters.map(c=>c.y1).sort((a,b)=>a-b);return b[b.length>>1];})(),capH=(()=>{const hs=clusters.filter((c,q)=>/[A-ZÇĞİÖŞÜ0-9bdfhklt]/.test(glyphs[q])).map(c=>c.y1-c.y0);hs.sort((a,b)=>a-b);return hs.length?hs[hs.length>>1]:lh;})();
-   for(const f of fonts){await breathe();const mc=createCanvas(10,10).getContext('2d');mc.font=`${big}px "${f.family}"`;const refH=mc.measureText('H').actualBoundingBoxAscent;if(!(refH>0))continue;const sc=capH/refH;
-    const items=glyphs.map((ch,q)=>{const mm2=mc.measureText(ch),cx=(clusters[q].x0+clusters[q].x1)/2,cw2=(mm2.actualBoundingBoxLeft+mm2.actualBoundingBoxRight)*sc;return {ch,cx,cw2,left:mm2.actualBoundingBoxLeft,right:mm2.actualBoundingBoxRight,box:clusters[q]};});
-    const wr=items.map(it=>Math.log(Math.max(1,it.cw2)/Math.max(1,it.box.x1-it.box.x0)));const wmed=wr.slice().sort((a,b)=>a-b)[wr.length>>1];if(Math.abs(wmed)>.55)continue;const hx=Math.exp(-Math.max(-.4,Math.min(.4,wmed)));
-    const words=[];{let cur=[];const splitAt=q=>spaceSet.has(q)||cgw[q-1]>=Math.max(cgm*1.8,lh*.1);glyphs.forEach((ch,q)=>{if(q&&splitAt(q)){words.push(cur);cur=[];}cur.push(q);});words.push(cur);}
-    const adv=t=>mc.measureText(t).width,place=[],wordSpans=[];
-    for(const W of words){const str=W.map(q=>glyphs[q]).join(''),mw=mc.measureText(str),natL=mw.actualBoundingBoxLeft,natW=natL+mw.actualBoundingBoxRight;
-     const x0=clusters[W[0]].x0,x1=clusters[W[W.length-1]].x1,span=x1-x0;let wx=hx,tr=0;
-     if(W.length>1){tr=(span-natW*sc*wx)/(W.length-1);if(tr<0){tr=0;wx=Math.max(hx*.8,span/Math.max(1,natW*sc));}}else{wx=hx;}
-     let pen=0;const o0=W.length>1?x0+natL*sc*wx:(x0+x1)/2-(natW/2-natL)*sc*wx;
-     const first=place.length;W.forEach((q,k)=>{if(k)pen+=adv(glyphs[W[k-1]]+glyphs[q])-adv(glyphs[q]);place.push({ch:glyphs[q],x:o0+pen*sc*wx+k*tr,wx});});wordSpans.push({a:first,b:place.length,x0,x1});}
-    const fitPlace=place.map(p=>({...p}));
-    if(wordSpans.length>1){const minGap=adv(' ')*sc*hx*.9,starts=[wordSpans[0].x0];for(let i=1;i<wordSpans.length;i++){const P=wordSpans[i-1];starts.push(Math.max(wordSpans[i].x0,starts[i-1]+(P.x1-P.x0)+minGap));}
-     const L=wordSpans[wordSpans.length-1],newEnd=starts[starts.length-1]+(L.x1-L.x0),shift=((wordSpans[0].x0+L.x1)-(starts[0]+newEnd))/2;
-     wordSpans.forEach((S,i)=>{const d=starts[i]-S.x0+shift;for(let k=S.a;k<S.b;k++)place[k].x+=d;});}
-    const drawP=P=>(g,ox,oy,kk)=>{g.save();g.font=`${big}px "${f.family}"`;g.textBaseline='alphabetic';g.textAlign='left';for(const it of P){g.save();g.translate(ox+(it.x-ext[0])*kk,oy+(base-ext[1])*kk);g.scale(sc*it.wx*kk,sc*kk);g.fillText(it.ch,0,0);g.restore();}g.restore();},draw=drawP(place);
-    const tm=maskOf(createCanvas,LM.w,LM.h,g=>drawP(fitPlace)(g,0,0,1)),cd=ccPen(tm);const inkR=(()=>{let a=0,b=0;for(let q=0;q<tm.length;q++){a+=tm[q];b+=LM.m[q];}return Math.abs(Math.log(Math.max(1,a)/Math.max(1,b)));})(),scv=iou(tm,LM.m,LM.w,LM.h)-(domW&&f.weight!==domW?.04:0)-Math.max(0,inkR-.08)*.5-Math.max(0,Math.abs(wmed)-.15)*.25-(markSafe?Math.min(.15,cd*.03)+(compCount(tm,LM.w,LM.h,minN,lh*.4)<targetCC-1?.12:0):(cd>1?1:cd*.05)) /* çizimde fotoğraftakinden belirgin az küçük parça: işaret eksik olabilir */,markCount=(cand.match(/[ŞşÇçĞğÖöÜüİ]/g)||[]).length,adj=scv-markCount*.012;
-    if(!best||adj>(best.adj??best.s))best={s:scv,adj,f,text:cand,draw,mode:'glyph'};if(!bestGlyph||adj>bestGlyph.adj)bestGlyph={s:scv,adj,f,text:cand,draw,mode:'glyph'};}}
-  const segs=[];{let a0=ix0;for(const [g0,g1] of gaps){const s0=g0-ext[0],s1=g1-ext[0];if(s0>a0&&s0<=ix1){segs.push([a0,s0]);a0=s1;}}segs.push([a0,ix1+1]);}
-  const segBox=([a,b])=>{let t=LM.h,bt=-1,l=b,rr=a;for(let y=0;y<LM.h;y++)for(let x=a;x<b;x++)if(LM.m[y*LM.w+x]){if(y<t)t=y;if(y>bt)bt=y;if(x<l)l=x;if(x>rr)rr=x;}return bt<0?null:[l,t,rr+1,bt+1];};
-  for(const cand of cands){const words=cand.split(' ').filter(Boolean);if(words.length!==segs.length||words.length<2)continue;const boxes=segs.map(segBox);if(boxes.some(b=>!b))continue;
-   for(const f of fonts){await breathe();const parts=[];let ok=true;for(let q=0;q<words.length;q++){const B=boxes[q],R=renderText(createCanvas,f,words[q],B[2]-B[0],B[3]-B[1]);if(!R||Math.abs(Math.log(R.sx/R.sy))>.45){ok=false;break;}parts.push({R,B});}if(!ok)continue;
-    const draw=(g,ox,oy,kk)=>{for(const {R,B} of parts)R.draw(g,ox+B[0]*kk,oy+B[1]*kk,R.sx*kk,R.sy*kk);};
-    const tm=maskOf(createCanvas,LM.w,LM.h,g=>draw(g,0,0,1)),pen=inkPen(tm)+parts.reduce((a,p)=>a+Math.max(0,Math.abs(Math.log(p.R.sx/p.R.sy))-.2),0)/parts.length*.3,cdw=ccPen(tm),sc=iou(tm,LM.m,LM.w,LM.h)-pen-(cdw>1?1:cdw*.05);
-    const markCount=(cand.match(/[ŞşÇçĞğÖöÜüİ]/g)||[]).length,adj=sc-markCount*.012;if(!best||adj>best.adj)best={s:sc,adj,f,text:cand,draw};}}
-  let bestLay=null;if(LAY){for(const f of fonts){await breathe();const mc=createCanvas(10,10).getContext('2d'),big=200;mc.font=`${big}px "${f.family}"`;const H0=mc.measureText('H').actualBoundingBoxAscent,x0h=mc.measureText('x').actualBoundingBoxAscent;if(!(H0>0))continue;
-    const sv=LAY.capRef!=null?(LAY.baseRef-LAY.capRef)/H0:(LAY.baseRef-LAY.xRef)/x0h;if(!(sv>0))continue;let pen=0;const parts=[];
-    LAY.words.forEach((wd,k)=>{const [xa,xb]=LAY.segX[k],mw=mc.measureText(wd),L=mw.actualBoundingBoxLeft,Wn=L+mw.actualBoundingBoxRight,hx=(xb-xa)/Math.max(1,Wn*sv);pen+=Math.max(0,Math.abs(Math.log(hx))-.15);if(Math.abs(Math.log(hx))>.3)pen+=9;parts.push({wd,xa,L,hx});});
-    pen=pen/LAY.words.length*.4;
-    const fitParts=parts.map(P=>({...P}));{const hxs=parts.map(P=>P.hx).sort((a,b)=>a-b),minGap=mc.measureText(' ').width*sv*hxs[hxs.length>>1];
-     const wW=P=>{const mw=mc.measureText(P.wd);return (mw.actualBoundingBoxLeft+mw.actualBoundingBoxRight)*sv*P.hx;};const st=[parts[0].xa];for(let k=1;k<parts.length;k++)st.push(Math.max(parts[k].xa,st[k-1]+wW(parts[k-1])+minGap));
-     const L0=parts[parts.length-1],sh=((parts[0].xa+L0.xa+wW(L0))-(st[0]+st[st.length-1]+wW(L0)))/2;parts.forEach((P,k)=>{P.xa=st[k]+sh;});}
-    const drawP=PS=>(g,ox,oy,kk)=>{g.save();g.font=`${big}px "${f.family}"`;g.textBaseline='alphabetic';g.textAlign='left';for(const P of PS){g.save();g.translate(ox+(P.xa+P.L*sv*P.hx-ext[0])*kk,oy+(LAY.baseRef-ext[1])*kk);g.scale(sv*P.hx*kk,sv*kk);g.fillText(P.wd,0,0);g.restore();}g.restore();},draw=drawP(parts);
-    const tm=maskOf(createCanvas,LM.w,LM.h,g=>drawP(fitParts)(g,0,0,1)),sc=iou(tm,LM.m,LM.w,LM.h)-pen-inkPen(tm);if(!bestLay||sc>bestLay.s)bestLay={s:sc,adj:sc,f,text:LAY.text,draw,mode:'layout'};}
-   if(bestLay&&(!best||bestLay.s>=best.s-.03))best=bestLay;}
-  if(lineModeOk)for(const cand of cands)for(const f of fonts){await breathe();const R=renderText(createCanvas,f,cand,IW,IH);if(!R)continue;if(Math.abs(Math.log(R.sx/R.sy))>.7)continue;
-   const tm=maskOf(createCanvas,LM.w,LM.h,g=>R.draw(g,ix0,iy0,R.sx,R.sy)),cdl=ccPen(tm);const s=iou(tm,LM.m,LM.w,LM.h)-inkPen(tm)-Math.max(0,Math.abs(Math.log(R.sx/R.sy))-.25)*.3-(cdl>1?1:cdl*.05)-.04;const adj2=s-((cand.match(/[ŞşÇçĞğÖöÜüİ]/g)||[]).length)*.004;if(!best||adj2>(best.adj??best.s))best={s,adj:adj2,f,R,text:cand,draw:(g,ox,oy,kk)=>R.draw(g,ox+ix0*kk,oy+iy0*kk,R.sx*kk,R.sy*kk)};}
-  if(geomText&&bestGlyph&&(!best||best.s<MIN_IOU||(bestGlyph.s>=(needMin??.66)&&bestGlyph.s>=best.s-.08)))best=bestGlyph; // metin kesinse harf harf (kelime içi aralık yazı tipinden); belirgin daha kötü değilse
-  const need=best&&best.mode==='layout'?(relaxed?.48:Math.max(.74,needMin??0)):Math.max((markSafe&&best&&best.mode==='glyph')?(needMin??.66):MIN_IOU,nonSpace<=3?.88:0,wasSplit?.9:0); // bölünmüş harflerde eşleşme daha az kesin
-  if(!best||best.s<need){report.push({text,bestFont:best&&best.f.family,conf:+conf.toFixed(2),iou:best?+best.s.toFixed(2):0,skip:'shape-mismatch'});continue;}
-  if(dry){used.push({fam:best.f.family.replace(/ (\d+|Regular|SemiBold|Bold|Black)$/,''),wt:best.f.weight,w:lh*(best.s)*(best.mode==='layout'?.5:1)});continue;}
-  const cnt=palette.map(()=>0);for(let y=0;y<LM.h;y++)for(let x=0;x<LM.w;x++){if(!LM.m[y*LM.w+x])continue;const j=((y+ext[1])*img.w+(x+ext[0]))*4;let bi=0,bd=1e9;palette.forEach((p,q)=>{const d=(img.data[j]-p[0])**2+(img.data[j+1]-p[1])**2+(img.data[j+2]-p[2])**2;if(d<bd){bd=d;bi=q;}});cnt[bi]++;}
-  const col=(drawPalette||palette)[cnt.indexOf(Math.max(...cnt))]||[0,0,0];
-  const OX=(ext[0]-bx0)*k,OY=(ext[1]-by0)*k;og.save();og.beginPath();
-  for(let y=0;y<LM.h;y++){let s=-1;for(let x=0;x<=LM.w;x++){const on=x<LM.w&&LM.m[y*LM.w+x];if(on&&s<0)s=x;if(!on&&s>=0){og.rect(OX+(s-2.5)*k,OY+(y-2.5)*k,(x-s+5)*k,5*k);s=-1;}}}
-  for(const c of allComps){const b=c.box;if(c.n>(lh*.15)**2||b[0]<lx0-2||b[2]>lx1+2)continue;const cy=(b[1]+b[3])/2;if(!(cy>ly1&&cy<ly1+lh*.45))continue;
-   if(ids.has(c.id))continue;if(lines.some(L2=>L2!==line&&cy>=L2.box[1]-(L2.box[3]-L2.box[1])*.7&&cy<=L2.box[3]+(L2.box[3]-L2.box[1])*.45))continue;
-   og.rect((b[0]-bx0-1.5)*k,(b[1]-by0-1.5)*k,(b[2]-b[0]+3)*k,(b[3]-b[1]+3)*k);}
-  og.clip();if(opaqueGround){og.fillStyle=`rgb(${surface.map(Math.round)})`;og.fillRect(0,0,out.w,out.h);}else og.clearRect(0,0,out.w,out.h);og.restore();
-  og.fillStyle=`rgb(${col.map(Math.round)})`;best.draw(og,OX,OY,k);
-  replaced++;done.add(line);if(line.parent)done.add(line.parent);report.push({text:best.text,mode:best.mode||'line',conf:+conf.toFixed(2),iou:+best.s.toFixed(2),font:best.f.family});}
- };
- const all=lines.slice(0,12),saveReport=report.length;await run(all,fonts,undefined,true);report.length=saveReport;
- const score=new Map();for(const u of used)score.set(u.fam,(score.get(u.fam)||0)+u.w);const dom=[...score].sort((a,b)=>b[1]-a[1])[0]?.[0];{const ws=new Map();for(const u of used)if(u.fam===dom)ws.set(u.wt,(ws.get(u.wt)||0)+u.w);domW=[...ws].sort((a,b)=>b[1]-a[1])[0]?.[0]??null;} // logonun baskın kalınlığı: farklı kalınlık ancak belirgin daha iyi örtüşürseused.length=0;
- if(dom)await run(all,fonts.filter(f=>f.family.replace(/ (\d+|Regular|SemiBold|Bold|Black)$/,'')===dom),.62);
- const rest=all.filter(l=>!done.has(l));const keep=report.filter(r=>r.font);report.length=0;report.push(...keep);if(rest.length)await run(rest,dom?fonts.filter(f=>f.family.replace(/ (\d+|Regular|SemiBold|Bold|Black)$/,'')===dom):fonts);
- if(replaced){const d=og.getImageData(0,0,out.w,out.h).data;out.data.set(d);}
- return {replaced,lines:report};}
-const api=Object.freeze({redraw,FONTS,recTensor,ctcDecode,normalize,turkish});
-if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.TextRedraw=api;
 })(typeof globalThis!=='undefined'?globalThis:this);
 ;
 (function (root) {
   'use strict';
-  const MODEL_MB = 25;
   const COPY = Object.freeze({
-    title: 'Fotoğraftaki yazıları okumak için ek dosya gerekiyor',
-    body: 'Yaklaşık 25 MB’lık görsel işleme modeli bu cihaza indirilecek ve yalnız tarayıcınızda çalışacak. Fotoğrafınız hiçbir yere gönderilmez.',
-    data: 'Mobil veri veya veri tasarrufu açık görünüyor; atlamanızı öneririz.',
-    skipNote: 'Atlarsanız fotoğraf modelsiz, daha basit yöntemle işlenir.',
-    download: 'İndir ve devam et',
-    skip: 'Atla',
     failTitle: 'Bu fotoğraftan ambalaj tasarımı hazırlanamadı.',
     failBody: 'Görsel yüklemeden fiyat alabilir ya da WhatsApp’tan bize yazabilirsiniz.',
     failQuote: 'Görsel yüklemeden fiyat al',
     failWhatsApp: 'WhatsApp’tan yazın',
     whatsappMessage: 'Merhaba, fotoğrafımdan ambalaj tasarımı hazırlanamadı. Yardım almak istiyorum.'
   });
-  function prefersSkip(nav) {
-    const c = nav && (nav.connection || nav.mozConnection || nav.webkitConnection);
-    return !!c && (c.saveData === true || c.type === 'cellular');
-  }
-  function defaultChoice(nav) { return prefersSkip(nav) ? 'skip' : 'download'; }
-  const api = { MODEL_MB, COPY, prefersSkip, defaultChoice };
+  const api = { COPY };
   if (typeof module !== 'undefined' && module.exports) { module.exports = api; return; }
   const doc = root.document;
   if (!doc) return;
-  let decision = null, pending = null, card = null, failure = null, failureFor = null;
+  let failure = null, failureFor = null;
   const style = doc.createElement('style');
-  style.textContent = 'body.modelConsentOpen #photoBusyBanner{display:none!important}' +
-    '#modelConsent{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:1002;width:min(92vw,460px);max-height:80vh;overflow:auto;box-shadow:0 8px 30px rgba(0,0,0,.25);background:#fff}' +
-    '#modelConsent .modelConsentActions,#photoFailure .photoFailureActions{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:10px}' +
-    '#modelConsent button,#photoFailure :is(button,a){min-height:44px}' +
+  style.textContent = '#photoFailure .photoFailureActions{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:10px}' +
+    '#photoFailure :is(button,a){min-height:44px}' +
     '#photoFailure a{display:inline-flex;align-items:center;justify-content:center;padding:10px 16px;border:1px solid #25d366;border-radius:10px;color:#0b5132;background:#e9fbf0;text-decoration:none;font-weight:700}' +
     'body.photoFailureActive #referenceRecovery>h2,body.photoFailureActive #referenceRecovery>p,body.photoFailureActive #designError,body.photoFailureActive #uploadRecoveryText{display:none!important}body.photoFailureActive #status{visibility:hidden}';
   doc.head.append(style);
   function make(tag, id, text, cls) { const n = doc.createElement(tag); if (id) n.id = id; if (text) n.textContent = text; if (cls) n.className = cls; return n; }
-  function buildCard(skipFirst) {
-    const box = make('div', 'modelConsent', '', 'notice light');
-    box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'false'); box.setAttribute('aria-labelledby', 'modelConsentTitle');
-    const title = make('p', 'modelConsentTitle'); title.append(make('strong', '', COPY.title));
-    const body = make('p', '', COPY.body), note = make('p', 'modelConsentData', COPY.data, 'hint');
-    note.hidden = !skipFirst;
-    const skipNote = make('p', '', COPY.skipNote, 'hint');
-    const actions = make('div', '', '', 'modelConsentActions');
-    const download = make('button', 'modelConsentDownload', COPY.download, skipFirst ? 'outline' : 'primary');
-    const skip = make('button', 'modelConsentSkip', COPY.skip, skipFirst ? 'primary' : 'outline');
-    download.type = skip.type = 'button';
-    if (skipFirst) actions.append(skip, download); else actions.append(download, skip);
-    box.append(title, body, note, skipNote, actions);
-    return { box, download, skip };
-  }
-  function consent() {
-    if (decision !== null) return Promise.resolve(decision);
-    if (pending) return pending;
-    pending = new Promise(resolve => {
-      const skipFirst = defaultChoice(root.navigator) === 'skip';
-      const ui = buildCard(skipFirst); card = ui.box;
-      const finish = value => { decision = value; pending = null; ui.box.remove(); card = null; doc.body.classList.remove('modelConsentOpen'); resolve(value); };
-      ui.download.onclick = () => finish(true);
-      ui.skip.onclick = () => finish(false);
-      ui.box.addEventListener('keydown', e => { if (e.key === 'Escape') finish(false); });
-      doc.body.append(ui.box); doc.body.classList.add('modelConsentOpen');
-      (skipFirst ? ui.skip : ui.download).focus({ preventScroll: true });
-    });
-    return pending;
-  }
   function startDeclared() {
     clearFailure();
     const reset = doc.getElementById('reset');
@@ -3866,13 +3520,13 @@ if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.Text
     failureFor = file || null; failure.hidden = false; doc.body.classList.add('photoFailureActive');
   }
   function clearFailure() { failureFor = null; if (failure) failure.hidden = true; doc.body.classList.remove('photoFailureActive'); }
-  root.HijyenLabModelGate = Object.freeze({ ...api, consent, decided: () => decision, asking: () => !!card, showFailure, clearFailure, failureFor: () => failureFor, failureVisible: () => !!failure && !failure.hidden });
+  root.HijyenLabModelGate = Object.freeze({ ...api, showFailure, clearFailure, failureFor: () => failureFor, failureVisible: () => !!failure && !failure.hidden });
 })(typeof window !== 'undefined' ? window : globalThis);
 ;
 (function(root){'use strict';
 if(typeof document==='undefined'||!root.ProductPhoto||typeof showDesignIssue!=='function'||typeof routeUploadedFile!=='function'||typeof state==='undefined')return;
 const PREFIX='urun-fotografi-',isGenerated=f=>typeof f?.name==='string'&&f.name.startsWith(PREFIX);
-const tried=new WeakSet(),claimed=new WeakSet();let running=false,lastError=null,lastResult=null,noteFor=null,modelPromise=null,ortPromise=null,recPromise=null;
+const tried=new WeakSet(),claimed=new WeakSet();let running=false,lastError=null,lastResult=null,noteFor=null;
 const note=document.createElement('p');note.id='productPhotoNote';note.className='hint';note.setAttribute('role','status');note.hidden=true;
 (document.querySelector('.simplePrimary')||document.getElementById('status')||document.body).before(note);
 if(!root.HijyenLabPhotoBusy){let count=0;const bar=document.createElement('div');bar.id='photoBusyBanner';bar.setAttribute('role','status');bar.setAttribute('aria-live','polite');bar.hidden=true;
@@ -3892,41 +3546,6 @@ function placementFailed(){
  if(state.technicalSheetDetected)return !state.logo; // teknik çizim: sayfa konmaz, içindeki paket tasarımı aranır (yalnız müşteri onayıyla)
  if(typeof isReferencePreview==='function'&&isReferencePreview())return true;
  return !!state.designBlocked&&!state.logo&&!state.photoLayout&&!state.screenSelectionRequired;
-}
-function loadScript(src){return new Promise((resolve,reject)=>{const s=document.createElement('script');s.src=src;s.async=true;s.onload=resolve;s.onerror=()=>reject(new Error('script'));document.head.append(s);});}
-function orientationModel(){
- if(!modelPromise)modelPromise=(async()=>{
-  const ort=await runtime();if(!ort)return null;
-  const session=await ort.InferenceSession.create(new URL('models/ppocr-mobile-v2-cls.onnx',document.baseURI).href,{executionProviders:['wasm']});
-  return async tensors=>{const out=[];for(const t of tensors){await pause();const r=await session.run({[session.inputNames[0]]:new ort.Tensor('float32',t,[1,3,48,192])});out.push(r[session.outputNames[0]].data[0]);}return out;};
- })().catch(error=>{lastError='orientation-model:'+String(error?.message||error);return null;});
- return modelPromise;
-}
-function runtime(){
- if(!ortPromise)ortPromise=(async()=>{if(typeof WebAssembly==='undefined')return null;const gate=root.HijyenLabModelGate;if(gate&&!(await gate.consent()))return null;const base='vendor/onnxruntime-web-1.20.1/';if(!root.ort)await loadScript(base+'ort.wasm.min.js');
-  const ort=root.ort;if(!ort)return null;ort.env.wasm.wasmPaths=new URL(base,document.baseURI).href;ort.env.wasm.numThreads=1;ort.env.wasm.proxy=false;return ort;})().catch(()=>null);
- return ortPromise;
-}
-function recognizer(){
- if(!recPromise)recPromise=(async()=>{const TR=root.TextRedraw;if(!TR)return null;const ort=await runtime();if(!ort)return null;
-  const [session,keysText]=await Promise.all([ort.InferenceSession.create(new URL('models/ppocr-v3-rec.onnx',document.baseURI).href,{executionProviders:['wasm']}),fetch(new URL('models/ppocr-v3-rec-keys.txt',document.baseURI).href).then(r=>{if(!r.ok)throw new Error('keys');return r.text();})]);
-  const keys=['blank',...keysText.split('\n'),' '];
-  const recognize=async(tensor,width)=>{const r=await session.run({[session.inputNames[0]]:new ort.Tensor('float32',tensor,[1,3,48,width])});const o=r[session.outputNames[0]];return {probs:o.data,T:o.dims[1],C:o.dims[2],keys};};
-  return {recognize:async(tensor,width)=>{await pause();return recognize(tensor,width);},TR};
- })().catch(error=>{lastError='text-model:'+String(error?.message||error);return null;});
- return recPromise;
-}
-let fontPromise=null;
-function redrawFonts(){
- if(!fontPromise)fontPromise=(async()=>{const TR=root.TextRedraw;if(!TR||typeof FontFace==='undefined'||!document.fonts)return [];
-  await Promise.all(TR.FONTS.map(f=>new FontFace(f.family,`url(${new URL('assets/fonts/redraw/'+f.file+'.woff2',document.baseURI).href})`).load().then(face=>document.fonts.add(face)).catch(()=>null)));
-  return TR.FONTS.filter(f=>document.fonts.check(`20px "${f.family}"`));})().catch(()=>[]);
- return fontPromise;
-}
-async function textRedrawKit(){
- const rk=await recognizer();if(!rk)return null;const TR=rk.TR;
- const createCanvas=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c;};
- return {recognize:rk.recognize,createCanvas,redrawText:{...TR,redraw:async opts=>{const loaded=await redrawFonts();if(!loaded.length)return {replaced:0,lines:[]};return TR.redraw({...opts,pause:breathe,fonts:opts.fonts?opts.fonts.filter(f=>loaded.includes(f)):loaded});}}};
 }
 const MISREAD_MIN_SCORE=.2;
 function photoTakenAsLogo(file){const method=state.processingResult?.method||'native-logo';return method==='native-logo'&&!state.designProcessing&&!state.textDesign&&!state.logoDesign&&!!state.logo&&!state.photoLayout&&!state.technicalSheetDetected&&/^image\/(jpeg|heic|heif)$/i.test(file?.type||'')&&!isGenerated(file)&&!(typeof lastUploadedFile!=='undefined'&&isGenerated(lastUploadedFile));}
@@ -3958,10 +3577,10 @@ async function attempt(){
   const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(image,0,0,c.width,c.height);if(typeof image.close==='function')image.close();
   const same=()=>{const x=currentFile();return !!x&&(x===file||(x.name===file.name&&x.size===file.size));};if(!same()||!stillValid())return;
   if(misread){const sf=root.ProductPhoto.findSurface(g.getImageData(0,0,c.width,c.height).data,c.width,c.height).best;if(!sf||sf.score<MISREAD_MIN_SCORE||sf.rectangularity<.8||sf.area>.75)return;}
-  await pause();const [classify,kit]=await Promise.all([orientationModel(),textRedrawKit()]);if(!same()||!stillValid())return;
+  await pause();if(!same()||!stillValid())return;
   await step(3,'Baskı düzleştiriliyor.');
-  const progress=async stage=>{if(stage==='clean')await step(4,'Yazılar okunuyor ve temizleniyor.');else await pause();};
-  const result=await root.ProductPhoto.extract(g.getImageData(0,0,c.width,c.height).data,c.width,c.height,{classify,...(kit||{}),progress});lastResult=result;
+  const progress=async stage=>{if(stage==='clean')await step(4,'Logonuz temizleniyor ve netleştiriliyor…');else await pause();};
+  const result=await root.ProductPhoto.extract(g.getImageData(0,0,c.width,c.height).data,c.width,c.height,{progress});lastResult=result;
   if(!result.ok||!same()||!stillValid())return;
   let out=document.createElement('canvas');out.width=result.image.w;out.height=result.image.h;out.getContext('2d').putImageData(new ImageData(result.image.data,result.image.w,result.image.h),0,0);
   const confidence=result.confidence??0,raw=result.glyphFractionRaw??result.glyphFraction??0,glyph=result.glyphFraction??0,sheet=!!state.technicalSheetDetected;
@@ -3985,7 +3604,7 @@ async function attempt(){
 const previous=showDesignIssue;showDesignIssue=function(...args){const out=previous.apply(this,args);setTimeout(attempt,0);return out;};
 if(typeof refresh==='function'){const previousRefresh=refresh;refresh=function(...args){const out=previousRefresh.apply(this,args);syncNote();syncFailure();const f=currentFile();if(!running&&f&&!tried.has(f)&&!isGenerated(f)&&(placementFailed()||photoTakenAsLogo(f)))setTimeout(attempt,0);return out;};}
 const ppWants=f=>!!f&&!tried.has(f)&&!isGenerated(f)&&/^image\/(jpeg|png|webp|heic|heif|bmp|avif)$/i.test(f.type||'')&&(placementFailed()||photoTakenAsLogo(f));
-root.HijyenLabProductPhotoUI=Object.freeze({asking:()=>!card.hidden,attempt,recognizer,wants:ppWants,placementFailed,claims:f=>!!f&&claimed.has(f),busy:()=>running,lastError:()=>lastError,lastResult:()=>lastResult&&{ok:lastResult.ok,reason:lastResult.reason,diagnostics:lastResult.diagnostics}});
+root.HijyenLabProductPhotoUI=Object.freeze({asking:()=>!card.hidden,attempt,wants:ppWants,placementFailed,claims:f=>!!f&&claimed.has(f),busy:()=>running,lastError:()=>lastError,lastResult:()=>lastResult&&{ok:lastResult.ok,reason:lastResult.reason,diagnostics:lastResult.diagnostics}});
 })(globalThis);
 ;
 (function(root){'use strict';
@@ -4002,9 +3621,16 @@ const hueBin=h=>Math.floor(h*36)%36;
 const binNear=(a,b)=>Math.min(Math.abs(a-b),36-Math.abs(a-b))<=1;
 
 const LIGHT='light',DARK='dark',achroma={[LIGHT]:(s,v)=>s<.2&&v>.8,[DARK]:(s,v)=>v<.28};
+const pixelClasses=new WeakMap();
+function classesOf(img){
+ let c=pixelClasses.get(img);if(c)return c;
+ const {width:w,height:h,data}=img,bin=new Uint8Array(w*h),flag=new Uint8Array(w*h);
+ for(let p=0,i=0;p<w*h;p++,i+=4){const [hh,s,v]=hsv(data[i],data[i+1],data[i+2]);bin[p]=hueBin(hh);flag[p]=(inkLike(s,v)?1:0)|(achroma[LIGHT](s,v)?2:0)|(achroma[DARK](s,v)?4:0)|(data[i+3]>200?8:0);}
+ c={bin,flag};pixelClasses.set(img,c);return c;
+}
 function maskFor(img,bin){
- const {width:w,height:h,data}=img,raw=new Uint8Array(w*h),out=new Uint8Array(w*h),pred=achroma[bin];
- for(let p=0,i=0;p<w*h;p++,i+=4){const [hh,s,v]=hsv(data[i],data[i+1],data[i+2]);if(data[i+3]>200&&(pred?pred(s,v):(inkLike(s,v)&&binNear(hueBin(hh),bin))))raw[p]=1;}
+ const {width:w,height:h}=img,raw=new Uint8Array(w*h),out=new Uint8Array(w*h),{bin:bins,flag}=classesOf(img),need=bin===LIGHT?2:bin===DARK?4:1;
+ for(let p=0;p<w*h;p++){const f=flag[p];if((f&8)&&(f&need)&&(need!==1||binNear(bins[p],bin)))raw[p]=1;}
  for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){let n=0;for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++)n+=raw[(y+dy)*w+x+dx];out[y*w+x]=n>=5?1:0;}
  out.raw=raw;return out;
 }
@@ -4036,7 +3662,7 @@ function glyphRows(comps,w,h){
 function glyphRow(comps,w,h){return glyphRows(comps,w,h)[0]||[];}
 function findRows(img,limit=8){
  const {width:w,height:h,data}=img,counts=new Array(36).fill(0);
- for(let y=0;y<h;y+=2)for(let x=0;x<w;x+=2){const i=(y*w+x)*4,[hh,s,v]=hsv(data[i],data[i+1],data[i+2]);if(inkLike(s,v))counts[hueBin(hh)]++;}
+ const {bin:pb,flag}=classesOf(img);for(let y=0;y<h;y+=2)for(let x=0;x<w;x+=2){const p=y*w+x;if(flag[p]&1)counts[pb[p]]++;}
  const bins=[...counts.map((n,b)=>[n,b]).filter(([n])=>n>0).sort((a,b)=>b[0]-a[0]).slice(0,6).map(([,b])=>b),LIGHT,DARK],out=[];
  for(const bin of bins){const mask=maskFor(img,bin),{comps,list}=components(mask,w,h);
   for(const row0 of glyphRows(comps,w,h).slice(0,3)){const cand={bin,mask,row:row0,list,comps,rawLen:row0.length};
@@ -4187,30 +3813,11 @@ function finish(found,img,w,h,createCanvas,letters,parts,weight,target){
  const sceneColorFamilies=[...seen.values()].filter(n=>n>=samples*.01).length;
  return {ok:true,word,weight,color,strokeRatio:target,letters,canvas:out,coverage,sceneColors:seen.size,sceneColorFamilies,method:'local-sign-lettering-v1'};
 }
-async function fromImageAsync(source,{createCanvas,read=null}){
- const first=fromImage(source,{createCanvas});if(first.ok||!read)return first;
- const sw=source.width,sh=source.height;if(!(sw>=40&&sh>=40))return first;
- const k=Math.min(1,MAX_SIDE/Math.max(sw,sh)),w=Math.round(sw*k),h=Math.round(sh*k),c=canvasOf(createCanvas,w,h),ctx=c.getContext('2d');ctx.drawImage(source,0,0,w,h);
- const img=ctx.getImageData(0,0,w,h),cands=findRows(img);
- for(const found of cands){const parts=splitAttached(found,w);if(parts.length>MAX_LETTERS)continue;
-  const x0=Math.min(...found.row.map(r=>r.x0)),x1=Math.max(...found.row.map(r=>r.x1)),y0=Math.min(...found.row.map(r=>r.y0)),y1=Math.max(...found.row.map(r=>r.y1));
-  const pad=Math.round((y1-y0+1)*.25),gapW=Math.round((y1-y0+1)*.18),ws=parts.map(p=>p.comp.x1-p.comp.x0+1),CW=ws.reduce((a,b)=>a+b,0)+gapW*(parts.length-1)+2*pad,CH=y1-y0+1+2*pad;
-  const cc=canvasOf(createCanvas,CW,CH),cx=cc.getContext('2d'),corner=(()=>{const q=parts[0].comp,i=((Math.max(0,q.y0-2))*w+Math.max(0,q.x0-2))*4;return `rgb(${img.data[i]},${img.data[i+1]},${img.data[i+2]})`;})();
-  cx.fillStyle=corner;cx.fillRect(0,0,CW,CH);let pen=pad;for(const p of parts){const q=p.comp,bw=q.x1-q.x0+1;cx.drawImage(c,q.x0,y0,bw,y1-y0+1,pen,pad,bw,y1-y0+1);pen+=bw+gapW;}
-  const cd=cx.getImageData(0,0,CW,CH);
-  let res;try{res=await read({data:cd.data,w:CW,h:CH},[0,0,CW,CH]);}catch{continue;}if(!res||!(res.conf>=.9))continue;
-  const plain={'Ş':'S','Ç':'C','Ğ':'G','İ':'I','Ö':'O','Ü':'U','ı':'I'},chars=[...String(res.text||'').normalize('NFKC').toLocaleUpperCase('tr')].map(ch=>plain[ch]||ch).filter(ch=>/[A-Z0-9]/.test(ch));
-  if(chars.length!==parts.length)continue;
-  if(missingLetter(found,w))continue;
-  const glyphs=parts.map(p=>uprightGlyph(p.comp,p.list,w,createCanvas));if(glyphs.some(g=>!g))continue;
-  const {weight,target}=chooseWeight(glyphs,createCanvas),letters=chars.map(ch=>({ch,score:1,margin:1,reader:'ocr'}));
-  const r=finish(found,img,w,h,createCanvas,letters,parts,weight,target);if(r.ok)return {...r,reader:'ocr',otherRows:otherRows(findRows(img,24),found)};}
- return first;}
 async function loadFonts(base='assets/fonts/'){
  if(typeof FontFace!=='function'||typeof document==='undefined'||!document.fonts)return false;
  await Promise.all(WEIGHTS.map(async wt=>{const f=new FontFace(family(wt),`url(${base}inter-${wt}.woff2)`);await f.load();document.fonts.add(f);}));return true;
 }
-const api=Object.freeze({fromImage,fromImageAsync,loadFonts,family,WEIGHTS,CHARS,_internal:Object.freeze({hsv,findRow,findRows,strokeRatio,recognize,chooseWeight,balancedColor,splitAttached,uprightGlyph,normalized,renderChar,iou,chamfer})});
+const api=Object.freeze({fromImage,loadFonts,family,WEIGHTS,CHARS,_internal:Object.freeze({hsv,findRow,findRows,strokeRatio,recognize,chooseWeight,balancedColor,splitAttached,uprightGlyph,normalized,renderChar,iou,chamfer})});
 if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.SignLettering=api;
 })(typeof globalThis!=='undefined'?globalThis:this);
 ;
@@ -4288,17 +3895,7 @@ async function attempt(){
 async function fallback(file){
  if(!file||states.get(file)!=='deferred')return false;const d=deferred.get(file);deferred.delete(file);states.set(file,'failed');
  const still=()=>sameAs(file)&&(placementFailed()||photoTakenAsLogo(currentFile()));if(!still())return false;
- let shown=false;
- try{
-  if(d?.result){if(await place(file,d.result)){states.set(file,'placed');return true;}return false;}
-  const kit=await root.HijyenLabProductPhotoUI?.recognizer?.();if(!kit||!still())return false;
-  showBusy(true);shown=true;
-  const image=await decode(root.HijyenLabOriginalSource?.(file)||file);
-  const read=async(img,box)=>{const r=kit.TR.recTensor(img,box),out=await kit.recognize(r.tensor,r.width);const ch=kit.TR.ctcDecode(out.probs,out.T,out.C,out.keys);if(!ch.length)return null;return {text:ch.map(c=>c.ch).join(''),conf:ch.reduce((a,c)=>a+c.p,0)/ch.length};};
-  const r=await root.SignLettering.fromImageAsync(image,{createCanvas:makeCanvas,read});if(typeof image.close==='function')image.close();
-  if(r.ok&&r.reader==='ocr'&&r.otherRows===0&&(!d?.misread||looksLikeScene(r))&&still()&&await place(file,r)){states.set(file,'placed');return true;}
- }catch(error){lastError=String(error?.message||error);}
- finally{if(shown)showBusy(false);}
+ try{if(d?.result&&await place(file,d.result)){states.set(file,'placed');return true;}}catch(error){lastError=String(error?.message||error);}
  return false;
 }
 const previous=showDesignIssue;
@@ -4961,7 +4558,6 @@ else{root.HijyenLabCustomerThemeModel=api;if(root.document.readyState==='loading
     ['summary-download', '#summary > article'],
     ['summary-discussion', '#summaryDiscussion'],
     ['draft', '#welcomeDraftOptions, #draftPanel'],
-    ['analytics-choice', '#analyticsChoice'],
     ['upload-recovery', '#uploadRecovery'],
     ['help', '#contactHelp'],
     ['advisor-dialog', '#productAdvisorDialog'],
@@ -5679,6 +5275,14 @@ root.HijyenLabOpeningExamples={eligible,productId,mount,coversPreview:()=>previe
 
   let panel = null, sent = false, capabilities = null;
   function field(id, label, input, hint) { input.id = id; const l = el('label', { className: 'foreignField', htmlFor: id }, el('span', { textContent: label })); l.append(input); if (hint) l.append(el('small', { textContent: hint })); return l; }
+  function pallet() {
+    const img = el('img', { src: 'assets/palet-36.jpg', alt: t('1 palet = 36 koli · yükseklik yaklaşık 195 cm'), width: 64, height: 82, loading: 'lazy', decoding: 'async' });
+    const zoom = el('button', { type: 'button', className: 'foreignPalletZoom' }, img);
+    zoom.setAttribute('aria-expanded', 'false');
+    const box = el('div', { className: 'foreignPallet' }, zoom, el('p', { id: 'fqMinimum', className: 'foreignNote' }));
+    zoom.onclick = () => { const big = box.classList.toggle('big'); zoom.setAttribute('aria-expanded', String(big)); };
+    return box;
+  }
   function build() {
     const pricing = $('pricing');
     if (!pricing || panel) return;
@@ -5707,7 +5311,7 @@ root.HijyenLabOpeningExamples={eligible,productId,mount,coversPreview:()=>previe
       el('p', { id: 'fqDelivery', className: 'foreignNote' }),
       field('fqCartons', t('Koli sayısı'), cartons), units,
       cartonsWarn,
-      el('p', { id: 'fqMinimum', className: 'foreignNote' }),
+      pallet(),
       el('p', { id: 'fqFragrance', className: 'foreignNote' }),
       field('fqCountry', t('Ülke'), country),
       field('fqCompany', t('Firma adı'), company),
@@ -5810,7 +5414,8 @@ root.HijyenLabOpeningExamples={eligible,productId,mount,coversPreview:()=>previe
     const w = doc.createTreeWalker(doc.body, root.NodeFilter.SHOW_TEXT);
     for (let n = w.nextNode(); n; n = w.nextNode()) { const k = n.nodeValue.trim(); if (Object.hasOwn(TR_ABROAD, k)) n.nodeValue = n.nodeValue.replace(k, TR_ABROAD[k]); }
   }
-  function tick() { try { scrub(); abroadWording(); links(); customQuantity(); welcome(); build(); sync(); sample(); } catch (error) { root.console?.warn?.('[foreign-market]', error); } }
+  function expectation() { const q = $('personaQuoteExpectation'), s = t('Teklif aşamasında işletme adı, ilgili kişi ve e-posta gerekir.'); if (q && q.textContent !== s) q.textContent = s; }
+  function tick() { try { scrub(); abroadWording(); expectation(); links(); customQuantity(); welcome(); build(); sync(); sample(); } catch (error) { root.console?.warn?.('[foreign-market]', error); } }
   function start() { tick(); for (const id of ['breakdown', 'deliveryNote']) { const e = $(id); if (e && root.MutationObserver) new root.MutationObserver(scrub).observe(e, { childList: true, characterData: true, subtree: true }); } root.setInterval(tick, 700); doc.addEventListener('change', () => setTimeout(tick, 0)); }
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', start, { once: true }); else start();
 })(typeof window !== 'undefined' ? window : globalThis);

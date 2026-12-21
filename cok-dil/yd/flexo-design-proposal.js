@@ -184,7 +184,8 @@ function proposePixels(data,width,height){
  if(flattenedGradientFamilies>=3||(substantial.length>=6&&stableIds.length>=9))return decline('full-color-illustration-preserved');
  while(clusters.length>3){
   let pair=null,cost=Infinity;
-  for(let i=0;i<clusters.length;i++)for(let j=i+1;j<clusters.length;j++)if(!conflicting(clusters[i],clusters[j])){const value=similarity(clusters[i],clusters[j]);if(value<cost){pair=[i,j];cost=value;}}
+  for(let i=0;i<clusters.length;i++)for(let j=i+1;j<clusters.length;j++)if(!conflicting(clusters[i],clusters[j])&&sameFamily(clusters[i].color,clusters[j].color)){const value=similarity(clusters[i],clusters[j]);if(value<cost){pair=[i,j];cost=value;}}
+  if(!pair){let area=Infinity;for(let i=0;i<clusters.length;i++)for(let j=i+1;j<clusters.length;j++)if(!conflicting(clusters[i],clusters[j])){const small=Math.min(clusters[i].weight,clusters[j].weight),value=distance(clusters[i].color,clusters[j].color);if(small<area||(small===area&&value<cost)){pair=[i,j];area=small;cost=value;}}}
   if(!pair)return decline('contrasting-adjacencies-need-more-than-three-inks');
   const [i,j]=pair,a=clusters[i],b=clusters[j];clusters[i]={ids:a.ids.concat(b.ids),weight:a.weight+b.weight,color:a.weight>=b.weight?a.color:b.color};clusters.splice(j,1);
  }

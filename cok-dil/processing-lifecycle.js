@@ -225,7 +225,9 @@ async function routeUploadedFile(file,mode='auto'){
      if(typeof lastUploadedFile!=='undefined')lastUploadedFile=file;blockScreenshotSelection(data);state.technicalSheetDetected=true;$('designError').textContent=sheet.reason;status(sheet.reason);globalThis.recordProcessingDiagnostic?.('technical-sheet',sheet.evidence);recovered=true;}
    }
    if(!recovered){const w=processingStep(3,'Logo ve zemin ayrılıyor.');if(w){await w;if(!processingSession.isCurrent(token))return;}}
-   if(!recovered&&['auto','photo','logo'].includes(mode)){
+   // Tabela kurtarma yalnız kaynağı bilinmeyen yükleme ve fotoğrafa uygulanır. 'logo' kipi zaten ayrılmış logodur
+   // (fotoğraf çerçevesinden onaylanan kesit, ürün/tabela yazısı, "Logo olarak" düğmesi); tabela sayılırsa yazı kaybolur.
+   if(!recovered&&['auto','photo'].includes(mode)){
     recovered=await recoverIlluminatedSign(identity,token,normalized);
     if(!processingSession.isCurrent(token))return;
    }
