@@ -998,6 +998,9 @@ html body .hl-at .hl-yedek-ep{background:#fff;color:#1638c4;border:2px solid #16
 @media(prefers-reduced-motion:reduce){.mp-js .mp-big,.mp-js .mp-pack,.mp-js .mp-shadow{opacity:1;translate:none;transition:none}}
 /* 21.12.2026: RU/BG/EL panellerde Kiril/Yunan harfler sitenin yazı tipiyle çizilsin */
 html:lang(ru) .mp-panel,html:lang(bg) .mp-panel,html:lang(el) .mp-panel{font-family:Commissioner,HLYedekK,Blinker,HLYedek,Helvetica,Arial,sans-serif}
+/* 21.12.2026 (denetim 6, kullanıcı onayı C): açık/kırmızı zeminli panellerde alt yazılar okunsun; zemin rengi ve logo aynı, yalnız altta hafif gölge */
+.mp-panel.mp-golge{background:linear-gradient(to top,rgba(0,0,0,.42),rgba(0,0,0,.18) 22%,rgba(0,0,0,0) 40%),var(--g)}
+.mp-golge .mp-who small,.mp-golge .mp-num span{opacity:1}
 
 /* 21.12.2026 Denetim 5 madde 18 (kullanıcı onayı): ilk ekrandaki petrol ana düğmeye açık turkuaz kenar (#c9f0ff), mavi zeminle karşıtlık ≥3:1. Kenar 1 px + 1 px gölge halkası: düğmenin boyu değişmez, alttaki düğme kaymaz. */
 html body section.hl-ac a.hl-fiyat.hl-fiyat{border-color:#c9f0ff!important;box-shadow:0 0 0 1px #c9f0ff,0 8px 20px rgba(4,12,48,.28)!important}
