@@ -3,7 +3,7 @@
 Baskı → rulo → depo → dolum → koli → gerçek üretim → sonuç. Dikey 1080×1920, 25 fps, yaklaşık 30 sn.
 
 - `HijyenLab_Rulo_katik.mp4`: Katık Döner versiyonu (paylaşım için). `_kucuk`: 720p hızlı izleme.
-- Çok müşterili versiyon (`HijyenLab_Rulo_coklu.mp4`) işleniyor; hazır olunca buraya eklenecek.
+- `HijyenLab_Rulo_coklu.mp4`: çok müşterili versiyon (renkli rulolar, çoğu beyaz; antrasit raf; mermer masada karışık paketler). `_kucuk`: 720p.
 
 Kaynak (`kaynak/`):
 - `scene.py`: Blender (bpy) sahneleri, `BRAND=coklu` ile çok müşterili sürüm.
