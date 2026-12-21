@@ -257,7 +257,7 @@ FR  Adres:     /fr/lingettes-personnalisees/
 
 ES  Adres:     /es/toallitas-humedas-personalizadas/
     Başlık:    Toallitas húmedas personalizadas con logo | HijyenLab
-    Açıklama:  Toallitas húmedas con su logotipo en sobre de bolsillo de 7×12 cm, para restaurantes, comida para llevar y promociones. Cuatro fragancias. Muestras gratis.
+    Açıklama:  Toallitas refrescantes monodosis con su logotipo, en sobre de 7×12 cm: restaurantes, comida para llevar y promociones. 4 fragancias. Muestras gratis.
 
 RU  Adres:     /ru/vlazhnye-salfetki-s-logotipom/
     Başlık:    Влажные салфетки с логотипом для ресторанов | HijyenLab
