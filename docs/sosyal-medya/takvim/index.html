@@ -107,7 +107,8 @@ const D=[
   x:"Hijyen, ambalajında başlar. Tek tek paketli, 50 mikron OPP ambalaj; açılınca 25×30 cm ıslak havlu. Ambalajına sizin logonuz basılır.\n"+XC},
  {id:"23",d:"23 Ara",w:"Çarşamba",i:"15_Koku_Limon",what:"Koku 4/4: Limon",
   ig:"4 kokumuzdan sonuncusu: Limon. Canlı bir narenciye.\n\nDört kokunun hangisi sizin? Yarın hepsi bir arada.",
-  x:"Koku 4/4: Limon 🍋 Canlı narenciye.\n"+XC},
+  x:"Koku 4/4: Limon 🍋 Canlı narenciye.\n"+XC,
+  story:"21:30 Akşam Story: koli_palet/Story_23Ara_tek_koli.jpg. Üstüne yaz: \"Siparişiniz böyle gelir. Standart koli, Türkiye'nin her yerine anlaşmalı kargo.\" + 'Logonu gönder' bağlantı çıkartması."},
  {id:"24",d:"24 Ara",w:"Perşembe",v:"04_koku",what:"4 koku videosu",
   ig:"Flambau çiçeği, yeşil çay, Bodrum mandalinası, limon.\nHangisi sizin? Yorumlara yazın.\n\n20.000 adet ve üzeri siparişlerde size özel koku.",
   x:"Flambau çiçeği, yeşil çay, Bodrum mandalinası, limon. Hangisi sizin?\n"+XC},
@@ -126,20 +127,28 @@ const D=[
  {id:"o03",d:"3 Oca",w:"Cumartesi",v:"10_paket_acilisi",what:"Paket açılışı videosu (sessiz)",
   ig:"Paketin ilk açılışı misafirinizin elinde.\nKapalı, hijyenik, tek kullanımlık.\n\nAmbalajına sizin logonuz basılır. Logonuzu WhatsApp'tan gönderin, en geç 2 saatte ücretsiz tasarlayalım.",
   x:"Paketin ilk açılışı misafirinizin elinde. Kapalı, hijyenik; ambalajında sizin logonuz.\n"+XC},
+ {id:"o05",d:"5 Oca",w:"Pazartesi",kar:["koli_palet/5Oca_1_tek_koli.jpg","koli_palet/5Oca_2_13_koli.jpg","koli_palet/5Oca_3_25_koli.jpg","koli_palet/5Oca_4_36_koli.jpg"],what:"Kaydırmalı (4 kare): Siparişiniz nasıl gelir?",
+  story:"Google: google/yayinlar/Google_Koli.png, aynı metin, 'Şimdi ara' düğmesi.",
+  ig:"Siparişiniz nasıl gelir? 📦\n\nTüm ürünlerimiz 20×40×60 cm standart kolide.\nKoli yaklaşık 10 kg, oshibori kolisi yaklaşık 14 kg.\nTürkiye'nin her yerine anlaşmalı kargo ile, kargo bizden.",
+  x:"Siparişiniz nasıl gelir? Standart koli 20×40×60 cm, ~10 kg (oshibori ~14 kg). Türkiye geneli anlaşmalı kargo, kargo bizden. 📦\n"+XC},
  {id:"o07",d:"7 Oca",w:"Çarşamba",v:"11_soru",what:"Soru-cevap videosu (sessiz)",
   ig:"Misafiriniz masaya oturdu. İlk dokunduğu şey ne?\nKendi kapalı ıslak havlusu.\n\nAmbalajında sizin logonuz olsun. Logonuzu WhatsApp'tan gönderin, en geç 2 saatte ücretsiz tasarlayalım.",
   x:"Misafiriniz masaya oturdu. İlk dokunduğu şey ne? Kendi kapalı ıslak havlusu; ambalajında sizin logonuz.\n"+XC},
  {id:"o10",d:"10 Oca",w:"Cumartesi",v:"12_mikro_ambalaj",what:"Mikro: Ambalaj (Story)",ig:"Tek tek paketli, 50 mikron OPP ambalaj.",x:"Tek tek paketli, 50 mikron OPP ambalaj.\n"+XC},
+ {id:"o12",d:"12 Oca",w:"Pazartesi",kar:["koli_palet/12Oca_1_palet_tablosu.jpg","koli_palet/12Oca_2_palet_25x30.jpg"],what:"Kaydırmalı (2 kare): Yurt dışı palet bilgisi",
+  story:"21:30 Akşam Story: koli_palet/Story_12Oca_palet_tablosu.jpg + 'Logonu gönder' bağlantı çıkartması. Ürün başına palet kartları (koli_palet/whatsapp_urun_kartlari) soran yurt dışı müşterilere WhatsApp'tan gönderilir.",
+  ig:"Yurt dışı siparişlerde palet bilgisi 🌍\n\n1 palette 36 koli. Ürüne göre 9.000 ile 36.000 adet arası. Değerler yaklaşıktır.\nTürkiye içi gönderimler anlaşmalı kargo ile.",
+  x:"Yurt dışı siparişlerde palet bilgisi 🌍 1 palette 36 koli; ürüne göre 9.000–36.000 adet (yaklaşık). Türkiye içi gönderim anlaşmalı kargo ile.\n"+XC},
  {id:"o14",d:"14 Oca",w:"Çarşamba",v:"13_mikro_koku",what:"Mikro: Koku (Story)",ig:"Flambau çiçeği: en çok tercih edilen kokumuz.",x:"Flambau çiçeği: en çok tercih edilen kokumuz.\n"+XC},
  {id:"o17",d:"17 Oca",w:"Cumartesi",v:"14_mikro_doku",what:"Mikro: Doku (Story)",ig:"Nonwoven kumaş, çapraz dokulu yüzey. Yumuşak, ince, hafif.",x:"Nonwoven kumaş, çapraz dokulu yüzey. Yumuşak, ince, hafif.\n"+XC},
  {id:"o21",d:"21 Oca",w:"Çarşamba",v:"15_mikro_servis",what:"Mikro: Servis (Story)",ig:"Sıcak ya da soğuk servis: ısıtıcıda ısıtılır, dolapta soğutulur.",x:"Sıcak ya da soğuk servis: ısıtıcıda ısıtılır, dolapta soğutulur.\n"+XC}
 ];
-const COL={"12": ["#1638c4", "Kobalt"], "13": ["#fde3ec", "Flambau pembesi"], "14": ["#c9f0ff", "Buz mavisi"], "15": ["#28686b", "Aqua koyusu"], "16": ["#a8420c", "Kiremit"], "17": ["#e2f1d9", "Çay yeşili"], "18": ["#1638c4", "Kobalt"], "19": ["#dcf2ef", "Su yeşili"], "20": ["#ffe6d1", "Mandalina"], "21": ["#e7cfa6", "Kraft"], "22": ["#111a33", "Gerçek çekim, gece kapanış"], "23": ["#fff3c2", "Limon sarısı"], "24": ["#1638c4", "Dört koku rengi"], "25": ["#fbe6df", "Açık pembe"], "26": ["#0a1f7b", "Gece mavisi"], "27": ["#85ced1", "Aqua"], "28": ["#c9f0ff", "Buz mavisi"], "o03": ["#2a3344", "Gerçek çekim"], "o07": ["#2a3344", "Gerçek çekim"], "o10": ["#111a33", "Gece"], "o14": ["#111a33", "Gece"], "o17": ["#111a33", "Gece"], "o21": ["#111a33", "Gece"]};
+const COL={"12": ["#1638c4", "Kobalt"], "13": ["#fde3ec", "Flambau pembesi"], "14": ["#c9f0ff", "Buz mavisi"], "15": ["#28686b", "Aqua koyusu"], "16": ["#a8420c", "Kiremit"], "17": ["#e2f1d9", "Çay yeşili"], "18": ["#1638c4", "Kobalt"], "19": ["#dcf2ef", "Su yeşili"], "20": ["#ffe6d1", "Mandalina"], "21": ["#e7cfa6", "Kraft"], "22": ["#111a33", "Gerçek çekim, gece kapanış"], "23": ["#fff3c2", "Limon sarısı"], "24": ["#1638c4", "Dört koku rengi"], "25": ["#fbe6df", "Açık pembe"], "26": ["#0a1f7b", "Gece mavisi"], "27": ["#85ced1", "Aqua"], "28": ["#c9f0ff", "Buz mavisi"], "o03": ["#2a3344", "Gerçek çekim"], "o05": ["#f8faf3", "Açık krem, gerçek koli"], "o07": ["#2a3344", "Gerçek çekim"], "o10": ["#111a33", "Gece"], "o12": ["#f8faf3", "Açık krem, palet"], "o14": ["#111a33", "Gece"], "o17": ["#111a33", "Gece"], "o21": ["#111a33", "Gece"]};
 D.forEach(o=>{o.col=COL[o.id];o.igFull=o.ig+"\n\n"+CTA+"\n\n"+TAGS;});
 let done={};try{done=JSON.parse(localStorage.getItem("hl_done")||"{}")}catch(e){}
 const save=()=>{try{localStorage.setItem("hl_done",JSON.stringify(done))}catch(e){}};
 const now=new Date();const todayId=String(now.getDate()).padStart(2,"0");
-const media=o=>o.v?`<video src="m/${o.v}_reels.mp4#t=3" controls playsinline preload="metadata"></video><a href="m/${o.v}_reels.mp4">Videoyu aç (Instagram)</a><br><a href="m/${o.v}_x.mp4">Videoyu aç (X, kare)</a>`:`<img src="g/${o.i}.png" alt="${o.what}" loading="lazy"><a href="g/${o.i}.png">Görseli aç (gönderi)</a><br><a href="g/story/${o.i}_story.png">Story görselini aç</a>`;
+const media=o=>o.kar?o.kar.map((f,n)=>n?`<a href="g/${f}">Kare ${n+1}</a> `:`<img src="g/${f}" alt="${o.what}" loading="lazy"><a href="g/${f}">Kare 1</a> `).join(""):o.v?`<video src="m/${o.v}_reels.mp4#t=3" controls playsinline preload="metadata"></video><a href="m/${o.v}_reels.mp4">Videoyu aç (Instagram)</a><br><a href="m/${o.v}_x.mp4">Videoyu aç (X, kare)</a>`:`<img src="g/${o.i}.png" alt="${o.what}" loading="lazy"><a href="g/${o.i}.png">Görseli aç (gönderi)</a><br><a href="g/story/${o.i}_story.png">Story görselini aç</a>`;
 const el=document.getElementById("list");
 el.innerHTML=D.map((o,k)=>`<article class="day${done[o.id]?" done":""}${o.id===todayId&&now.getMonth()===11?" today":""}" id="d${o.id}">
  <div class="when"><div class="d">${o.d}</div><div class="w">${o.w}</div><div class="t">${o.t||"12:30 Instagram · 12:35 X"}</div><div class="sw"><i style="background:${o.col[0]}"></i>${o.col[1]}</div>${o.id===todayId&&now.getMonth()===11?'<span class="tag">Bugün</span>':""}</div>
