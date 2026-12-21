@@ -30,3 +30,6 @@
 @media(prefers-reduced-motion:reduce){.mp-js .mp-big,.mp-js .mp-pack,.mp-js .mp-shadow{opacity:1;translate:none;transition:none}}
 /* 21.12.2026: RU/BG/EL panellerde Kiril/Yunan harfler sitenin yazı tipiyle çizilsin */
 html:lang(ru) .mp-panel,html:lang(bg) .mp-panel,html:lang(el) .mp-panel{font-family:Commissioner,HLYedekK,Blinker,HLYedek,Helvetica,Arial,sans-serif}
+/* 21.12.2026 (denetim 6, kullanıcı onayı C): açık/kırmızı zeminli panellerde alt yazılar okunsun; zemin rengi ve logo aynı, yalnız altta hafif gölge */
+.mp-panel.mp-golge{background:linear-gradient(to top,rgba(0,0,0,.42),rgba(0,0,0,.18) 22%,rgba(0,0,0,0) 40%),var(--g)}
+.mp-golge .mp-who small,.mp-golge .mp-num span{opacity:1}
