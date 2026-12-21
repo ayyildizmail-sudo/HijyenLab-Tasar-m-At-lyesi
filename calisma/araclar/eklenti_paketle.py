@@ -173,10 +173,25 @@ def gorsel_bilgi(sayfalar):
     return out
 
 
+import datetime
+_bugun = datetime.date.today()
+SURUM = '1.2.' + _bugun.strftime('%Y%m%d')
+PAKET = _bugun.strftime('%d.%m.%Y')
+
 # zip: eklenti kodu + veri
 with zipfile.ZipFile(OUT, 'w', zipfile.ZIP_DEFLATED) as z:
     for f in sorted(glob.glob(KAYNAK + '/**/*', recursive=True)):
-        if os.path.isfile(f):
+        if not os.path.isfile(f):
+            continue
+        if os.path.basename(f) == 'hijyenlab-kurulum.php':
+            # 21.12.2026 (denetim 5 madde 25): her pakette sürüm tarihle artar, yönetim sayfasında paket tarihi görünür
+            kod = open(f, encoding='utf-8').read()
+            assert kod.count("'1.2.0'") == 1 and kod.count('Version:           1.2.0') == 1 and kod.count("define('HLK_PAKET', '')") == 1
+            kod = (kod.replace('Version:           1.2.0', 'Version:           ' + SURUM)
+                      .replace("define('HLK_SURUM', '1.2.0')", f"define('HLK_SURUM', '{SURUM}')")
+                      .replace("define('HLK_PAKET', '')", f"define('HLK_PAKET', '{PAKET}')"))
+            z.writestr('hijyenlab-kurulum/' + os.path.relpath(f, KAYNAK), kod)
+        else:
             z.write(f, 'hijyenlab-kurulum/' + os.path.relpath(f, KAYNAK))
     z.writestr('hijyenlab-kurulum/veri/sayfalar.json', json.dumps(sayfalar, ensure_ascii=False, indent=0))
     for s in sayfalar:
@@ -203,4 +218,4 @@ with zipfile.ZipFile(OUT, 'w', zipfile.ZIP_DEFLATED) as z:
     z.writestr('hijyenlab-kurulum/veri/gorsel-bilgi.json', json.dumps(gorsel_bilgi(sayfalar), ensure_ascii=False, indent=0))
     for f in ['hijyenlab-baslik-kodu.html', 'llms.txt', 'hijyenlab-form-eposta.php']:
         z.write(f'{T}/{f}', 'hijyenlab-kurulum/veri/' + f)
-print(OUT, say, 'ana sayfa görseli:', len(ana_gorsel), round(os.path.getsize(OUT) / 1e6, 1), 'MB')
+print(OUT, 'sürüm', SURUM, say, 'ana sayfa görseli:', len(ana_gorsel), round(os.path.getsize(OUT) / 1e6, 1), 'MB')

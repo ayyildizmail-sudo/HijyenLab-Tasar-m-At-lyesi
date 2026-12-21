@@ -12,6 +12,7 @@
 defined('ABSPATH') || exit;
 
 define('HLK_SURUM', '1.2.0');
+define('HLK_PAKET', ''); // eklenti_paketle.py paketleme günü yazar (ör. 21.12.2026)
 define('HLK_DIR', plugin_dir_path(__FILE__));
 define('HLK_VERI', HLK_DIR . 'veri/');
 define('HLK_DILLER', 'tr,en,de,fr,es,ru,ro,ar,el,bg,it');
@@ -1124,7 +1125,7 @@ function hlk_kapat_kutulari() {
 
 function hlk_sayfa() {
     $ikon = array('tamam' => '✅', 'uyari' => '⚠️', 'hata' => '❌', 'bilgi' => 'ℹ️');
-    echo '<div class="wrap"><h1>HijyenLab Kurulum <small style="font-size:13px;color:#666">sürüm ' . HLK_SURUM . ' · ' . count(hlk_sayfalar()) . ' sayfa</small></h1>';
+    echo '<div class="wrap"><h1>HijyenLab Kurulum <small style="font-size:13px;color:#666">sürüm ' . HLK_SURUM . (HLK_PAKET ? ' · paket ' . HLK_PAKET : '') . ' · ' . count(hlk_sayfalar()) . ' sayfa</small></h1>';
     echo '<p style="max-width:900px">Bu eklenti yeni HijyenLab sitesini kurar: 11 dilde ürün sayfaları, blog ve yazılar, ana sayfalar; Google başlıkları (Yoast), dil bağlantıları (WPML), görseller, çerez izni ve Google Analytics. '
         . 'Aynı düğmeye ikinci kez basmak bir şeyi çoğaltmaz, yalnızca günceller; elle değiştirdiğiniz sayfalara dokunmaz. <b>Başlamadan önce sitenin tam yedeğini alın; mümkünse önce bir deneme (staging) kopyasında deneyin.</b></p>';
     echo '<h2>Ön kontrol</h2><ul style="max-width:900px">';
