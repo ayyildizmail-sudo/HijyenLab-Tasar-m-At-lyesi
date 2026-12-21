@@ -53,7 +53,6 @@
     ['summary-download', '#summary > article'],
     ['summary-discussion', '#summaryDiscussion'],
     ['draft', '#welcomeDraftOptions, #draftPanel'],
-    ['analytics-choice', '#analyticsChoice'],
     ['upload-recovery', '#uploadRecovery'],
     ['help', '#contactHelp'],
     ['advisor-dialog', '#productAdvisorDialog'],

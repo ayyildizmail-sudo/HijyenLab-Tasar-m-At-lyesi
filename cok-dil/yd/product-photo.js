@@ -380,9 +380,6 @@ function rotateBy(img,mask,angle){ // img: RGBA, mask: 0/1; açı radyan (poziti
   const ix=Math.min(w-2,Math.floor(x)),iy=Math.min(h-2,Math.floor(y)),fx=x-ix,fy=y-iy;for(let k=0;k<3;k++){const i00=(iy*w+ix)*4+k;out[o+k]=(img.data[i00]*(1-fx)+img.data[i00+4]*fx)*(1-fy)+(img.data[i00+w*4]*(1-fx)+img.data[i00+w*4+4]*fx)*fy;}out[o+3]=255;
   om[Y*W+X]=mask[Math.round(y)*w+Math.round(x)];}
  return {img:{data:out,w:W,h:H},mask:{m:om,w:W,h:H}};}
-function clsTensor(img,box){const [x0,y0,x1,y1]=box,pad=Math.round((y1-y0)*.15),X0=Math.max(0,x0-pad),Y0=Math.max(0,y0-pad),X1=Math.min(img.w,x1+pad),Y1=Math.min(img.h,y1+pad),cw=X1-X0,ch=Y1-Y0,W=Math.min(192,Math.ceil(48*cw/ch)),t=new Float32Array(3*48*192);
- for(let y=0;y<48;y++)for(let x=0;x<W;x++){const sx=X0+Math.min(cw-1,Math.floor(x*cw/W)),sy=Y0+Math.min(ch-1,Math.floor(y*ch/48)),j=(sy*img.w+sx)*4;t[y*192+x]=(img.data[j+2]/127.5)-1;t[48*192+y*192+x]=(img.data[j+1]/127.5)-1;t[2*48*192+y*192+x]=(img.data[j]/127.5)-1;}
- return {tensor:t,weight:x1-x0};}
 function palette(img,m,maxColors=4){const {data,w,h}=img,pts=[];for(let i=0;i<w*h;i+=Math.max(1,Math.floor(w*h/40000)))if(m[i]){const j=i*4;pts.push(toLab(data[j],data[j+1],data[j+2]));}
  if(!pts.length)return [];let best=null;
  for(let k=1;k<=maxColors;k++){const L=pts.map(p=>p[0]).sort((a,b)=>a-b);let cent=[...Array(k)].map((_,j)=>{const t=L[Math.floor((j+.5)/k*L.length)];return pts.reduce((b,p)=>Math.abs(p[0]-t)<Math.abs(b[0]-t)?p:b,pts[0]).slice();});
@@ -449,9 +446,9 @@ function dewarpLines(img,mask){const curves=baselineCurves(mask.m,mask.w,mask.h)
    for(let k=0;k<3;k++)out[o+k]=img.data[(iy*w+X)*4+k]*(1-fy)+img.data[((iy+1)*w+X)*4+k]*fy;out[o+3]=255;om[Y*w+X]=mask.m[Math.round(y)*w+X];}}
  const after=baselineCurves(om,w,h),score=cs=>cs.reduce((a,c)=>a+dev(c),0)/Math.max(1,cs.length);if(!(score(after)<score(curves)*.9))return null;
  return {img:{data:out,w,h},mask:{m:om,w,h}};}
-async function uprightView(v,classify){if(v.kind!=='frontal')return v;const flip={img:rotateRGBA(v.img,2),mask:rotateMask(v.mask.m,v.mask.w,v.mask.h,2),kind:v.kind+'+180'};
- const score=async c=>{const gl=glyphLines(c.mask.m,c.mask.w,c.mask.h).slice(0,6);if(!gl.length)return null;if(classify){const items=gl.map(l=>({...clsTensor(c.img,l.box),weight:l.count*l.height}));const P=await classify(items.map(i=>i.tensor));let s=0,w=0;P.forEach((p,i)=>{s+=p*items[i].weight;w+=items[i].weight;});return w?s/w:null;}return uprightEvidence(c.mask.m,c.mask.w,c.mask.h);};
- const a=await score(v),b=await score(flip);return a!=null&&b!=null&&b>a+(classify?.3:5)?flip:v;}
+async function uprightView(v){if(v.kind!=='frontal')return v;const flip={img:rotateRGBA(v.img,2),mask:rotateMask(v.mask.m,v.mask.w,v.mask.h,2),kind:v.kind+'+180'};
+ const score=async c=>{const gl=glyphLines(c.mask.m,c.mask.w,c.mask.h).slice(0,6);if(!gl.length)return null;return uprightEvidence(c.mask.m,c.mask.w,c.mask.h);};
+ const a=await score(v),b=await score(flip);return a!=null&&b!=null&&b>a+5?flip:v;}
 function restoreOutline(out,palRgb){const {data,w:W,h:H}=out;if(!palRgb||palRgb.length<2)return 0;const lum=p=>.3*p[0]+.59*p[1]+.11*p[2];
  const N=W*H,lab=new Int8Array(N).fill(-1);for(let i=0;i<N;i++){if(data[i*4+3]<128)continue;let bi=0,bd=1e9;palRgb.forEach((p,q)=>{const d=(data[i*4]-p[0])**2+(data[i*4+1]-p[1])**2+(data[i*4+2]-p[2])**2;if(d<bd){bd=d;bi=q;}});lab[i]=bi;}
  const cnt=palRgb.map(()=>0);for(const v of lab)if(v>=0)cnt[v]++;let O=0;palRgb.forEach((p,q)=>{if(lum(p)<lum(palRgb[O]))O=q;});let F=-1;cnt.forEach((n,q)=>{if(q!==O&&lum(palRgb[q])>lum(palRgb[O])+50&&(F<0||n>cnt[F]))F=q;});if(F<0||cnt[F]<500)return 0;
@@ -545,7 +542,7 @@ function annotatedPrint(data,w,h){const N=w*h,red=new Uint8Array(N),lum=new Floa
  let out;if(VT2){try{const vr=VT2.render([{field:F,color:col}],cw,ch,W2,H2,{minArea:3,tol:.5});out={data:vr.data,w:W2,h:H2,svg:vr.svg,vector:true};}catch(e){}}
  if(!out){const d=new Uint8ClampedArray(cw*ch*4);for(let i=0;i<cw*ch;i++){d[i*4]=col[0];d[i*4+1]=col[1];d[i*4+2]=col[2];d[i*4+3]=F[i]>.5?255:0;}out={data:d,w:cw,h:ch};}
  return {ok:true,svg:out.svg||null,vector:!!out.vector,annotated:true,confidence:.5,glyphFraction:1,glyphFractionRaw:1,image:out,palette:['#'+col.map(v=>v.toString(16).padStart(2,'0')).join('')],surface:'#ffffff',quarterTurns:0,orientationSource:'annotation',method:'local-annotated-print',diagnostics:[{annotated:true,marks:marks.length}]};}
-async function extract(data,w,h,{classify=null,candidates=3,recognize=null,createCanvas=null,redrawText=null,progress=null}={}){
+async function extract(data,w,h,{candidates=3,progress=null}={}){
  const stage=async name=>{if(progress)await progress(name);};
  {const d=downscale(data,w,h,2048);data=d.data;w=d.w;h=d.h;}
  {const an=annotatedPrint(data,w,h);if(an)return an;}
@@ -574,9 +571,7 @@ async function extract(data,w,h,{classify=null,candidates=3,recognize=null,creat
   const inkFrac=ink/(rect.w*rect.h);if(inkFrac<.004||inkFrac>.6){tried.push({reason:'ink-out-of-range',inkFrac});continue;}
   await stage('candidate');
   const o=orientation(mask,rect.w,rect.h);let q=o.quarterTurns,source='geometry',confidence=0;
-  if(classify){const P=[];const turns=[o.base,o.base+2];for(const turn of turns){const img=rotateRGBA(flat,turn),mm=rotateMask(mask,rect.w,rect.h,turn).m,gl=glyphLines(mm,img.w,img.h).slice(0,8);if(!gl.length){P.push(null);continue;}
-    const items=gl.map(l=>({...clsTensor(img,l.box),weight:Math.max(.5,l.count-2)**1.5*l.height}));const probs=await classify(items.map(i=>i.tensor));let s=0,wt=0;probs.forEach((p,i)=>{s+=p*items[i].weight;wt+=items[i].weight;});P.push(wt?s/wt:null);}
-   const valid=P.map((p,i)=>({p,t:turns[i]%4})).filter(v=>v.p!=null).sort((a,b)=>b.p-a.p);if(valid.length>=2){confidence=valid[0].p-valid[1].p;const opposite=valid.find(v=>(v.t+2)%4===valid[0].t);if(opposite)confidence=Math.min(confidence*2,valid[0].p-opposite.p);if(confidence>=.25){q=valid[0].t;source='local-orientation-model';}}}else confidence=.5;
+  confidence=.5;
   const {comps}=components(mask,rect.w,rect.h);const maxShare=comps.reduce((m,c)=>Math.max(m,c.n),0)/Math.max(1,ink);const lines=textLines(rotateMask(mask,rect.w,rect.h,q).m,q%2?rect.h:rect.w,q%2?rect.w:rect.h).length;
   const rm=rotateMask(mask,rect.w,rect.h,q),gls=glyphLines(rm.m,rm.w,rm.h);let glyphInk=0;{const inBox=new Uint8Array(rm.w*rm.h);for(const l of gls){const [x0,y0,x1,y1]=l.box;for(let y=y0;y<y1;y++)for(let x=x0;x<x1;x++)inBox[y*rm.w+x]=1;}for(let i=0;i<inBox.length;i++)if(inBox[i]&&rm.m[i])glyphInk++;}
   const glyphFrac=glyphInk/Math.max(1,ink);
@@ -588,7 +583,7 @@ async function extract(data,w,h,{classify=null,candidates=3,recognize=null,creat
  {let {cand,rect,flat,mask,surface,q,source,inkFrac,quality}=ok[0];
   if(.3*surface[0]+.59*surface[1]+.11*surface[2]<80){const m2=cleanInk(inkMaskLightOnDark(flat,true),rect.w,rect.h),gN=m=>glyphLines(m,rect.w,rect.h).filter(l=>l.count>=3).reduce((t,l)=>t+l.count,0);if(gN(m2)>gN(mask)+1)mask=m2;}
   if(Math.max(rect.w,rect.h)<1100&&.3*surface[0]+.59*surface[1]+.11*surface[2]>=140){const r2=rectify(data,w,h,cand.quad,1400,2.5);if(Math.max(r2.w,r2.h)>Math.max(rect.w,rect.h)*1.2){const s2=surfaceColor(r2.data,r2.w,r2.h),f2=flatten(r2,s2),m2=cleanInk(inkMask(f2,s2),r2.w,r2.h);let n2=0;for(const v of m2)n2+=v;if(n2>0){rect=r2;surface=s2;flat=f2;mask=m2;}}}
-  globalThis.__frontal=null;const img0=rotateRGBA(flat,q),mm0=rotateMask(mask,rect.w,rect.h,q),mmA={...mm0,m:brandGroup(dropOutliers(mm0.m,mm0.w,mm0.h,inkContrast(img0,surface),img0),mm0.w,mm0.h)},view0=(await stage('frontal'),frontalChoose(img0,mmA)),viewU=await uprightView(view0,classify),dw=(await stage('dewarp'),dewarpLines(viewU.img,viewU.mask)),view=dw?{...viewU,img:dw.img,mask:dw.mask}:viewU,img=view.img,mm=view.mask,core=boxErode(mm.m,mm.w,mm.h,1);let coreN=0;for(const v of core)coreN+=v;const pal=palette(img,coreN>200?core:mm.m);// Koyu zemin üzerindeki açık baskı (tabela, neon): yüzey rengi de tasarımın parçasıdır; düz, tam kaplayan zeminle çizilir
+  globalThis.__frontal=null;const img0=rotateRGBA(flat,q),mm0=rotateMask(mask,rect.w,rect.h,q),mmA={...mm0,m:brandGroup(dropOutliers(mm0.m,mm0.w,mm0.h,inkContrast(img0,surface),img0),mm0.w,mm0.h)},view0=(await stage('frontal'),frontalChoose(img0,mmA)),viewU=await uprightView(view0),dw=(await stage('dewarp'),dewarpLines(viewU.img,viewU.mask)),view=dw?{...viewU,img:dw.img,mask:dw.mask}:viewU,img=view.img,mm=view.mask,core=boxErode(mm.m,mm.w,mm.h,1);let coreN=0;for(const v of core)coreN+=v;const pal=palette(img,coreN>200?core:mm.m);// Koyu zemin üzerindeki açık baskı (tabela, neon): yüzey rengi de tasarımın parçasıdır; düz, tam kaplayan zeminle çizilir
   const lumS=.3*surface[0]+.59*surface[1]+.11*surface[2],lumInk=pal.length?Math.max(...pal.map(p=>p[0]))*2.55:0,lightOnDark=lumS<110&&lumInk>lumS+40;
   const repair=(()=>{const G=glyphLines(mm.m,mm.w,mm.h),W2=mm.w,H2=mm.h,mask=mm.m.slice(),solid=new Uint8Array(W2*H2);if(!G.length)return {mask,solid:null};
    for(const l of G){const [x0,y0,x1,y1]=l.box,pad=Math.round(l.height*.15),X0=Math.max(0,x0-pad),Y0=Math.max(0,y0-pad),X1=Math.min(W2,x1+pad),Y1=Math.min(H2,y1+pad),w2=X1-X0,h2=Y1-Y0;if(w2<4||h2<4)continue;
@@ -612,12 +607,7 @@ async function extract(data,w,h,{classify=null,candidates=3,recognize=null,creat
   const out=renderClean(img,repair.mask,surface.map(Math.round),pal,2000,lightOnDark,repair.solid,showRgb);if(!out)return {ok:false,reason:'empty'};
   const veryDark=.3*surface[0]+.59*surface[1]+.11*surface[2]<70; // gerçek koyu tabela/neon (gri ambalaj zemini değil)
   const outlineFixed=lightOnDark?(veryDark?removeGlow(out,pal.map(labToRgb),surface.map(Math.round)):0):restoreOutline(out,showRgb||pal.map(labToRgb));
-  let textRedraw=null;const TR=redrawText||(typeof root!=='undefined'&&root.TextRedraw);if(recognize&&createCanvas&&TR){try{const rd=(()=>{if(!lightOnDark||pal.length<2)return {m:repair.mask,pal:pal.map(labToRgb)};
-   const P=pal.map(labToRgb),L=p=>.3*p[0]+.59*p[1]+.11*p[2],core=P.reduce((b,p,k)=>L(p)>L(P[b])?k:b,0),cm=new Uint8Array(repair.mask.length);
-   for(let i=0;i<cm.length;i++){if(!repair.mask[i])continue;const j=i*4;let bi=0,bd=1e9;P.forEach((p,q)=>{const d=(img.data[j]-p[0])**2+(img.data[j+1]-p[1])**2+(img.data[j+2]-p[2])**2;if(d<bd){bd=d;bi=q;}});if(bi===core)cm[i]=1;}
-   return {m:cm,pal:[P[core]]};})();
-  const neonFonts=lightOnDark&&outlineFixed&&TR.FONTS?TR.FONTS.filter(f=>/quicksand|comfortaa|varela-round|m-plus-rounded/.test(f.family)&&f.weight<=500):null; // neon: yuvarlak, tek çizgili yazı tipleri
-  textRedraw=await TR.redraw({...(neonFonts&&neonFonts.length?{fonts:neonFonts,relaxed:true}:{}),img,mask:{m:rd.m,w:mm.w,h:mm.h},out,palette:rd.pal,drawPalette:lightOnDark?null:showRgb,surface,opaqueGround:lightOnDark,recognize,createCanvas});}catch(e){textRedraw={error:String(e&&e.message||e)};}}
+  const textRedraw=null; // yazılar yeniden çizilmez (model yok); fotoğraftaki temizlenmiş hâli kalır
   const isoRemoved=lightOnDark&&veryDark?dropIsolated(out):0;
   if(lightOnDark&&(outlineFixed||isoRemoved||(textRedraw&&textRedraw.replaced))){const {data:D,w:W,h:H}=out,g=[D[0],D[1],D[2]];let x0=W,y0=H,x1=-1,y1=-1;for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=(y*W+x)*4;if(Math.abs(D[i]-g[0])+Math.abs(D[i+1]-g[1])+Math.abs(D[i+2]-g[2])>=30){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;}}
    if(x1>x0&&y1>y0){const pd=Math.round(Math.max(x1-x0,y1-y0)*.04);x0=Math.max(0,x0-pd);y0=Math.max(0,y0-pd);x1=Math.min(W-1,x1+pd);y1=Math.min(H-1,y1+pd);const nw=x1-x0+1,nh=y1-y0+1;
@@ -627,6 +617,6 @@ async function extract(data,w,h,{classify=null,candidates=3,recognize=null,creat
   return {ok:true,svg:out.svg||null,vector:!!out.vector,textRedraw,lightOnDark,confidence:ok[0].diag.confidence,glyphFractionRaw:ok[0].diag.glyphFrac,glyphFraction:+(finalGlyph/Math.max(1,finalInk)).toFixed(2),quality,alternatives:ok.length-1,diagnostics:ok.map(t=>({...t.diag,quality:+t.quality.toFixed(4)})),image:out,palette:pal.map(labToRgb).map(c=>'#'+c.map(v=>v.toString(16).padStart(2,'0')).join('')),surface:'#'+surface.map(v=>Math.round(v).toString(16).padStart(2,'0')).join(''),quad:cand.quad,quarterTurns:q,orientationSource:source,inkFraction:inkFrac,surfaceScore:cand.score,method:'local-product-photo-v1'};
  }
 }
-const api=Object.freeze({_conic:conicRatio,frontalize,frontalMetrics,textGeometry,collectFeatures,frontalTransform,refineQuad,glyphLines,extract,findSurface,textLines,clsTensor,palette,renderClean,rectify,surfaceColor,flatten,inkMask,cleanInk,orientation,rotateRGBA,_internal:{homography,rotateMask,uprightEvidence,lineScore,downscale,kmeans,closeMask,components,fillHoles,hull,minAreaRect,bestQuad,toLab}});
+const api=Object.freeze({_conic:conicRatio,frontalize,frontalMetrics,textGeometry,collectFeatures,frontalTransform,refineQuad,glyphLines,extract,findSurface,textLines,palette,renderClean,rectify,surfaceColor,flatten,inkMask,cleanInk,orientation,rotateRGBA,_internal:{homography,rotateMask,uprightEvidence,lineScore,downscale,kmeans,closeMask,components,fillHoles,hull,minAreaRect,bestQuad,toLab}});
 if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.ProductPhoto=api;
 })(typeof globalThis!=='undefined'?globalThis:this);

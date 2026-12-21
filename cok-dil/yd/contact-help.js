@@ -7,7 +7,7 @@
     try { context = root.getHijyenLabSummaryHelpContext?.(); } catch { return null; }
     if (!context || typeof context.product !== 'string' || !context.product.trim() || typeof context.fragrance !== 'string' || !context.fragrance.trim() || !Number.isSafeInteger(context.quantity) || context.quantity <= 0 || context.quantity > 1000000) return null;
     const line = v => typeof v === 'string' ? v.replace(/[\r\n\t]+/g, ' ').trim().slice(0, 120) : '';
-    return { printMode: ['printed', 'unprinted'].includes(context.printMode) ? context.printMode : null, product: context.product.trim().slice(0, 140), quantity: context.quantity, fragrance: context.fragrance.trim().slice(0, 140), business: line(context.business).slice(0, 80), price: [line(context.plateLine), line(context.shippingLine), line(context.totalLine)].filter(Boolean) };
+    return { printMode: ['printed', 'unprinted'].includes(context.printMode) ? context.printMode : null, product: context.product.trim().slice(0, 140), quantity: context.quantity, fragrance: context.fragrance.trim().slice(0, 140), business: line(context.business).slice(0, 80), contact: line(context.contact).slice(0, 80), phone: /^[+\d\s().-]{7,24}$/.test(line(context.phone)) ? line(context.phone) : '', price: [line(context.plateLine), line(context.shippingLine), line(context.totalLine)].filter(Boolean) };
   }
   function reorderLine() {
     let code = null; try { code = root.HijyenLabReorder?.code?.(); } catch { code = null; }
@@ -26,7 +26,7 @@
   function summaryDraftText() {
     const context = summaryContext();
     if (!context) return null;
-    return (context.printMode === 'unprinted' ? 'Merhaba, baskısız ürün teklifini görüşmek istiyorum.\nBaskısız; klişe uygulanmaz.' : 'Merhaba, bu tasarımı görüşmek istiyorum.') + (context.business ? '\nİşletme: ' + context.business : '') + '\nÜrün: ' + context.product + '\nAdet: ' + (Number.isFinite(Number(context.quantity)) ? Number(context.quantity).toLocaleString('tr-TR') : context.quantity) + '\nKoku: ' + context.fragrance + (context.price.length ? '\n' + context.price.join('\n') + '\nBu ön teklif 15 gün geçerlidir.' : '') + reorderLine() + heaterLine() + sourceLine();
+    return (context.printMode === 'unprinted' ? 'Merhaba, baskısız ürün teklifini görüşmek istiyorum.\nBaskısız; klişe uygulanmaz.' : 'Merhaba, bu tasarımı görüşmek istiyorum.') + (context.business ? '\nİşletme: ' + context.business : '') + (context.contact ? '\nYetkili: ' + context.contact : '') + (context.phone ? '\nTelefon: ' + context.phone : '') + '\nÜrün: ' + context.product + '\nAdet: ' + (Number.isFinite(Number(context.quantity)) ? Number(context.quantity).toLocaleString('tr-TR') : context.quantity) + '\nKoku: ' + context.fragrance + (context.price.length ? '\n' + context.price.join('\n') + '\nBu ön teklif 15 gün geçerlidir.' : '') + reorderLine() + heaterLine() + sourceLine();
   }
   function summaryDirectLink() { const text = summaryDraftText(); return text ? messageLink(text) : null; }
   function openSummaryDraft(options) {
@@ -127,7 +127,7 @@
     actions.append(wa, phone);
     const note = doc.createElement('p');
     note.id = 'contactHelpNote';
-    note.textContent = 'Mesajı önce görüp düzenlersiniz. Adınız, telefonunuz ve görseliniz otomatik eklenmez.';
+    note.textContent = 'Mesajı önce görüp düzenlersiniz. Görsel otomatik gönderilmez; isterseniz JPG’yi indirip WhatsApp’ta kendiniz ekleyebilirsiniz.';
     wa.setAttribute('aria-describedby', note.id);
     inner.append(prompt, actions, note);
     bar.append(inner);
@@ -142,7 +142,7 @@
     heading.tabIndex = -1;
     const draftNote = doc.createElement('p');
     draftNote.id = 'contactDraftNote';
-    draftNote.textContent = 'İsterseniz mesajı değiştirin. Adınız, telefonunuz ve görseliniz otomatik eklenmez. WhatsApp açıldığında Gönder’e siz basarsınız. Bu, otomatik bir işletme yanıtı değildir.';
+    draftNote.textContent = 'İsterseniz mesajı değiştirin. WhatsApp açıldığında Gönder’e siz basarsınız. Bu, otomatik bir işletme yanıtı değildir.';
     const label = doc.createElement('label');
     label.htmlFor = 'contactMessage';
     label.textContent = 'Göndermek istediğiniz mesaj';

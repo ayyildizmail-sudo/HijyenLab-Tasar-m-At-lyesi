@@ -60,6 +60,15 @@
   // 2) Fiyat sayfası yerine teklif isteği.
   let panel = null, sent = false, capabilities = null;
   function field(id, label, input, hint) { input.id = id; const l = el('label', { className: 'foreignField', htmlFor: id }, el('span', { textContent: label })); l.append(input); if (hint) l.append(el('small', { textContent: hint })); return l; }
+  // Koli/palet görseli (yazısız): 1 palet = 36 koli. Küçük durur, dokununca büyür; yazı her dilde metin olarak verilir.
+  function pallet() {
+    const img = el('img', { src: 'assets/palet-36.jpg', alt: t('1 palet = 36 koli · yükseklik yaklaşık 195 cm'), width: 64, height: 82, loading: 'lazy', decoding: 'async' });
+    const zoom = el('button', { type: 'button', className: 'foreignPalletZoom' }, img);
+    zoom.setAttribute('aria-expanded', 'false');
+    const box = el('div', { className: 'foreignPallet' }, zoom, el('p', { id: 'fqMinimum', className: 'foreignNote' }));
+    zoom.onclick = () => { const big = box.classList.toggle('big'); zoom.setAttribute('aria-expanded', String(big)); };
+    return box;
+  }
   function build() {
     const pricing = $('pricing');
     if (!pricing || panel) return;
@@ -88,7 +97,7 @@
       el('p', { id: 'fqDelivery', className: 'foreignNote' }),
       field('fqCartons', t('Koli sayısı'), cartons), units,
       cartonsWarn,
-      el('p', { id: 'fqMinimum', className: 'foreignNote' }),
+      pallet(),
       el('p', { id: 'fqFragrance', className: 'foreignNote' }),
       field('fqCountry', t('Ülke'), country),
       field('fqCompany', t('Firma adı'), company),
@@ -201,7 +210,9 @@
     const w = doc.createTreeWalker(doc.body, root.NodeFilter.SHOW_TEXT);
     for (let n = w.nextNode(); n; n = w.nextNode()) { const k = n.nodeValue.trim(); if (Object.hasOwn(TR_ABROAD, k)) n.nodeValue = n.nodeValue.replace(k, TR_ABROAD[k]); }
   }
-  function tick() { try { scrub(); abroadWording(); links(); customQuantity(); welcome(); build(); sync(); sample(); } catch (error) { root.console?.warn?.('[foreign-market]', error); } }
+  // Yurt dışı formunda telefon isteğe bağlı, e-posta zorunlu; açılıştaki beklenti cümlesi buna uyar.
+  function expectation() { const q = $('personaQuoteExpectation'), s = t('Teklif aşamasında işletme adı, ilgili kişi ve e-posta gerekir.'); if (q && q.textContent !== s) q.textContent = s; }
+  function tick() { try { scrub(); abroadWording(); expectation(); links(); customQuantity(); welcome(); build(); sync(); sample(); } catch (error) { root.console?.warn?.('[foreign-market]', error); } }
   function start() { tick(); for (const id of ['breakdown', 'deliveryNote']) { const e = $(id); if (e && root.MutationObserver) new root.MutationObserver(scrub).observe(e, { childList: true, characterData: true, subtree: true }); } root.setInterval(tick, 700); doc.addEventListener('change', () => setTimeout(tick, 0)); }
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', start, { once: true }); else start();
 })(typeof window !== 'undefined' ? window : globalThis);

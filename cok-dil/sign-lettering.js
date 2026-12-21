@@ -18,9 +18,18 @@ const binNear=(a,b)=>Math.min(Math.abs(a-b),36-Math.abs(a-b))<=1;
 // Renk grubunun maskesi (3×3 çoğunluk süzgeciyle tek piksel gürültüsü atılır)
 // Renksiz mürekkep (beyaz pano yazısı / siyah yazı): ayrı aday maskeler
 const LIGHT='light',DARK='dark',achroma={[LIGHT]:(s,v)=>s<.2&&v>.8,[DARK]:(s,v)=>v<.28};
+// Piksel sınıfları görsel başına bir kez hesaplanır (renk grubu sayısı kadar tekrar edilmez; telefonda donmayı azaltır).
+// Bayraklar: 1 renkli mürekkep, 2 açık renksiz, 4 koyu renksiz, 8 opak. Sonuç eskisiyle birebir aynıdır.
+const pixelClasses=new WeakMap();
+function classesOf(img){
+ let c=pixelClasses.get(img);if(c)return c;
+ const {width:w,height:h,data}=img,bin=new Uint8Array(w*h),flag=new Uint8Array(w*h);
+ for(let p=0,i=0;p<w*h;p++,i+=4){const [hh,s,v]=hsv(data[i],data[i+1],data[i+2]);bin[p]=hueBin(hh);flag[p]=(inkLike(s,v)?1:0)|(achroma[LIGHT](s,v)?2:0)|(achroma[DARK](s,v)?4:0)|(data[i+3]>200?8:0);}
+ c={bin,flag};pixelClasses.set(img,c);return c;
+}
 function maskFor(img,bin){
- const {width:w,height:h,data}=img,raw=new Uint8Array(w*h),out=new Uint8Array(w*h),pred=achroma[bin];
- for(let p=0,i=0;p<w*h;p++,i+=4){const [hh,s,v]=hsv(data[i],data[i+1],data[i+2]);if(data[i+3]>200&&(pred?pred(s,v):(inkLike(s,v)&&binNear(hueBin(hh),bin))))raw[p]=1;}
+ const {width:w,height:h}=img,raw=new Uint8Array(w*h),out=new Uint8Array(w*h),{bin:bins,flag}=classesOf(img),need=bin===LIGHT?2:bin===DARK?4:1;
+ for(let p=0;p<w*h;p++){const f=flag[p];if((f&8)&&(f&need)&&(need!==1||binNear(bins[p],bin)))raw[p]=1;}
  for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){let n=0;for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++)n+=raw[(y+dy)*w+x+dx];out[y*w+x]=n>=5?1:0;}
  out.raw=raw;return out;
 }
@@ -62,7 +71,7 @@ function glyphRow(comps,w,h){return glyphRows(comps,w,h)[0]||[];}
 // Aday harf satırları: renk gruplarından ve renksiz (beyaz/siyah) mürekkepten; her aday ayrı doğrulanır, sonuç sırayla tanımaya girer
 function findRows(img,limit=8){
  const {width:w,height:h,data}=img,counts=new Array(36).fill(0);
- for(let y=0;y<h;y+=2)for(let x=0;x<w;x+=2){const i=(y*w+x)*4,[hh,s,v]=hsv(data[i],data[i+1],data[i+2]);if(inkLike(s,v))counts[hueBin(hh)]++;}
+ const {bin:pb,flag}=classesOf(img);for(let y=0;y<h;y+=2)for(let x=0;x<w;x+=2){const p=y*w+x;if(flag[p]&1)counts[pb[p]]++;}
  const bins=[...counts.map((n,b)=>[n,b]).filter(([n])=>n>0).sort((a,b)=>b[0]-a[0]).slice(0,6).map(([,b])=>b),LIGHT,DARK],out=[];
  for(const bin of bins){const mask=maskFor(img,bin),{comps,list}=components(mask,w,h);
   for(const row0 of glyphRows(comps,w,h).slice(0,3)){const cand={bin,mask,row:row0,list,comps,rawLen:row0.length};
@@ -232,32 +241,10 @@ function finish(found,img,w,h,createCanvas,letters,parts,weight,target){
  const sceneColorFamilies=[...seen.values()].filter(n=>n>=samples*.01).length;
  return {ok:true,word,weight,color,strokeRatio:target,letters,canvas:out,coverage,sceneColors:seen.size,sceneColorFamilies,method:'local-sign-lettering-v1'};
 }
-// İkinci okuyucu (isteğe bağlı): harf şablonları emin olamazsa, satır yerel metin tanıma modeliyle okunur (tarayıcıda; dışarı gönderilmez).
-// Okunan harf sayısı satırdaki harf parçası sayısıyla birebir tutmalı ve okuma güveni yüksek olmalı; Türkçe işaretler yine geometriden.
-async function fromImageAsync(source,{createCanvas,read=null}){
- const first=fromImage(source,{createCanvas});if(first.ok||!read)return first;
- const sw=source.width,sh=source.height;if(!(sw>=40&&sh>=40))return first;
- const k=Math.min(1,MAX_SIDE/Math.max(sw,sh)),w=Math.round(sw*k),h=Math.round(sh*k),c=canvasOf(createCanvas,w,h),ctx=c.getContext('2d');ctx.drawImage(source,0,0,w,h);
- const img=ctx.getImageData(0,0,w,h),cands=findRows(img);
- for(const found of cands){const parts=splitAttached(found,w);if(parts.length>MAX_LETTERS)continue;
-  const x0=Math.min(...found.row.map(r=>r.x0)),x1=Math.max(...found.row.map(r=>r.x1)),y0=Math.min(...found.row.map(r=>r.y0)),y1=Math.max(...found.row.map(r=>r.y1));
-  // tabelada harfler geniş aralıklı ve ayrı panolarda olabilir: harfler olağan aralıkla yan yana dizilip okunur (okuma güveni artar)
-  const pad=Math.round((y1-y0+1)*.25),gapW=Math.round((y1-y0+1)*.18),ws=parts.map(p=>p.comp.x1-p.comp.x0+1),CW=ws.reduce((a,b)=>a+b,0)+gapW*(parts.length-1)+2*pad,CH=y1-y0+1+2*pad;
-  const cc=canvasOf(createCanvas,CW,CH),cx=cc.getContext('2d'),corner=(()=>{const q=parts[0].comp,i=((Math.max(0,q.y0-2))*w+Math.max(0,q.x0-2))*4;return `rgb(${img.data[i]},${img.data[i+1]},${img.data[i+2]})`;})();
-  cx.fillStyle=corner;cx.fillRect(0,0,CW,CH);let pen=pad;for(const p of parts){const q=p.comp,bw=q.x1-q.x0+1;cx.drawImage(c,q.x0,y0,bw,y1-y0+1,pen,pad,bw,y1-y0+1);pen+=bw+gapW;}
-  const cd=cx.getImageData(0,0,CW,CH);
-  let res;try{res=await read({data:cd.data,w:CW,h:CH},[0,0,CW,CH]);}catch{continue;}if(!res||!(res.conf>=.9))continue;
-  const plain={'Ş':'S','Ç':'C','Ğ':'G','İ':'I','Ö':'O','Ü':'U','ı':'I'},chars=[...String(res.text||'').normalize('NFKC').toLocaleUpperCase('tr')].map(ch=>plain[ch]||ch).filter(ch=>/[A-Z0-9]/.test(ch));
-  if(chars.length!==parts.length)continue;
-  if(missingLetter(found,w))continue;
-  const glyphs=parts.map(p=>uprightGlyph(p.comp,p.list,w,createCanvas));if(glyphs.some(g=>!g))continue;
-  const {weight,target}=chooseWeight(glyphs,createCanvas),letters=chars.map(ch=>({ch,score:1,margin:1,reader:'ocr'}));
-  const r=finish(found,img,w,h,createCanvas,letters,parts,weight,target);if(r.ok)return {...r,reader:'ocr',otherRows:otherRows(findRows(img,24),found)};}
- return first;}
 async function loadFonts(base='assets/fonts/'){
  if(typeof FontFace!=='function'||typeof document==='undefined'||!document.fonts)return false;
  await Promise.all(WEIGHTS.map(async wt=>{const f=new FontFace(family(wt),`url(${base}inter-${wt}.woff2)`);await f.load();document.fonts.add(f);}));return true;
 }
-const api=Object.freeze({fromImage,fromImageAsync,loadFonts,family,WEIGHTS,CHARS,_internal:Object.freeze({hsv,findRow,findRows,strokeRatio,recognize,chooseWeight,balancedColor,splitAttached,uprightGlyph,normalized,renderChar,iou,chamfer})});
+const api=Object.freeze({fromImage,loadFonts,family,WEIGHTS,CHARS,_internal:Object.freeze({hsv,findRow,findRows,strokeRatio,recognize,chooseWeight,balancedColor,splitAttached,uprightGlyph,normalized,renderChar,iou,chamfer})});
 if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.SignLettering=api;
 })(typeof globalThis!=='undefined'?globalThis:this);

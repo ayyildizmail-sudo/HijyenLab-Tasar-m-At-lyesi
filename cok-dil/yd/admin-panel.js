@@ -21,9 +21,7 @@
     if (!total || !Number.isSafeInteger(total.totalKurus) || total.totalKurus < 1) return null;
     return (total.totalKurus / 100).toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' TL ' + (total.plateIncluded === false ? '(KDV ve klişe hariç)' : '(KDV hariç)') + ' · müşteri ekranındaki ön teklif, doğrulanmadı';
   }
-  const STAGES = Object.freeze({ visit: 'Ölçümlü ziyaret', design_started: 'Tasarım başlatıldı', design_ready: 'Tasarım hazır aşamasına ulaşıldı', fragrance_selected: 'Koku seçildi', quote_viewed: 'Teklif görüntülendi' });
   function text(value) { return value === null || value === undefined || value === '' ? 'Belirtilmedi' : String(value); }
-  function count(value) { return Number.isSafeInteger(value) && value >= 0 ? value.toLocaleString('tr-TR') : '—'; }
   function date(value) {
     if (value === null || value === undefined || value === '') return 'Belirtilmedi';
     const parsed = new Date(value);
@@ -36,7 +34,7 @@
     function node(tag, content, className) { const element = doc.createElement(tag); if (content !== undefined) element.textContent = content; if (className) element.className = className; return element; }
     function status(message) { $('adminStatus').textContent = message; }
     function controls() { $('adminRefresh').disabled = updating || fetching; $('adminStatusFilter').disabled = updating || fetching; if ($('adminCodeSubmit')) { $('adminCodeSubmit').disabled = updating || fetching; $('adminCodeClear').disabled = updating || fetching; $('adminCodeClear').hidden = !activeCode; } $('adminLoadMore').disabled = updating || fetching; $('adminLoadMore').hidden = nextOffset === null; }
-    function clearPrivate() { rows = []; nextOffset = null; $('adminLeads').replaceChildren(); $('adminStats').replaceChildren(); controls(); }
+    function clearPrivate() { rows = []; nextOffset = null; $('adminLeads').replaceChildren(); controls(); }
     async function request(path, options = {}) {
       const controller = new AbortController(), timer = root.setTimeout(() => controller.abort(), 15000);
       try {
@@ -49,24 +47,6 @@
       if (error.status === 401 || error.status === 403) { clearPrivate(); status('Bu panel için yetkiniz doğrulanamadı. Sayfayı yeniden açıp girişinizi kontrol edin.'); return; }
       const message = error.status === 409 ? 'Bu talep başka bir işlemde değişti. Güncel durumu görmek için Yenile’ye basın.' : error.status === 404 ? 'Bu talep artık bulunamıyor. Listeyi yenileyin.' : 'İşlemin tamamlandığı doğrulanamadı. Bağlantınızı kontrol edip yeniden deneyin.';
       if (target) target.textContent = message; else status(message);
-    }
-    function renderStats(data) {
-      const host = $('adminStats'); host.replaceChildren();
-      const window = Number.isInteger(data.windowDays) && data.windowDays > 0 ? data.windowDays : null;
-      host.append(node('p', window ? 'Son ' + window + ' gün · İzinli oturum ölçümü' : 'İzinli oturum ölçümü', 'adminHint'));
-      if (data.analyticsEnabled !== true) host.append(node('p', 'Yeni kullanım ölçümü kapalı. Varsa önceki kayıtların toplamları gösterilir.', 'adminNotice'));
-      if (data.collectionEnabled !== true) host.append(node('p', 'Yeni iletişim talebi toplama şu anda kapalı.', 'adminHint'));
-      const metrics = node('div', undefined, 'adminMetrics');
-      for (const [label, value] of [['Ölçüme izin veren oturumlar', data.sessionCount], ['WhatsApp bağlantısı tıklamaları', data.counts?.whatsapp_clicked], ['Telefon bağlantısı tıklamaları', data.counts?.phone_clicked]]) {
-        const item = node('div', undefined, 'adminMetric'); item.append(node('strong', count(value)), node('span', label)); metrics.append(item);
-      }
-      host.append(metrics);
-      const table = node('table'), head = node('thead'), header = node('tr'); header.append(node('th', 'Ulaşılan aşama'), node('th', 'Oturum')); head.append(header);
-      const body = node('tbody');
-      for (const [key, label] of Object.entries(STAGES)) { const row = node('tr'); row.append(node('td', label), node('td', count(data.counts?.[key]))); body.append(row); }
-      table.append(head, body); const wrapper = node('div', undefined, 'adminTableWrap'); wrapper.append(table); host.append(wrapper);
-      host.append(node('p', 'Aynı oturum aynı aşamada bir kez sayılır. Satırlar toplanarak kişi sayısı bulunamaz. WhatsApp/telefon bağlantısına tıklanması mesajın gönderildiğini veya aramanın gerçekleştiğini göstermez. Devam etmeyen oturumun kesin olarak terk edildiği söylenemez.', 'adminHint'));
-      if (Number.isInteger(data.retentionDays) && data.retentionDays > 0) host.append(node('p', 'Yapılandırılmış saklama süresi: ' + data.retentionDays + ' gün.', 'adminHint'));
     }
     function renderLeads() {
       const host = $('adminLeads'); host.replaceChildren();
@@ -123,11 +103,11 @@
       try {
         const filter = $('adminStatusFilter').value, offset = append ? nextOffset : 0;
         const query = '?offset=' + offset + '&limit=25' + (STATUS[filter] ? '&status=' + encodeURIComponent(filter) : '') + (activeCode ? '&code=' + encodeURIComponent(activeCode) : '');
-        const [leads, stats] = await Promise.all([request('/api/admin/leads' + query), append ? Promise.resolve(null) : request('/api/admin/stats?days=30')]);
+        const leads = await request('/api/admin/leads' + query);
         if (ticket !== generation) return;
         if (!Array.isArray(leads.items) || !(leads.nextOffset === null || Number.isSafeInteger(leads.nextOffset) && leads.nextOffset > offset)) throw new Error('Invalid response');
         rows = append ? [...rows, ...leads.items.filter(item => !rows.some(existing => existing.id === item.id))] : leads.items;
-        nextOffset = leads.nextOffset; renderLeads(); if (stats) renderStats(stats); status(rows.length + ' talep gösteriliyor.' + (activeCode ? ' Arama: ' + activeCode : ''));
+        nextOffset = leads.nextOffset; renderLeads(); status(rows.length + ' talep gösteriliyor.' + (activeCode ? ' Arama: ' + activeCode : ''));
       } catch (error) { if (ticket === generation) { clearPrivate(); failure(error); } }
       finally { if (ticket === generation) { fetching = false; controls(); } }
     }
@@ -146,7 +126,7 @@
     load();
     return Object.freeze({ load });
   }
-  const api = Object.freeze({ STATUS, PRODUCTS, FRAGRANCES, STAGES, text, count, date, normalizeCode, quoteTotalText, mount });
+  const api = Object.freeze({ STATUS, PRODUCTS, FRAGRANCES, text, date, normalizeCode, quoteTotalText, mount });
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else { root.HijyenLabAdminPanel = api; if (root.document.readyState === 'loading') root.document.addEventListener('DOMContentLoaded', () => mount(root.document), { once: true }); else mount(root.document); }
 })(typeof window !== 'undefined' ? window : globalThis);

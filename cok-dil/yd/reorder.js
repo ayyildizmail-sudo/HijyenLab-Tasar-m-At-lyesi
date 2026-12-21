@@ -40,6 +40,11 @@
   }
   const saveImage = (code, image) => withStore('readwrite', s => s.put({ code, image, at: Date.now() }));
   const loadImage = code => withStore('readonly', s => s.get(code));
+  const IMAGE_TTL_MS = 7 * 24 * 60 * 60 * 1000;
+  const fresh = (rec, now) => !!rec && Number.isFinite(rec.at) && rec.at <= now && now - rec.at < IMAGE_TTL_MS;
+  const pruneImages = (now = Date.now()) => withStore('readwrite', s => {
+    const all = s.getAll(); all.onsuccess = () => { for (const rec of all.result || []) if (!fresh(rec, now)) s.delete(rec.code); }; return all;
+  });
 
   let current = null, currentKey = '';
   function code() { return current ? current.c : null; }
@@ -56,6 +61,7 @@
   function fileName() { const c = code(); return c ? 'HijyenLab-On-Teklif-' + c + '.jpg' : 'HijyenLab-On-Teklif.jpg'; }
 
   function mount(doc) {
+    pruneImages().catch(() => {});
     const summary = doc.getElementById('summary');
     if (summary && !doc.getElementById('reorderPanel')) {
       const panel = doc.createElement('section'); panel.id = 'reorderPanel'; panel.hidden = true;
@@ -122,10 +128,10 @@
     other.addEventListener('click', () => { box.remove(); try { root.history.replaceState(null, '', root.location.pathname + root.location.search); } catch {} });
     box.append(h, figure, facts, label, error, send, note, other);
     const nav = main.querySelector('nav'); if (nav) nav.before(box); else main.prepend(box);
-    loadImage(order.c).then(rec => { if (rec && typeof rec.image === 'string' && rec.image.startsWith('data:image/')) { figure.src = rec.image; figure.hidden = false; } }).catch(() => {});
+    loadImage(order.c).then(rec => { if (fresh(rec, Date.now()) && typeof rec.image === 'string' && rec.image.startsWith('data:image/')) { figure.src = rec.image; figure.hidden = false; } }).catch(() => {});
   }
 
-  const api = { newCode, encode, decode, linkFor, fromHash, message, normalize, minimumFor, code, ensure, fileName, mount };
+  const api = { newCode, encode, decode, linkFor, fromHash, message, normalize, minimumFor, code, ensure, fileName, mount, pruneImages, IMAGE_TTL_MS };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else {
     root.HijyenLabReorder = api;

@@ -7,3 +7,9 @@
 :is(#undo, #redo, #reset, #download, #productAdvisorButton, #changeFragrance, #sampleFront, #sampleBack, #simpleDetails > .textButton) { font-size: 13px; }
 main .priceRow small, #runtimeBuild { font-size: 13px; }
 :is(.atelierLayout, .atelierLayout.welcomeEmpty) #productAdvisorButton { font-size: 13px; }
+
+/* Madde 14 (19.12.2026, kurul E): form kutusu kenarı zeminle en az 3:1 kontrast (önce 1,4–2,1:1). Hatalı alanın kırmızısı korunur.
+ * Her eksik alanın altında kendi hata yazısı (app.js fieldMessages); renk mevcut hata kırmızısıdır. */
+:is(input:not([type=range],[type=radio],[type=checkbox],[type=file],[type=color],[type=hidden]),select,textarea):not([aria-invalid="true"]){border-color:#76869c!important}
+.fieldError{margin:-6px 0 10px;color:#c62828;font-size:14px;font-weight:600;line-height:1.35}
+.fieldError[hidden]{display:none}
