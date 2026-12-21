@@ -37,7 +37,7 @@
       '.hlDonus a{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:#fff;font:700 15px Blinker,Arial,sans-serif;text-decoration:none}' +
       '.hlDonus a:hover{text-decoration:underline}.hlDonus a:focus-visible{outline:3px solid #9fe2ff;outline-offset:2px}';
     doc.head.appendChild(st);
-    var d = doc.createElement('div'); d.className = 'hlDonus';
+    var d = doc.createElement('nav'); d.className = 'hlDonus'; d.setAttribute('aria-label', 'HijyenLab');
     var back = backTarget(root.location && root.location.search);
     var a = doc.createElement('a'); a.href = back || target(root.HLI18n && root.HLI18n.lang); a.textContent = back ? '← Geri dön' : '← HijyenLab’a dön';
     d.appendChild(a); doc.body.insertBefore(d, doc.body.firstChild);
