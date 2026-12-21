@@ -28,3 +28,5 @@
  .mp-js .mp-pack{translate:0 8vh}
 }
 @media(prefers-reduced-motion:reduce){.mp-js .mp-big,.mp-js .mp-pack,.mp-js .mp-shadow{opacity:1;translate:none;transition:none}}
+/* 21.12.2026: RU/BG/EL panellerde Kiril/Yunan harfler sitenin yazı tipiyle çizilsin */
+html:lang(ru) .mp-panel,html:lang(bg) .mp-panel,html:lang(el) .mp-panel{font-family:Commissioner,HLYedekK,Blinker,HLYedek,Helvetica,Arial,sans-serif}
