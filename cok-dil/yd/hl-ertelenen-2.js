@@ -722,16 +722,18 @@ globalThis.ReviewedArtworkRegistry=Object.freeze({});
 (function(root){'use strict';
 const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]);
 function lineStats(data,w,h,side,k){
- const vertical=side==='left'||side==='right',n=vertical?h:w,from=Math.floor(n*.05),to=Math.ceil(n*.95),px=[];
- for(let t=from;t<to;t++){const x=side==='left'?k:side==='right'?w-1-k:t,y=side==='top'?k:side==='bottom'?h-1-k:t,i=(y*w+x)*4;if(data[i+3]<250)return null;px.push([data[i],data[i+1],data[i+2]]);}
- const med=[0,1,2].map(c=>{const v=px.map(p=>p[c]).sort((a,b)=>a-b);return v[v.length>>1];});
- let ok=0;for(const p of px)if(Math.max(Math.abs(p[0]-med[0]),Math.abs(p[1]-med[1]),Math.abs(p[2]-med[2]))<=28)ok++;
- return {color:med,uniform:ok/px.length};
+ const vertical=side==='left'||side==='right',n=vertical?h:w,from=Math.floor(n*.05),to=Math.ceil(n*.95),count=to-from,hist=[new Uint32Array(256),new Uint32Array(256),new Uint32Array(256)],idx=new Int32Array(count);
+ for(let t=from;t<to;t++){const x=side==='left'?k:side==='right'?w-1-k:t,y=side==='top'?k:side==='bottom'?h-1-k:t,i=(y*w+x)*4;if(data[i+3]<250)return null;idx[t-from]=i;hist[0][data[i]]++;hist[1][data[i+1]]++;hist[2][data[i+2]]++;}
+ const med=hist.map(hc=>{let seen=0;for(let v=0;v<256;v++){seen+=hc[v];if(seen>(count>>1))return v;}return 255;});
+ let ok=0;for(let j=0;j<count;j++){const i=idx[j];if(Math.max(Math.abs(data[i]-med[0]),Math.abs(data[i+1]-med[1]),Math.abs(data[i+2]-med[2]))<=28)ok++;}
+ return {color:med,uniform:ok/count};
 }
 function sideTrim(data,w,h,side){
  const dim=side==='left'||side==='right'?w:h,depth=Math.max(4,Math.ceil(dim*.045)),maxStroke=Math.max(3,Math.round(dim*.015));
- const stats=[];for(let k=0;k<=depth+3;k++){const s=lineStats(data,w,h,side,k);if(!s)return 0;stats.push(s);}
- const ground=stats[depth+2];if(ground.uniform<.9||stats[depth+3].uniform<.9||dist(stats[depth+3].color,ground.color)>30)return 0;
+ const stats=[],at=k=>stats[k]!==undefined?stats[k]:(stats[k]=lineStats(data,w,h,side,k));
+ const ground=at(depth+2),inner=at(depth+3);if(!ground||!inner)return 0;
+ if(ground.uniform<.9||inner.uniform<.9||dist(inner.color,ground.color)>30)return 0;
+ for(let k=0;k<=depth+1;k++)if(!at(k))return 0;
  let last=-1,strokes=0;
  for(let k=0;k<=depth;k++){const s=stats[k],far=dist(s.color,ground.color)>40;if(far){if(s.uniform<.9)return 0;last=k;strokes++;}else if(s.uniform<.85)return 0;}
  if(last<1||strokes>maxStroke)return 0;
