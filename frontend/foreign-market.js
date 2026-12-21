@@ -60,6 +60,15 @@
   // 2) Fiyat sayfası yerine teklif isteği.
   let panel = null, sent = false, capabilities = null;
   function field(id, label, input, hint) { input.id = id; const l = el('label', { className: 'foreignField', htmlFor: id }, el('span', { textContent: label })); l.append(input); if (hint) l.append(el('small', { textContent: hint })); return l; }
+  // Koli/palet görseli (yazısız): 1 palet = 36 koli. Küçük durur, dokununca büyür; yazı her dilde metin olarak verilir.
+  function pallet() {
+    const img = el('img', { src: 'assets/palet-36.jpg', alt: t('1 palet = 36 koli · yükseklik yaklaşık 195 cm'), width: 64, height: 82, loading: 'lazy', decoding: 'async' });
+    const zoom = el('button', { type: 'button', className: 'foreignPalletZoom' }, img);
+    zoom.setAttribute('aria-expanded', 'false');
+    const box = el('div', { className: 'foreignPallet' }, zoom, el('p', { id: 'fqMinimum', className: 'foreignNote' }));
+    zoom.onclick = () => { const big = box.classList.toggle('big'); zoom.setAttribute('aria-expanded', String(big)); };
+    return box;
+  }
   function build() {
     const pricing = $('pricing');
     if (!pricing || panel) return;
@@ -88,7 +97,7 @@
       el('p', { id: 'fqDelivery', className: 'foreignNote' }),
       field('fqCartons', t('Koli sayısı'), cartons), units,
       cartonsWarn,
-      el('p', { id: 'fqMinimum', className: 'foreignNote' }),
+      pallet(),
       el('p', { id: 'fqFragrance', className: 'foreignNote' }),
       field('fqCountry', t('Ülke'), country),
       field('fqCompany', t('Firma adı'), company),
