@@ -950,12 +950,14 @@ html body .hl-at .hl-yedek-wa{background:#128c4a;color:#fff}
 html body .hl-at .hl-yedek-ep{background:#fff;color:#1638c4;border:2px solid #1638c4}
 @media(max-width:560px){html body .hl-at .hl-yedek-d a{flex:1 1 100%}}
 
-/* 20.12.2026 müşteri panelleri (11 dil; yabancı dillerde uluslararası markalar): masaüstünde panel panel, telefonda yana kayan ve 3 saniyede bir kendiliğinden geçen tek ekran */
-.mp{--hh:0px;margin:8px 0 28px}
-.mp-panel{position:relative;height:calc(100svh - var(--hh));overflow:hidden;background:var(--g);color:var(--k);font-family:Blinker,Helvetica,Arial,sans-serif}
+/* 20.12.2026 müşteri panelleri (11 dil; yabancı dillerde uluslararası markalar). 21.12.2026 (denetim 6, kullanıcı onayı): her ekranda yana kayan ve 3 saniyede bir kendiliğinden geçen tek kutu; masaüstünde tam ekran panel panel kaydırma kaldırıldı */
+.mp{--hh:0px;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:8px 0 8px}
+.mp::-webkit-scrollbar{display:none}
+.mp:focus-visible{outline:3px solid #1638c4;outline-offset:-3px}
+.mp-panel{position:relative;flex:0 0 100%;scroll-snap-align:center;height:min(620px,72svh);overflow:hidden;background:var(--g);color:var(--k);font-family:Blinker,Helvetica,Arial,sans-serif}
 .mp-big{position:absolute;left:50%;top:43%;width:max-content;white-space:nowrap;font-weight:700;letter-spacing:-.04em;line-height:.8;color:var(--wc);transform:translate(-50%,-50%);pointer-events:none}
-.mp-pack{position:absolute;left:50%;top:57%;width:min(84vw,660px,100svh);height:auto;transform:translate(-50%,-50%)}
-.mp-shadow{position:absolute;left:50%;top:calc(57% + min(84vw,660px,100svh) * .25);width:min(70vw,540px,84svh);height:min(7vw,60px);transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.38),rgba(0,0,0,0))}
+.mp-pack{position:absolute;left:50%;top:57%;width:min(60vw,560px,62svh);height:auto;transform:translate(-50%,-50%)}
+.mp-shadow{position:absolute;left:50%;top:calc(57% + min(60vw,560px,62svh) * .25);width:min(50vw,460px,52svh);height:min(7vw,60px);transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.38),rgba(0,0,0,0))}
 .mp-who{position:absolute;left:clamp(16px,4vw,40px);right:120px;bottom:clamp(22px,5svh,44px);font-weight:700;font-size:clamp(17px,1.6vw,22px)}
 .mp-who small{display:block;font-weight:600;font-size:13px;letter-spacing:.06em;text-transform:uppercase;opacity:.75;margin-bottom:4px}
 .mp-num{position:absolute;right:clamp(16px,4vw,40px);bottom:clamp(22px,5svh,44px);font-weight:700;font-size:clamp(28px,3.4vw,46px);line-height:1;font-variant-numeric:tabular-nums}
@@ -964,19 +966,17 @@ html body .hl-at .hl-yedek-ep{background:#fff;color:#1638c4;border:2px solid #16
 .mp-js .mp-pack{opacity:0;translate:0 22vh;transition:opacity .35s ease .3s,translate .75s cubic-bezier(.22,1,.36,1) .3s}
 .mp-js .mp-shadow{opacity:0;transition:opacity .6s ease .45s}
 .mp-js .mp-panel.on .mp-big,.mp-js .mp-panel.on .mp-pack{opacity:1;translate:0 0}.mp-js .mp-panel.on .mp-shadow{opacity:1}
-.mp-nok{display:none}
+.mp-nok{display:flex;justify-content:center;gap:8px;margin:0 0 22px}
+.mp-nok i{width:8px;height:8px;border-radius:50%;background:#c7d0e6;transition:background .3s,width .3s}
+.mp-nok i.on{background:#1638c4;width:22px;border-radius:4px}
 @media(max-width:760px){
- .mp{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:4px 0 8px;border-radius:0}
- .mp::-webkit-scrollbar{display:none}
- .mp-panel{flex:0 0 100%;scroll-snap-align:center;height:min(560px,68svh)}
+ .mp{margin:4px 0 8px;border-radius:0}
+ .mp-panel{height:min(560px,68svh)}
  .mp-big{top:46%}
  .mp-pack{top:47%;width:86vw}
  .mp-shadow{top:calc(47% + 86vw * .25);width:72vw;height:7vw}
  .mp-who{right:90px;bottom:18px;font-size:17px}.mp-num{bottom:18px;font-size:28px;right:16px}
  .mp-js .mp-pack{translate:0 8vh}
- .mp-nok{display:flex;justify-content:center;gap:8px;margin:0 0 22px}
- .mp-nok i{width:8px;height:8px;border-radius:50%;background:#c7d0e6;transition:background .3s,width .3s}
- .mp-nok i.on{background:#1638c4;width:22px;border-radius:4px}
 }
 @media(prefers-reduced-motion:reduce){.mp-js .mp-big,.mp-js .mp-pack,.mp-js .mp-shadow{opacity:1;translate:none;transition:none}}
 
