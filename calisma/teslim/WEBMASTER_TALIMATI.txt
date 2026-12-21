@@ -268,6 +268,9 @@ Sorunda: Araçlar → HijyenLab Kurulum → "Sonuç" kutusunun ekran görüntüs
   4.3 İlk hafta her gün: GA4'te hl_form, hl_whatsapp, hl_atolye_talep sayıları; Ads dönüşümleri.
   4.4 Her hafta: Search Console → Sayfalar (404, "yönlendirmeli sayfa", "Google başka bir standart seçti").
       28 gün sonra: "Core Web Vitals" raporu.
+      4–6 hafta sonra: Search Console → Performans → Sayfalar. Ana sayfa (/ ve dil ana sayfaları) ile ıslak mendil
+      sayfası aynı aramalarda (ör. "logolu ıslak mendil", "custom wet wipes") birbirinin yerine çıkıyor mu bakın.
+      Çıkıyorsa sonucu bize iletin; başlıkları kendiniz değiştirmeyin.
   4.5 Atölye: Cloudflare → Workers → Metrikler (hata oranı); D1 yedeği haftalık (atölye deposu docs/YEDEK_VE_GOC.md).
   4.6 Search Console'da ürün sayfaları için "geçersiz öğe" (Ürün; "offers" eksik) görünebilir. Fiyat sitede
       yazılmadığı için BEKLENEN bir durumdur; düzeltmeye çalışmayın.
