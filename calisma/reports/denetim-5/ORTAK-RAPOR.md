@@ -222,8 +222,8 @@ Kısmen düzeltilen ayrıntılar: Arapça paylaşım kartında paketin üstünde
 
 Yalnız doğrulamada "doğru" çıkan bulgulardan, öncelik sırasıyla. İlk 10 madde yayından önce önerilir.
 
-1. Yabancı dil atölye kapaklarında (görsel ve video) 3. adımı "fiyatınızı görün" yerine "teklifinizi alın" yapın; çizim aynı kalsın.
-2. Telefonda ürün sayfalarında alt WhatsApp/telefon şeridini açılıştan itibaren gösterin (rulo sayfası 360 px dahil).
+1. ~~Yabancı dil atölye kapaklarında (görsel ve video) 3. adımı "fiyatınızı görün" yerine "teklifinizi alın" yapın; çizim aynı kalsın.~~ **Kapatıldı:** yabancı dillerde 3. adım "teklifinizi alın" (11 dil görsel + video, commit f56e803).
+2. ~~Telefonda ürün sayfalarında alt WhatsApp/telefon şeridini açılıştan itibaren gösterin (rulo sayfası 360 px dahil).~~ **Kapatıldı:** 66 ürün sayfasında şerit telefonda açılıştan itibaren görünür (commit 68d024c).
 3. ~~Yabancı dillerin üst menüsüne, ilk ekranına ve ürün sayfalarına kobalt telefon düğmesi ekleyin.~~ **Kapatıldı (18.12.2026):** kullanıcı 30.11 kararını teyit etti; yabancı dillerde e-posta ile devam.
 4. ~~360×740 telefonda çerez şeridini tek satıra indirin ya da ilk ekran görselini kısaltın; dört düğme ve destek satırı şeridin üstünde kalsın.~~ **Kapatıldı (18.12.2026):** ≤380 px telefonda ilk ekran fotoğrafı kısaldı (paketler orantılı), çerez şeridi inceldi; "Logonuzla fiyat alın" 11 dilde şeridin üstünde. 390 px ve üstü değişmedi.
 5. ~~Atölye kapak videosuna durdur/oynat düğmesi ekleyin ya da birkaç turdan sonra son karede durdurun.~~ **Kapatıldı (19.12.2026):** kapak köşesinde durdur/oynat düğmesi (klavyeyle de, 11 dilde ekran okuyucu adı); video 3 turdan sonra son karede durur; "hareketi azalt" açıkken hiç oynamaz.
