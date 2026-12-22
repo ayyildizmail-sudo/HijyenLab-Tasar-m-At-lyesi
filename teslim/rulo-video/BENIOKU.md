@@ -3,6 +3,7 @@
 Baskı → rulo → depo → dolum → koli → gerçek üretim → sonuç. Dikey 1080×1920, 25 fps, yaklaşık 30 sn.
 
 - `HijyenLab_Rulo_katik.mp4`: Katık Döner versiyonu (paylaşım için). `_kucuk`: 720p hızlı izleme.
+- `HijyenLab_Hilton_Vitrin.mp4`: 11 sn sinematik vitrin çekimi (karanlık parlak zeminde açılan Hilton rulosu, makro, alan derinliği). `_kucuk`: 720p.
 - `HijyenLab_Rulo_coklu.mp4`: çok müşterili versiyon (renkli rulolar, çoğu beyaz; antrasit raf; mermer masada karışık paketler). `_kucuk`: 720p.
 
 Kaynak (`kaynak/`):
@@ -10,6 +11,7 @@ Kaynak (`kaynak/`):
 - `comp.py`: yazı animasyonu, renk düzeltme, geçişler.
 - `audio.py`: müzik ve efektler (numpy ile üretildi, telifsiz).
 - `build.sh katik|coklu`: birleştirme ve ses.
+- `scene.py -- v1` + `vitrin_comp.py` + `build_vitrin.sh`: vitrin videosu (pozlama -2.6, Khronos PBR Neutral, S-eğri ve doygunluk 1.12).
 - `design.py`, `design_cust.py`: rulo ve paket baskı görselleri (HijyenLab bilgi bandıyla).
 - `logolar/`: müşteri logoları (izinli, orijinal renk ve biçim).
 - `gercek/`: kullanıcının üretim hattı klipleri (kırpılmış).
