@@ -3,7 +3,7 @@
 Baskı → rulo → depo → dolum → koli → gerçek üretim → sonuç. Dikey 1080×1920, 25 fps, yaklaşık 30 sn.
 
 - `HijyenLab_Rulo_katik.mp4`: Katık Döner versiyonu (paylaşım için). `_kucuk`: 720p hızlı izleme.
-- `HijyenLab_Hilton_Vitrin.mp4`: 17,4 sn sinematik vitrin: rulonun önünden sıyrılıp zemine inen Hilton filmi (baskı yönü rulo ile film arasında tutarlı), ardından mat Hilton paketleri, HijyenLab kapanışı. `_kucuk`: 720p.
+- `HijyenLab_Hilton_Vitrin.mp4`: 17,4 sn sinematik vitrin: rulonun etrafına sarılı, önünden kesintisiz inen Hilton filmi (baskı yönü rulo ile film arasında tutarlı), ardından mat Hilton paketleri (gerçek mockup gibi şişkin, tırtıllı kapamalı), HijyenLab kapanışı. `_kucuk`: 720p.
 - `HijyenLab_Rulo_coklu.mp4`: çok müşterili versiyon (renkli rulolar, çoğu beyaz; antrasit raf; mermer masada karışık paketler). `_kucuk`: 720p.
 
 Kaynak (`kaynak/`):

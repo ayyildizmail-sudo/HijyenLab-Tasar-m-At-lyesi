@@ -169,6 +169,39 @@ def pillow_mesh(PL, PW, H=0.0055, nx=48, ny=24):
     bm.to_mesh(me); bm.free(); _PK[key] = me
     return me
 
+def flowpack_mesh(PL, PW, H=0.0095, seal=0.085, nx=120, ny=48):
+    """flow-pack pillow: puffy body, flat crimped (serrated) seals on both short ends, slight flare, pinch wrinkles"""
+    me = bpy.data.meshes.new('flowpack'); bm = bmesh.new(); uvl = bm.loops.layers.uv.new()
+    def shape(u, v):
+        au = abs(u); se = 1 - seal * 2            # body region |u| < se
+        tb = 1.0 if au <= se - 0.10 else (0.0 if au >= se else 0.5 + 0.5 * math.cos(math.pi * (au - (se - 0.10)) / 0.10))
+        prof = max(0.0, 1 - abs(v) ** 2.0) ** 0.5 * (1 - 0.12 * u * u)
+        hz = H * prof * (tb ** 0.7)
+        if 0 < tb < 1:                              # pinch wrinkles where body meets the seal
+            hz *= 1 + 0.35 * math.sin(v * math.pi * 5 + u * 40) * (1 - tb) * tb * 4
+        if au > se - 0.02:                           # flat crimped seal with fine ridges
+            hz = max(hz, 0.0006 + 0.00045 * math.sin(u * 620))
+        flare = 1 + 0.05 * max(0.0, (au - (se - 0.1)) / (1 - se + 0.1))
+        return hz, flare
+    for side in (1, -1):
+        g = [[None] * (ny + 1) for _ in range(nx + 1)]
+        for i in range(nx + 1):
+            for j in range(ny + 1):
+                u = -1 + 2 * i / nx; v = -1 + 2 * j / ny
+                hz, fl = shape(u, v)
+                x = u * PL / 2
+                if i in (0, nx): x += math.copysign(0.0012 * (1 if j % 2 else 0), u)   # zigzag cut edge
+                z = side * hz
+                g[i][j] = (bm.verts.new((x, v * PW / 2 * fl, z)), ((u + 1) / 2, (v + 1) / 2))
+        for i in range(nx):
+            for j in range(ny):
+                q = [g[i][j], g[i + 1][j], g[i + 1][j + 1], g[i][j + 1]]
+                if side < 0: q = q[::-1]
+                f = bm.faces.new([a[0] for a in q]); f.smooth = True
+                for lp, a in zip(f.loops, q): lp[uvl].uv = a[1]
+    bm.to_mesh(me); bm.free()
+    return me
+
 def light(loc, target, size, power, color=(1, 1, 1), kind='AREA', spot=None):
     ld = bpy.data.lights.new('l', kind); ld.energy = power; ld.color = color
     if kind == 'AREA': ld.size = size
@@ -227,12 +260,16 @@ if SHOT == 'v1':
     web_len = 3.0
     # web peels off the FRONT of the roll ("over" feed), drops and bends onto the floor toward camera:
     # print on roll front and on floor then both read upright and the print runs continuously.
-    RB = 0.05; yf = R0 + 0.0025
-    pts = []   # (y, z, arclength)
-    zt = R0 * 0.85; sl = 0.0
+    # film wraps the roll from behind the top (seam hidden), leaves tangentially at the front, drops and bends onto the floor
+    RB = 0.05; RW = R0 + 0.0012; yf = RW
+    pts = []
+    for i in range(40):
+        ph = math.radians(112 - 112 * i / 40)
+        pts.append((RW * math.cos(ph), R0 + 0.002 + RW * math.sin(ph)))
+    zt = R0 + 0.002
     n1 = 10
     for i in range(n1):
-        z = zt - (zt - RB) * i / n1; pts.append((yf, z)); 
+        z = zt - (zt - RB) * i / n1; pts.append((yf, z))
     for i in range(16):
         a = math.pi / 2 * i / 15
         pts.append((yf + RB - RB * math.cos(a), RB - RB * math.sin(a) + 0.0015 * math.sin(a)))
@@ -303,10 +340,10 @@ elif SHOT == 'v2':
     pm = mat_print(D + PAKET_IMG, repeats=1); pb = pm.node_tree.nodes['Principled BSDF']
     pb.inputs['Roughness'].default_value = 0.42; pb.inputs['Coat Weight'].default_value = 0.0
     PW, PL = PKSIZE
-    me_p = pillow_mesh(PL, PW); me_p.materials.append(pm)
+    me_p = flowpack_mesh(PL, PW); me_p.materials.append(pm)
     def packet(loc, rz):
         o = bpy.data.objects.new('p', me_p); bpy.context.collection.objects.link(o); o.location = loc; o.rotation_euler = (0, 0, rz); return o
-    HP = 0.0056
+    HP = 0.0098
     packet((0, 0, HP), 0.04)
     for k in range(4): packet((0.075, 0.13, HP + k * 2 * HP + 0.0004 * k), -0.12 + 0.05 * (k % 2))
     for (x, y, rz) in ((-0.13, 0.06, -0.32), (0.15, -0.05, 0.28), (-0.07, 0.24, 0.18), (0.2, 0.26, -0.22), (-0.2, -0.08, 0.5)):
