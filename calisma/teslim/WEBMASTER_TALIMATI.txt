@@ -218,6 +218,11 @@ Header always set Referrer-Policy "strict-origin-when-cross-origin"
         sayfası, ayrı "Blog" öğesi, en sağda "Fiyat alın". Adlar ve adresler: MENU_LISTESI.txt.
         "Ürünler" üst öğesinin bağlantısı "#" OLMASIN; listede yazan çapa adresi olsun (ör. /#urunler, /en/#products).
         Türkçe menüde "Sertifikalar" → "Belgeler" (adres aynı: /#sertifikalar).
+      - Yüzen menü (YALNIZ MASAÜSTÜ): The7 → Theme Options → Header → "Floating navigation" (sürüme göre
+        "Sticky header" / "Show floating navigation on scroll") AÇIK; görünüm "Sticky" (kaydırınca menü üstte
+        kalır), arka plan beyaz, logo ve menü öğeleri normal menüyle aynı. Telefon ve tablette The7'nin mobil
+        yüzen başlığı KAPALI kalsın (orada alt şerit var). Deneme: masaüstünde ana sayfayı aşağı kaydırın, menü
+        üstte kalmalı; menüden "Referanslar"a tıklayınca bölüm başlığı menünün altında kalmamalı.
 
   2.6 GTM: 1.8'de hazırlanan değişiklikleri Önizleme ile deneyin (WhatsApp, form, telefon, atölye talebi
       tıklamalarında Ads dönüşümleri tetiklenmeli), sonra Gönder → Yayınla. Eski gtag bloğunu şimdi kaldırın

@@ -205,7 +205,9 @@ def menu_fiyat(b, L):
     bas = bas.replace(m, m + a, 1)
     st = ('<style id="hl-onz-fiyat">.u-menu a.u-fiyat{background:#007c91;color:#fff!important;border-radius:999px;padding:8px 16px;font-weight:700;'
           'white-space:nowrap;text-decoration:none}.u-menu a.u-fiyat:hover{background:#00687a}'
-          '.u-mob div a.u-fiyat{display:block;background:#007c91;color:#fff!important;border-radius:12px;text-align:center;font-weight:700;margin:0 0 8px;padding:12px}</style>')
+          '.u-mob div a.u-fiyat{display:block;background:#007c91;color:#fff!important;border-radius:12px;text-align:center;font-weight:700;margin:0 0 8px;padding:12px}'
+          # 22.12.2026 (denetim 6, kullanıcı onayı): masaüstünde menü üstte sabit; canlıda The7 "Floating navigation" ayarı (WEBMASTER_TALIMATI 2.5)
+          '@media(min-width:1024px){.u-ust{position:fixed!important;top:0;left:0;right:0;z-index:9000!important}body{padding-top:77px}}</style>')
     return bas + st + son
 
 

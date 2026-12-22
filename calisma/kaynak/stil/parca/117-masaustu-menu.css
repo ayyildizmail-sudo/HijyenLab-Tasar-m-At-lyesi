@@ -1,0 +1,2 @@
+/* 22.12.2026 (denetim 6, kullanıcı onayı): masaüstünde üst menü sabit (The7 "Floating navigation", WEBMASTER_TALIMATI 2.5); menüden bölüme gidince başlık menünün altında kalmasın */
+@media(min-width:1024px){html{scroll-padding-top:80px}}
