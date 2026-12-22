@@ -168,7 +168,7 @@ METIN = {
         cip="ÜCRETSİZ",
         kosul='<b class="iki">Ücretsiz:</b> numune, kargo bizden · <b class="iki">Ücretli:</b> denemek için baskısız tek koli, '
               'fiyatı teklifle · Geri dönüştürülebilir ürünler<br>Üretim süresi onaydan sonra yaklaşık 25 gün, tekrar siparişte yaklaşık 20&nbsp;gün',
-        tel="0 (542) 569 98 69", qr="hijyenlab.com QR kodu",
+        tel="0 (542) 569 98 69", qr="hijyenlab.com QR kodu", video="Videoyu izleyin", video_qr="Video QR kodu",
         ornek="Üstteki marka adları örnek tasarımdır; alttakiler müşterilerimizdir (izinle).",
         izin="Görsellerdeki logolar müşterilerimize aittir (izinle).",
     ),
@@ -180,12 +180,13 @@ METIN = {
         cip="FREE",
         kosul='<b class="iki">Free:</b> samples, shipping on us · <b class="iki">Paid:</b> one plain trial carton, '
               'price on quotation · Recyclable products<br>Lead time about 25 days after approval, repeats about 20&nbsp;days',
-        tel="+90 542 569 98 69", qr="hijyenlab.com QR code",
+        tel="+90 542 569 98 69", qr="hijyenlab.com QR code", video="Watch the video", video_qr="Video QR code",
         ornek="Brand names on the top row are sample designs; those below are our customers (with permission).",
         izin="Logos shown belong to our customers (with permission).",
     ),
 }
 
+VIDEO_URL = "https://www.instagram.com/hijyenlab/reel/DhPrnO8RfKr/"   # Instagram tanıtım videosu (Reels)
 CSS = """@page{size:A4;margin:0}*{box-sizing:border-box;margin:0;padding:0}
 body{font-family:"Inter",sans-serif;color:#13294b;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .s{width:210mm;height:297mm;position:relative;overflow:hidden}
@@ -210,7 +211,7 @@ h1{font-family:"Inter Display","Inter",sans-serif;font-size:24pt;line-height:1.1
 .cagri{position:absolute;left:16mm;right:16mm;bottom:17mm;background:#0b3558;border-left:3mm solid #D9622B;color:#eaf2fa;border-radius:4mm;padding:3.5mm 7mm;display:flex;justify-content:space-between;gap:6mm;align-items:center}
 .cip{display:inline-block;background:#D9622B;color:#fff;font-size:7.5pt;font-weight:800;letter-spacing:.1em;border-radius:99px;padding:.6mm 2.5mm;margin-bottom:2mm}
 .cagri b{font-size:12.5pt;display:block;color:#fff;line-height:1.3}.cagri p{font-size:9pt;color:#cfe0f1;margin-top:1.5mm}
-.cagri p b.iki{display:inline;font-size:9pt;color:#fff}.cagri .il{text-align:right;font-size:10pt;line-height:1.6;white-space:nowrap;color:#fff}.cagri .il a{color:#fff;text-decoration:none}.cagri .qr{width:17mm;height:17mm;flex:none}
+.cagri p b.iki{display:inline;font-size:9pt;color:#fff}.cagri .il{text-align:right;font-size:10pt;line-height:1.6;white-space:nowrap;color:#fff}.cagri .il a{color:#fff;text-decoration:none}.cagri .qr{width:15mm;height:15mm;flex:none}.cagri .vq{flex:none;position:relative;color:#fff;text-decoration:none;margin-left:-3mm}.cagri .vq i{position:absolute;left:-4mm;right:-4mm;top:100%;text-align:center;font-style:normal;font-size:6.5pt;margin-top:.5mm;white-space:nowrap}.cagri .il{font-size:9pt}.cagri{gap:4.5mm}
 .gr{margin-top:3mm;margin-bottom:0}.gr h3{font-size:11pt;color:#0b3558;margin-bottom:2mm}.gr h3 span{font-weight:400;font-size:8.5pt;color:#4a5f7a}
 .gr div{display:grid;grid-template-columns:repeat(4,1fr);gap:3mm}.gr img{width:100%;aspect-ratio:2.3;object-fit:contain}.gr figure{margin:0;text-align:center}.gr figcaption{font-size:8pt;font-weight:600;color:#0b3558;margin-top:.5mm}
 .bl{display:flex;gap:2mm;margin-top:6mm}
@@ -265,7 +266,8 @@ def sayfa(ad: str, s: dict, dil: str = "tr") -> str:
             f'<div class="ic"><div class="urunler">{urunler}</div><div class="f">{faydalar}</div>{orta}</div>'
             f'<div class="cagri"><div><span class="cip">{m["cip"]}</span><b>{e(cagri)}</b><p>{m["kosul"]}</p></div>'
             f'<div class="il"><a href="tel:+905425699869">{m["tel"]}</a><br><a href="mailto:info@hijyenlab.com">info@hijyenlab.com</a><br><a href="https://hijyenlab.com">hijyenlab.com</a></div>'
-            f'<img class="qr" src="../varliklar/qr_hijyenlab_beyaz.svg" alt="{m["qr"]}"></div>'
+            f'<img class="qr" src="../varliklar/qr_hijyenlab_beyaz.svg" alt="{m["qr"]}">'
+            f'<a class="vq" href="{VIDEO_URL}"><img class="qr" src="../varliklar/qr_video_beyaz.svg" alt="{m["video_qr"]}"><i>{m["video"]}</i></a></div>'
             f'<div class="alt"><span>İKA Kurumsal Tedarik Hizmetleri Ltd. Şti.</span>'
             f'<span>{m["ornek"] if ad in ORNEK_KARTLI else m["izin"]}</span></div>'
             f"</section></body></html>")

@@ -156,6 +156,8 @@ CEVIRI = [
     ("<b>Telefon</b><a href=\"tel:+905425699869\">0 (542) 569 98 69</a>", "<b>Phone</b><a href=\"tel:+905425699869\">+90 542 569 98 69</a>"),
     ("<b>E-posta</b>", "<b>E-mail</b>"),
     ('alt="hijyenlab.com QR kodu"', 'alt="hijyenlab.com QR code"'),
+    ('alt="Video QR kodu"', 'alt="Video QR code"'),
+    ('<i>Videoyu izleyin</i>', '<i>Watch the video</i>'),
     ("<b style=\"color:var(--lacivert)\">Referanslarımız:</b> Mandarin Oriental, Mövenpick, Rixos, Titanic, Çırağan Palace, Four Seasons, Hilton, Akbank, İBB ve daha fazlası; 5. sayfada.",
      "<b style=\"color:var(--lacivert)\">References:</b> Mandarin Oriental, Mövenpick, Rixos, Titanic, Çırağan Palace, Four Seasons, Hilton, Akbank, Istanbul Metropolitan Municipality and more; see page 5."),
     ("<h3>Belgelerimiz</h3>", "<h3>Certificates</h3>"),
