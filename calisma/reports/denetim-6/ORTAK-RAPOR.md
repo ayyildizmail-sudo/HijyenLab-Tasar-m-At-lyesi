@@ -413,3 +413,24 @@ Bu liste yalnız bu turda doğrulamada "doğru" çıkan bulgulardan, öncelik s�
 11. 13 panelde tekrar eden "Referanslarımızdan" etiketini kaldırın ya da yalnız ilk panelde bırakın. **Tasarım değişikliği — kullanıcı onayı gerekir.**
 
 Bu turda doğrulanmayan, ama 18 Aralık'tan beri duran işler (blog tarihleri, tesis fotoğrafı, LinkedIn, bölünmez boşluk, RU/BG blog yazı tipi, WhatsApp mesajlarındaki ürün adları) bölüm 3.2'de listelendi. Bunlar yayından sonraki bakıma bırakılabilir.
+
+---
+
+## 10. Uygulama durumu (22 Aralık 2026)
+
+Bölüm 9'daki 11 maddenin hepsi ve masaüstü sabit menü bulgusu kullanıcı onayıyla ele alındı:
+
+| # | Madde | Durum |
+|---|---|---|
+| 1 | Paneller her ekranda tek kutuda yana kayar | Kapandı (ff2892c) |
+| 2 | Ana sayfa sırası: açılış → ürünler → referanslar | Kapandı (ff2892c) |
+| 3 | "Kaymayı durdur" panelleri de durdurur; klavye, odakla durma | Kapandı (ff2892c, 0fb802b) |
+| 4 | Fare tekerleği / klavye ele geçirmesi kaldırıldı | Kapandı (ff2892c) |
+| 5 | Panel görsellerine 800 px kopya, srcset, tembel yükleme | Kapandı (0fb802b) |
+| 6 | RU/BG/EL panellerde sitenin yazı tipi | Kapandı (24ced71) |
+| 7 | Panel sayacı sohbet düğmesinden uzak | Kapandı (2f18e23) |
+| 8 | Okunurluğu düşük 6 panelde altta hafif gölge | Kapandı (4c96748) |
+| 9 | Tablette alt şerit (bütün sayfalar) | Kapandı (0352891) |
+| 10 | İlk panel: TR Hilton, yabancı dillerde Four Seasons | Kapandı (36e82c2) |
+| 11 | Tekrar eden "Referanslarımızdan" etiketi kaldırıldı | Kapandı (83c65fc) |
+| – | Masaüstünde sabit üst menü (talimat 2.5 + önizleme) | Kapandı (f035ce4) |
