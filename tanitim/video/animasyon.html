@@ -9,20 +9,20 @@
   ?oynat ile gerçek zamanlı oynar.
 -->
 <style>
-  :root { --laci:#29537B; --mavi:#3d6c9c; --acik:#d3e2f1; --zemin:#eef4fa; --turuncu:#D9622B; --yazi:#1d3d5c; }  /* kobalt: site ve logo rengi #29537B */
+  :root { --laci:#0B2286; --mavi:#1638C4; --acik:#C9F0FF; --zemin:#F4F8FF; --turuncu:#D9622B; --yazi:#2C3640; }  /* site tasarım rengi: kobalt #1638C4, koyu kobalt #0F2A9E, lacivert #0B2286 */
   * { box-sizing:border-box; margin:0; padding:0; }
   html, body { width:1080px; height:1920px; overflow:hidden; background:var(--laci); }
   body { font-family:"Inter", sans-serif; color:var(--yazi); -webkit-font-smoothing:antialiased; }
   .sahne { position:absolute; inset:0; overflow:hidden; opacity:0; will-change:opacity, transform; }
   .acik-zemin { background:radial-gradient(120% 80% at 50% 35%, #ffffff 0%, #eef4fa 55%, #dbe8f5 100%); }
-  .laci-zemin { background:radial-gradient(120% 90% at 50% 30%, #3a6b9b 0%, #29537B 60%, #1f4466 100%); }
+  .laci-zemin { background:radial-gradient(120% 90% at 50% 30%, #1638C4 0%, #0F2A9E 60%, #0B2286 100%); }
   .abs { position:absolute; will-change:transform, opacity; }
   .ust-etiket { font-weight:700; font-size:30px; letter-spacing:.16em; text-transform:uppercase; color:var(--mavi); }
   h1, h2 { font-family:"Inter Display","Inter",sans-serif; letter-spacing:-.02em; }
   .carp { mix-blend-mode:multiply; }
   .beyaz-logo { filter:brightness(0) invert(1); }
   .cip { display:inline-block; background:var(--turuncu); color:#fff; font-weight:800; border-radius:999px; }
-  .kart { background:#fff; border-radius:28px; box-shadow:0 18px 50px rgba(41,83,123,.12); }
+  .kart { background:#fff; border-radius:28px; box-shadow:0 18px 50px rgba(11,34,134,.12); }
 </style>
 </head>
 <body>
@@ -51,21 +51,21 @@
     <span id="s2e2" class="abs" style="left:0;right:0">Beyaz zemin, logonuzla</span>
     <span id="s2e3" class="abs" style="left:0;right:0">Renkli zemin, markanızın renginde</span>
   </div>
-  <div class="abs" id="s2alt" style="left:90px;right:90px;top:1150px;text-align:center;font-size:40px;color:#2f5072;line-height:1.35">Logonuzla ambalaj görseli<br><b style="color:var(--turuncu)">en geç 2 saatte, ücretsiz.</b></div>
+  <div class="abs" id="s2alt" style="left:90px;right:90px;top:1150px;text-align:center;font-size:40px;color:#2C3640;line-height:1.35">Logonuzla ambalaj görseli<br><b style="color:var(--turuncu)">en geç 2 saatte, ücretsiz.</b></div>
 </section>
 
 <!-- 3. KÜÇÜK PAKETTEN BÜYÜK HAVLU -->
 <section class="sahne acik-zemin" id="s3">
   <div class="abs ust-etiket" id="s3et" style="left:90px;top:290px">Kumaş gibi yumuşak</div>
   <h2 class="abs" id="s3h" style="left:90px;right:90px;top:340px;font-size:92px;line-height:1.05;color:var(--laci)">Küçük paketten<br>büyük havlu</h2>
-  <img class="abs" id="s3paket" src="../varliklar/bos_mockup/bm12-front.png" style="left:90px;top:655px;width:330px;filter:drop-shadow(0 18px 24px rgba(41,83,123,.18))" alt="">
+  <img class="abs" id="s3paket" src="../varliklar/bos_mockup/bm12-front.png" style="left:90px;top:655px;width:330px;filter:drop-shadow(0 18px 24px rgba(11,34,134,.18))" alt="">
   <div class="abs" id="s3pyazi" style="left:90px;top:825px;width:330px;text-align:center;font-size:34px;font-weight:600;color:#4a5f7a">Paket 17 cm</div>
   <div class="abs" id="s3havlu" style="left:480px;top:545px;width:392px;height:470px;border-radius:10px;background:url(gorsel/kumas.jpg) center/cover;box-shadow:0 30px 55px rgba(25,35,55,.22),0 10px 18px rgba(25,35,55,.20),0 2px 4px rgba(25,35,55,.18);transform-origin:left center"></div>
   <div class="abs" id="s3yatay" style="left:480px;top:1035px;width:392px;height:6px;background:var(--mavi);transform-origin:left center"></div>
   <div class="abs" id="s3dikey" style="left:895px;top:545px;width:6px;height:470px;background:var(--mavi);transform-origin:center top"></div>
   <div class="abs" id="s3en" style="left:480px;width:392px;top:1047px;text-align:center;font-size:46px;font-weight:800;color:var(--laci)">25 cm</div>
   <div class="abs" id="s3boy" style="left:845px;top:755px;font-size:46px;font-weight:800;color:var(--laci);transform:rotate(-90deg);transform-origin:center"></div>
-  <div class="abs" id="s3maddeler" style="left:90px;right:130px;top:1112px;font-size:34px;line-height:1.3;color:#2f5072">
+  <div class="abs" id="s3maddeler" style="left:90px;right:130px;top:1112px;font-size:34px;line-height:1.3;color:#2C3640">
     <div id="s3m1">✓ Yırtılmaz, tüy bırakmaz</div>
     <div id="s3m2">✓ Sıkınca su damlamaz</div>
     <div id="s3m3">✓ Tek tek paketli, üzerinde logonuz</div>
