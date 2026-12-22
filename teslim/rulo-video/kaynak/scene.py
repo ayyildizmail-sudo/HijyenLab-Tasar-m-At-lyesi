@@ -207,7 +207,7 @@ def ease(t): return t * t * (3 - 2 * t)
 floor_and_wall(); world()
 
 # ---------------- shots ----------------
-N = {'v1': 200, 's1': 100, 's2': 112, 's3': 125, 's4': 100, 's5': 110, 's6': 100}[SHOT]
+N = {'v1': 200, 'v2': 175, 's1': 100, 's2': 112, 's3': 125, 's4': 100, 's5': 110, 's6': 100}[SHOT]
 sc.frame_start, sc.frame_end = 1, N
 anim = None
 
@@ -225,18 +225,53 @@ if SHOT == 'v1':
     if os.environ.get('VLOOK'): sc.view_settings.look = os.environ['VLOOK']
     r = roll('katik', (-0.085, 0, R0 + 0.002), (0, math.radians(90), 0))
     web_len = 3.0
-    bpy.ops.mesh.primitive_plane_add(size=1, location=(0, web_len / 2, 0.0015))
-    web = bpy.context.active_object; web.scale = (0.17, web_len, 1); bpy.ops.object.transform_apply(scale=True)
-    bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.subdivide(number_cuts=60); bpy.ops.object.mode_set(mode='OBJECT')
-    for v in web.data.vertices:   # gentle film ripples
-        v.co.z = 0.0015 + 0.0016 * (0.5 + 0.5 * math.sin(v.co.y * 9.0 + 0.7)) * min(1, v.co.y / 0.4) * (0.6 + 0.4 * math.cos(v.co.x * 30))
+    # web peels off the FRONT of the roll ("over" feed), drops and bends onto the floor toward camera:
+    # print on roll front and on floor then both read upright and the print runs continuously.
+    RB = 0.05; yf = R0 + 0.0025
+    pts = []   # (y, z, arclength)
+    zt = R0 * 0.85; sl = 0.0
+    n1 = 10
+    for i in range(n1):
+        z = zt - (zt - RB) * i / n1; pts.append((yf, z)); 
+    for i in range(16):
+        a = math.pi / 2 * i / 15
+        pts.append((yf + RB - RB * math.cos(a), RB - RB * math.sin(a) + 0.0015 * math.sin(a)))
+    yy = pts[-1][0]; z0 = pts[-1][1]
+    nfl = 120
+    for i in range(1, nfl + 1):
+        y = yy + (web_len - yy) * i / nfl; pts.append((y, z0))
+    acc = [0.0]
+    for i in range(1, len(pts)):
+        acc.append(acc[-1] + math.hypot(pts[i][0] - pts[i-1][0], pts[i][1] - pts[i-1][1]))
+    WL = acc[-1]; web_len = WL
+    me_w = bpy.data.meshes.new('web'); bm = bmesh.new(); uvl = bm.loops.layers.uv.new()
+    NX = 24; grid = []
+    for i, (y, z) in enumerate(pts):
+        row = []
+        for j in range(NX + 1):
+            x = -0.085 + 0.17 * j / NX
+            dz = 0.0
+            if y > yy + 0.01:
+                dz = 0.0016 * (0.5 + 0.5 * math.sin((y - yy) * 9.0 + 0.7)) * min(1, (y - yy) / 0.4) * (0.6 + 0.4 * math.cos(x * 30))
+            row.append((bm.verts.new((x, y, z + dz)), (j / NX, acc[i] / WL)))
+        grid.append(row)
+    for i in range(len(pts) - 1):
+        for j in range(NX):
+            q = [grid[i][j], grid[i][j + 1], grid[i + 1][j + 1], grid[i + 1][j]]
+            f = bm.faces.new([a[0] for a in q])
+            for lp, a in zip(f.loops, q): lp[uvl].uv = a[1]
+    bm.normal_update()
+    for f in bm.faces:
+        if f.normal.z < -0.01 or (abs(f.normal.z) < 0.5 and f.normal.y < 0): f.normal_flip()
+    bm.to_mesh(me_w); bm.free()
+    web = bpy.data.objects.new('web', me_w); bpy.context.collection.objects.link(web)
     for p in web.data.polygons: p.use_smooth = True
     wm = mat_print(D + 'baski_hiltonfilm_m.png', repeats=1); web.data.materials.append(wm)
     wb = wm.node_tree.nodes['Principled BSDF']; wb.inputs['Roughness'].default_value = 0.12
     if 'Coat Weight' in wb.inputs: wb.inputs['Coat Weight'].default_value = 0.6
     mp = wm.node_tree.nodes[wm['map']]
     mp.inputs['Rotation'].default_value = (0, 0, math.radians(90))
-    mp.inputs['Scale'].default_value = (1, web_len / (0.17 * FILM_ASP), 1)
+    TILE = 2 * math.pi * R0 / 6; mp.inputs['Scale'].default_value = (1, web_len / TILE, 1)
     roll('beyaz', (0.55, -0.45, 0)); roll('beyaz', (-0.62, -0.6, 0)); roll('beyaz', (-0.5, -0.25, 0), (0, 0, 0), 0.12, 0.15)
     light((-1.1, -0.6, 1.0), (0, 0.2, 0.1), 1.2, 110, (1.0, 0.92, 0.82))        # warm key behind-left
     light((1.0, -0.8, 0.5), (0, 0.1, 0.12), 0.8, 70, (0.7, 0.82, 1.0))        # cool rim right
@@ -245,16 +280,51 @@ if SHOT == 'v1':
     sweep = bpy.data.objects.new('sweep', sw_d); bpy.context.collection.objects.link(sweep)
     co = cam(65, 2.8)
     def anim(t):
-        e = ease(t)
+        e = ease(float(os.environ.get('VCAMT', t)))
         pos = Vector((0.18 + 0.16 * e, 1.6 - 0.95 * e, 0.07 + 0.15 * e))
         tgt = Vector((0.0, 0.95 - 0.9 * e, 0.0 + 0.12 * e))
         look(co, pos, tgt)
         co.data.dof.focus_distance = (pos - tgt).length * (0.8 + 0.2 * e)
         dist = 0.22 * t
-        mp.inputs['Location'].default_value = (dist / (0.17 * FILM_ASP), 0, 0)
+        mp.inputs['Location'].default_value = (-dist / TILE, 0, 0)
         r.rotation_mode = 'ZYX'; r.rotation_euler = (0, math.radians(90), dist / R0)
         y = 2.6 - 3.0 * t
         sweep.location = (0.0, y, 0.55); sweep.rotation_euler = (math.radians(-35), 0, 0)
+
+elif SHOT == 'v2':
+    # cinematic packets: matte Hilton packets on dark glossy floor, low slide + focus pull, roll blurred behind
+    zb = ZEMIN.node_tree.nodes['Principled BSDF']; zb.inputs['Base Color'].default_value = lin((8, 10, 16)); zb.inputs['Roughness'].default_value = 0.14
+    if 'Specular IOR Level' in zb.inputs: zb.inputs['Specular IOR Level'].default_value = 0.5
+    sc.world.node_tree.nodes['Background'].inputs['Strength'].default_value = 0.015
+    sc.render.use_motion_blur = True; sc.render.motion_blur_shutter = 0.5
+    sc.cycles.max_bounces = 6
+    sc.view_settings.exposure = float(os.environ.get('VEXP', '-2.6'))
+    PRINTS['katik'] = mat_print(D + 'baski_hiltonfilm_m.png', repeats=6)
+    pm = mat_print(D + PAKET_IMG, repeats=1); pb = pm.node_tree.nodes['Principled BSDF']
+    pb.inputs['Roughness'].default_value = 0.42; pb.inputs['Coat Weight'].default_value = 0.0
+    PW, PL = PKSIZE
+    me_p = pillow_mesh(PL, PW); me_p.materials.append(pm)
+    def packet(loc, rz):
+        o = bpy.data.objects.new('p', me_p); bpy.context.collection.objects.link(o); o.location = loc; o.rotation_euler = (0, 0, rz); return o
+    HP = 0.0056
+    packet((0, 0, HP), 0.04)
+    for k in range(4): packet((0.075, 0.13, HP + k * 2 * HP + 0.0004 * k), -0.12 + 0.05 * (k % 2))
+    for (x, y, rz) in ((-0.13, 0.06, -0.32), (0.15, -0.05, 0.28), (-0.07, 0.24, 0.18), (0.2, 0.26, -0.22), (-0.2, -0.08, 0.5)):
+        packet((x, y, HP), rz)
+    roll('katik', (-0.26, 0.55, 0)); roll('beyaz', (0.32, 0.75, 0))
+    light((-1.1, -0.6, 1.0), (0, 0.1, 0.0), 1.2, 90, (1.0, 0.92, 0.82))
+    light((1.0, 0.6, 0.5), (0, 0.1, 0.02), 0.8, 60, (0.7, 0.82, 1.0))
+    light((0, -2.2, 1.0), (0, 0, 0), 1.5, 10, (0.85, 0.9, 1.0))
+    sw_d = bpy.data.lights.new('sweep', 'AREA'); sw_d.shape = 'RECTANGLE'; sw_d.size = 0.04; sw_d.size_y = 0.6; sw_d.energy = 14
+    sweep = bpy.data.objects.new('sweep', sw_d); bpy.context.collection.objects.link(sweep)
+    co = cam(60, 2.8)
+    def anim(t):
+        e = ease(float(os.environ.get('VCAMT', t)))
+        pos = Vector((-0.17 + 0.28 * e, -0.36 + 0.05 * e, 0.24 + 0.04 * e))
+        tgt = Vector((0.0 + 0.07 * e, 0.03 + 0.09 * e, 0.0 + 0.02 * e))
+        look(co, pos, tgt)
+        co.data.dof.focus_distance = (pos - tgt).length
+        sweep.location = (-0.9 + 1.8 * t, 0.05, 0.5); sweep.rotation_euler = (0, math.radians(30), 0)
 
 elif SHOT == 's1':
     # macro: hero roll, rings + print; slow push and slide
