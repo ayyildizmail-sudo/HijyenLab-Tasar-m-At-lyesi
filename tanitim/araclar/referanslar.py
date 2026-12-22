@@ -32,24 +32,24 @@ GRUPLAR = [
 ]
 
 CSS = """@page{size:A4;margin:0}*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:"Inter",sans-serif;color:#13294b;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font-family:"Inter",sans-serif;color:#2C3640;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .s{width:210mm;height:297mm;position:relative;overflow:hidden}
-.bas{background:#cfe0f1;border-bottom:1.6mm solid #29537B;padding:10mm 16mm 6mm;display:flex;justify-content:space-between;align-items:flex-end}
-.bas img{width:38mm}.bas h1{font-family:"Inter Display","Inter",sans-serif;font-size:22pt;color:#0b3558;text-align:right;line-height:1.1}
-.bas h1 span{display:block;font-size:10pt;font-weight:500;color:#29537B;margin-top:1mm}
-.ic{padding:5mm 16mm 0}h2{font-size:11pt;color:#0b3558;margin:4.5mm 0 2mm;display:flex;justify-content:space-between;align-items:baseline}
-h2 span{font-size:8.5pt;font-weight:400;color:#4a5f7a}
+.bas{background:#DEE5F9;border-bottom:1.6mm solid #1638C4;padding:10mm 16mm 6mm;display:flex;justify-content:space-between;align-items:flex-end}
+.bas img{width:38mm}.bas h1{font-family:"Inter Display","Inter",sans-serif;font-size:22pt;color:#0B2286;text-align:right;line-height:1.1}
+.bas h1 span{display:block;font-size:10pt;font-weight:500;color:#1638C4;margin-top:1mm}
+.ic{padding:5mm 16mm 0}h2{font-size:11pt;color:#0B2286;margin:4.5mm 0 2mm;display:flex;justify-content:space-between;align-items:baseline}
+h2 span{font-size:8.5pt;font-weight:400;color:#5F6B76}
 .g8{display:grid;grid-template-columns:repeat(7,1fr);gap:1.4mm 2.4mm}.g8 figcaption{font-size:6.8pt}.g8 img{aspect-ratio:1.75;object-fit:cover}.g3b{display:grid;grid-template-columns:repeat(3,1fr);gap:2mm 14mm;padding:0 10mm}.g3b img{aspect-ratio:2.1;object-fit:contain}
 .g4{display:grid;grid-template-columns:repeat(4,1fr);gap:1mm 3mm}
 figure{text-align:center}figure img{width:100%;display:block}.g3 img{aspect-ratio:1.6;object-fit:cover}.g4 img{aspect-ratio:1.7;object-fit:contain}
-figcaption{font-size:7.6pt;font-weight:600;color:#0b3558;line-height:1.2;margin-top:.3mm}
-.alt{position:absolute;left:0;right:0;bottom:0;background:#0b3558;color:#eaf2fa;padding:4mm 16mm;display:flex;justify-content:space-between;align-items:center;font-size:9pt}
-.alt b{color:#fff;font-size:10pt}.alt .qr>span{white-space:nowrap}.not{position:absolute;left:16mm;right:16mm;bottom:21mm;font-size:7pt;color:#4a5f7a}
+figcaption{font-size:7.6pt;font-weight:600;color:#0B2286;line-height:1.2;margin-top:.3mm}
+.alt{position:absolute;left:0;right:0;bottom:0;background:#0B2286;color:#F4F8FF;padding:4mm 16mm;display:flex;justify-content:space-between;align-items:center;font-size:9pt}
+.alt b{color:#fff;font-size:10pt}.alt .qr>span{white-space:nowrap}.not{position:absolute;left:16mm;right:16mm;bottom:21mm;font-size:7pt;color:#5F6B76}
 .alt{gap:6mm}.alt a{color:inherit;text-decoration:none}.alt .qr{display:flex;align-items:center;gap:3mm}.alt .qr img{width:15mm;height:15mm;background:#fff;padding:1.6mm;border-radius:1mm;display:block}.alt .vq{position:relative;color:#fff;text-decoration:none}.alt .vq i{position:absolute;left:-3mm;right:-3mm;top:100%;text-align:center;font-style:normal;font-size:6pt;margin-top:.4mm;white-space:nowrap}.alt{padding:3mm 12mm 3mm 16mm}
-.vaka{display:grid;grid-template-columns:62mm 1fr;gap:6mm;align-items:center;border:1px solid #c6d9ec;border-radius:3mm;padding:5mm 6mm;margin-top:6mm;background:#f6f9fc}
-.vaka img{width:100%;display:block}.vaka small{font-size:8pt;font-weight:600;color:#29537B;text-transform:uppercase;letter-spacing:.08em}
-.vaka h3{font-size:15pt;color:#0b3558;margin:1mm 0 2mm}.vaka p{font-size:10pt;line-height:1.45;color:#2a3f5c}.vaka p+p{margin-top:1.5mm}
-.giris{font-size:11pt;line-height:1.5;color:#2a3f5c;margin-top:6mm}"""
+.vaka{display:grid;grid-template-columns:62mm 1fr;gap:6mm;align-items:center;border:1px solid #E6EBF5;border-radius:3mm;padding:5mm 6mm;margin-top:6mm;background:#F4F8FF}
+.vaka img{width:100%;display:block}.vaka small{font-size:8pt;font-weight:600;color:#1638C4;text-transform:uppercase;letter-spacing:.08em}
+.vaka h3{font-size:15pt;color:#0B2286;margin:1mm 0 2mm}.vaka p{font-size:10pt;line-height:1.45;color:#2C3640}.vaka p+p{margin-top:1.5mm}
+.giris{font-size:11pt;line-height:1.5;color:#2C3640;margin-top:6mm}"""
 
 
 def kart(gorsel, isim):

@@ -1,7 +1,7 @@
 """Fiyat teklifi görseli: seçenekler → mockup(lar) → telefon ekranı JPG.
 
 Hakan Bey'in kalıcı teklif şablonu (KURALLAR.md) birebir uygulanır:
-900×1950 px sayfa, 2× → 1800×3900 JPG; zemin #cfe0f1, çizgi #1f5f96, yazı #0b3558.
+900×1950 px sayfa, 2× → 1800×3900 JPG; zemin #DEE5F9, çizgi #1638C4, yazı #0B2286.
 Rakamlar YALNIZ teklif_hesapla.py'den gelir; elle tutar yazılmaz.
 
 Görsel Pillow ile doğrudan çizilir: Chrome/tarayıcı, internet ya da başka bir program gerekmez.
@@ -135,8 +135,8 @@ K = 2
 SAYFA_G, SAYFA_Y = 900, 1950
 FONT_KLASORU = KLASOR / "fontlar"
 FONT_DOSYA = {400: "Inter-Regular.otf", 600: "Inter-SemiBold.otf", 700: "Inter-Bold.otf"}
-R_ZEMIN, R_CIZGI, R_KOYU, R_YAZI = "#cfe0f1", "#1f5f96", "#0b3558", "#13294b"
-R_IKINCIL, R_ACIK, R_KENAR, R_AYRAC = "#1d3555", "#e4eef8", "#c6d9ec", "#d9e4ef"
+R_ZEMIN, R_CIZGI, R_KOYU, R_YAZI = "#DEE5F9", "#1638C4", "#0B2286", "#2C3640"
+R_IKINCIL, R_ACIK, R_KENAR, R_AYRAC = "#0F2A9E", "#F3F6FD", "#E6EBF5", "#E6EBF5"
 
 
 @lru_cache(maxsize=64)
@@ -296,7 +296,7 @@ def _sayfa(v: dict, x: list[dict], olcek: float) -> tuple[_Tuval, bool]:
             if ab_h:
                 c.yazi(SAYFA_G / 2, y, v["alt_baslik"], 26, renk=R_IKINCIL, hiza="orta")
                 y += ab_h
-            c.yazi(SAYFA_G / 2, y + 4, h.urun, 28, 700, "#1f4f82", hiza="orta")
+            c.yazi(SAYFA_G / 2, y + 4, h.urun, 28, 700, "#0F2A9E", hiza="orta")
             _cipler(c, ciplar, y + 4 + 28 * 1.21 + 12, sol, gen)
         ekle(ust_blok_h, ust_blok)
 
@@ -355,7 +355,7 @@ def _sayfa(v: dict, x: list[dict], olcek: float) -> tuple[_Tuval, bool]:
                 c.yazi(sol + 24, yy, p, 26, 700)
                 yy += 26 * 1.21 + 4
                 for a, b in satirlar:
-                    c.yazi(sol + 24, yy, a, 20, renk="#26405e", satir=1.5)
+                    c.yazi(sol + 24, yy, a, 20, renk="#2C3640", satir=1.5)
                     c.yazi(sol + gen - 24, yy, b, 20, 700, hiza="sag", satir=1.5)
                     yy += 20 * 1.5
                 yy += 6
@@ -367,13 +367,13 @@ def _sayfa(v: dict, x: list[dict], olcek: float) -> tuple[_Tuval, bool]:
 
         def not_ortada(y):
             c.yazi(SAYFA_G / 2, y + 2, "Teklif 15 gün geçerlidir · Renkli zeminde selefon fiyata dahildir", 20,
-                   renk="#3d5573", hiza="orta")
+                   renk="#5F6B76", hiza="orta")
         ekle(2 + 20 * 1.21 + 12, not_ortada)
 
     bilgi_h = _bilgi_kutulari(None, 0, sol, gen, v.get("koku"), sure)
     ekle(bilgi_h, lambda y: _bilgi_kutulari(c, y, sol, gen, v.get("koku"), sure))
     ekle(2 + 20 * 1.21 + 12, lambda y: c.yazi(sol + 2, y + 2, "Aynı grafikle tekrar siparişte klişe bedeli alınmaz.",
-                                             20, renk="#3d5573"))
+                                             20, renk="#5F6B76"))
 
     toplam_h = sum(b[0] for b in bloklar)
     bos = alt_y - ust - toplam_h
