@@ -158,14 +158,31 @@
   function track(outcome) { try { if (root.recordProcessingDiagnostic) root.recordProcessingDiagnostic('package-photo-frame', outcome); } catch { /* isteğe bağlı */ } }
   for (const id of ['photoFrameDesigner', 'photoFrameDesigner2', 'photoFrameWhatsapp']) $(id).addEventListener('click', () => track('tasarimci'));
 
+  // Ayırma ayrı iş parçacığında yapılır; 5 saniyede bitmezse null döner ve "tasarımcımız hazırlasın" ekranı açılır.
+  // Worker açılamayan tarayıcıda aynı hesap sayfada yapılır.
+  const SEPARATE_LIMIT_MS = 5000;
+  function separate(image) {
+    const here = () => SEP.separate(image.data, image.width, image.height, { smooth: true });
+    if (typeof root.Worker !== 'function') return here();
+    return new Promise((resolve, reject) => {
+      let worker, timer;
+      const done = (fn, value) => { clearTimeout(timer); try { worker?.terminate(); } catch { /* kapanmış */ } fn(value); };
+      const fallback = () => { try { done(resolve, here()); } catch (error) { done(reject, error); } };
+      try { worker = new root.Worker('photo-ink-worker.js'); } catch { fallback(); return; }
+      worker.onmessage = e => done(resolve, e.data); worker.onerror = fallback;
+      timer = setTimeout(() => done(resolve, null), SEPARATE_LIMIT_MS);
+      worker.postMessage({ data: image.data, width: image.width, height: image.height, options: { smooth: true } });
+    });
+  }
   $('photoFrameContinue').addEventListener('click', async () => {
     if (!rect || busy || !source) return;
     operation++; const op = operation; busy = true; $('photoFrameContinue').disabled = true;
     $('photoFrameMessage').textContent = t('Çerçevedeki renkler ayrılıyor…');
     try {
       await new Promise(r => (root.requestAnimationFrame || setTimeout)(r));
-      const sel = selectedPixels(), r = SEP.separate(sel.image.data, sel.image.width, sel.image.height, { smooth: true });
+      const sel = selectedPixels(), r = await separate(sel.image);
       if (op !== operation) return;
+      if (!r) { result = null; track('sure-asimi'); view('team'); return; }
       if (!r.ok || !r.reliable) { result = null; track('guvenilmez:' + (r.reasons || [r.reason]).join(',')); view('team'); return; }
       const cut = logoCanvas(r), blob = await new Promise(res => cut.toBlob(res, 'image/png'));
       if (op !== operation) return;

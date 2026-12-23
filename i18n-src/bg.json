@@ -1752,8 +1752,8 @@
  "Koli sayısını 36 ile 2.000 arasında bir tam sayı olarak yazın.": "Въведете броя кашони като цяло число между 36 и 2000.",
  "Talep hazırlanamadı. Lütfen bize yazın:": "Заявката не можа да бъде подготвена. Моля, пишете ни:",
  "Talep formu şu anda kullanılamıyor. Lütfen bize yazın:": "Формулярът за заявка в момента не е достъпен. Моля, пишете ни:",
- "Şu anda çok sayıda talep geliyor; talebiniz kaydedilemedi. Lütfen bize yazın:": "В момента получаваме много заявки и Вашата не можа да бъде записана. Моля, пишете ни:",
- "Talebiniz gönderilemedi. Lütfen yeniden deneyin veya bize yazın:": "Заявката Ви не можа да бъде изпратена. Моля, опитайте отново или ни пишете:",
+ "Şu anda çok sayıda talep geliyor; talebiniz kaydedilemedi. Lütfen bize yazın:": "В момента получаваме много заявки и вашата не можа да бъде записана. Моля, пишете ни:",
+ "Talebiniz gönderilemedi. Lütfen yeniden deneyin veya bize yazın:": "Заявката ви не можа да бъде изпратена. Моля, опитайте отново или ни пишете:",
  "Fiyat teklifi isteği": "Заявка за оферта",
  "Baskı rengi sayısı:": "Брой печатни цветове:",
  "E-posta gönder": "Изпратете имейл",
@@ -1762,6 +1762,6 @@
  "Ücretsiz numune talebi": "Заявка за безплатни мостри",
  "Firma adı (isteğe bağlı)": "Име на фирмата (по желание)",
  "İşletme adı:": "Фирма:",
- "Bilgileriniz kaydedilmez; e-posta uygulamanız açılır, siz gönderirsiniz.": "Данните Ви не се записват; отваря се приложението Ви за имейл и Вие изпращате съобщението.",
+ "Bilgileriniz kaydedilmez; e-posta uygulamanız açılır, siz gönderirsiniz.": "Данните ви не се записват; отваря се приложението ви за имейл и вие изпращате съобщението.",
  "Ürünlerimizi önce elinizde görmek isterseniz bilgilerinizi bırakın.": "Ако искате първо да видите продуктите ни на живо, оставете данните си."
 }

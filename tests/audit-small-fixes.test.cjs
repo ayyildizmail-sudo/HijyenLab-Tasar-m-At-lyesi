@@ -11,7 +11,7 @@ test('O4: no internal "could not verify saved/statistics" messages shown to cust
 test('O7: foreign form shows an immediate carton warning below 1 pallet or below the custom-scent minimum', () => {
   const src = read('foreign-market.js');
   assert(src.includes("id: 'fqCartonsWarn'") && src.includes("cartonsWarn.setAttribute('aria-live', 'polite')"));
-  assert(/\$\('fqCartonsWarn'\)\.textContent = cartonProblem \? t\(cartonProblem\)/.test(src));
+  assert(src.includes("const warn = $('fqCartonsWarn')") && src.includes('t(cartonProblem || pure.cartonError(NaN))'));
   assert(src.includes("for (const c of [cartons, country, company, name, email, phone, consent]) { c.addEventListener('input', refresh)"), 'her tuşta sync');
 });
 test('D10: "other" fragrance card has no extra circle icon next to its radio', () => {

@@ -19,7 +19,7 @@ test('Türkçe form, yurt dışı formu, numune formu ve sunucu aynı alt sını
 
 test('numune formu: kısa yabancı numara kabul, 6 hane ve 16 hane red', () => {
   const api = require(path.join(root, 'frontend/sample-request.js'));
-  const v = phone => api.validate({ name: 'Ayşe Yılmaz', phone, address: 'Örnek Mahallesi 12 Sokak No 3 Kadıköy İstanbul', scent: 'lemon' });
+  const v = phone => api.validate({ name: 'Ayşe Yılmaz', company: 'Deneme Otel', phone, address: 'Örnek Mahallesi 12 Sokak No 3 Kadıköy İstanbul' });
   const bad = r => r && r.field === 'samplePhone';
   assert.ok(!bad(v('+354 5512345')), '10 hane');
   assert.ok(!bad(v('5512345')), '7 hane');
