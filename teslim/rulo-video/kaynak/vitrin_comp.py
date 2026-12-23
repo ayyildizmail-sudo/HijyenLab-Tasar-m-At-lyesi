@@ -39,7 +39,7 @@ for f in range(TOTF):
     if S2<=f<S2+N2:
         img=grade_v(f'frames_hilton/v2/{f-S2+1:04d}.png')
         k=ease((f-T2)/16)*ease((T3-f)/10)
-        if k>0: img=over(img,text_layer('Tek tek, kendi paketinde.','Mat ambalaj · Flambau çiçeği kokusu',k))
+        if k>0: img=over(img,text_layer('Tek tek, kendi paketinde.','Flambau çiçeği kokusu · nonwoven çapraz doku',k))
         w=min(1,(f-S2+1)/XF)
         fr_=img if fr_ is None else fr_*(1-w)+img*w
     if fr_ is not None: fr_=over(fr_,logo_top(ease(f/14)*ease((endstart+XF-6-f)/8)))

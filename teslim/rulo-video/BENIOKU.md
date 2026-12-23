@@ -15,3 +15,5 @@ Kaynak (`kaynak/`):
 - `design.py`, `design_cust.py`: rulo ve paket baskı görselleri (HijyenLab bilgi bandıyla).
 - `logolar/`: müşteri logoları (izinli, orijinal renk ve biçim).
 - `gercek/`: kullanıcının üretim hattı klipleri (kırpılmış).
+
+- 23 Aralık 2026: Hilton vitrin videosunda paketler gerçek 7×12 kenarı kapalı pakete göre yenilendi (scene.py v2).

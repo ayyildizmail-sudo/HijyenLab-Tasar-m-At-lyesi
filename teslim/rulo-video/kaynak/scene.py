@@ -202,6 +202,35 @@ def flowpack_mesh(PL, PW, H=0.0095, seal=0.085, nx=120, ny=48):
     bm.to_mesh(me); bm.free()
     return me
 
+def sachet_mesh(PL, PW, H=0.0019, nx=120, ny=70, seed=0):
+    """thin glossy 4-side-sealed sachet (as the real ones): textured seals on the short sides, soft irregular dents, slight bend"""
+    rnd = random.Random(seed)
+    ph = [rnd.uniform(0, 6.28) for _ in range(6)]
+    bend = rnd.uniform(-1, 1) * 0.0035; twist = rnd.uniform(-1, 1) * 0.002
+    me = bpy.data.meshes.new('sachet'); bm = bmesh.new(); uvl = bm.loops.layers.uv.new()
+    def hgt(u, v):
+        su = max(0.0, 1 - (abs(u) / 0.87) ** 6); sv = max(0.0, 1 - (abs(v) / 0.93) ** 6)
+        h = H * (su ** 0.5) * (sv ** 0.5)
+        if h > 0:
+            h *= 1 + 0.35 * math.sin(3.1 * u + 2.3 * v + ph[0]) * math.sin(2.2 * v - 1.7 * u + ph[1]) + 0.12 * math.sin(11 * u + 7 * v + ph[2])
+        return max(h, 0.0)
+    for side in (1, -1):
+        g = [[None] * (ny + 1) for _ in range(nx + 1)]
+        for i in range(nx + 1):
+            for j in range(ny + 1):
+                u = -1 + 2 * i / nx; v = -1 + 2 * j / ny
+                base = bend * (u * u - 0.3) + twist * u * v + 0.0002 * math.sin(9 * u + ph[3]) * math.sin(7 * v + ph[4])
+                z = base + side * (hgt(u, v) + 0.00015)
+                g[i][j] = (bm.verts.new((u * PL / 2, v * PW / 2, z)), ((u + 1) / 2, (v + 1) / 2))
+        for i in range(nx):
+            for j in range(ny):
+                q = [g[i][j], g[i + 1][j], g[i + 1][j + 1], g[i][j + 1]]
+                if side < 0: q = q[::-1]
+                f = bm.faces.new([a[0] for a in q]); f.smooth = True
+                for lp, a in zip(f.loops, q): lp[uvl].uv = a[1]
+    bm.to_mesh(me); bm.free()
+    return me
+
 def light(loc, target, size, power, color=(1, 1, 1), kind='AREA', spot=None):
     ld = bpy.data.lights.new('l', kind); ld.energy = power; ld.color = color
     if kind == 'AREA': ld.size = size
@@ -337,15 +366,24 @@ elif SHOT == 'v2':
     sc.cycles.max_bounces = 6
     sc.view_settings.exposure = float(os.environ.get('VEXP', '-2.6'))
     PRINTS['katik'] = mat_print(D + 'baski_hiltonfilm_m.png', repeats=6)
-    pm = mat_print(D + PAKET_IMG, repeats=1); pb = pm.node_tree.nodes['Principled BSDF']
-    pb.inputs['Roughness'].default_value = 0.42; pb.inputs['Coat Weight'].default_value = 0.0
-    PW, PL = PKSIZE
-    me_p = flowpack_mesh(PL, PW); me_p.materials.append(pm)
+    # real product: flat 4-side-sealed sachet cut from the printed film (same size and layout as the Katik packet)
+    pm = mat_print(D + 'baski_hiltonpaket3.png', repeats=1); pb = pm.node_tree.nodes['Principled BSDF']
+    pb.inputs['Roughness'].default_value = 0.16; pb.inputs['Coat Weight'].default_value = 0.45
+    pn = pm.node_tree.nodes; plk = pm.node_tree.links
+    nzp = pn.new('ShaderNodeTexNoise'); nzp.inputs['Scale'].default_value = 60; nzp.inputs['Detail'].default_value = 3
+    bmp = pn.new('ShaderNodeBump'); bmp.inputs['Strength'].default_value = 0.03
+    plk.new(nzp.outputs['Fac'], bmp.inputs['Height']); plk.new(bmp.outputs['Normal'], pb.inputs['Normal'])
+    PW, PL = 0.065, 0.12
+    meshes = [sachet_mesh(PL, PW, seed=k) for k in range(6)]
+    for m_ in meshes: m_.materials.append(pm)
+    _cnt = [0]
     def packet(loc, rz):
+        me_p = meshes[_cnt[0] % 6]; _cnt[0] += 1
         o = bpy.data.objects.new('p', me_p); bpy.context.collection.objects.link(o); o.location = loc; o.rotation_euler = (0, 0, rz); return o
-    HP = 0.0098
+    HP = 0.0024
     packet((0, 0, HP), 0.04)
-    for k in range(4): packet((0.075, 0.13, HP + k * 2 * HP + 0.0004 * k), -0.12 + 0.05 * (k % 2))
+    for k, (dx, dy, rz, tx) in enumerate(((0, 0, -0.10, 0.0), (0.012, 0.018, 0.16, 0.03), (-0.008, -0.012, -0.32, -0.025), (0.006, 0.006, 0.05, 0.02))):
+        o = packet((0.075 + dx, 0.13 + dy, HP + k * 2 * HP + 0.001 * k), -0.12 + rz); o.rotation_euler[0] = tx * 0.4
     for (x, y, rz) in ((-0.13, 0.06, -0.32), (0.15, -0.05, 0.28), (-0.07, 0.24, 0.18), (0.2, 0.26, -0.22), (-0.2, -0.08, 0.5)):
         packet((x, y, HP), rz)
     roll('katik', (-0.26, 0.55, 0)); roll('beyaz', (0.32, 0.75, 0))
