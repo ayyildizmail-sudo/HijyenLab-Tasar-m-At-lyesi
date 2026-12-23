@@ -14,3 +14,5 @@ Kurallar (kullanıcı geri bildirimi): havlu 3B çizilmez, gerçek fotoğraf kul
 
 zümrüt, antrasit ve kiremit görselleri REDDEDİLDİ: mockup paketler yapay, Novikov paketinin boyu havluyla uyumsuz.
 `HijyenLab_Rulo_Havlu_zeytin_gercek_paket.jpg`: paket ve havlu gerçek fotoğraf, aynı ölçekte. Onay bekliyor.
+
+İç havlu: `kaynak/ic_havlu/` (kullanıcının 23 Aralık 2026 fotoğrafları). 25×30, 30×30 ve 30×35 görsellerinde iç havlu olarak BUNLAR kullanılır. Zeytin görselindeki havlu IMG_6885 (kes5.py).

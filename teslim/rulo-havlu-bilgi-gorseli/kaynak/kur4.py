@@ -17,5 +17,5 @@ def put(c,f,w,cx,cy,rot,h,col):
     L=Image.new('RGBA',c.size,(0,0,0,0)); L.paste(im,(x,y)); c.alpha_composite(L)
 P=780
 c=zemin((112,122,86),(52,60,38)); s=(16,20,8)
-put(c,'rulo_acik.png',P*.76,690,592,-3,26,s); put(c,'paket_dresort.png',P,452,941,3,30,s)
+put(c,'rulo_ic.png',P*.76,690,590,-3,26,s); put(c,'paket_dresort.png',P,452,941,3,30,s)
 c.convert('RGB').resize((1080,1350),1).save('bg_zeytin.png')
