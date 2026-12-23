@@ -1,11 +1,11 @@
 # Rulo ıslak havlu bilgi görselleri (3 tema)
 
-Durum: kullanıcı onayı bekliyor. Onaysız paylaşmayın.
+Durum: kullanıcı onayı bekliyor. Onaysız paylaşmayın. Instagram 4:5, 1080×1350.
 
-Instagram 4:5, 1080×1350: `kum` (taş kaide), `kobalt` (havada paketler, açılan havlu), `buz` (buz küpleri).
-Paket, depodaki orijinal 25×30 rulo havlu mockup'ıdır; logo ve yazı net olarak yeniden basıldı. Havlular 3B çizimdir.
+- `zumrut`: gerçek açık havlu (kullanıcının fotoğrafı), Rixos şampanya paket
+- `antrasit`: sitedeki ahşap altlıkta rulolar, Novikov bordo paket
+- `kiremit`: gerçek açık havlu (kullanıcının fotoğrafı), Gürkan Şef beyaz paket
 
-## Yeniden kullanım (`kaynak/`)
-- Yazı değiştirmek: `tasarim.py` içindeki `T` ve `OZ`, sonra `python3 tasarim.py` ve `node shot.js <tam yol>/kum.html cikti.png 1080 1350`. Hazır arka planlar: `*_g.png`.
-- Sahneyi yeniden çizmek: `THEME=kum SMP=56 RES=1 python3 sahne.py` (bpy gerekir), sonra `bash bitir.sh`.
-- `mk_beyaz.png`, `mk_kobalt.png`: şeffaf zeminli paketler. `mockup.py` bunları üretir; girdileri `claude/charming-hawking-mvbhkl` dalındaki `beyaz_25x30.png` (`../ref/a2.png`) ve `gurkan_beyaz_25x30.png` (`../ref2/`) dosyalarıdır.
+Kurallar (kullanıcı geri bildirimi): havlu 3B çizilmez, gerçek fotoğraf kullanılır; buz ve asılı havlu yok; her görselde farklı müşteri ve renk; müşteri logoları orijinal renginde.
+
+`kaynak/`: şeffaf havlular (`acik*.png`), paketler (`p_*.png`, HijyenLab için `mk_*.png`), yazısız zeminler (`bg_*.png`). Yazılar `yazi.py` içinde. Betikler çalışma klasöründeki yollara göre yazıldı; başka yerde çalıştırırken yolları düzeltin.
