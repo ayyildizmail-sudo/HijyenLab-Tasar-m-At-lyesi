@@ -9,3 +9,8 @@ Durum: kullanıcı onayı bekliyor. Onaysız paylaşmayın. Instagram 4:5, 1080�
 Kurallar (kullanıcı geri bildirimi): havlu 3B çizilmez, gerçek fotoğraf kullanılır; buz ve asılı havlu yok; her görselde farklı müşteri ve renk; müşteri logoları orijinal renginde.
 
 `kaynak/`: şeffaf havlular (`acik*.png`), paketler (`p_*.png`, HijyenLab için `mk_*.png`), yazısız zeminler (`bg_*.png`). Yazılar `yazi.py` içinde. Betikler çalışma klasöründeki yollara göre yazıldı; başka yerde çalıştırırken yolları düzeltin.
+
+## Gerçek paket denemesi (23 Aralık 2026)
+
+zümrüt, antrasit ve kiremit görselleri REDDEDİLDİ: mockup paketler yapay, Novikov paketinin boyu havluyla uyumsuz.
+`HijyenLab_Rulo_Havlu_zeytin_gercek_paket.jpg`: paket ve havlu gerçek fotoğraf, aynı ölçekte. Onay bekliyor.
