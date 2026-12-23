@@ -4,9 +4,9 @@ from PIL import Image,ImageDraw,ImageFont
 R='/home/user/HijyenLab-Tasar-m-At-lyesi/teslim/'; K=R+'rulo-havlu-bilgi-gorseli/urun-kutuphanesi/'; LG=R+'rulo-video/kaynak/logolar/'
 G=lambda z,s:cv2.GaussianBlur(np.float32(z),(0,0),s); FT='/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf'
 # taban, baski kutulari, logo merkezi, en cok en/boy, ust-alt yazi y, punto, ust yazi
-U={'rulo_25x30':('paket_four_seasons.png',[(370,30,1040,478)],(690,238),560,205,(66,414),21,'Islak Havlu / Refreshing Towel'),
-'katli_20x25':('20x25_katli/paket20_inspera.png',[(350,230,960,700)],(650,352),640,300,(84,636),27,'Islak Havlu / Refreshing Towel'),
-'mendil_7x12':('7x12_islak_mendil/paket7_muyessera.png',[(110,150,1210,640),(400,10,960,68),(370,690,960,762)],(660,392),660,320,(37,732),27,'Serinletici Mendil / Refreshing Towel')}
+U={'rulo_25x30':('paket_four_seasons.png',[(370,30,1040,478)],(690,238),590,245,(66,414),21,'Islak Havlu / Refreshing Towel'),
+'katli_20x25':('20x25_katli/paket20_inspera.png',[(350,230,960,700)],(650,356),680,365,(84,636),27,'Islak Havlu / Refreshing Towel'),
+'mendil_7x12':('7x12_islak_mendil/paket7_muyessera.png',[(110,150,1210,640),(400,10,960,68),(370,690,960,762)],(660,392),700,390,(37,732),27,'Serinletici Mendil / Refreshing Towel')}
 O={'hilton':((0x99,0x4b,0x10),0),'hyatt':((0x52,0x1c,0x0a),0),'marriott':((255,255,255),1)}
 def bos(ad,kut):
     o=cv2.imread(K+ad,-1); im=o[...,:3].astype('f4'); al=o[...,3]; lab=cv2.cvtColor(im/255,cv2.COLOR_BGR2LAB); L=lab[...,0]*2.55; ch=np.hypot(lab[...,1],lab[...,2]); h,w=L.shape
@@ -26,7 +26,7 @@ for u,(ad,kut,(cx,cy),mw,mh,(ya,yb),p,ust) in U.items():
     for m,(renk,kir) in O.items():
         lg=cv2.imread(LG+m+'.png',-1).astype('f4'); k=min(mw/lg.shape[1],mh/lg.shape[0]); lg=cv2.resize(lg,None,fx=k,fy=k,interpolation=cv2.INTER_AREA if k<1 else cv2.INTER_CUBIC).clip(0,255); lh,lw=lg.shape[:2]; x0,y0=int(cx-lw/2),int(cy-lh/2)
         A=np.zeros((h,w),'f4'); C=np.full((h,w,3),255,'f4'); A[y0:y0+lh,x0:x0+lw]=lg[...,3]/255; C[y0:y0+lh,x0:x0+lw]=lg[...,:3]
-        T=np.maximum(yazi(w,h,ust,cx,ya,p),yazi(w,h,'www.hijyenlab.com     0542 569 98 69',cx,yb,p))
+        T=np.zeros((h,w),'f4')   # on yuzde yalniz logo (kullanici istegi)
         wr=lambda z:G(cv2.remap(z,xx+gx*25,yy+gy*25,1),.65)
         rb=np.float32(renk)
         if kir:   # kirmizi film uzerine beyaz logo

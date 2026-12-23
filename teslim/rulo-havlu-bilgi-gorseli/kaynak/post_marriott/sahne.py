@@ -9,8 +9,9 @@ def koy(ad,x,y,w,yuk):
     for d,g,c in((yuk*2.2,yuk*2.4,.26),(yuk*.8,yuk*.8,.24),(1.5,2,.28)):
         z*=1-c*(G(np.roll(A,(int(d*S),int(d*S)),(0,1)),max(g*S,1))[...,None]*np.float32([1.05,1,.95]))
     q=o[...,3:]/255; f=o[...,:3]*np.float32([.955,.985,1.0])*np.clip(isik[y:y+h,x:x+w,None]+.02,.9,1.02); z[y:y+h,x:x+w]=z[y:y+h,x:x+w]*(1-q)+f*q; print(ad,w/S,h/S)
-K='../k20/'
-koy(K+'havlu20_acik.png',452,372,572,4)
-koy(K+'havlu20_katli_kapali.png',112,388,262,9)
-koy('../otel/katli_20x25_marriott.png',62,846,570,11)
+c=34.5   # px/cm: butun parcalar ayni olcek
+wa=20*c*(1891/1831); wk=(544+120)/1831*20*c; wp=13.7*c
+koy('acik.png',1036-wa+11,318,wa,3)
+koy('katli.png',92,500,wk,9)
+koy('../otel/katli_20x25_marriott.png',56,908,wp,11)
 cv2.imwrite('sahne.png',z.clip(0,255).astype('u1'))
