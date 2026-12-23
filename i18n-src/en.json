@@ -264,7 +264,6 @@
  "Bu cihazda bir taslak var. Açmak için Taslağı yeniden aç seçeneğini kullanın. Yeni bilgiler izniniz olmadan kaydedilmez.": "There is a draft on this device. To open it, use the Reopen draft option. New details are not saved without your permission.",
  "Bu cihazda taslağımı sakla": "Save my draft on this device",
  "Bu denemede logo güvenle ayrıştırılamadı. Dosyanız aşağıda duruyor. Aynı görselle yeniden deneyebilir veya farklı bir görsel seçebilirsiniz.": "The logo could not be extracted reliably on this attempt. Your file is still below. You can try again with the same image or choose a different one.",
- "Bu dosya açılamadı. PNG, JPG veya PDF olarak yeniden seçin.": "This file could not be opened. Please choose it again as PNG, JPG or PDF.",
  "Bu dosya çözülemedi. PNG, JPG veya PDF olarak dışa aktarın.": "This file could not be decoded. Please export as PNG, JPG or PDF.",
  "Bu dosya ürün fotoğrafı olarak tanındı. Etiketini değiştirerek ambalajın tamamını basamayız; temiz logo dosyasını ayrıca yükleyin.": "This file was recognised as a product photo. We cannot print the whole pack by changing its label; please upload a clean logo file separately.",
  "Bu dosyada renk değiştirme kapalıdır. Renkli veya raster logonuzu istediğiniz renkte yükleyin.": "Colour changes are disabled for this file. Upload your colour or raster logo in the colour you want.",
@@ -1767,5 +1766,13 @@
  "+90 …": "+…",
  "HijyenLab-tasarim-onizleme": "HijyenLab-design-preview",
  "HijyenLab-On-Teklif": "HijyenLab-Quote",
- "Türkiye geneli · Bodrum teslimatta ücretsiz": "Nationwide in Türkiye · free for Bodrum delivery"
+ "Türkiye geneli · Bodrum teslimatta ücretsiz": "Nationwide in Türkiye · free for Bodrum delivery",
+ "Bu dosya açılamadı. PNG, JPG, SVG veya PDF olarak yeniden seçin.": "This file could not be opened. Please choose it again as PNG, JPG, SVG or PDF.",
+ "Tasarımcımız tasarımınızı 2 saat içinde kontrol eder.": "Our designer checks your design within 2 hours.",
+ "Logoyu parmağınızla sürükleyin.": "Drag the logo with your finger.",
+ "Logo baskı alanının kenarında.": "The logo is at the edge of the print area.",
+ "Logo sola kaydırıldı.": "Logo moved left.",
+ "Logo sağa kaydırıldı.": "Logo moved right.",
+ "Logo yukarı kaydırıldı.": "Logo moved up.",
+ "Logo aşağı kaydırıldı.": "Logo moved down."
 }

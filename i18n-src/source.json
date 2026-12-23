@@ -832,9 +832,6 @@
  "Bu denemede logo güvenle ayrıştırılamadı. Dosyanız aşağıda duruyor. Aynı görselle yeniden deneyebilir veya farklı bir görsel seçebilirsiniz.": [
   "rear-preview.js"
  ],
- "Bu dosya açılamadı. PNG, JPG veya PDF olarak yeniden seçin.": [
-  "experience-ui.js"
- ],
  "Bu dosya çözülemedi. PNG, JPG veya PDF olarak dışa aktarın.": [
   "processing-lifecycle.js"
  ],
@@ -4946,5 +4943,29 @@
  ],
  "Türkiye geneli · Bodrum teslimatta ücretsiz": [
   "app.js"
+ ],
+ "Bu dosya açılamadı. PNG, JPG, SVG veya PDF olarak yeniden seçin.": [
+  "frontend/experience-ui.js"
+ ],
+ "Tasarımcımız tasarımınızı 2 saat içinde kontrol eder.": [
+  "frontend/experience-ui.js"
+ ],
+ "Logoyu parmağınızla sürükleyin.": [
+  "frontend/experience-ui.js"
+ ],
+ "Logo baskı alanının kenarında.": [
+  "frontend/app.js"
+ ],
+ "Logo sola kaydırıldı.": [
+  "frontend/app.js"
+ ],
+ "Logo sağa kaydırıldı.": [
+  "frontend/app.js"
+ ],
+ "Logo yukarı kaydırıldı.": [
+  "frontend/app.js"
+ ],
+ "Logo aşağı kaydırıldı.": [
+  "frontend/app.js"
  ]
 }

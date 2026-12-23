@@ -8,6 +8,8 @@ test('page CSP header repeats the meta CSP and only lets hijyenlab.com embed the
  assert.equal(lines.length,4); // /, /index.html, /yd/, /yd/index.html (fiyatsız yurt dışı sürümü)
  for(const csp of lines){assert.equal(csp,meta+"; frame-ancestors 'self' https://www.hijyenlab.com https://hijyenlab.com");}
  assert(headers.includes('/_next/static/*\n  Cache-Control: public, max-age=31536000, immutable'));
+ for(const p of ['/hl-*','/yd/hl-*','/app.js','/yd/app.js','/i18n/*','/yd/i18n/*'])assert(headers.includes('\n'+p+'\n  Cache-Control: public, max-age=31536000, immutable'),p);
+ assert(!/^\/(?:yd\/)?(?:photo-ink|vendor|index)[^\n]*\n {2}Cache-Control/m.test(headers),'sürümsüz dosyalar uzun önbelleğe girmez');
  assert(/\/\*\n {2}X-Content-Type-Options: nosniff/.test(headers));
 });
 test('no copied Cloudflare challenge script remains in the page',()=>{assert(!html.includes('__CF$cv$params'));assert(!html.includes('/cdn-cgi/'));});

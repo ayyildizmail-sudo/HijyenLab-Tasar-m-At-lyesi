@@ -148,3 +148,5 @@ html.hlBoot .hlBootNote{display:block;position:fixed;inset:38% 16px auto;margin:
 #package:focus-visible{outline:3px solid #0b2286;outline-offset:2px}
 /* Programla odaklanan başlıklar (tabindex=-1) yalnız ekran okuyucuya yer bildirir; tıklanamaz, bu yüzden çerçeve çizilmez. */
 :is(h1,h2,h3)[tabindex="-1"]:focus{outline:none}
+/* Dosya hatası yalnız yardım kutusunda görünür; alttaki durum satırında ikinci kez yazılmaz. */
+main:has(#uploadRecovery:not([hidden])) > #status{display:none}

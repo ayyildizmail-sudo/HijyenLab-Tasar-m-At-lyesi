@@ -264,7 +264,6 @@
  "Bu cihazda bir taslak var. Açmak için Taslağı yeniden aç seçeneğini kullanın. Yeni bilgiler izniniz olmadan kaydedilmez.": "Auf diesem Gerät ist ein Entwurf gespeichert. Zum Öffnen nutzen Sie „Entwurf wieder öffnen“. Neue Angaben werden ohne Ihre Zustimmung nicht gespeichert.",
  "Bu cihazda taslağımı sakla": "Meinen Entwurf auf diesem Gerät speichern",
  "Bu denemede logo güvenle ayrıştırılamadı. Dosyanız aşağıda duruyor. Aynı görselle yeniden deneyebilir veya farklı bir görsel seçebilirsiniz.": "Bei diesem Versuch konnte das Logo nicht sicher freigestellt werden. Ihre Datei bleibt unten erhalten. Sie können es mit demselben Bild erneut versuchen oder ein anderes Bild wählen.",
- "Bu dosya açılamadı. PNG, JPG veya PDF olarak yeniden seçin.": "Diese Datei konnte nicht geöffnet werden. Wählen Sie sie erneut als PNG, JPG oder PDF.",
  "Bu dosya çözülemedi. PNG, JPG veya PDF olarak dışa aktarın.": "Diese Datei konnte nicht dekodiert werden. Exportieren Sie als PNG, JPG oder PDF.",
  "Bu dosya ürün fotoğrafı olarak tanındı. Etiketini değiştirerek ambalajın tamamını basamayız; temiz logo dosyasını ayrıca yükleyin.": "Diese Datei wurde als Produktfoto erkannt. Durch Austausch des Etiketts können wir nicht die gesamte Verpackung drucken; laden Sie die saubere Logodatei bitte separat hoch.",
  "Bu dosyada renk değiştirme kapalıdır. Renkli veya raster logonuzu istediğiniz renkte yükleyin.": "Für diese Datei ist die Farbänderung deaktiviert. Laden Sie Ihr farbiges oder Raster-Logo in der gewünschten Farbe hoch.",
@@ -1767,5 +1766,13 @@
  "+90 …": "+…",
  "HijyenLab-tasarim-onizleme": "HijyenLab-Designvorschau",
  "HijyenLab-On-Teklif": "HijyenLab-Angebot",
- "Türkiye geneli · Bodrum teslimatta ücretsiz": "Landesweit in der Türkei · kostenlos bei Lieferung nach Bodrum"
+ "Türkiye geneli · Bodrum teslimatta ücretsiz": "Landesweit in der Türkei · kostenlos bei Lieferung nach Bodrum",
+ "Bu dosya açılamadı. PNG, JPG, SVG veya PDF olarak yeniden seçin.": "Diese Datei konnte nicht geöffnet werden. Wählen Sie sie erneut als PNG, JPG, SVG oder PDF.",
+ "Tasarımcımız tasarımınızı 2 saat içinde kontrol eder.": "Unser Designer prüft Ihre Gestaltung innerhalb von 2 Stunden.",
+ "Logoyu parmağınızla sürükleyin.": "Ziehen Sie das Logo mit dem Finger.",
+ "Logo baskı alanının kenarında.": "Das Logo ist am Rand der Druckfläche.",
+ "Logo sola kaydırıldı.": "Logo nach links verschoben.",
+ "Logo sağa kaydırıldı.": "Logo nach rechts verschoben.",
+ "Logo yukarı kaydırıldı.": "Logo nach oben verschoben.",
+ "Logo aşağı kaydırıldı.": "Logo nach unten verschoben."
 }

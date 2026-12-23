@@ -264,7 +264,6 @@
  "Bu cihazda bir taslak var. Açmak için Taslağı yeniden aç seçeneğini kullanın. Yeni bilgiler izniniz olmadan kaydedilmez.": "Υπάρχει προσχέδιο σε αυτή τη συσκευή. Για να το ανοίξετε, χρησιμοποιήστε την επιλογή «Επαναφορά προσχεδίου». Νέα στοιχεία δεν αποθηκεύονται χωρίς τη συγκατάθεσή σας.",
  "Bu cihazda taslağımı sakla": "Αποθήκευση του προσχεδίου μου σε αυτή τη συσκευή",
  "Bu denemede logo güvenle ayrıştırılamadı. Dosyanız aşağıda duruyor. Aynı görselle yeniden deneyebilir veya farklı bir görsel seçebilirsiniz.": "Σε αυτή την προσπάθεια το λογότυπο δεν μπόρεσε να απομονωθεί με ασφάλεια. Το αρχείο σας βρίσκεται παρακάτω. Μπορείτε να δοκιμάσετε ξανά με την ίδια εικόνα ή να επιλέξετε άλλη εικόνα.",
- "Bu dosya açılamadı. PNG, JPG veya PDF olarak yeniden seçin.": "Δεν ήταν δυνατό το άνοιγμα αυτού του αρχείου. Επιλέξτε το ξανά ως PNG, JPG ή PDF.",
  "Bu dosya çözülemedi. PNG, JPG veya PDF olarak dışa aktarın.": "Δεν ήταν δυνατή η αποκωδικοποίηση αυτού του αρχείου. Εξαγάγετέ το ως PNG, JPG ή PDF.",
  "Bu dosya ürün fotoğrafı olarak tanındı. Etiketini değiştirerek ambalajın tamamını basamayız; temiz logo dosyasını ayrıca yükleyin.": "Το αρχείο αναγνωρίστηκε ως φωτογραφία προϊόντος. Δεν μπορούμε να τυπώσουμε ολόκληρη τη συσκευασία αλλάζοντας την ετικέτα της· ανεβάστε χωριστά ένα καθαρό αρχείο λογοτύπου.",
  "Bu dosyada renk değiştirme kapalıdır. Renkli veya raster logonuzu istediğiniz renkte yükleyin.": "Η αλλαγή χρώματος είναι απενεργοποιημένη για αυτό το αρχείο. Ανεβάστε το έγχρωμο ή raster λογότυπό σας στο χρώμα που θέλετε.",
@@ -1767,5 +1766,13 @@
  "+90 …": "+…",
  "HijyenLab-tasarim-onizleme": "HijyenLab-προεπισκόπηση-σχεδίου",
  "HijyenLab-On-Teklif": "HijyenLab-Προσφορά",
- "Türkiye geneli · Bodrum teslimatta ücretsiz": "Όλη η Τουρκία · δωρεάν για παράδοση στο Bodrum"
+ "Türkiye geneli · Bodrum teslimatta ücretsiz": "Όλη η Τουρκία · δωρεάν για παράδοση στο Bodrum",
+ "Bu dosya açılamadı. PNG, JPG, SVG veya PDF olarak yeniden seçin.": "Δεν ήταν δυνατό το άνοιγμα αυτού του αρχείου. Επιλέξτε το ξανά ως PNG, JPG, SVG ή PDF.",
+ "Tasarımcımız tasarımınızı 2 saat içinde kontrol eder.": "Ο σχεδιαστής μας ελέγχει το σχέδιό σας μέσα σε 2 ώρες.",
+ "Logoyu parmağınızla sürükleyin.": "Σύρετε το λογότυπο με το δάχτυλό σας.",
+ "Logo baskı alanının kenarında.": "Το λογότυπο είναι στο άκρο της περιοχής εκτύπωσης.",
+ "Logo sola kaydırıldı.": "Το λογότυπο μετακινήθηκε αριστερά.",
+ "Logo sağa kaydırıldı.": "Το λογότυπο μετακινήθηκε δεξιά.",
+ "Logo yukarı kaydırıldı.": "Το λογότυπο μετακινήθηκε προς τα πάνω.",
+ "Logo aşağı kaydırıldı.": "Το λογότυπο μετακινήθηκε προς τα κάτω."
 }

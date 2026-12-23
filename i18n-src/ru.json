@@ -264,7 +264,6 @@
  "Bu cihazda bir taslak var. Açmak için Taslağı yeniden aç seçeneğini kullanın. Yeni bilgiler izniniz olmadan kaydedilmez.": "На этом устройстве есть черновик. Чтобы открыть его, используйте вариант «Открыть черновик снова». Новые данные не сохраняются без вашего согласия.",
  "Bu cihazda taslağımı sakla": "Сохранить мой черновик на этом устройстве",
  "Bu denemede logo güvenle ayrıştırılamadı. Dosyanız aşağıda duruyor. Aynı görselle yeniden deneyebilir veya farklı bir görsel seçebilirsiniz.": "В этот раз логотип не удалось надёжно выделить. Ваш файл остаётся ниже. Можно попробовать снова с тем же изображением или выбрать другое.",
- "Bu dosya açılamadı. PNG, JPG veya PDF olarak yeniden seçin.": "Не удалось открыть этот файл. Выберите его снова в формате PNG, JPG или PDF.",
  "Bu dosya çözülemedi. PNG, JPG veya PDF olarak dışa aktarın.": "Не удалось декодировать этот файл. Экспортируйте его в PNG, JPG или PDF.",
  "Bu dosya ürün fotoğrafı olarak tanındı. Etiketini değiştirerek ambalajın tamamını basamayız; temiz logo dosyasını ayrıca yükleyin.": "Этот файл распознан как фотография продукта. Мы не можем напечатать всю упаковку, заменив на ней этикетку; загрузите отдельно чистый файл логотипа.",
  "Bu dosyada renk değiştirme kapalıdır. Renkli veya raster logonuzu istediğiniz renkte yükleyin.": "Для этого файла изменение цвета отключено. Загрузите цветной или растровый логотип в нужном цвете.",
@@ -1767,5 +1766,13 @@
  "+90 …": "+…",
  "HijyenLab-tasarim-onizleme": "HijyenLab-предпросмотр-дизайна",
  "HijyenLab-On-Teklif": "HijyenLab-Предложение",
- "Türkiye geneli · Bodrum teslimatta ücretsiz": "По всей Турции · бесплатно при доставке в Бодрум"
+ "Türkiye geneli · Bodrum teslimatta ücretsiz": "По всей Турции · бесплатно при доставке в Бодрум",
+ "Bu dosya açılamadı. PNG, JPG, SVG veya PDF olarak yeniden seçin.": "Не удалось открыть этот файл. Выберите его снова в формате PNG, JPG, SVG или PDF.",
+ "Tasarımcımız tasarımınızı 2 saat içinde kontrol eder.": "Наш дизайнер проверит ваш дизайн в течение 2 часов.",
+ "Logoyu parmağınızla sürükleyin.": "Перетащите логотип пальцем.",
+ "Logo baskı alanının kenarında.": "Логотип у края области печати.",
+ "Logo sola kaydırıldı.": "Логотип сдвинут влево.",
+ "Logo sağa kaydırıldı.": "Логотип сдвинут вправо.",
+ "Logo yukarı kaydırıldı.": "Логотип сдвинут вверх.",
+ "Logo aşağı kaydırıldı.": "Логотип сдвинут вниз."
 }

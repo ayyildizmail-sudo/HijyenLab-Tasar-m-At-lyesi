@@ -264,7 +264,6 @@
  "Bu cihazda bir taslak var. Açmak için Taslağı yeniden aç seçeneğini kullanın. Yeni bilgiler izniniz olmadan kaydedilmez.": "توجد مسودة على هذا الجهاز. لفتحها استخدموا خيار «إعادة فتح المسودة». لا تُحفظ البيانات الجديدة دون إذنكم.",
  "Bu cihazda taslağımı sakla": "احفظوا مسودتي على هذا الجهاز",
  "Bu denemede logo güvenle ayrıştırılamadı. Dosyanız aşağıda duruyor. Aynı görselle yeniden deneyebilir veya farklı bir görsel seçebilirsiniz.": "تعذّر فصل الشعار بثقة في هذه المحاولة. ملفكم ما زال موجودًا أدناه. يمكنكم إعادة المحاولة بالصورة نفسها أو اختيار صورة أخرى.",
- "Bu dosya açılamadı. PNG, JPG veya PDF olarak yeniden seçin.": "تعذّر فتح هذا الملف. اختاروه مجددًا بصيغة PNG أو JPG أو PDF.",
  "Bu dosya çözülemedi. PNG, JPG veya PDF olarak dışa aktarın.": "تعذّرت قراءة هذا الملف. صدّروه بصيغة PNG أو JPG أو PDF.",
  "Bu dosya ürün fotoğrafı olarak tanındı. Etiketini değiştirerek ambalajın tamamını basamayız; temiz logo dosyasını ayrıca yükleyin.": "تم التعرف على هذا الملف كصورة منتج. لا يمكننا طباعة العبوة كاملة بتغيير ملصقها؛ حمّلوا ملف شعار نظيفًا بشكل منفصل.",
  "Bu dosyada renk değiştirme kapalıdır. Renkli veya raster logonuzu istediğiniz renkte yükleyin.": "تغيير اللون معطّل لهذا الملف. حمّلوا شعاركم الملوّن أو النقطي باللون الذي تريدونه.",
@@ -1767,5 +1766,13 @@
  "+90 …": "+…",
  "HijyenLab-tasarim-onizleme": "HijyenLab-معاينة-التصميم",
  "HijyenLab-On-Teklif": "HijyenLab-عرض-السعر",
- "Türkiye geneli · Bodrum teslimatta ücretsiz": "جميع أنحاء تركيا · مجانًا عند التوصيل إلى Bodrum"
+ "Türkiye geneli · Bodrum teslimatta ücretsiz": "جميع أنحاء تركيا · مجانًا عند التوصيل إلى Bodrum",
+ "Bu dosya açılamadı. PNG, JPG, SVG veya PDF olarak yeniden seçin.": "تعذّر فتح هذا الملف. اختاروه مجددًا بصيغة PNG أو JPG أو SVG أو PDF.",
+ "Tasarımcımız tasarımınızı 2 saat içinde kontrol eder.": "يراجع مصمّمنا تصميمكم خلال ساعتين.",
+ "Logoyu parmağınızla sürükleyin.": "اسحبوا الشعار بإصبعكم.",
+ "Logo baskı alanının kenarında.": "الشعار عند حافة منطقة الطباعة.",
+ "Logo sola kaydırıldı.": "تم نقل الشعار إلى اليسار.",
+ "Logo sağa kaydırıldı.": "تم نقل الشعار إلى اليمين.",
+ "Logo yukarı kaydırıldı.": "تم نقل الشعار إلى الأعلى.",
+ "Logo aşağı kaydırıldı.": "تم نقل الشعار إلى الأسفل."
 }

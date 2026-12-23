@@ -33,6 +33,10 @@ Ayrıntılı adımlar `docs/CLOUDFLARE_KURULUM.md` içindedir; parantezdeki numa
 
 - [ ] `https://atolye.hijyenlab.com/?lang=tr` ve `?lang=en` açılıyor.
 - [ ] `https://atolye.hijyenlab.com/yd/` (yabancı sürüm) açılıyor; sayfada TL, $, KDV veya fiyat yok.
+- [ ] **Güvenlik başlıkları ve önbellek** (bilgisayarda komut satırı):
+  - [ ] `curl -sI https://atolye.hijyenlab.com/` ve `curl -sI https://atolye.hijyenlab.com/yd/` → ikisinde de `content-security-policy` (içinde `frame-ancestors`), `strict-transport-security`, `referrer-policy` ve `x-content-type-options: nosniff` var.
+  - [ ] `curl -sI "https://atolye.hijyenlab.com/hl-hemen.js?v=deneme"` → `cache-control: public, max-age=31536000, immutable`.
+  - [ ] `curl -sI https://atolye.hijyenlab.com/`, `…/photo-ink-worker.js` ve `…/photo-ink-separation.js` → `immutable` **yazmıyor**.
 - [ ] **Panel güvenliği:**
   - [ ] Gizli pencerede `/admin` → giriş yapmadan Access ekranına yönleniyor, panel görünmüyor.
   - [ ] Başka bir e-posta yazınca kod **gelmiyor**.

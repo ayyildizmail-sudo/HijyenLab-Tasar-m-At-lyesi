@@ -264,7 +264,6 @@
  "Bu cihazda bir taslak var. Açmak için Taslağı yeniden aç seçeneğini kullanın. Yeni bilgiler izniniz olmadan kaydedilmez.": "Pe acest dispozitiv există o ciornă. Pentru a o deschide, folosiți opțiunea Redeschideți ciorna. Datele noi nu sunt salvate fără acordul dumneavoastră.",
  "Bu cihazda taslağımı sakla": "Păstrați ciorna pe acest dispozitiv",
  "Bu denemede logo güvenle ayrıştırılamadı. Dosyanız aşağıda duruyor. Aynı görselle yeniden deneyebilir veya farklı bir görsel seçebilirsiniz.": "La această încercare, logo-ul nu a putut fi extras în siguranță. Fișierul dumneavoastră se află mai jos. Puteți încerca din nou cu aceeași imagine sau puteți alege o altă imagine.",
- "Bu dosya açılamadı. PNG, JPG veya PDF olarak yeniden seçin.": "Acest fișier nu a putut fi deschis. Selectați-l din nou ca PNG, JPG sau PDF.",
  "Bu dosya çözülemedi. PNG, JPG veya PDF olarak dışa aktarın.": "Acest fișier nu a putut fi decodat. Exportați-l ca PNG, JPG sau PDF.",
  "Bu dosya ürün fotoğrafı olarak tanındı. Etiketini değiştirerek ambalajın tamamını basamayız; temiz logo dosyasını ayrıca yükleyin.": "Acest fișier a fost recunoscut ca fotografie de produs. Nu putem tipări întregul ambalaj schimbând doar eticheta; încărcați separat un fișier curat cu logo-ul.",
  "Bu dosyada renk değiştirme kapalıdır. Renkli veya raster logonuzu istediğiniz renkte yükleyin.": "Schimbarea culorii este dezactivată pentru acest fișier. Încărcați logo-ul color sau raster în culoarea dorită.",
@@ -1767,5 +1766,13 @@
  "+90 …": "+…",
  "HijyenLab-tasarim-onizleme": "HijyenLab-previzualizare-design",
  "HijyenLab-On-Teklif": "HijyenLab-Oferta",
- "Türkiye geneli · Bodrum teslimatta ücretsiz": "Toată Turcia · gratuit pentru livrarea în Bodrum"
+ "Türkiye geneli · Bodrum teslimatta ücretsiz": "Toată Turcia · gratuit pentru livrarea în Bodrum",
+ "Bu dosya açılamadı. PNG, JPG, SVG veya PDF olarak yeniden seçin.": "Acest fișier nu a putut fi deschis. Selectați-l din nou ca PNG, JPG, SVG sau PDF.",
+ "Tasarımcımız tasarımınızı 2 saat içinde kontrol eder.": "Designerul nostru verifică designul dumneavoastră în 2 ore.",
+ "Logoyu parmağınızla sürükleyin.": "Trageți logoul cu degetul.",
+ "Logo baskı alanının kenarında.": "Logoul este la marginea zonei de imprimare.",
+ "Logo sola kaydırıldı.": "Logoul a fost mutat la stânga.",
+ "Logo sağa kaydırıldı.": "Logoul a fost mutat la dreapta.",
+ "Logo yukarı kaydırıldı.": "Logoul a fost mutat în sus.",
+ "Logo aşağı kaydırıldı.": "Logoul a fost mutat în jos."
 }
