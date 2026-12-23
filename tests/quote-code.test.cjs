@@ -15,7 +15,7 @@ assert.equal(R.ensure({ ...o, p: 'YOK' }), null, 'bilinmeyen ürün');
 const app = fs.readFileSync('frontend/app.js', 'utf8');
 assert(app.includes("globalThis.HijyenLabReorder?.ensure?.("), 'görsel çizilmeden önce kod oluşur');
 assert(app.includes("c.fillText('Teklif kodu:',"), 'görselde teklif kodu');
-assert(app.includes("a.download=quoteCode?'HijyenLab-On-Teklif-'+quoteCode+'.jpg'"));
+assert(app.includes("a.download=(globalThis.HLI18n?.t?.('HijyenLab-On-Teklif')||'HijyenLab-On-Teklif')+(quoteCode?'-'+quoteCode:'')+'.jpg'"));
 assert(app.includes("downloadLocalImage(src,globalThis.HijyenLabReorder?.fileName?.()"));
 for (const f of ['experience-ui.js', 'design-share.js']) assert(fs.readFileSync('frontend/' + f, 'utf8').includes('HijyenLabReorder?.fileName?.()'), f);
 const reorder = fs.readFileSync('frontend/reorder.js', 'utf8');

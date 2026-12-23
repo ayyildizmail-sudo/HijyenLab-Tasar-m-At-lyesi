@@ -62,7 +62,7 @@ function renderAdaptation(summary){
  const foreign=!!root.HLI18n?.lang&&root.HLI18n.lang!=='tr';
  const title=document.createElement('strong');title.textContent=foreign&&summary.originalInkCount>summary.proposedInkCount?`Özgün logo ${summary.originalInkCount} renk; önizleme ${summary.proposedInkCount} renkle hazırlandı.`:root.InkAdaptation.headline(summary);
  const list=document.createElement('ul');list.className='inkAdaptationList';
- for(const change of summary.changes){const li=document.createElement('li');const arrow=document.createElement('span');arrow.textContent=' → ';arrow.setAttribute('aria-label','yerine');li.append(colorLabel(change.from),arrow,colorLabel(change.to));list.append(li);}
+ for(const change of summary.changes){const li=document.createElement('li');const arrow=document.createElement('span');arrow.textContent=root.HLI18n?.dir==='rtl'?' ← ':' → ';arrow.setAttribute('aria-label','yerine');li.append(colorLabel(change.from),arrow,colorLabel(change.to));list.append(li);}
  const note=document.createElement('p');note.textContent=foreign?'Önizleme bu renklerle hazırlandı. Özgün renkler korunmalıysa onaylamadan önce bizimle görüşün.':'Önizleme ve fiyat bu renklerle hazırlandı. Özgün renkler korunmalıysa onaylamadan önce bizimle görüşün.';
  const contact=document.createElement('a');contact.className='inkAdaptationContact';contact.target='_blank';contact.rel='noopener';contact.textContent=`Özgün ${summary.originalInkCount} renk için görüşelim`;
  adaptationNotice.append(title,...(summary.changes.length?[list]:[]),note,contact);

@@ -107,7 +107,7 @@
       add.checked = requested > 0; picked.hidden = requested === 0;
       // Yurt dışında toplam ve teklif görseli yok: talep, teklif isteğine eklenir; fiyat teklifte bildirilir.
       const saidKey = foreign ? '{n} adet ısıtıcı talebiniz teklif isteğinize eklendi. Fiyatı teklifte bildirilir.' : '{n} adet ısıtıcı talebiniz WhatsApp mesajınıza ve teklif görseline eklendi. Toplam tutara dahil değildir.';
-      said.textContent = requested ? (root.HLI18n ? root.HLI18n.t(saidKey, { n: root.HLI18n.number(requested) }) : saidKey.replace('{n}', requested)) : '';
+      said.textContent = requested ? (root.HLI18n ? root.HLI18n.t(saidKey, { n: Number(requested) }) : saidKey.replace('{n}', requested)) : '';
       if (changed && typeof root.renderQuoteSafely === 'function' && !doc.getElementById('summary')?.hidden) root.renderQuoteSafely();
     };
     add.addEventListener('change', () => {

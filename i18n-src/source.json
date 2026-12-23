@@ -23,9 +23,6 @@
  "%100 pamuk · Havlu başına 15 g · Denizli üretimi.": [
   "product-ui.js"
  ],
- "&& module.exports) { module.exports = pure; return; }\n root.HijyenLabForeignMarket = pure;\n const I = root.HLI18n;\n if (!I || !I.foreign) return;\n const doc = root.document, t = (s, v) => I.t(s, v), $ = id => doc.getElementById(id);\n const fmt = n => I.number(n);\n\n // Türkiye": [
-  "foreign-market.js"
- ],
  "(isteğe bağlı)": [
   "rear-preview.js"
  ],
@@ -37,9 +34,6 @@
  ],
  ")+' TL':money((quoted.base+quoted.color)/Number(quoteFields.qty))})": [
   "app.js"
- ],
- ");\n const pure = { PALLET_CARTONS, CUSTOM_FRAGRANCE_CARTONS, MAX_CARTONS, REGIONS,\n // Koli sayısı kuralı; hata yoksa": [
-  "foreign-market.js"
  ],
  "+ Logo dosyası ekle": [
   "multi-logo-ui.js"
@@ -59,9 +53,6 @@
  ],
  ". Klişe bedeli yok. Bodrum teslimatı ücretsiz; diğer adreslerde koli başına": [
   "unprinted-ui.js"
- ],
- ". Metinler Türkçe kaynak anahtarlarıdır (HLI18n.t ile çevrilir).\n cartonError(cartons, customFragrance) {\n if (!Number.isSafeInteger(cartons) || cartons < 1 || cartons > MAX_CARTONS) return": [
-  "foreign-market.js"
  ],
  ". Yeni klişe renk başına": [
   "product-ui.js"
@@ -2418,9 +2409,6 @@
  "Numunenin gönderileceği açık adresi yazın.": [
   "sample-request.js"
  ],
- "OSHIBORI-2026-11-01-r1": [
-  "product-catalog.js"
- ],
  "Okul / eğitim": [
   "product-advisor-config.js"
  ],
@@ -3857,9 +3845,6 @@
  "renk ×": [
   "app.js"
  ],
- "si çağrılmaz. */\n(function (root) {": [
-  "foreign-market.js"
- ],
  "sonraki sıraya": [
   "multi-logo-ui.js"
  ],
@@ -4939,5 +4924,27 @@
  ],
  "Teklif görseli cihazınıza indirildi (HijyenLab-On-Teklif-HL-….jpg). WhatsApp açılınca ataç (📎) simgesine basıp bu dosyayı ekleyin, sonra Gönder’e basın.": [
   "contact-help.js"
+ ],
+ "Renk {#}": [
+  "print-policy-ui.js"
+ ],
+ "@isletmeniz": [
+  "rear-preview.js"
+ ],
+ "www.ornek.com": [
+  "rear-preview.js"
+ ],
+ "+90 …": [
+  "rear-preview.js"
+ ],
+ "HijyenLab-tasarim-onizleme": [
+  "design-share.js"
+ ],
+ "HijyenLab-On-Teklif": [
+  "reorder.js",
+  "app.js"
+ ],
+ "Türkiye geneli · Bodrum teslimatta ücretsiz": [
+  "app.js"
  ]
 }

@@ -31,7 +31,7 @@ assert.match(ui, /help\.messageLink\(t\(TEAM_MESSAGE\)\)/);
 assert.match(ui, /rect = \{ \.\.\.\(options\.rect \|\| DEFAULT_RECT\) \}/);
 
 // Ayırma: yalnız renk ayrımı (PhotoInkSeparation); yazı tanıma/yeniden çizim ve eski tahmin yolu kullanılmaz.
-assert.match(ui, /SEP\.separate\(image\.data/); assert.match(ui, /new root\.Worker\('photo-ink-worker\.js'\)/); assert.match(ui, /SEPARATE_LIMIT_MS = 5000/);
+assert.match(ui, /root\.PhotoInkSeparation\.separate\(image\.data/); assert.match(ui, /new root\.Worker\('photo-ink-worker\.js'\)/); assert.match(ui, /SEPARATE_LIMIT_MS = 5000/);
 const code = s => s.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
 assert.ok(!/PP\.extract\(|TextRedraw|ProductPhoto\.extract|recogni[sz]e|\bocr\b/i.test(code(ui)), 'arayüz yazı tanıma/eski tahmin kullanmamalı');
 assert.ok(!/TextRedraw|recogni[sz]e|\bocr\b|onnx|tesseract|ort\./i.test(code(sep) + code(frame)), 'ayırma çekirdeği model/OCR kullanmamalı');

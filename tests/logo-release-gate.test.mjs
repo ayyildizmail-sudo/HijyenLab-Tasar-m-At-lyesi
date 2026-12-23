@@ -22,6 +22,10 @@ try {
   await writeFile(join(tmp,'scripts/build-foreign.mjs'),"import {mkdir,writeFile} from 'node:fs/promises';await mkdir(process.argv[2],{recursive:true});await writeFile(process.argv[2]+'/index.html','yd');");
   // Paketleyici de sahte: public ve public/yd için (yurt dışı derlemesinden sonra) çağrıldığı denetlenir.
   await writeFile(join(tmp,'scripts/bundle-frontend.mjs'),"import {appendFile} from 'node:fs/promises';await appendFile(process.argv[2]+'/index.html','+paket');");
+  // Dil denetimi: başarısızsa eski dosyalara dokunulmadan durur.
+  await writeFile(join(tmp,'scripts/check-languages.mjs'),'process.exit(1);');
+  const language=run();assert.notEqual(language.status,0);assert.match(language.stderr,/Dil denetimi/);assert.equal(await readFile(join(tmp,'public/sentinel.txt'),'utf8'),'untouched');
+  await writeFile(join(tmp,'scripts/check-languages.mjs'),'process.exit(0);');
   const passed=run();assert.equal(passed.status,0,passed.stderr);assert.equal(await readFile(join(tmp,'public/index.html'),'utf8'),'frontend only+paket');
   assert.equal(await readFile(join(tmp,'public/yd/index.html'),'utf8'),'yd+paket');
   await assert.rejects(access(join(tmp,'public/tests')));

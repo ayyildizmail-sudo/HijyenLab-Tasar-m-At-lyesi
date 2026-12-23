@@ -67,7 +67,7 @@
     }
     return current.c;
   }
-  function fileName() { const c = code(); return c ? 'HijyenLab-On-Teklif-' + c + '.jpg' : 'HijyenLab-On-Teklif.jpg'; }
+  function fileName() { const c = code(); const base = root.HLI18n && typeof root.HLI18n.t === 'function' ? root.HLI18n.t('HijyenLab-On-Teklif') : 'HijyenLab-On-Teklif'; return base + (c ? '-' + c : '') + '.jpg'; }
 
   function mount(doc) {
     pruneImages().catch(() => {});

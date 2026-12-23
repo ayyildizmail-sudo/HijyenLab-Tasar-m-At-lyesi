@@ -54,6 +54,10 @@ async function check(browser, lang) {
   const gallery = new Set();
   page.on('request', r => { if (r.url().includes('/api/exchange-rate')) rates.push(r.url()); const g = /gallery-examples\/(example-\d+)/.exec(r.url()); if (g) gallery.add(g[1]); });
   page.on('pageerror', e => errors.push(e.message));
+  const missing = new Set(), oshibori = new Set();
+  page.on('console', m => { if (/eksik çeviri/.test(m.text())) missing.add(m.text().slice(0, 160)); });
+  // Yerel yazımı olan dillerde ekranda Latin "oshibori" kalmaz (Arapçada yalnız parantez içinde).
+  const latin = async () => { if (['ru', 'el', 'bg', 'ar'].includes(lang)) for (const s of await page.evaluate(() => document.body.innerText.split('\n').concat([...document.querySelectorAll('option')].map(o => o.innerHTML)))) if (/oshibori/i.test(s.replaceAll('أوشيبوري (Oshibori)', ''))) oshibori.add(s.trim().slice(0, 90)); };
   const foreign = lang !== 'tr';
   const report = { lang, steps: {} };
   try {
@@ -65,6 +69,7 @@ async function check(browser, lang) {
     // Oshibori seçilince de kur API'si yabancıda çağrılmaz.
     await page.selectOption('#productSelect', 'OSHIBORI').catch(() => {});
     await page.waitForTimeout(600);
+    await latin();
     await page.selectOption('#productSelect', 'BM12').catch(() => {});
     await page.setInputFiles('#unifiedUpload', path.join(root, 'tests/fixtures/i18n-smoke-logo.png'));
     await page.waitForFunction(() => { const n = document.getElementById('approveInk'); return n && n.offsetParent && !n.disabled; }, null, { timeout: 45000 });
@@ -85,6 +90,7 @@ async function check(browser, lang) {
     await page.waitForSelector('#pricing:not([hidden])', { timeout: 20000 });
     await page.waitForTimeout(1500);
     report.steps.quote = await page.evaluate(visibleProblems);
+    await latin();
     const panel = await page.evaluate(() => !!document.getElementById('foreignQuote') && getComputedStyle(document.getElementById('foreignQuote')).display !== 'none');
     assert.equal(panel, foreign, lang + ': teklif isteği paneli');
     if (foreign) {
@@ -107,6 +113,8 @@ async function check(browser, lang) {
   // Yabancı dilde 25×30 (BM12) örnekleri yalnız uluslararası markalar (Hilton, Rixos, Swissôtel); diğer ürünler kendi örneklerini gösterir (9 Aralık 2026 kararı).
   if (foreign) for (const id of gallery) if (['example-02', 'example-04'].includes(id)) problems.push('25×30 için yerel marka örneği gösterildi: ' + id);
   for (const e of errors) problems.push('sayfa hatası: ' + e);
+  for (const s of missing) problems.push('eksik çeviri uyarısı: ' + s);
+  for (const s of oshibori) problems.push('Latin oshibori: ' + s);
   if (process.env.I18N_SMOKE_REPORT) await writeFile(path.join(process.env.I18N_SMOKE_REPORT, lang + '.json'), JSON.stringify(problems, null, 1));
   assert.deepEqual(problems, [], lang);
 }

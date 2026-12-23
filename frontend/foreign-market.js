@@ -136,10 +136,10 @@
     $('fqDelivery').textContent = deliveryText();
     fillMinimum($('fqMinimum'), true);
     const f = fragranceInfo();
-    $('fqFragrance').textContent = custom ? (customMin === PALLET_CARTONS ? t('Özel koku: {name}. Özel koku en az 1 palettir ({cartons} koli).', { name: custom, cartons: fmt(customMin) }) : t('Özel koku: {name}. Özel koku en az {pallets} palettir ({cartons} koli).', { name: custom, pallets: fmt(customMin / PALLET_CARTONS), cartons: fmt(customMin) })) : (f && f.label ? t('Koku:') + ' ' + t(f.label) : '');
+    $('fqFragrance').textContent = custom ? (customMin === PALLET_CARTONS ? t('Özel koku: {name}. Özel koku en az 1 palettir ({cartons} koli).', { name: custom, cartons: customMin }) : t('Özel koku: {name}. Özel koku en az {pallets} palettir ({cartons} koli).', { name: custom, pallets: customMin / PALLET_CARTONS, cartons: customMin })) : (f && f.label ? t('Koku:') + ' ' + t(f.label) : '');
     const count = cartonsValue();
     const pallets = Math.round(count / PALLET_CARTONS * 100) / 100;
-    $('fqUnits').textContent = size && Number.isSafeInteger(count) && count > 0 ? t(pallets === 1 ? '{cartons} koli × {carton} adet = {units} adet (1 palet)' : '{cartons} koli × {carton} adet = {units} adet ({pallets} palet)', { cartons: fmt(count), carton: fmt(size), units: fmt(count * size), pallets: fmt(pallets) }) : '';
+    $('fqUnits').textContent = size && Number.isSafeInteger(count) && count > 0 ? t(pallets === 1 ? '{cartons} koli × {carton} adet = {units} adet (1 palet)' : '{cartons} koli × {carton} adet = {units} adet ({pallets} palet)', { cartons: count, carton: size, units: count * size, pallets }) : '';
     // Koli sayısı yazılırken anında uyarı: geçersiz/özel koku alt sınırı hatası ya da 1 paletin altı bilgisi.
     const typed = String(c.cartons.value).trim() !== '', cartonProblem = typed ? pure.cartonError(count, !!custom, productId()) : '';
     const warn = $('fqCartonsWarn');

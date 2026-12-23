@@ -5,7 +5,12 @@ const read = f => fs.readFileSync(f, 'utf8');
 test('six local woff2 faces (400/600/700 × latin/latin-ext) with unicode-range and swap; no third-party URL', () => {
   const css = read('frontend/blinker.css');
   const faces = css.match(/@font-face\{[^}]+\}/g);
-  assert.equal(faces.length, 6);
+  assert.equal(faces.length, 9);
+  // Kiril (RU/BG): ana sitedeki Commissioner dosyası, yalnız Kiril aralığında iner.
+  const cyrillic = faces.filter(f => f.includes('commissioner-cyrillic.woff2'));
+  assert.equal(cyrillic.length, 3); for (const f of cyrillic) assert(f.includes('U+0400-045F') && !/U\+0000|U\+0370/.test(f));
+  assert.equal(fs.readFileSync('frontend/assets/fonts/commissioner-cyrillic.woff2').subarray(0, 4).toString('latin1'), 'wOF2');
+  assert(/SIL Open Font License/i.test(read('frontend/licenses/COMMISSIONER-OFL.txt')));
   for (const w of ['400', '600', '700']) for (const r of ['latin', 'latin-ext']) {
     const file = 'frontend/assets/fonts/blinker-' + w + '-' + r + '.woff2';
     assert.equal(fs.readFileSync(file).subarray(0, 4).toString('latin1'), 'wOF2', file);

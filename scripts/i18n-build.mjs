@@ -5,7 +5,8 @@ const LANGS = ['en', 'de', 'fr', 'es', 'ru', 'ro', 'ar', 'el', 'bg', 'it'];
 const source = JSON.parse(readFileSync(new URL('../i18n-src/source.json', import.meta.url), 'utf8'));
 const wanted = process.argv.slice(2).length ? process.argv.slice(2) : LANGS;
 let failed = false;
-const holes = s => (s.match(/\{\w+\}/g) || []).sort().join(',');
+// {ad|one:…|other:…} çoğul sözcüğüdür; içinde # varsa sayıyı da taşır ({ad} yerine geçer).
+const holes = s => (s.match(/\{\w+\}|\{\w+\|[^{}]*#[^{}]*\}/g) || []).map(h => h.match(/\w+/)[0]).sort().join(',');
 for (const lang of wanted) {
   const file = new URL('../i18n-src/' + lang + '.json', import.meta.url);
   if (!existsSync(file)) { console.log(lang + ': çeviri dosyası yok'); continue; }
@@ -14,7 +15,7 @@ for (const lang of wanted) {
   for (const [k, v] of Object.entries(dict)) {
     if (!Object.hasOwn(source, k)) { problems.push('kaynakta yok: ' + k.slice(0, 60)); continue; }
     if (holes(k) !== holes(v)) problems.push('yer tutucu farklı: ' + k.slice(0, 60));
-    if ((lang === 'de' ? /[çğışÇĞİŞ]/ : lang === 'fr' ? /[ğıöşüĞİÖŞÜ]/ : /[çğıöşüÇĞİÖŞÜ]/).test(v) && lang !== 'tr' && !/İKA Kurumsal|Talatpaşa|Bodrum|Çeşme|Muğla|Levent/.test(v)) problems.push('Türkçe harf kaldı: ' + v.slice(0, 60));
+    if ((lang === 'de' ? /[çğışÇĞİŞ]/ : lang === 'fr' ? /[ğıöşüĞİÖŞÜ]/ : /[çğıöşüÇĞİÖŞÜ]/).test(v) && lang !== 'tr' && !/Türkiye|İKA Kurumsal|Talatpaşa|Bodrum|Çeşme|Muğla|Levent/.test(v)) problems.push('Türkçe harf kaldı: ' + v.slice(0, 60));
   }
   const out = {};
   for (const k of Object.keys(source)) if (typeof dict[k] === 'string' && dict[k].trim()) out[k] = dict[k];

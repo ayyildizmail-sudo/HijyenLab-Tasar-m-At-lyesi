@@ -50,6 +50,7 @@
   root.HijyenLabDesignShare = api;
 
   const doc = root.document, t = (s, v) => (root.HLI18n && typeof root.HLI18n.t === 'function' ? root.HLI18n.t(s, v) : s);
+  const fileBase = () => t('HijyenLab-tasarim-onizleme');
   const lang = () => (root.HLI18n && root.HLI18n.lang) || 'tr';
   const product = () => root.selectedProductId || 'BM12';
   const say = m => { if (typeof root.status === 'function') root.status(m); };
@@ -62,13 +63,15 @@
   function loadImage(src) { return new Promise((resolve, reject) => { const img = new Image(); img.onload = () => resolve(img); img.onerror = () => reject(Error('Görsel hazırlanamadı.')); img.src = src; }); }
   // Tasarım görseli + altta dile göre "baskıya hazır değildir" notu (JPEG).
   async function designJpeg() {
+    const label = doc.querySelector('#design [data-product-label]'), caption = t(PDF_FOOTER) + (label && label.textContent ? ' · ' + t(label.textContent.trim()) : '');
+    // Kiril harfler ayrı yazı tipi dosyasında: çizmeden önce yüklenmesi beklenir (en çok 3 sn).
+    try { await Promise.race([doc.fonts.load('600 34px Blinker', caption), new Promise(r => setTimeout(r, 3000))]); } catch { /* yedek yazı tipiyle çizilir */ }
     const png = root.imageData(), img = await loadImage(png), band = 96, c = doc.createElement('canvas');
     c.width = img.naturalWidth; c.height = img.naturalHeight + band;
     const g = c.getContext('2d');
     g.fillStyle = '#ffffff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0);
-    g.fillStyle = '#0b2286'; g.font = '600 34px Blinker, Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
-    const label = doc.querySelector('#design [data-product-label]');
-    g.fillText(t(PDF_FOOTER) + (label && label.textContent ? ' · ' + label.textContent.trim() : ''), c.width / 2, img.naturalHeight + band / 2, c.width - 60);
+    g.fillStyle = '#0b2286'; g.font = '600 34px Blinker, Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.direction = (root.HLI18n && root.HLI18n.dir) || 'ltr';
+    g.fillText(caption, c.width / 2, img.naturalHeight + band / 2, c.width - 60);
     return { dataURL: c.toDataURL('image/jpeg', 0.92), width: c.width, height: c.height };
   }
   function guard() {
@@ -81,12 +84,12 @@
   }
   async function downloadPng() {
     if (!guard()) return;
-    try { root.downloadLocalImage(root.imageData(), 'HijyenLab-tasarim-onizleme.png'); track('png', 'tasarim'); say(t('İndirme başlatıldı. Baskıya hazır dosya değildir.')); }
+    try { root.downloadLocalImage(root.imageData(), fileBase() + '.png'); track('png', 'tasarim'); say(t('İndirme başlatıldı. Baskıya hazır dosya değildir.')); }
     catch (e) { say(e && e.message ? e.message : t('İndirme başlatılamadı. Tarayıcınızın indirme iznini kontrol edip yeniden deneyin.')); }
   }
   async function downloadPdf() {
     if (!guard()) return;
-    try { const j = await designJpeg(); saveBytes(buildPdf(dataUrlBytes(j.dataURL).bytes, j.width, j.height), 'application/pdf', 'HijyenLab-tasarim-onizleme.pdf'); track('pdf', 'tasarim'); say(t('PDF indirme başlatıldı. Baskıya hazır dosya değildir.')); }
+    try { const j = await designJpeg(); saveBytes(buildPdf(dataUrlBytes(j.dataURL).bytes, j.width, j.height), 'application/pdf', fileBase() + '.pdf'); track('pdf', 'tasarim'); say(t('PDF indirme başlatıldı. Baskıya hazır dosya değildir.')); }
     catch (e) { say(e && e.message ? e.message : t('İndirme başlatılamadı. Tarayıcınızın indirme iznini kontrol edip yeniden deneyin.')); }
   }
   // İçerik: tasarım (dosya oluşturulur) ya da teklif (ekrandaki teklif JPG'si).
@@ -94,11 +97,11 @@
     if (content === 'teklif') {
       const src = doc.getElementById('quoteImage') && doc.getElementById('quoteImage').getAttribute('src');
       if (!src) throw Error(t('Önce teklif görselini oluşturun.'));
-      let name = 'HijyenLab-On-Teklif.jpg'; try { name = root.HijyenLabReorder?.fileName?.() || name; } catch { /* kodsuz ad kalır */ }
+      let name = t('HijyenLab-On-Teklif') + '.jpg'; try { name = root.HijyenLabReorder?.fileName?.() || name; } catch { /* kodsuz ad kalır */ }
       return { dataURL: src, name };
     }
     const j = await designJpeg();
-    return { dataURL: j.dataURL, name: 'HijyenLab-tasarim-onizleme.jpg' };
+    return { dataURL: j.dataURL, name: fileBase() + '.jpg' };
   }
   function message(content) {
     return content === 'teklif'
