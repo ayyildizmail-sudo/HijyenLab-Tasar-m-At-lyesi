@@ -1,0 +1,69 @@
+// Yurt dışı teklif formu (Playwright): en az 36 koli, alan altı hata, ilk dokunuşta onay, e-posta öncelikli iletişim,
+// mesajda teklif kodu ve baskı bilgisi, taslakta form alanları. Türkçe akışta taslak kalınan adıma döner.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import http from 'node:http';
+import { readFile } from 'node:fs/promises';
+import { createRequire } from 'node:module';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+const { chromium } = createRequire(import.meta.url)('playwright');
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.wasm': 'application/wasm' };
+let server, base, browser;
+test.before(async () => {
+  server = http.createServer(async (req, res) => {
+    const url = new URL(req.url, 'http://x'), file = path.join(root, 'frontend', decodeURIComponent(url.pathname));
+    if (url.pathname.startsWith('/api/') || !file.startsWith(path.join(root, 'frontend'))) { res.writeHead(404); res.end('{}'); return; }
+    try { const body = await readFile(file); res.writeHead(200, { 'content-type': TYPES[path.extname(file)] || 'application/octet-stream' }); res.end(body); } catch { res.writeHead(404); res.end(); }
+  });
+  await new Promise(r => server.listen(0, '127.0.0.1', r));
+  base = 'http://127.0.0.1:' + server.address().port + '/index.html';
+  browser = await chromium.launch();
+});
+test.after(async () => { await browser?.close(); server?.close(); });
+const ready = async p => { await p.waitForFunction(() => !document.documentElement.classList.contains('hlBoot')); await p.waitForTimeout(700); };
+async function open(query) {
+  const p = await (await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true })).newPage();
+  await p.goto(base + query); await ready(p); return p;
+}
+const invalid = p => p.evaluate(() => [...document.querySelectorAll('#foreignQuote [aria-invalid=true]')].map(e => e.id));
+
+test('yurt dışı teklif formu', { timeout: 90000 }, async () => {
+  const p = await open('?lang=en');
+  assert.deepEqual(await p.evaluate(() => [!!document.getElementById('contactTelephone'), document.getElementById('contactEmail').href.startsWith('mailto:info@hijyenlab.com?subject='), document.getElementById('foreignPhone').textContent]), [false, true, '+90 542 569 98 69']);
+  await p.evaluate(() => setPrintMode('unprinted')); await p.waitForTimeout(400); await p.evaluate(() => go(2)); await p.waitForSelector('#fqSend', { state: 'visible' });
+  assert.equal(await p.inputValue('#fqCountry'), '', 'ülke önceden seçilmez');
+  await p.fill('#fqCartons', '35'); await p.click('#fqSend');
+  assert.deepEqual(await invalid(p), ['fqCartons', 'fqCountry', 'fqCompany', 'fqName', 'fqEmail', 'fqConsent']);
+  assert.equal(await p.evaluate(() => document.activeElement.id), 'fqCartons');
+  assert.equal(await p.locator('#fqCartonsWarn a[href^="mailto:info@hijyenlab.com"]').count(), 1);
+  await p.fill('#fqCartons', '36'); await p.selectOption('#fqCountry', 'DE'); await p.fill('#fqCompany', 'Test GmbH'); await p.fill('#fqName', 'Test Person'); await p.fill('#fqEmail', 'a@b.co');
+  // E-posta alanından çıkıp doğrudan kutuya dokunuş: sayfa kaymaz, ilk dokunuş işaretler.
+  await p.locator('#fqConsent').scrollIntoViewIfNeeded(); await p.waitForTimeout(300);
+  const r = await p.locator('#fqConsent').boundingBox(); await p.touchscreen.tap(r.x + r.width / 2, r.y + r.height / 2);
+  assert.equal(await p.isChecked('#fqConsent'), true, 'ilk dokunuş');
+  assert.deepEqual(await invalid(p), []);
+  await p.waitForTimeout(800);
+  const text = decodeURIComponent((await p.getAttribute('#fqWhatsApp', 'href')).split('text=')[1]);
+  assert.match(text, /Quote code: HL-[A-HJ-NP-Z2-9]{6}$/); assert.match(text, /Country: Germany/);
+  await p.click('#fqSend'); await p.waitForFunction(() => document.querySelectorAll('#fqStatus a').length === 2, null, { timeout: 15000 });
+  assert.deepEqual(await p.evaluate(() => [...document.querySelectorAll('#fqStatus a')].map(a => a.protocol)), ['mailto:', 'https:'], 'önce e-posta, sonra WhatsApp');
+  await p.evaluate(() => document.getElementById('draftConsent').click()); await p.waitForTimeout(2500); await p.reload(); await ready(p);
+  await p.waitForFunction(() => document.getElementById('fqEmail')?.value === 'a@b.co', null, { timeout: 15000 });
+  assert.deepEqual(await p.evaluate(() => [fqCartons.value, fqCountry.value, fqCompany.value, fqName.value, fqConsent.checked]), ['36', 'DE', 'Test GmbH', 'Test Person', false], 'onay kutusu saklanmaz');
+});
+
+test('logolu taslak yenilenince kalınan adım açılır; tasarımsız Geri tasarım adımında kalır', { timeout: 90000 }, async () => {
+  const p = await open('?lang=tr');
+  await p.setInputFiles('#unifiedUpload', path.join(root, 'tests/fixtures/i18n-smoke-logo.png'));
+  await p.waitForFunction(() => { const n = document.getElementById('next'); return n && n.offsetParent && !n.disabled; }, null, { timeout: 45000 });
+  await p.waitForTimeout(600); await p.click('#next'); await p.waitForSelector('#rearPreview:not([hidden])'); await p.waitForTimeout(600);
+  await p.locator('#skipEmptyRear:visible, #rearToPrice:visible').first().click(); await p.waitForSelector('#fragrancePanel:not([hidden])');
+  await p.evaluate(() => document.getElementById('draftConsent').click()); await p.waitForTimeout(2500); await p.reload(); await ready(p);
+  await p.waitForSelector('#fragrancePanel:not([hidden])', { timeout: 30000 });
+  assert.deepEqual(await p.evaluate(() => [document.getElementById('productReview').offsetParent, state.productReviewRequired, state.extractionApprovalRequired]), [null, false, false]);
+  await p.evaluate(() => document.getElementById('draftConsent').click()); await p.waitForTimeout(800);
+  await p.goBack(); await p.goForward(); await p.reload(); await ready(p); await p.goBack(); await p.waitForTimeout(600);
+  assert.equal(await p.evaluate(() => step), 1);
+});

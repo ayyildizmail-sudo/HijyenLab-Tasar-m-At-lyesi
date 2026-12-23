@@ -32,16 +32,16 @@ test('çeviri: tam eşleşme, boşluk korunur, parça çevirisi, yer tutucu, eks
   e.register('en', { 'Yeşil çay seçildi': 'Green tea selected' });
   assert.equal(e.translate('Yeşil çay seçildi'), 'Green tea selected');
 });
-test('yabancı pazar: en az 1 koli, özel koku 2 palet (72 koli), ülke listesi ve varsayılan ülke', () => {
+test('yabancı pazar: en az 1 palet (36 koli), özel koku 2 palet (72 koli), ülke listesi; ülke önceden seçilmez', () => {
   assert.equal(M.PALLET_CARTONS, 36); assert.equal(M.CUSTOM_FRAGRANCE_CARTONS, 72);
-  assert.equal(M.cartonError(1, false), ''); assert.equal(M.cartonError(36, false), '');
+  assert.match(M.cartonError(1, false), /1 palet \(36 koli\)/); assert.match(M.cartonError(35, false), /1 palet/); assert.equal(M.cartonError(36, false), '');
   assert.match(M.cartonError(0, false), /Koli/); assert.match(M.cartonError(1.5, false), /Koli/); assert.match(M.cartonError(2001, false), /Koli/);
   assert.match(M.cartonError(71, true), /2 palet/); assert.equal(M.cartonError(72, true), '');
   // Oshibori: özel koku en az 1 palet (36 koli); diğer ürünler 2 palet.
   assert.equal(M.customCartons('OSHIBORI'), 36); assert.equal(M.customCartons('BM12'), 72); assert.equal(M.customCartons('BM21'), 72);
   assert.equal(M.cartonError(36, true, 'OSHIBORI'), ''); assert.match(M.cartonError(35, true, 'OSHIBORI'), /1 palet \(36 koli\)/); assert.match(M.cartonError(71, true, 'BM545'), /2 palet/);
   const c = M.countries('de-DE'); assert.ok(c.length > 180); assert.ok(c.some(x => x.code === 'DE' && x.name === 'Deutschland'));
-  assert.equal(M.defaultCountry(['de-AT', 'de']), 'AT'); assert.equal(M.defaultCountry(['en']), '');
+  assert.equal(M.defaultCountry, undefined);
 });
 test('her yabancı sözlük kaynaktaki tüm metinleri kapsar ve her dilin gizlilik bildirimi var', () => {
   const source = JSON.parse(fs.readFileSync(path.join(root, 'i18n-src/source.json'), 'utf8'));

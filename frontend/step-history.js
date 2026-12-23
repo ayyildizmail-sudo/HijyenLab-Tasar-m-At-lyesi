@@ -50,7 +50,15 @@
   const stateFor = (screen, idx) => Object.assign({}, hist.state && typeof hist.state === 'object' ? hist.state : {}, { [KEY]: screen, hlIdx: idx });
   let stack = null, expectPops = 0, applying = false, queued = false, sentWhileDesign = false;
   function write(kind, screen, idx) { try { hist[kind](stateFor(screen, idx), ''); } catch { /* geçmiş kullanılamazsa adımlar yine çalışır */ } }
-  function open(screen) {
+  // Tasarım (ya da baskısız seçim / renk beyanı) yoksa koku, teklif ve özet adımı açılmaz; ör. yenilemeden sonra Geri tuşu.
+  function hasWork() {
+    try {
+      if (root.selectedPrintMode === 'unprinted' || root.isDeclaredQuote?.() || root.isReferencePreview?.()) return true;
+      return typeof root.hasCustomerDesign !== 'function' || !!root.hasCustomerDesign();
+    } catch { return true; }
+  }
+  function open(wanted) {
+    const screen = wanted !== 'design' && !hasWork() ? 'design' : wanted;
     try {
       if (screen === 'design') { if (typeof root.go === 'function') root.go(1); }
       else if (screen === 'rear') { if (typeof root.hideFragrance === 'function') root.hideFragrance(); if (typeof root.showRearPreview === 'function') root.showRearPreview(); }

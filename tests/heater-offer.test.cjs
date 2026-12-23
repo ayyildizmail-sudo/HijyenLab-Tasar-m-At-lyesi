@@ -25,5 +25,5 @@ assert(app.includes('heaterImage=heaterOffer?.requestedQuantity(quoteSnapshot.pr
 assert(!app.includes('heaterImage=heaterOffer?.applies('),'no heater box on the quote image without a request');
 const fm=fs.readFileSync('frontend/foreign-market.js','utf8');
 assert(fm.indexOf('heaterHost,\n')>fm.indexOf("field('fqPhone'"),'abroad: heater question comes after the contact form');
-assert(fm.indexOf('heaterHost,\n')<fm.indexOf('consentLabel, privacy'),'abroad: heater question comes before consent and send');
+assert(fm.indexOf('heaterHost,\n')<fm.indexOf('consentLabel, errorLine('),'abroad: heater question comes before consent and send');
 console.log('PASS heater offer: every product except BM21, approved price/specs, outside total, drawn after the total; request button adds quantity to WhatsApp and quote image, never to the total; delivered with the towels.');

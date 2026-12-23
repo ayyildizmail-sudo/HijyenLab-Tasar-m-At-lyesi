@@ -18,9 +18,9 @@ test('ana eylem düğmeleri artık lacivert/mavi değil; WhatsApp düğmeleri or
   assert.match(css('heater-product.css'), /\[href\^="https:\/\/wa\.me\/"\] \{ background: var\(--wa, #25d366\)/);
   // 17.12.2026: WhatsApp ile ilgili bütün düğmeler orijinal WhatsApp yeşili; yazı okunur koyu yeşil.
   const green = css('whatsapp-green.css');
-  for (const id of ['#discussDesign', '#contactProceed', '#photoFrameWhatsapp', '#photoTextCheckWhatsApp', '#noLogoWhatsApp', '#productAdvisorHelp', '#printInksWhatsApp', '#fqWhatsApp', '#requestWhatsApp', '#photoFailureWhatsApp']) assert(green.includes(id), id);
+  for (const id of ['#discussDesign', '#contactProceed', '#photoFrameWhatsapp', '#photoTextCheckWhatsApp', '#noLogoWhatsApp', '#productAdvisorHelp', '#printInksWhatsApp', '#requestWhatsApp', '#photoFailureWhatsApp']) assert(green.includes(id), id);
   assert.match(green, /background: var\(--wa, #25d366\) !important;[^}]*color: var\(--wa-text, #0b2b17\) !important/);
-  for (const [f, s] of [['sample-request.js', "'primary waButton'"], ['reorder.js', "'primary waButton'"], ['visitor-requests.js', 'requestWhatsApp waButton'], ['foreign-market.js', 'foreignWhatsApp waButton']]) assert(css(f).includes(s), f);
+  for (const [f, s] of [['sample-request.js', "'primary waButton'"], ['reorder.js', "'primary waButton'"], ['visitor-requests.js', 'requestWhatsApp waButton']]) assert(css(f).includes(s), f);
   for (const f of fs.readdirSync(dir).filter(f => f.endsWith('.css'))) assert(!/#0f7a3e|#1fb857|#1fa855|#1ab957/i.test(css(f)), f + ': eski WhatsApp yeşili kalmamalı'); // 17.12.2026: orijinal #25d366'ya dönüldü
 });
 test('hiçbir stil dosyasında 12 px altı yazı yok', () => {

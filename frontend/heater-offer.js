@@ -127,7 +127,8 @@
     // Seçim WhatsApp mesajına girdiği için kutu gönder düğmesinden önce durur (quote-more.js yerini korur).
     const anchor = doc.getElementById('summaryDiscussion') || doc.getElementById('downloadQuote');
     if (anchor) anchor.before(box); else summary.append(box);
-    const sync = () => { const show = !summary.hidden && applies(root.selectedProductId); if (box.hidden === show) box.hidden = !show; };
+    // Yurt dışında kutu teklif formunun içindedir; orada özet ekranına bağlanmaz (gizlenip geri gelmesi sayfayı kaydırıp ilk dokunuşu boşa düşürüyordu).
+    const sync = () => { const show = (!summary.hidden || !!box.closest?.('#foreignQuote')) && applies(root.selectedProductId); if (box.hidden === show) box.hidden = !show; };
     new root.MutationObserver(sync).observe(summary, { attributes: true, attributeFilter: ['hidden'] });
     doc.addEventListener('change', sync);
     sync();

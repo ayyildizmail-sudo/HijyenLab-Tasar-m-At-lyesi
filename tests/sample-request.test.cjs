@@ -1,7 +1,7 @@
 'use strict';
 // eslint-disable-next-line @typescript-eslint/no-require-imports
 const assert=require('node:assert/strict'),S=require('../frontend/sample-request.js');
-const ok={name:'Ayşe Yılmaz',phone:'0532 123 45 67',address:'Atatürk Cad. No:5 Bodrum / Muğla',products:['BM21'],scents:[]};
+const ok={name:'Ayşe Yılmaz',company:'Deneme Otel',phone:'0532 123 45 67',address:'Atatürk Cad. No:5 Bodrum / Muğla',products:['BM21']};
 assert.equal(S.validate(ok),null);
 assert.equal(S.validate({...ok,name:'Ayşe'}).field,'sampleName');
 assert.equal(S.validate({...ok,phone:'123'}).field,'samplePhone');
@@ -10,13 +10,17 @@ assert.equal(S.validate({...ok,phone:'+86 138 0013 8000 12'}),null,'15 haneli ul
 assert.equal(S.validate({...ok,address:'Bodrum'}).field,'sampleAddress');
 assert.equal(S.validate({...ok,products:[]}).field,'sampleProducts');
 assert.equal(S.validate({...ok,products:['FAKE']}).field,'sampleProducts');
-const m=S.message({...ok,products:['BM12','OSHIBORI'],scents:['lemon','x']});
-assert.match(m,/ücretsiz numune/);assert.match(m,/Ad soyad: Ayşe Yılmaz/);assert.match(m,/25 × 30 cm Rulo Islak Havlu, Oshibori/);assert.match(m,/Koku tercihim: Limon$/);
-assert.match(S.message(ok),/Koku tercihim: Fark etmez/);
+const m=S.message({...ok,products:['BM12','OSHIBORI']});
+assert.match(m,/ücretsiz numune/);assert.match(m,/Ad soyad: Ayşe Yılmaz/);assert.match(m,/25 × 30 cm Rulo Islak Havlu, Oshibori/);assert.match(m,/İşletme adı: Deneme Otel/);assert.doesNotMatch(m,/koku/i,'numunede koku sorulmaz');
+// Türkiye'de işletme adı zorunlu; yurt dışında e-posta ve ülke zorunlu, firma isteğe bağlı.
+assert.equal(S.validate({...ok,company:''}).field,'sampleCompany');
+const out={...ok,company:'',email:'a@b.co',country:'Almanya'};
+assert.equal(S.validate(out,true),null);assert.equal(S.validate({...out,email:'a@b'},true).field,'sampleEmail');assert.equal(S.validate({...out,country:''},true).field,'sampleCountry');
+assert.match(S.message(out),/E-posta: a@b\.co\nÜlke: Almanya/);
 assert(!/adet|miktar/i.test(m),'no quantity promise');
 assert.equal(S.message({...ok,name:'A\nB  C'}).split('\n')[1],'Ad soyad: A B C','control chars flattened');
 assert(S.link(ok).startsWith('https://wa.me/905425699869?text='));
-console.log('PASS sample request: validation, allowlisted products/scents, no quantity promise, WhatsApp link.');
+console.log('PASS sample request: validation, allowlisted products, no scent question, no quantity promise, WhatsApp link.');
 // ?numune=1 veya #numune → form açık gelir (ana site bağlantısı).
 assert.equal(S.wantsSample({ search: '?numune=1', hash: '' }), true);
 assert.equal(S.wantsSample({ search: '?lang=de&numune=1', hash: '' }), true);

@@ -70,6 +70,7 @@
   const CONTACT = Object.freeze({
     international: '+905425699869',
     display: '0 (542) 569 98 69',
+    email: 'info@hijyenlab.com',
     message: 'Merhaba, HijyenLab Tasarım Atölyesi uygulamasında yardım almak istiyorum.'
   });
   const links = Object.freeze({
@@ -81,6 +82,10 @@
   function messageLink(message, options) {
     const text = options && options.translated === true ? String(message) : translateMessage(message);
     return 'https://wa.me/' + CONTACT.international.slice(1) + '?text=' + encodeURIComponent(text);
+  }
+  // Konusu (ve istenirse metni) hazır e-posta bağlantısı; müşteri kendi e-posta uygulamasından gönderir.
+  function emailLink(subject, body) {
+    return 'mailto:' + CONTACT.email + '?subject=' + encodeURIComponent('HijyenLab · ' + translateMessage(subject)) + (body ? '&body=' + encodeURIComponent(String(body).replace(/\r?\n/g, '\r\n')) : '');
   }
   function buildMessage(context = {}) {
     // Allowlist only; never serialize the provider object or read customer fields.
@@ -108,7 +113,7 @@
     svg.setAttribute('stroke-width', '1.8'); svg.setAttribute('stroke-linecap', 'round');
     svg.setAttribute('stroke-linejoin', 'round');
     const path = doc.createElementNS('http://www.w3.org/2000/svg', 'path');
-    path.setAttribute('d', kind === 'whatsapp'
+    path.setAttribute('d', kind === 'email' ? 'M3.5 5.5h17v13h-17z M3.5 6.5l8.5 6.6 8.5-6.6' : kind === 'whatsapp'
       ? 'M20.5 11.6a8.5 8.5 0 0 1-12.6 7.5L3 20.5l1.4-4.8a8.5 8.5 0 1 1 16.1-4.1Z M8.1 7.2l1.6-.2 1.1 2.6-1.2 1.1a9.1 9.1 0 0 0 3.7 3.7l1.1-1.2 2.6 1.1-.2 1.6c-.1.9-1 1.4-1.9 1.2-4.3-.9-7.6-4.2-8.5-8.5-.2-.9.3-1.8 1.2-1.9Z'
       : 'M7.1 3.5H4.8c-.8 0-1.4.7-1.3 1.5 1 8.2 7.5 14.7 15.7 15.5.8.1 1.3-.5 1.3-1.3v-2.3c0-.6-.4-1.1-.9-1.3l-3.1-1.1c-.5-.2-1.1 0-1.4.4l-1.4 1.5a15 15 0 0 1-6.1-6.1l1.5-1.4c.4-.3.6-.9.4-1.4L8.4 4.4c-.2-.5-.7-.9-1.3-.9Z');
     svg.append(path);
@@ -132,12 +137,14 @@
     wa.append(contactIcon(doc, 'whatsapp'));
     wa.title = 'WhatsApp’tan sor';
     wa.setAttribute('aria-label', 'WhatsApp yardım mesajını hazırla');
+    // Yurt dışında telefon yerine konusu hazır e-posta; numara yalnız altbilgide durur (foreign-market.js).
+    const abroad = root.HLI18n?.abroad === true;
     const phone = doc.createElement('a');
-    phone.id = 'contactTelephone';
-    phone.href = links.telephone;
-    phone.append(contactIcon(doc, 'telephone'));
-    phone.title = 'Telefonla ara';
-    phone.setAttribute('aria-label', 'HijyenLab’ı telefonla ara: ' + CONTACT.display);
+    phone.id = abroad ? 'contactEmail' : 'contactTelephone';
+    phone.href = abroad ? emailLink('Tasarım Atölyesi: sorum var') : links.telephone;
+    phone.append(contactIcon(doc, abroad ? 'email' : 'telephone'));
+    phone.title = abroad ? 'E-posta gönder' : 'Telefonla ara';
+    phone.setAttribute('aria-label', abroad ? 'E-posta gönder: ' + CONTACT.email : 'HijyenLab’ı telefonla ara: ' + CONTACT.display);
     actions.append(wa, phone);
     const note = doc.createElement('p');
     note.id = 'contactHelpNote';
@@ -249,12 +256,19 @@
     const updateEditing = () => {
       const active = doc.activeElement;
       // Unfix while using a field: never float above the mobile keyboard.
-      const editing = !!active && (['INPUT', 'TEXTAREA', 'SELECT'].includes(active.tagName) || active.isContentEditable);
+      // Onay kutusu ve seçenek düğmeleri klavye açmaz; onlarda çubuk yerinden oynamaz (ilk tıklama kaybolmasın).
+      const editing = !!active && (['TEXTAREA', 'SELECT'].includes(active.tagName) || (active.tagName === 'INPUT' && !['checkbox', 'radio', 'button', 'submit', 'range', 'file', 'color'].includes(active.type)) || active.isContentEditable);
       doc.body.classList.toggle('contactHelpEditing', editing);
       measure();
     };
-    doc.addEventListener('focusin', updateEditing);
-    doc.addEventListener('focusout', () => root.setTimeout(updateEditing, 0));
+    // Alandan çıkarken bir düğmeye basılıyorsa çubuk, dokunuş bitene kadar geri gelmez; yoksa düğmenin üstüne biner ve dokunuş ona gider.
+    let pressed = false, waiting = false;
+    const settle = () => { if (pressed) waiting = true; else updateEditing(); };
+    const release = () => root.setTimeout(() => { pressed = false; if (waiting) { waiting = false; updateEditing(); } }, 60);
+    doc.addEventListener('pointerdown', () => { pressed = true; }, true);
+    for (const event of ['pointerup', 'pointercancel']) doc.addEventListener(event, release, true);
+    doc.addEventListener('focusin', settle);
+    doc.addEventListener('focusout', () => root.setTimeout(settle, 0));
     const updateViewport = () => {
       // visualViewport also catches browser chrome, zoom and software-keyboard height changes.
       const height = root.visualViewport?.height || root.innerHeight;
@@ -266,7 +280,7 @@
     if (root.ResizeObserver) new root.ResizeObserver(measure).observe(bar);
     updateViewport();
   }
-  const api = Object.freeze({ CONTACT, links, messageLink, buildMessage, differentProductMessage, openDifferentProductDraft, summaryDraftText, summaryDirectLink, sourceTag, openSummaryDraft, setSummaryHandler, openInstitutionDraft, openDeclaredQuoteDraft, mount });
+  const api = Object.freeze({ CONTACT, links, messageLink, emailLink, buildMessage, differentProductMessage, openDifferentProductDraft, summaryDraftText, summaryDirectLink, sourceTag, openSummaryDraft, setSummaryHandler, openInstitutionDraft, openDeclaredQuoteDraft, mount });
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else {
     root.HijyenLabContactHelp = api;

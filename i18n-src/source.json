@@ -1286,9 +1286,6 @@
   "persona-ux.js",
   "unprinted-ui.js"
  ],
- "En az sipariş 1 palettir (36 koli). Farklı ürünler aynı palette birleştirilebilir.": [
-  "foreign-market.js"
- ],
  "En fazla 3 baskı rengi. Yazı için mevcut renklerden birini seçin. Beyaz yeni mürekkep eklemez.": [
   "print-policy-ui.js"
  ],
@@ -2007,9 +2004,6 @@
  "Koku tercihi": [
   "fragrance-ui.js"
  ],
- "Koku tercihiniz (isteğe bağlı)": [
-  "sample-request.js"
- ],
  "Koku tercihiniz korundu.": [
   "product-ui.js"
  ],
@@ -2045,9 +2039,6 @@
   "unprinted-ui.js"
  ],
  "Koli sayısı:": [
-  "foreign-market.js"
- ],
- "Koli sayısını 1 ile 2.000 arasında bir tam sayı olarak yazın.": [
   "foreign-market.js"
  ],
  "Konum ve renk ayarları": [
@@ -3016,9 +3007,6 @@
  "Talebimi gönder": [
   "visitor-requests.js"
  ],
- "Talebiniz gönderilemedi. Lütfen yeniden deneyin veya WhatsApp ile bize yazın.": [
-  "foreign-market.js"
- ],
  "Talebiniz gönderiliyor…": [
   "foreign-market.js"
  ],
@@ -3030,12 +3018,6 @@
  ],
  "Talebinizin kaydedildiği doğrulanamadı. Aynı bilgilerle yeniden deneyebilirsiniz.": [
   "visitor-requests.js"
- ],
- "Talep formu şu anda kullanılamıyor. Lütfen WhatsApp ile bize yazın.": [
-  "foreign-market.js"
- ],
- "Talep hazırlanamadı. Lütfen WhatsApp ile bize yazın.": [
-  "foreign-market.js"
  ],
  "Talep türü:": [
   "visitor-requests.js"
@@ -4370,9 +4352,6 @@
   "reorder.js",
   "visitor-requests.js"
  ],
- "Ürünlerimizi önce elinizde görmek isterseniz bilgilerinizi bırakın. Hangi ürün ve kokulardan numune gönderileceğini ekibimiz belirler.": [
-  "sample-request.js"
- ],
  "Ürünü kısaca anlatabilirsiniz. Mesajı önce görüp düzenlersiniz; WhatsApp’ta Gönder’e siz basarsınız.": [
   "product-advisor.js"
  ],
@@ -4644,8 +4623,6 @@
  "Belirtilmedi": [],
  "Ad soyad": [],
  "Ad soyad:": [],
- "Koku tercihim:": [],
- "Fark etmez": [],
  "En fazla": [],
  "okuyabilirsiniz.": [],
  "En az {#} koli": [],
@@ -4748,7 +4725,6 @@
  "Atölye hazırlanıyor…": [],
  "İndirme başlatıldı. Baskıya hazır dosya değildir.": [],
  "İndirme başlatıldı. Başlamazsa aşağıdaki görseli açıp kaydedin.": [],
- "Bu miktar 1 paletin (36 koli) altında. Farklı ürünlerle aynı palette birleştirebilir ya da koli sayısını artırabilirsiniz.": [],
  "↷ Yinele": [],
  "Düzenleme yinelendi.": [],
  "HijyenLab · Görsel önizleme — baskıya hazır değildir": [],
@@ -4902,5 +4878,56 @@
  ],
  "Tekrar sipariş: 20 gün üretim + nakliye.": [
   "reorder.js"
+ ],
+ "En az sipariş 1 palet (36 koli). Farklı ürünleri aynı palette birleştirmek isterseniz bize yazın:": [
+  "foreign-market.js"
+ ],
+ "Aynı palette farklı ürünler": [
+  "foreign-market.js"
+ ],
+ "Koli sayısını 36 ile 2.000 arasında bir tam sayı olarak yazın.": [
+  "foreign-market.js"
+ ],
+ "Talep hazırlanamadı. Lütfen bize yazın:": [
+  "foreign-market.js"
+ ],
+ "Talep formu şu anda kullanılamıyor. Lütfen bize yazın:": [
+  "foreign-market.js"
+ ],
+ "Şu anda çok sayıda talep geliyor; talebiniz kaydedilemedi. Lütfen bize yazın:": [
+  "foreign-market.js"
+ ],
+ "Talebiniz gönderilemedi. Lütfen yeniden deneyin veya bize yazın:": [
+  "foreign-market.js"
+ ],
+ "Fiyat teklifi isteği": [
+  "foreign-market.js"
+ ],
+ "Baskı rengi sayısı:": [
+  "foreign-market.js"
+ ],
+ "E-posta gönder": [
+  "contact-help.js"
+ ],
+ "E-posta gönder:": [
+  "contact-help.js"
+ ],
+ "Tasarım Atölyesi: sorum var": [
+  "contact-help.js"
+ ],
+ "Ücretsiz numune talebi": [
+  "sample-request.js"
+ ],
+ "Firma adı (isteğe bağlı)": [
+  "sample-request.js"
+ ],
+ "İşletme adı:": [
+  "sample-request.js"
+ ],
+ "Bilgileriniz kaydedilmez; e-posta uygulamanız açılır, siz gönderirsiniz.": [
+  "sample-request.js"
+ ],
+ "Ürünlerimizi önce elinizde görmek isterseniz bilgilerinizi bırakın.": [
+  "sample-request.js"
  ]
 }
