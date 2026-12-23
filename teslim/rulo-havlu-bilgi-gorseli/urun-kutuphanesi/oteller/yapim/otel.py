@@ -26,7 +26,7 @@ for u,(ad,kut,(cx,cy),mw,mh,(ya,yb),p,ust) in U.items():
     for m,(renk,kir) in O.items():
         lg=cv2.imread(LG+m+'.png',-1).astype('f4'); k=min(mw/lg.shape[1],mh/lg.shape[0]); lg=cv2.resize(lg,None,fx=k,fy=k,interpolation=cv2.INTER_AREA if k<1 else cv2.INTER_CUBIC).clip(0,255); lh,lw=lg.shape[:2]; x0,y0=int(cx-lw/2),int(cy-lh/2)
         A=np.zeros((h,w),'f4'); C=np.full((h,w,3),255,'f4'); A[y0:y0+lh,x0:x0+lw]=lg[...,3]/255; C[y0:y0+lh,x0:x0+lw]=lg[...,:3]
-        T=np.zeros((h,w),'f4')   # on yuzde yalniz logo (kullanici istegi)
+        T=np.maximum(yazi(w,h,ust,cx,ya,p),yazi(w,h,'www.hijyenlab.com     0542 569 98 69',cx,yb,p)) if u=='mendil_7x12' else np.zeros((h,w),'f4')   # havlularda bilgi arka dikisin icinde, on yuzde yalniz logo
         wr=lambda z:G(cv2.remap(z,xx+gx*25,yy+gy*25,1),.65)
         rb=np.float32(renk)
         if kir:   # kirmizi film uzerine beyaz logo
