@@ -18,3 +18,5 @@
 - sofra43: coverr-rubbing-hands-with-flour-661
 - sofra42: coverr-picking-up-flour-3571
 - sofra44: coverr-clapping-hands-covered-in-flour-460
+
+`el.py` + `elfilm.py`: arşivdeki kart tutan elde (Coverr: coverr-online-shopping-with-credit-card) kart yerine gerçek 7×12 paket oturtulur.
