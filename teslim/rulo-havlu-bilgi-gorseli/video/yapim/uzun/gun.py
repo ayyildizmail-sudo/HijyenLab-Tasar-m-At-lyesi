@@ -2,9 +2,9 @@ import os; os.environ['AD']='hilton'; _c=os.getcwd(); os.chdir('/tmp/claude-0/s/
 import sys; sys.path.insert(0,'.'); sys.path.append(_c); import film; os.chdir(_c)
 from motor import *
 N=600; Y=yazilar('gun'); C=40.; M=film.M
-p7=Parca('../otel/mendil_7x12_hilton.png',12*C); a7=Parca('../k7/mendil7_acik.png',16*C); p20=Parca('../otel/katli_20x25_hilton.png',13.7*34); p20b=Parca('../otel/katli_20x25_hilton.png',13.7*C); pr=Parca('../otel/rulo_25x30_hilton.png',14*C)
+p7=Parca('../otel/mendil_7x12_hilton.png',12*C); a7=Parca('../k7/mendil7_acik.png',16*C); p20=Parca('../otel/katli_20x25_hilton.png',13.7*34); p20b=Parca('../otel/katli_20x25_hilton.png',13.7*C); pr=Parca('../otel/rulo_25x30_hilton.png',17*C)
 KU='/home/user/HijyenLab-Tasar-m-At-lyesi/teslim/rulo-havlu-bilgi-gorseli/urun-kutuphanesi/'
-T=cv2.imread('serit.png',-1).astype('f4')   # 10 cm en (30 cm uce katli), boy 25 cm; bkz. serit.py
+T=cv2.imread('serit.png',-1).astype('f4')   # serit; paket 17 cm olcusune gore ekranda 12,1 cm en
 PXC=T.shape[1]/10.; TAM=25*PXC; R0=1.15*PXC; TS_=54
 def rulo(p):
     """p: acilma 0-1; gercek kumas serit, ucta kalan rulo"""
@@ -32,7 +32,7 @@ def isik(t):
     sab=np.float32([.80,.80,.80])+m*np.float32([.22,.27,.31]); ogl=np.float32([.90,.89,.88])+m*np.float32([.16,.19,.21]); g=sab*(1-dg)+ogl*dg
     lam=np.exp(-(((sx-.5)**2/.42+(sy-.52)**2/.15)**1.3))[...,None]; gec=np.float32([.36,.30,.28])+lam*np.float32([.60,.69,.77]); return g*(1-ak)+gec*ak
 def kare(i):
-    t=i/FPS; cx=key(t,[(4.3,0),(5.7,1300),(9.9,1300),(11.3,2600),(15.0,2600),(16.3,3900)]); cs=key(t,[(0,1.12),(3.8,1.0),(5.7,1.04),(9.5,1.0),(11.3,1.32),(14.8,1.25),(16.3,1.03),(20,1.0)])
+    t=i/FPS; cx=key(t,[(4.3,0),(5.7,1300),(9.9,1300),(11.3,2600),(15.0,2600),(16.3,3900)]); cs=key(t,[(0,1.12),(3.8,1.0),(5.7,1.04),(9.5,1.0),(11.3,1.087),(14.8,1.03),(16.3,1.03),(20,1.0)])
     S=Sahne((172,194,210),cx,0,cs)
     v=lambda x:abs(x-cx)<1150
     if v(0):
@@ -43,10 +43,10 @@ def kare(i):
         g=(t-7.9)/.6
         if g>0: S.koy(p20,1300+130,470+(1-eo(g))*900,7+(1-eb(g,1.7))*36,170*(1-e5(g)),yuk=11)
     if v(2600):
-        o=rulo(e5((t-11.4)/1.9)); S.koy(Parca(o,(10*C)*o.shape[1]/T.shape[1]),2600+60,40,3,0,yuk=6); g=(t-13.1)/.6
-        if g>0: S.koy(pr,2600-110+(1-eo(g))*-1000,395,-7+(1-eb(g,1.7))*-36,170*(1-e5(g)),yuk=13)
+        o=rulo(e5((t-11.4)/1.9)); S.koy(Parca(o,(12.1*C)*o.shape[1]/T.shape[1]),2600+73,49,3,0,yuk=6); g=(t-13.1)/.6
+        if g>0: S.koy(pr,2600-134+(1-eo(g))*-1100,480,-7+(1-eb(g,1.7))*-36,170*(1-e5(g)),yuk=13)
     if v(3900):
-        for k,(p,y,a) in enumerate(((p7,-315,-4),(p20b,20,3),(pr,330,-3))):
+        for k,(p,y,a) in enumerate(((p7,-320,-4),(p20b,12,3),(pr,335,-3))):
             g=(t-15.6-.28*k)/.6
             if g>0: S.koy(p,3900+(1-eo(g))*(900 if k%2 else -900),y,a+(1-eb(g,1.7))*30,170*(1-e5(g)),yuk=11)
     S.z*=isik(t)
