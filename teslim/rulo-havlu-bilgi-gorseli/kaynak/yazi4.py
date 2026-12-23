@@ -1,9 +1,12 @@
 import os
 P=os.getcwd(); F='/home/user/HijyenLab-Tasar-m-At-lyesi/teslim/3d-paket-denemesi/site/fonts'; L='../npmf/lora/package/files/lora-latin'
-T={'zeytin':('Açın, serinleyin.<br>Ya da ısıtın.','Rulo ıslak havlu','#fff','#dde2cc','#ecd9a4','#fff','#39422a','logo-beyaz.png')}
+T={'zeytin':('Açın, serinleyin.<br>Ya da ısıtın.','Rulo ıslak havlu','#fff','#dde2cc','#ecd9a4','#fff','#39422a','logo-beyaz.png'),
+ 'petrol':('Küçük paket,<br>büyük karşılama.','Rulo ıslak havlu','#fff','#cfe0e2','#f0d3a0','#fff','#143a42','logo-beyaz.png'),
+ 'kiremit':('Rengi de sizin,<br>logosu da.','Rulo ıslak havlu','#fff','#f6dccd','#ffdfae','#fff','#6b2f1b','logo-beyaz.png')}
+K=[('Çapraz doku','nonwoven kumaş'),('25×30 cm','açık ölçü'),('50 mikron OPP','ambalaj filmi'),('Size özel baskı','logonuz ve renginiz')]
 O=[('Çapraz doku','nonwoven kumaş'),('25×30 cm','açık ölçü'),('Sıcak ya da soğuk','ısıtıcıda, dolapta'),('Flambau çiçeği','en çok tercih edilen')]
 for t,(h,s,ink,sub,ac,pb,pf,lg) in T.items():
-    li=''.join(f'<li><b>{a}</b><span>{b}</span></li>' for a,b in O)
+    li=''.join(f'<li><b>{a}</b><span>{b}</span></li>' for a,b in (K if t=='kiremit' else O))
     open(t+'.html','w').write(f'''<!doctype html><meta charset=utf-8><style>
 @font-face{{font-family:LX;src:url({L}-ext-500-normal.woff2);unicode-range:U+0100-02FF,U+1E00-1EFF}}@font-face{{font-family:LX;src:url({L}-500-normal.woff2);unicode-range:U+0000-00FF,U+0131,U+2000-206F}}
 @font-face{{font-family:B;src:url({F}/Blinker-Regular.ttf);font-weight:400}}@font-face{{font-family:B;src:url({F}/Blinker-SemiBold.ttf);font-weight:600}}

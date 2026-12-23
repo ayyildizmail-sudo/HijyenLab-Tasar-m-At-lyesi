@@ -16,3 +16,5 @@ zümrüt, antrasit ve kiremit görselleri REDDEDİLDİ: mockup paketler yapay, N
 `HijyenLab_Rulo_Havlu_zeytin_gercek_paket.jpg`: paket ve havlu gerçek fotoğraf, aynı ölçekte. Onay bekliyor.
 
 İç havlu: `kaynak/ic_havlu/` (kullanıcının 23 Aralık 2026 fotoğrafları). 25×30, 30×30 ve 30×35 görsellerinde iç havlu olarak BUNLAR kullanılır. Zeytin görselindeki havlu IMG_6885 (kes5.py).
+
+Seri (gerçek paket + gerçek iç havlu): zeytin = D Resort, petrol = Four Seasons (kapalı rulo), kiremit_fixclean = Fixclean. Petrol ve kiremit 23 Aralık 2026 paket fotoğraflarından (paket2.py, kes6.py). Kullanıcı onayı ve müşteri paylaşım izni bekleniyor.

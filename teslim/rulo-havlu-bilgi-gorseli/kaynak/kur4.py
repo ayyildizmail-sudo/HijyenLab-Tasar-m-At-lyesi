@@ -15,7 +15,10 @@ def put(c,f,w,cx,cy,rot,h,col):
     for dx,dy,b,s in ((h*.9,h*1.3,h*1.1,.42),(h*.35,h*.5,h*.4,.45),(2,3,4,.55)):
         q=ImageChops.offset(A,int(dx),int(dy)).filter(ImageFilter.GaussianBlur(b)).point(lambda v:int(v*s)); c.paste(Image.new('RGBA',c.size,col+(255,)),(0,0),q)
     L=Image.new('RGBA',c.size,(0,0,0,0)); L.paste(im,(x,y)); c.alpha_composite(L)
-P=780
-c=zemin((112,122,86),(52,60,38)); s=(16,20,8)
-put(c,'rulo_ic.png',P*.76,682,578,-2,26,s); put(c,'paket_dresort_duz.png',P,456,950,.9,30,s)
-c.convert('RGB').resize((1080,1350),1).save('bg_zeytin.png')
+def yap(ad,c1,c2,s,parca):
+    c=zemin(c1,c2)
+    for a in parca: put(c,*a,s)
+    c.convert('RGB').resize((1080,1350),1).save(f'bg_{ad}.png')
+P=780; yap('zeytin',(112,122,86),(52,60,38),(16,20,8),[('rulo_ic.png',P*.76,682,578,-2,26),('paket_dresort_duz.png',P,456,950,.9,30)])
+P=840; yap('petrol',(52,104,112),(14,42,50),(3,14,18),[('rulo_kapali.png',P*.76,660,535,-.6,34),('paket_fs.png',P,494,862,-.2,30)])
+P=780; yap('kiremit',(186,104,68),(112,50,30),(38,12,4),[('rulo_ic.png',P*.76,682,578,-2,26),('paket_fix.png',P,456,950,0,30)])
