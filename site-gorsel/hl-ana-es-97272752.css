@@ -1005,3 +1005,16 @@ html:has(body.hl-serit-acik:not(.hl-cerez-acik)){scroll-padding-bottom:96px}
 
 /* 22.12.2026 (denetim 6, kullanıcı onayı): masaüstünde üst menü sabit (The7 "Floating navigation", WEBMASTER_TALIMATI 2.5); menüden bölüme gidince başlık menünün altında kalmasın */
 @media(min-width:1024px){html{scroll-padding-top:80px}}
+
+/* TELEFONDA TAM EKRAN ATÖLYE: yalnız telefonda (760 px ve altı) açılan pencere; bilgisayar ve tablet değişmez */
+.hl-tam-bar{display:none}
+.hl-tam-k .hl-cerceve{display:none!important}
+html.hl-tam-acik,html.hl-tam-acik body{overflow:hidden!important}
+html.hl-tam-acik .hl-at .hl-tam-k .hl-cerceve{display:block!important;position:fixed!important;left:0;right:0;top:calc(48px + env(safe-area-inset-top,0px));width:100%!important;height:calc(100vh - 48px - env(safe-area-inset-top,0px))!important;height:calc(100dvh - 48px - env(safe-area-inset-top,0px))!important;min-height:0!important;max-height:none!important;z-index:2147483001;background:#f4f9ff;border-radius:0}
+html.hl-tam-acik .hl-tam-bar{display:flex;position:fixed;left:0;right:0;top:0;z-index:2147483002;box-sizing:border-box;height:calc(48px + env(safe-area-inset-top,0px));padding:env(safe-area-inset-top,0px) 4px 0;align-items:center;justify-content:flex-end;background:#1638c4}
+html .hl-tam-bar button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:10px;min-height:44px;padding:0 14px;color:#fff;font:700 16px Blinker,HLYedek,Helvetica,Arial,sans-serif}
+html:lang(ru) .hl-tam-bar button,html:lang(bg) .hl-tam-bar button,html:lang(el) .hl-tam-bar button{font-family:Commissioner,HLYedekK,Blinker,HLYedek,Helvetica,Arial,sans-serif}
+html .hl-tam-bar button:focus-visible{outline:3px solid #fff;outline-offset:-4px;border-radius:12px}
+html.hl-tam-acik body .hl-devam{display:none!important}
+.hl-at .hl-baslat[hidden]{display:none}
+html.hl-tam-acik body .hl-at{z-index:2147483000!important}
