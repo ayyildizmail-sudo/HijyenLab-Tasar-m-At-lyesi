@@ -9,9 +9,10 @@ def koy(ad,x,y,w,yuk):
     for d,g,c in((yuk*2.2,yuk*2.4,.26),(yuk*.8,yuk*.8,.24),(1.5,2,.28)):
         z*=1-c*(G(np.roll(A,(int(d*S),int(d*S)),(0,1)),max(g*S,1))[...,None]*np.float32([1.05,1,.95]))
     q=o[...,3:]/255; f=o[...,:3]*np.float32([.955,.985,1.0])*np.clip(isik[y:y+h,x:x+w,None]+.02,.9,1.02); z[y:y+h,x:x+w]=z[y:y+h,x:x+w]*(1-q)+f*q; print(ad,w/S,h/S)
-c=39.   # px/cm; paket 17 cm
-koy('../havlu_yari_acik.png',470,96,17*.76*c*1.0,10)
-koy('../otel/rulo_25x30_hilton.png',58,560,17*c,13)
-koy('../otel/rulo_25x30_hilton.png',128,800,17*c,13)
-
+# yarim.png: film.havlu(1,1,0) = 20x25 havlunun ust katlari acilirken hali
+c=33.5; o_=cv2.imread('yarim.png',-1); a_=o_[...,3]>8; ys,xs=np.where(a_.any(1))[0],np.where(a_.any(0))[0]; o_=o_[ys[0]:ys[-1]+1,xs[0]:xs[-1]+1]; cv2.imwrite('yarim_k.png',o_)
+k=c*20/(1831*.62); w=o_.shape[1]*k
+koy('yarim_k.png',1026-w,64,w,7)
+koy('../otel/katli_20x25_hilton.png',64,520,13.7*c,11)
+koy('../otel/katli_20x25_hilton.png',250,758,13.7*c,13)
 cv2.imwrite('sahne_hilton.png',z.clip(0,255).astype('u1'))
