@@ -10,8 +10,8 @@
    - Görsel yalnız bu cihazda işlenir; hiçbir yere gönderilmez. */
 (function (root) {
   'use strict';
-  const doc = root.document, PP = root.PackagePhoto, SEP = root.PhotoInkSeparation, F = root.PhotoFrame;
-  if (!doc || !PP || !SEP || !F || typeof routeUploadedFile !== 'function') return;
+  const doc = root.document, PP = root.PackagePhoto, F = root.PhotoFrame;
+  if (!doc || !PP || !(root.PhotoInkSeparation || root.HijyenLabLater) || !F || typeof routeUploadedFile !== 'function') return;
   const t = s => (root.HLI18n && typeof root.HLI18n.t === 'function' ? root.HLI18n.t(s) : s);
   const say = m => { if (typeof root.status === 'function') root.status(m); };
   const TEAM_MESSAGE = 'Merhaba, paket fotoğrafımdaki logonun temiz olarak hazırlanmasını istiyorum. Fotoğrafı bu mesaja ekliyorum.';
@@ -162,7 +162,7 @@
   // Worker açılamayan tarayıcıda aynı hesap sayfada yapılır.
   const SEPARATE_LIMIT_MS = 5000;
   function separate(image) {
-    const here = () => SEP.separate(image.data, image.width, image.height, { smooth: true });
+    const here = () => root.PhotoInkSeparation.separate(image.data, image.width, image.height, { smooth: true });
     if (typeof root.Worker !== 'function') return here();
     return new Promise((resolve, reject) => {
       let worker, timer;

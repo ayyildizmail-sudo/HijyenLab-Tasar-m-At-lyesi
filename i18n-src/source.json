@@ -11,9 +11,6 @@
  "PDF en fazla 12 sayfa olabilir. İlgili sayfayı ayrı PDF olarak yükleyin.": [
   "experience-ui.js"
  ],
- "WhatsApp’ta HijyenLab sohbeti açılır; mesaj ve teklif kodu hazır gelir. Görseli de göndermek için “Teklif görselini paylaş”a basın.": [
-  "persona-ux.js"
- ],
  "Adımı yazıyla tasarla": [
   "text-design-ui.js"
  ],
@@ -4810,7 +4807,6 @@
  "Teklif kodunuz": [],
  "Teklif kodu:": [],
  "Ekibimiz teklif kodunu önceki tasarımınızla eşleştirir. Fiyat ve minimum adet güncel listeye göre teyit edilir.": [],
- "Teklif görseli bilgisayarınıza indirildi (HijyenLab-On-Teklif-HL-….jpg). WhatsApp açılınca ataç (📎) simgesine basıp bu dosyayı ekleyin, sonra Gönder’e basın.": [],
  "Bilgisayarda: teklif görseli (JPG) iner ve mesaj açılır. WhatsApp’ta ataç (📎) ile indirilen JPG’yi ekleyip Gönder’e basın.": [],
  "{n} adet ısıtıcı talebiniz teklif isteğinize eklendi. Fiyatı teklifte bildirilir.": [],
  "Başka görsel yükle": [],
@@ -4853,7 +4849,6 @@
  "Sol alt köşe": [],
  "Sağ alt köşe": [],
  "Tasarım Atölyesi açıldı": [],
- "Teklif görselini paylaş": [],
  "← Geri dön": [],
  "Dikey hizalama": [],
  "Yukarı hizala": [],
@@ -4929,5 +4924,20 @@
  ],
  "Ürünlerimizi önce elinizde görmek isterseniz bilgilerinizi bırakın.": [
   "sample-request.js"
+ ],
+ "Daha büyük dosya yükle": [
+  "visibility-guard.js"
+ ],
+ "Logomu gönder, ekibiniz hazırlasın": [
+  "visibility-guard.js"
+ ],
+ "Teklif görseli ve mesaj birlikte gider: açılan listeden WhatsApp’ı, sonra HijyenLab’ı seçin. HijyenLab kayıtlı değilse alttaki WhatsApp düğmesine basın.": [
+  "persona-ux.js"
+ ],
+ "WhatsApp’ta HijyenLab sohbeti açılır; mesaj ve teklif kodu hazır gelir.": [
+  "persona-ux.js"
+ ],
+ "Teklif görseli cihazınıza indirildi (HijyenLab-On-Teklif-HL-….jpg). WhatsApp açılınca ataç (📎) simgesine basıp bu dosyayı ekleyin, sonra Gönder’e basın.": [
+  "contact-help.js"
  ]
 }

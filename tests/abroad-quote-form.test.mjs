@@ -57,8 +57,8 @@ test('yurt dışı teklif formu', { timeout: 90000 }, async () => {
 test('logolu taslak yenilenince kalınan adım açılır; tasarımsız Geri tasarım adımında kalır', { timeout: 90000 }, async () => {
   const p = await open('?lang=tr');
   await p.setInputFiles('#unifiedUpload', path.join(root, 'tests/fixtures/i18n-smoke-logo.png'));
-  await p.waitForFunction(() => { const n = document.getElementById('next'); return n && n.offsetParent && !n.disabled; }, null, { timeout: 45000 });
-  await p.waitForTimeout(600); await p.click('#next'); await p.waitForSelector('#rearPreview:not([hidden])'); await p.waitForTimeout(600);
+  await p.waitForFunction(() => { const n = document.getElementById('approveInk'); return n && n.offsetParent && !n.disabled; }, null, { timeout: 45000 });
+  await p.waitForTimeout(600); await p.click('#approveInk'); await p.waitForSelector('#rearPreview:not([hidden])'); await p.waitForTimeout(600);
   await p.locator('#skipEmptyRear:visible, #rearToPrice:visible').first().click(); await p.waitForSelector('#fragrancePanel:not([hidden])');
   await p.evaluate(() => document.getElementById('draftConsent').click()); await p.waitForTimeout(2500); await p.reload(); await ready(p);
   await p.waitForSelector('#fragrancePanel:not([hidden])', { timeout: 30000 });

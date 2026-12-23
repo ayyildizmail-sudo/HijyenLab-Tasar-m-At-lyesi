@@ -10,6 +10,8 @@
 //   o dosyanın önünden bölünür. Ayrı dosyalarda "typeof x" gibi denetimler sessizce 'undefined' döner; tek pakette
 //   aynı ad henüz başlatılmamış sayılır ve hata verir (geçici ölü bölge). Bölünme bu farkı ortadan kaldırır.
 // - Stil dosyaları aynı sırayla birleşip sayfanın içine <style> olarak gömülür (adresler aynı klasöre göre, değişmez).
+// - Paketler küçültülür (boşluk, yorum, dosya içi adlar). Üst düzey adlar değişmez; vendor dosyaları lisans notuyla aynen kalır.
+// - data-later işaretli dosyalar açılışta yüklenmez; hl-sonra.js paketine girer ve ilk ekrandan sonra iner.
 // - Her paket sözdizimi denetiminden geçer; sorun olursa betik hata verir.
 // Kullanım: node scripts/bundle-frontend.mjs <çıktı-klasörü>
 import { readFile, writeFile } from 'node:fs/promises';
@@ -17,6 +19,7 @@ import { createHash } from 'node:crypto';
 import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { parse } from 'acorn';
+import { transform } from 'esbuild';
 
 const out = process.argv[2];
 if (!out) throw new Error('Kullanım: node scripts/bundle-frontend.mjs <çıktı-klasörü>');
@@ -36,7 +39,7 @@ for (const m of head.matchAll(TAG)) {
   const attrs = m[1], src = /\bsrc="([^"]+)"/.exec(attrs);
   if (!src) throw new Error('index.html: satır içi betik paketlenemez: ' + m[0]);
   if (/\b(?:async|type|nomodule|integrity)\b/.test(attrs)) throw new Error('index.html: beklenmeyen betik özniteliği: ' + m[0]);
-  items.push({ kind: /\bdefer\b/.test(attrs) ? 'defer' : 'sync', src: clean(src[1]), tag: m[0], at: m.index });
+  items.push({ kind: /\bdata-later\b/.test(attrs) ? 'later' : /\bdefer\b/.test(attrs) ? 'defer' : 'sync', src: clean(src[1]), tag: m[0], at: m.index });
 }
 const keep = items.filter(i => i.src === 'i18n/i18n.js');
 if (keep.length !== 1 || items[0] !== keep[0]) throw new Error('i18n/i18n.js ilk betik olarak bulunmalı');
@@ -104,7 +107,13 @@ function joinJs(files) {
   return '/* HijyenLab atölye paketi: ' + files.join(', ') + ' */\n;\n' + files.map(f => code.get(f).replace(/\s*$/, '') + '\n;\n').join('');
 }
 const written = [];
-async function emit(name, text) {
+async function minify(name, text) {
+  const banner = text.slice(0, text.indexOf('*/') + 2);
+  const { code: small } = await transform(text, { loader: 'js', minify: true, charset: 'utf8', target: 'es2020', legalComments: 'none', sourcefile: name });
+  return (banner.startsWith('/* HijyenLab atölye paketi') ? banner + '\n' : '') + small;
+}
+async function emit(name, source) {
+  const text = await minify(name, source);
   await writeFile(join(out, name), text);
   written.push(name);
   return name + '?v=' + hash(text);
@@ -119,10 +128,21 @@ if (sync.length) checkSyntax('hl-hemen.js');
 const deferTags = [];
 let n = 0;
 for (const g of groups) {
-  if (g.alone) { deferTags.push('<script src="' + g.files[0] + '?v=' + hash(code.get(g.files[0])) + '" defer></script>'); continue; }
+  if (g.alone) {
+    const src = g.files[0], tag = src.startsWith('vendor/') ? src + '?v=' + hash(code.get(src)) : await emit(src, code.get(src));
+    deferTags.push('<script src="' + tag + '" defer></script>'); checkSyntax(src); continue;
+  }
   const name = 'hl-ertelenen-' + (++n) + '.js';
   deferTags.push('<script src="' + await emit(name, joinJs(g.files)) + '" defer></script>');
   checkSyntax(name);
+}
+// data-later işaretli dosyalar (yalnız dosya yüklenince gereken kod) açılışta beklenmez; later-load.js bu paketi sonradan ister.
+const later = items.filter(i => i.kind === 'later').map(i => i.src);
+let laterTag = '';
+if (later.length) {
+  if (split(later).length !== 1) throw new Error('Sonradan yüklenen dosyalar tek pakette birleştirilemiyor');
+  laterTag = '<meta name="hl-later" content="' + await emit('hl-sonra.js', joinJs(later)) + '">';
+  checkSyntax('hl-sonra.js');
 }
 const cssFiles = items.filter(i => i.kind === 'css').map(i => i.src);
 const css = [];
@@ -141,7 +161,7 @@ let newHead = head.replace(TAG, tag => {
   return '';
 });
 if (first) throw new Error('i18n.js etiketi yerleştirilemedi');
-newHead += deferTags.join('');
+newHead += laterTag + deferTags.join('');
 await writeFile(indexPath, newHead + html.slice(head.length));
 const total = 1 + (sync.length ? 1 : 0) + deferTags.length;
 console.log(`[paket] ${out}: ${items.length} dosya → ${total} (i18n.js, ${written.join(', ')}${groups.some(g => g.alone) ? ', ' + groups.filter(g => g.alone).map(g => g.files[0]).join(', ') : ''})`);

@@ -3,7 +3,6 @@
  "Bu SVG dosyası açılamadı. PNG, JPG veya PDF olarak yükleyin.": "Не удалось открыть этот файл SVG. Загрузите его в формате PNG, JPG или PDF.",
  "Bu dosya türü açılamıyor. PNG, JPG, SVG veya PDF seçin.": "Этот тип файла не открывается. Выберите PNG, JPG, SVG или PDF.",
  "PDF en fazla 12 sayfa olabilir. İlgili sayfayı ayrı PDF olarak yükleyin.": "PDF может содержать не более 12 страниц. Загрузите нужную страницу отдельным PDF.",
- "WhatsApp’ta HijyenLab sohbeti açılır; mesaj ve teklif kodu hazır gelir. Görseli de göndermek için “Teklif görselini paylaş”a basın.": "В WhatsApp откроется чат HijyenLab с готовым сообщением и кодом предложения. Чтобы отправить и изображение, нажмите «Поделиться изображением предложения».",
  "Adımı yazıyla tasarla": "Оформить моё название текстом",
  "Logo fikirleri göster": "Показать идеи логотипа",
  "%100 pamuk": "100% хлопок",
@@ -1691,7 +1690,6 @@
  "Teklif kodunuz": "Ваш код предложения",
  "Teklif kodu:": "Код предложения:",
  "Ekibimiz teklif kodunu önceki tasarımınızla eşleştirir. Fiyat ve minimum adet güncel listeye göre teyit edilir.": "Наша команда сопоставит код предложения с вашим прежним дизайном. Цена и минимальное количество подтверждаются по актуальному прайсу.",
- "Teklif görseli bilgisayarınıza indirildi (HijyenLab-On-Teklif-HL-….jpg). WhatsApp açılınca ataç (📎) simgesine basıp bu dosyayı ekleyin, sonra Gönder’e basın.": "Изображение предложения загружено на ваш компьютер (HijyenLab-On-Teklif-HL-….jpg). Когда откроется WhatsApp, нажмите на скрепку (📎), прикрепите этот файл и нажмите «Отправить».",
  "Bilgisayarda: teklif görseli (JPG) iner ve mesaj açılır. WhatsApp’ta ataç (📎) ile indirilen JPG’yi ekleyip Gönder’e basın.": "На компьютере: изображение предложения (JPG) загружается, и открывается сообщение. В WhatsApp прикрепите JPG скрепкой (📎) и нажмите «Отправить».",
  "{n} adet ısıtıcı talebiniz teklif isteğinize eklendi. Fiyatı teklifte bildirilir.": "Ваш запрос на {n} шт. подогревателя влажных полотенец добавлен в запрос предложения. Цена будет указана в предложении.",
  "Başka görsel yükle": "Загрузить другое изображение",
@@ -1734,7 +1732,6 @@
  "Sol alt köşe": "Левый нижний угол",
  "Sağ alt köşe": "Правый нижний угол",
  "Tasarım Atölyesi açıldı": "Дизайн-студия открыта",
- "Teklif görselini paylaş": "Поделиться изображением предложения",
  "← Geri dön": "← Назад",
  "Dikey hizalama": "Вертикальное выравнивание",
  "Yukarı hizala": "Выровнять по верху",
@@ -1763,5 +1760,10 @@
  "Firma adı (isteğe bağlı)": "Название компании (необязательно)",
  "İşletme adı:": "Компания:",
  "Bilgileriniz kaydedilmez; e-posta uygulamanız açılır, siz gönderirsiniz.": "Ваши данные не сохраняются; откроется почтовое приложение, и вы сами отправите письмо.",
- "Ürünlerimizi önce elinizde görmek isterseniz bilgilerinizi bırakın.": "Если хотите сначала подержать нашу продукцию в руках, оставьте свои данные."
+ "Ürünlerimizi önce elinizde görmek isterseniz bilgilerinizi bırakın.": "Если хотите сначала подержать нашу продукцию в руках, оставьте свои данные.",
+ "Daha büyük dosya yükle": "Загрузить файл большего размера",
+ "Logomu gönder, ekibiniz hazırlasın": "Отправить логотип, ваша команда подготовит его",
+ "Teklif görseli ve mesaj birlikte gider: açılan listeden WhatsApp’ı, sonra HijyenLab’ı seçin. HijyenLab kayıtlı değilse alttaki WhatsApp düğmesine basın.": "Изображение предложения и сообщение отправляются вместе: выберите в списке WhatsApp, затем HijyenLab. Если HijyenLab нет в контактах, нажмите кнопку WhatsApp внизу.",
+ "WhatsApp’ta HijyenLab sohbeti açılır; mesaj ve teklif kodu hazır gelir.": "В WhatsApp откроется чат HijyenLab с готовым сообщением и кодом предложения.",
+ "Teklif görseli cihazınıza indirildi (HijyenLab-On-Teklif-HL-….jpg). WhatsApp açılınca ataç (📎) simgesine basıp bu dosyayı ekleyin, sonra Gönder’e basın.": "Изображение предложения загружено на ваше устройство (HijyenLab-On-Teklif-HL-….jpg). Когда откроется WhatsApp, нажмите на скрепку (📎), прикрепите этот файл и нажмите «Отправить»."
 }

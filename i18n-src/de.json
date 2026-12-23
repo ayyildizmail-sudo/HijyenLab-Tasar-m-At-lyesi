@@ -3,7 +3,6 @@
  "Bu SVG dosyası açılamadı. PNG, JPG veya PDF olarak yükleyin.": "Diese SVG-Datei konnte nicht geöffnet werden. Bitte als PNG, JPG oder PDF hochladen.",
  "Bu dosya türü açılamıyor. PNG, JPG, SVG veya PDF seçin.": "Dieser Dateityp kann nicht geöffnet werden. Bitte PNG, JPG, SVG oder PDF wählen.",
  "PDF en fazla 12 sayfa olabilir. İlgili sayfayı ayrı PDF olarak yükleyin.": "Ein PDF darf höchstens 12 Seiten haben. Bitte die betreffende Seite als separates PDF hochladen.",
- "WhatsApp’ta HijyenLab sohbeti açılır; mesaj ve teklif kodu hazır gelir. Görseli de göndermek için “Teklif görselini paylaş”a basın.": "Der HijyenLab-Chat öffnet sich in WhatsApp; Nachricht und Angebotscode sind vorbereitet. Um auch das Bild zu senden, tippen Sie auf „Angebotsbild teilen“.",
  "Adımı yazıyla tasarla": "Meinen Namen als Text gestalten",
  "Logo fikirleri göster": "Logo-Ideen zeigen",
  "%100 pamuk": "100 % Baumwolle",
@@ -1691,7 +1690,6 @@
  "Teklif kodunuz": "Ihr Angebotscode",
  "Teklif kodu:": "Angebotscode:",
  "Ekibimiz teklif kodunu önceki tasarımınızla eşleştirir. Fiyat ve minimum adet güncel listeye göre teyit edilir.": "Unser Team ordnet den Angebotscode Ihrem bisherigen Design zu. Preis und Mindestmenge werden nach der aktuellen Liste bestätigt.",
- "Teklif görseli bilgisayarınıza indirildi (HijyenLab-On-Teklif-HL-….jpg). WhatsApp açılınca ataç (📎) simgesine basıp bu dosyayı ekleyin, sonra Gönder’e basın.": "Das Angebotsbild wurde auf Ihren Computer heruntergeladen (HijyenLab-On-Teklif-HL-….jpg). Klicken Sie in WhatsApp auf die Büroklammer (📎), hängen Sie diese Datei an und tippen Sie dann auf Senden.",
  "Bilgisayarda: teklif görseli (JPG) iner ve mesaj açılır. WhatsApp’ta ataç (📎) ile indirilen JPG’yi ekleyip Gönder’e basın.": "Am Computer: Das Angebotsbild (JPG) wird heruntergeladen und die Nachricht geöffnet. Hängen Sie in WhatsApp das JPG mit der Büroklammer (📎) an und tippen Sie auf Senden.",
  "{n} adet ısıtıcı talebiniz teklif isteğinize eklendi. Fiyatı teklifte bildirilir.": "Ihre Anfrage für {n} Heißtuchwärmer wurde Ihrer Angebotsanfrage hinzugefügt. Den Preis nennen wir im Angebot.",
  "Başka görsel yükle": "Anderes Bild hochladen",
@@ -1734,7 +1732,6 @@
  "Sol alt köşe": "Untere linke Ecke",
  "Sağ alt köşe": "Untere rechte Ecke",
  "Tasarım Atölyesi açıldı": "Design-Studio geöffnet",
- "Teklif görselini paylaş": "Angebotsbild teilen",
  "← Geri dön": "← Zurück",
  "Dikey hizalama": "Vertikale Ausrichtung",
  "Yukarı hizala": "Oben ausrichten",
@@ -1763,5 +1760,10 @@
  "Firma adı (isteğe bağlı)": "Firmenname (optional)",
  "İşletme adı:": "Firma:",
  "Bilgileriniz kaydedilmez; e-posta uygulamanız açılır, siz gönderirsiniz.": "Ihre Angaben werden nicht gespeichert; Ihre E-Mail-App öffnet sich und Sie senden die Nachricht selbst ab.",
- "Ürünlerimizi önce elinizde görmek isterseniz bilgilerinizi bırakın.": "Wenn Sie unsere Produkte zuerst in den Händen halten möchten, hinterlassen Sie Ihre Angaben."
+ "Ürünlerimizi önce elinizde görmek isterseniz bilgilerinizi bırakın.": "Wenn Sie unsere Produkte zuerst in den Händen halten möchten, hinterlassen Sie Ihre Angaben.",
+ "Daha büyük dosya yükle": "Größere Datei hochladen",
+ "Logomu gönder, ekibiniz hazırlasın": "Logo senden, Ihr Team bereitet es vor",
+ "Teklif görseli ve mesaj birlikte gider: açılan listeden WhatsApp’ı, sonra HijyenLab’ı seçin. HijyenLab kayıtlı değilse alttaki WhatsApp düğmesine basın.": "Angebotsbild und Nachricht werden zusammen gesendet: Wählen Sie in der Liste WhatsApp und dann HijyenLab. Falls HijyenLab nicht in Ihren Kontakten ist, tippen Sie unten auf die WhatsApp-Schaltfläche.",
+ "WhatsApp’ta HijyenLab sohbeti açılır; mesaj ve teklif kodu hazır gelir.": "Der HijyenLab-Chat öffnet sich in WhatsApp; Nachricht und Angebotscode sind vorbereitet.",
+ "Teklif görseli cihazınıza indirildi (HijyenLab-On-Teklif-HL-….jpg). WhatsApp açılınca ataç (📎) simgesine basıp bu dosyayı ekleyin, sonra Gönder’e basın.": "Das Angebotsbild wurde auf Ihr Gerät heruntergeladen (HijyenLab-On-Teklif-HL-….jpg). Klicken Sie in WhatsApp auf die Büroklammer (📎), hängen Sie diese Datei an und tippen Sie dann auf Senden."
 }

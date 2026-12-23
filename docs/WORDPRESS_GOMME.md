@@ -45,6 +45,15 @@ Bölüm her dilde aynı yapıdadır; iframe tıklanınca yüklenir (`data-src`, 
 - Menüdeki ve sayfa içindeki "Fiyat alın" bağlantıları her dilde aynı çapaya gider: `/#hl-atolye-uygulama`
   (yabancı dilde `/<dil>/#hl-atolye-uygulama`). Bu çapa (`hl-atolye-uygulama`) değiştirilmemeli.
 
+### Telefonda tam ekran (yayından önce)
+
+- Telefonda (767 px ve altı) atölye çerçevede açılmaz. "Atölyeyi aç" düğmesi ve `#hl-atolye-uygulama` çapasına giden bağlantılar
+  atölyeyi **aynı sekmede tam ekran** açar; böylece çerez bandı ve "Sayfaya devam et" düğmesi atölyeyi örtmez.
+- Adres: `https://atolye.hijyenlab.com/?lang=tr&geri=<bulunulan sayfanın adresi>` (yabancı dilde `/yd/?lang=<dil>&geri=…`).
+  `geri` değeri `encodeURIComponent` ile yazılır. Sayfa adresinde `kaynak` varsa atölye adresine aynen eklenir.
+- Atölye üstte "← Geri dön" şeridi gösterir ve müşteriyi geldiği sayfaya götürür. Yalnız HijyenLab adresleri kabul edilir.
+- Tablet ve bilgisayarda çerçeve aynı kalır.
+
 ## 4. Yükseklik
 
 - CSS ile sabittir: `.hl-at .hl-cerceve{height:100vh;min-height:640px}`; 560 px altı ekranda `height:85vh;min-height:520px`.

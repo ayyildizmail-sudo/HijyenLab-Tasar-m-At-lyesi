@@ -1,4 +1,5 @@
-/** Read-only TCMB indicative USD ForexSelling feed. No database or paid provider. */
+/** Read-only TCMB indicative USD ForexSelling feed. No database or paid provider.
+ *  TCMB'ye ulaşılamazsa son alınan kur, kendi yayın tarihiyle (en çok 10 gün) kullanılır. */
 export const TCMB_URL = 'https://www.tcmb.gov.tr/kurlar/today.xml';
 const MAX_BYTES = 128 * 1024;
 const CACHE_MS = 5 * 60_000;
@@ -67,8 +68,21 @@ async function boundedText(response) {
     return text + decoder.decode();
   } finally { await reader.cancel().catch(() => {}); }
 }
-export function createTcmbRateService({ fetchImpl = fetch, now = () => new Date(), timeoutMs = 12_000 } = {}) {
-  let cached = null, pending = null;
+// Son kurun kalıcı kopyası: Cloudflare Cache API (ücretsiz, veritabanı gerektirmez). Yoksa yalnız bellekteki kopya kullanılır.
+const STORE_KEY = 'https://www.hijyenlab.com/__son-tcmb-kuru';
+const edgeStore = {
+  async get() { const hit = await globalThis.caches?.default?.match(STORE_KEY); return hit ? hit.json() : null; },
+  async put(rate) { await globalThis.caches?.default?.put(STORE_KEY, new Response(JSON.stringify(rate), {headers:{'Content-Type':'application/json', 'Cache-Control':`public, max-age=${MAX_PUBLICATION_AGE_DAYS * 86_400}`}})); }
+};
+// Saklanan kur bugünün tarihine göre yeniden denetlenir; yayın tarihi değiştirilmez.
+function reuse(saved, now) {
+  if (!saved || saved.source !== 'TCMB' || saved.currency !== 'USD' || saved.rateType !== 'ForexSelling' || !Number.isFinite(saved.rate) || saved.rate <= 0 || !validDate(saved.rateDate)) return null;
+  const requestedDate = turkeyDate(now), age = (Date.parse(requestedDate) - Date.parse(saved.rateDate)) / DAY_MS;
+  return age < 0 || age > MAX_PUBLICATION_AGE_DAYS ? null : Object.freeze({currency:'USD', baseCurrency:'TRY', rateType:'ForexSelling', rate:saved.rate, rateDate:saved.rateDate, requestedDate,
+    fetchedAt:now.toISOString(), source:'TCMB', sourceUrl:TCMB_URL, isPreviousPublication:saved.rateDate !== requestedDate});
+}
+export function createTcmbRateService({ fetchImpl = fetch, now = () => new Date(), timeoutMs = 12_000, store = edgeStore } = {}) {
+  let cached = null, pending = null, last = null;
   async function getRate() {
     const current = now(), slot = cacheSlot(current);
     if (cached && cached.slot === slot && current.getTime() >= cached.at && current.getTime() - cached.at < CACHE_MS) return cached.rate;
@@ -85,7 +99,13 @@ export function createTcmbRateService({ fetchImpl = fetch, now = () => new Date(
         if (cacheSlot(finished) !== slot) throw new Error('TCMB request crossed publication boundary');
         const rate = parseTcmbXml(xml, finished);
         cached = {slot, at:finished.getTime(), rate};
+        if (last?.rate !== rate.rate || last?.rateDate !== rate.rateDate) await store.put(rate).catch(() => {});
+        last = rate;
         return rate;
+      } catch (error) {
+        const saved = reuse(last || await store.get().catch(() => null), now());
+        if (saved) return saved;
+        throw error;
       } finally { clearTimeout(timer); }
     })();
     pending = {slot, promise};

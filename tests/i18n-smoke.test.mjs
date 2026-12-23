@@ -67,10 +67,10 @@ async function check(browser, lang) {
     await page.waitForTimeout(600);
     await page.selectOption('#productSelect', 'BM12').catch(() => {});
     await page.setInputFiles('#unifiedUpload', path.join(root, 'tests/fixtures/i18n-smoke-logo.png'));
-    await page.waitForFunction(() => { const n = document.getElementById('next'); return n && n.offsetParent && !n.disabled; }, null, { timeout: 45000 });
+    await page.waitForFunction(() => { const n = document.getElementById('approveInk'); return n && n.offsetParent && !n.disabled; }, null, { timeout: 45000 });
     await page.waitForTimeout(1200);
     report.steps.design = await page.evaluate(visibleProblems);
-    await page.click('#next');
+    await page.click('#approveInk');
     // Dar ekranda arka yüz adımında görünen düğme #skipEmptyRear olabilir.
     await page.waitForSelector('#rearPreview:not([hidden])', { timeout: 20000 });
     await page.waitForTimeout(800);

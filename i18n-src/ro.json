@@ -3,7 +3,6 @@
  "Bu SVG dosyası açılamadı. PNG, JPG veya PDF olarak yükleyin.": "Acest fișier SVG nu a putut fi deschis. Încărcați-l ca PNG, JPG sau PDF.",
  "Bu dosya türü açılamıyor. PNG, JPG, SVG veya PDF seçin.": "Acest tip de fișier nu poate fi deschis. Alegeți PNG, JPG, SVG sau PDF.",
  "PDF en fazla 12 sayfa olabilir. İlgili sayfayı ayrı PDF olarak yükleyin.": "Un PDF poate avea cel mult 12 pagini. Încărcați pagina respectivă ca PDF separat.",
- "WhatsApp’ta HijyenLab sohbeti açılır; mesaj ve teklif kodu hazır gelir. Görseli de göndermek için “Teklif görselini paylaş”a basın.": "Se deschide conversația HijyenLab în WhatsApp, cu mesajul și codul ofertei pregătite. Pentru a trimite și imaginea, atingeți „Distribuie imaginea ofertei”.",
  "Adımı yazıyla tasarla": "Creează cu numele meu în text",
  "Logo fikirleri göster": "Arată idei de logo",
  "%100 pamuk": "100% bumbac",
@@ -1691,7 +1690,6 @@
  "Teklif kodunuz": "Codul ofertei dvs.",
  "Teklif kodu:": "Codul ofertei:",
  "Ekibimiz teklif kodunu önceki tasarımınızla eşleştirir. Fiyat ve minimum adet güncel listeye göre teyit edilir.": "Echipa noastră asociază codul ofertei cu designul dvs. anterior. Prețul și cantitatea minimă se confirmă conform listei actuale.",
- "Teklif görseli bilgisayarınıza indirildi (HijyenLab-On-Teklif-HL-….jpg). WhatsApp açılınca ataç (📎) simgesine basıp bu dosyayı ekleyin, sonra Gönder’e basın.": "Imaginea ofertei a fost descărcată pe computer (HijyenLab-On-Teklif-HL-….jpg). Când se deschide WhatsApp, apăsați agrafa (📎), atașați acest fișier, apoi apăsați Trimite.",
  "Bilgisayarda: teklif görseli (JPG) iner ve mesaj açılır. WhatsApp’ta ataç (📎) ile indirilen JPG’yi ekleyip Gönder’e basın.": "Pe computer: imaginea ofertei (JPG) se descarcă și se deschide mesajul. În WhatsApp atașați JPG-ul cu agrafa (📎) și apăsați Trimite.",
  "{n} adet ısıtıcı talebiniz teklif isteğinize eklendi. Fiyatı teklifte bildirilir.": "Solicitarea dvs. pentru {n} încălzitor(e) de șervețele umede a fost adăugată la cererea de ofertă. Prețul va fi comunicat în ofertă.",
  "Başka görsel yükle": "Încărcați altă imagine",
@@ -1734,7 +1732,6 @@
  "Sol alt köşe": "Colțul din stânga jos",
  "Sağ alt köşe": "Colțul din dreapta jos",
  "Tasarım Atölyesi açıldı": "Atelierul de design a fost deschis",
- "Teklif görselini paylaş": "Distribuie imaginea ofertei",
  "← Geri dön": "← Înapoi",
  "Dikey hizalama": "Aliniere verticală",
  "Yukarı hizala": "Aliniază sus",
@@ -1763,5 +1760,10 @@
  "Firma adı (isteğe bağlı)": "Numele companiei (opțional)",
  "İşletme adı:": "Companie:",
  "Bilgileriniz kaydedilmez; e-posta uygulamanız açılır, siz gönderirsiniz.": "Datele dumneavoastră nu sunt salvate; se deschide aplicația de e-mail, iar dumneavoastră trimiteți mesajul.",
- "Ürünlerimizi önce elinizde görmek isterseniz bilgilerinizi bırakın.": "Dacă doriți să vedeți mai întâi produsele noastre, lăsați-ne datele dumneavoastră."
+ "Ürünlerimizi önce elinizde görmek isterseniz bilgilerinizi bırakın.": "Dacă doriți să vedeți mai întâi produsele noastre, lăsați-ne datele dumneavoastră.",
+ "Daha büyük dosya yükle": "Încărcați un fișier mai mare",
+ "Logomu gönder, ekibiniz hazırlasın": "Trimit logoul, echipa dumneavoastră îl pregătește",
+ "Teklif görseli ve mesaj birlikte gider: açılan listeden WhatsApp’ı, sonra HijyenLab’ı seçin. HijyenLab kayıtlı değilse alttaki WhatsApp düğmesine basın.": "Imaginea ofertei și mesajul se trimit împreună: alegeți WhatsApp din listă, apoi HijyenLab. Dacă HijyenLab nu este în agenda dumneavoastră, apăsați butonul WhatsApp de jos.",
+ "WhatsApp’ta HijyenLab sohbeti açılır; mesaj ve teklif kodu hazır gelir.": "Se deschide conversația HijyenLab în WhatsApp, cu mesajul și codul ofertei pregătite.",
+ "Teklif görseli cihazınıza indirildi (HijyenLab-On-Teklif-HL-….jpg). WhatsApp açılınca ataç (📎) simgesine basıp bu dosyayı ekleyin, sonra Gönder’e basın.": "Imaginea ofertei a fost descărcată pe dispozitivul dumneavoastră (HijyenLab-On-Teklif-HL-….jpg). Când se deschide WhatsApp, apăsați agrafa (📎), atașați acest fișier, apoi apăsați Trimite."
 }

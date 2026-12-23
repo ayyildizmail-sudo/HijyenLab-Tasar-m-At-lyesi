@@ -3,7 +3,6 @@
  "Bu SVG dosyası açılamadı. PNG, JPG veya PDF olarak yükleyin.": "Δεν ήταν δυνατό να ανοίξει αυτό το αρχείο SVG. Ανεβάστε το ως PNG, JPG ή PDF.",
  "Bu dosya türü açılamıyor. PNG, JPG, SVG veya PDF seçin.": "Αυτός ο τύπος αρχείου δεν μπορεί να ανοίξει. Επιλέξτε PNG, JPG, SVG ή PDF.",
  "PDF en fazla 12 sayfa olabilir. İlgili sayfayı ayrı PDF olarak yükleyin.": "Ένα PDF μπορεί να έχει έως 12 σελίδες. Ανεβάστε τη σχετική σελίδα ως ξεχωριστό PDF.",
- "WhatsApp’ta HijyenLab sohbeti açılır; mesaj ve teklif kodu hazır gelir. Görseli de göndermek için “Teklif görselini paylaş”a basın.": "Η συνομιλία HijyenLab ανοίγει στο WhatsApp με το μήνυμα και τον κωδικό προσφοράς έτοιμα. Για να στείλετε και την εικόνα, πατήστε «Κοινοποίηση εικόνας προσφοράς».",
  "Adımı yazıyla tasarla": "Σχέδιο με το όνομά μου σε κείμενο",
  "Logo fikirleri göster": "Δείτε ιδέες λογοτύπου",
  "%100 pamuk": "100% βαμβάκι",
@@ -1691,7 +1690,6 @@
  "Teklif kodunuz": "Ο κωδικός της προσφοράς σας",
  "Teklif kodu:": "Κωδικός προσφοράς:",
  "Ekibimiz teklif kodunu önceki tasarımınızla eşleştirir. Fiyat ve minimum adet güncel listeye göre teyit edilir.": "Η ομάδα μας αντιστοιχίζει τον κωδικό προσφοράς με το προηγούμενο σχέδιό σας. Η τιμή και η ελάχιστη ποσότητα επιβεβαιώνονται βάσει του τρέχοντος τιμοκαταλόγου.",
- "Teklif görseli bilgisayarınıza indirildi (HijyenLab-On-Teklif-HL-….jpg). WhatsApp açılınca ataç (📎) simgesine basıp bu dosyayı ekleyin, sonra Gönder’e basın.": "Η εικόνα της προσφοράς κατέβηκε στον υπολογιστή σας (HijyenLab-On-Teklif-HL-….jpg). Όταν ανοίξει το WhatsApp, πατήστε τον συνδετήρα (📎), επισυνάψτε αυτό το αρχείο και πατήστε Αποστολή.",
  "Bilgisayarda: teklif görseli (JPG) iner ve mesaj açılır. WhatsApp’ta ataç (📎) ile indirilen JPG’yi ekleyip Gönder’e basın.": "Σε υπολογιστή: η εικόνα της προσφοράς (JPG) κατεβαίνει και ανοίγει το μήνυμα. Στο WhatsApp επισυνάψτε το JPG με τον συνδετήρα (📎) και πατήστε Αποστολή.",
  "{n} adet ısıtıcı talebiniz teklif isteğinize eklendi. Fiyatı teklifte bildirilir.": "Το αίτημά σας για {n} θερμαντήρα(ες) υγρών πετσετών προστέθηκε στο αίτημα προσφοράς. Η τιμή θα αναφέρεται στην προσφορά.",
  "Başka görsel yükle": "Ανεβάστε άλλη εικόνα",
@@ -1734,7 +1732,6 @@
  "Sol alt köşe": "Κάτω αριστερή γωνία",
  "Sağ alt köşe": "Κάτω δεξιά γωνία",
  "Tasarım Atölyesi açıldı": "Το στούντιο σχεδιασμού άνοιξε",
- "Teklif görselini paylaş": "Κοινοποίηση εικόνας προσφοράς",
  "← Geri dön": "← Επιστροφή",
  "Dikey hizalama": "Κατακόρυφη στοίχιση",
  "Yukarı hizala": "Στοίχιση πάνω",
@@ -1763,5 +1760,10 @@
  "Firma adı (isteğe bağlı)": "Επωνυμία εταιρείας (προαιρετικό)",
  "İşletme adı:": "Επιχείρηση:",
  "Bilgileriniz kaydedilmez; e-posta uygulamanız açılır, siz gönderirsiniz.": "Τα στοιχεία σας δεν αποθηκεύονται· ανοίγει η εφαρμογή e-mail σας και στέλνετε εσείς το μήνυμα.",
- "Ürünlerimizi önce elinizde görmek isterseniz bilgilerinizi bırakın.": "Αν θέλετε να δείτε πρώτα τα προϊόντα μας από κοντά, αφήστε μας τα στοιχεία σας."
+ "Ürünlerimizi önce elinizde görmek isterseniz bilgilerinizi bırakın.": "Αν θέλετε να δείτε πρώτα τα προϊόντα μας από κοντά, αφήστε μας τα στοιχεία σας.",
+ "Daha büyük dosya yükle": "Ανεβάστε μεγαλύτερο αρχείο",
+ "Logomu gönder, ekibiniz hazırlasın": "Στέλνω το λογότυπό μου, η ομάδα σας το ετοιμάζει",
+ "Teklif görseli ve mesaj birlikte gider: açılan listeden WhatsApp’ı, sonra HijyenLab’ı seçin. HijyenLab kayıtlı değilse alttaki WhatsApp düğmesine basın.": "Η εικόνα της προσφοράς και το μήνυμα στέλνονται μαζί: επιλέξτε WhatsApp από τη λίστα και μετά HijyenLab. Αν η HijyenLab δεν είναι στις επαφές σας, πατήστε το κουμπί WhatsApp κάτω.",
+ "WhatsApp’ta HijyenLab sohbeti açılır; mesaj ve teklif kodu hazır gelir.": "Η συνομιλία HijyenLab ανοίγει στο WhatsApp με το μήνυμα και τον κωδικό προσφοράς έτοιμα.",
+ "Teklif görseli cihazınıza indirildi (HijyenLab-On-Teklif-HL-….jpg). WhatsApp açılınca ataç (📎) simgesine basıp bu dosyayı ekleyin, sonra Gönder’e basın.": "Η εικόνα της προσφοράς κατέβηκε στη συσκευή σας (HijyenLab-On-Teklif-HL-….jpg). Όταν ανοίξει το WhatsApp, πατήστε τον συνδετήρα (📎), επισυνάψτε αυτό το αρχείο και πατήστε Αποστολή."
 }

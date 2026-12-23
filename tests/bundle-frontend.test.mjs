@@ -31,9 +31,14 @@ test('gerçek atölye: 10 dosyanın altında, sıra ve kapsam aynı', async () =
     }
     const scripts = before.filter(m => !m[2]).map(src).filter(s => s !== 'i18n/i18n.js');
     const sync = before.filter(m => !m[2] && !/\bdefer\b/.test(m[1])).map(src).filter(s => s !== 'i18n/i18n.js');
-    const deferred = before.filter(m => !m[2] && /\bdefer\b/.test(m[1])).map(src);
+    const deferred = before.filter(m => !m[2] && /\bdefer\b/.test(m[1]) && !/data-later/.test(m[1])).map(src);
     assert.deepEqual(order, [...sync, ...deferred]);
-    assert.equal(new Set(order).size, scripts.length);
+    // data-later işaretli dosyalar açılışta istenmez; özgün sırayla hl-sonra.js paketindedir ve adresi sayfada yazılıdır.
+    const later = before.filter(m => !m[2] && /data-later/.test(m[1])).map(src);
+    assert.ok(later.includes('product-photo.js') && later.includes('photo-ink-separation.js'));
+    assert.match(html, /<meta name="hl-later" content="hl-sonra\.js\?v=[0-9a-f]{12}">/);
+    assert.deepEqual(/^\/\* HijyenLab atölye paketi: (.*?) \*\//.exec(await readFile(join(tmp, 'hl-sonra.js'), 'utf8'))[1].split(', '), later);
+    assert.equal(new Set([...order, ...later]).size, scripts.length);
     // CSS sırası korunur ve hepsi gömülür.
     const style = /<style>([\s\S]*?)<\/style>/.exec(html.slice(0, html.indexOf('</head>')))[1];
     const cssOrder = [...style.matchAll(/^\/\* ([\w./-]+\.css) \*\/$/gm)].map(m => m[1]);

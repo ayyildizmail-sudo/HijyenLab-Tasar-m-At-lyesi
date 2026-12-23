@@ -1,6 +1,6 @@
 'use strict';
-// Site listesi 5 (15.12.2026): telefonda "WhatsApp'tan gönder" doğrudan HijyenLab sohbetini açar (teklif kodu mesajda);
-// teklif görselini paylaşma ikincil, ince düğme; iframe adresindeki &kaynak=… kodu mesaja "(#KOD)" olarak eklenir.
+// Kurul 23 (23.12.2026): telefonda "WhatsApp'tan gönder" teklif görselini ve mesajı paylaş menüsüyle birlikte verir;
+// dosya paylaşımı yoksa ya da açılamazsa HijyenLab sohbeti mesajla açılır. Yardım çubuğu her zaman sohbeti açar; iframe adresindeki &kaynak=… kodu mesaja "(#KOD)" olarak eklenir.
 const test = require('node:test'), assert = require('node:assert/strict'), fs = require('node:fs'), vm = require('node:vm');
 const helpSrc = fs.readFileSync('frontend/contact-help.js', 'utf8'), expSrc = fs.readFileSync('frontend/experience-ui.js', 'utf8');
 function help(search, extra = {}) {
@@ -37,36 +37,50 @@ test('teklif mesajı: işletme, yetkili adı ve telefon mesajda', () => {
   assert.match(app, /contact:leadFieldValid\('contactName'/); assert.match(app, /phone:leadFieldValid\('contactPhone'/);
   assert(!/otomatik eklenmez/.test(helpSrc), 'ad/telefon eklenmez diyen eski not kalmadı');
 });
-function screen({ coarse, canShare }) {
-  const nodes = new Map(), opened = [], sent = []; let drafts = 0;
+function screen({ coarse, canShare, shareResult = () => Promise.resolve() }) {
+  const nodes = new Map(), opened = [], sent = [], shared = []; let drafts = 0, bar = null;
   const el = tag => ({ tagName: tag.toUpperCase(), children: [], attrs: {}, dataset: {}, hidden: false,
     setAttribute(k, v) { this.attrs[k] = v; }, getAttribute(k) { return this.attrs[k]; }, removeAttribute(k) { delete this.attrs[k]; },
     append(...items) { this.children.push(...items); for (const i of items) if (i.id) nodes.set(i.id, i); },
     before(i) { if (i.id) nodes.set(i.id, i); }, after(i) { if (i.id) nodes.set(i.id, i); }, prepend(i) { this.append(i); },
     click() { this.onclick?.(); }, querySelector() { return null; } });
-  for (const id of ['summary', 'finalDetails', 'status']) { const n = el('div'); n.id = id; nodes.set(id, n); }
+  for (const id of ['summary', 'finalDetails', 'status', 'quoteImage']) { const n = el('div'); n.id = id; nodes.set(id, n); }
+  nodes.get('quoteImage').src = 'data:image/jpeg;base64,' + Buffer.from('jpeg').toString('base64');
   const main = el('main');
   const doc = { readyState: 'complete', createElement: el, getElementById: id => nodes.get(id), querySelector: () => main, addEventListener() {} };
   const win = { document: doc, matchMedia: () => ({ matches: coarse }), File: class {}, open: (...a) => opened.push(a),
-    navigator: canShare ? { share: () => Promise.resolve(), canShare: () => true } : {},
+    atob: b => Buffer.from(b, 'base64').toString('binary'),
+    navigator: canShare ? { share: d => { shared.push(d); return shareResult(); }, canShare: () => true } : {},
     getHijyenLabSummaryHelpContext: () => ({ product: 'X', quantity: 1, fragrance: 'Y' }),
     HijyenLabAtolyeEvents: { send: (e, p) => sent.push([e, p]) },
-    HijyenLabContactHelp: { summaryDirectLink: () => 'https://wa.me/905425699869?text=Merhaba', openSummaryDraft() { drafts++; return true; } } };
+    HijyenLabContactHelp: { summaryDraftText: () => 'Merhaba', setSummaryHandler(fn) { bar = fn; }, summaryDirectLink: () => 'https://wa.me/905425699869?text=Merhaba', openSummaryDraft() { drafts++; return true; } } };
   vm.runInNewContext(expSrc, { window: win });
-  return { nodes, opened, sent, drafts: () => drafts };
+  return { nodes, opened, sent, shared, bar: () => bar(), drafts: () => drafts };
 }
-test('telefonda ana düğme doğrudan wa.me açar; paylaş menüsüne gitmez', () => {
+const CHAT = [['https://wa.me/905425699869?text=Merhaba', '_blank', 'noopener']];
+const tick = () => new Promise(r => setTimeout(r, 0));
+test('telefonda dosya paylaşımı varsa görsel ve mesaj birlikte paylaşılır; sohbet ayrıca açılmaz', async () => {
   const s = screen({ coarse: true, canShare: true });
-  s.nodes.get('discussDesign').click();
-  assert.deepEqual(s.opened, [['https://wa.me/905425699869?text=Merhaba', '_blank', 'noopener']]);
-  assert.equal(s.drafts(), 0);
-  assert.equal(JSON.stringify(s.sent), JSON.stringify([['hl_atolye_whatsapp', { hl_icerik: 'teklif', hl_yontem: 'mesaj' }]]));
-  const share = s.nodes.get('shareQuoteImage');
-  assert(share && share.hidden === false && /textButton/.test(share.className), 'ikincil ince paylaş düğmesi görünür');
+  s.nodes.get('discussDesign').click(); await tick();
+  assert.equal(s.shared.length, 1); assert.equal(s.shared[0].text, 'Merhaba'); assert.equal(s.shared[0].files.length, 1);
+  assert.equal(s.opened.length, 0); assert.equal(s.drafts(), 0);
+  assert.equal(JSON.stringify(s.sent), JSON.stringify([['hl_atolye_paylas', { hl_yontem: 'sistem', hl_icerik: 'teklif' }]]));
+  assert(!s.nodes.has('shareQuoteImage'), 'aynı işi yapan ikinci düğme yok');
 });
-test('bilgisayarda eski akış (önce mesaj penceresi); paylaş düğmesi gizli', () => {
+test('paylaşım yoksa ya da açılamazsa sohbet açılır; müşteri vazgeçerse açılmaz', async () => {
+  let s = screen({ coarse: true, canShare: false }); s.nodes.get('discussDesign').click();
+  assert.deepEqual(s.opened, CHAT); assert.equal(s.drafts(), 0);
+  s = screen({ coarse: true, canShare: true, shareResult: () => Promise.reject(new Error('x')) }); s.nodes.get('discussDesign').click(); await tick();
+  assert.deepEqual(s.opened, CHAT);
+  s = screen({ coarse: true, canShare: true, shareResult: () => Promise.reject(Object.assign(new Error('x'), { name: 'AbortError' })) }); s.nodes.get('discussDesign').click(); await tick();
+  assert.equal(s.opened.length, 0); assert.equal(s.sent.length, 0);
+});
+test('yardım çubuğundaki WhatsApp düğmesi telefonda her zaman HijyenLab sohbetini açar', () => {
+  const s = screen({ coarse: true, canShare: true });
+  assert.equal(s.bar(), true); assert.deepEqual(s.opened, CHAT); assert.equal(s.shared.length, 0);
+});
+test('bilgisayarda önce mesaj penceresi açılır', () => {
   const s = screen({ coarse: false, canShare: false });
   s.nodes.get('discussDesign').click();
   assert.equal(s.opened.length, 0); assert.equal(s.drafts(), 1);
-  assert.equal(s.nodes.get('shareQuoteImage').hidden, true);
 });

@@ -24,11 +24,25 @@ test('short cache and in-flight dedup use fixed HTTPS URL without sending visito
   const rates=await Promise.all(Array.from({length:12},()=>svc.getRate()));
   assert.equal(count,1);assert.ok(rates.every(r=>r===rates[0]));await svc.getRate();assert.equal(count,1);
 });
-test('expired cache never becomes offline fallback; retry can recover', async () => {
+test('TCMB kapalıyken son kur kendi yayın tarihiyle verilir (en çok 10 gün); hiç kur yoksa hata', async () => {
+  let now=sunday,count=0,offline=false,saved=null,puts=0;
+  const store={get:async()=>saved&&JSON.parse(saved),put:async r=>{puts++;saved=JSON.stringify(r);}};
+  const fetchImpl=async()=>{count++;if(offline)throw Error('offline');return new Response(xml());};
+  const svc=createTcmbRateService({now:()=>now,store,fetchImpl});
+  const first=await svc.getRate();now=new Date(sunday.getTime()+86400000);offline=true;
+  const old=await svc.getRate();
+  assert.equal(old.rate,first.rate);assert.equal(old.rateDate,'2026-10-30');assert.equal(old.requestedDate,'2026-11-02');assert.equal(old.isPreviousPublication,true);assert.equal(old.fetchedAt,now.toISOString());
+  // Sunucu yeniden başlasa da saklanan kur kullanılır; bozuk ya da 10 günden eski kur kullanılmaz.
+  assert.equal((await createTcmbRateService({now:()=>now,store,fetchImpl}).getRate()).rate,first.rate);
+  await assert.rejects(createTcmbRateService({now:()=>new Date('2026-11-10T12:00:00Z'),store,fetchImpl}).getRate());
+  for(const bad of [{...first,rate:-1},{...first,source:'x'},{...first,rateDate:'2026-13-01'},{}]) await assert.rejects(createTcmbRateService({now:()=>now,store:{get:async()=>bad,put:async()=>{}},fetchImpl}).getRate());
+  await assert.rejects(createTcmbRateService({now:()=>now,store:{get:async()=>{throw Error('x');},put:async()=>{}},fetchImpl}).getRate());
+  offline=false;count=0;await svc.getRate();assert.equal(count,1);assert.equal(puts,1,'aynı kur yeniden yazılmaz');
+});
+test('expired cache is fetched again', async () => {
   let now=sunday,count=0,offline=false;
-  const svc=createTcmbRateService({now:()=>now,fetchImpl:async()=>{count++;if(offline)throw Error('offline');return new Response(xml());}});
-  await svc.getRate();now=new Date(sunday.getTime()+300001);offline=true;await assert.rejects(svc.getRate());
-  offline=false;await svc.getRate();assert.equal(count,3);
+  const svc=createTcmbRateService({now:()=>now,store:{get:async()=>null,put:async()=>{}},fetchImpl:async()=>{count++;if(offline)throw Error('offline');return new Response(xml());}});
+  await svc.getRate();now=new Date(sunday.getTime()+300001);await svc.getRate();assert.equal(count,2);assert(!offline);
 });
 test('cache invalidates at Istanbul midnight and 15:30 publication boundary', async () => {
   for(const [before,after] of [['2026-11-01T20:59:00Z','2026-11-01T21:00:00Z'],['2026-11-02T12:29:00Z','2026-11-02T12:30:00Z']]) {

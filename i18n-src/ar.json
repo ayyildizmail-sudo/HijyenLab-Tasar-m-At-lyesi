@@ -3,7 +3,6 @@
  "Bu SVG dosyası açılamadı. PNG, JPG veya PDF olarak yükleyin.": "تعذّر فتح ملف SVG هذا. يُرجى رفعه بصيغة PNG أو JPG أو PDF.",
  "Bu dosya türü açılamıyor. PNG, JPG, SVG veya PDF seçin.": "لا يمكن فتح هذا النوع من الملفات. يُرجى اختيار PNG أو JPG أو SVG أو PDF.",
  "PDF en fazla 12 sayfa olabilir. İlgili sayfayı ayrı PDF olarak yükleyin.": "يمكن أن يحتوي ملف PDF على 12 صفحة كحد أقصى. يُرجى رفع الصفحة المطلوبة كملف PDF منفصل.",
- "WhatsApp’ta HijyenLab sohbeti açılır; mesaj ve teklif kodu hazır gelir. Görseli de göndermek için “Teklif görselini paylaş”a basın.": "تُفتح محادثة HijyenLab في واتساب والرسالة ورمز العرض جاهزان. لإرسال الصورة أيضًا، اضغط «مشاركة صورة عرض السعر».",
  "Adımı yazıyla tasarla": "صمّم باسمي كنص",
  "Logo fikirleri göster": "اعرض أفكار شعار",
  "%100 pamuk": "قطن 100%",
@@ -1691,7 +1690,6 @@
  "Teklif kodunuz": "رمز عرضكم",
  "Teklif kodu:": "رمز العرض:",
  "Ekibimiz teklif kodunu önceki tasarımınızla eşleştirir. Fiyat ve minimum adet güncel listeye göre teyit edilir.": "يطابق فريقنا رمز العرض مع تصميمكم السابق. يتم تأكيد السعر والحد الأدنى للكمية وفق القائمة الحالية.",
- "Teklif görseli bilgisayarınıza indirildi (HijyenLab-On-Teklif-HL-….jpg). WhatsApp açılınca ataç (📎) simgesine basıp bu dosyayı ekleyin, sonra Gönder’e basın.": "تم تنزيل صورة العرض على جهاز الكمبيوتر (HijyenLab-On-Teklif-HL-….jpg). عند فتح واتساب اضغطوا على رمز المشبك (📎) وأرفقوا هذا الملف ثم اضغطوا إرسال.",
  "Bilgisayarda: teklif görseli (JPG) iner ve mesaj açılır. WhatsApp’ta ataç (📎) ile indirilen JPG’yi ekleyip Gönder’e basın.": "على الكمبيوتر: يتم تنزيل صورة العرض (JPG) ويُفتح الرسالة. في واتساب أرفقوا ملف JPG بالمشبك (📎) واضغطوا إرسال.",
  "{n} adet ısıtıcı talebiniz teklif isteğinize eklendi. Fiyatı teklifte bildirilir.": "تمت إضافة طلبكم لعدد {n} من أجهزة تسخين المناشف إلى طلب العرض. سيُذكر السعر في العرض.",
  "Başka görsel yükle": "تحميل صورة أخرى",
@@ -1734,7 +1732,6 @@
  "Sol alt köşe": "الزاوية السفلية اليسرى",
  "Sağ alt köşe": "الزاوية السفلية اليمنى",
  "Tasarım Atölyesi açıldı": "تم فتح استوديو التصميم",
- "Teklif görselini paylaş": "مشاركة صورة عرض السعر",
  "← Geri dön": "→ رجوع",
  "Dikey hizalama": "المحاذاة العمودية",
  "Yukarı hizala": "محاذاة للأعلى",
@@ -1763,5 +1760,10 @@
  "Firma adı (isteğe bağlı)": "اسم الشركة (اختياري)",
  "İşletme adı:": "الشركة:",
  "Bilgileriniz kaydedilmez; e-posta uygulamanız açılır, siz gönderirsiniz.": "لا تُحفظ بياناتكم؛ يُفتح تطبيق البريد لديكم وترسلون الرسالة بأنفسكم.",
- "Ürünlerimizi önce elinizde görmek isterseniz bilgilerinizi bırakın.": "إذا أردتم رؤية منتجاتنا بين أيديكم أولًا فاتركوا بياناتكم."
+ "Ürünlerimizi önce elinizde görmek isterseniz bilgilerinizi bırakın.": "إذا أردتم رؤية منتجاتنا بين أيديكم أولًا فاتركوا بياناتكم.",
+ "Daha büyük dosya yükle": "ارفعوا ملفًا أكبر",
+ "Logomu gönder, ekibiniz hazırlasın": "إرسال شعاري ليجهّزه فريقكم",
+ "Teklif görseli ve mesaj birlikte gider: açılan listeden WhatsApp’ı, sonra HijyenLab’ı seçin. HijyenLab kayıtlı değilse alttaki WhatsApp düğmesine basın.": "تُرسل صورة العرض والرسالة معًا: اختاروا واتساب من القائمة ثم HijyenLab. إذا لم يكن HijyenLab ضمن جهات اتصالكم، فاضغطوا على زر واتساب في الأسفل.",
+ "WhatsApp’ta HijyenLab sohbeti açılır; mesaj ve teklif kodu hazır gelir.": "تُفتح محادثة HijyenLab في واتساب والرسالة ورمز العرض جاهزان.",
+ "Teklif görseli cihazınıza indirildi (HijyenLab-On-Teklif-HL-….jpg). WhatsApp açılınca ataç (📎) simgesine basıp bu dosyayı ekleyin, sonra Gönder’e basın.": "تم تنزيل صورة العرض على جهازكم (HijyenLab-On-Teklif-HL-….jpg). عند فتح واتساب اضغطوا على رمز المشبك (📎) وأرفقوا هذا الملف ثم اضغطوا إرسال."
 }

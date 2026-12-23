@@ -3,7 +3,6 @@
  "Bu SVG dosyası açılamadı. PNG, JPG veya PDF olarak yükleyin.": "Non è stato possibile aprire questo file SVG. Caricatelo come PNG, JPG o PDF.",
  "Bu dosya türü açılamıyor. PNG, JPG, SVG veya PDF seçin.": "Questo tipo di file non può essere aperto. Scegliete PNG, JPG, SVG o PDF.",
  "PDF en fazla 12 sayfa olabilir. İlgili sayfayı ayrı PDF olarak yükleyin.": "Un PDF può avere al massimo 12 pagine. Caricate la pagina interessata come PDF separato.",
- "WhatsApp’ta HijyenLab sohbeti açılır; mesaj ve teklif kodu hazır gelir. Görseli de göndermek için “Teklif görselini paylaş”a basın.": "La chat HijyenLab si apre su WhatsApp con il messaggio e il codice del preventivo già pronti. Per inviare anche l’immagine, tocca «Condividi l’immagine del preventivo».",
  "Adımı yazıyla tasarla": "Crea con il mio nome in testo",
  "Logo fikirleri göster": "Mostra idee per il logo",
  "%100 pamuk": "100% cotone",
@@ -1691,7 +1690,6 @@
  "Teklif kodunuz": "Il vostro codice preventivo",
  "Teklif kodu:": "Codice preventivo:",
  "Ekibimiz teklif kodunu önceki tasarımınızla eşleştirir. Fiyat ve minimum adet güncel listeye göre teyit edilir.": "Il nostro team abbinerà il codice preventivo al vostro design precedente. Prezzo e quantità minima vengono confermati in base al listino in vigore.",
- "Teklif görseli bilgisayarınıza indirildi (HijyenLab-On-Teklif-HL-….jpg). WhatsApp açılınca ataç (📎) simgesine basıp bu dosyayı ekleyin, sonra Gönder’e basın.": "L’immagine del preventivo è stata scaricata sul vostro computer (HijyenLab-On-Teklif-HL-….jpg). Quando si apre WhatsApp, cliccate sulla graffetta (📎), allegate questo file e poi premete Invia.",
  "Bilgisayarda: teklif görseli (JPG) iner ve mesaj açılır. WhatsApp’ta ataç (📎) ile indirilen JPG’yi ekleyip Gönder’e basın.": "Sul computer: l’immagine del preventivo (JPG) viene scaricata e si apre il messaggio. In WhatsApp allegate il JPG con la graffetta (📎) e premete Invia.",
  "{n} adet ısıtıcı talebiniz teklif isteğinize eklendi. Fiyatı teklifte bildirilir.": "La vostra richiesta di {n} riscaldatore/i per salviette è stata aggiunta alla richiesta di preventivo. Il prezzo verrà indicato nel preventivo.",
  "Başka görsel yükle": "Caricate un’altra immagine",
@@ -1734,7 +1732,6 @@
  "Sol alt köşe": "Angolo in basso a sinistra",
  "Sağ alt köşe": "Angolo in basso a destra",
  "Tasarım Atölyesi açıldı": "Design Studio aperto",
- "Teklif görselini paylaş": "Condividi l’immagine del preventivo",
  "← Geri dön": "← Indietro",
  "Dikey hizalama": "Allineamento verticale",
  "Yukarı hizala": "Allinea in alto",
@@ -1763,5 +1760,10 @@
  "Firma adı (isteğe bağlı)": "Nome dell’azienda (facoltativo)",
  "İşletme adı:": "Azienda:",
  "Bilgileriniz kaydedilmez; e-posta uygulamanız açılır, siz gönderirsiniz.": "I vostri dati non vengono salvati; si apre la vostra app di posta e siete voi a inviare il messaggio.",
- "Ürünlerimizi önce elinizde görmek isterseniz bilgilerinizi bırakın.": "Se desiderate vedere prima i nostri prodotti dal vivo, lasciateci i vostri dati."
+ "Ürünlerimizi önce elinizde görmek isterseniz bilgilerinizi bırakın.": "Se desiderate vedere prima i nostri prodotti dal vivo, lasciateci i vostri dati.",
+ "Daha büyük dosya yükle": "Caricate un file più grande",
+ "Logomu gönder, ekibiniz hazırlasın": "Invio il mio logo, lo prepara il vostro team",
+ "Teklif görseli ve mesaj birlikte gider: açılan listeden WhatsApp’ı, sonra HijyenLab’ı seçin. HijyenLab kayıtlı değilse alttaki WhatsApp düğmesine basın.": "L’immagine del preventivo e il messaggio partono insieme: scegliete WhatsApp dall’elenco, poi HijyenLab. Se HijyenLab non è tra i vostri contatti, toccate il pulsante WhatsApp in basso.",
+ "WhatsApp’ta HijyenLab sohbeti açılır; mesaj ve teklif kodu hazır gelir.": "La chat HijyenLab si apre su WhatsApp con il messaggio e il codice del preventivo già pronti.",
+ "Teklif görseli cihazınıza indirildi (HijyenLab-On-Teklif-HL-….jpg). WhatsApp açılınca ataç (📎) simgesine basıp bu dosyayı ekleyin, sonra Gönder’e basın.": "L’immagine del preventivo è stata scaricata sul vostro dispositivo (HijyenLab-On-Teklif-HL-….jpg). Quando si apre WhatsApp, cliccate sulla graffetta (📎), allegate questo file e poi premete Invia."
 }

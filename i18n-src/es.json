@@ -3,7 +3,6 @@
  "Bu SVG dosyası açılamadı. PNG, JPG veya PDF olarak yükleyin.": "No se pudo abrir este archivo SVG. Súbalo como PNG, JPG o PDF.",
  "Bu dosya türü açılamıyor. PNG, JPG, SVG veya PDF seçin.": "Este tipo de archivo no se puede abrir. Elija PNG, JPG, SVG o PDF.",
  "PDF en fazla 12 sayfa olabilir. İlgili sayfayı ayrı PDF olarak yükleyin.": "Un PDF puede tener como máximo 12 páginas. Suba la página correspondiente como un PDF aparte.",
- "WhatsApp’ta HijyenLab sohbeti açılır; mesaj ve teklif kodu hazır gelir. Görseli de göndermek için “Teklif görselini paylaş”a basın.": "Se abre el chat de HijyenLab en WhatsApp con el mensaje y el código del presupuesto listos. Para enviar también la imagen, toque «Compartir la imagen del presupuesto».",
  "Adımı yazıyla tasarla": "Diseñar con mi nombre en texto",
  "Logo fikirleri göster": "Ver ideas de logotipo",
  "%100 pamuk": "100 % algodón",
@@ -1691,7 +1690,6 @@
  "Teklif kodunuz": "Su código de presupuesto",
  "Teklif kodu:": "Código de presupuesto:",
  "Ekibimiz teklif kodunu önceki tasarımınızla eşleştirir. Fiyat ve minimum adet güncel listeye göre teyit edilir.": "Nuestro equipo asociará el código de presupuesto con su diseño anterior. El precio y la cantidad mínima se confirman según la lista vigente.",
- "Teklif görseli bilgisayarınıza indirildi (HijyenLab-On-Teklif-HL-….jpg). WhatsApp açılınca ataç (📎) simgesine basıp bu dosyayı ekleyin, sonra Gönder’e basın.": "La imagen del presupuesto se ha descargado en su ordenador (HijyenLab-On-Teklif-HL-….jpg). Cuando se abra WhatsApp, pulse el clip (📎), adjunte este archivo y después pulse Enviar.",
  "Bilgisayarda: teklif görseli (JPG) iner ve mesaj açılır. WhatsApp’ta ataç (📎) ile indirilen JPG’yi ekleyip Gönder’e basın.": "En el ordenador: se descarga la imagen del presupuesto (JPG) y se abre el mensaje. En WhatsApp, adjunte el JPG con el clip (📎) y pulse Enviar.",
  "{n} adet ısıtıcı talebiniz teklif isteğinize eklendi. Fiyatı teklifte bildirilir.": "Su solicitud de {n} calentador(es) de toallas húmedas se ha añadido a su solicitud de presupuesto. El precio se indicará en el presupuesto.",
  "Başka görsel yükle": "Subir otra imagen",
@@ -1734,7 +1732,6 @@
  "Sol alt köşe": "Esquina inferior izquierda",
  "Sağ alt köşe": "Esquina inferior derecha",
  "Tasarım Atölyesi açıldı": "Estudio de diseño abierto",
- "Teklif görselini paylaş": "Compartir la imagen del presupuesto",
  "← Geri dön": "← Volver",
  "Dikey hizalama": "Alineación vertical",
  "Yukarı hizala": "Alinear arriba",
@@ -1763,5 +1760,10 @@
  "Firma adı (isteğe bağlı)": "Nombre de la empresa (opcional)",
  "İşletme adı:": "Empresa:",
  "Bilgileriniz kaydedilmez; e-posta uygulamanız açılır, siz gönderirsiniz.": "Sus datos no se guardan; se abre su aplicación de correo y usted envía el mensaje.",
- "Ürünlerimizi önce elinizde görmek isterseniz bilgilerinizi bırakın.": "Si desea ver primero nuestros productos en persona, déjenos sus datos."
+ "Ürünlerimizi önce elinizde görmek isterseniz bilgilerinizi bırakın.": "Si desea ver primero nuestros productos en persona, déjenos sus datos.",
+ "Daha büyük dosya yükle": "Subir un archivo más grande",
+ "Logomu gönder, ekibiniz hazırlasın": "Enviar mi logotipo para que su equipo lo prepare",
+ "Teklif görseli ve mesaj birlikte gider: açılan listeden WhatsApp’ı, sonra HijyenLab’ı seçin. HijyenLab kayıtlı değilse alttaki WhatsApp düğmesine basın.": "La imagen del presupuesto y el mensaje se envían juntos: elija WhatsApp en la lista y después HijyenLab. Si no tiene HijyenLab en sus contactos, pulse el botón de WhatsApp de abajo.",
+ "WhatsApp’ta HijyenLab sohbeti açılır; mesaj ve teklif kodu hazır gelir.": "Se abre el chat de HijyenLab en WhatsApp con el mensaje y el código del presupuesto listos.",
+ "Teklif görseli cihazınıza indirildi (HijyenLab-On-Teklif-HL-….jpg). WhatsApp açılınca ataç (📎) simgesine basıp bu dosyayı ekleyin, sonra Gönder’e basın.": "La imagen del presupuesto se ha descargado en su dispositivo (HijyenLab-On-Teklif-HL-….jpg). Cuando se abra WhatsApp, pulse el clip (📎), adjunte este archivo y después pulse Enviar."
 }

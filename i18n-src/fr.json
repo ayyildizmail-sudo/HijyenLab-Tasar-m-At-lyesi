@@ -3,7 +3,6 @@
  "Bu SVG dosyası açılamadı. PNG, JPG veya PDF olarak yükleyin.": "Ce fichier SVG n’a pas pu être ouvert. Importez-le en PNG, JPG ou PDF.",
  "Bu dosya türü açılamıyor. PNG, JPG, SVG veya PDF seçin.": "Ce type de fichier ne peut pas être ouvert. Choisissez PNG, JPG, SVG ou PDF.",
  "PDF en fazla 12 sayfa olabilir. İlgili sayfayı ayrı PDF olarak yükleyin.": "Un PDF peut contenir au maximum 12 pages. Importez la page concernée dans un PDF séparé.",
- "WhatsApp’ta HijyenLab sohbeti açılır; mesaj ve teklif kodu hazır gelir. Görseli de göndermek için “Teklif görselini paylaş”a basın.": "La discussion HijyenLab s’ouvre dans WhatsApp, avec le message et le code du devis déjà prêts. Pour envoyer aussi l’image, touchez « Partager l’image du devis ».",
  "Adımı yazıyla tasarla": "Créer avec mon nom en texte",
  "Logo fikirleri göster": "Voir des idées de logo",
  "%100 pamuk": "100 % coton",
@@ -1691,7 +1690,6 @@
  "Teklif kodunuz": "Votre code de devis",
  "Teklif kodu:": "Code de devis :",
  "Ekibimiz teklif kodunu önceki tasarımınızla eşleştirir. Fiyat ve minimum adet güncel listeye göre teyit edilir.": "Notre équipe associe le code de devis à votre design précédent. Le prix et la quantité minimale sont confirmés selon la liste en vigueur.",
- "Teklif görseli bilgisayarınıza indirildi (HijyenLab-On-Teklif-HL-….jpg). WhatsApp açılınca ataç (📎) simgesine basıp bu dosyayı ekleyin, sonra Gönder’e basın.": "L’image du devis a été téléchargée sur votre ordinateur (HijyenLab-On-Teklif-HL-….jpg). Dans WhatsApp, cliquez sur le trombone (📎), joignez ce fichier, puis appuyez sur Envoyer.",
  "Bilgisayarda: teklif görseli (JPG) iner ve mesaj açılır. WhatsApp’ta ataç (📎) ile indirilen JPG’yi ekleyip Gönder’e basın.": "Sur ordinateur : l’image du devis (JPG) est téléchargée et le message s’ouvre. Dans WhatsApp, joignez le JPG avec le trombone (📎) et appuyez sur Envoyer.",
  "{n} adet ısıtıcı talebiniz teklif isteğinize eklendi. Fiyatı teklifte bildirilir.": "Votre demande de {n} réchauffeur(s) de serviettes chaudes a été ajoutée à votre demande de devis. Le prix sera indiqué dans le devis.",
  "Başka görsel yükle": "Importer une autre image",
@@ -1734,7 +1732,6 @@
  "Sol alt köşe": "Coin inférieur gauche",
  "Sağ alt köşe": "Coin inférieur droit",
  "Tasarım Atölyesi açıldı": "Studio de création ouvert",
- "Teklif görselini paylaş": "Partager l’image du devis",
  "← Geri dön": "← Retour",
  "Dikey hizalama": "Alignement vertical",
  "Yukarı hizala": "Aligner en haut",
@@ -1763,5 +1760,10 @@
  "Firma adı (isteğe bağlı)": "Nom de l’entreprise (facultatif)",
  "İşletme adı:": "Entreprise :",
  "Bilgileriniz kaydedilmez; e-posta uygulamanız açılır, siz gönderirsiniz.": "Vos informations ne sont pas enregistrées ; votre messagerie s’ouvre et vous envoyez vous-même le message.",
- "Ürünlerimizi önce elinizde görmek isterseniz bilgilerinizi bırakın.": "Si vous souhaitez d’abord avoir nos produits en main, laissez-nous vos coordonnées."
+ "Ürünlerimizi önce elinizde görmek isterseniz bilgilerinizi bırakın.": "Si vous souhaitez d’abord avoir nos produits en main, laissez-nous vos coordonnées.",
+ "Daha büyük dosya yükle": "Importer un fichier plus grand",
+ "Logomu gönder, ekibiniz hazırlasın": "Envoyer mon logo, votre équipe le prépare",
+ "Teklif görseli ve mesaj birlikte gider: açılan listeden WhatsApp’ı, sonra HijyenLab’ı seçin. HijyenLab kayıtlı değilse alttaki WhatsApp düğmesine basın.": "L’image du devis et le message partent ensemble : choisissez WhatsApp dans la liste, puis HijyenLab. Si HijyenLab n’est pas dans vos contacts, appuyez sur le bouton WhatsApp en bas.",
+ "WhatsApp’ta HijyenLab sohbeti açılır; mesaj ve teklif kodu hazır gelir.": "La discussion HijyenLab s’ouvre dans WhatsApp, avec le message et le code du devis déjà prêts.",
+ "Teklif görseli cihazınıza indirildi (HijyenLab-On-Teklif-HL-….jpg). WhatsApp açılınca ataç (📎) simgesine basıp bu dosyayı ekleyin, sonra Gönder’e basın.": "L’image du devis a été téléchargée sur votre appareil (HijyenLab-On-Teklif-HL-….jpg). Dans WhatsApp, cliquez sur le trombone (📎), joignez ce fichier, puis appuyez sur Envoyer."
 }

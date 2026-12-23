@@ -67,7 +67,17 @@
     const note = doc.createElement('p'); note.className = 'hint'; note.textContent = 'Mesajı önce görüp düzenlersiniz. Görsel otomatik gönderilmez; isterseniz JPG’yi indirip WhatsApp’ta kendiniz ekleyebilirsiniz.';
     const discussionError = doc.createElement('p'); discussionError.id = 'summaryDiscussionError'; discussionError.setAttribute('role', 'alert'); discussionError.hidden = true;
     discuss.onclick = () => {
-      // Telefonda (dokunmatik ekran) doğrudan HijyenLab WhatsApp sohbeti açılır; mesajda teklif kodu vardır.
+      // Telefonda teklif görseli ve mesaj paylaş menüsüyle birlikte gider; dosya paylaşımı yoksa ya da açılamazsa sohbet açılır.
+      const shared = shareQuote(doc);
+      if (!shared) return openChat();
+      discussionError.hidden = true;
+      shared.then(result => {
+        if (result === 'unsupported') openChat();
+        else if (result === 'shared') { try { root.HijyenLabAtolyeEvents?.send('hl_atolye_paylas', { hl_yontem: 'sistem', hl_icerik: 'teklif' }); } catch { /* ölçüm isteğe bağlı */ } }
+      });
+    };
+    // Telefonda doğrudan HijyenLab WhatsApp sohbeti (mesajda teklif kodu vardır); bilgisayarda önce mesaj penceresi.
+    const openChat = () => {
       if (isTouch()) {
         const link = root.HijyenLabContactHelp?.summaryDirectLink?.();
         if (link) {
@@ -79,13 +89,6 @@
       }
       fallback();
     };
-    // İkincil, ince düğme: teklif JPG'sini telefonun paylaş menüsüyle gönderir (yalnız dosya paylaşımı destekleniyorsa görünür).
-    const shareImage = doc.createElement('button'); shareImage.type = 'button'; shareImage.id = 'shareQuoteImage'; shareImage.className = 'textButton shareQuoteImage'; shareImage.textContent = 'Teklif görselini paylaş';
-    shareImage.hidden = !canShareFiles();
-    shareImage.onclick = () => {
-      const shared = shareQuote(doc);
-      if (shared) shared.then(result => { if (result === 'shared') { try { root.HijyenLabAtolyeEvents?.send('hl_atolye_paylas', { hl_yontem: 'sistem', hl_icerik: 'teklif' }); } catch { /* ölçüm isteğe bağlı */ } } });
-    };
     const fallback = () => {
       // Bilgisayarda (dosya paylaşımı yok) teklif JPG'si önce indirilir; pencere ataçla eklemeyi anlatır.
       const download = !canShareFiles() && doc.getElementById('downloadQuote');
@@ -95,8 +98,9 @@
       discussionError.hidden = opened;
       if (!opened) discussionError.textContent = 'Tasarım değişmiş olabilir. Teklif önizlemesini yeniden oluşturun.';
     };
-    discussion.append(discuss, shareImage, note, discussionError);
-    root.HijyenLabContactHelp?.setSummaryHandler?.(() => { if (discuss.disabled) return false; discuss.onclick(); return true; });
+    discussion.append(discuss, note, discussionError);
+    // Yardım çubuğundaki WhatsApp düğmesi her zaman HijyenLab sohbetini açar (HijyenLab rehberde kayıtlı olmasa da).
+    root.HijyenLabContactHelp?.setSummaryHandler?.(() => { if (discuss.disabled) return false; openChat(); return true; });
     // Tek ana düğme toplamın hemen altında; diğer eylemler (kod, indir, ekibe gönder, düzenle) ikincil olarak altta kalır.
     if (summaryPanel) { const total = doc.getElementById('finalDetails'), back = doc.getElementById('summaryBack'); if (total) total.after(discussion); else if (back) back.before(discussion); else summaryPanel.append(discussion); }
     const visible = id => { const el = doc.getElementById(id); return !!el && !el.hidden; };

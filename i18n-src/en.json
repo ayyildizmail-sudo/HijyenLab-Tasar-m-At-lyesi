@@ -3,7 +3,6 @@
  "Bu SVG dosyası açılamadı. PNG, JPG veya PDF olarak yükleyin.": "This SVG file could not be opened. Please upload it as PNG, JPG or PDF.",
  "Bu dosya türü açılamıyor. PNG, JPG, SVG veya PDF seçin.": "This file type cannot be opened. Please choose PNG, JPG, SVG or PDF.",
  "PDF en fazla 12 sayfa olabilir. İlgili sayfayı ayrı PDF olarak yükleyin.": "A PDF can have at most 12 pages. Please upload the relevant page as a separate PDF.",
- "WhatsApp’ta HijyenLab sohbeti açılır; mesaj ve teklif kodu hazır gelir. Görseli de göndermek için “Teklif görselini paylaş”a basın.": "The HijyenLab chat opens in WhatsApp with the message and quote code ready. To send the image too, tap “Share the quote image”.",
  "Adımı yazıyla tasarla": "Design with my name in text",
  "Logo fikirleri göster": "Show logo ideas",
  "%100 pamuk": "100% cotton",
@@ -1691,7 +1690,6 @@
  "Teklif kodunuz": "Your quote code",
  "Teklif kodu:": "Quote code:",
  "Ekibimiz teklif kodunu önceki tasarımınızla eşleştirir. Fiyat ve minimum adet güncel listeye göre teyit edilir.": "Our team will match the quote code to your previous design. The price and minimum quantity will be confirmed according to the current list.",
- "Teklif görseli bilgisayarınıza indirildi (HijyenLab-On-Teklif-HL-….jpg). WhatsApp açılınca ataç (📎) simgesine basıp bu dosyayı ekleyin, sonra Gönder’e basın.": "The quote image has been downloaded to your computer (HijyenLab-On-Teklif-HL-….jpg). When WhatsApp opens, click the paperclip (📎) icon, attach this file, then press Send.",
  "Bilgisayarda: teklif görseli (JPG) iner ve mesaj açılır. WhatsApp’ta ataç (📎) ile indirilen JPG’yi ekleyip Gönder’e basın.": "On a computer: the quote image (JPG) is downloaded and the message opens. In WhatsApp, attach the downloaded JPG with the paperclip (📎) and press Send.",
  "{n} adet ısıtıcı talebiniz teklif isteğinize eklendi. Fiyatı teklifte bildirilir.": "Your request for {n} hot towel warmer(s) has been added to your quote request. The price will be given in the quote.",
  "Başka görsel yükle": "Upload another image",
@@ -1734,7 +1732,6 @@
  "Sol alt köşe": "Bottom left corner",
  "Sağ alt köşe": "Bottom right corner",
  "Tasarım Atölyesi açıldı": "Design Studio opened",
- "Teklif görselini paylaş": "Share the quote image",
  "← Geri dön": "← Go back",
  "Dikey hizalama": "Vertical alignment",
  "Yukarı hizala": "Align top",
@@ -1763,5 +1760,10 @@
  "Firma adı (isteğe bağlı)": "Company name (optional)",
  "İşletme adı:": "Company:",
  "Bilgileriniz kaydedilmez; e-posta uygulamanız açılır, siz gönderirsiniz.": "Your details are not stored; your e-mail app opens and you send the message.",
- "Ürünlerimizi önce elinizde görmek isterseniz bilgilerinizi bırakın.": "If you would like to see our products in person first, leave your details."
+ "Ürünlerimizi önce elinizde görmek isterseniz bilgilerinizi bırakın.": "If you would like to see our products in person first, leave your details.",
+ "Daha büyük dosya yükle": "Upload a larger file",
+ "Logomu gönder, ekibiniz hazırlasın": "Send my logo, your team prepares it",
+ "Teklif görseli ve mesaj birlikte gider: açılan listeden WhatsApp’ı, sonra HijyenLab’ı seçin. HijyenLab kayıtlı değilse alttaki WhatsApp düğmesine basın.": "The quote image and message are sent together: choose WhatsApp from the list, then HijyenLab. If HijyenLab is not in your contacts, tap the WhatsApp button below.",
+ "WhatsApp’ta HijyenLab sohbeti açılır; mesaj ve teklif kodu hazır gelir.": "The HijyenLab chat opens in WhatsApp with the message and quote code ready.",
+ "Teklif görseli cihazınıza indirildi (HijyenLab-On-Teklif-HL-….jpg). WhatsApp açılınca ataç (📎) simgesine basıp bu dosyayı ekleyin, sonra Gönder’e basın.": "The quote image has been downloaded to your device (HijyenLab-On-Teklif-HL-….jpg). When WhatsApp opens, click the paperclip (📎) icon, attach this file, then press Send."
 }
