@@ -3,9 +3,9 @@
  "Bu SVG dosyası açılamadı. PNG, JPG veya PDF olarak yükleyin.": "Δεν ήταν δυνατό να ανοίξει αυτό το αρχείο SVG. Ανεβάστε το ως PNG, JPG ή PDF.",
  "Bu dosya türü açılamıyor. PNG, JPG, SVG veya PDF seçin.": "Αυτός ο τύπος αρχείου δεν μπορεί να ανοίξει. Επιλέξτε PNG, JPG, SVG ή PDF.",
  "PDF en fazla 12 sayfa olabilir. İlgili sayfayı ayrı PDF olarak yükleyin.": "Ένα PDF μπορεί να έχει έως 12 σελίδες. Ανεβάστε τη σχετική σελίδα ως ξεχωριστό PDF.",
-  "WhatsApp’ta HijyenLab sohbeti açılır; mesaj ve teklif kodu hazır gelir. Görseli de göndermek için “Teklif görselini paylaş”a basın.": "Η συνομιλία HijyenLab ανοίγει στο WhatsApp με το μήνυμα και τον κωδικό προσφοράς έτοιμα. Για να στείλετε και την εικόνα, πατήστε «Κοινοποίηση εικόνας προσφοράς».",
-  "Adımı yazıyla tasarla": "Σχέδιο με το όνομά μου σε κείμενο",
-  "Logo fikirleri göster": "Δείτε ιδέες λογοτύπου",
+ "WhatsApp’ta HijyenLab sohbeti açılır; mesaj ve teklif kodu hazır gelir. Görseli de göndermek için “Teklif görselini paylaş”a basın.": "Η συνομιλία HijyenLab ανοίγει στο WhatsApp με το μήνυμα και τον κωδικό προσφοράς έτοιμα. Για να στείλετε και την εικόνα, πατήστε «Κοινοποίηση εικόνας προσφοράς».",
+ "Adımı yazıyla tasarla": "Σχέδιο με το όνομά μου σε κείμενο",
+ "Logo fikirleri göster": "Δείτε ιδέες λογοτύπου",
  "%100 pamuk": "100% βαμβάκι",
  "%100 pamuk · Havlu başına 15 g · Denizli üretimi.": "100% βαμβάκι · 15 g ανά πετσέτα · Παραγωγή στο Ντενιζλί.",
  "&& module.exports) { module.exports = pure; return; }\n root.HijyenLabForeignMarket = pure;\n const I = root.HLI18n;\n if (!I || !I.foreign) return;\n const doc = root.document, t = (s, v) => I.t(s, v), $ = id => doc.getElementById(id);\n const fmt = n => I.number(n);\n\n // Türkiye": "&& module.exports) { module.exports = pure; return; }\n root.HijyenLabForeignMarket = pure;\n const I = root.HLI18n;\n if (!I || !I.foreign) return;\n const doc = root.document, t = (s, v) => I.t(s, v), $ = id => doc.getElementById(id);\n const fmt = n => I.number(n);\n\n // Τουρκία",
@@ -1090,7 +1090,6 @@
  "Telefonla ara": "Τηλεφωνική κλήση",
  "Telefonun ekran kontrolleri ayrıldı. Logo, çerçeve ve tüm marka yazılarının kaldığını kontrol edip onaylayın.": "Τα χειριστήρια της οθόνης του τηλεφώνου διαχωρίστηκαν. Ελέγξτε ότι παρέμειναν το λογότυπο, το πλαίσιο και όλα τα κείμενα της μάρκας και εγκρίνετε.",
  "Tercihimi onayla ve fiyatı gör": "Έγκριση και αίτημα προσφοράς",
- "Teslim süresi 25 takvim günü (başlangıç ve teslim tarihi teyit edilir); onay/faturalama sonrası %50, kalan %50 üretim bitiminde ve sevkten önce. Bu ekran sipariş veya ödeme almaz. Tüm tutarlar kesin teklif öncesi doğrulanır.": "Χρόνος παράδοσης 25 ημερολογιακές ημέρες (οι ημερομηνίες έναρξης και παράδοσης επιβεβαιώνονται)· 50% μετά την έγκριση/τιμολόγηση, το υπόλοιπο 50% με την ολοκλήρωση της παραγωγής και πριν από την αποστολή. Αυτή η οθόνη δεν δέχεται παραγγελίες ή πληρωμές. Όλα τα ποσά επαληθεύονται πριν από την οριστική προσφορά.",
  "Teslim süresi: sipariş aşamasında teyit edilir.": "Χρόνος παράδοσης: επιβεβαιώνεται στο στάδιο της παραγγελίας.",
  "Teslim süresi: sipariş onayından itibaren 25 takvim günü; teslim tarihi teyit edilir.": "Χρόνος παράδοσης: 25 ημερολογιακές ημέρες από την έγκριση της παραγγελίας· η ημερομηνία παράδοσης επιβεβαιώνεται.",
  "Teslim tarihi sipariş aşamasında teyit edilir.": "Η ημερομηνία παράδοσης επιβεβαιώνεται στο στάδιο της παραγγελίας.",
@@ -1751,5 +1750,11 @@
  "Yukarı hizala": "Στοίχιση πάνω",
  "Dikey ortala": "Κατακόρυφο κεντράρισμα",
  "Aşağı hizala": "Στοίχιση κάτω",
- "Logo eklendiğinde önizleme seçiliyken ok tuşlarıyla logoyu kaydırabilirsiniz; Shift ile daha büyük adım.": "Αφού προσθέσετε λογότυπο, επιλέξτε την προεπισκόπηση και μετακινήστε το λογότυπο με τα βέλη· με Shift για μεγαλύτερα βήματα."
+ "Logo eklendiğinde önizleme seçiliyken ok tuşlarıyla logoyu kaydırabilirsiniz; Shift ile daha büyük adım.": "Αφού προσθέσετε λογότυπο, επιλέξτε την προεπισκόπηση και μετακινήστε το λογότυπο με τα βέλη· με Shift για μεγαλύτερα βήματα.",
+ "Teslim süresi 25 takvim günü (başlangıç ve teslim tarihi teyit edilir);": "Χρόνος παράδοσης 25 ημερολογιακές ημέρες (οι ημερομηνίες έναρξης και παράδοσης επιβεβαιώνονται)·",
+ "onay/faturalama sonrası %50, kalan %50 üretim bitiminde ve sevkten önce. Bu ekran sipariş veya ödeme almaz. Tüm tutarlar kesin teklif öncesi doğrulanır.": "50% μετά την έγκριση/τιμολόγηση, το υπόλοιπο 50% με την ολοκλήρωση της παραγωγής και πριν από την αποστολή. Αυτή η οθόνη δεν δέχεται παραγγελίες ή πληρωμές. Όλα τα ποσά επαληθεύονται πριν από την οριστική προσφορά.",
+ "Klişe bedeli yok": "Χωρίς χρέωση κλισέ",
+ "en az 1 palet (36 koli)": "ελάχιστο 1 παλέτα (36 κιβώτια)",
+ "En az 1 palet (36 koli) gerekir.": "Απαιτείται τουλάχιστον 1 παλέτα (36 κιβώτια).",
+ "Tekrar sipariş: 20 gün üretim + nakliye.": "Επαναληπτική παραγγελία: 20 ημέρες παραγωγή + μεταφορά."
 }

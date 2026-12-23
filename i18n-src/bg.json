@@ -3,9 +3,9 @@
  "Bu SVG dosyası açılamadı. PNG, JPG veya PDF olarak yükleyin.": "Този SVG файл не можа да бъде отворен. Качете го като PNG, JPG или PDF.",
  "Bu dosya türü açılamıyor. PNG, JPG, SVG veya PDF seçin.": "Този тип файл не може да бъде отворен. Изберете PNG, JPG, SVG или PDF.",
  "PDF en fazla 12 sayfa olabilir. İlgili sayfayı ayrı PDF olarak yükleyin.": "PDF може да има най-много 12 страници. Качете съответната страница като отделен PDF.",
-  "WhatsApp’ta HijyenLab sohbeti açılır; mesaj ve teklif kodu hazır gelir. Görseli de göndermek için “Teklif görselini paylaş”a basın.": "Чатът с HijyenLab се отваря в WhatsApp със съобщението и кода на офертата. За да изпратите и изображението, докоснете „Сподели изображението на офертата“.",
-  "Adımı yazıyla tasarla": "Дизайн с името ми като текст",
-  "Logo fikirleri göster": "Покажи идеи за лого",
+ "WhatsApp’ta HijyenLab sohbeti açılır; mesaj ve teklif kodu hazır gelir. Görseli de göndermek için “Teklif görselini paylaş”a basın.": "Чатът с HijyenLab се отваря в WhatsApp със съобщението и кода на офертата. За да изпратите и изображението, докоснете „Сподели изображението на офертата“.",
+ "Adımı yazıyla tasarla": "Дизайн с името ми като текст",
+ "Logo fikirleri göster": "Покажи идеи за лого",
  "%100 pamuk": "100% памук",
  "%100 pamuk · Havlu başına 15 g · Denizli üretimi.": "100% памук · 15 g на кърпа · Произведено в Денизли.",
  "&& module.exports) { module.exports = pure; return; }\n root.HijyenLabForeignMarket = pure;\n const I = root.HLI18n;\n if (!I || !I.foreign) return;\n const doc = root.document, t = (s, v) => I.t(s, v), $ = id => doc.getElementById(id);\n const fmt = n => I.number(n);\n\n // Türkiye": "&& module.exports) { module.exports = pure; return; }\n root.HijyenLabForeignMarket = pure;\n const I = root.HLI18n;\n if (!I || !I.foreign) return;\n const doc = root.document, t = (s, v) => I.t(s, v), $ = id => doc.getElementById(id);\n const fmt = n => I.number(n);\n\n // Турция",
@@ -1090,7 +1090,6 @@
  "Telefonla ara": "Обадете се",
  "Telefonun ekran kontrolleri ayrıldı. Logo, çerçeve ve tüm marka yazılarının kaldığını kontrol edip onaylayın.": "Екранните елементи на телефона са отделени. Проверете дали логото, рамката и всички надписи на марката са останали, и одобрете.",
  "Tercihimi onayla ve fiyatı gör": "Потвърдете и поискайте оферта",
- "Teslim süresi 25 takvim günü (başlangıç ve teslim tarihi teyit edilir); onay/faturalama sonrası %50, kalan %50 üretim bitiminde ve sevkten önce. Bu ekran sipariş veya ödeme almaz. Tüm tutarlar kesin teklif öncesi doğrulanır.": "Срок за доставка 25 календарни дни (началната дата и датата на доставка се потвърждават); 50% след одобрение/фактуриране, останалите 50% при завършване на производството и преди експедиция. На този екран не се приемат поръчки или плащания. Всички суми се потвърждават преди окончателната оферта.",
  "Teslim süresi: sipariş aşamasında teyit edilir.": "Срок за доставка: потвърждава се при поръчката.",
  "Teslim süresi: sipariş onayından itibaren 25 takvim günü; teslim tarihi teyit edilir.": "Срок за доставка: 25 календарни дни от потвърждението на поръчката; датата на доставка се потвърждава.",
  "Teslim tarihi sipariş aşamasında teyit edilir.": "Датата на доставка се потвърждава при поръчката.",
@@ -1751,5 +1750,11 @@
  "Yukarı hizala": "Подравни горе",
  "Dikey ortala": "Центрирай вертикално",
  "Aşağı hizala": "Подравни долу",
- "Logo eklendiğinde önizleme seçiliyken ok tuşlarıyla logoyu kaydırabilirsiniz; Shift ile daha büyük adım.": "След като добавите лого, изберете прегледа и местете логото със стрелките; с Shift за по-големи стъпки."
+ "Logo eklendiğinde önizleme seçiliyken ok tuşlarıyla logoyu kaydırabilirsiniz; Shift ile daha büyük adım.": "След като добавите лого, изберете прегледа и местете логото със стрелките; с Shift за по-големи стъпки.",
+ "Teslim süresi 25 takvim günü (başlangıç ve teslim tarihi teyit edilir);": "Срок за доставка 25 календарни дни (началната дата и датата на доставка се потвърждават);",
+ "onay/faturalama sonrası %50, kalan %50 üretim bitiminde ve sevkten önce. Bu ekran sipariş veya ödeme almaz. Tüm tutarlar kesin teklif öncesi doğrulanır.": "50% след одобрение/фактуриране, останалите 50% при завършване на производството и преди експедиция. На този екран не се приемат поръчки или плащания. Всички суми се потвърждават преди окончателната оферта.",
+ "Klişe bedeli yok": "Без такса за печатна форма",
+ "en az 1 palet (36 koli)": "минимум 1 палет (36 кашона)",
+ "En az 1 palet (36 koli) gerekir.": "Необходим е поне 1 палет (36 кашона).",
+ "Tekrar sipariş: 20 gün üretim + nakliye.": "Повторна поръчка: 20 дни производство + транспорт."
 }

@@ -11,15 +11,15 @@
  "PDF en fazla 12 sayfa olabilir. İlgili sayfayı ayrı PDF olarak yükleyin.": [
   "experience-ui.js"
  ],
-  "WhatsApp’ta HijyenLab sohbeti açılır; mesaj ve teklif kodu hazır gelir. Görseli de göndermek için “Teklif görselini paylaş”a basın.": [
-    "persona-ux.js"
-  ],
-  "Adımı yazıyla tasarla": [
-    "text-design-ui.js"
-  ],
-  "Logo fikirleri göster": [
-    "logo-design-ui.js"
-  ],
+ "WhatsApp’ta HijyenLab sohbeti açılır; mesaj ve teklif kodu hazır gelir. Görseli de göndermek için “Teklif görselini paylaş”a basın.": [
+  "persona-ux.js"
+ ],
+ "Adımı yazıyla tasarla": [
+  "text-design-ui.js"
+ ],
+ "Logo fikirleri göster": [
+  "logo-design-ui.js"
+ ],
  "%100 pamuk": [
   "product-catalog.js"
  ],
@@ -3383,9 +3383,6 @@
  "Tercihimi onayla ve fiyatı gör": [
   "fragrance-ui.js"
  ],
- "Teslim süresi 25 takvim günü (başlangıç ve teslim tarihi teyit edilir); onay/faturalama sonrası %50, kalan %50 üretim bitiminde ve sevkten önce. Bu ekran sipariş veya ödeme almaz. Tüm tutarlar kesin teklif öncesi doğrulanır.": [
-  "index.html"
- ],
  "Teslim süresi: sipariş aşamasında teyit edilir.": [
   "app.js"
  ],
@@ -4630,8 +4627,8 @@
  "Taslak bu cihazda kaydediliyor…": [],
  "Talebiniz iletiliyor…": [],
  "Logom yok": [
-    "no-logo-menu.js"
-  ],
+  "no-logo-menu.js"
+ ],
  "Simgeyle birlikte": [],
  "Karamel": [],
  "Mor": [],
@@ -4886,5 +4883,24 @@
  "Yukarı hizala": [],
  "Dikey ortala": [],
  "Aşağı hizala": [],
- "Logo eklendiğinde önizleme seçiliyken ok tuşlarıyla logoyu kaydırabilirsiniz; Shift ile daha büyük adım.": []
+ "Logo eklendiğinde önizleme seçiliyken ok tuşlarıyla logoyu kaydırabilirsiniz; Shift ile daha büyük adım.": [],
+ "Teslim süresi 25 takvim günü (başlangıç ve teslim tarihi teyit edilir);": [
+  "index.html"
+ ],
+ "onay/faturalama sonrası %50, kalan %50 üretim bitiminde ve sevkten önce. Bu ekran sipariş veya ödeme almaz. Tüm tutarlar kesin teklif öncesi doğrulanır.": [
+  "index.html"
+ ],
+ "Klişe bedeli yok": [
+  "unprinted-ui.js"
+ ],
+ "en az 1 palet (36 koli)": [
+  "unprinted-ui.js"
+ ],
+ "En az 1 palet (36 koli) gerekir.": [
+  "reorder.js",
+  "foreign-market.js"
+ ],
+ "Tekrar sipariş: 20 gün üretim + nakliye.": [
+  "reorder.js"
+ ]
 }

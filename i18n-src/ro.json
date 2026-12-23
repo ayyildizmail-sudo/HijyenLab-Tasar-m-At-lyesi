@@ -3,9 +3,9 @@
  "Bu SVG dosyası açılamadı. PNG, JPG veya PDF olarak yükleyin.": "Acest fișier SVG nu a putut fi deschis. Încărcați-l ca PNG, JPG sau PDF.",
  "Bu dosya türü açılamıyor. PNG, JPG, SVG veya PDF seçin.": "Acest tip de fișier nu poate fi deschis. Alegeți PNG, JPG, SVG sau PDF.",
  "PDF en fazla 12 sayfa olabilir. İlgili sayfayı ayrı PDF olarak yükleyin.": "Un PDF poate avea cel mult 12 pagini. Încărcați pagina respectivă ca PDF separat.",
-  "WhatsApp’ta HijyenLab sohbeti açılır; mesaj ve teklif kodu hazır gelir. Görseli de göndermek için “Teklif görselini paylaş”a basın.": "Se deschide conversația HijyenLab în WhatsApp, cu mesajul și codul ofertei pregătite. Pentru a trimite și imaginea, atingeți „Distribuie imaginea ofertei”.",
-  "Adımı yazıyla tasarla": "Creează cu numele meu în text",
-  "Logo fikirleri göster": "Arată idei de logo",
+ "WhatsApp’ta HijyenLab sohbeti açılır; mesaj ve teklif kodu hazır gelir. Görseli de göndermek için “Teklif görselini paylaş”a basın.": "Se deschide conversația HijyenLab în WhatsApp, cu mesajul și codul ofertei pregătite. Pentru a trimite și imaginea, atingeți „Distribuie imaginea ofertei”.",
+ "Adımı yazıyla tasarla": "Creează cu numele meu în text",
+ "Logo fikirleri göster": "Arată idei de logo",
  "%100 pamuk": "100% bumbac",
  "%100 pamuk · Havlu başına 15 g · Denizli üretimi.": "100% bumbac · 15 g per prosop · Produs în Denizli.",
  "&& module.exports) { module.exports = pure; return; }\n root.HijyenLabForeignMarket = pure;\n const I = root.HLI18n;\n if (!I || !I.foreign) return;\n const doc = root.document, t = (s, v) => I.t(s, v), $ = id => doc.getElementById(id);\n const fmt = n => I.number(n);\n\n // Türkiye": "&& module.exports) { module.exports = pure; return; }\n root.HijyenLabForeignMarket = pure;\n const I = root.HLI18n;\n if (!I || !I.foreign) return;\n const doc = root.document, t = (s, v) => I.t(s, v), $ = id => doc.getElementById(id);\n const fmt = n => I.number(n);\n\n // Turkey",
@@ -1090,7 +1090,6 @@
  "Telefonla ara": "Sunați",
  "Telefonun ekran kontrolleri ayrıldı. Logo, çerçeve ve tüm marka yazılarının kaldığını kontrol edip onaylayın.": "Comenzile de pe ecranul telefonului au fost separate. Verificați că logo-ul, cadrul și toate textele mărcii au rămas, apoi aprobați.",
  "Tercihimi onayla ve fiyatı gör": "Confirmați și cereți o ofertă",
- "Teslim süresi 25 takvim günü (başlangıç ve teslim tarihi teyit edilir); onay/faturalama sonrası %50, kalan %50 üretim bitiminde ve sevkten önce. Bu ekran sipariş veya ödeme almaz. Tüm tutarlar kesin teklif öncesi doğrulanır.": "Termen de livrare 25 de zile calendaristice (data de început și data livrării se confirmă); 50% după aprobare/facturare, restul de 50% la finalizarea producției și înainte de expediere. Pe acest ecran nu se preiau comenzi sau plăți. Toate sumele se verifică înainte de oferta fermă.",
  "Teslim süresi: sipariş aşamasında teyit edilir.": "Termen de livrare: se confirmă la plasarea comenzii.",
  "Teslim süresi: sipariş onayından itibaren 25 takvim günü; teslim tarihi teyit edilir.": "Termen de livrare: 25 de zile calendaristice de la aprobarea comenzii; data livrării se confirmă.",
  "Teslim tarihi sipariş aşamasında teyit edilir.": "Data livrării se confirmă la plasarea comenzii.",
@@ -1751,5 +1750,11 @@
  "Yukarı hizala": "Aliniază sus",
  "Dikey ortala": "Centrează vertical",
  "Aşağı hizala": "Aliniază jos",
- "Logo eklendiğinde önizleme seçiliyken ok tuşlarıyla logoyu kaydırabilirsiniz; Shift ile daha büyük adım.": "După adăugarea logoului, selectați previzualizarea și mutați logoul cu tastele săgeți; cu Shift, pași mai mari."
+ "Logo eklendiğinde önizleme seçiliyken ok tuşlarıyla logoyu kaydırabilirsiniz; Shift ile daha büyük adım.": "După adăugarea logoului, selectați previzualizarea și mutați logoul cu tastele săgeți; cu Shift, pași mai mari.",
+ "Teslim süresi 25 takvim günü (başlangıç ve teslim tarihi teyit edilir);": "Termen de livrare 25 de zile calendaristice (data de început și data livrării se confirmă);",
+ "onay/faturalama sonrası %50, kalan %50 üretim bitiminde ve sevkten önce. Bu ekran sipariş veya ödeme almaz. Tüm tutarlar kesin teklif öncesi doğrulanır.": "50% după aprobare/facturare, restul de 50% la finalizarea producției și înainte de expediere. Pe acest ecran nu se preiau comenzi sau plăți. Toate sumele se verifică înainte de oferta fermă.",
+ "Klişe bedeli yok": "Fără cost de clișeu",
+ "en az 1 palet (36 koli)": "minimum 1 palet (36 de baxuri)",
+ "En az 1 palet (36 koli) gerekir.": "Este necesar cel puțin 1 palet (36 de baxuri).",
+ "Tekrar sipariş: 20 gün üretim + nakliye.": "Comandă repetată: 20 de zile producție + transport."
 }

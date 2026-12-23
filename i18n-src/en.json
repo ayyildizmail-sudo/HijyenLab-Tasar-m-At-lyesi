@@ -3,9 +3,9 @@
  "Bu SVG dosyası açılamadı. PNG, JPG veya PDF olarak yükleyin.": "This SVG file could not be opened. Please upload it as PNG, JPG or PDF.",
  "Bu dosya türü açılamıyor. PNG, JPG, SVG veya PDF seçin.": "This file type cannot be opened. Please choose PNG, JPG, SVG or PDF.",
  "PDF en fazla 12 sayfa olabilir. İlgili sayfayı ayrı PDF olarak yükleyin.": "A PDF can have at most 12 pages. Please upload the relevant page as a separate PDF.",
-  "WhatsApp’ta HijyenLab sohbeti açılır; mesaj ve teklif kodu hazır gelir. Görseli de göndermek için “Teklif görselini paylaş”a basın.": "The HijyenLab chat opens in WhatsApp with the message and quote code ready. To send the image too, tap “Share the quote image”.",
-  "Adımı yazıyla tasarla": "Design with my name in text",
-  "Logo fikirleri göster": "Show logo ideas",
+ "WhatsApp’ta HijyenLab sohbeti açılır; mesaj ve teklif kodu hazır gelir. Görseli de göndermek için “Teklif görselini paylaş”a basın.": "The HijyenLab chat opens in WhatsApp with the message and quote code ready. To send the image too, tap “Share the quote image”.",
+ "Adımı yazıyla tasarla": "Design with my name in text",
+ "Logo fikirleri göster": "Show logo ideas",
  "%100 pamuk": "100% cotton",
  "%100 pamuk · Havlu başına 15 g · Denizli üretimi.": "100% cotton · 15 g per towel · Made in Denizli.",
  "&& module.exports) { module.exports = pure; return; }\n root.HijyenLabForeignMarket = pure;\n const I = root.HLI18n;\n if (!I || !I.foreign) return;\n const doc = root.document, t = (s, v) => I.t(s, v), $ = id => doc.getElementById(id);\n const fmt = n => I.number(n);\n\n // Türkiye": "&& module.exports) { module.exports = pure; return; }\n root.HijyenLabForeignMarket = pure;\n const I = root.HLI18n;\n if (!I || !I.foreign) return;\n const doc = root.document, t = (s, v) => I.t(s, v), $ = id => doc.getElementById(id);\n const fmt = n => I.number(n);\n\n // Turkey",
@@ -1090,7 +1090,6 @@
  "Telefonla ara": "Call us",
  "Telefonun ekran kontrolleri ayrıldı. Logo, çerçeve ve tüm marka yazılarının kaldığını kontrol edip onaylayın.": "The phone's screen controls have been removed. Check that the logo, frame and all brand text remain, then approve.",
  "Tercihimi onayla ve fiyatı gör": "Confirm and request a quote",
- "Teslim süresi 25 takvim günü (başlangıç ve teslim tarihi teyit edilir); onay/faturalama sonrası %50, kalan %50 üretim bitiminde ve sevkten önce. Bu ekran sipariş veya ödeme almaz. Tüm tutarlar kesin teklif öncesi doğrulanır.": "Lead time 25 calendar days (start and delivery dates to be confirmed); 50% after approval/invoicing, the remaining 50% on completion of production and before dispatch. No orders or payments are taken on this screen. All amounts are verified before the final quote.",
  "Teslim süresi: sipariş aşamasında teyit edilir.": "Lead time: confirmed at the order stage.",
  "Teslim süresi: sipariş onayından itibaren 25 takvim günü; teslim tarihi teyit edilir.": "Lead time: 25 calendar days from order confirmation; the delivery date will be confirmed.",
  "Teslim tarihi sipariş aşamasında teyit edilir.": "The delivery date is confirmed at the order stage.",
@@ -1751,5 +1750,11 @@
  "Yukarı hizala": "Align top",
  "Dikey ortala": "Center vertically",
  "Aşağı hizala": "Align bottom",
- "Logo eklendiğinde önizleme seçiliyken ok tuşlarıyla logoyu kaydırabilirsiniz; Shift ile daha büyük adım.": "Once a logo is added, select the preview and move the logo with the arrow keys; hold Shift for larger steps."
+ "Logo eklendiğinde önizleme seçiliyken ok tuşlarıyla logoyu kaydırabilirsiniz; Shift ile daha büyük adım.": "Once a logo is added, select the preview and move the logo with the arrow keys; hold Shift for larger steps.",
+ "Teslim süresi 25 takvim günü (başlangıç ve teslim tarihi teyit edilir);": "Lead time 25 calendar days (start and delivery dates to be confirmed);",
+ "onay/faturalama sonrası %50, kalan %50 üretim bitiminde ve sevkten önce. Bu ekran sipariş veya ödeme almaz. Tüm tutarlar kesin teklif öncesi doğrulanır.": "50% after approval/invoicing, the remaining 50% on completion of production and before dispatch. No orders or payments are taken on this screen. All amounts are verified before the final quote.",
+ "Klişe bedeli yok": "No printing plate charge",
+ "en az 1 palet (36 koli)": "minimum 1 pallet (36 cartons)",
+ "En az 1 palet (36 koli) gerekir.": "At least 1 pallet (36 cartons) is required.",
+ "Tekrar sipariş: 20 gün üretim + nakliye.": "Repeat order: 20 days production + shipping."
 }

@@ -3,9 +3,9 @@
  "Bu SVG dosyası açılamadı. PNG, JPG veya PDF olarak yükleyin.": "تعذّر فتح ملف SVG هذا. يُرجى رفعه بصيغة PNG أو JPG أو PDF.",
  "Bu dosya türü açılamıyor. PNG, JPG, SVG veya PDF seçin.": "لا يمكن فتح هذا النوع من الملفات. يُرجى اختيار PNG أو JPG أو SVG أو PDF.",
  "PDF en fazla 12 sayfa olabilir. İlgili sayfayı ayrı PDF olarak yükleyin.": "يمكن أن يحتوي ملف PDF على 12 صفحة كحد أقصى. يُرجى رفع الصفحة المطلوبة كملف PDF منفصل.",
-  "WhatsApp’ta HijyenLab sohbeti açılır; mesaj ve teklif kodu hazır gelir. Görseli de göndermek için “Teklif görselini paylaş”a basın.": "تُفتح محادثة HijyenLab في واتساب والرسالة ورمز العرض جاهزان. لإرسال الصورة أيضًا، اضغط «مشاركة صورة عرض السعر».",
-  "Adımı yazıyla tasarla": "صمّم باسمي كنص",
-  "Logo fikirleri göster": "اعرض أفكار شعار",
+ "WhatsApp’ta HijyenLab sohbeti açılır; mesaj ve teklif kodu hazır gelir. Görseli de göndermek için “Teklif görselini paylaş”a basın.": "تُفتح محادثة HijyenLab في واتساب والرسالة ورمز العرض جاهزان. لإرسال الصورة أيضًا، اضغط «مشاركة صورة عرض السعر».",
+ "Adımı yazıyla tasarla": "صمّم باسمي كنص",
+ "Logo fikirleri göster": "اعرض أفكار شعار",
  "%100 pamuk": "قطن 100%",
  "%100 pamuk · Havlu başına 15 g · Denizli üretimi.": "قطن 100% · 15 غرامًا للمنشفة · صُنع في دنيزلي.",
  "&& module.exports) { module.exports = pure; return; }\n root.HijyenLabForeignMarket = pure;\n const I = root.HLI18n;\n if (!I || !I.foreign) return;\n const doc = root.document, t = (s, v) => I.t(s, v), $ = id => doc.getElementById(id);\n const fmt = n => I.number(n);\n\n // Türkiye": "&& module.exports) { module.exports = pure; return; }\n root.HijyenLabForeignMarket = pure;\n const I = root.HLI18n;\n if (!I || !I.foreign) return;\n const doc = root.document, t = (s, v) => I.t(s, v), $ = id => doc.getElementById(id);\n const fmt = n => I.number(n);\n\n // تركيا",
@@ -1090,7 +1090,6 @@
  "Telefonla ara": "اتصال هاتفي",
  "Telefonun ekran kontrolleri ayrıldı. Logo, çerçeve ve tüm marka yazılarının kaldığını kontrol edip onaylayın.": "فُصلت عناصر التحكم في شاشة الهاتف. تحقّقوا من بقاء الشعار والإطار وجميع نصوص العلامة التجارية ثم أكّدوا.",
  "Tercihimi onayla ve fiyatı gör": "تأكيد وطلب عرض سعر",
- "Teslim süresi 25 takvim günü (başlangıç ve teslim tarihi teyit edilir); onay/faturalama sonrası %50, kalan %50 üretim bitiminde ve sevkten önce. Bu ekran sipariş veya ödeme almaz. Tüm tutarlar kesin teklif öncesi doğrulanır.": "مدة التسليم 25 يومًا تقويميًا (يُؤكَّد تاريخا البدء والتسليم)؛ 50% بعد الموافقة/الفوترة، و50% المتبقية عند انتهاء الإنتاج وقبل الشحن. هذه الشاشة لا تستقبل طلبات ولا مدفوعات. يُتحقق من جميع المبالغ قبل عرض السعر النهائي.",
  "Teslim süresi: sipariş aşamasında teyit edilir.": "مدة التسليم: تُؤكَّد في مرحلة الطلب.",
  "Teslim süresi: sipariş onayından itibaren 25 takvim günü; teslim tarihi teyit edilir.": "مدة التسليم: 25 يومًا تقويميًا من تأكيد الطلب؛ ويُؤكَّد تاريخ التسليم.",
  "Teslim tarihi sipariş aşamasında teyit edilir.": "يُؤكَّد تاريخ التسليم في مرحلة الطلب.",
@@ -1751,5 +1750,11 @@
  "Yukarı hizala": "محاذاة للأعلى",
  "Dikey ortala": "توسيط عمودي",
  "Aşağı hizala": "محاذاة للأسفل",
- "Logo eklendiğinde önizleme seçiliyken ok tuşlarıyla logoyu kaydırabilirsiniz; Shift ile daha büyük adım.": "بعد إضافة الشعار، حدّد المعاينة وحرّك الشعار بمفاتيح الأسهم؛ مع Shift لخطوات أكبر."
+ "Logo eklendiğinde önizleme seçiliyken ok tuşlarıyla logoyu kaydırabilirsiniz; Shift ile daha büyük adım.": "بعد إضافة الشعار، حدّد المعاينة وحرّك الشعار بمفاتيح الأسهم؛ مع Shift لخطوات أكبر.",
+ "Teslim süresi 25 takvim günü (başlangıç ve teslim tarihi teyit edilir);": "مدة التسليم 25 يومًا تقويميًا (يُؤكَّد تاريخا البدء والتسليم)؛",
+ "onay/faturalama sonrası %50, kalan %50 üretim bitiminde ve sevkten önce. Bu ekran sipariş veya ödeme almaz. Tüm tutarlar kesin teklif öncesi doğrulanır.": "50% بعد الموافقة/الفوترة، و50% المتبقية عند انتهاء الإنتاج وقبل الشحن. هذه الشاشة لا تستقبل طلبات ولا مدفوعات. يُتحقق من جميع المبالغ قبل عرض السعر النهائي.",
+ "Klişe bedeli yok": "لا رسوم على لوح الطباعة",
+ "en az 1 palet (36 koli)": "الحد الأدنى باليت واحد (36 كرتونة)",
+ "En az 1 palet (36 koli) gerekir.": "يلزم باليت واحد على الأقل (36 كرتونة).",
+ "Tekrar sipariş: 20 gün üretim + nakliye.": "طلب متكرر: 20 يومًا للإنتاج + الشحن."
 }

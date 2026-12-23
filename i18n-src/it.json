@@ -3,9 +3,9 @@
  "Bu SVG dosyası açılamadı. PNG, JPG veya PDF olarak yükleyin.": "Non è stato possibile aprire questo file SVG. Caricatelo come PNG, JPG o PDF.",
  "Bu dosya türü açılamıyor. PNG, JPG, SVG veya PDF seçin.": "Questo tipo di file non può essere aperto. Scegliete PNG, JPG, SVG o PDF.",
  "PDF en fazla 12 sayfa olabilir. İlgili sayfayı ayrı PDF olarak yükleyin.": "Un PDF può avere al massimo 12 pagine. Caricate la pagina interessata come PDF separato.",
-  "WhatsApp’ta HijyenLab sohbeti açılır; mesaj ve teklif kodu hazır gelir. Görseli de göndermek için “Teklif görselini paylaş”a basın.": "La chat HijyenLab si apre su WhatsApp con il messaggio e il codice del preventivo già pronti. Per inviare anche l’immagine, tocca «Condividi l’immagine del preventivo».",
-  "Adımı yazıyla tasarla": "Crea con il mio nome in testo",
-  "Logo fikirleri göster": "Mostra idee per il logo",
+ "WhatsApp’ta HijyenLab sohbeti açılır; mesaj ve teklif kodu hazır gelir. Görseli de göndermek için “Teklif görselini paylaş”a basın.": "La chat HijyenLab si apre su WhatsApp con il messaggio e il codice del preventivo già pronti. Per inviare anche l’immagine, tocca «Condividi l’immagine del preventivo».",
+ "Adımı yazıyla tasarla": "Crea con il mio nome in testo",
+ "Logo fikirleri göster": "Mostra idee per il logo",
  "%100 pamuk": "100% cotone",
  "%100 pamuk · Havlu başına 15 g · Denizli üretimi.": "100% cotone · 15 g per salvietta · Prodotto a Denizli.",
  "&& module.exports) { module.exports = pure; return; }\n root.HijyenLabForeignMarket = pure;\n const I = root.HLI18n;\n if (!I || !I.foreign) return;\n const doc = root.document, t = (s, v) => I.t(s, v), $ = id => doc.getElementById(id);\n const fmt = n => I.number(n);\n\n // Türkiye": "&& module.exports) { module.exports = pure; return; }\n root.HijyenLabForeignMarket = pure;\n const I = root.HLI18n;\n if (!I || !I.foreign) return;\n const doc = root.document, t = (s, v) => I.t(s, v), $ = id => doc.getElementById(id);\n const fmt = n => I.number(n);\n\n // Turchia",
@@ -1090,7 +1090,6 @@
  "Telefonla ara": "Chiama",
  "Telefonun ekran kontrolleri ayrıldı. Logo, çerçeve ve tüm marka yazılarının kaldığını kontrol edip onaylayın.": "I comandi dello schermo del telefono sono stati separati. Verificate che logo, cornice e tutte le scritte del marchio siano presenti e confermate.",
  "Tercihimi onayla ve fiyatı gör": "Conferma e richiedi un preventivo",
- "Teslim süresi 25 takvim günü (başlangıç ve teslim tarihi teyit edilir); onay/faturalama sonrası %50, kalan %50 üretim bitiminde ve sevkten önce. Bu ekran sipariş veya ödeme almaz. Tüm tutarlar kesin teklif öncesi doğrulanır.": "Tempi di consegna 25 giorni di calendario (data di inizio e di consegna da confermare); 50% dopo l’approvazione/fatturazione, il restante 50% a fine produzione e prima della spedizione. Questa schermata non accetta ordini né pagamenti. Tutti gli importi vengono verificati prima del preventivo definitivo.",
  "Teslim süresi: sipariş aşamasında teyit edilir.": "Tempi di consegna: confermati in fase d’ordine.",
  "Teslim süresi: sipariş onayından itibaren 25 takvim günü; teslim tarihi teyit edilir.": "Tempi di consegna: 25 giorni di calendario dalla conferma dell’ordine; la data di consegna viene confermata.",
  "Teslim tarihi sipariş aşamasında teyit edilir.": "La data di consegna viene confermata in fase d’ordine.",
@@ -1751,5 +1750,11 @@
  "Yukarı hizala": "Allinea in alto",
  "Dikey ortala": "Centra verticalmente",
  "Aşağı hizala": "Allinea in basso",
- "Logo eklendiğinde önizleme seçiliyken ok tuşlarıyla logoyu kaydırabilirsiniz; Shift ile daha büyük adım.": "Dopo aver aggiunto il logo, seleziona l’anteprima e sposta il logo con i tasti freccia; con Maiusc per passi più ampi."
+ "Logo eklendiğinde önizleme seçiliyken ok tuşlarıyla logoyu kaydırabilirsiniz; Shift ile daha büyük adım.": "Dopo aver aggiunto il logo, seleziona l’anteprima e sposta il logo con i tasti freccia; con Maiusc per passi più ampi.",
+ "Teslim süresi 25 takvim günü (başlangıç ve teslim tarihi teyit edilir);": "Tempi di consegna 25 giorni di calendario (data di inizio e di consegna da confermare);",
+ "onay/faturalama sonrası %50, kalan %50 üretim bitiminde ve sevkten önce. Bu ekran sipariş veya ödeme almaz. Tüm tutarlar kesin teklif öncesi doğrulanır.": "50% dopo l’approvazione/fatturazione, il restante 50% a fine produzione e prima della spedizione. Questa schermata non accetta ordini né pagamenti. Tutti gli importi vengono verificati prima del preventivo definitivo.",
+ "Klişe bedeli yok": "Nessun costo di cliché",
+ "en az 1 palet (36 koli)": "minimo 1 pallet (36 cartoni)",
+ "En az 1 palet (36 koli) gerekir.": "È necessario almeno 1 pallet (36 cartoni).",
+ "Tekrar sipariş: 20 gün üretim + nakliye.": "Riordino: 20 giorni di produzione + trasporto."
 }
