@@ -1,5 +1,5 @@
 s=open('../k20/levha20.py').read().split("P=[(")[0].replace("W,H=2400,2500","W,H=2400,1950"); exec(s)
-koy('paket7_sariyer_borekcisi.png',80,130,1080,'Sarıyer Börekçisi'); koy('paket7_muyessera.png',1240,130,1080,'Müyessera')
+koy('paket7_sariyer_borekcisi_hijyenlab.png',80,130,1080,'Sarıyer Börekçisi'); koy('paket7_muyessera.png',1240,130,1080,'Müyessera')
 koy('mendil7_katli_kapali.png',150,900,330,'Katlı, paketten çıktığı hâl'); koy('mendil7_katli_uzun.png',800,900,175,'Bir kat açık'); koy('mendil7_acik.png',1330,900,840,'Tam açık, 18×16')
 im=Image.fromarray(z.clip(0,255).astype('u1')[...,::-1]); d=ImageDraw.Draw(im); F=lambda n:ImageFont.truetype(f,n)
 d.text((70,40),'7×12 ıslak mendil: paketler ve mendil hâlleri',font=F(46),fill=(35,35,40))
