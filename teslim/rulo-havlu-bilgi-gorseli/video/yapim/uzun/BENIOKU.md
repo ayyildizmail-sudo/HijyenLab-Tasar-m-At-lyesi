@@ -3,3 +3,18 @@
 - `imza.py` Her Markanın İmzası (17 sn), `bin.py` Bir Misafir Bin Misafir (18 sn), `gun.py` Sabahtan Geceye (20 sn).
 - `bos20.png`: "LOGONUZ" yazılı boş 20×25 paketi.
 - Üretim: önce `node yz.js` (yazılar), sonra `python3 imza.py 0 1` (tüm kareler), ardından ffmpeg ile 30 fps birleştirme.
+
+## İnsanlı filmler (`insan.py`: yol, sicak, un; 24 fps)
+İnsan çekimleri Coverr ücretsiz arşivinden (coverr.co/license: ticari kullanım ve kurgu serbest, atıf gerekmez; ham dosyalar dağıtılamaz, bu yüzden depoya konmadı). Paket ve havlular kullanıcının fotoğraflarından. Kullanılan çekimler:
+- yolcu23: coverr-traveler-unloading-luggage-from-car
+- yolcu13: coverr-ready-for-takeoff-traveler-with-suitcase
+- yolcu1: coverr-waiting-for-check-in-hotel-lobby-scene
+- yolcu0: coverr-travelers-pause-texting-while-waiting
+- yolcu2: coverr-traveler-texting-in-hotel-hallway
+- sahil45: coverr-woman-wearing-a-hat-on-the-beach-9589
+- sahil42: coverr-woman-wearing-straw-hat-on-the-beach-9623
+- sahil46: coverr-woman-walking-near-the-sea-6094
+- sahil43: coverr-woman-wearing-a-hat-on-a-beach-1275
+- sofra43: coverr-rubbing-hands-with-flour-661
+- sofra42: coverr-picking-up-flour-3571
+- sofra44: coverr-clapping-hands-covered-in-flour-460
