@@ -1,14 +1,11 @@
-# Rulo ıslak havlu bilgi görseli (3 tema)
+# Rulo ıslak havlu bilgi görselleri (3 tema)
 
-Instagram 4:5, 1080×1350. Havlu, paket ve rulo Blender ile 3B oluşturuldu (kumaş simülasyonu). Doku, kullanıcının yakın çekim fotoğrafındaki delik deseninden yeniden yapıldı.
+Durum: kullanıcı onayı bekliyor. Onaysız paylaşmayın.
 
-- `HijyenLab_Rulo_Havlu_kum.jpg`: sıcak bej, gün ışığı, perde gölgesi.
-- `HijyenLab_Rulo_Havlu_kobalt.jpg`: kobalt zemin, beyaz yazı ve logo, kobalt paket.
-- `HijyenLab_Rulo_Havlu_buz.jpg`: soğuk açık mavi, buz küpleri.
+Instagram 4:5, 1080×1350: `kum` (taş kaide), `kobalt` (havada paketler, açılan havlu), `buz` (buz küpleri).
+Paket, depodaki orijinal 25×30 rulo havlu mockup'ıdır; logo ve yazı net olarak yeniden basıldı. Havlular 3B çizimdir.
 
-Şablon olarak yeniden kullanım (`kaynak/`):
-1. `THEME=kum SMP=80 python3 towel.py`: 3B sahne (tema: kum, kobalt, buz). `MACRO=1` ile doku yakın çekimi, `BBOX=1` ile havlunun kadrajdaki konumu.
-2. `python3 tasarim.py kum`: yazı düzeni (HTML).
-3. `node shot.js <html> <png>`: PNG çıktısı.
-
-Metinleri değiştirmek için `tasarim.py` içindeki başlık ve özellik satırlarını düzenleyin.
+## Yeniden kullanım (`kaynak/`)
+- Yazı değiştirmek: `tasarim.py` içindeki `T` ve `OZ`, sonra `python3 tasarim.py` ve `node shot.js <tam yol>/kum.html cikti.png 1080 1350`. Hazır arka planlar: `*_g.png`.
+- Sahneyi yeniden çizmek: `THEME=kum SMP=56 RES=1 python3 sahne.py` (bpy gerekir), sonra `bash bitir.sh`.
+- `mk_beyaz.png`, `mk_kobalt.png`: şeffaf zeminli paketler. `mockup.py` bunları üretir; girdileri `claude/charming-hawking-mvbhkl` dalındaki `beyaz_25x30.png` (`../ref/a2.png`) ve `gurkan_beyaz_25x30.png` (`../ref2/`) dosyalarıdır.

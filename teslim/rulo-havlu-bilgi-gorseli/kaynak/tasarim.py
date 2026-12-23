@@ -1,59 +1,35 @@
-"""HijyenLab rulo islak havlu bilgi gorseli: 3 tema, 1080x1350. Kullanim: python3 tasarim.py <tema> -> r/<tema>.html"""
-import sys, json, base64
-D = '/tmp/claude-0/s/063606834060/scratchpad/bilgi/'
-F = '/home/user/HijyenLab-Tasar-m-At-lyesi/teslim/3d-paket-denemesi/site/fonts/'
-t = sys.argv[1]
-TH = {
-    'kum':    dict(ink='#2a2119', sub='#6b5a48', line='rgba(42,33,25,.55)', ring='#ffffff', logo='logo-kobalt.png', pill_bg='#0b2286', pill_fg='#fff', tag='#0b2286', foot='#2a2119'),
-    'kobalt': dict(ink='#ffffff', sub='#c9d6ff', line='rgba(255,255,255,.6)', ring='#ffffff', logo='logo-beyaz.png', pill_bg='#ffffff', pill_fg='#0b2286', tag='#9fb6ff', foot='#e6ecff'),
-    'buz':    dict(ink='#0b2286', sub='#3f5880', line='rgba(11,34,134,.5)', ring='#ffffff', logo='logo-kobalt.png', pill_bg='#0b2286', pill_fg='#fff', tag='#2f6fd6', foot='#0b2286'),
-}[t]
-bb = json.load(open(D + 'r/bbox.json'))
-def b64(p): return 'data:image/png;base64,' + base64.b64encode(open(p, 'rb').read()).decode()
-x0, x1, y0, y1 = bb['x0'], bb['x1'], bb['y0'], bb['y1']; mx, my = bb['macro']
-C = TH
-html = f'''<!doctype html><html><head><meta charset="utf-8"><style>
-@font-face{{font-family:B;src:url(file://{F}Blinker-Regular.ttf);font-weight:400}}
-@font-face{{font-family:B;src:url(file://{F}Blinker-SemiBold.ttf);font-weight:600}}
-@font-face{{font-family:B;src:url(file://{F}Blinker-Bold.ttf);font-weight:700}}
-*{{margin:0;padding:0;box-sizing:border-box}}
-#g{{width:1080px;height:1350px;position:relative;overflow:hidden;font-family:B,sans-serif;color:{C['ink']}}}
-#g>img.bg{{position:absolute;inset:0;width:1080px;height:1350px}}
-.logo{{position:absolute;left:60px;top:54px;width:150px}}
-.web{{position:absolute;right:60px;top:66px;font-size:22px;font-weight:600;letter-spacing:.06em;color:{C['sub']}}}
-h1{{position:absolute;left:0;right:0;top:118px;text-align:center;font-size:88px;font-weight:700;letter-spacing:-.01em;line-height:1}}
-.lead{{position:absolute;left:0;right:0;top:206px;text-align:center;font-size:29px;font-weight:400;color:{C['sub']}}}
-svg{{position:absolute;inset:0}}
-.dim{{position:absolute;font-size:22px;font-weight:700;letter-spacing:.08em;color:{C['ink']}}}
-.f{{position:absolute;width:250px}}
-.f .k{{font-size:15px;font-weight:700;letter-spacing:.22em;color:{C['tag']};margin-bottom:8px}}
-.f .h{{font-size:31px;font-weight:700;line-height:1.05;margin-bottom:8px}}
-.f .s{{font-size:21px;line-height:1.3;color:{C['sub']}}}
-.mac{{position:absolute;left:{x1+70:.0f}px;top:{my-190:.0f}px;width:236px;height:236px;border-radius:50%;overflow:hidden;border:5px solid {C['ring']};box-shadow:0 18px 40px rgba(0,0,0,.18)}}
-.mac img{{width:100%;height:100%;object-fit:cover}}
-.foot{{position:absolute;left:60px;right:60px;bottom:52px;display:flex;align-items:center;justify-content:space-between}}
-.foot .t{{font-size:22px;font-weight:600;letter-spacing:.04em;color:{C['foot']}}}
-.pill{{background:{C['pill_bg']};color:{C['pill_fg']};font-size:24px;font-weight:700;padding:16px 28px;border-radius:999px;white-space:nowrap}}
-</style></head><body><div id="g">
-<img class="bg" src="{b64(D + 'r/' + t + '_g.png')}">
-<img class="logo" src="{b64(D + C['logo'])}"><div class="web">hijyenlab.com</div>
-<h1>Rulo Islak Havlu</h1><div class="lead">Açınca geniş, dokununca yumuşak.</div>
-<svg width="1080" height="1350">
- <g stroke="{C['line']}" stroke-width="2" fill="none">
-  <path d="M{x0:.0f} {y1+26:.0f} H{x1:.0f} M{x0:.0f} {y1+16:.0f} v20 M{x1:.0f} {y1+16:.0f} v20"/>
-  <path d="M{x0-26:.0f} {y0:.0f} V{y1:.0f} M{x0-36:.0f} {y0:.0f} h20 M{x0-36:.0f} {y1:.0f} h20"/>
-  <path d="M{x1+70:.0f} {my-72:.0f} L{mx+60:.0f} {my-20:.0f}"/>
-  <path d="M{x0-60:.0f} {y0+170:.0f} H{x0+40:.0f}"/><path d="M{x0-60:.0f} {y0+390:.0f} H{x0+40:.0f}"/>
- </g>
- <g fill="{C['ring']}" stroke="{C['line']}" stroke-width="2"><circle cx="{mx+60:.0f}" cy="{my-20:.0f}" r="7"/><circle cx="{x0+40:.0f}" cy="{y0+170:.0f}" r="7"/><circle cx="{x0+40:.0f}" cy="{y0+390:.0f}" r="7"/></g>
-</svg>
-<div class="dim" style="left:{(x0+x1)/2-40:.0f}px;top:{y1+40:.0f}px">25 cm</div>
-<div class="dim" style="left:{x0-112:.0f}px;top:{(y0+y1)/2-14:.0f}px;transform:rotate(-90deg)">30 cm</div>
-<div class="mac"><img src="{b64(D + f'r/macro_{t}.png')}"></div>
-<div class="f" style="left:{x1+64:.0f}px;top:{my+66:.0f}px"><div class="k">KUMAŞ</div><div class="h">Çapraz doku</div><div class="s">Nonwoven, yumuşak ve hafif.</div></div>
-<div class="f" style="left:60px;top:{y0+120:.0f}px;width:{x0-130:.0f}px"><div class="k">SERVİS</div><div class="h">Sıcak ya da soğuk</div><div class="s">Isıtıcıda ısıtılır, dolapta soğutulur.</div></div>
-<div class="f" style="left:60px;top:{y0+340:.0f}px;width:{x0-130:.0f}px"><div class="k">KOKU</div><div class="h">Flambau çiçeği</div><div class="s">En çok tercih edilen kokumuz.</div></div>
-<div class="foot"><div class="t">Tek tek paketli · 50 mikron OPP · Ambalajında sizin logonuz</div><div class="pill">WhatsApp 0542 569 98 69</div></div>
-</div></body></html>'''
-open(D + f'r/{t}.html', 'w').write(html)
-print('ok', t)
+"""Bilgi gorseli yazi duzeni. python3 tasarim.py -> <tema>.html (1080x1350)"""
+import os
+P=os.path.dirname(os.path.abspath(__file__)); F=os.environ.get('FONT','/home/user/HijyenLab-Tasar-m-At-lyesi/teslim/3d-paket-denemesi/site/fonts')
+TEL='0542 569 98 69'
+IK={ # ince cizgi ikonlar
+ 'doku':'<path d="M6 18 30 42M6 30l12 12M18 6l24 24M30 6l12 12M6 6l36 36M42 18 18 42M42 6 6 42M42 30 30 42M30 6 6 30M18 6 6 18"/>',
+ 'olcu':'<rect x="9" y="6" width="30" height="36" rx="2"/><path d="M16 13v-0M15 20v-6h6M33 28v6h-6M15 14l7 7M33 34l-7-7"/>',
+ 'isi':'<path d="M14 40V12a5 5 0 0 1 10 0v28M14 40a5 5 0 1 0 10 0M19 18v20M34 8v16M27.500 12l13 8M40.500 12l-13 8"/>',
+ 'koku':'<circle cx="24" cy="24" r="4.500"/><path d="M24 19.500c-6-5-5-13 0-14 5 1 6 9 0 14ZM28.300 22.600c3-7.200 11-8.700 13.500-4.300 1 5-6 8.700-13.500 4.300ZM26.700 27.600c7.700-1.100 12 5.600 9.200 9.800-4.400 2.600-10-2.700-9.200-9.800ZM21.300 27.600c.8 7.100-4.800 12.400-9.200 9.800-2.800-4.200 1.500-10.900 9.200-9.800ZM19.700 22.600c-7.500 4.400-14.500.7-13.500-4.300 2.500-4.400 10.500-2.900 13.500 4.300Z"/>'}
+T={
+ 'kum':dict(baslik='Rulo Islak Havlu',alt='Misafirinize sıcak bir karşılama.',ink='#33261a',sub='#5f4c3a',ac='#0b2286',logo='logo-kobalt.png',pbg='#0b2286',pfg='#fff',cz='rgba(51,38,26,.28)',al='center'),
+ 'kobalt':dict(baslik='Açın,<br>ferahlayın.',alt='Rulo ıslak havlu, 25×30 cm',ink='#fff',sub='#d5deff',ac='#fff',logo='logo-beyaz.png',pbg='#fff',pfg='#0b2286',cz='rgba(255,255,255,.35)',al='left'),
+ 'buz':dict(baslik='Buz gibi ferahlık.',alt='Rulo ıslak havlu, dolaptan servise.',ink='#0b2286',sub='#28446f',ac='#0b2286',logo='logo-kobalt.png',pbg='#0b2286',pfg='#fff',cz='rgba(11,34,134,.28)',al='center')}
+OZ=[('doku','Çapraz doku','nonwoven kumaş'),('olcu','25×30 cm','açık ölçü'),('isi','Sıcak ya da soğuk','ısıtıcıda, dolapta'),('koku','Flambau çiçeği','en çok tercih edilen')]
+for t,c in T.items():
+    L=c['al']=='left'
+    oz=''.join(f'<li><svg viewBox="0 0 48 48">{IK[i]}</svg><b>{h}</b><span>{s}</span></li>' for i,h,s in OZ)
+    mk=f'<div class="mk"><img src="makro.png"></div>' if 0 else ''
+    open(f'{P}/{t}.html','w').write(f'''<!doctype html><meta charset="utf-8"><style>
+@font-face{{font-family:B;src:url({F}/Blinker-Regular.ttf);font-weight:400}}@font-face{{font-family:B;src:url({F}/Blinker-SemiBold.ttf);font-weight:600}}@font-face{{font-family:B;src:url({F}/Blinker-Bold.ttf);font-weight:700}}
+*{{margin:0;padding:0;box-sizing:border-box}}body{{width:1080px;height:1350px;position:relative;overflow:hidden;font-family:B;color:{c['ink']}}}
+.bg{{position:absolute;inset:0;width:1080px;height:1350px}}
+.logo{{position:absolute;width:158px;top:60px;{'right:64px' if L else 'left:461px'}}}
+.t{{position:absolute;left:64px;right:64px;top:{'56px' if L else '148px'};text-align:{c['al']}}}
+h1{{font-weight:700;font-size:{'108px' if L else '98px'};line-height:.95;letter-spacing:-.022em}}
+.t p{{font-size:34px;color:{c['sub']};margin-top:{'18px' if L else '14px'}}}
+ul{{position:absolute;left:56px;right:56px;top:1082px;display:grid;grid-template-columns:repeat(4,1fr);list-style:none}}
+li{{text-align:center;padding:0 6px;border-left:1.500px solid {c['cz']}}}li:first-child{{border:0}}
+li svg{{width:44px;height:44px;fill:none;stroke:{c['ac']};stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:block;margin:0 auto 10px}}
+li b{{display:block;font-size:27px;font-weight:700;line-height:1.1;white-space:nowrap}}li span{{display:block;font-size:22px;color:{c['sub']};margin-top:4px}}
+.a{{position:absolute;left:64px;right:64px;bottom:50px;display:flex;justify-content:space-between;align-items:center}}
+.a p{{font-size:26px;font-weight:600}}.a em{{font-style:normal;background:{c['pbg']};color:{c['pfg']};font-weight:700;font-size:27px;padding:13px 28px 14px;border-radius:99px;white-space:nowrap}}
+.mk{{position:absolute;left:64px;top:690px;width:212px;height:212px;border-radius:50%;overflow:hidden;border:4px solid #fff}}.mk img{{width:100%;height:100%;object-fit:cover}}
+</style><img class="bg" src="{t}_g.png"><img class="logo" src="../{c['logo']}"><div class="t"><h1>{c['baslik']}</h1><p>{c['alt']}</p></div>{mk}<ul>{oz}</ul>
+<div class="a"><p>Tek tek paketli, ambalajında sizin logonuz.</p><em>WhatsApp {TEL}</em></div>''')
