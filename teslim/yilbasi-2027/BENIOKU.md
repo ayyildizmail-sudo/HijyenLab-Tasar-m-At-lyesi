@@ -15,3 +15,4 @@
 ## Yılbaşı Ağacı, uluslararası markalar (son sürüm)
 - `HijyenLab_Yilbasi_Agaci_Uluslararasi.mp4`: Four Seasons, Sheraton, Marriott, Hilton, Hyatt, Mövenpick, DoubleTree, TUI Magic Life, Total. Baskılar yılbaşı tasarım örneğidir.
 - Ek kaynak: Mixkit 44568 (süs asan eller).
+- `HijyenLab_Yilbasi_Agaci_Uluslararasi_2.mp4`: Reels sürümü. Bütün yazılar 1600 pikselin üstünde, açılış yazısı ilk karede hazır, karanlık açılış yok.
