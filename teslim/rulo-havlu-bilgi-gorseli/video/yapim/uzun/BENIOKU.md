@@ -22,3 +22,7 @@
 `el.py` + `elfilm.py`: arşivdeki kart tutan elde (Coverr: coverr-online-shopping-with-credit-card) kart yerine gerçek 7×12 paket oturtulur.
 
 Elde paket: `gpaket.py` dokunulmamış gerçek fotoğrafı (onceki_paket_muyessera.jpg) kendi kenarıyla keser, `el.py` büküp ele oturtur. Düzleştirilmiş kesimle yapılan ilk deneme (Paket_Elde_Deneme) yapay bulundu.
+
+- `insan.py dilim`: Ye Sev Tekrarla (22 sn, Marriott 20×25). Coverr: teenage-girl-eating-pizza-3574, woman-eating-pizza-2543, a-loving-couple-playing-a-finger-wrestling-game-in-a-caf-29.
+- `koku.py`: Gözünüzü Kapatın (25 sn, 4 koku; havlu buğulu camı siler). Coverr: contemplative-woman-enjoying-the-sun, rain-on-a-red-flower-6463, indian-tea-plantations-4182, hand-picking-up-tangerines-4249, squeezing-a-lemon-531.
+- Kural: videolarda İngilizce kelime olmaz (paket baskısı ve arka plan dahil).
