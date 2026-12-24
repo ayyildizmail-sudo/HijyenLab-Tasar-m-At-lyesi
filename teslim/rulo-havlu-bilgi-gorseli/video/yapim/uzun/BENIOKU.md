@@ -37,3 +37,6 @@ Hugging Face bedava hesabı, özel bağlayıcı: `https://huggingface.co/mcp?log
 2. Aynı kareden ikinci duruş üretilir (seed 11).
 3. wan first-last-frame iki kare arasını 4 sn videoya çevirir (steps 6, 480×848), sonra ffmpeg ile 1080×1920.
 Bedava pay günde 5 dakika. Yalnız ürün fotoğrafı ve stok kare yüklenir.
+
+## HijyenLab_Pizza_Elle_Yenir.mp4 (elle.py)
+Kadın sahnesinde havlu dokusu kullanıcının gerçek kumaş fotoğrafından işlenir: yap.py (kesim ve yerleştirme), qwen ile harmanlama, doku.py + anaA.py (delikli doku). Yüz ifadesi değişmesin diye wan'a başlangıç ve bitiş olarak aynı kare verilir.
