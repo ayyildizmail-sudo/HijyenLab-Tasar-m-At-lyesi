@@ -3,7 +3,8 @@
   const LONG = 420;
   const LIMITS = Object.freeze({
     minArea: 0.12, maxArea: 0.88, minSolidity: 0.86, minTableEdge: 0.35, step: 7, tone: 13, light: 30, ink: 20,
-    group: 0.08, pad: 0.045, boxW: 0.8, boxH: 0.55, color: 20, darkL: 30, minGround: 0.4, shadow: 2.5
+    group: 0.08, pad: 0.045, boxW: 0.8, boxH: 0.55, color: 20, darkL: 30, minGround: 0.4, shadow: 2.5,
+    whiteL: 62, whiteTone: 9, white: 245, bright: 215, edgeZone: 0.14, edgeText: 0.075
   });
   const lin = new Float32Array(256); for (let i = 0; i < 256; i++) { const v = i / 255; lin[i] = v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }
   const f = t => (t > 0.008856 ? Math.cbrt(t) : 7.787 * t + 16 / 116);
@@ -67,6 +68,37 @@
     return Math.abs(area) / 2;
   }
 
+  function lighten(rgb, table) {
+    const t = table && lab(...table.map(Math.round)); let gain = [1, 1, 1];
+    if (t && t[0] >= LIMITS.whiteL && Math.hypot(t[1], t[2]) < LIMITS.whiteTone) { if (Math.max(...table) < LIMITS.bright) gain = table.map(v => Math.max(1, LIMITS.white / v)); }
+    else {
+      const [r, g, b] = rgb, mx = Math.max(r, g, b), sat = mx - Math.min(r, g, b), hue = r === mx && sat ? 60 * (g - b) / sat : g === mx && sat ? 60 * (2 + (b - r) / sat) : 0;
+      if (hue >= 32 && hue <= 70 && sat > 0.7 * mx && mx >= 130 && mx < 225) gain = gain.fill(Math.min(1.4, 225 / mx));
+    }
+    const top = Math.max(...rgb.map((v, i) => v * gain[i])), k = top > 252 ? 252 / top : 1;
+    return rgb.map((v, i) => Math.max(v, Math.round(v * gain[i] * k)));
+  }
+  function splitEdgeText(logo, core, W, side) {
+    const link = 0.03 * side, far = (a, b) => Math.hypot(Math.max(0, a.x0 - b.x1, b.x0 - a.x1), Math.max(0, a.y0 - b.y1, b.y0 - a.y1));
+    const left = new Set(logo.parts), lines = [], main = logo.parts.reduce((a, b) => (b.n > a.n ? b : a));
+    while (left.size) { const line = [left.values().next().value]; left.delete(line[0]); for (let i = 0; i < line.length; i++) for (const c of left) if (far(line[i], c) <= link) { left.delete(c); line.push(c); } lines.push(line); }
+    const drop = lines.filter(line => {
+      if (line.includes(main) || line.length < 2) return false;
+      const x0 = Math.min(...line.map(c => c.x0)), x1 = Math.max(...line.map(c => c.x1)), y0 = Math.min(...line.map(c => c.y0)), y1 = Math.max(...line.map(c => c.y1)), flat = x1 - x0 >= y1 - y0;
+      const u = line.map(c => (flat ? c.x0 + c.x1 : c.y0 + c.y1) / 2), v = line.map(c => (flat ? c.y0 + c.y1 : c.x0 + c.x1) / 2), tall = median(line.map(c => (flat ? c.y1 - c.y0 : c.x1 - c.x0)));
+      if (tall > LIMITS.edgeText * side || Math.max(x1 - x0, y1 - y0) < 5 * tall) return false;
+      const n = u.length, mu = u.reduce((a, b) => a + b, 0) / n, mv = v.reduce((a, b) => a + b, 0) / n, sxx = u.reduce((a, b) => a + (b - mu) ** 2, 0), slope = sxx ? u.reduce((a, b, i) => a + (b - mu) * (v[i] - mv), 0) / sxx : 0;
+      if (Math.max(...u.map((a, i) => Math.abs(v[i] - mv - slope * (a - mu)))) > Math.max(1.5, 0.6 * tall)) return false;
+      if (line.filter(c => core[Math.floor((c.y0 + c.y1) / 2) * W + Math.floor((c.x0 + c.x1) / 2)]).length > 0.2 * n) return false;
+      const rest = logo.parts.filter(c => !line.includes(c)), space = Math.min(...line.map(c => Math.min(...rest.map(o => far(c, o)))));
+      return space >= Math.max(3, 0.8 * tall);
+    }).flat();
+    if (!drop.length) return [];
+    logo.parts = logo.parts.filter(c => !drop.includes(c)); logo.n = logo.parts.reduce((a, c) => a + c.n, 0);
+    for (const [k, f] of [['x0', Math.min], ['y0', Math.min], ['x1', Math.max], ['y1', Math.max]]) logo[k] = f(...logo.parts.map(c => c[k]));
+    return drop;
+  }
+
   function detect(data, w, h) {
     if (!data || data.length !== w * h * 4 || Math.min(w, h) < 64) return null;
     const s = shrink(data, w, h, LONG), W = s.w, H = s.h, N = W * H, { L, A, B } = labs(s.data, N);
@@ -104,7 +136,9 @@
     if (ground.length < LIMITS.minGround * inside) return null;
     const order = ground.map(p => L[p]).sort((a, b) => a - b), lo = order[Math.floor(order.length * 0.5)], hi = order[Math.floor(order.length * 0.85)];
     const lit = ground.filter(p => L[p] >= lo && L[p] <= hi), rgb = [0, 1, 2].map(c => median(lit.map(p => s.data[4 * p + c])));
-    const gl = lab(...rgb), colored = Math.hypot(gl[1], gl[2]) >= LIMITS.color || gl[0] < LIMITS.darkL;
+    const tablePx = []; for (let p = 0; p < N; p += 3) if (table[p]) tablePx.push(p);
+    const paint = lighten(rgb, [0, 1, 2].map(c => median(tablePx.map(p => s.data[4 * p + c]))));
+    const gl = lab(...paint), colored = Math.hypot(gl[1], gl[2]) >= LIMITS.color || gl[0] < LIMITS.darkL;
     if (colored && tL > 78 && Math.hypot(tA, tB) < LIMITS.tone) {
       const near = Math.max(2, Math.round(LONG / 100)), wide = near * 6, side4 = [[], [], [], []], ref = [[], [], [], []];
       const add = (list, x, y) => { if (x >= 0 && y >= 0 && x < W && y < H && !body[y * W + x]) list.push(L[y * W + x]); };
@@ -127,6 +161,8 @@
     }
     const logo = groups.sort((a, b) => b.n - a.n || a.y0 - b.y0)[0];
     if (!logo || logo.n < 0.002 * area) return null;
+    const apart = splitEdgeText(logo, morph(body, W, H, Math.max(2, Math.round(LIMITS.edgeZone * side)), false), W, side);
+    if (apart.length) groups.push({ parts: apart });
     if (logo.x1 - logo.x0 > LIMITS.boxW * bw && logo.y1 - logo.y0 > LIMITS.boxH * bh) return null;
     const pad = Math.max(2, LIMITS.pad * side);
     const q = { x0: Math.max(x0, logo.x0 - pad), y0: Math.max(y0, logo.y0 - pad), x1: Math.min(x1, logo.x1 + pad), y1: Math.min(y1, logo.y1 + pad) };
@@ -136,7 +172,7 @@
       else if (c.x1 <= logo.x0) q.x0 = Math.min(logo.x0, c.x1 + 1); else if (c.x0 >= logo.x1) q.x1 = Math.max(logo.x1, c.x0 - 1);
     }
     const rect = { x0: q.x0 / W, y0: q.y0 / H, x1: q.x1 / W, y1: q.y1 / H };
-    return { rect, body: { x0: x0 / W, y0: y0 / H, x1: x1 / W, y1: y1 / H }, color: hex(rgb), rgb, colored, mask: inner, width: W, height: H };
+    return { rect, body: { x0: x0 / W, y0: y0 / H, x1: x1 / W, y1: y1 / H }, color: hex(paint), rgb, colored, mask: inner, width: W, height: H };
   }
 
   function isolate(data, w, h, rect, pack) {
@@ -189,6 +225,6 @@
     const total = [...keys.values()].reduce((a, b) => a + b, 0), top = Math.max(0, ...keys.values());
     return on > 0.93 * n && top > 0.85 * total;
   }
-  const api = Object.freeze({ LIMITS, detect, isolate, foreignGround, padded, missingInk, boxedGround, shrink });
+  const api = Object.freeze({ LIMITS, detect, isolate, lighten, foreignGround, padded, missingInk, boxedGround, shrink });
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.PhotoPackage = api;
 })(typeof window !== 'undefined' ? window : globalThis);
