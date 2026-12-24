@@ -28,6 +28,8 @@ test.after(async () => { await browser?.close(); server?.close(); });
 test('yükleme etiketi: geçersiz rol yok, klavyeyle dosya seçimi açılır', async () => {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
   try {
+    // Dinleyici baştan açık olsun: Playwright dosya penceresini ancak dinleyici kurulduktan sonra yakalar; tuşla aynı anda kurulursa kaçırabilir.
+    page.on('filechooser', () => {});
     await page.goto(base, { waitUntil: 'load' });
     await page.waitForSelector('#focusUpload');
     const info = await page.evaluate(() => { const u = document.getElementById('focusUpload'); return { tag: u.tagName, role: u.getAttribute('role'), tab: u.tabIndex, forId: u.htmlFor, name: u.textContent.trim() }; });
