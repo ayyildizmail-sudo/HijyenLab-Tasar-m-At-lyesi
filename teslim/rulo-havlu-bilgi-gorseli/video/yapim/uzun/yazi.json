@@ -171,5 +171,20 @@
 "g1": "<h1 style=\"left:0;width:1080px;text-align:center;color:#fff;top:105px;font-size:92px\">Pizzanın son dokunuşu</h1>",
 "g2": "<h1 style=\"left:0;width:1080px;text-align:center;color:#fff;top:215px;font-size:92px\">sizin logonuz.</h1>",
 "g3": "<p style=\"left:0;width:1080px;text-align:center;color:#fff;top:1420px;font:600 42px B\">Logonuza özel rulo ıslak havlu</p><img src=\"../../logo-beyaz.png\" style=\"left:435px;top:1520px;width:210px\"><p style=\"left:0;width:1080px;text-align:center;color:#fff;top:1637px;font:600 33px B\">www.hijyenlab.com &nbsp;·&nbsp; WhatsApp 0542 569 98 69</p>"
+},
+"cik": {
+"a1": "<h1 style=\"color:#6e1430;left:84px;top:1430px;font-size:104px;\">Bu paketi açınca</h1>",
+"a2": "<h1 style=\"color:#6e1430;left:84px;top:1548px;font-size:104px;\">ne olur?</h1>",
+"b1": "<h1 style=\"color:#6e1430;left:84px;top:1470px;font-size:104px;\">Flambau çiçeği</h1>",
+"b2": "<p style=\"color:#6e1430;left:90px;top:1610px;font:600 44px B\">Çiçeksi. En çok tercih edilen kokumuz.</p>",
+"c1": "<h1 style=\"color:#24402c;left:84px;top:1470px;font-size:104px;\">Yeşil çay</h1>",
+"c2": "<p style=\"color:#24402c;left:90px;top:1610px;font:600 44px B\">Ferah</p>",
+"d1": "<h1 style=\"color:#7a3208;left:84px;top:1470px;font-size:94px;\">Bodrum mandalinası</h1>",
+"d2": "<p style=\"color:#7a3208;left:90px;top:1610px;font:600 44px B\">Tatlı narenciye</p>",
+"e1": "<h1 style=\"color:#173a63;left:84px;top:1470px;font-size:104px;\">Limon</h1>",
+"e2": "<p style=\"color:#173a63;left:90px;top:1610px;font:600 44px B\">Canlı narenciye</p>",
+"f1": "<h1 style=\"left:0;width:1080px;text-align:center;color:#0b2286;top:235px;font-size:100px\">Kokusu da, logosu da</h1>",
+"f2": "<h1 style=\"left:0;width:1080px;text-align:center;color:#0b2286;top:352px;font-size:100px\">sizden.</h1>",
+"f3": "<p style=\"left:0;width:1080px;text-align:center;color:#0b2286;top:1440px;font:600 42px B\">Logonuza özel ıslak havlu</p><p style=\"left:0;width:1080px;text-align:center;color:#0b2286;top:1497px;font:600 32px B\">Özel koku: 20.000 adet ve üzeri</p><img src=\"../../logo-kobalt.png\" style=\"left:435px;top:1575px;width:210px\"><p style=\"left:0;width:1080px;text-align:center;color:#0b2286;top:1690px;font:600 33px B\">www.hijyenlab.com &nbsp;·&nbsp; WhatsApp 0542 569 98 69</p>"
 }
 }

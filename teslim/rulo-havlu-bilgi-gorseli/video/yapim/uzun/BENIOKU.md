@@ -40,3 +40,6 @@ Bedava pay günde 5 dakika. Yalnız ürün fotoğrafı ve stok kare yüklenir.
 
 ## HijyenLab_Pizza_Elle_Yenir.mp4 (elle.py)
 Kadın sahnesinde havlu dokusu kullanıcının gerçek kumaş fotoğrafından işlenir: yap.py (kesim ve yerleştirme), qwen ile harmanlama, doku.py + anaA.py (delikli doku). Yüz ifadesi değişmesin diye wan'a başlangıç ve bitiş olarak aynı kare verilir.
+
+## HijyenLab_Koku_Paketten_Cikiyor.mp4 (parca.py + kokucik.py)
+Paket ve havlu gerçek fotoğraf; paket ağzından yırtılır, içinden çiçek/çay/mandalina/limon akar. Meyve ve çiçek parçaları (par/) Z-Image ile üretildi, limon mandalinadan renklendirildi, çay yaprağı narenciye yaprağından biçimlendirildi.
