@@ -7,6 +7,14 @@ NE KURULUYOR?
   Cloudflare hesabında çalışır; WordPress sitesinin içinde bir çerçeve (iframe) olarak görünür.
   WordPress sunucusuna bir şey kurulmaz. Görseller müşterinin tarayıcısında işlenir, sunucuya gönderilmez.
 
+ÜÇ PAKET VE KURULUM SIRASI
+  HijyenLab size üç paket gönderir. Her birinin kendi talimatı vardır; sıra şöyledir:
+    1. Atölye        (bu paket)               ADIM 1-6. Alan adının Cloudflare'e alınması da buradadır.
+    2. Yeni site     HijyenLab_Webmaster_Paketi.zip   WEBMASTER_TALIMATI.txt. Atölye açıldıktan sonra.
+    3. Satış paneli  HijyenLab_Webmaster.zip          kendi BENI_OKU dosyası. cPanel'e kurulur.
+    4. Bağlantı      bu dosyada ADIM 8. Atölye ile satış panelini birbirine bağlar.
+  Alan adı Cloudflare'e alındıktan sonra yeni DNS kayıtları cPanel'de DEĞİL, Cloudflare'de açılır.
+
 PAKETTE
   BENI_OKU.txt             bu dosya: kurulum, kontrol, geri dönüş
   SITEYE_ENTEGRASYON.txt   WordPress'e nasıl bağlanır: adresler, kod, soru-cevap
@@ -148,6 +156,8 @@ ADIM 7 · YENİ TALEP E-POSTASI (isteğe bağlı, sonradan da açılır)
 ADIM 8 · TALEPLERİ SATIŞ PANELİNE DE AKTARMA (satış paneli kurulduktan SONRA)
 ----------------------------------------------------------------------------
   Satış paneli ayrı pakettir ve kendi talimatıyla kurulur. İkisi de çalışınca birbirine bağlanır:
+  8.0 Cloudflare → DNS: panel.hijyenlab.com için A kaydı 31.210.57.74, "DNS only" (gri bulut) olmalı. cPanel'de
+      alt alan açmak bu kaydı Cloudflare'e eklemez; elle ekleyin. Sonra cPanel → SSL/TLS Status → Run AutoSSL.
   8.1 En az 32 karakterlik rastgele bir anahtar üretin:
           node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
   8.2 Aynı anahtarı iki yere girin: satış panelinin .env dosyasında ATOLYE_ANAHTARI satırına (sonra paneli
