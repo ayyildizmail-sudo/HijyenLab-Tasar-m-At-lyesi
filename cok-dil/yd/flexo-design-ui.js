@@ -29,7 +29,7 @@ async function prepare(current,{allowReferenceRecovery=false,ingressMode='unknow
  state.bgDetection={kind:'transparent',color:'#ffffff',rgb:[255,255,255],maskAllowed:false};state.removeWhite=false;
  state.extractionApprovalRequired=true;state.nativeContentReviewRequired=true;state.extractionApproximate=false;state.recolor=false;state.recolorApplied=false;
  const frame=frameOfContext(),flatPrintProposal={...proposal.metadata,proposalPixelSHA256:proposal.metadata.outputPixelSHA256,outputPixelSHA256:actualHash,renderedPixelsVerified:true,originalKnownActualInkCount:estimate.uncertain===false?estimate.count:null};
- const originalColors=estimate.uncertain===false&&Array.isArray(estimate.colors)?estimate.colors:null;
+ const originalColors=!proposal.metadata.blurredSingleInk&&estimate.uncertain===false&&Array.isArray(estimate.colors)?estimate.colors:null;
  flatPrintProposal.originalInkAdaptation=originalColors&&root.InkAdaptation?root.InkAdaptation.summarize(root.InkAdaptation.mapping(before.data,proposal.data,c.width,c.height,originalColors),estimate.count,proposal.metadata.proposedInkCount):null;
  stageProcessingResult(METHOD,'v1',[0,0,frame.width,frame.height],{maskBasis:'Existing prepared artwork geometry and alpha retained; source RGB replaced by explicit proposal inks.',transforms:['browser-decode','existing-native-artwork-preparation','source-derived-flat-ink-proposal','verified-PNG-roundtrip','aspect-safe-fit'],limitations:['Proposed flat-color reinterpretation; original remains available.','Not physical spot separation, print master or production approval.'],extra:{contentReviewRequired:true,flatPrintProposal}});
  diagnostic.reason='proposal-ready';printInkKey=null;invalidateQuote();return true;
@@ -45,13 +45,13 @@ const adaptationNotice=document.createElement('div');adaptationNotice.id='inkAda
 extractionApproval.before(adaptationNotice);
 let adaptationKey='';
 function swatch(color){const i=document.createElement('i');i.className='inkSwatch';i.style.background=color;i.setAttribute('aria-hidden','true');return i;}
-function colorLabel(color){const wrap=document.createElement('span');wrap.className='inkColor';const name=root.InkAdaptation.colorName(color),code=document.createElement('code');code.textContent=color.toUpperCase();wrap.append(swatch(color));if(name){const n=document.createElement('span');n.textContent=name;wrap.append(n,' ');}wrap.append(code);return wrap;}
+function colorLabel(color){const wrap=document.createElement('span');wrap.className='inkColor';const name=root.InkAdaptation.colorName(color);wrap.append(swatch(color));if(name){const n=document.createElement('span');n.textContent=name;wrap.append(n);}return wrap;}
 function renderAdaptation(summary){
  const key=JSON.stringify(summary);if(key===adaptationKey)return;adaptationKey=key;adaptationNotice.replaceChildren();if(!summary)return;
  const foreign=!!root.HLI18n?.lang&&root.HLI18n.lang!=='tr';
  const title=document.createElement('strong');title.textContent=foreign&&summary.originalInkCount>summary.proposedInkCount?`Özgün logo ${summary.originalInkCount} renk; önizleme ${summary.proposedInkCount} renkle hazırlandı.`:root.InkAdaptation.headline(summary);
  const list=document.createElement('ul');list.className='inkAdaptationList';
- for(const change of summary.changes){const li=document.createElement('li');const arrow=document.createElement('span');arrow.textContent=' → ';arrow.setAttribute('aria-label','yerine');li.append(colorLabel(change.from),arrow,colorLabel(change.to));list.append(li);}
+ for(const change of summary.changes){const li=document.createElement('li');const arrow=document.createElement('span');arrow.textContent=root.HLI18n?.dir==='rtl'?' ← ':' → ';arrow.setAttribute('aria-label','yerine');li.append(colorLabel(change.from),arrow,colorLabel(change.to));list.append(li);}
  const note=document.createElement('p');note.textContent=foreign?'Önizleme bu renklerle hazırlandı. Özgün renkler korunmalıysa onaylamadan önce bizimle görüşün.':'Önizleme ve fiyat bu renklerle hazırlandı. Özgün renkler korunmalıysa onaylamadan önce bizimle görüşün.';
  const contact=document.createElement('a');contact.className='inkAdaptationContact';contact.target='_blank';contact.rel='noopener';contact.textContent=`Özgün ${summary.originalInkCount} renk için görüşelim`;
  adaptationNotice.append(title,...(summary.changes.length?[list]:[]),note,contact);

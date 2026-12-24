@@ -94,7 +94,7 @@
     const refresh = changed => {
       add.checked = requested > 0; picked.hidden = requested === 0;
       const saidKey = foreign ? '{n} adet ısıtıcı talebiniz teklif isteğinize eklendi. Fiyatı teklifte bildirilir.' : '{n} adet ısıtıcı talebiniz WhatsApp mesajınıza ve teklif görseline eklendi. Toplam tutara dahil değildir.';
-      said.textContent = requested ? (root.HLI18n ? root.HLI18n.t(saidKey, { n: root.HLI18n.number(requested) }) : saidKey.replace('{n}', requested)) : '';
+      said.textContent = requested ? (root.HLI18n ? root.HLI18n.t(saidKey, { n: Number(requested) }) : saidKey.replace('{n}', requested)) : '';
       if (changed && typeof root.renderQuoteSafely === 'function' && !doc.getElementById('summary')?.hidden) root.renderQuoteSafely();
     };
     add.addEventListener('change', () => {
@@ -113,7 +113,7 @@
     const box = buildBlock(doc);
     const anchor = doc.getElementById('summaryDiscussion') || doc.getElementById('downloadQuote');
     if (anchor) anchor.before(box); else summary.append(box);
-    const sync = () => { const show = !summary.hidden && applies(root.selectedProductId); if (box.hidden === show) box.hidden = !show; };
+    const sync = () => { const show = (!summary.hidden || !!box.closest?.('#foreignQuote')) && applies(root.selectedProductId); if (box.hidden === show) box.hidden = !show; };
     new root.MutationObserver(sync).observe(summary, { attributes: true, attributeFilter: ['hidden'] });
     doc.addEventListener('change', sync);
     sync();

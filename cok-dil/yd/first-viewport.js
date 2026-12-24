@@ -16,8 +16,8 @@
   const narrow=typeof root.matchMedia==='function'?root.matchMedia(NARROW_QUERY):null;let compacted=false;
   function arrange(){
    if(!narrow||!anchor||typeof design.after!=='function')return false;
-   const compact=compactOpening(narrow.matches,main.classList.contains('welcomeEmpty'),design.hidden);
-   if(compact){if(design.nextElementSibling!==context)design.after(context);if(context.nextElementSibling!==panel)context.after(panel);compacted=true;}
+   const opening=compactOpening(true,main.classList.contains('welcomeEmpty'),design.hidden),compact=opening&&narrow.matches;
+   if(opening){const [first,second]=compact?[context,panel]:[panel,context];if(design.nextElementSibling!==first)design.after(first);if(first.nextElementSibling!==second)first.after(second);compacted=true;}
    else if(compacted){if(context.nextElementSibling!==anchor)anchor.before(context);if(context.previousElementSibling!==panel)context.before(panel);compacted=false;}
    return compact;
   }

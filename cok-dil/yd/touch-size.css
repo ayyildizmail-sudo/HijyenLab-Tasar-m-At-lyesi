@@ -13,3 +13,12 @@ main .priceRow small, #runtimeBuild { font-size: 13px; }
 :is(input:not([type=range],[type=radio],[type=checkbox],[type=file],[type=color],[type=hidden]),select,textarea):not([aria-invalid="true"]){border-color:#76869c!important}
 .fieldError{margin:-6px 0 10px;color:#c62828;font-size:14px;font-weight:600;line-height:1.35}
 .fieldError[hidden]{display:none}
+
+/* Kurul 48 (23.12.2026): kalan küçük dokunma alanları. Yazı boyu ve rengi aynı.
+ * Üstteki e-posta/site bağlantılarında alan iç boşlukla büyür, eksi dış boşluk satırın yerini korur. */
+header .companyInformation a { display: inline-block; padding: 14px 0; margin: -14px 0; }
+footer a:not(#privacyLink) { display: inline-block; padding: 14px 0; margin: -14px 0; }
+:is(#inputOverride, #colorSuggestions, #bgPantoneOptions, #textPantoneOptions, #rearEditor, #rearAdvancedOptions, .rearOptional, .rearRegionFine, #extractionReference, #rearSponsorDiagnostics) > summary { min-height: 44px; box-sizing: border-box; padding-top: 12px; padding-bottom: 12px; line-height: 20px; }
+:is(#inputOverride button, #backToFront, #journeyProductChange, #rearSponsorUpload) { min-height: 44px; min-width: 44px; }
+main input[type=range] { min-height: 44px; }
+label:has(> #rearQrEnabled) { min-height: 44px; }

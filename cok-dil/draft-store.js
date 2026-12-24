@@ -20,15 +20,19 @@ function topKeys(input){return input?.schemaVersion===6?TOP.concat('printMode','
 // Legacy 'existing' is accepted only to read old drafts; returned metadata always uses new plates.
 // Validation does not mutate or delete the original stored record.
 function validateResume(input){
- exact(input,['lead','cliche','stage','quoteSource','declaration','fragranceConfirmed','quantityInput','cartonInput','rearTone']);
+ // Eski taslaklarda bulunmayan isteğe bağlı alanlar: approved (müşteri ön yüzü onaylamıştı), foreign (yurt dışı teklif formu).
+ const optional=['approved','foreign'].filter(key=>Object.hasOwn(input||{},key));
+ exact(input,['lead','cliche','stage','quoteSource','declaration','fragranceConfirmed','quantityInput','cartonInput','rearTone',...optional]);
  exact(input.lead,['customer','contact','phone','province','district']);const lead={};
  for(const [key,max] of [['customer',120],['contact',100],['phone',25],['province',100],['district',100]])lead[key]=str(input.lead[key],max);
- if(!['new','existing'].includes(input.cliche)||!['start','design','fragrance','pricing','summary'].includes(input.stage)||!['uploaded-artwork','customer-declared'].includes(input.quoteSource))fail('INVALID','Taslak devam alanları geçersiz.');
+ if(!['new','existing'].includes(input.cliche)||!['start','design','rear','fragrance','pricing','summary'].includes(input.stage)||!['uploaded-artwork','customer-declared'].includes(input.quoteSource))fail('INVALID','Taslak devam alanları geçersiz.');
  let declaration=null;if(input.declaration!==null){exact(input.declaration,['version','ground','count']);const d=input.declaration;if(d.version!=='declared-inks-v1'||!['white','colored'].includes(d.ground)||(d.count!==null&&(!Number.isInteger(d.count)||d.count<1||d.count>6)))fail('INVALID','Taslak renk beyanı geçersiz.');declaration={version:d.version,ground:d.ground,count:d.count};}
  if((input.quoteSource==='customer-declared')!==(declaration!==null))fail('INVALID','Taslak renk beyanı akışı geçersiz.');
  for(const key of ['quantityInput','cartonInput']){str(input[key],24);if(!/^[-+0-9.eE]*$/.test(input[key]))fail('INVALID','Taslak adet girişi geçersiz.');}
  if(!['','#ffffff','#111111'].includes(input.rearTone))fail('INVALID','Taslak arka logo tonu geçersiz.');
- return {quantityInput:input.quantityInput,cartonInput:input.cartonInput,rearTone:input.rearTone,lead,cliche:'new',stage:input.stage,quoteSource:input.quoteSource,declaration,fragranceConfirmed:bool(input.fragranceConfirmed)};
+ const extra={};if(optional.includes('approved'))extra.approved=bool(input.approved);
+ if(optional.includes('foreign')){const f=input.foreign;exact(f,['cartons','country','company','name','email','phone','heater']);extra.foreign={heater:number(f.heater,0,20)};for(const [key,max] of [['cartons',8],['country',2],['company',120],['name',120],['email',254],['phone',32]])extra.foreign[key]=str(f[key],max);if(!Number.isInteger(f.heater)||!/^([A-Z]{2})?$/.test(f.country))fail('INVALID','Taslak teklif formu geçersiz.');}
+ return {...extra,quantityInput:input.quantityInput,cartonInput:input.cartonInput,rearTone:input.rearTone,lead,cliche:'new',stage:input.stage,quoteSource:input.quoteSource,declaration,fragranceConfirmed:bool(input.fragranceConfirmed)};
 }
 function validateV4(input){
  exact(input,topKeys(input));const resume=validateResume(input.resume);

@@ -22,3 +22,5 @@
 #journeyQuoteCosts .priceRow.total{font-size:clamp(17px,4.5vw,23px);margin:10px 0 0}
 #journeyQuoteJpeg{margin:16px 0}
 #journeyQuoteJpeg>summary{cursor:pointer;min-height:44px;padding:12px 0;color:var(--blue)}
+/* Teklif hazırlanırken alttaki düğmeler görünüp sonra aşağı kaymaz; hazır olunca hepsi yerinde görünür. */
+#summary.isPreparing article{min-height:100vh}#summary.isPreparing>:not(h1):not(.notice){visibility:hidden}

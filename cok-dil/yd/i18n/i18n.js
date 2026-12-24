@@ -22,7 +22,7 @@
   function create(lang) {
     const dict = Object.create(null), patterns = [], missing = new Set(), cache = new Map();
     let fragments = [];
-    const foreign = lang !== 'tr', TURKISH = turkishLetters(lang);
+    const foreign = lang !== 'tr', TURKISH = turkishLetters(lang), PROPER = /Türkiye|Muğla|Çeşme/g; // özel adlar çevrilmez
     function register(code, entries, rules) {
       if (code !== lang) return;
       for (const [k, v] of Object.entries(entries || {})) if (typeof v === 'string' && v) dict[k] = v;
@@ -39,7 +39,16 @@
       const decimals = (m.split(',')[1] || '').length;
       try { return new Intl.NumberFormat(LOCALES[lang], { minimumFractionDigits: decimals, maximumFractionDigits: decimals, ...(n >= 10000 || /\./.test(m) ? {} : { useGrouping: false }) }).format(n); } catch { return m; }
     }
-    function fill(s, vars) { return vars ? s.replace(/\{(\w+)\}/g, (m, k) => (Object.hasOwn(vars, k) ? String(vars[k]) : m)) : s; }
+    // {ad} → değer (sayı ise dilin biçimiyle). {ad|one:palette|other:palettes} → sayıya göre sözcük (Intl.PluralRules);
+    // sözcükteki # sayının kendisidir (Arapçada 1 ve 2 sayısız yazılır).
+    function plural(value, forms) {
+      const list = Object.fromEntries(forms.split('|').map(f => { const i = f.indexOf(':'); return [f.slice(0, i), f.slice(i + 1)]; }));
+      let rule = 'other';
+      try { rule = new Intl.PluralRules(LOCALES[lang]).select(Number(value)); } catch { /* genel biçim */ }
+      return (list[rule] ?? list.other ?? '').replace('#', shown(value));
+    }
+    function shown(value) { return typeof value === 'number' ? new Intl.NumberFormat(LOCALES[lang]).format(value) : String(value); }
+    function fill(s, vars) { return vars ? s.replace(/\{(\w+)(?:\|([^{}]+))?\}/g, (m, k, forms) => (Object.hasOwn(vars, k) ? (forms ? plural(vars[k], forms) : shown(vars[k])) : m)) : s; }
     function warn(s) { if (!missing.has(s)) { missing.add(s); if (root.console && root.location?.hostname !== '') root.console.warn('[i18n:' + lang + '] eksik çeviri:', s); } }
     const letter = /[\p{L}\p{N}]/u;
     // Tam eşleşme ya da sayı şablonu ("Otomatik tahmin: {#} klişe."; sayı dile göre biçimlenir); yoksa null.
@@ -48,7 +57,7 @@
       if (/\d/.test(s)) {
         const nums = [];
         const tpl = s.replace(/\d+(?:[.,]\d+)*/g, m => { nums.push(m); return '{#}'; });
-        if (Object.hasOwn(dict, tpl)) { let i = 0; return dict[tpl].replace(/\{#\}/g, () => localNumber(nums[i++] ?? '')); }
+        if (Object.hasOwn(dict, tpl)) { let i = 0; return dict[tpl].replace(/\{#(?:\|([^{}]+))?\}/g, (m, forms) => (forms ? plural(Number(String((forms.includes('#') ? nums[i++] : nums[i - 1]) ?? '').replace(/\./g, '').replace(',', '.')), forms) : localNumber(nums[i++] ?? ''))); }
       }
       return null;
     }
@@ -94,7 +103,7 @@
       const done = core(body);
       // Çeviri yalnız noktalama ise ("okuyabilirsiniz." → ".") öndeki boşluk atılır.
       const out = (/^[.,;:!?。]$/.test(done) ? '' : lead) + done + tail;
-      if (TURKISH.test(out)) warn(body);
+      if (TURKISH.test(out.replace(PROPER, ''))) warn(body);
       cache.set(text, out);
       return out;
     }

@@ -8,6 +8,7 @@
   const ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
   const CODE = /^HL-[A-HJ-NP-Z2-9]{6}$/;
   const PHONE = '905425699869';
+  const REORDER_DAYS = 20;
   const DB = 'hijyenlab-reorder', STORE = 'designs';
   const clean = (v, max) => typeof v === 'string' ? v.replace(/[\u0000-\u001f\u007f]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, max) : '';
 
@@ -28,9 +29,11 @@
   function linkFor(order, base) { const t = encode(order); return t ? base.split('#')[0] + '#tekrar=' + t : null; }
   function fromHash(hash) { const m = /^#tekrar=([A-Za-z0-9_-]{10,800})$/.exec(hash || ''); return m ? decode(m[1]) : null; }
 
-  function message(order, quantity) {
+  // cartons: yurt dışında miktar koli olarak sorulur.
+  function message(order, quantity, cartons) {
+    const I = root.HLI18n, num = n => I?.foreign ? I.number(n) : n.toLocaleString('tr-TR'), unit = I?.foreign ? I.t('adet') : 'adet';
     return ['Merhaba, tekrar sipariş vermek istiyorum.', 'Teklif kodu: ' + order.c, 'Ürün: ' + (order.m === 'unprinted' ? 'Baskısız · ' : '') + order.l,
-      'Koku: ' + (order.f || 'Belirtilmedi'), 'Adet: ' + quantity.toLocaleString('tr-TR'), 'Önceki adet: ' + order.q.toLocaleString('tr-TR')].join('\n');
+      'Koku: ' + (order.f || 'Belirtilmedi'), cartons ? 'Koli sayısı: ' + num(cartons) + ' (' + num(quantity) + ' ' + unit + ')' : 'Adet: ' + num(quantity), 'Önceki adet: ' + num(order.q)].join('\n');
   }
 
   function withStore(mode, fn) {
@@ -64,7 +67,7 @@
     }
     return current.c;
   }
-  function fileName() { const c = code(); return c ? 'HijyenLab-On-Teklif-' + c + '.jpg' : 'HijyenLab-On-Teklif.jpg'; }
+  function fileName() { const c = code(); const base = root.HLI18n && typeof root.HLI18n.t === 'function' ? root.HLI18n.t('HijyenLab-On-Teklif') : 'HijyenLab-On-Teklif'; return base + (c ? '-' + c : '') + '.jpg'; }
 
   function mount(doc) {
     pruneImages().catch(() => {});
@@ -110,40 +113,60 @@
     return Number.isSafeInteger(m) && m > 0 ? m : 1;
   }
 
+  // Tekrar siparişte teslim: baskılı yaklaşık 20 gün (klişe hazır), baskısız 5 gün; Oshibori'de Türkiye içinde sipariş aşamasında teyit edilir.
+  function deliveryLine(order, now, abroad) {
+    if (order.m === 'unprinted') return abroad ? 'Baskısız ürün: palet bazında, 5 günde hazır. Nakliye süresi teklifinizde bildirilir.' : 'Tahmini teslim: yaklaşık 5 gün.';
+    if (abroad) return 'Tekrar sipariş: 20 gün üretim + nakliye.';
+    if (order.p === 'OSHIBORI') return 'Teslim tarihi sipariş aşamasında teyit edilir.';
+    const date = root.HijyenLabWelcome?.deliveryDate?.(now, REORDER_DAYS);
+    return 'Tahmini teslim: yaklaşık ' + REORDER_DAYS + ' gün' + (date ? ' (bugün onaylarsanız ' + date + ').' : '.');
+  }
+
   function showIncoming(doc, order) {
     const main = doc.querySelector('main'); if (!main) return;
     const box = doc.createElement('section'); box.id = 'reorderIncoming';
     const h = doc.createElement('h2'); h.textContent = 'Tekrar sipariş · ' + order.c;
     const figure = doc.createElement('img'); figure.id = 'reorderImage'; figure.alt = 'Önceki tasarımınız'; figure.hidden = true;
-    const facts = doc.createElement('p');
-    facts.textContent = (order.m === 'unprinted' ? 'Baskısız · ' : '') + order.l + ' · Koku: ' + (order.f || 'Belirtilmedi') + ' · Önceki adet: ' + order.q.toLocaleString('tr-TR');
-    const label = doc.createElement('label'); label.textContent = 'Yeni adet';
+    // Yurt dışında koli sorulur: en az 1 palet (36 koli), özel kokuda ürünün özel koku alt sınırı. Metin dilin sözlüğünden kurulur.
+    const I = root.HLI18n, market = root.HijyenLabForeignMarket, t = s => I ? I.t(s) : s, num = n => I ? I.number(n) : n.toLocaleString('tr-TR');
+    let size = null; try { size = I?.abroad && market ? root.ProductCatalog.rules(order.p).unitsPerBox : null; } catch { size = null; }
+    const facts = doc.createElement('p'); facts.setAttribute('data-no-i18n', '');
+    facts.textContent = (order.m === 'unprinted' ? t('Baskısız') + ' · ' : '') + t(order.l) + ' · ' + t('Koku:') + ' ' + t(order.f || 'Belirtilmedi') + ' · ' + t('Önceki adet:') + ' ' + num(order.q);
+    const delivery = doc.createElement('p'); delivery.id = 'reorderDelivery'; delivery.textContent = deliveryLine(order, new Date(), !!I?.abroad);
+    const label = doc.createElement('label'); label.textContent = size ? 'Koli sayısı' : 'Yeni adet';
     const qty = doc.createElement('input'); qty.id = 'reorderQty'; qty.type = 'number'; qty.min = '1'; qty.max = '1000000'; qty.step = '1'; qty.value = String(order.q); qty.inputMode = 'numeric';
     // Ürünün en düşük adedi: baskılıda beyaz zemin minimumu, baskısızda bir koli. Renkli zemin minimumu ekip teyidinde.
-    const minimum = minimumFor(order); qty.min = String(minimum);
+    const minimum = size ? (/^Diğer/.test(order.f) ? market.customCartons(order.p) : market.PALLET_CARTONS) : minimumFor(order); qty.min = String(minimum);
+    if (size) { qty.max = String(market.MAX_CARTONS); qty.value = String(Math.min(market.MAX_CARTONS, Math.max(minimum, Math.ceil(order.q / size)))); }
     label.append(qty);
     const error = doc.createElement('p'); error.id = 'reorderError'; error.setAttribute('role', 'alert'); error.hidden = true;
     const send = doc.createElement('button'); send.type = 'button'; send.className = 'primary waButton'; send.textContent = 'WhatsApp ile tekrar sipariş ver';
     const note = doc.createElement('small'); note.textContent = 'Ekibimiz teklif kodunu önceki tasarımınızla eşleştirir. Fiyat ve minimum adet güncel listeye göre teyit edilir.';
     send.addEventListener('click', () => {
       const n = Number(qty.value);
+      if (size) {
+        const problem = market.cartonError(n, /^Diğer/.test(order.f), order.p) || (n < minimum ? 'En az 1 palet (36 koli) gerekir.' : '');
+        if (problem) { error.textContent = t(problem); error.hidden = false; qty.focus(); return; }
+      } else {
       if (!Number.isSafeInteger(n) || n < 1 || n > 1000000) { error.textContent = 'Geçerli bir adet yazın.'; error.hidden = false; qty.focus(); return; }
       if (n < minimum) { error.textContent = 'En az ' + minimum.toLocaleString('tr-TR') + ' adet sipariş verilebilir.'; error.hidden = false; qty.focus(); return; }
+      }
       error.hidden = true;
-      root.open('https://wa.me/' + PHONE + '?text=' + encodeURIComponent((globalThis.HLI18n?globalThis.HLI18n.message:String)(message(order, n))), '_blank', 'noopener');
+      root.open('https://wa.me/' + PHONE + '?text=' + encodeURIComponent((globalThis.HLI18n?globalThis.HLI18n.message:String)(size ? message(order, n * size, n) : message(order, n))), '_blank', 'noopener');
     });
     const other = doc.createElement('button'); other.type = 'button'; other.className = 'linkButton'; other.textContent = 'Yeni tasarım yapmak istiyorum';
     other.addEventListener('click', () => { box.remove(); try { root.history.replaceState(null, '', root.location.pathname + root.location.search); } catch {} });
-    box.append(h, figure, facts, label, error, send, note, other);
+    box.append(h, figure, facts, delivery, label, error, send, note, other);
     const nav = main.querySelector('nav'); if (nav) nav.before(box); else main.prepend(box);
     loadImage(order.c).then(rec => { if (fresh(rec, Date.now()) && typeof rec.image === 'string' && rec.image.startsWith('data:image/')) { figure.src = rec.image; figure.hidden = false; } }).catch(() => {});
   }
 
-  const api = { newCode, encode, decode, linkFor, fromHash, message, normalize, minimumFor, code, ensure, fileName, mount, pruneImages, IMAGE_TTL_MS };
+  const api = { newCode, encode, decode, linkFor, fromHash, message, normalize, minimumFor, deliveryLine, code, ensure, fileName, mount, pruneImages, IMAGE_TTL_MS };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else {
     root.HijyenLabReorder = api;
     const start = () => mount(root.document);
-    if (root.document.readyState === 'loading') root.document.addEventListener('DOMContentLoaded', start, { once: true }); else start();
+    // Yurt dışında koli kuralları foreign-market.js'ten gelir; o dosya sonra yüklenir.
+    if (root.document.readyState === 'loading' || (root.HLI18n?.abroad && !root.HijyenLabForeignMarket)) root.document.addEventListener('DOMContentLoaded', start, { once: true }); else start();
   }
 })(typeof window !== 'undefined' ? window : globalThis);

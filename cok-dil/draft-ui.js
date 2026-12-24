@@ -7,12 +7,14 @@ const REAR_KEYS=['instagram','website','phone','address','extra','inkColor','qrE
 function pick(value,keys){return Object.fromEntries(keys.map(key=>[key,value[key]]));}
 function printMode(){return root.HijyenLabPrintMode?.get()||'printed';}
 function field(id){return typeof document==='undefined'?'':document.getElementById(id)?.value||'';}
-function stageSnapshot(){if(typeof resumeIntent!=='undefined'&&resumeIntent)return resumeIntent;if(typeof document!=='undefined'&&document.getElementById('uploadStart')?.hidden===false)return 'start';return ({1:'design',2:'pricing',3:'summary',5:'fragrance'})[typeof step==='number'?step:1]||'design';}
+function stageSnapshot(){if(typeof resumeIntent!=='undefined'&&resumeIntent)return resumeIntent;if(typeof document!=='undefined'&&document.getElementById('uploadStart')?.hidden===false)return 'start';return ({1:'design',2:'pricing',3:'summary',4:'rear',5:'fragrance'})[typeof step==='number'?step:1]||'design';}
+// Müşteri görünen ön yüzü onayladı mı? Yalnız bu bilgi saklanır; onay, yenilemede aynı kaynaktan yeniden hesaplanan tasarıma verilir.
+function frontApproved(){try{return printMode()==='printed'&&!state.extractionApprovalRequired&&!!(state.logo||state.photoLayout)&&processingSession.isApproved(designFingerprint());}catch{return false;}}
 function snapshot(){
  const blank=printMode()==='unprinted',declared=typeof isDeclaredQuote==='function'&&isDeclaredQuote(),logoDesign=!blank&&!declared&&state.logoDesign?{...state.logoDesign,colors:[...state.logoDesign.colors]}:null,textDesign=!blank&&!declared&&!logoDesign&&state.textDesign?{...state.textDesign}:null;
  const front=!blank&&!declared&&!textDesign&&!logoDesign&&(!state.removed||state.photoLayout||state.designProcessing||(state.designBlocked&&state.sourcePhoto)||(typeof isReferencePreview==='function'&&isReferencePreview()))?(state.designProcessing&&incomingFrontFile?incomingFrontFile:lastUploadedFile):null,rear=!blank&&!declared?rearSponsorSource?.file||null:null;
  const visibleQuantity=Number(field('qty')),quantity=field('qty')!==''&&Number.isSafeInteger(visibleQuantity)&&visibleQuantity>0&&visibleQuantity<=1000000?visibleQuantity:Number.isSafeInteger(state.requestedQuantity)&&state.requestedQuantity>=0&&state.requestedQuantity<=1000000?state.requestedQuantity:null;
- return {schemaVersion:logoDesign?6:5,...(logoDesign?{logoDesign}:{}),textDesign,printMode:blank?'unprinted':'printed',productId:root.selectedProductId||'BM12',design:blank?{requestedQuantity:quantity}:{...pick(state,DESIGN_KEYS),backgroundIntent:{kind:state.bgSource==='manual'?'manual':'unknown',color:state.bgSource==='manual'?state.bg:state.restoredGroundCandidate?.color||state.bg},requestedQuantity:quantity},rear:blank?null:pick(rearContent,REAR_KEYS),fragrance:fragranceSnapshot()?.id==='other'?{id:'other',customName:fragranceSnapshot().customName}:fragranceSnapshot()?.id||'',frontFile:front||null,frontName:front?.name||'',rearFile:rear,rearName:rear?.name||'',frontExtras:!blank&&!declared&&root.MultiLogo?MultiLogo.snapshot('front'):[],rearExtras:!blank&&!declared&&root.MultiLogo?MultiLogo.snapshot('rear'):[],resume:{lead:{customer:field('customerName'),contact:field('contactName'),phone:field('contactPhone'),province:field('province'),district:field('district')},cliche:'new',stage:stageSnapshot(),quoteSource:declared?'customer-declared':logoDesign?'locally-created-logo-artwork':textDesign?'text-created-artwork':'uploaded-artwork',declaration:declared?{...state.declaration}:null,fragranceConfirmed:typeof fragranceConfirmed==='string'&&!!fragranceConfirmed&&fragranceConfirmed===fragranceSnapshot()?.id,quantityInput:field('qty'),cartonInput:field('cartonQty'),rearTone:!blank&&typeof rearSponsorRecolor==='string'?rearSponsorRecolor||rearToneIntent:''}};
+ return {schemaVersion:logoDesign?6:5,...(logoDesign?{logoDesign}:{}),textDesign,printMode:blank?'unprinted':'printed',productId:root.selectedProductId||'BM12',design:blank?{requestedQuantity:quantity}:{...pick(state,DESIGN_KEYS),backgroundIntent:{kind:state.bgSource==='manual'?'manual':'unknown',color:state.bgSource==='manual'?state.bg:state.restoredGroundCandidate?.color||state.bg},requestedQuantity:quantity},rear:blank?null:pick(rearContent,REAR_KEYS),fragrance:fragranceSnapshot()?.id==='other'?{id:'other',customName:fragranceSnapshot().customName}:fragranceSnapshot()?.id||'',frontFile:front||null,frontName:front?.name||'',rearFile:rear,rearName:rear?.name||'',frontExtras:!blank&&!declared&&root.MultiLogo?MultiLogo.snapshot('front'):[],rearExtras:!blank&&!declared&&root.MultiLogo?MultiLogo.snapshot('rear'):[],resume:{lead:{customer:field('customerName'),contact:field('contactName'),phone:field('contactPhone'),province:field('province'),district:field('district')},cliche:'new',stage:stageSnapshot(),quoteSource:declared?'customer-declared':logoDesign?'locally-created-logo-artwork':textDesign?'text-created-artwork':'uploaded-artwork',declaration:declared?{...state.declaration}:null,fragranceConfirmed:typeof fragranceConfirmed==='string'&&!!fragranceConfirmed&&fragranceConfirmed===fragranceSnapshot()?.id,quantityInput:field('qty'),cartonInput:field('cartonQty'),...(frontApproved()?{approved:true}:{}),...(root.HLI18n?.abroad&&root.HijyenLabForeignMarket?.formSnapshot?.()?{foreign:root.HijyenLabForeignMarket.formSnapshot()}:{}),rearTone:!blank&&typeof rearSponsorRecolor==='string'?rearSponsorRecolor||rearToneIntent:''}};
 }
 const fileIds=new WeakMap();let fileSequence=0;function fileKey(file,name){if(!file)return null;if(!fileIds.has(file))fileIds.set(file,++fileSequence);return[name,file.size,file.lastModified||0,fileIds.get(file)];}
 function keyOf(p){return JSON.stringify({...p,frontFile:fileKey(p.frontFile,p.frontName),rearFile:fileKey(p.rearFile,p.rearName),...(p.schemaVersion>=3?{frontExtras:p.frontExtras.map(a=>({...a,file:fileKey(a.file,a.name)})),rearExtras:p.rearExtras.map(a=>({...a,file:fileKey(a.file,a.name)}))}:{})});}
@@ -48,7 +50,7 @@ function showLocalFragrance(){
  for(const id of ['design','pricing','summary','photoEditor','pdfPicker','whiteCarrierPanel','uploadStart','simpleTools','simpleDetails'])if($(id))$(id).hidden=true;
  if(typeof hideRearPreview==='function')hideRearPreview();$('fragrancePanel').hidden=false;step=5;syncFragrance();root.HijyenLabResponsiveJourney?.enter('fragrancePanel',{quiet:initializing});
 }
-function restoreLeadInputs(resume){if(!resume)return;const lead=resume.lead;for(const [id,key] of [['customerName','customer'],['contactName','contact'],['contactPhone','phone']])$(id).value=lead[key];setSavedSelect('province',lead.province);setDistrict();setSavedSelect('district',lead.district);$('qty').value=resume.quantityInput;if($('cartonQty'))$('cartonQty').value=resume.cartonInput;}
+function restoreLeadInputs(resume){if(!resume)return;const lead=resume.lead;for(const [id,key] of [['customerName','customer'],['contactName','contact'],['contactPhone','phone']])$(id).value=lead[key];setSavedSelect('province',lead.province);setDistrict();setSavedSelect('district',lead.district);$('qty').value=resume.quantityInput;if($('cartonQty'))$('cartonQty').value=resume.cartonInput;if(resume.foreign)root.HijyenLabForeignMarket?.restoreForm?.(resume.foreign);}
 async function restore(){if(!offer||restoring)return;const payload=offer,ticket=++generation;restoring=true;root.HijyenLabJourneyMotion?.suspend(true);$('restoreDraft').disabled=true;say('Kaynak görseller yeniden kontrol ediliyor…');try{
  restoreLeadInputs(payload.resume);
  const mode=payload.printMode||'printed';if(mode==='unprinted'&&!root.HijyenLabPrintMode)throw Error('Baskısız ürün akışı kullanılamıyor.');if(root.HijyenLabPrintMode)await root.HijyenLabPrintMode.set(mode);if(ticket!==generation)return;
@@ -72,19 +74,22 @@ async function restore(){if(!offer||restoring)return;const payload=offer,ticket=
   if(!root.HijyenLabLogoDesignUI||typeof root.HijyenLabLogoDesignUI.restore!=='function')throw Error('Logo tasarımı geri yüklenemiyor.');
   const restored=await root.HijyenLabLogoDesignUI.restore(payload.logoDesign);if(ticket!==generation)return;if(restored===false)throw Error('Logo tasarımı yeniden hazırlanamadı.');
  }
- state.textPending=!!state.text;state.textPlaced=false;state.productReviewRequired=!!(state.logo||state.photoLayout);state.extractionApprovalRequired=!!(state.logo||state.photoLayout);approvedDesignFingerprint=null;
+ state.textPending=!!state.text;state.textPlaced=false;state.productReviewRequired=false;state.extractionApprovalRequired=!!(state.logo||state.photoLayout);approvedDesignFingerprint=null;
  if(mode==='printed'){Object.assign(rearContent,payload.rear);syncRearFields();rearChanged();}
  if(mode==='printed'&&payload.rearFile)await processRearSponsor(new File([payload.rearFile],payload.rearName,{type:payload.rearFile.type}));if(ticket!==generation)return;
  if(payload.schemaVersion>=3&&(payload.frontExtras.length||payload.rearExtras.length)){if(!root.MultiLogo)throw Error('Çoklu logo taslağı açılamıyor.');for(const side of ['front','rear'])for(const asset of payload[side+'Extras']){if(ticket!==generation)return;const restored=await MultiLogo.add(side,new File([asset.file],asset.name,{type:asset.file.type}),{id:asset.id,opticalScale:asset.opticalScale,restore:true});if(ticket!==generation)return;if(!restored)throw Error('Ek logo geri yüklenemedi.');}}
  resetFragrance();if(payload.fragrance?.id==='other'&&typeof restoreFragrance==='function'){restoreFragrance(payload.fragrance,false);}else if(Fragrance.validId(payload.fragrance)){fragranceChoice=payload.fragrance;fragranceConfirmed=payload.resume?.fragranceConfirmed?payload.fragrance:'';syncFragrance();}
 
  latest=null;invalidateQuote();containLogoPlacement();syncProductReview();refresh();
- // All original sources use current processing. No previous artwork approval is trusted.
+ // Kaynaklar güncel işlemden geçti. Müşteri bu görünümü daha önce onayladıysa aynı onay yeniden verilir ve kalınan adıma dönülür.
+ const reapproved=mode==='printed'&&payload.resume?.approved===true&&typeof canReviewExtractedArtwork==='function'&&canReviewExtractedArtwork()&&!state.extractionSourceLimited&&approveCurrentDesign()===true;if(reapproved){state.extractionApprovalRequired=false;refresh();}
  if($('photoEditor').hidden&&$('pdfPicker').hidden)go(1);
  if(payload.resume){
-  const target=payload.resume.stage,safe=mode==='unprinted'||payload.resume.quoteSource==='customer-declared';
+  const target=payload.resume.stage,safe=mode==='unprinted'||payload.resume.quoteSource==='customer-declared'||reapproved;
   if(safe&&typeof designIssue==='function'&&!designIssue()){
-   if(target==='fragrance'&&mode!=='unprinted')showLocalFragrance();
+   let rearWait=false;if(reapproved&&['rear','fragrance','pricing','summary'].includes(target)){showRearPreview();for(let i=0;i<30&&!rearQuoteReady();i++){await new Promise(done=>setTimeout(done,100));if(ticket!==generation)return;}rearWait=target==='rear'||!rearQuoteReady();}
+   if(rearWait){/* Arka yüz adımında kalınır. */}
+   else if(target==='fragrance'&&mode!=='unprinted')showLocalFragrance();
    else if(['pricing','summary'].includes(target)){
     if(mode==='unprinted'||fragranceReady()){go(2);}
     else showLocalFragrance();
@@ -96,7 +101,7 @@ async function restore(){if(!offer||restoring)return;const payload=offer,ticket=
   if(target==='summary'&&safe&&typeof step==='number'&&step===2&&latest&&validateLead(false))go(3);
  }
  offer=null;$('restoreDraft').hidden=true;$('replaceDraft').hidden=true;lastKey=keyOf(snapshot());
- say('Taslağınıza kaldığınız yerden devam edebilirsiniz. '+(mode==='unprinted'?'Baskısız ürün ve teklif bilgileriniz geri yüklendi.':payload.logoDesign||payload.textDesign||payload.frontFile||payload.rearFile?'Bilgileriniz korundu; kaynak görselleri ve yerleşimi yeniden kontrol edin.':'Seçimleriniz ve teklif bilgileriniz geri yüklendi.')+' Teklif güncel kurallarla yeniden hesaplanır.'+(!enabled?' İletişim bilgileri dahil yeni değişiklikleri saklamak için yukarıdaki seçimi açın.':''));
+ say('Taslağınıza kaldığınız yerden devam edebilirsiniz. '+(mode==='unprinted'?'Baskısız ürün ve teklif bilgileriniz geri yüklendi.':reapproved?'Seçimleriniz ve teklif bilgileriniz geri yüklendi.':payload.logoDesign||payload.textDesign||payload.frontFile||payload.rearFile?'Bilgileriniz korundu; kaynak görselleri ve yerleşimi yeniden kontrol edin.':'Seçimleriniz ve teklif bilgileriniz geri yüklendi.')+' Teklif güncel kurallarla yeniden hesaplanır.'+(!enabled?' İletişim bilgileri dahil yeni değişiklikleri saklamak için yukarıdaki seçimi açın.':''));
 
  }catch{if(ticket===generation)say('Taslağın tamamı geri yüklenemedi. Kaynakları yeniden seçebilir veya tekrar deneyebilirsiniz. Eski teklif/onay kullanılmadı.');}
  finally{if(ticket===generation){root.HijyenLabJourneyMotion?.suspend(false);restoring=false;$('restoreDraft').disabled=false;}}
@@ -110,7 +115,9 @@ root.addEventListener('storage',e=>{if((e.key===null||[CONSENT_KEY,LEGACY_KEY].i
 // Catch completed asynchronous extraction and non-input edits; unchanged snapshots never rewrite storage.
 setInterval(()=>{if(enabled&&!restoring&&!offer&&!initializing)save();},2000);
 (async()=>{const initGeneration=generation;let legacyConsent=false;try{enabled=localStorage.getItem(CONSENT_KEY)==='yes';legacyConsent=localStorage.getItem(LEGACY_KEY)==='yes';}catch{}$('draftConsent').checked=enabled;
- try{const loaded=await store.load();if(initGeneration!==generation)return;offer=loaded;
+ try{const loaded=await store.load();if(initGeneration!==generation)return;
+  // Yurt dışı teklif formu (foreign-market.js) daha sonra yüklenir; geri yükleme onu bekler.
+  if(loaded&&root.HLI18n?.abroad&&!root.HijyenLabForeignMarket)await new Promise(done=>document.addEventListener('DOMContentLoaded',done,{once:true}));if(initGeneration!==generation)return;offer=loaded;
   if(offer){$('restoreDraft').hidden=false;$('replaceDraft').hidden=false;$('deleteDraft').hidden=false;if((enabled||legacyConsent)&&!initialInteraction){await restore();}else say('Bu cihazda bir taslak var. Açmak için Taslağı yeniden aç seçeneğini kullanın. Yeni bilgiler izniniz olmadan kaydedilmez.');}
   else say(enabled?'Taslak saklama açık. Değişiklikler yalnız bu cihazda kaydedilir.':'Taslak saklama kapalı. Sayfadan ayrılırsanız yeni bilgiler korunmaz.');
  }catch{if(initGeneration!==generation)return;loadFailed=true;say('Bu tarayıcıdaki taslak okunamadı. Önceki kayıt değiştirilmedi. Yenisiyle değiştirmeyi veya silmeyi seçebilirsiniz.');$('deleteDraft').hidden=false;$('replaceDraft').hidden=false;}

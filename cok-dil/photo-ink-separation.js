@@ -1028,14 +1028,17 @@
     const sp = pts.filter(p => lineSw[p.li] >= 8); if (sp.length < 5) return null;
     const flat = mean(sp.map(p => Math.abs(p.sw - lineSw[p.li]) / lineSw[p.li]));
     if (flat < LIMITS.cylVar) return null;
+    // Harfler satır satır bir kez gruplanır; aday başına bütün listeyi yeniden taramak çok harfli/desenli görselde saniyeler alıyordu.
+    const byLine = L.map((_, li) => sp.flatMap((p, i) => p.li === li ? [i] : [])), sc = new Float64Array(nL), c = new Float64Array(sp.length);
     let best = null;
     for (let cx = -0.25 * w; cx <= 1.25 * w; cx += w / 50) {
       const far = Math.max(...sp.map(p => Math.abs(p.x - cx)));
       for (let R = Math.max(far / 0.95, 1); R <= 4 * w; R *= 1.04) {
-        const c = sp.map(p => Math.cos(Math.asin((p.x - cx) / R)));
-        const sc = L.map((_, li) => { let a = 0, b = 0; sp.forEach((p, i) => { if (p.li === li) { a += p.sw * c[i]; b += c[i] * c[i]; } }); return b ? a / b : 1; });
-        const r = mean(sp.map((p, i) => Math.abs(p.sw - sc[p.li] * c[i]) / (sc[p.li] * c[i])));
-        if (!best || r < best.r) best = { r, cx, R, squash: Math.min(...c) };
+        for (let i = 0; i < sp.length; i++) c[i] = Math.cos(Math.asin((sp[i].x - cx) / R));
+        for (let li = 0; li < nL; li++) { let a = 0, b = 0; for (const i of byLine[li]) { a += sp[i].sw * c[i]; b += c[i] * c[i]; } sc[li] = b ? a / b : 1; }
+        let sum = 0; for (let i = 0; i < sp.length; i++) { const v = sc[sp[i].li] * c[i]; sum += Math.abs(sp[i].sw - v) / v; }
+        const r = sum / Math.max(1, sp.length);
+        if (!best || r < best.r) best = { r, cx, R, squash: c.reduce((u, v) => Math.min(u, v), Infinity) };
       }
     }
     if (!best || best.r > LIMITS.cylGain * flat || best.squash > LIMITS.cylSquash) return null;
@@ -1121,10 +1124,13 @@
   function redrawFrame(data, w, h, fr, fill) {
     const out = Uint8ClampedArray.from(data), R = Math.max(3, Math.round(fr.thick)), ink = [[], [], []];
     const [bx0, by0, bx1, by1] = fr.box;
+    // Toplam tablosu: (2R+1) karesinde çerçeve pikseli var mı sorusu dört okumayla yanıtlanır (kalın çerçevede kareyi taramak dakikalar sürüyordu).
+    const S = new Uint32Array((w + 1) * (h + 1));
+    for (let y = 0; y < h; y++) { let s = 0; for (let x = 0; x < w; x++) { if (fr.comp[y * w + x] === fr.id) s++; S[(y + 1) * (w + 1) + x + 1] = S[y * (w + 1) + x + 1] + s; } }
     for (let y = Math.max(0, by0 - R); y <= Math.min(h - 1, by1 + R); y++) for (let x = Math.max(0, bx0 - R); x <= Math.min(w - 1, bx1 + R); x++) {
       const p = y * w + x; if (fr.comp[p] >= 0 && fr.comp[p] !== fr.id) continue;
-      let hit = false; for (let dy = -R; dy <= R && !hit; dy++) for (let dx = -R; dx <= R; dx++) { const xx = x + dx, yy = y + dy; if (xx >= 0 && yy >= 0 && xx < w && yy < h && fr.comp[yy * w + xx] === fr.id) { hit = true; break; } }
-      if (!hit) continue;
+      const xa = Math.max(0, x - R), xb = Math.min(w, x + R + 1), ya = Math.max(0, y - R) * (w + 1), yb = Math.min(h, y + R + 1) * (w + 1);
+      if (S[yb + xb] - S[ya + xb] - S[yb + xa] + S[ya + xa] === 0) continue;
       if (fr.comp[p] === fr.id) for (let k = 0; k < 3; k++) ink[k].push(data[4 * p + k]);
       out[4 * p] = fill[0]; out[4 * p + 1] = fill[1]; out[4 * p + 2] = fill[2];
     }
@@ -1506,10 +1512,14 @@
     const cov = new Float32Array(W * H), SS = 4, edges = [];
     for (const L of loops) for (let i = 0; i < L.length; i++) { const a = L[i], b = L[(i + 1) % L.length]; if (a[1] !== b[1]) edges.push(a[1] < b[1] ? [a[0], a[1], b[0], b[1]] : [b[0], b[1], a[0], a[1]]); }
     edges.sort((u, v) => u[1] - v[1]);
-    const xs = [];
+    // Etkin kenar listesi: her satırda yalnız o satırdan geçen kenarlara bakılır (binlerce kenarlı desende bütün listeyi taramak ekranı donduruyordu).
+    const xs = [], active = []; let next = 0;
     for (let y = 0; y < H; y++) for (let j = 0; j < SS; j++) {
       const yc = y + (j + 0.5) / SS; xs.length = 0;
-      for (const e of edges) { if (e[1] > yc) break; if (e[3] <= yc) continue; xs.push(e[0] + (yc - e[1]) * (e[2] - e[0]) / (e[3] - e[1])); }
+      while (next < edges.length && edges[next][1] <= yc) active.push(edges[next++]);
+      let kept = 0; for (const e of active) if (e[3] > yc) active[kept++] = e;
+      active.length = kept;
+      for (const e of active) { xs.push(e[0] + (yc - e[1]) * (e[2] - e[0]) / (e[3] - e[1])); }
       xs.sort((u, v) => u - v);
       for (let i = 0; i + 1 < xs.length; i += 2) {
         // piksel merkezleri x+0.5'te: kapsama piksel aralığı [x, x+1]

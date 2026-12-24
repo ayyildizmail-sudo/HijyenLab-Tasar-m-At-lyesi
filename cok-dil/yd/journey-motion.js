@@ -110,6 +110,10 @@
       let note = get('journeyQuoteNote');
       if (!note) { note = doc.createElement('p'); note.id = 'journeyQuoteNote'; note.className = 'hint'; costs.after(note); }
       note.textContent = data.vat || '';
+      const validityText = [...get('finalDetails').children].find(row => row.id === 'summaryValidity')?.textContent || '';
+      let validity = get('journeyQuoteValidity');
+      if (!validity && validityText) { validity = doc.createElement('p'); validity.id = 'journeyQuoteValidity'; validity.className = 'hint'; costs.after(validity); }
+      if (validity) { validity.textContent = validityText; validity.hidden = !validityText; }
       let description = get('journeyQuoteDescription');
       if (!description) { description = doc.createElement('p'); description.id = 'journeyQuoteDescription'; description.className = 'hint'; faces.after(description); }
       description.textContent = [...get('finalDetails').children].slice(0, 3).map(row => row.textContent).join(' · ');
@@ -124,7 +128,7 @@
       return { front, rear: data.rear ? rear : null, rows: [...costs.children] };
     }
     function quote(token, ready, data) {
-      if (!ready || !token) { for (const node of quoteNodes) cancel(node); quoteNodes.clear(); cancel(get('quoteImage')); cancel(get('finalDetails')); for (const id of ['journeyQuoteFaces','journeyQuoteCosts','journeyQuoteNote','journeyQuoteDescription','journeyQuoteJpeg']) { const node = get(id); if (node) node.hidden = true; } const costs = get('journeyQuoteCosts'); if (costs) costs.replaceChildren(); const rear = get('journeyQuoteRear'); if (rear) { rear.hidden = true; rear.removeAttribute('src'); } return; }
+      if (!ready || !token) { for (const node of quoteNodes) cancel(node); quoteNodes.clear(); cancel(get('quoteImage')); cancel(get('finalDetails')); for (const id of ['journeyQuoteFaces','journeyQuoteCosts','journeyQuoteNote','journeyQuoteValidity','journeyQuoteDescription','journeyQuoteJpeg']) { const node = get(id); if (node) node.hidden = true; } const costs = get('journeyQuoteCosts'); if (costs) costs.replaceChildren(); const rear = get('journeyQuoteRear'); if (rear) { rear.hidden = true; rear.removeAttribute('src'); } return; }
       if (token === quoteToken) return;
       quoteToken = token;
       const composition = composeQuote(data);

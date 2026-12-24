@@ -10,3 +10,5 @@ body.hlNoLogo #next,body.hlNoLogo #approveInk{display:none!important}
 #photoTextCheck{margin:10px 0;padding:12px 14px;border-radius:12px;background:#fffbe6;border:1px solid #d4a017;color:#5c4400;font-size:16px;line-height:1.45}
 #photoTextCheck p{margin:0 0 10px}
 #photoTextCheck button{min-height:44px;padding:0 18px}
+/* İşlem sürerken onay kartının yeri boş tutulur; araç düğmeleri sonradan kaymaz. */
+#extractionApproval.isReserved{visibility:hidden}

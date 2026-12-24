@@ -25,13 +25,15 @@
       if (dist(c, g) > DIFF) { visible++; sum[0] += c[0]; sum[1] += c[1]; sum[2] += c[2]; }
     }
     const share = opaque ? visible / opaque : 0;
-    const invisible = visible < MIN_VISIBLE_PIXELS || share < MIN_VISIBLE_SHARE;
+    // Çok küçük görselde sabit piksel eşiği görünen logoyu da "yok" sayıyordu; eşik görselin boyuyla sınırlanır.
+    const enough = Math.min(MIN_VISIBLE_PIXELS, Math.max(4, data.length / 4 * MIN_VISIBLE_SHARE));
+    const invisible = visible < enough || share < MIN_VISIBLE_SHARE;
     let mean = null;
     if (opaque) { let all = [0, 0, 0], n = 0; for (let i = 0; i < data.length; i += 4) if (data[i + 3] >= 128) { const c = ink || [data[i], data[i + 1], data[i + 2]]; all[0] += c[0]; all[1] += c[1]; all[2] += c[2]; n++; } mean = all.map(v => Math.round(v / n)); }
     // A flat, fully opaque block (for example a blank white image) has no logo in it at all.
     let flat = false;
     if (mean && opaque > 0.9 * (data.length / 4)) { let varied = 0; for (let i = 0; i < data.length; i += 4) if (data[i + 3] >= 128 && dist([data[i], data[i + 1], data[i + 2]], mean) > DIFF) varied++; flat = varied / opaque < MIN_VISIBLE_SHARE; }
-    return { opaque, visible, share, invisible: invisible || flat, empty: opaque < MIN_VISIBLE_PIXELS || flat, mean };
+    return { opaque, visible, share, invisible: invisible || flat, empty: opaque < enough || flat, mean };
   }
   // Best contrasting shared package ground for the logo's average colour.
   function suggestGround(mean, current) {
@@ -77,7 +79,8 @@
   function ensureBanner() {
     if (banner) return banner;
     banner = doc.createElement('div'); banner.id = 'visibilityWarning'; banner.setAttribute('role', 'alert'); banner.hidden = true;
-    const actions = doc.querySelector('.simplePrimary') || doc.getElementById('next');
+    // Uyarı, onay kartının (yoksa ana düğmenin) hemen üstünde durur.
+    const actions = doc.getElementById('extractionApproval') || doc.querySelector('.simplePrimary') || doc.getElementById('next');
     if (actions?.parentNode) actions.parentNode.insertBefore(banner, actions); else doc.body.append(banner);
     return banner;
   }
@@ -123,7 +126,12 @@
     } else {
       b.className = 'visibilityNote';
       p.textContent = 'Yüklediğiniz görsel çok küçük (' + v.small.w + ' × ' + v.small.h + ' piksel). Baskıda bulanık çıkabilir; mümkünse logonuzun daha büyük bir dosyasını yükleyin. Devam ederseniz tasarımı ekibimiz kontrol eder.';
-      b.append(p);
+      const row = doc.createElement('div'); row.className = 'visibilityActions';
+      const bigger = doc.createElement('button'); bigger.type = 'button'; bigger.id = 'smallLogoUpload'; bigger.className = 'outline'; bigger.textContent = 'Daha büyük dosya yükle';
+      bigger.addEventListener('click', () => doc.getElementById('unifiedUpload')?.click());
+      const send = doc.createElement('button'); send.type = 'button'; send.id = 'smallLogoSend'; send.className = 'outline'; send.textContent = 'Logomu gönder, ekibiniz hazırlasın';
+      send.addEventListener('click', () => doc.getElementById('contactWhatsApp')?.click());
+      row.append(bigger, send); b.append(p, row);
     }
     b.hidden = false;
   }

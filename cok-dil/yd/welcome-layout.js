@@ -1,12 +1,13 @@
 (function (root) {
   'use strict';
-  const DELIVERY_DAYS = 25;
+  const DELIVERY_DAYS = 25, UNPRINTED_DAYS = 5;
   function deliveryDate(now, days = DELIVERY_DAYS) {
     const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + days);
     const locale = (root.HLI18n && root.HLI18n.foreign && root.HLI18n.locale) || 'tr-TR';
     return d.toLocaleDateString(locale, { day: 'numeric', month: 'long', year: 'numeric' });
   }
-  function deliveryText(now, productId) {
+  function deliveryText(now, productId, unprinted) {
+    if (unprinted) return 'Bugün onaylarsanız tahmini teslim: ' + deliveryDate(now, UNPRINTED_DAYS) + ' (yaklaşık ' + UNPRINTED_DAYS + ' gün).';
     if (productId === 'OSHIBORI') return 'Oshibori için teslim tarihi sipariş aşamasında teyit edilir.';
     return 'Bugün onaylarsanız tahmini teslim: ' + deliveryDate(now) + ' (' + DELIVERY_DAYS + ' takvim günü).';
   }
@@ -40,7 +41,7 @@
       main.classList.toggle('unprintedMode', unprinted);
       main.classList.toggle('welcomeEmpty', opening);
       if (intro.hidden === opening) intro.hidden = !opening;
-      const when = deliveryText(new Date(), root.selectedProductId);
+      const when = root.HLI18n?.abroad ? '' : deliveryText(new Date(), root.selectedProductId, unprinted);
       if (delivery.textContent !== when) delivery.textContent = when;
       if (hint.hidden === opening) hint.hidden = !opening;
       const label = opening ? 'Logo veya görsel yükle' : originalUploadText;
