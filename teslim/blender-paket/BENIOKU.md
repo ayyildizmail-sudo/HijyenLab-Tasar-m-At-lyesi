@@ -7,3 +7,8 @@
 - Kullanıcı tek kareyi onayladı ("Evet"); üç kare görüş bekliyor. Onaysız video yapılmaz.
 - Sıra: `yapim/hazir2.py` → `bash uc.sh 1080 1920 44 f 123` → `node yazi.js`.
 - Kare 3'te 20x25 ve 7x12 paketlerin birbirine göre boyu yaklaşıktır.
+
+## Video: `HijyenLab_Bir_Sey_Eksik.mp4` (1080x1920, 11,5 sn, sessiz)
+- Boş paket "Bir şey eksik." → D Resort "Şimdi tamam." → Cotto "Bu da tamam." → Vestel "O da tamam." → İnspera + D Resort + Sarıyer "Sırada siz varsınız."
+- Cotto ve Vestel gerçek D Resort paketi üstünde baskı örneğidir. Kullanıcı görüşü bekliyor; paylaşılmadı.
+- Sıra: `logo.py` → `film.py 1080 1920 8 film "range(0,221)"` (yaklaşık 45 dk) → `metin.js` → `kur.py`.
