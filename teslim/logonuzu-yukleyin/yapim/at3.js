@@ -1,0 +1,12 @@
+const {chromium,devices}=require('playwright');const fs=require('fs'),path=require('path');
+const K='../tan/on/',U='https://ayyildizmail-sudo.github.io/HijyenLab-Tasar-m-At-lyesi/';
+const M={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.mjs':'text/javascript','.json':'application/json','.wasm':'application/wasm','.webp':'image/webp','.svg':'image/svg+xml','.png':'image/png','.jpg':'image/jpeg','.woff2':'font/woff2','.mp4':'video/mp4'};
+(async()=>{const b=await chromium.launch();const c=await b.newContext({...devices['iPhone 13'],viewport:{width:390,height:844},locale:'tr-TR'});
+await c.route('**/*',r=>{const q=new URL(r.request().url());if(!r.request().url().startsWith(U))return r.abort();let f=K+decodeURIComponent(q.pathname.split('HijyenLab-Tasar-m-At-lyesi/')[1]);if(q.pathname.endsWith('/'))f+='index.html';if(!fs.existsSync(f))return r.fulfill({status:404,body:''});r.fulfill({body:fs.readFileSync(f),contentType:M[path.extname(f)]||'application/octet-stream'})});
+const p=await c.newPage();p.on('pageerror',e=>console.log('HATA',e.message.slice(0,120)));await p.goto(U+'cok-dil/?lang=tr',{waitUntil:'load',timeout:40000});await p.waitForTimeout(2500);console.log(await p.title());
+console.log(await p.evaluate(()=>[...document.querySelectorAll('button,input,select')].filter(e=>e.type=='file'||e.offsetParent).map(e=>e.tagName+'#'+e.id+' '+(e.type||'')+' '+(e.innerText||e.placeholder||'').trim().slice(0,40)).join('\n')));
+
+await p.evaluate(()=>{const s=document.querySelector('#productSelect');console.log(1);const o=[...s.options].find(o=>/20\s*×\s*25/.test(o.text));s.value=o.value;s.dispatchEvent(new Event('input',{bubbles:true}));s.dispatchEvent(new Event('change',{bubbles:true}));
+[...document.querySelectorAll('*')].filter(e=>/tahmini teslim/.test(e.textContent)&&!/Logo veya/.test(e.textContent)&&!/Teslim yeri/.test(e.textContent)).forEach(e=>e.style.display='none')});
+await p.waitForTimeout(800);await p.evaluate(()=>scrollTo(0,0));await p.waitForTimeout(300);await p.screenshot({path:'../tan/t0.png'});
+await p.locator('input[type=file]').first().setInputFiles('../tan/fresko_b.png');await p.waitForTimeout(6000);await p.screenshot({path:'../tan/t1.png'});await b.close()})()
