@@ -109,9 +109,10 @@ const D=[
   ig:"4 kokumuzdan sonuncusu: Limon. Ferah, canlı bir narenciye.\n\nDört kokunun hangisi sizin? Yarın hepsi bir arada.",
   x:"Koku 4/4: Limon 🍋 Ferah, canlı narenciye.\n"+XC,
   story:"16:00 Story: koli_palet/Story_23Ara_tek_koli.jpg. Üstüne yaz: \"Siparişiniz böyle gelir. Standart koli, Türkiye'nin her yerine anlaşmalı kargo.\" + 'Logonu gönder' bağlantı çıkartması."},
- {id:"24",d:"24 Ara",w:"Perşembe",v:"04_koku",what:"4 koku videosu",
-  ig:"Flambau çiçeği, yeşil çay, Bodrum mandalinası, limon.\nHangisi sizin? Yorumlara yazın.\n\n20.000 adet ve üzeri siparişlerde size özel koku.",
-  x:"Flambau çiçeği, yeşil çay, Bodrum mandalinası, limon. Hangisi sizin?\n"+XC},
+ {id:"24",d:"24 Ara",w:"Perşembe",t:"16:00",v:"10_koku_paketten",tek:1,what:"4 koku videosu: paketten çıkıyor (sessiz, müziği Instagram'da seç)",
+  ig:"Bu paketi açınca ne olur?\n\nLimon, Flambau çiçeği, yeşil çay, Bodrum mandalinası.\nKokusu da, logosu da sizden. Hangisi sizin? Yorumlara yazın.\n\n20.000 adet ve üzeri siparişlerde size özel koku.",
+  x:"Bu paketi açınca ne olur? Limon, Flambau çiçeği, yeşil çay, Bodrum mandalinası. Kokusu da, logosu da sizden.\n"+XC,
+  story:"16:10 Story: aksam_story/24Ara_Hangi_Koku.png + Anket çıkartması (4 koku) + 'Logonu gönder' bağlantı çıkartması."},
  {id:"25",d:"25 Ara",w:"Cuma",i:"16_Urun_20x25",what:"Ürün: 20×25 cm katlı ıslak havlu",
   ig:"20×25 cm katlı ıslak havlu, ambalajında sizin logonuz.\nRestoranda, otelde, spada.\n\n📏 İç havlu 20×25 cm, dış ambalaj 14×19 cm\nGörseldeki örnek: Tarihi Kazancılar için tasarladığımız ambalajlar, beyaz ve renkli zemin.",
   x:"20×25 cm katlı ıslak havlu, ambalajında sizin logonuz.\n"+XC},
@@ -148,7 +149,7 @@ D.forEach(o=>{o.col=COL[o.id];o.igFull=o.ig+"\n\n"+CTA+"\n\n"+TAGS;});
 let done={};try{done=JSON.parse(localStorage.getItem("hl_done")||"{}")}catch(e){}
 const save=()=>{try{localStorage.setItem("hl_done",JSON.stringify(done))}catch(e){}};
 const now=new Date();const todayId=String(now.getDate()).padStart(2,"0");
-const media=o=>o.kar?o.kar.map((f,n)=>n?`<a href="g/${f}">Kare ${n+1}</a> `:`<img src="g/${f}" alt="${o.what}" loading="lazy"><a href="g/${f}">Kare 1</a> `).join(""):o.v?`<video src="m/${o.v}_reels.mp4#t=3" controls playsinline preload="metadata"></video><a href="m/${o.v}_reels.mp4">Videoyu aç (Instagram)</a><br><a href="m/${o.v}_x.mp4">Videoyu aç (X, kare)</a>`:`<img src="g/${o.i}.png" alt="${o.what}" loading="lazy"><a href="g/${o.i}.png">Görseli aç (gönderi)</a><br><a href="g/story/${o.i}_story.png">Story görselini aç</a>`;
+const media=o=>o.kar?o.kar.map((f,n)=>n?`<a href="g/${f}">Kare ${n+1}</a> `:`<img src="g/${f}" alt="${o.what}" loading="lazy"><a href="g/${f}">Kare 1</a> `).join(""):o.v?`<video src="m/${o.v}_reels.mp4#t=3" controls playsinline preload="metadata"></video><a href="m/${o.v}_reels.mp4">Videoyu aç (Instagram)</a>${o.tek?"":`<br><a href="m/${o.v}_x.mp4">Videoyu aç (X, kare)</a>`}`:`<img src="g/${o.i}.png" alt="${o.what}" loading="lazy"><a href="g/${o.i}.png">Görseli aç (gönderi)</a><br><a href="g/story/${o.i}_story.png">Story görselini aç</a>`;
 const el=document.getElementById("list");
 el.innerHTML=D.map((o,k)=>`<article class="day${done[o.id]?" done":""}${o.id===todayId&&now.getMonth()===11?" today":""}" id="d${o.id}">
  <div class="when"><div class="d">${o.d}</div><div class="w">${o.w}</div><div class="t">${o.t||"12:30 Instagram · 12:35 X"}</div><div class="sw"><i style="background:${o.col[0]}"></i>${o.col[1]}</div>${o.id===todayId&&now.getMonth()===11?'<span class="tag">Bugün</span>':""}</div>
