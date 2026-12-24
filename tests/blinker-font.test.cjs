@@ -5,11 +5,16 @@ const read = f => fs.readFileSync(f, 'utf8');
 test('six local woff2 faces (400/600/700 × latin/latin-ext) with unicode-range and swap; no third-party URL', () => {
   const css = read('frontend/blinker.css');
   const faces = css.match(/@font-face\{[^}]+\}/g);
-  assert.equal(faces.length, 9);
+  assert.equal(faces.length, 12);
   // Kiril (RU/BG): ana sitedeki Commissioner dosyası, yalnız Kiril aralığında iner.
   const cyrillic = faces.filter(f => f.includes('commissioner-cyrillic.woff2'));
   assert.equal(cyrillic.length, 3); for (const f of cyrillic) assert(f.includes('U+0400-045F') && !/U\+0000|U\+0370/.test(f));
   assert.equal(fs.readFileSync('frontend/assets/fonts/commissioner-cyrillic.woff2').subarray(0, 4).toString('latin1'), 'wOF2');
+  // Yunanca (EL): aynı ailenin Yunan dosyası; sözlükteki bütün Yunan harfleri bu aralıktadır.
+  const greek = faces.filter(f => f.includes('commissioner-greek.woff2'));
+  assert.equal(greek.length, 3); for (const f of greek) assert(f.includes('U+03A3-03FF') && !/U\+0000|U\+0400/.test(f));
+  assert.equal(fs.readFileSync('frontend/assets/fonts/commissioner-greek.woff2').subarray(0, 4).toString('latin1'), 'wOF2');
+  assert(!/[\u1f00-\u1fff]/.test(Object.values(JSON.parse(read('i18n-src/el.json'))).join('')), 'çok vurgulu Yunan harfi yok');
   assert(/SIL Open Font License/i.test(read('frontend/licenses/COMMISSIONER-OFL.txt')));
   for (const w of ['400', '600', '700']) for (const r of ['latin', 'latin-ext']) {
     const file = 'frontend/assets/fonts/blinker-' + w + '-' + r + '.woff2';
