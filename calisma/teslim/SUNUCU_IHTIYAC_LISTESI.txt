@@ -2,6 +2,7 @@
 Bu liste eskidir; uygulamayın. Güncel yol: WEBMASTER_TALIMATI.txt (paketin kökü).
 Form e-posta kodu artık kurulum eklentisinin içinde gelir (WPCode'a PHP yapıştırılmaz).
 Cloudflare'de WordPress ve e-posta kayıtları "DNS only" (gri bulut) kalır: WEBMASTER_TALIMATI.txt 0. bölüm.
+Atölye kurulumu artık ayrı pakettedir: HijyenLab_Atolye_Kurulum.zip içindeki BENI_OKU.txt (aşağıdaki GitHub adımları geçersiz).
 
 HijyenLab · SUNUCU İHTİYAÇ LİSTESİ (webmaster / sunucu yöneticisi için)
 =====================================================================
@@ -12,8 +13,7 @@ A) TASARIM ATÖLYESİ (atolye.hijyenlab.com) — SİTE YAYINA GİRMEDEN ÖNCE Ş
 -----------------------------------------------------------------------------------
 Durum
 - KARAR (07.12.2026): atölye şirketin KENDİ Cloudflare hesabında (Workers + D1) çalışır; kurulumu webmaster yapar.
-  Adım adım: ATOLYE_CLOUDFLARE_KURULUM.md (pakette; kaynak: atölye deposu, ozellik/cloudflare dalı,
-  docs/CLOUDFLARE_KURULUM.md). atolye alt adresinin DNS kaydı yayında otomatik oluşur.
+  Adım adım: HijyenLab_Atolye_Kurulum.zip içindeki BENI_OKU.txt. atolye alt adresinin DNS kaydı yayında otomatik oluşur.
 - Yayına hazır kod: bu GitHub deposunda "yayin/hazirlik" dalı. DENEME yazısı kaldırıldı, 7 ürünün hepsinde talep
   kaydı açık, iki sekme sorunu düzeltildi, güvenlik başlıkları eklendi.
 - Türkçe ana sayfadaki atölye kutusu https://atolye.hijyenlab.com/?lang=tr adresini açar. 10 yabancı dil sayfası
@@ -24,7 +24,7 @@ Durum
 - Atölye güvenlik için YALNIZCA https://www.hijyenlab.com ve https://hijyenlab.com içinde açılır. Deneme sitesinde
   (staging) kutu boş görünür; bu hata değildir. Deneme adresi bize bildirilirse geçici olarak izin eklenir.
 
-Webmaster'ın yapacağı (ATOLYE_CLOUDFLARE_KURULUM.md'deki sırayla)
+Webmaster'ın yapacağı (eski sıra; güncel sıra BENI_OKU.txt'te)
  1. Cloudflare hesabı (ücretsiz plan) ve hijyenlab.com alanının Cloudflare'e alınması; mevcut web sitesi ve e-posta
     (MX/SPF/DKIM) kayıtları AYNEN aktarılır. Ad sunucusu değişikliği 48 saate kadar sürebilir: hemen başlanmalı.
  2. D1 veritabanı, API anahtarı, panel girişi (Cloudflare Access, yalnız şirket sahibinin e-postası).

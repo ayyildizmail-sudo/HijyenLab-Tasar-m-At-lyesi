@@ -7,12 +7,14 @@ SÜRE (gerçekçi):
   Yayın tarihini ve saatini, yayın günü nöbetçisini (WhatsApp, atölye paneli ve info@ e-postasını izleyecek kişi)
   HijyenLab ile birlikte belirleyin. Yayını hafta içi (cuma hariç) yapın.
 
-Pakette yalnız iki dosya var: hijyenlab-kurulum.zip (WordPress eklentisi, yaklaşık 57 MB) ve bu talimat.
+Bu site paketinde yalnız iki dosya var: hijyenlab-kurulum.zip (WordPress eklentisi, yaklaşık 57 MB) ve bu talimat.
 Yardımcı listeler bu dosyanın SONUNDA, ek olarak durur (ayrı dosya yoktur):
   EK A · MENU_LISTESI           EK B · YONLENDIRME_LISTESI      EK C · YAYIN_GUNU_TEST_LISTESI
-  EK D · YAYIN_PROVASI (deneme sitesinde 15 dakikalık kontrol)  EK E · ATOLYE_CLOUDFLARE_KURULUM
+  EK D · YAYIN_PROVASI (deneme sitesinde 15 dakikalık kontrol)
+Tasarım Atölyesi ayrı bir pakettir: HijyenLab_Atolye_Kurulum.zip. Onu HijyenLab ayrıca gönderir; kurulumu o
+paketin içindeki BENI_OKU.txt anlatır (aşağıda 0. bölüm).
 Metinde "MENU_LISTESI.txt" gibi bir ad geçerse, o adın ekine bakın. Elinizde bu paketten önce gelmiş başka
-talimat ya da liste varsa KULLANMAYIN; geçerli olan yalnız bu dosyadır.
+talimat ya da liste varsa KULLANMAYIN. Geçerli olanlar: site için bu dosya, atölye için BENI_OKU.txt.
 
 Eklenti şunları kendisi yapar:
   - 11 dilde (tr en de fr es ru ro ar el bg it) 6 ürün sayfası, blog sayfası ve 21 blog yazısı
@@ -42,26 +44,23 @@ Türkçe ana sayfadaki atölye kutusu https://atolye.hijyenlab.com/?lang=tr adre
 Paketteki sayfalarda bu adresler hazırdır; değiştirmeyin. Bu adresler açılmadan 2. bölümdeki "Hepsini kur"
 düğmesine BASMAYIN: düğme kurulumu yapar ve siteyi aynı anda yayına alır, arada gizli bir adım yoktur.
 
-  0.1 Önce bize sorun: atölye kodu yayın dalında (yayin/hazirlik, son sürüm 75eda0d2 ya da daha yeni) ve
-      "Cloudflare yayını" iş akışı deponun VARSAYILAN dalında görünüyor mu? (GitHub, elle başlatılan iş
-      akışını yalnız varsayılan daldan gösterir. Görünmüyorsa atölye ekibi düzeltir.)
-  0.2 Cloudflare'e geçmeden önce: cPanel → DNS bölgesindeki BÜTÜN kayıtların ekran görüntüsünü alın.
-      Dışarıdan info@hijyenlab.com'a bir deneme e-postası atın, geldiğini görün.
-  0.3 hijyenlab.com alanını Cloudflare'e alın (adım adım: ATOLYE_CLOUDFLARE_KURULUM.md). Kayıtları cPanel'dekiyle
-      tek tek karşılaştırın. Şu kayıtlar "DNS only" (GRİ BULUT) olmalı, turuncu DEĞİL:
-        hijyenlab.com, www, mail, ftp, cpanel, webmail, autodiscover, MX ve bütün e-posta kayıtları (SPF, DKIM).
+  0.1 HijyenLab_Atolye_Kurulum.zip paketini açın, içindeki BENI_OKU.txt dosyasını ADIM 1'den ADIM 6'ya kadar izleyin.
+      Alan adının Cloudflare'e alınması, panel girişi ve atölyenin yayını orada adım adım yazılıdır; GitHub'a
+      girmeniz gerekmez. Paket elinizde yoksa HijyenLab'dan isteyin.
+  0.2 BENI_OKU ADIM 1'e başlamadan BÜTÜN DNS kayıtlarının ekran görüntüsünü alın; kayıt listesi ve e-posta denemesi
+      oradadır. Yayından 2 gün önce başlayın.
+  0.3 GRİ BULUT: WordPress ve e-posta kayıtlarının hepsi Cloudflare'de "DNS only" (gri bulut) kalmalı, turuncu DEĞİL.
       Yalnız atölye Cloudflare'de çalışır. Sebep: proxy açılırsa e-posta durabilir, form koruması herkesi aynı IP
       sanar (form kodu Cloudflare'in gerçek ziyaretçi IP başlığını okumuyor). Bu kod güncellenene kadar WordPress
       kayıtları gri bulut kalır.
   0.4 Cloudflare ayarları: SSL/TLS → "Full (strict)". Scrape Shield → "Email Address Obfuscation" KAPALI.
       Speed → "Rocket Loader" KAPALI.
   0.5 İsteğe bağlı ama önerilir: DMARC kaydı ekleyin: _dmarc TXT "v=DMARC1; p=none".
-  0.6 Ad sunucusu değişince tekrar dışarıdan info@hijyenlab.com'a deneme e-postası atın → gelmeli.
-      Formdan giden e-postalar için WP Mail SMTP bağlı olmalı (Ayarlar → WP Mail SMTP → test e-postası).
-  0.7 D1, API anahtarı, panel girişi (Cloudflare Access), GitHub ayarları, "Cloudflare yayını" (dal: yayin/hazirlik).
-      atolye alt adresinin DNS kaydını elle açmayın; yayın sırasında oluşur.
+  0.6 Formdan giden e-postalar için WP Mail SMTP bağlı olmalı (Ayarlar → WP Mail SMTP → test e-postası).
+  0.7 atolye alt adresinin DNS kaydını elle açmayın; atölye kurulumu kendisi açar.
   0.8 Kabul: https://atolye.hijyenlab.com/?lang=tr ve https://atolye.hijyenlab.com/yd/?lang=en açılıyor;
-      /admin giriş istemeden açılmıyor; node scripts/admin-spoof-check.mjs https://atolye.hijyenlab.com → GEÇTİ.
+      /admin giriş istemeden açılmıyor; atölye paketinin klasöründe "node kur.mjs --canli" → "CANLI KONTROL TAMAM"
+      ve "SONUÇ: GEÇTİ".
   0.9 Atölye arama sonuçlarında ayrıca çıkmasın: Cloudflare → hijyenlab.com → Rules → Transform Rules →
       "Modify Response Header" → yeni kural:
         Koşul: Hostname equals atolye.hijyenlab.com
@@ -280,7 +279,8 @@ Sorunda: Araçlar → HijyenLab Kurulum → "Sonuç" kutusunun ekran görüntüs
       4–6 hafta sonra: Search Console → Performans → Sayfalar. Ana sayfa (/ ve dil ana sayfaları) ile ıslak mendil
       sayfası aynı aramalarda (ör. "logolu ıslak mendil", "custom wet wipes") birbirinin yerine çıkıyor mu bakın.
       Çıkıyorsa sonucu bize iletin; başlıkları kendiniz değiştirmeyin.
-  4.5 Atölye: Cloudflare → Workers → Metrikler (hata oranı); D1 yedeği haftalık (atölye deposu docs/YEDEK_VE_GOC.md).
+  4.5 Atölye: Cloudflare → Workers → Metrikler (hata oranı); sorun olursa atölye paketindeki
+      BENI_OKU.txt → "GERİ DÖNÜŞ" bölümü.
   4.6 Search Console'da ürün sayfaları için "geçersiz öğe" (Ürün; "offers" eksik) görünebilir. Fiyat sitede
       yazılmadığı için BEKLENEN bir durumdur; düzeltmeye çalışmayın.
 

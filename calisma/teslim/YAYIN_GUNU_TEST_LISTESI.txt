@@ -59,7 +59,7 @@ C. SİTE GENELİ (bir kez)
   - Rich Results Test (search.google.com/test/rich-results): ana sayfa, bir ürün sayfası, bir blog yazısı.
     Ürün sayfasında "offers eksik / geçersiz öğe" çıkması beklenir (fiyat sitede yazılmıyor); düzeltmeyin.
   - https://atolye.hijyenlab.com/admin → Cloudflare Access giriş ekranı;
-    node scripts/admin-spoof-check.mjs https://atolye.hijyenlab.com → GEÇTİ.
+    atölye paketinin klasöründe "node kur.mjs --canli" → "SONUÇ: GEÇTİ".
   - Dışarıdan info@hijyenlab.com'a bir e-posta atın → geliyor.
   - PageSpeed (pagespeed.web.dev, telefon): TR, EN, AR ana sayfa; önbellek dolduktan sonra.
   - Search Console: site haritası gönderildi; 11 ana sayfa için "URL denetimi → Dizine eklenmesini iste".

@@ -1,6 +1,7 @@
 # Webmaster için TEK paket: calisma/teslim/HijyenLab_Webmaster_Paketi.zip
 # 16.12.2026 (madde 26): pakette YALNIZ iki dosya var: hijyenlab-kurulum.zip ve WEBMASTER_TALIMATI.txt.
-# Yardımcı listeler (menü, yönlendirme, test, prova, atölye kurulumu) talimatın sonuna EK olarak eklenir.
+# Yardımcı listeler (menü, yönlendirme, test, prova) talimatın sonuna EK olarak eklenir.
+# 25.12.2026: atölye kurulumu ayrı pakettedir (HijyenLab_Atolye_Kurulum.zip, atölye oturumu üretir); eski EK E çıkarıldı.
 # arsiv/, yedek-elle-kurulum/ ve geçersiz belgeler artık pakete girmez (dosyalar teslim/ içinde durur).
 # Zip'ler git'e konmaz (.gitignore). Sıra: derleme betikleri → son_duzeltmeler.py → eklenti_paketle.py → paketle.py
 import os, re, zipfile
@@ -15,7 +16,6 @@ EKLER = [  # (ek harfi, ad, kaynak dosya)
     ('B', 'YONLENDIRME_LISTESI', T + '/YONLENDIRME_LISTESI.txt'),
     ('C', 'YAYIN_GUNU_TEST_LISTESI', T + '/YAYIN_GUNU_TEST_LISTESI.txt'),
     ('D', 'YAYIN_PROVASI', K + '/docs/YAYIN_PROVASI.md'),
-    ('E', 'ATOLYE_CLOUDFLARE_KURULUM', T + '/ATOLYE_CLOUDFLARE_KURULUM.md'),
 ]
 
 assert os.path.isfile(EKLENTI), 'önce araclar/eklenti_paketle.py'

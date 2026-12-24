@@ -153,7 +153,7 @@ AŞAMA 6 · SON KONTROL (≈ 2 saat) VE 4 HAFTA SONRA
 
 EK A · TASARIM ATÖLYESİ (atolye.hijyenlab.com)
   Eski bilgiler kaldırıldı. Atölye şirketin kendi Cloudflare hesabında çalışır ve siteden ÖNCE kurulur:
-  WEBMASTER_TALIMATI.txt 0. bölüm ve ATOLYE_CLOUDFLARE_KURULUM.md. Atölye hiçbir yapay zekâ servisine bağlı değildir;
+  WEBMASTER_TALIMATI.txt 0. bölüm ve HijyenLab_Atolye_Kurulum.zip içindeki BENI_OKU.txt. Atölye hiçbir yapay zekâ servisine bağlı değildir;
   ek bir anahtar gerekmez.
 
 EK B · İLETİŞİM FORMUNUN E-POSTAYA DA GİTMESİ (isteğe bağlı, ≈ 1 saat)
