@@ -17,3 +17,5 @@
 #reorderError { color: #b42318 !important; font-weight: 600; }
 #reorderPanel[hidden], #reorderError[hidden], #reorderImage[hidden] { display: none !important; }
 @media print { #reorderIncoming { display: none; } }
+/* Tekrar sipariş kartı açıkken yeni sipariş teslim satırı gösterilmez. */
+main:has(> #reorderIncoming) #welcomeDelivery, main:has(> #reorderIncoming) #foreignDelivery { display: none; }

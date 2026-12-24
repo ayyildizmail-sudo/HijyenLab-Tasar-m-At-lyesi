@@ -5,15 +5,17 @@
     ['BM15', '25 × 25 cm Rulo Islak Havlu'], ['BM545', '20 × 25 cm Katlı Islak Havlu'], ['BM21', '7 × 12 cm Islak Mendil'],
     ['OSHIBORI', 'Oshibori Pamuk Havlu']
   ].map(Object.freeze));
-  const SCENTS = Object.freeze([['flambau', 'Flambeau çiçeği'], ['green_tea', 'Yeşil çay'], ['bodrum_mandarin', 'Bodrum mandalinası'], ['lemon', 'Limon']].map(Object.freeze));
   const PHONE = '905425699869';
   const clean = (value, max) => typeof value === 'string' ? value.replace(/[\u0000-\u001f\u007f]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, max) : '';
 
-  function validate(input) {
+  function validate(input, abroad) {
     const name = clean(input.name, 80), phone = clean(input.phone, 25), address = clean(input.address, 300);
     if (name.length < 3 || !/\s/.test(name)) return { field: 'sampleName', message: 'Adınızı ve soyadınızı yazın.' };
+    if (!abroad && clean(input.company, 120).length < 2) return { field: 'sampleCompany', message: 'İşletme adını yazın.' };
     const digits = phone.replace(/\D/g, '');
     if (!/^\+?[0-9 ()-]+$/.test(phone) || digits.length < 7 || digits.length > 15) return { field: 'samplePhone', message: 'Geçerli bir telefon numarası yazın.' };
+    if (abroad && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(clean(input.email, 254))) return { field: 'sampleEmail', message: 'Geçerli bir e-posta adresi yazın.' };
+    if (abroad && !clean(input.country, 80)) return { field: 'sampleCountry', message: 'Ülkenizi seçin.' };
     if (address.length < 10) return { field: 'sampleAddress', message: 'Numunenin gönderileceği açık adresi yazın.' };
     const products = (input.products || []).filter(id => PRODUCTS.some(p => p[0] === id));
     if (!products.length) return { field: 'sampleProducts', message: 'İlgilendiğiniz en az bir ürünü işaretleyin.' };
@@ -22,24 +24,30 @@
 
   function message(input) {
     const products = PRODUCTS.filter(p => (input.products || []).includes(p[0])).map(p => p[1]);
-    const scents = SCENTS.filter(s => (input.scents || []).includes(s[0])).map(s => s[1]);
+    const company = clean(input.company, 120), email = clean(input.email, 254), country = clean(input.country, 80);
     return ['Merhaba, ücretsiz numune talep etmek istiyorum.',
       'Ad soyad: ' + clean(input.name, 80),
+      ...(company ? ['İşletme adı: ' + company] : []),
       'Telefon: ' + clean(input.phone, 25),
+      ...(email ? ['E-posta: ' + email] : []),
+      ...(country ? ['Ülke: ' + country] : []),
       'Adres: ' + clean(input.address, 300),
-      'İlgilendiğim ürünler: ' + products.join(', '),
-      'Koku tercihim: ' + (scents.length ? scents.join(', ') : 'Fark etmez')].join('\n');
+      'İlgilendiğim ürünler: ' + products.join(', ')].join('\n');
   }
 
   function link(input) { return 'https://wa.me/' + PHONE + '?text=' + encodeURIComponent((globalThis.HLI18n?globalThis.HLI18n.message:String)(message(input))); }
+
+  function mailLink(input) { return root.HijyenLabContactHelp?.emailLink?.('Ücretsiz numune talebi', (root.HLI18n ? root.HLI18n.message : String)(message(input))) || 'mailto:info@hijyenlab.com'; }
 
   function mount(doc) {
     if (doc.getElementById('sampleRequest')) return;
     const main = doc.querySelector('main'); if (!main) return;
     const box = doc.createElement('details'); box.id = 'sampleRequest';
+    const abroad = root.HLI18n?.abroad === true;
     const summary = doc.createElement('summary'); summary.textContent = 'Ücretsiz numune isteyin';
     const intro = doc.createElement('p'); intro.className = 'sampleIntro';
-    intro.textContent = 'Ürünlerimizi önce elinizde görmek isterseniz bilgilerinizi bırakın. Hangi ürün ve kokulardan numune gönderileceğini ekibimiz belirler.';
+    intro.textContent = 'Ürünlerimizi önce elinizde görmek isterseniz bilgilerinizi bırakın.';
+    const free = doc.createElement('p'); free.className = 'sampleFree'; free.textContent = 'Ücretsiz · kargo bizden';
     const form = doc.createElement('form'); form.id = 'sampleForm'; form.noValidate = true;
     const field = (id, label, tag, attrs) => {
       const wrap = doc.createElement('label'); wrap.textContent = label;
@@ -47,7 +55,15 @@
       wrap.append(el); form.append(wrap); return el;
     };
     field('sampleName', 'Ad soyad', 'input', { type: 'text', autocomplete: 'name', maxlength: '80' });
+    field('sampleCompany', abroad ? 'Firma adı (isteğe bağlı)' : 'İşletme adı', 'input', { type: 'text', autocomplete: 'organization', maxlength: '120' });
     field('samplePhone', 'Telefon', 'input', { type: 'tel', autocomplete: 'tel', inputmode: 'tel', maxlength: '25' });
+    if (abroad) {
+      field('sampleEmail', 'E-posta', 'input', { type: 'email', autocomplete: 'email', maxlength: '254' });
+      const country = field('sampleCountry', 'Ülke', 'select', { autocomplete: 'country' });
+      const option = (value, text) => { const o = doc.createElement('option'); o.value = value; o.textContent = text; country.append(o); };
+      option('', 'Ülke seçin');
+      for (const c of root.HijyenLabForeignMarket?.countries(root.HLI18n.locale) || []) option(c.name, c.name);
+    }
     field('sampleAddress', 'Adres', 'textarea', { autocomplete: 'street-address', rows: '3', maxlength: '300' });
     const group = (id, legend, items, name) => {
       const set = doc.createElement('fieldset'); set.id = id;
@@ -59,23 +75,21 @@
       form.append(set);
     };
     group('sampleProducts', 'İlgilendiğiniz ürünler', PRODUCTS, 'sampleProduct');
-    group('sampleScents', 'Koku tercihiniz (isteğe bağlı)', SCENTS, 'sampleScent');
     const error = doc.createElement('p'); error.id = 'sampleError'; error.setAttribute('role', 'alert'); error.hidden = true;
-    const send = doc.createElement('button'); send.type = 'submit'; send.className = 'primary waButton'; send.textContent = 'WhatsApp ile gönder';
-    const note = doc.createElement('small'); note.textContent = 'Bilgileriniz kaydedilmez; mesaj WhatsApp\'ta açılır, siz gönderirsiniz.';
-    form.append(error, send, note);
-    box.append(summary, intro, form);
+    const send = doc.createElement('button'); send.type = 'submit'; send.className = abroad ? 'primary sampleMail' : 'primary waButton'; send.textContent = abroad ? 'E-posta ile gönder' : 'WhatsApp ile gönder';
+    const second = doc.createElement('button'); second.type = 'button'; second.id = 'sampleWhatsApp'; second.className = 'linkButton'; second.textContent = 'WhatsApp ile gönder'; second.hidden = !abroad;
+    const note = doc.createElement('small'); note.textContent = abroad ? 'Bilgileriniz kaydedilmez; e-posta uygulamanız açılır, siz gönderirsiniz.' : 'Bilgileriniz kaydedilmez; mesaj WhatsApp\'ta açılır, siz gönderirsiniz.';
+    form.append(error, send, second, note);
+    box.append(summary, ...(abroad ? [] : [free]), intro, form);
     const contact = doc.getElementById('contactHelp');
     if (contact && contact.parentElement === main) contact.before(box); else main.append(box);
 
     const read = () => ({
-      name: doc.getElementById('sampleName').value, phone: doc.getElementById('samplePhone').value, address: doc.getElementById('sampleAddress').value,
-      products: [...form.querySelectorAll('input[name=sampleProduct]:checked')].map(c => c.value),
-      scents: [...form.querySelectorAll('input[name=sampleScent]:checked')].map(c => c.value)
+      name: doc.getElementById('sampleName').value, company: doc.getElementById('sampleCompany').value, email: doc.getElementById('sampleEmail')?.value || '', country: doc.getElementById('sampleCountry')?.value || '', phone: doc.getElementById('samplePhone').value, address: doc.getElementById('sampleAddress').value,
+      products: [...form.querySelectorAll('input[name=sampleProduct]:checked')].map(c => c.value)
     });
-    form.addEventListener('submit', event => {
-      event.preventDefault();
-      const input = read(), problem = validate(input);
+    const submit = byMail => {
+      const input = read(), problem = validate(input, abroad);
       if (problem) {
         error.textContent = problem.message; error.hidden = false;
         const target = doc.getElementById(problem.field); (target.querySelector?.('input') || target).focus();
@@ -83,8 +97,10 @@
       }
       error.hidden = true;
       try { root.HijyenLabAtolyeEvents?.send('hl_atolye_numune'); } catch { /* ölçüm isteğe bağlı */ }
-      root.open(link(input), '_blank', 'noopener');
-    });
+      if (byMail) root.location.href = mailLink(input); else root.open(link(input), '_blank', 'noopener');
+    };
+    form.addEventListener('submit', event => { event.preventDefault(); submit(abroad); });
+    second.addEventListener('click', () => submit(false));
     const opener = doc.createElement('button'); opener.type = 'button'; opener.id = 'sampleOpener'; opener.className = 'linkButton';
     opener.textContent = 'Önce ürünü görmek ister misiniz? Ücretsiz numune isteyin';
     opener.addEventListener('click', () => { box.open = true; box.scrollIntoView({ behavior: 'smooth', block: 'start' }); doc.getElementById('sampleName').focus({ preventScroll: true }); });
@@ -109,11 +125,11 @@
     try { const id = String(new URLSearchParams(loc.search || '').get('urun') || '').trim().toUpperCase(); return PRODUCTS.some(p => p[0] === id) ? id : ''; } catch { return ''; }
   }
 
-  const api = { PRODUCTS, SCENTS, validate, message, link, mount, wantsSample, sampleProduct, open };
+  const api = { PRODUCTS, validate, message, link, mount, wantsSample, sampleProduct, open };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else {
     root.HijyenLabSampleRequest = api;
     const start = () => mount(root.document);
-    if (root.document.readyState === 'loading') root.document.addEventListener('DOMContentLoaded', start, { once: true }); else start();
+    if (root.document.readyState === 'loading' || (root.HLI18n?.abroad && !root.HijyenLabForeignMarket)) root.document.addEventListener('DOMContentLoaded', start, { once: true }); else start();
   }
 })(typeof window !== 'undefined' ? window : globalThis);

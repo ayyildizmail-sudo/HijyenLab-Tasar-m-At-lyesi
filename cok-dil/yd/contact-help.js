@@ -7,7 +7,7 @@
     try { context = root.getHijyenLabSummaryHelpContext?.(); } catch { return null; }
     if (!context || typeof context.product !== 'string' || !context.product.trim() || typeof context.fragrance !== 'string' || !context.fragrance.trim() || !Number.isSafeInteger(context.quantity) || context.quantity <= 0 || context.quantity > 1000000) return null;
     const line = v => typeof v === 'string' ? v.replace(/[\r\n\t]+/g, ' ').trim().slice(0, 120) : '';
-    return { printMode: ['printed', 'unprinted'].includes(context.printMode) ? context.printMode : null, product: context.product.trim().slice(0, 140), quantity: context.quantity, fragrance: context.fragrance.trim().slice(0, 140), business: line(context.business).slice(0, 80), contact: line(context.contact).slice(0, 80), phone: /^[+\d\s().-]{7,24}$/.test(line(context.phone)) ? line(context.phone) : '', price: [line(context.plateLine), line(context.shippingLine), line(context.totalLine)].filter(Boolean) };
+    return { printMode: ['printed', 'unprinted'].includes(context.printMode) ? context.printMode : null, product: context.product.trim().slice(0, 140), quantity: context.quantity, fragrance: context.fragrance.trim().slice(0, 140), business: line(context.business).slice(0, 80), contact: line(context.contact).slice(0, 80), phone: /^[+\d\s().-]{7,24}$/.test(line(context.phone)) ? line(context.phone) : '', place: line(context.placeLine), price: [line(context.goodsLine), line(context.plateLine), line(context.shippingLine), line(context.totalLine)].filter(Boolean) };
   }
   function reorderLine() {
     let code = null; try { code = root.HijyenLabReorder?.code?.(); } catch { code = null; }
@@ -26,7 +26,7 @@
   function summaryDraftText() {
     const context = summaryContext();
     if (!context) return null;
-    return (context.printMode === 'unprinted' ? 'Merhaba, baskısız ürün teklifini görüşmek istiyorum.\nBaskısız; klişe uygulanmaz.' : 'Merhaba, bu tasarımı görüşmek istiyorum.') + (context.business ? '\nİşletme: ' + context.business : '') + (context.contact ? '\nYetkili: ' + context.contact : '') + (context.phone ? '\nTelefon: ' + context.phone : '') + '\nÜrün: ' + context.product + '\nAdet: ' + (Number.isFinite(Number(context.quantity)) ? Number(context.quantity).toLocaleString('tr-TR') : context.quantity) + '\nKoku: ' + context.fragrance + (context.price.length ? '\n' + context.price.join('\n') + '\nBu ön teklif 15 gün geçerlidir.' : '') + reorderLine() + heaterLine() + sourceLine();
+    return (context.printMode === 'unprinted' ? 'Merhaba, baskısız ürün teklifini görüşmek istiyorum.\nBaskısız; klişe uygulanmaz.' : 'Merhaba, bu tasarımı görüşmek istiyorum.') + (context.business ? '\nİşletme: ' + context.business : '') + (context.contact ? '\nYetkili: ' + context.contact : '') + (context.phone ? '\nTelefon: ' + context.phone : '') + '\nÜrün: ' + context.product + '\nAdet: ' + (Number.isFinite(Number(context.quantity)) ? Number(context.quantity).toLocaleString('tr-TR') : context.quantity) + '\nKoku: ' + context.fragrance + (context.place ? '\n' + context.place : '') + (context.price.length ? '\n' + context.price.join('\n') + '\nBu ön teklif 15 gün geçerlidir.' : '') + (context.printMode === 'unprinted' ? '\nTahmini teslim: yaklaşık 5 gün' : '') + reorderLine() + heaterLine() + sourceLine();
   }
   function summaryDirectLink() { const text = summaryDraftText(); return text ? messageLink(text) : null; }
   function openSummaryDraft(options) {
@@ -59,6 +59,7 @@
   const CONTACT = Object.freeze({
     international: '+905425699869',
     display: '0 (542) 569 98 69',
+    email: 'info@hijyenlab.com',
     message: 'Merhaba, HijyenLab Tasarım Atölyesi uygulamasında yardım almak istiyorum.'
   });
   const links = Object.freeze({
@@ -69,6 +70,9 @@
   function messageLink(message, options) {
     const text = options && options.translated === true ? String(message) : translateMessage(message);
     return 'https://wa.me/' + CONTACT.international.slice(1) + '?text=' + encodeURIComponent(text);
+  }
+  function emailLink(subject, body) {
+    return 'mailto:' + CONTACT.email + '?subject=' + encodeURIComponent('HijyenLab · ' + translateMessage(subject)) + (body ? '&body=' + encodeURIComponent(String(body).replace(/\r?\n/g, '\r\n')) : '');
   }
   function buildMessage(context = {}) {
     const clean = value => typeof value === 'string' ? value.replace(/[\r\n\t]+/g, ' ').trim().slice(0, 140) : '';
@@ -94,7 +98,7 @@
     svg.setAttribute('stroke-width', '1.8'); svg.setAttribute('stroke-linecap', 'round');
     svg.setAttribute('stroke-linejoin', 'round');
     const path = doc.createElementNS('http://www.w3.org/2000/svg', 'path');
-    path.setAttribute('d', kind === 'whatsapp'
+    path.setAttribute('d', kind === 'email' ? 'M3.5 5.5h17v13h-17z M3.5 6.5l8.5 6.6 8.5-6.6' : kind === 'whatsapp'
       ? 'M20.5 11.6a8.5 8.5 0 0 1-12.6 7.5L3 20.5l1.4-4.8a8.5 8.5 0 1 1 16.1-4.1Z M8.1 7.2l1.6-.2 1.1 2.6-1.2 1.1a9.1 9.1 0 0 0 3.7 3.7l1.1-1.2 2.6 1.1-.2 1.6c-.1.9-1 1.4-1.9 1.2-4.3-.9-7.6-4.2-8.5-8.5-.2-.9.3-1.8 1.2-1.9Z'
       : 'M7.1 3.5H4.8c-.8 0-1.4.7-1.3 1.5 1 8.2 7.5 14.7 15.7 15.5.8.1 1.3-.5 1.3-1.3v-2.3c0-.6-.4-1.1-.9-1.3l-3.1-1.1c-.5-.2-1.1 0-1.4.4l-1.4 1.5a15 15 0 0 1-6.1-6.1l1.5-1.4c.4-.3.6-.9.4-1.4L8.4 4.4c-.2-.5-.7-.9-1.3-.9Z');
     svg.append(path);
@@ -118,12 +122,13 @@
     wa.append(contactIcon(doc, 'whatsapp'));
     wa.title = 'WhatsApp’tan sor';
     wa.setAttribute('aria-label', 'WhatsApp yardım mesajını hazırla');
+    const abroad = root.HLI18n?.abroad === true;
     const phone = doc.createElement('a');
-    phone.id = 'contactTelephone';
-    phone.href = links.telephone;
-    phone.append(contactIcon(doc, 'telephone'));
-    phone.title = 'Telefonla ara';
-    phone.setAttribute('aria-label', 'HijyenLab’ı telefonla ara: ' + CONTACT.display);
+    phone.id = abroad ? 'contactEmail' : 'contactTelephone';
+    phone.href = abroad ? emailLink('Tasarım Atölyesi: sorum var') : links.telephone;
+    phone.append(contactIcon(doc, abroad ? 'email' : 'telephone'));
+    phone.title = abroad ? 'E-posta gönder' : 'Telefonla ara';
+    phone.setAttribute('aria-label', abroad ? 'E-posta gönder: ' + CONTACT.email : 'HijyenLab’ı telefonla ara: ' + CONTACT.display);
     actions.append(wa, phone);
     const note = doc.createElement('p');
     note.id = 'contactHelpNote';
@@ -166,7 +171,7 @@
     returnNote.textContent = 'Uygulamaya dönmek için bu sekmeyi açık tutun. Sayfa yenilenirse taslağınız kaybolabilir.';
     buttons.append(cancel, proceed);
     const attachNote = doc.createElement('p'); attachNote.id = 'contactAttachNote'; attachNote.className = 'notice'; attachNote.hidden = true;
-    attachNote.textContent = 'Teklif görseli bilgisayarınıza indirildi (HijyenLab-On-Teklif-HL-….jpg). WhatsApp açılınca ataç (📎) simgesine basıp bu dosyayı ekleyin, sonra Gönder’e basın.';
+    attachNote.textContent = 'Teklif görseli cihazınıza indirildi (HijyenLab-On-Teklif-HL-….jpg). WhatsApp açılınca ataç (📎) simgesine basıp bu dosyayı ekleyin, sonra Gönder’e basın.';
     showAttachNote = () => { attachNote.hidden = false; };
     dialog.append(heading, attachNote, draftNote, label, draft, buttons, returnNote);
     doc.body.append(dialog);
@@ -230,12 +235,17 @@
     const measure = () => doc.documentElement.style.setProperty('--contact-help-height', Math.ceil(bar.getBoundingClientRect().height) + 'px');
     const updateEditing = () => {
       const active = doc.activeElement;
-      const editing = !!active && (['INPUT', 'TEXTAREA', 'SELECT'].includes(active.tagName) || active.isContentEditable);
+      const editing = !!active && (['TEXTAREA', 'SELECT'].includes(active.tagName) || (active.tagName === 'INPUT' && !['checkbox', 'radio', 'button', 'submit', 'range', 'file', 'color'].includes(active.type)) || active.isContentEditable);
       doc.body.classList.toggle('contactHelpEditing', editing);
       measure();
     };
-    doc.addEventListener('focusin', updateEditing);
-    doc.addEventListener('focusout', () => root.setTimeout(updateEditing, 0));
+    let pressed = false, waiting = false;
+    const settle = () => { if (pressed) waiting = true; else updateEditing(); };
+    const release = () => root.setTimeout(() => { pressed = false; if (waiting) { waiting = false; updateEditing(); } }, 60);
+    doc.addEventListener('pointerdown', () => { pressed = true; }, true);
+    for (const event of ['pointerup', 'pointercancel']) doc.addEventListener(event, release, true);
+    doc.addEventListener('focusin', settle);
+    doc.addEventListener('focusout', () => root.setTimeout(settle, 0));
     const updateViewport = () => {
       const height = root.visualViewport?.height || root.innerHeight;
       doc.body.classList.toggle('contactHelpShortViewport', Number.isFinite(height) && height <= 600);
@@ -246,7 +256,7 @@
     if (root.ResizeObserver) new root.ResizeObserver(measure).observe(bar);
     updateViewport();
   }
-  const api = Object.freeze({ CONTACT, links, messageLink, buildMessage, differentProductMessage, openDifferentProductDraft, summaryDraftText, summaryDirectLink, sourceTag, openSummaryDraft, setSummaryHandler, openInstitutionDraft, openDeclaredQuoteDraft, mount });
+  const api = Object.freeze({ CONTACT, links, messageLink, emailLink, buildMessage, differentProductMessage, openDifferentProductDraft, summaryDraftText, summaryDirectLink, sourceTag, openSummaryDraft, setSummaryHandler, openInstitutionDraft, openDeclaredQuoteDraft, mount });
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else {
     root.HijyenLabContactHelp = api;

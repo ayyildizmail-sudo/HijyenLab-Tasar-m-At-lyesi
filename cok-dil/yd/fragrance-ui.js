@@ -20,7 +20,7 @@ function fragranceMinimumQuantity(){return !hasFixedProductFragrance()&&fragranc
 function fragranceT(text,vars){const I=globalThis.HLI18n;return I&&typeof I.t==='function'?I.t(text,vars):text.replace(/\{(\w+)\}/g,(m,k)=>vars&&k in vars?vars[k]:m);}
 function fragranceNumber(value){const I=globalThis.HLI18n;return I&&I.foreign&&typeof I.number==='function'?I.number(value):Number(value).toLocaleString('tr-TR');}
 function customFragranceText(kind){
- if(fragranceForeign()){const pallets=Fragrance.customPallets(fragranceProductId()),vars={pallets:fragranceNumber(pallets),cartons:fragranceNumber(customFragranceCartons()),units:fragranceNumber(customFragranceCartons()*fragranceBox())},one=pallets===1;
+ if(fragranceForeign()){const pallets=Fragrance.customPallets(fragranceProductId()),vars={pallets,cartons:customFragranceCartons(),units:customFragranceCartons()*fragranceBox()},one=pallets===1;
   if(kind==='notice')return fragranceT(one?'Özel koku için en az 1 palet ({cartons} koli = {units} adet) gerekir. Koku adını yazın; koli sayısını teklif isteğinizde seçersiniz.':'Özel koku için en az {pallets} palet ({cartons} koli = {units} adet) gerekir. Koku adını yazın; koli sayısını teklif isteğinizde seçersiniz.',vars);
   if(kind==='button')return fragranceT(one?'Koli sayısını {cartons} yap (1 palet)':'Koli sayısını {cartons} yap ({pallets} palet)',vars);
   if(kind==='error')return fragranceT(one?'Özel koku için en az {cartons} koli (1 palet) seçin.':'Özel koku için en az {cartons} koli ({pallets} palet) seçin.',vars);

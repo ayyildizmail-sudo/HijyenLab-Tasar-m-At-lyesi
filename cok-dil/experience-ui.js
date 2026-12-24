@@ -8,7 +8,7 @@
     if (/Dosya boş veya 8 MB sınırını/.test(raw)) return { short: 'Boş olmayan, en fazla 8 MB bir dosya seçin.', raw };
     if (/HEIC\/HEIF ve TIFF/.test(raw)) return { short: 'HEIC/HEIF ve TIFF açılamıyor. PNG, JPG veya PDF seçin.', raw };
     if (/Görsel boyutları bu cihaz/.test(raw)) return { short: 'Görsel boyutu uygun değil. Daha küçük bir görsel seçin.', raw };
-    if (/Bu dosyanın görsel içeriği tanınamadı|Bu dosya çözülemedi|Görsel okunamadı|Görsel dönüştürülemedi|JPEG (başlığı geçersiz|dosyası eksik|boyutu eksik)|WebP dosyası eksik|HEIF\/AVIF başlığı geçersiz|Bu BMP çeşidi desteklenmiyor/.test(raw)) return { short: 'Bu dosya açılamadı. PNG, JPG veya PDF olarak yeniden seçin.', raw };
+    if (/Bu dosyanın görsel içeriği tanınamadı|Bu dosya çözülemedi|Görsel okunamadı|Görsel dönüştürülemedi|JPEG (başlığı geçersiz|dosyası eksik|boyutu eksik)|WebP dosyası eksik|HEIF\/AVIF başlığı geçersiz|Bu BMP çeşidi desteklenmiyor/.test(raw)) return { short: 'Bu dosya açılamadı. PNG, JPG, SVG veya PDF olarak yeniden seçin.', raw };
     if (/Bu görselden temiz logo ayrılamadı|Bu fotoğraftaki marka ayrıntılarının tamamını/.test(raw)) return { short: 'Logo net ayrılamadı. Daha net bir görsel veya logo dosyası seçin.', raw };
     if (/^SVG |Geçerli bir SVG seçin/.test(raw)) return { short: 'Bu SVG dosyası açılamadı. PNG, JPG veya PDF olarak yükleyin.', raw };
     if (/Dosya türü desteklenmiyor|Yalnızca PNG, JPG veya SVG yükleyin/.test(raw)) return { short: 'Bu dosya türü açılamıyor. PNG, JPG, SVG veya PDF seçin.', raw };
@@ -65,9 +65,20 @@
     const discussion = doc.createElement('div'); discussion.id = 'summaryDiscussion';
     const discuss = doc.createElement('button'); discuss.type = 'button'; discuss.id = 'discussDesign'; discuss.className = 'primary full'; discuss.textContent = 'WhatsApp’tan gönder';
     const note = doc.createElement('p'); note.className = 'hint'; note.textContent = 'Mesajı önce görüp düzenlersiniz. Görsel otomatik gönderilmez; isterseniz JPG’yi indirip WhatsApp’ta kendiniz ekleyebilirsiniz.';
+    const reviewPromise = doc.createElement('p'); reviewPromise.id = 'reviewPromise'; reviewPromise.className = 'hint'; reviewPromise.textContent = 'Tasarımcımız tasarımınızı 2 saat içinde kontrol eder.';
     const discussionError = doc.createElement('p'); discussionError.id = 'summaryDiscussionError'; discussionError.setAttribute('role', 'alert'); discussionError.hidden = true;
     discuss.onclick = () => {
-      // Telefonda (dokunmatik ekran) doğrudan HijyenLab WhatsApp sohbeti açılır; mesajda teklif kodu vardır.
+      // Telefonda teklif görseli ve mesaj paylaş menüsüyle birlikte gider; dosya paylaşımı yoksa ya da açılamazsa sohbet açılır.
+      const shared = shareQuote(doc);
+      if (!shared) return openChat();
+      discussionError.hidden = true;
+      shared.then(result => {
+        if (result === 'unsupported') openChat();
+        else if (result === 'shared') { try { root.HijyenLabAtolyeEvents?.send('hl_atolye_paylas', { hl_yontem: 'sistem', hl_icerik: 'teklif' }); } catch { /* ölçüm isteğe bağlı */ } }
+      });
+    };
+    // Telefonda doğrudan HijyenLab WhatsApp sohbeti (mesajda teklif kodu vardır); bilgisayarda önce mesaj penceresi.
+    const openChat = () => {
       if (isTouch()) {
         const link = root.HijyenLabContactHelp?.summaryDirectLink?.();
         if (link) {
@@ -79,13 +90,6 @@
       }
       fallback();
     };
-    // İkincil, ince düğme: teklif JPG'sini telefonun paylaş menüsüyle gönderir (yalnız dosya paylaşımı destekleniyorsa görünür).
-    const shareImage = doc.createElement('button'); shareImage.type = 'button'; shareImage.id = 'shareQuoteImage'; shareImage.className = 'textButton shareQuoteImage'; shareImage.textContent = 'Teklif görselini paylaş';
-    shareImage.hidden = !canShareFiles();
-    shareImage.onclick = () => {
-      const shared = shareQuote(doc);
-      if (shared) shared.then(result => { if (result === 'shared') { try { root.HijyenLabAtolyeEvents?.send('hl_atolye_paylas', { hl_yontem: 'sistem', hl_icerik: 'teklif' }); } catch { /* ölçüm isteğe bağlı */ } } });
-    };
     const fallback = () => {
       // Bilgisayarda (dosya paylaşımı yok) teklif JPG'si önce indirilir; pencere ataçla eklemeyi anlatır.
       const download = !canShareFiles() && doc.getElementById('downloadQuote');
@@ -95,8 +99,9 @@
       discussionError.hidden = opened;
       if (!opened) discussionError.textContent = 'Tasarım değişmiş olabilir. Teklif önizlemesini yeniden oluşturun.';
     };
-    discussion.append(discuss, shareImage, note, discussionError);
-    root.HijyenLabContactHelp?.setSummaryHandler?.(() => { if (discuss.disabled) return false; discuss.onclick(); return true; });
+    discussion.append(discuss, note, reviewPromise, discussionError);
+    // Yardım çubuğundaki WhatsApp düğmesi her zaman HijyenLab sohbetini açar (HijyenLab rehberde kayıtlı olmasa da).
+    root.HijyenLabContactHelp?.setSummaryHandler?.(() => { if (discuss.disabled) return false; openChat(); return true; });
     // Tek ana düğme toplamın hemen altında; diğer eylemler (kod, indir, ekibe gönder, düzenle) ikincil olarak altta kalır.
     if (summaryPanel) { const total = doc.getElementById('finalDetails'), back = doc.getElementById('summaryBack'); if (total) total.after(discussion); else if (back) back.before(discussion); else summaryPanel.append(discussion); }
     const visible = id => { const el = doc.getElementById(id); return !!el && !el.hidden; };
@@ -105,6 +110,10 @@
       const blank = root.HijyenLabPrintMode?.get() === 'unprinted';
       const designLabel = blank ? 'Ürün' : 'Tasarım';
       if (steps.get('design').textContent !== designLabel) steps.get('design').textContent = designLabel;
+      // Baskısız üründe logo yönergesi yoktur; dokunmatik ekranda ok tuşu yerine parmakla sürükleme anlatılır.
+      const hint = doc.getElementById('packageKeyHint'), hintText = blank ? '' : isTouch() ? 'Logoyu parmağınızla sürükleyin.' : 'Logo eklendiğinde önizleme seçiliyken ok tuşlarıyla logoyu kaydırabilirsiniz; Shift ile daha büyük adım.';
+      if (hint && hint.textContent !== hintText) hint.textContent = hintText;
+      if (reviewPromise.hidden !== blank) reviewPromise.hidden = blank; // baskısız üründe tasarım yoktur
       if (steps.get('fragrance').hidden !== blank) steps.get('fragrance').hidden = blank;
       for (const [key, item] of steps) {
         if (key === current) { if (item.getAttribute('aria-current') !== 'step') item.setAttribute('aria-current', 'step'); }

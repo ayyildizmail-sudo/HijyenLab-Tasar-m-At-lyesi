@@ -2,7 +2,7 @@
    Tamamen tarayıcıda çalışır; görsel hiçbir yere gönderilmez. Sonuç normal logo yükleme yolundan geçer
    ve müşteri onayı olmadan teklife giremez. Emin olunmazsa mevcut "yerleştirilemedi" davranışı aynen kalır. */
 (function(root){'use strict';
-if(typeof document==='undefined'||!root.SignLettering||typeof showDesignIssue!=='function'||typeof routeUploadedFile!=='function'||typeof state==='undefined')return;
+if(typeof document==='undefined'||!(root.SignLettering||root.HijyenLabLater)||typeof showDesignIssue!=='function'||typeof routeUploadedFile!=='function'||typeof state==='undefined')return;
 const tried=new WeakSet();let running=false,fontsReady=null,noteFor=null,lastError=null;
 // Müşteriye açıklama: ortak durum satırı sonradan yenilendiği için ayrı, kalıcı not alanı
 const note=document.createElement('p');note.id='signLetteringNote';note.className='hint';note.setAttribute('role','status');note.hidden=true;

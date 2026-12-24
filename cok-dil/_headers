@@ -4,6 +4,21 @@
 /_next/static/*
   Cache-Control: public, max-age=31536000, immutable
 
+# Sürüm etiketiyle (?v=…) yüklenen paketler: içerik değişince adres de değişir, uzun önbellek güvenlidir.
+# photo-ink-worker.js, photo-ink-separation.js ve vendor/pdf.min.mjs sürümsüz yüklenir; buraya eklenmez.
+/hl-*
+  Cache-Control: public, max-age=31536000, immutable
+/yd/hl-*
+  Cache-Control: public, max-age=31536000, immutable
+/app.js
+  Cache-Control: public, max-age=31536000, immutable
+/yd/app.js
+  Cache-Control: public, max-age=31536000, immutable
+/i18n/*
+  Cache-Control: public, max-age=31536000, immutable
+/yd/i18n/*
+  Cache-Control: public, max-age=31536000, immutable
+
 /
   Content-Security-Policy: default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'self' https://www.hijyenlab.com https://hijyenlab.com
   Referrer-Policy: strict-origin-when-cross-origin

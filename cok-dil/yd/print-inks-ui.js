@@ -180,7 +180,7 @@ function syncPrintPolicyNotice(){
   panel=document.createElement('section');panel.id='printPolicyNotice';panel.className='notice';panel.setAttribute('role','status');
   const message=document.createElement('p');message.dataset.policyMessage='';
   const whatsapp=document.createElement('button');whatsapp.type='button';whatsapp.id='printInksWhatsApp';whatsapp.className='primary';whatsapp.textContent='WhatsApp’tan görüşelim';whatsapp.onclick=()=>document.querySelector('#contactWhatsApp')?.click();
-  const telephone=document.createElement('button');telephone.type='button';telephone.className='outline';telephone.textContent='Telefonla ara';telephone.onclick=()=>document.querySelector('#contactTelephone')?.click();
+  const telephone=document.createElement('button');telephone.type='button';telephone.className='outline';telephone.textContent=globalThis.HLI18n?.abroad?'E-posta gönder':'Telefonla ara';telephone.onclick=()=>document.querySelector('#contactTelephone, #contactEmail')?.click();
   panel.append(message,whatsapp,telephone);document.querySelector('#status')?.before(panel);
  }
  if(panel){panel.hidden=!policy.blocked||deferUncertainPrintNotice(policy);if(policy.blocked){panel.querySelector('[data-policy-message]').textContent=previewNotice||policy.reason;for(const button of panel.querySelectorAll('button'))button.hidden=!!previewNotice;

@@ -1,9 +1,13 @@
 #sampleRequest { max-width: 780px; margin: 18px auto; padding: 12px 16px; border: 1px solid #d5e0ea; border-radius: 12px; background: #fff; }
 #sampleRequest > summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 700; color: #0b2286; }
 #sampleRequest .sampleIntro { margin: 4px 0 12px; color: #5f6b76; font-size: 14px; line-height: 1.5; }
+#sampleRequest .sampleFree { margin: 4px 0; color: #0b2286; font-weight: 700; }
+#sampleForm .sampleMail { background: #007c91; border-color: #007c91; color: #fff; }
+#sampleForm #sampleWhatsApp { justify-self: start; min-height: 44px; padding: 0; border: 0; background: none; color: #1638c4; font: inherit; font-size: 14px; text-decoration: underline; }
+#sampleForm #sampleWhatsApp[hidden] { display: none; }
 #sampleForm { display: grid; gap: 12px; }
 #sampleForm > label { display: grid; gap: 4px; font-size: 14px; font-weight: 600; color: #0b2286; }
-#sampleForm input[type=text], #sampleForm input[type=tel], #sampleForm textarea { font: inherit; font-size: 16px; padding: 10px 12px; border: 1px solid #a2afe7; border-radius: 8px; width: 100%; box-sizing: border-box; }
+#sampleForm input[type=text], #sampleForm input[type=tel], #sampleForm input[type=email], #sampleForm select, #sampleForm textarea { font: inherit; font-size: 16px; padding: 10px 12px; border: 1px solid #a2afe7; border-radius: 8px; width: 100%; box-sizing: border-box; }
 #sampleForm fieldset { border: 1px solid #e1e8ef; border-radius: 8px; padding: 8px 12px; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 2px 12px; }
 #sampleForm legend { font-size: 14px; font-weight: 600; color: #0b2286; padding: 0 4px; }
 #sampleForm fieldset label { display: flex; align-items: center; gap: 8px; min-height: 40px; font-size: 14px; }
