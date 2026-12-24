@@ -100,3 +100,27 @@ def test_talepler_sayfasi_sifresiz_acilmaz(monkeypatch):
     c = _panel(monkeypatch).app.test_client()
     assert c.get("/atolye").status_code == 302
     assert c.post("/atolye/1/bakildi").status_code in (302, 400)
+
+
+def test_bir_yili_dolan_talep_silinir_digerleri_kalir(monkeypatch, capsys):
+    from datetime import timedelta
+    import calistir, dis_yedek, islemler, yedek
+    def gun_once(g):
+        return (vt.simdi_dt() - timedelta(days=g)).strftime("%Y-%m-%d %H:%M:%S")
+    with vt.baglanti() as con:
+        for ad, g in (("eski", 366), ("yeni", 364), ("bugun", 0)):
+            con.execute("INSERT INTO atolye_talep (zaman, firma) VALUES (?,?)", (gun_once(g), ad))
+        con.execute("INSERT INTO musteri (ad, olusturma) VALUES ('Eski Musteri', ?)", (gun_once(900),))
+    yedekte = []
+    def sahte_yedek():
+        with vt.baglanti() as con:
+            yedekte.extend(r[0] for r in con.execute("SELECT firma FROM atolye_talep"))
+    monkeypatch.setattr(yedek, "gunluk_yedek", sahte_yedek)
+    monkeypatch.setattr(dis_yedek, "haftalik_dis_yedek", lambda *a, **k: "kapalı")
+    for is_ in ("gelen_kutusunu_isle", "hatirlatma_taslaklari_olustur", "teklif_takip_taslaklari_olustur"):
+        monkeypatch.setattr(islemler, is_, lambda *a, **k: 0)
+    calistir.main(["otomatik"])
+    assert "Atölye talepleri: 1 silindi" in capsys.readouterr().out
+    assert sorted(yedekte) == ["bugun", "yeni"]       # silme yedekten önce yapılır
+    with vt.baglanti() as con:
+        assert con.execute("SELECT COUNT(*) FROM musteri WHERE ad='Eski Musteri'").fetchone()[0] == 1

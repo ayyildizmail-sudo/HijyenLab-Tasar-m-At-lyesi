@@ -11,6 +11,7 @@
   python calistir.py birlestir             Eski mükerrer müşteri kayıtlarını birleştirir
   python calistir.py otomatik              Gelen kutusu + hatırlatma + teklif takibi + günlük yedek
                                            + haftalık şifreli dış yedek (DIS_YEDEK_ADRESI yazılıysa)
+                                           + 1 yılı dolan Atölye taleplerini siler
   python calistir.py dis-yedek             Şifreli dış yedeği şimdi gönderir (haftayı beklemeden)
   python calistir.py yedek-coz dosya.enc   Şifreli dış yedeği açar (şifre sorulur, ekranda görünmez)
   python calistir.py deneme-sifirla        Deneme modu kayıtlarını sıfırlar (gerçek gönderime geçmeden önce)
@@ -51,6 +52,11 @@ def main(arg: list[str]) -> None:
             print(vt.mukerrerleri_birlestir(con), "mükerrer kayıt birleştirildi")
     elif komut == "otomatik":
         import yedek
+        try:                        # yedekten önce: silinen kayıt yeni yedeğe girmesin
+            with vt.baglanti() as con:
+                print("Süresi dolan Atölye talepleri:", vt.eski_atolye_taleplerini_sil(con), "silindi")
+        except Exception as h:
+            print("Süresi dolan Atölye talepleri: HATA:", h)
         try:
             yedek.gunluk_yedek()
         except Exception as h:      # yedek hatası diğer işleri durdurmasın

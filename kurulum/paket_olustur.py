@@ -30,14 +30,13 @@ def dosyalar():
         hedef = y[:-3] + ".js.txt" if y.endswith(".js") else y
         yield KOK / y, ON + hedef
     yield KOK / "docs" / "WEBMASTER_KURULUM.md", ON + "KURULUM.md"
-    yield KOK / "docs" / "WEBMASTER_SITE_DEGISIKLIKLERI.md", ON + "SITE_DUZELTMELERI.md"
     yield KOK / "docs" / "WEBMASTER_BENI_OKU.txt", ON + "BENI_OKU.txt"
     yield KOK / "kurulum" / "kur.sh", ON + "kur.sh"
 
 
 def birinci_parcada_mi(ad: str) -> bool:
     y = ad[len(ON):]
-    if y.startswith("satis-asistani/") or y in ("KURULUM.md", "SITE_DUZELTMELERI.md", "BENI_OKU.txt", "kur.sh"):
+    if y.startswith("satis-asistani/") or y in ("KURULUM.md", "BENI_OKU.txt", "kur.sh"):
         return True
     if not y.startswith("tanitim/"):
         return False

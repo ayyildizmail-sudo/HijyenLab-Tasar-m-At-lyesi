@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% block icerik %}
 <h2>Atölye'den gelen talepler</h2>
-<div class="kart"><p class="soluk">Bu talepler için hiçbir mail gönderilmedi, hiçbir kayıt değiştirilmedi. Müşteriyle siz iletişime geçin.</p></div>
+<div class="kart"><p class="soluk">Bu talepler için hiçbir mail gönderilmedi, hiçbir kayıt değiştirilmedi. Müşteriyle siz iletişime geçin. Talepler 1 yıl sonra bu listeden kendiliğinden silinir.</p></div>
 <div class="kart tablo"><table><tr><th>Tarih</th><th>Firma / Ad</th><th>İletişim</th><th>Şehir</th><th>Ürün / Adet</th><th>Not</th><th></th></tr>
 {% for t in talepler %}<tr{% if t.bakildi %} class="soluk"{% endif %}>
   <td>{{ t.zaman[:16] }}</td><td>{{ t.firma }}<br>{{ t.ad }}</td><td>{{ t.eposta }}<br>{{ t.telefon }}</td>

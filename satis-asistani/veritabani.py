@@ -263,6 +263,15 @@ def atolye_talep_ekle(con, t: dict) -> int:
     return cur.lastrowid
 
 
+ATOLYE_SAKLAMA_GUN = 365      # Atölye müşteriye "talep kaydı en fazla 1 yıl saklanır" diyor
+
+
+def eski_atolye_taleplerini_sil(con) -> int:
+    """Süresi dolan Atölye taleplerini siler (bakılmış olsun olmasın); başka hiçbir tabloya dokunmaz."""
+    sinir = (simdi_dt() - timedelta(days=ATOLYE_SAKLAMA_GUN)).strftime("%Y-%m-%d %H:%M:%S")
+    return con.execute("DELETE FROM atolye_talep WHERE zaman <= ?", (sinir,)).rowcount
+
+
 # --- İş kilidi (panel ve saatlik görev aynı işi aynı anda çalıştırmasın) -----------------
 
 class IsMesgul(RuntimeError):

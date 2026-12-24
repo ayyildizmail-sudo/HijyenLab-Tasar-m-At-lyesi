@@ -4,10 +4,10 @@ KISA YOL: Önce BENI_OKU.txt dosyasına bakın; 6 adım ve tek komut (kur.sh) il
 Bu dosya ayrıntılar, elle kurulum ve sık sorulan sorular içindir.
 
 hijyenlab.com hostingimize (cPanel) bir web uygulaması kurmamız gerekiyor. Her şey tek ZIP'te (HijyenLab_Webmaster.zip); açınca hijyenlab-satis-asistani/ klasörü oluşur.
-(Sitede/sosyal medyada yayınlanacak video: tanitim/video/HijyenLab_tanitim.mp4, dikey 1080x1920, 40 sn; kapak görseli: tanitim/video/HijyenLab_tanitim_kapak.jpg. Sitede daha önceki bir tanıtım videosu varsa bununla değiştirin.)
+(Sitede/sosyal medyada yayınlanacak video: tanitim/video/HijyenLab_tanitim.mp4, dikey 1080x1920, 40 sn; kapak görseli: tanitim/video/HijyenLab_tanitim_kapak.jpg. Yeni site paketinin talimatı farklıysa o geçerlidir.)
 (Not: tanitim/ klasöründeki .js.txt dosyaları yalnız katalog PDF'lerini ve videoyu yeniden üretmek içindir; Gmail .js içeren ZIP'leri engellediği için uzantıları böyle. Kurulumda bir şey yapmanız gerekmez.)
 
-Ayrıca hijyenlab.com sitesi için ayrı bir düzeltme listesi var: SITE_DUZELTMELERI.md (bozuk "[fpd]" logo aracı, metin düzeltmeleri, katalog indirme düğmesi). Kurulumdan bağımsızdır; uygun olduğunuzda yapabilirsiniz.
+Üç paket birlikte geliyor. Sıra: 1. Tasarım Atölyesi (DNS'in Cloudflare'e alınması da orada), 2. Yeni site, 3. Bu paket, 4. Atölye ile panelin bağlanması (Atölye paketinin son adımı; anahtarı Hakan Bey girer).
 
 == 1) UYGULAMA NEDİR? ==
 
@@ -35,7 +35,7 @@ Klasör yapısı (ZIP açılınca):
 
 (Terminal varsa 4., 5. ve 8. adımları "bash ~/hijyenlab-satis-asistani/kur.sh" tek komutla yapar; aşağıdakiler elle kurulum içindir.)
 
-1. Alt alan adı: panel.hijyenlab.com oluşturun ve AutoSSL ile HTTPS sertifikası verin (HTTP -> HTTPS yönlendirmesi açık olsun).
+1. Alt alan adı: panel.hijyenlab.com oluşturun. DNS Cloudflare'e alındıysa Cloudflare > DNS'e elle A kaydı ekleyin (Ad: panel, Değer: 31.210.57.74, "DNS only" / gri bulut); cPanel bu kaydı oraya eklemez. Sonra AutoSSL ile HTTPS sertifikası verin (HTTP -> HTTPS yönlendirmesi açık olsun).
 
 2. Dosyalar: ZIP'i ev dizinine açın (ör. /home/KULLANICI/hijyenlab-satis-asistani/). Web kök dizini (public_html) içine KOYMAYIN.
 
@@ -67,24 +67,25 @@ Klasör yapısı (ZIP açılınca):
 5. Cron (saatlik): cPanel > Cron Jobs > Once Per Hour:
      cd /home/KULLANICI/hijyenlab-satis-asistani/satis-asistani && /home/KULLANICI/virtualenv/hijyenlab-satis-asistani/satis-asistani/3.11/bin/python calistir.py otomatik >> cron.log 2>&1
    (Sanal ortam yolunu Setup Python App ekranının üstünde yazan "source ..." komutundan alın; sürüm numarası farklıysa düzeltin.)
-   Bu komut gelen kutusunu okur, taslak hazırlar, günlük yedek alır. MAİL GÖNDERMEZ.
+   Bu komut gelen kutusunu okur, taslak hazırlar, günlük yedek alır, 1 yılı dolan Atölye taleplerini siler. MAİL GÖNDERMEZ.
    Şifreler girilene kadar cron.log'da "Gelen kutusu: HATA: IMAP ayarları eksik" satırı görmek normaldir; diğer işler yine çalışır.
 
-6. DNS — SPF / DKIM / DMARC (19.12.2026 kontrolü: DNS bu hosting'de, ns1/ns2.cprapid.com; Cloudflare'de DEĞİL)
+6. DNS — SPF / DKIM / DMARC (24.12.2026 kontrolü: DNS henüz bu hosting'de, ns1/ns2.cprapid.com; Atölye paketinin 1. adımında Cloudflare'e alınacak)
    a) SPF: VAR (v=spf1 ip4:31.210.57.74 +a +mx ~all). Panel aynı sunucudan gönderdiği için yeterli. DOKUNMAYIN;
       ikinci bir v=spf1 kaydı eklemeyin. Bir gün başka bir gönderici eklenecekse aynı kayda "include:..." olarak
       birleştirilir (alan adında tek SPF kaydı olmalı).
    b) DKIM: VAR (default._domainkey). cPanel > Email Deliverability'de "Valid" görünmeli. "Repair" önerisi çıkarsa
       önce bize sorun.
-   c) DMARC: YOK. cPanel > Zone Editor > hijyenlab.com > + Add Record > TXT:
-        Ad: _dmarc.hijyenlab.com
+   c) DMARC: YOK. DNS Cloudflare'e alındıysa Cloudflare > DNS, alınmadıysa cPanel > Zone Editor içinde TXT kaydı
+      açın. _dmarc kaydı varsa EKLEMEYİN (yeni site talimatında da geçiyor; tam 1 tane olmalı):
+        Ad: _dmarc
         Değer: v=DMARC1; p=none
       p=none yalnız izleme modudur, hiçbir maili engellemez. (rua= eklemeyin: raporlar uygulamanın okuduğu info@
       kutusuna düşmesin.) Birkaç hafta sorun görülmezse ileride p=quarantine konuşulur.
-   d) Cloudflare: atolye.hijyenlab.com için alan adının nameserver'ı Cloudflare'e taşınacaksa ÖNCE bize haber verin.
-      Taşınırsa bütün kayıtlar (A, MX, SPF/TXT, default._domainkey, _dmarc, mail, panel) Cloudflare'e AYNEN girilmeli;
-      mail ile ilgili kayıtlar "DNS only" (gri bulut) olmalı. Yoksa info@ mail alamaz. Mümkünse nameserver'ı
-      değiştirmeden yalnız atolye alt alan adı için kayıt eklemek daha güvenlidir.
+   d) Cloudflare'e taşıma: Atölye paketinin 1. adımında anlatılıyor. Bütün kayıtlar (A, MX, SPF/TXT,
+      default._domainkey, mail ve diğerleri) AYNEN girilmeli ve "DNS only" (gri bulut) olmalı; yoksa info@ mail alamaz.
+      Taşımadan önce ve sonra dışarıdan info@'ya deneme maili atın, info@'dan dışarı da gönderin. Cloudflare hesabı
+      HijyenLab'ın kendi e-postasıyla açılmalı; şifresi Hakan Bey'de kalır.
    kur.sh SPF/DKIM/DMARC durumunu kendisi sorgulayıp KURULUM_RAPORU.txt'ye yazar.
 
 7. Dışa bağlantılar (sunucudan çıkışa açık olmalı; kur.sh ilk ikisini kendisi dener ve rapora yazar):

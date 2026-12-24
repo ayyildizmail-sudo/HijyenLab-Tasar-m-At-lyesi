@@ -87,7 +87,9 @@ def dns_kontrolleri(alan: str) -> list[tuple[str, str, str]]:
         sonuc.append(("DKIM (default)", "TAMAM" if dkim else "UYARI", "var" if dkim else "bulunamadı"))
         dmarc = [t for t in _txt(f"_dmarc.{alan}") if t.lower().startswith("v=dmarc1")]
         sonuc.append(("DMARC", "TAMAM" if len(dmarc) == 1 else "UYARI",
-                      dmarc[0] if len(dmarc) == 1 else "yok — Zone Editor'e TXT _dmarc: v=DMARC1; p=none eklenmeli"))
+                      dmarc[0] if len(dmarc) == 1 else
+                      f"{len(dmarc)} adet kayıt var (tam 1 olmalı; fazlası silinmeli)" if dmarc else
+                      f"yok — {'Cloudflare > DNS' if cf else 'cPanel > Zone Editor'} içine TXT _dmarc: v=DMARC1; p=none eklenmeli"))
     except Exception as h:
         sonuc.append(("DNS", "HATA", f"sorgulanamadı: {h}"))
     return sonuc
