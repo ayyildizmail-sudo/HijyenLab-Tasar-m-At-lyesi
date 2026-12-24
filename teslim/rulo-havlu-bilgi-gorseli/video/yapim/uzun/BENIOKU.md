@@ -30,3 +30,10 @@ Elde paket: `gpaket.py` dokunulmamış gerçek fotoğrafı (onceki_paket_muyesse
 ## eller.py (gerçek eller, gerçek ürün)
 `python3 eller.py pizza|bahce bas adim`. El görüntüsü kullanıcının kendi videosudur (altın desenli rulo paket: açma 340-406, havluyu yayma 480-560, el/kol silme 834-990. kareler). Yüz yok.
 Coverr: homemade-pizza-2472 (pz0), woman-making-a-dough-2982 (pz28), a-man-grates-parmesan-cheese-6573 (pz35), ayrıca ko6, ko35, ko70, ko95. Ham dosyalar depoya konmaz.
+
+## Ücretsiz yapay zekâ ile insan + havlu (HijyenLab_Kadin_Havlu_Deneme.mp4)
+Hugging Face bedava hesabı, özel bağlayıcı: `https://huggingface.co/mcp?login&gradio=Upsampler/qwen-image-edit,mcp-tools/wan-2-2-first-last-frame`. Hazır "Hugging Face" bağlayıcısı araç çalıştırmaz.
+1. Stok kare (ye30, 221. kare) dikey kırpılır, qwen-image-edit ile pizza yerine beyaz havlu konur (steps 4, seed 7).
+2. Aynı kareden ikinci duruş üretilir (seed 11).
+3. wan first-last-frame iki kare arasını 4 sn videoya çevirir (steps 6, 480×848), sonra ffmpeg ile 1080×1920.
+Bedava pay günde 5 dakika. Yalnız ürün fotoğrafı ve stok kare yüklenir.
