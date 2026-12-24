@@ -2,9 +2,13 @@
 {% block icerik %}
 <h2>Yeni teklif</h2>
 {% if mail_id %}<div class="bilgi">Bilgiler gelen mailin teklif kartından dolduruldu. Kontrol edip eksikleri tamamlayın.</div>{% endif %}
+{% if talep %}<div class="bilgi">Bilgiler Atölye talebinden dolduruldu: <b>{{ talep.urun }} · {{ talep.adet }}</b>{% if talep.tasarim_no %} · Tasarım {{ talep.tasarim_no }}{% endif %}
+  <pre class="kart-metin">{{ talep.notlar }}</pre>Zemin ve baskı renklerini siz kontrol edin. Atölye logo dosyasını göndermez; müşteriden gelen logoyu yükleyin.
+  {% if on.urun1 == '' %}<br><b>Bu ürün için fiyat otomatik hesaplanmıyor; ürünü elle seçin ya da teklifi elle hazırlayın.</b>{% endif %}</div>{% endif %}
 <form method="post" enctype="multipart/form-data" action="{{ url_for('teklif_yeni') }}">
   <input type="hidden" name="csrf" value="{{ csrf }}">
   {% if mail_id %}<input type="hidden" name="mail" value="{{ mail_id }}">{% endif %}
+  {% if talep %}<input type="hidden" name="atolye" value="{{ talep.id }}">{% endif %}
   <div class="kart">
     <h3>Müşteri</h3>
     <div class="izgara">
@@ -32,7 +36,7 @@
   <div class="kart">
     <h3>Seçenek {{ i }}{% if i > 1 %} <span class="soluk">(isteğe bağlı: aynı görselde ayrı fiyatlanır)</span>{% endif %}</h3>
     <div class="izgara">
-      <label>Ürün<br><select name="urun{{ i }}" style="width:100%">{% if i > 1 %}<option value="">—</option>{% endif %}
+      <label>Ürün<br><select name="urun{{ i }}" style="width:100%" {% if i == 1 %}required{% endif %}>{% if i > 1 or (talep and not on.urun1) %}<option value="">—</option>{% endif %}
         {% for kod, ad in urunler.items() %}<option value="{{ kod }}" {% if on['urun' ~ i] == kod %}selected{% endif %}>{{ ad }} ({{ kod }})</option>{% endfor %}</select></label>
       <label>Zemin<br><select name="zemin{{ i }}" style="width:100%">
         {% for z in zeminler %}<option {% if (on['zemin' ~ i] or 'beyaz') == z %}selected{% endif %}>{{ z }}</option>{% endfor %}</select></label>

@@ -458,6 +458,51 @@ def cevap_yaz(mail: dict, s: Siniflandirma, onceki_yazisma: str = "", hesaplanan
     return CevapTaslagi(konu="", metin=metin, insan_bakmali=insan)
 
 
+# --- Atölye'den gelen talebe cevap ----------------------------------------------------------
+
+def atolye_dili(notlar: str) -> str:
+    """Yurt dışı talebinin dili ('de', 'en' ...); yurt içi talepte 'tr'."""
+    m = re.search(r"^Yurt dışı · dil ([a-z]{2})\b", notlar or "", re.M)
+    return m.group(1) if m else "tr"
+
+
+def atolye_cevabi(t: dict) -> tuple[str, str]:
+    """Atölye talebine (konu, metin): 'talebinizi aldık'. Türkçe dışındaki talepler İngilizce cevaplanır.
+    Atölye logoyu sunucuya göndermediği için baskılı işlerde logo dosyası istenir."""
+    notlar = t.get("notlar") or ""
+    turkce = atolye_dili(notlar) == "tr"
+    baskisiz = "Baskı: Baskısız" in notlar
+    adet = _tek_satir(t.get("adet"), 40)
+    if adet.isdigit():
+        adet = f"{int(adet):,}".replace(",", ".") + " adet" if turkce else f"{int(adet):,} pcs"
+    elif not turkce:
+        adet = adet.replace("koli", "cartons")
+    urun = _tek_satir(t.get("urun"), 100)
+    if not turkce:
+        for tr, en in (("Rulo Islak Havlu", "rolled wet towel"), ("Katlı Islak Havlu", "folded wet towel"),
+                       ("Islak Mendil", "wet wipe"), ("Pamuk Havlu", "cotton towel")):
+            urun = urun.replace(tr, en)
+    alanlar = (("Ürün", "Product", urun), ("Miktar", "Quantity", adet),
+               ("Teslimat", "Delivery", _tek_satir(t.get("sehir"), 100)),
+               ("Tasarım no", "Design no", _tek_satir(t.get("tasarim_no"), 40)))
+    bilgi = "\n".join(f"- {tr if turkce else en}: {deger}" for tr, en, deger in alanlar if deger)
+    kisi = _tek_satir(t.get("ad"))
+    if turkce:
+        hitap = f"Merhaba {kisi}," if kisi else "Merhaba,"
+        logo = "" if baskisiz else ("Baskı için logonuzu bu maile yanıt olarak göndermeniz yeterli (varsa vektörel, "
+                                    "yoksa yüksek çözünürlüklü dosya).")
+        parca = [hitap, "Tasarım Atölyesi'nden gönderdiğiniz talebi aldık, teşekkür ederiz.", bilgi,
+                 "Size özel teklifimizi hazırlayıp bu adrese göndereceğiz. Değiştirmek istediğiniz bir şey varsa "
+                 "yazmanız yeterli.", logo, NUMUNE_TEKLIFI, "Saygılarımızla,\n" + imza()]
+        return "Tasarım Atölyesi talebinizi aldık", "\n\n".join(p for p in parca if p)
+    logo = "" if baskisiz else ("For printing, please reply to this e-mail with your logo file (vector if available, "
+                                "otherwise high resolution).")
+    parca = [f"Hello {kisi}," if kisi else "Hello,", "Thank you for your request through our Design Studio.", bilgi,
+             "We will prepare your quotation and send it to this address. If you would like to change anything, "
+             "just let us know.", logo, "Kind regards,\n" + imza()]
+    return "We have received your HijyenLab request", "\n\n".join(p for p in parca if p)
+
+
 # --- Tanıtım ve hatırlatma ----------------------------------------------------------------
 
 # Konu satırı: 3-6 kelime, işletme adını içerir, soru değil, spam kelimesi yok

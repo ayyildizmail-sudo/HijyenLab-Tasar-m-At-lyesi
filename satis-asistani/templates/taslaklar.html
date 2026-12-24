@@ -25,6 +25,9 @@
     <button type="button" class="ikincil" onclick="navigator.clipboard.writeText(document.getElementById('kart{{ t.id }}').innerText).then(()=>this.textContent='Kopyalandı')">Kopyala</button>
   </div>
   {% endif %}
+  {% if t.atolye_id %}
+  <div class="bilgi"><b>Atölye'den gelen talebin cevabı.</b> <a class="dugme" href="{{ url_for('teklif_yeni', atolye=t.atolye_id) }}">Teklif hazırla</a></div>
+  {% endif %}
   {% if t.hesaplanan_teklif %}
   <div class="bilgi"><b>Kodla hesaplanan teklif</b> (taslaktaki rakamlar buradan gelir)<pre class="kart-metin">{{ t.hesaplanan_teklif }}</pre></div>
   {% endif %}

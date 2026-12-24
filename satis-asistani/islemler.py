@@ -1,6 +1,7 @@
 """İş akışları: taslak üretme, gelen kutusunu işleme, onaylanan taslağı gönderme."""
 import hashlib
 import json
+import re
 import sqlite3
 from datetime import date, datetime
 from pathlib import Path
@@ -100,7 +101,9 @@ def sektor_eki(con, musteri: dict | None) -> str | None:
 
 # --- Tanıtım ve hatırlatma taslakları ---------------------------------------
 
-TANITIM_ADAYI = "durum='yeni' AND mevcut_musteri=0 AND eposta IS NOT NULL AND eposta!=''"
+# Atölye'ye adresini teklif almak için bırakan kişiye tanıtım maili gitmez (eposta_kaynak='atolye')
+TANITIM_ADAYI = ("durum='yeni' AND mevcut_musteri=0 AND eposta IS NOT NULL AND eposta!='' "
+                 "AND COALESCE(eposta_kaynak,'')!='atolye'")
 
 
 def tanitim_secenekleri(con) -> dict:
@@ -425,6 +428,62 @@ def _gelen_kutusunu_isle(ilerleme, klasor: str) -> dict:
                 ilerleme(f"  {m['kimden']}: {sonuc}")
         vt.imap_durumu_kaydet(con, klasor, yeni_uidvalidity, yeni_son_uid)
     return sayac
+
+
+# --- Atölye'den gelen talep ------------------------------------------------------
+
+_EPOSTA_KALIBI = re.compile(r"[^\s@<>,;:\"]+@[^\s@<>,;:\"]+\.[^\s@<>,;:\"]+")
+
+
+def atolye_talebini_isle(talep_id: int) -> str:
+    """Kaydedilmiş Atölye talebinden müşteri kaydı ve onay bekleyen 'talebinizi aldık' taslağı hazırlar.
+    Hiçbir şey göndermez. Kayıtlı müşteri ikinci kez açılmaz, bilgileri de değiştirilmez.
+    Dönüş: panelde talebin yanında görünen not."""
+    with vt.baglanti() as con:
+        con.execute("BEGIN IMMEDIATE")          # aynı anda gelen iki talep iki müşteri açmasın
+        t = con.execute("SELECT * FROM atolye_talep WHERE id=?", (talep_id,)).fetchone()
+        if not t or t["islem_notu"]:
+            return (t and t["islem_notu"]) or ""
+        t = dict(t)
+        adres = (t["eposta"] or "").strip().lower()
+        adres = adres if _EPOSTA_KALIBI.fullmatch(adres) else ""
+        sehir, _, ilce = (x.strip() for x in (t["sehir"] or "").partition("/"))
+        ad = " ".join((t["firma"] or t["ad"] or adres or t["telefon"]).split())
+
+        r = con.execute("SELECT id FROM musteri WHERE eposta=?", (adres,)).fetchone() if adres else None
+        mid = r["id"] if r else vt.mukerrer_bul(con, ad if t["firma"] else "", ilce, t["telefon"])
+        yeni = mid is None
+        if yeni:
+            mid = vt.musteri_ekle(con, ad=ad, eposta=adres, telefon=t["telefon"], sehir=sehir, ilce=ilce,
+                                  kaynak="atolye")
+        mus = dict(con.execute("SELECT * FROM musteri WHERE id=?", (mid,)).fetchone())
+        cikmis = mus["durum"] == "listeden_cikti" or bool(adres and vt.kara_listede_mi(con, adres))
+        con.execute("UPDATE musteri SET durum='ilgileniyor', son_temas=? WHERE id=? "
+                    "AND durum NOT IN ('listeden_cikti','musteri_oldu')", (vt.simdi(), mid))
+        # Müşteri kendisi yazdı: bekleyen tanıtım, hatırlatma ve takip taslakları gitmesin
+        con.execute("UPDATE taslak SET durum='reddedildi', hata='müşteri Atölye''den talep gönderdi' WHERE musteri_id=? "
+                    "AND tur IN ('tanitim','hatirlatma','teklif_takip') AND durum='onay_bekliyor'", (mid,))
+        con.execute("UPDATE teklif SET durum='cevap_geldi' WHERE musteri_id=? AND durum='gonderildi'", (mid,))
+
+        taslak_id = None
+        once = adres and con.execute(
+            "SELECT 1 FROM atolye_talep a JOIN taslak x ON x.id=a.taslak_id WHERE a.id!=? AND x.kime=? AND "
+            "(x.durum='onay_bekliyor' OR (a.tasarim_no!='' AND a.tasarim_no=?))",
+            (talep_id, adres, t["tasarim_no"])).fetchone()
+        if not adres:
+            sonuc = "Mail adresi yok: telefonla arayın."
+        elif cikmis:
+            sonuc = "Bu adres mail listesinden çıkmış ya da geçersiz: mail hazırlanmadı, telefonla arayın."
+        elif once:
+            sonuc = "Bu müşteriye cevap taslağı zaten hazırlanmıştı; ikincisi yazılmadı."
+        else:
+            konu, metin = kr.atolye_cevabi(t)
+            taslak_id = _taslak_kaydet(con, "cevap", adres, konu, metin, mus)
+            sonuc = "Cevap taslağı hazır, onayınızı bekliyor."
+        sonuc = ("Yeni müşteri kaydedildi. " if yeni else f"Kayıtlı müşteri: {mus['ad']}. ") + sonuc
+        con.execute("UPDATE atolye_talep SET musteri_id=?, taslak_id=?, islem_notu=? WHERE id=?",
+                    (mid, taslak_id, sonuc, talep_id))
+        return sonuc
 
 
 # --- Gönderme ------------------------------------------------------------------

@@ -6,7 +6,8 @@
   X-Atolye-Zaman (unix saniye), X-Atolye-Nonce (16-64 harf/rakam), X-Atolye-Imza.
 - Zamanı 5 dakikadan eski/ileri istek ve daha önce kullanılmış nonce reddedilir (tekrar gönderme işe yaramaz).
 - Müşteri izni (musteri_izni: true) yoksa talep alınmaz.
-- Gelen talep HİÇBİR ŞEY GÖNDERMEZ, hiçbir kaydı değiştirmez: yalnız "Atölye'den gelen talep, siz bakın" kaydı düşer.
+- Gelen talep HİÇBİR ŞEY GÖNDERMEZ: müşteri kaydı açılır (varsa ona bağlanır) ve mail adresi varsa "talebinizi aldık"
+  taslağı onay bekleyenlere düşer (islemler.atolye_talebini_isle).
 """
 import hashlib
 import hmac

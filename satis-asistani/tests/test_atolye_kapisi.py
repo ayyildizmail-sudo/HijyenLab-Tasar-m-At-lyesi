@@ -66,14 +66,14 @@ def test_izinsiz_veya_iletisimsiz_talep_alinmaz(monkeypatch):
     assert _sayi() == 0
 
 
-def test_gecerli_talep_yalniz_kayit_duser_hicbir_sey_gondermez(monkeypatch):
+def test_gecerli_talep_kaydedilir_hicbir_sey_gondermez(monkeypatch):
     import eposta
     gonderilen = []
     monkeypatch.setattr(eposta, "smtp_ile_gonder", lambda *a, **k: gonderilen.append(a))
     p = _panel(monkeypatch)
     c = p.app.test_client()
     with vt.baglanti() as con:
-        oncesi = {t: con.execute(f"SELECT COUNT(*) FROM {t}").fetchone()[0] for t in ("musteri", "taslak", "mail")}
+        oncesi = {t: con.execute(f"SELECT COUNT(*) FROM {t}").fetchone()[0] for t in ("mail", "teklif")}
     y = _istek(c, govde=json.dumps({"musteri_izni": True, "firma": "Örnek Otel", "eposta": "a@ornek.com",
                                      "adet": 5000, "fazla_alan": "kaydedilmez", "not": "x" * 5000}).encode())
     assert y.status_code == 200 and y.get_json()["tamam"]

@@ -18,6 +18,7 @@ from flask import Flask, abort, flash, redirect, render_template, request, send_
 import atolye_kapisi
 import iletisim_metinleri as im
 import islemler
+import kurallar
 import musteri_bul
 import teklif_gorseli as tg
 import veritabani as vt
@@ -147,7 +148,7 @@ def csrf_kontrol():
 
 @app.post("/atolye/talep")
 def atolye_talep():
-    """Atölye'den imzalı talep. Hiçbir şey göndermez; yalnız 'siz bakın' kaydı düşer."""
+    """Atölye'den imzalı talep. Hiçbir şey göndermez; müşteri kaydı ve onay bekleyen cevap taslağı hazırlar."""
     simdi = time.time()
     h = request.headers
     try:
@@ -161,6 +162,10 @@ def atolye_talep():
         if not vt.atolye_nonce_kullan(con, h["X-Atolye-Nonce"], simdi, atolye_kapisi.ZAMAN_PENCERESI_SN):
             return app.response_class("", status=409)
         tid = vt.atolye_talep_ekle(con, t)
+    try:                    # talep artık kayıtlı; buradaki hata onu kaybettirmez, panelde "siz bakın" diye durur
+        islemler.atolye_talebini_isle(tid)
+    except Exception:
+        app.logger.exception("Atölye talebi %s işlenemedi", tid)
     return {"tamam": True, "no": tid}
 
 
@@ -168,7 +173,8 @@ def atolye_talep():
 @giris_gerekli
 def atolye_talepleri():
     with vt.baglanti() as con:
-        talepler = con.execute("SELECT * FROM atolye_talep ORDER BY bakildi, id DESC LIMIT 200").fetchall()
+        talepler = con.execute("SELECT a.*, x.durum taslak_durum FROM atolye_talep a LEFT JOIN taslak x ON x.id=a.taslak_id "
+                               "ORDER BY a.bakildi, a.id DESC LIMIT 200").fetchall()
     return render_template("atolye.html", talepler=talepler)
 
 
@@ -220,7 +226,7 @@ def ozet():
         durumlar = con.execute("SELECT durum, COUNT(*) n FROM musteri GROUP BY durum ORDER BY n DESC").fetchall()
         bekleyen = con.execute("SELECT tur, COUNT(*) n FROM taslak WHERE durum='onay_bekliyor' GROUP BY tur").fetchall()
         bugun = vt.bugun_giden_tanitim_sayisi(con)
-        epostali = con.execute("SELECT COUNT(*) FROM musteri WHERE durum='yeni' AND eposta!=''").fetchone()[0]
+        epostali = con.execute(f"SELECT COUNT(*) FROM musteri WHERE {islemler.TANITIM_ADAYI}").fetchone()[0]
         cikis = con.execute("SELECT COUNT(*) FROM mail WHERE cikis_incele=1").fetchone()[0]
         islenemeyen = con.execute("SELECT COUNT(*) FROM mail WHERE kategori='islenemedi' AND insan_baksin=1").fetchone()[0]
         deneme_kayit = vt.deneme_kaydi_sayisi(con)
@@ -277,7 +283,8 @@ def taslaklar():
     with vt.baglanti() as con:
         liste = con.execute(
             "SELECT t.*, m.ad musteri_ad, m.tur musteri_tur, g.konu gelen_konu, g.metin gelen_metin, g.ozet gelen_ozet, "
-            "g.teklif_karti, g.guven, g.insan_baksin, g.ekler gelen_ekler, k.teklif_no, k.gorsel teklif_gorsel "
+            "g.teklif_karti, g.guven, g.insan_baksin, g.ekler gelen_ekler, k.teklif_no, k.gorsel teklif_gorsel, "
+            "(SELECT MAX(a.id) FROM atolye_talep a WHERE a.taslak_id=t.id) atolye_id "
             "FROM taslak t LEFT JOIN musteri m ON m.id=t.musteri_id LEFT JOIN mail g ON g.id=t.gelen_mail_id "
             "LEFT JOIN teklif k ON k.id=t.teklif_id "
             "WHERE t.durum='onay_bekliyor' ORDER BY (t.tur='cevap') DESC, t.id"
@@ -531,6 +538,17 @@ def _karttan_oku(kart: str) -> dict:
             "adet1": adet, "koku": d.get("Koku", "")}
 
 
+def _talepten_oku(t) -> dict:
+    """Atölye talebinden teklif formu ön değerleri. Ürün tanınmazsa boş bırakılır, siz seçersiniz."""
+    urun = kurallar.urun_kodu_bul(t["urun"] or "")
+    sehir, _, ilce = (x.strip() for x in (t["sehir"] or "").partition("/"))
+    koku = next((s.split(":", 1)[1].strip() for s in (t["notlar"] or "").splitlines() if s.startswith("Koku:")), "")
+    adet = (t["adet"] or "").strip()
+    return {"firma": t["firma"] or t["ad"], "kisi": t["ad"] if t["firma"] else "", "eposta": t["eposta"],
+            "teslim_yeri": f"{ilce}, {sehir}" if ilce else sehir, "koku": koku,
+            "urun1": urun if urun in TEKLIF_URUNLERI else "", "adet1": adet if adet.isdigit() else ""}
+
+
 def _form_secenekleri(f) -> list[tg.Secenek]:
     secenekler = []
     for i in (1, 2, 3):
@@ -577,6 +595,14 @@ def teklif_yeni():
     on = {}
     mail_id = request.values.get("mail", type=int)
     hazir_logolar = _mail_resimleri(mail_id) if mail_id else []
+    talep = None
+    if request.values.get("atolye", type=int):
+        with vt.baglanti() as con:
+            talep = con.execute("SELECT * FROM atolye_talep WHERE id=?", (request.values.get("atolye", type=int),)).fetchone()
+        if not talep:
+            abort(404)
+        if request.method == "GET":
+            on = _talepten_oku(talep)
     if request.method == "GET" and mail_id:
         with vt.baglanti() as con:
             g = con.execute("SELECT teklif_karti, kimden FROM mail WHERE id=?", (mail_id,)).fetchone()
@@ -606,14 +632,18 @@ def teklif_yeni():
             try:
                 tid = islemler.teklif_olustur(
                     f.get("firma", ""), f.get("eposta", ""), f.get("teslim_yeri", ""), _form_secenekleri(f), logo,
-                    kisi=f.get("kisi", ""), koku=f.get("koku", ""), gelen_mail_id=mail_id)
+                    kisi=f.get("kisi", ""), koku=f.get("koku", ""), gelen_mail_id=mail_id,
+                    musteri_id=talep["musteri_id"] if talep else None)
             except tg.TeklifHatasi as h:
                 flash(f"Teklif hazırlanamadı: {h}")
             else:
+                if talep:
+                    with vt.baglanti() as con:
+                        con.execute("UPDATE atolye_talep SET bakildi=1 WHERE id=?", (talep["id"],))
                 flash("Teklif hazırlandı. Görseli kontrol edin; uygunsa mail taslağını oluşturun.")
                 return redirect(url_for("teklif_goster", tid=tid))
     urunler = {k: fiyatlar()["urunler"][k]["ad"] for k in TEKLIF_URUNLERI}
-    return render_template("teklif_yeni.html", on=on, mail_id=mail_id, urunler=urunler,
+    return render_template("teklif_yeni.html", on=on, mail_id=mail_id, talep=talep, urunler=urunler,
                            hazir_logolar=[Path(y).name for y in hazir_logolar],
                            zeminler=list(tg.ZEMIN_RGB), logo_renkleri=list(tg.LOGO_RENK),
                            kokular=fiyatlar()["kokular"])

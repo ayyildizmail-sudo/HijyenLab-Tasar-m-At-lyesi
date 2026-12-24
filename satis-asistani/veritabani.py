@@ -122,7 +122,7 @@ CREATE TABLE IF NOT EXISTS dis_yedek (       -- haftalık şifreli dış yedek d
     aciklama TEXT
 );
 
-CREATE TABLE IF NOT EXISTS atolye_talep (    -- Atölye'den gelen talepler: hiçbir şey gönderilmez, siz bakarsınız
+CREATE TABLE IF NOT EXISTS atolye_talep (    -- Atölye'den gelen talepler: müşteri kaydı + onay bekleyen cevap taslağı
     id INTEGER PRIMARY KEY,
     zaman TEXT NOT NULL,
     firma TEXT, ad TEXT, eposta TEXT, telefon TEXT, sehir TEXT,
@@ -168,6 +168,7 @@ EK_SUTUNLAR = {
              "cikis_incele": "INTEGER NOT NULL DEFAULT 0"},
     "taslak": {"orijinal_metin": "TEXT", "profil_surumu": "TEXT", "bulgular": "TEXT", "hesaplanan_teklif": "TEXT",
                "ekler": "TEXT", "teklif_id": "INTEGER"},
+    "atolye_talep": {"musteri_id": "INTEGER", "taslak_id": "INTEGER", "islem_notu": "TEXT"},
 }
 
 
@@ -267,9 +268,21 @@ ATOLYE_SAKLAMA_GUN = 365      # Atölye müşteriye "talep kaydı en fazla 1 yı
 
 
 def eski_atolye_taleplerini_sil(con) -> int:
-    """Süresi dolan Atölye taleplerini siler (bakılmış olsun olmasın); başka hiçbir tabloya dokunmaz."""
+    """Süresi dolan Atölye taleplerini, gönderilmemiş taslaklarını ve yalnız bu talepten doğmuş, hiç yazışma ya da
+    teklif olmamış müşteri kayıtlarını siler. Yazışılan, teklif verilen ve başka kaynaktan gelen müşteriler kalır."""
     sinir = (simdi_dt() - timedelta(days=ATOLYE_SAKLAMA_GUN)).strftime("%Y-%m-%d %H:%M:%S")
-    return con.execute("DELETE FROM atolye_talep WHERE zaman <= ?", (sinir,)).rowcount
+    eskiler = con.execute("SELECT id, musteri_id, taslak_id FROM atolye_talep WHERE zaman <= ?", (sinir,)).fetchall()
+    for t in eskiler:
+        con.execute("DELETE FROM atolye_talep WHERE id=?", (t["id"],))
+        gonderilmemis = "SELECT id FROM taslak WHERE id=? AND durum IN ('onay_bekliyor','reddedildi','hata')"
+        con.execute(f"DELETE FROM denetim WHERE taslak_id IN ({gonderilmemis})", (t["taslak_id"],))
+        con.execute(f"DELETE FROM taslak WHERE id IN ({gonderilmemis})", (t["taslak_id"],))
+        con.execute("DELETE FROM musteri WHERE id=:i AND kaynak='atolye' AND mevcut_musteri=0 AND durum!='musteri_oldu' "
+                    "AND NOT EXISTS (SELECT 1 FROM atolye_talep WHERE musteri_id=:i) "
+                    "AND NOT EXISTS (SELECT 1 FROM taslak WHERE musteri_id=:i) "
+                    "AND NOT EXISTS (SELECT 1 FROM mail WHERE musteri_id=:i) "
+                    "AND NOT EXISTS (SELECT 1 FROM teklif WHERE musteri_id=:i)", {"i": t["musteri_id"]})
+    return len(eskiler)
 
 
 # --- İş kilidi (panel ve saatlik görev aynı işi aynı anda çalıştırmasın) -----------------
