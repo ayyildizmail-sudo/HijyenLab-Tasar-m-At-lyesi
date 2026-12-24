@@ -9,9 +9,10 @@
  * Kişisel veri veritabanına yazılmaz.
  * Spam koruması:
  *   - İstek bu siteden gelmeli: Origin, o yoksa Referer başlığı bu sitenin adresi olmalı; ikisi de yoksa reddedilir.
- *   - Gizli tuzak alanı (hp) doluysa robottur: e-posta gönderilmez, robota "tamam" denir.
- *   - Doldurma süresi (sure, milisaniye) yoksa ya da 3 saniyeden kısaysa robottur (aynı şekilde). Sayfa önbelleğiyle
- *     çakışmasın diye nonce kullanılmaz.
+ *   - Gizli tuzak alanı (hp) doluysa ya da doldurma süresi (sure, milisaniye) yoksa / 3 saniyeden kısaysa form şüphelidir.
+ *     Silinmez: konusu "[ŞÜPHELİ]" ile başlayan bir e-posta olarak gelir (otomatik doldurma kullanan gerçek müşteri kaybolmasın).
+ *     Şüpheliler için ayrı sınır vardır: günde en fazla 20; gerçek taleplerin 150'lik hakkını tüketmezler.
+ *     Sayfa önbelleğiyle çakışmasın diye nonce kullanılmaz.
  *   - Aynı IP'den 10 dakikada en fazla 5 gönderim ve sitenin tamamı için günde en fazla 150 e-posta. IP adresi
  *     saklanmaz: sayaç anahtarı, IP'nin sitenin gizli anahtarıyla alınmış özetidir (HMAC-SHA256), 10 dakikada silinir.
  */
@@ -36,7 +37,6 @@ function hijyenlab_form_kendi_sitemiz($url) {
 
 function hijyenlab_form_talep(WP_REST_Request $r) {
     $alici = 'info@hijyenlab.com';
-    $sessiz_tamam = new WP_REST_Response(array('ok' => true), 200);
 
     // 1) Yalnızca kendi sitemizden gelen istekler: Origin, yoksa Referer. İkisi de yoksa ya da başka siteyse: ret.
     $kaynak = (string) $r->get_header('origin');
@@ -45,22 +45,22 @@ function hijyenlab_form_talep(WP_REST_Request $r) {
         return new WP_REST_Response(array('ok' => false), 403);
     }
 
-    // 2) Tuzak alanı doluysa robot: sessizce "tamam" de
-    if (trim((string) $r->get_param('hp')) !== '') return $sessiz_tamam;
-
-    // 3) Doldurma süresi: sayfa açıldıktan sonra 3 saniyeden kısa sürede gönderilen (ya da süre bilgisi
-    //    olmayan) form robottur. Nonce yok: sayfalar önbellekten gelir, nonce bayatlar.
+    // 2) Şüpheli mi? Tuzak alanı dolu ya da form 3 saniyeden kısa sürede gönderilmiş (ya da süre bilgisi yok).
+    //    Sessizce silinmez; "[ŞÜPHELİ]" konusuyla gelir. Nonce yok: sayfalar önbellekten gelir, nonce bayatlar.
+    $neden = array();
+    if (trim((string) $r->get_param('hp')) !== '') $neden[] = 'gizli alan dolu';
     $sure = $r->get_param('sure');
-    if ($sure === null || $sure === '' || !is_numeric($sure) || (int) $sure < 3000) return $sessiz_tamam;
+    if ($sure === null || $sure === '' || !is_numeric($sure) || (int) $sure < 3000) $neden[] = '3 saniyeden kısa sürede gönderildi';
+    $supheli = !empty($neden);
 
-    // 4) Hız sınırı: IP başına 10 dakikada 5, site geneli günde 150 gönderim. Düz IP hiçbir yere yazılmaz.
+    // 3) Hız sınırı: IP başına 10 dakikada 5; site geneli günde 150 gönderim, şüpheliler için ayrıca günde 20. Düz IP hiçbir yere yazılmaz.
     $ip  = isset($_SERVER['REMOTE_ADDR']) ? (string) $_SERVER['REMOTE_ADDR'] : '';
     $key = 'hl_form_' . substr(hash_hmac('sha256', $ip, wp_salt('nonce')), 0, 32);
     $say = (int) get_transient($key);
     if ($say >= 5) return new WP_REST_Response(array('ok' => false, 'hata' => 'cok'), 429);
-    $gun_key = 'hl_form_gun_' . wp_date('Ymd');
+    $gun_key = ($supheli ? 'hl_form_sup_' : 'hl_form_gun_') . wp_date('Ymd');
     $gun = (int) get_transient($gun_key);
-    if ($gun >= 150) return new WP_REST_Response(array('ok' => false, 'hata' => 'cok'), 429);
+    if ($gun >= ($supheli ? 20 : 150)) return new WP_REST_Response(array('ok' => false, 'hata' => 'cok'), 429);
 
     $mesaj = trim(wp_strip_all_tags((string) $r->get_param('m')));
     $mesaj = mb_substr($mesaj, 0, 3000);
@@ -78,13 +78,15 @@ function hijyenlab_form_talep(WP_REST_Request $r) {
     $govde .= 'Sayfa: ' . $sayfa . "\n";
     $govde .= 'Zaman: ' . wp_date('d.m.Y H:i') . "\n";
 
+    if ($supheli) $govde .= 'Şüpheli sayılma nedeni: ' . implode(', ', $neden) . "\n";
+
     $basliklar = array('Content-Type: text/plain; charset=UTF-8');
     // Ziyaretçi e-posta yazdıysa "Yanıtla" ona gitsin
     if (preg_match('/[A-Z0-9._%+\-]+@[A-Z0-9.\-]+\.[A-Z]{2,}/i', $mesaj, $e) && is_email($e[0])) {
         $basliklar[] = 'Reply-To: ' . $e[0];
     }
 
-    $konu = 'Web sitesi formu' . ($dil && $dil !== 'tr' ? ' (' . strtoupper($dil) . ')' : '') . ': yeni talep';
+    $konu = ($supheli ? '[ŞÜPHELİ] ' : '') . 'Web sitesi formu' . ($dil && $dil !== 'tr' ? ' (' . strtoupper($dil) . ')' : '') . ': yeni talep';
     $ok   = wp_mail($alici, $konu, $govde, $basliklar);
 
     return new WP_REST_Response(array('ok' => (bool) $ok), $ok ? 200 : 500);

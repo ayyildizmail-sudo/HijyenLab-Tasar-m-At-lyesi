@@ -1,4 +1,4 @@
-<link rel="stylesheet" href="/wp-content/uploads/hijyenlab-site/hl-ana-es-97272752.css">
+<link rel="stylesheet" href="/wp-content/uploads/hijyenlab-site/hl-ana-es-47b0900a.css">
 
 
 <!-- HijyenLab · Ana sayfa (ES) · TEK PARÇA
@@ -473,9 +473,9 @@ if(location.hash==='#hl-atolye-uygulama')ac();})();</script>
       f.querySelectorAll('input[type=text],input[type=tel],input[type=email],select,textarea').forEach(function(el){var v=el.value.trim();if(el.name==='hl-web')return;if(el.tagName==='SELECT'&&el.selectedIndex===0)v='';if(v)sat.push(ad(el)+': '+v);});
       var kod='';try{kod=sessionStorage.getItem('hl_rk')||'';}catch(x){}if(kod)sat.push('('+kod+')');
       window.dataLayer=window.dataLayer||[];(function(){window.dataLayer.push(arguments);})('event','hl_form',{dil:document.documentElement.lang||'',kanal:wa?'whatsapp':'eposta'});window.dataLayer.push({event:'hl_form'});
-      var n=f.querySelector('.hl-form-not'),hp=f.querySelector('input[name=hl-web]'),g=JSON.stringify({m:sat.join('\n'),dil:document.documentElement.lang||'',s:location.pathname,hp:hp?hp.value:'',sure:Date.now()-t0});function yaz(a,h){if(!n)return;n.textContent=n.getAttribute(a);n.classList.toggle('hl-hata',!!h);n.hidden=false;}
-      if(wa){yaz('data-wa');try{fetch('/wp-json/hijyenlab/v1/talep',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:g}).catch(function(){});}catch(x){}var u='https://wa.me/905425699869'+'?te'+'xt='+encodeURIComponent(sat.join('\n'));var w=window.open(u,'_blank');if(w){try{w.opener=null;}catch(x){}}else{location.href=u;}return;}
-      var bt=f.querySelector('button.hl-eposta-dugme');if(bt)bt.disabled=true;yaz('data-gidiyor');fetch('/wp-json/hijyenlab/v1/talep',{method:'POST',headers:{'Content-Type':'application/json'},body:g}).then(function(r){return r.json().then(function(j){return r.ok&&j&&j.ok;});}).catch(function(){return false;}).then(function(ok){if(bt)bt.disabled=false;if(ok){yaz('data-tamam');f.reset();t0=Date.now();}else yaz('data-hata',1);});});})();
+      var n=f.querySelector('.hl-form-not'),hp=f.querySelector('input[name=hl-web]'),g=JSON.stringify({m:sat.join('\n'),dil:document.documentElement.lang||'',s:location.pathname,hp:hp?hp.value:'',sure:Date.now()-t0});function yaz(a,h){if(!n)return;n.textContent='';n.getAttribute(a).split(/(info@hijyenlab\.com|0542 569 98 69)/).forEach(function(t,i){if(i%2){var l=document.createElement('a');l.href=t.indexOf('@')>-1?'mailto:'+t:'tel:+905425699869';l.textContent=t;l.dir='ltr';n.appendChild(l);}else n.appendChild(document.createTextNode(t));});n.classList.toggle('hl-hata',!!h);n.classList.toggle('hl-tamam',a==='data-tamam');n.hidden=false;}function sonuc(r){return r.json().then(function(j){return r.ok&&j&&j.ok;});}
+      if(wa){yaz('data-wa');try{fetch('/wp-json/hijyenlab/v1/talep',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:g}).then(sonuc).catch(function(){return false;}).then(function(ok){yaz(ok?'data-tamam':'data-hata',!ok);});}catch(x){yaz('data-hata',1);}var u='https://wa.me/905425699869'+'?te'+'xt='+encodeURIComponent(sat.join('\n'));var w=window.open(u,'_blank');if(w){try{w.opener=null;}catch(x){}}else{location.href=u;}return;}
+      var bt=f.querySelector('button.hl-eposta-dugme');if(bt)bt.disabled=true;yaz('data-gidiyor');fetch('/wp-json/hijyenlab/v1/talep',{method:'POST',headers:{'Content-Type':'application/json'},body:g}).then(sonuc).catch(function(){return false;}).then(function(ok){if(bt)bt.disabled=false;if(ok){yaz('data-tamam');f.reset();t0=Date.now();}else yaz('data-hata',1);});});})();
       </script>
       </div></div></div>
 </div></div>

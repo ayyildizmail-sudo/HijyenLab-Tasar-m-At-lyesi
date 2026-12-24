@@ -232,7 +232,8 @@ Header always set Referrer-Policy "strict-origin-when-cross-origin"
       temizlemeye gerek yok (WordPress gri bulutta).
 
   2.8 TEST: YAYIN_GUNU_TEST_LISTESI.txt (11 dil, telefon ve bilgisayar). Form denemesinde formu en az 3 saniye
-      sonra gönderin (daha hızlı gönderim sessizce "tamam" der ama e-posta gitmez; bu koruma, hata değil).
+      sonra gönderin (daha hızlı gönderim "[ŞÜPHELİ]" konusuyla gelir; bu koruma, hata değil). Başarılı gönderimde formun altında
+      "Talebiniz bize ulaştı" yazısı çıkmalı; "gönderilemedi" çıkarsa WP Mail SMTP ayarını kontrol edin.
 
   2.9 SEARCH CONSOLE
       - Ayarlar → Okuma: "Arama motorlarının bu siteyi dizine eklemesini engelle" kutusu BOŞ.

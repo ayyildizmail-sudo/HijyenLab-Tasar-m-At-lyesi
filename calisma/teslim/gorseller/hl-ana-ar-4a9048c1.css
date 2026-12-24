@@ -1022,3 +1022,10 @@ html .hl-tam-bar button:focus-visible{outline:3px solid #fff;outline-offset:-4px
 html.hl-tam-acik body .hl-devam{display:none!important}
 .hl-at .hl-baslat[hidden]{display:none}
 html.hl-tam-acik body .hl-at{z-index:2147483000!important}
+
+/* Form sonucu: ulaştı / gönderilemedi kutusu */
+html body .hl-il .hl-form .hl-form-not.hl-tamam,html body .hl-il .hl-form .hl-form-not.hl-hata{padding:12px 14px;border-radius:12px;border:1px solid;border-inline-start-width:5px;line-height:1.5;text-align:start}
+html body .hl-il .hl-form .hl-form-not.hl-tamam{color:#0b5a2d;background:#eef8f1;border-color:#0f7a3e}
+html body .hl-il .hl-form .hl-form-not.hl-hata{color:#8a350a;background:#fff5ee;border-color:#a8420c}
+html body .hl-il .hl-form .hl-form-not.hl-tamam::before{content:"✓ " / "";font-weight:800}
+html body .hl-il .hl-form .hl-form-not a{color:inherit;text-decoration:underline;white-space:nowrap}

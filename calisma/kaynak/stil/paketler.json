@@ -48,7 +48,8 @@
    "114-ana-dugme-kenar.css",
    "116-tablet-serit.css",
    "117-masaustu-menu.css",
-   "118-atolye-tam-ekran.css"
+   "118-atolye-tam-ekran.css",
+   "119-form-sonuc.css"
   ],
   "ana-bg": [
    "001-d7-mobil.css",
@@ -98,7 +99,8 @@
    "114-ana-dugme-kenar.css",
    "116-tablet-serit.css",
    "117-masaustu-menu.css",
-   "118-atolye-tam-ekran.css"
+   "118-atolye-tam-ekran.css",
+   "119-form-sonuc.css"
   ],
   "ana-de": [
    "001-d7-mobil.css",
@@ -148,7 +150,8 @@
    "114-ana-dugme-kenar.css",
    "116-tablet-serit.css",
    "117-masaustu-menu.css",
-   "118-atolye-tam-ekran.css"
+   "118-atolye-tam-ekran.css",
+   "119-form-sonuc.css"
   ],
   "ana-el": [
    "001-d7-mobil.css",
@@ -198,7 +201,8 @@
    "114-ana-dugme-kenar.css",
    "116-tablet-serit.css",
    "117-masaustu-menu.css",
-   "118-atolye-tam-ekran.css"
+   "118-atolye-tam-ekran.css",
+   "119-form-sonuc.css"
   ],
   "ana-en": [
    "001-d7-mobil.css",
@@ -248,7 +252,8 @@
    "114-ana-dugme-kenar.css",
    "116-tablet-serit.css",
    "117-masaustu-menu.css",
-   "118-atolye-tam-ekran.css"
+   "118-atolye-tam-ekran.css",
+   "119-form-sonuc.css"
   ],
   "ana-es": [
    "001-d7-mobil.css",
@@ -298,7 +303,8 @@
    "114-ana-dugme-kenar.css",
    "116-tablet-serit.css",
    "117-masaustu-menu.css",
-   "118-atolye-tam-ekran.css"
+   "118-atolye-tam-ekran.css",
+   "119-form-sonuc.css"
   ],
   "ana-fr": [
    "001-d7-mobil.css",
@@ -348,7 +354,8 @@
    "114-ana-dugme-kenar.css",
    "116-tablet-serit.css",
    "117-masaustu-menu.css",
-   "118-atolye-tam-ekran.css"
+   "118-atolye-tam-ekran.css",
+   "119-form-sonuc.css"
   ],
   "ana-it": [
    "001-d7-mobil.css",
@@ -398,7 +405,8 @@
    "114-ana-dugme-kenar.css",
    "116-tablet-serit.css",
    "117-masaustu-menu.css",
-   "118-atolye-tam-ekran.css"
+   "118-atolye-tam-ekran.css",
+   "119-form-sonuc.css"
   ],
   "ana-ro": [
    "001-d7-mobil.css",
@@ -448,7 +456,8 @@
    "114-ana-dugme-kenar.css",
    "116-tablet-serit.css",
    "117-masaustu-menu.css",
-   "118-atolye-tam-ekran.css"
+   "118-atolye-tam-ekran.css",
+   "119-form-sonuc.css"
   ],
   "ana-ru": [
    "001-d7-mobil.css",
@@ -498,7 +507,8 @@
    "114-ana-dugme-kenar.css",
    "116-tablet-serit.css",
    "117-masaustu-menu.css",
-   "118-atolye-tam-ekran.css"
+   "118-atolye-tam-ekran.css",
+   "119-form-sonuc.css"
   ],
   "ana-tr": [
    "001-d7-mobil.css",
@@ -547,7 +557,8 @@
    "114-ana-dugme-kenar.css",
    "116-tablet-serit.css",
    "117-masaustu-menu.css",
-   "118-atolye-tam-ekran.css"
+   "118-atolye-tam-ekran.css",
+   "119-form-sonuc.css"
   ],
   "urun-01": [
    "002-kesit.css",
