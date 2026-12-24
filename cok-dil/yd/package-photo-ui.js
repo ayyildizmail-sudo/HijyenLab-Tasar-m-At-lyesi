@@ -21,6 +21,7 @@
     + '<a id="photoFrameDesigner" class="photoFrameDesigner" target="_blank" rel="noopener">Fotoğraf net değil — tasarımcımız hazırlasın</a></div>'
     + '<div id="photoFrameResult" hidden><h1>Logonuz böyle mi görünüyor?</h1>'
     + '<p class="subtitle">Tüm harfler ve parçalar duruyor mu kontrol edin. Bu bir önizlemedir; baskı dosyası ekibimizce ayrıca hazırlanır.</p>'
+    + '<p id="photoFrameWarning" class="actionHelp" role="status" hidden></p>'
     + '<div class="transparentGrid photoFrameResultImage"><img id="photoFrameExtracted" alt="Fotoğraftan ayrılan logo"></div>'
     + '<div class="photoFrameActions"><button id="photoFrameAdjust" class="outline" type="button">Çerçeveyi düzelt</button>'
     + '<button id="photoFrameApply" class="primary" type="button">Evet</button></div>'
@@ -35,7 +36,7 @@
   design.parentNode.insertBefore(panel, design);
   const $ = id => doc.getElementById(id), canvas = $('photoFrameCanvas'), ctx = canvas.getContext('2d'), stage = $('photoFrameStage'), box = $('photoFrameBox');
   const handles = Array.from(panel.querySelectorAll('.photoFrameHandle'));
-  let source = null, rect = null, drag = null, result = null, busy = false, operation = 0, photoFile = null, applying = false;
+  let source = null, pack = null, rect = null, drag = null, result = null, busy = false, operation = 0, photoFile = null, applying = false;
   const owned = new WeakSet();   // çerçeve ekranına alınan fotoğraflar
 
   const { DEFAULT_RECT, moveCorner, moveRect, rotateRect } = F;
@@ -57,6 +58,14 @@
   function point(e) {
     const r = canvas.getBoundingClientRect();
     return { x: clamp((e.clientX - r.left) / r.width, 0, 1), y: clamp((e.clientY - r.top) / r.height, 0, 1) };
+  }
+  function findPackage() {
+    try {
+      const k = Math.min(1, 840 / Math.max(source.width, source.height)), c = doc.createElement('canvas');
+      c.width = Math.max(1, Math.round(source.width * k)); c.height = Math.max(1, Math.round(source.height * k));
+      const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(source, 0, 0, c.width, c.height);
+      return root.PhotoPackage ? root.PhotoPackage.detect(g.getImageData(0, 0, c.width, c.height).data, c.width, c.height) : null;
+    } catch { return null; }
   }
   function changed() { operation++; result = null; paint(); }
   for (const el of handles) {
@@ -104,16 +113,19 @@
     if (!source || busy) return;
     const c = doc.createElement('canvas'); c.width = source.height; c.height = source.width;
     const g = c.getContext('2d'); g.translate(c.width, 0); g.rotate(Math.PI / 2); g.drawImage(source, 0, 0);
-    source = c; rect = rotateRect(rect || DEFAULT_RECT); layout(); changed();
+    source = c; rect = rotateRect(rect || DEFAULT_RECT); pack = findPackage(); layout(); changed();
     track('dondur');
   });
 
+  const straightened = q => !!q && !!(q.skew?.applied || q.perspective?.applied || q.cylinder?.applied || q.frame?.turned || q.lines);
   function selectedPixels() {
     const { sx, sy, sw, sh } = F.pixelBox(rect, source.width, source.height);
     const k = Math.min(1, 1200 / Math.max(sw, sh)), c = doc.createElement('canvas');
     c.width = Math.max(8, Math.round(sw * k)); c.height = Math.max(8, Math.round(sh * k));
     const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(source, sx, sy, sw, sh, 0, 0, c.width, c.height);
-    return { image: g.getImageData(0, 0, c.width, c.height), box: [sx, sy, sx + sw, sy + sh] };
+    const image = g.getImageData(0, 0, c.width, c.height);
+    const inPack = !!pack && root.PhotoPackage.isolate(image.data, c.width, c.height, rect, pack);
+    return { image, inPack, box: [sx, sy, sx + sw, sy + sh] };
   }
   const cutBox = r => r.box;
   function logoCanvas(r) {
@@ -160,16 +172,27 @@
     $('photoFrameMessage').textContent = t('Çerçevedeki renkler ayrılıyor…');
     try {
       await new Promise(r => (root.requestAnimationFrame || setTimeout)(r));
-      const sel = selectedPixels(), r = await separate(sel.image);
+      const sel = selectedPixels(), K = root.PhotoPackage; let r = await separate(sel.image);
       if (op !== operation) return;
+      const boxed = sel.inPack && !!r && r.ok && K.foreignGround(r.ground, pack);
+      if (boxed) {
+        const image = K.padded(sel.image.data, sel.image.width, sel.image.height, pack), again = await separate(image);
+        if (op !== operation) return;
+        if (again && again.ok && again.reliable && !again.ground) { r = again; sel.image = image; }
+      }
       if (!r) { result = null; track('sure-asimi'); view('team'); return; }
       if (!r.ok || !r.reliable) { result = null; track('guvenilmez:' + (r.reasons || [r.reason]).join(',')); view('team'); return; }
+      if (!boxed && r.ground && sel.inPack && pack.colored) r = { ...r, ground: pack.color };
       const cut = logoCanvas(r), blob = await new Promise(res => cut.toBlob(res, 'image/png'));
       if (op !== operation) return;
       if (!blob) { view('team'); return; }
       const pb = cutBox(r), pad = Math.max(8, Math.round(0.04 * Math.max(pb[2] - pb[0], pb[3] - pb[1])));
       const pattern = r.pattern ? { ...r.pattern, origin: [r.pattern.origin[0] - pb[0] + pad, r.pattern.origin[1] - pb[1] + pad], sourceWidth: cut.width, sourceHeight: cut.height } : null;
-      result = { file: new File([blob], 'fotograftan-ayrilan-logo.png', { type: 'image/png' }), inks: r.inks, ground: r.ground, box: sel.box, quality: r.quality, pattern };
+      result = { file: new File([blob], 'fotograftan-ayrilan-logo.png', { type: 'image/png' }), inks: r.inks, ground: r.ground, box: sel.box, quality: r.quality, pattern, packageGround: (!boxed && r.ground) || (sel.inPack && pack.colored ? pack.color : null) };
+      const warning = !K ? '' : K.missingInk(sel.image.data, sel.image.width, sel.image.height, r.data, r.width, r.height, straightened(r.quality))
+        ? 'Logonuzdaki bazı yazılar eksik kalmış olabilir. Eksik varsa “Çerçeveyi düzelt” ile çerçeveyi yalnız logonuzun etrafına getirin.'
+        : !sel.inPack && K.boxedGround(r.data, r.width, r.height, r.box, r.inks) ? 'Paketin rengi logo sanılmış olabilir. Yalnız logonuzu istiyorsanız “Çerçeveyi düzelt” ile çerçeveyi daraltın.' : '';
+      $('photoFrameWarning').textContent = warning ? t(warning) : ''; $('photoFrameWarning').hidden = !warning;
       $('photoFrameExtracted').src = cut.toDataURL('image/png');
       view('result'); track('ayrildi');
     } catch { if (op === operation) view('team'); }
@@ -191,7 +214,8 @@
         state.groundPattern = chosen.pattern && typeof logoImg !== 'undefined' && logoImg ? { ...chosen.pattern, logo: logoImg } : null;
         const source = root.processingSession?.getState?.().source?.sha256 || null, det = state.bgDetection?.color;
         const near = (a, b) => /^#[0-9a-f]{6}$/i.test(a || '') && /^#[0-9a-f]{6}$/i.test(b || '') && Math.hypot(...[1, 3, 5].map(i => parseInt(a.slice(i, i + 2), 16) - parseInt(b.slice(i, i + 2), 16))) <= 24;
-        state.sourcePackageGroundEvidence = chosen.ground && source ? { sourceIdentity: source, scope: 'package', reviewed: true, basis: 'product-region', color: near(det, chosen.ground) ? det : chosen.ground } : null;
+        const ground = chosen.packageGround;
+        state.sourcePackageGroundEvidence = ground && source ? { sourceIdentity: source, scope: 'package', reviewed: true, basis: 'product-region', color: near(det, ground) ? det : ground } : null;
         if (state.sourcePackageGroundEvidence && typeof applySourceGroundScope === 'function') applySourceGroundScope('native-artwork');
         try { if (root.recordProcessingDiagnostic) root.recordProcessingDiagnostic('package-photo-frame-source', JSON.stringify({ box: chosen.box, inks: chosen.inks, ground: chosen.ground, quality: chosen.quality })); } catch { /* isteğe bağlı */ }
         if (typeof refresh === 'function') refresh();
@@ -216,7 +240,7 @@
       const k = Math.min(1, 2400 / Math.max(bitmap.width, bitmap.height)), c = doc.createElement('canvas');
       c.width = Math.round(bitmap.width * k); c.height = Math.round(bitmap.height * k); c.getContext('2d').drawImage(bitmap, 0, 0, c.width, c.height);
       if (bitmap.close) bitmap.close();
-      source = c; rect = { ...(options.rect || DEFAULT_RECT) }; result = null; busy = false; drag = null;
+      source = c; pack = findPackage(); rect = { ...(options.rect || pack?.rect || DEFAULT_RECT) }; result = null; busy = false; drag = null;
       layout(); designerLinks();
       hideOthers();
       panel.hidden = false; doc.body.classList.add('photoFrameOpen'); view('frame');
