@@ -341,7 +341,68 @@ function hlk_elementor_veri($html) {
 
 function hlk_html($s) {
     $f = HLK_VERI . 'html/' . $s['dosya'];
-    return is_readable($f) ? file_get_contents($f) : '';
+    $h = is_readable($f) ? file_get_contents($f) : '';
+    return $s['tur'] === 'yazi' ? hlk_yazi_tarihle($h, $s) : $h;
+}
+
+// 25.12.2026 (madde 11): blog yazısının tarihi = bu sitede GERÇEKTEN yayımlandığı gün. İlk yayında hlk_yazi_gun
+// seçeneğine yazılır; güncelleme ya da yeniden kurulum değiştirmez. Alan adı anahtarda durur: deneme sitesindeki
+// prova tarihi canlı siteye taşınmaz. "Her şeyi geri al" siler.
+function hlk_yazi_anahtar($s) {
+    return wp_parse_url((string) get_option('home'), PHP_URL_HOST) . '|' . $s['grup'] . '|' . $s['dil'];
+}
+function hlk_yazi_gunu($s) {
+    $g = get_option('hlk_yazi_gun', array());
+    $a = hlk_yazi_anahtar($s);
+    return is_array($g) && !empty($g[$a]) ? $g[$a] : wp_date('Y-m-d');
+}
+function hlk_yazi_gunu_yaz($s, $html) {
+    if ($s['tur'] !== 'yazi' || !preg_match('#<time datetime="([0-9-]{10})"#', $html, $m)) return;
+    $g = get_option('hlk_yazi_gun', array());
+    if (!is_array($g)) $g = array();
+    $a = hlk_yazi_anahtar($s);
+    if (!empty($g[$a])) return;
+    $g[$a] = $m[1];
+    update_option('hlk_yazi_gun', $g, false);
+}
+function hlk_tarih_yaz($gun, $dil) {
+    $ay = array(
+        'tr' => 'Ocak Şubat Mart Nisan Mayıs Haziran Temmuz Ağustos Eylül Ekim Kasım Aralık',
+        'en' => 'January February March April May June July August September October November December',
+        'de' => 'Januar Februar März April Mai Juni Juli August September Oktober November Dezember',
+        'fr' => 'janvier février mars avril mai juin juillet août septembre octobre novembre décembre',
+        'es' => 'enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre',
+        'ru' => 'января февраля марта апреля мая июня июля августа сентября октября ноября декабря',
+        'ro' => 'ianuarie februarie martie aprilie mai iunie iulie august septembrie octombrie noiembrie decembrie',
+        'ar' => 'يناير فبراير مارس أبريل مايو يونيو يوليو أغسطس سبتمبر أكتوبر نوفمبر ديسمبر',
+        'el' => 'Ιανουαρίου Φεβρουαρίου Μαρτίου Απριλίου Μαΐου Ιουνίου Ιουλίου Αυγούστου Σεπτεμβρίου Οκτωβρίου Νοεμβρίου Δεκεμβρίου',
+        'bg' => 'януари февруари март април май юни юли август септември октомври ноември декември',
+        'it' => 'gennaio febbraio marzo aprile maggio giugno luglio agosto settembre ottobre novembre dicembre');
+    list($y, $m, $g) = array_map('intval', explode('-', $gun));
+    $a = explode(' ', $ay[$dil]);
+    $a = $a[$m - 1];
+    if ($dil === 'de') return "$g. $a $y";
+    if ($dil === 'es') return "$g de $a de $y";
+    if ($dil === 'ru' || $dil === 'bg') return "$g $a $y г.";
+    if ($g === 1 && $dil === 'fr') return "1er $a $y";
+    if ($g === 1 && $dil === 'it') return "1º $a $y";
+    return "$g $a $y";
+}
+function hlk_yazi_tarihle($h, $s) {
+    if ($h === '') return $h;
+    $ilk = hlk_yazi_gunu($s);
+    $son = !empty($s['guncelleme']) && $s['guncelleme'] > $ilk ? $s['guncelleme'] : $ilk;
+    $h = preg_replace('#"datePublished": "[^"]*"#', '"datePublished": "' . $ilk . '"', $h, 1);
+    $h = preg_replace('#"dateModified": "[^"]*"#', '"dateModified": "' . $son . '"', $h, 1);
+    return preg_replace_callback('#<time datetime="[^"]*">[^<]*</time>(</bdi>)?#', function ($m) use ($ilk, $son, $s) {
+        $bdi = !empty($m[1]);
+        $r = '<time datetime="' . $ilk . '">' . hlk_tarih_yaz($ilk, $s['dil']) . '</time>' . ($bdi ? '</bdi>' : '');
+        if ($son === $ilk) return $r;
+        $e = array('tr' => 'Güncellendi', 'en' => 'Updated', 'de' => 'Aktualisiert', 'fr' => 'Mis à jour', 'es' => 'Actualizado', 'ru' => 'Обновлено',
+            'ro' => 'Actualizat', 'ar' => 'آخر تحديث', 'el' => 'Ενημερώθηκε', 'bg' => 'Обновено', 'it' => 'Aggiornato');
+        $z = ($s['dil'] === 'fr' ? ' : ' : ': ') . ($bdi ? '<bdi>' : '') . '<time datetime="' . $son . '">' . hlk_tarih_yaz($son, $s['dil']) . '</time>' . ($bdi ? '</bdi>' : '');
+        return $r . ' · ' . $e[$s['dil']] . $z;
+    }, $h, 1);
 }
 
 // Sayfanın içeriği: Elementor (Tam Genişlik, tek HTML bileşeni) + yedek olarak blok düzenleyici içeriği.
@@ -792,6 +853,7 @@ function hlk_sayfa_kur($x) {
     hlk_yoast_yaz($id, $x);
     // dil atandıktan sonra adres yeniden (WPML aynı adresi başka dilde serbest bırakır) ve yayına alma
     wp_update_post(wp_slash(array('ID' => $id, 'post_name' => $x['slug'], 'post_parent' => $parent, 'post_status' => 'publish')));
+    hlk_yazi_gunu_yaz($x, $html);
     hlk_yoast_yenile($id);
     $ad = get_post_field('post_name', $id);
     if ($ad !== $x['slug']) return array('uyari', $x['adres'] . ": sayfa kuruldu ama adresi \"$ad\" oldu (aynı adlı başka bir sayfa/yazı/çöp kutusu kaydı var). O kaydı kaldırıp bu dili yeniden kurun.");
@@ -895,6 +957,7 @@ function hlk_kontrol($dil, $bas, $adet) {
         if ($durum === 'bozuk') { hlk_icerik_yaz($k['id'], $html); $s[] = array('tamam', $k['adres'] . ': içerik boştu ya da bozuktu, yeniden yazıldı.'); }
         elseif ($durum === 'eski') { hlk_icerik_yaz($k['id'], $html); $s[] = array('tamam', $k['adres'] . ': içerik paketin yeni hâliyle güncellendi.'); }
         elseif ($durum === 'elle') { $s[] = array('uyari', $k['adres'] . ': içerik elle değiştirilmiş, dokunulmadı.'); }
+        if ($durum !== 'elle') hlk_yazi_gunu_yaz($x, $html); // deneme sitesinden taşınan yazıda canlı yayın günü kalıcı olur
         $url = get_permalink($k['id']);
         $beklenen = home_url($k['adres']);
         if (untrailingslashit($url) !== untrailingslashit($beklenen)) $s[] = array('uyari', $k['adres'] . ": WordPress adresi farklı: $url");
@@ -961,6 +1024,7 @@ function hlk_geri_al() {
     $q = get_posts(array('post_type' => 'page', 'post_status' => 'any', 'posts_per_page' => -1, 'fields' => 'ids', 'suppress_filters' => true,
         'meta_query' => array('relation' => 'OR', array('key' => '_hlk_grup', 'compare' => 'EXISTS'), array('key' => '_hlk_yeni_ana', 'compare' => 'EXISTS'))));
     foreach ($q as $id) wp_trash_post($id);
+    delete_option('hlk_yazi_gun');
     if ($q) $s[] = array('tamam', count($q) . ' sayfa çöp kutusuna taşındı.');
     $q = get_posts(array('post_type' => 'page', 'post_status' => 'any', 'posts_per_page' => -1, 'fields' => 'ids', 'suppress_filters' => true, 'meta_key' => '_hlk_yedek'));
     foreach ($q as $id) {

@@ -89,6 +89,14 @@ for s in sayfalar:
             s[k] = re.sub(r'%(?=\d)', 'yüzde ', s[k])
         assert not re.search(r'%[0-9A-Fa-f]{2}', s[k]), (s['adres'], s[k])
 
+# 25.12.2026 madde 11: yalnız içeriği gerçekten değişen yazıya "Güncellendi" tarihi (kaynak/blog_guncelleme.json)
+_gun = {k: v for k, v in json.load(open(K + '/kaynak/blog_guncelleme.json', encoding='utf-8')).items() if k != '_aciklama'}
+for n_, g_ in _gun.items():
+    assert re.fullmatch(r'\d{4}-\d\d-\d\d', g_) and any(s['grup'] == 'blog-' + n_ and s['tur'] == 'yazi' for s in sayfalar), (n_, g_)
+for s in sayfalar:
+    if s['tur'] == 'yazi' and s['grup'][5:] in _gun:
+        s['guncelleme'] = _gun[s['grup'][5:]]
+
 # denetim
 say = {}
 for s in sayfalar:
