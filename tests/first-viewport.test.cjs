@@ -34,7 +34,7 @@ test('static help spends no height; no source, price, focus, storage or control 
  const h=harness({height:568,top:350,footer:0});h.flush();assert.equal(h.stats().limit,133);
  const css=fs.readFileSync('frontend/first-viewport.css','utf8'),source=fs.readFileSync('frontend/first-viewport.js','utf8');assert(css.includes('object-fit:contain'));assert(!/#package|#pricing|#rear/.test(css));assert(!/fetch\(|\.focus\(|\.scrollIntoView\(|state\.|\.value\s*=|\.checked\s*=|localStorage|sessionStorage/.test(source));
 });
-test('Y7: narrow opening puts upload first; product choice and gallery follow; desktop and working views keep order',()=>{
+test('Y7: narrow opening puts upload first; product choice and gallery follow; desktop shows gallery next; working views keep order',()=>{
  assert.equal(api.NARROW_QUERY,'(max-width: 650px)');
  assert.equal(api.compactOpening(true,true,false),true);
  for(const args of [[false,true,false],[true,false,false],[true,true,true]])assert.equal(api.compactOpening(...args),false);
@@ -52,5 +52,7 @@ test('Y7: narrow opening puts upload first; product choice and gallery follow; d
  opening=false;listener();flush();
  assert.deepEqual(list.map(n=>n.name),['intro','panel','context','anchor','design','rest']);
  opening=true;mq.matches=false;listener();flush();
- assert.deepEqual(list.map(n=>n.name),['intro','panel','context','anchor','design','rest'],'masaüstü sırası değişmez');
+ assert.deepEqual(list.map(n=>n.name),['intro','anchor','design','panel','context','rest'],'masaüstünde de düğme önce; galeri hemen altında (kurul 37)');
+ opening=false;listener();flush();
+ assert.deepEqual(list.map(n=>n.name),['intro','panel','context','anchor','design','rest'],'çalışma adımlarında sıra değişmez');
 });
