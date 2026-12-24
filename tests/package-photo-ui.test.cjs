@@ -21,7 +21,11 @@ assert.match(ui, /el\.addEventListener\('keydown'/);
 assert.match(ui, /box\.addEventListener\('keydown'/);
 assert.match(ui, /addEventListener\('pointerdown'/);          // fare + dokunma (Pointer Events)
 assert.match(css, /\.photoFrameHandle\{[^}]*width:44px;height:44px/); // dokunma hedefi en az 44 px
-assert.match(css, /touch-action:none/);
+// Dokunmada yalnız köşeler çerçeveyi değiştirir; fotoğrafın kalanı sayfayı kaydırır (fare davranışı aynı).
+assert.match(css, /\.photoFrameHandle\{[^}]*touch-action:none/);
+for (const el of ['\\.photoFrameStage', '#photoFrameCanvas', '\\.photoFrameBox']) assert.match(css, new RegExp(el + '\\{[^}]*touch-action:pan-x pan-y pinch-zoom'));
+assert.match(ui, /const swipe = e => e\.pointerType !== 'mouse';/);
+assert.match(ui, /box\.addEventListener\('pointerdown', e => \{ if \([^)]*swipe\(e\)\) return;/); assert.match(ui, /canvas\.addEventListener\('pointerdown', e => \{ if \([^)]*swipe\(e\)\) return;/);
 assert.match(ui, /rgba\(8,16,48,\.55\)/);                       // çerçeve dışı karartılır
 assert.match(ui, /id="photoFrameRotate"[^>]*>↻ Döndür</);
 assert.match(ui, /id="photoFrameContinue"[^>]*>Evet, devam et</);
