@@ -26,3 +26,7 @@ Elde paket: `gpaket.py` dokunulmamış gerçek fotoğrafı (onceki_paket_muyesse
 - `insan.py dilim`: Ye Sev Tekrarla (22 sn, Marriott 20×25). Coverr: teenage-girl-eating-pizza-3574, woman-eating-pizza-2543, a-loving-couple-playing-a-finger-wrestling-game-in-a-caf-29.
 - `koku.py`: Gözünüzü Kapatın (25 sn, 4 koku; havlu buğulu camı siler). Coverr: coverr-an-attractive-girl-smiling-at-the-camera-1013 (açılış), rain-on-a-red-flower-6463, indian-tea-plantations-4182, hand-picking-up-tangerines-4249, squeezing-a-lemon-531.
 - Kural: videolarda İngilizce kelime olmaz (paket baskısı ve arka plan dahil).
+
+## eller.py (gerçek eller, gerçek ürün)
+`python3 eller.py pizza|bahce bas adim`. El görüntüsü kullanıcının kendi videosudur (altın desenli rulo paket: açma 340-406, havluyu yayma 480-560, el/kol silme 834-990. kareler). Yüz yok.
+Coverr: homemade-pizza-2472 (pz0), woman-making-a-dough-2982 (pz28), a-man-grates-parmesan-cheese-6573 (pz35), ayrıca ko6, ko35, ko70, ko95. Ham dosyalar depoya konmaz.
