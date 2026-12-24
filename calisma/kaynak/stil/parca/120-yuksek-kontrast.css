@@ -1,0 +1,7 @@
+/* 24.12.2026 madde 9: yalnız yüksek kontrast modunda (Windows vb.). Zemin rengi kalkınca düğmeler çerçeveyle belli olur; normal görünüm değişmez. */
+@media (forced-colors:active){
+ html body .btn,html body .bt1,html body .bt3,html body .wa-m,html body .u-fiyat,html body .u-ara,html body .hl-serit a.hl-serit-t.hl-serit-t,html body .hl-serit a.hl-serit-w.hl-serit-w,html body .hl-ilt.hl-ilt a.wa.wa,html body .hl-ilt.hl-ilt a.tel.tel,html body .hl-kartlar>a.hl-kanal,html body .hl-form button,html body .hl-gonder-ik button,html body .hl-baslat,html body .hl-vid,html body .hl-yukari{border:2px solid ButtonText!important}
+}
+/* HijyenLab'ın kendi logosu: siyah zeminde beyaz, beyaz zeminde siyah. Müşteri logolarına dokunulmaz. */
+@media (forced-colors:active) and (prefers-color-scheme:dark){img[alt="HijyenLab"],img[src*="/hijyenlab-logo"]{filter:brightness(0) invert(1)}}
+@media (forced-colors:active) and (prefers-color-scheme:light){img[alt="HijyenLab"],img[src*="/hijyenlab-logo"]{filter:brightness(0)}}

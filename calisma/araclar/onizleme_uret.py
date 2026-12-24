@@ -230,6 +230,9 @@ def kabuk(L):
     for e, y in [('/en/towel-warmer/', '/en/hot-towel-warmer/'), ('/ar/towel-warmer/', '/ar/hot-towel-warmer/'), ('/de/handtuchwaermer/', '/de/heisstuchwaermer/'),
                  ('/fr/chauffe-serviettes/', '/fr/rechauffeur-serviettes-chaudes/'), ('/it/scaldasalviette/', '/it/scalda-salviette-calde/')]:
         b = b.replace('sayfa' + e, 'sayfa' + y)
+    # 24.12.2026 madde 9: "İçeriğe atla" her sayfanın kendi içinde; kabukta kalan eski kopya ana sayfaya götürüyordu
+    b = re.sub(r'<style id="hl-atla-css">.*?</style>\s*', '', b, flags=re.S)
+    b = re.sub(r'<a class="hl-atla"[^>]*>[^<]*</a>\s*(<span id="hl-icerik"[^>]*></span>)?\s*(<script>/\* D3 içeriğe atla.*?</script>)?', '', b, flags=re.S)
     b = urun_menusu(b, L)
     if L != 'tr':  # 15.12.2026: bölüm kimlikleri her dilde kendi kelimesi (bolum_adresleri.py → kaynak/bolum_adresleri.json)
         ka = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'kaynak', 'bolum_adresleri.json'), encoding='utf-8'))[L]
