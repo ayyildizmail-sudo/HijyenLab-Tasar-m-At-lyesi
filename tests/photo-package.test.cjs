@@ -23,6 +23,31 @@ for (const [name, o] of Object.entries({
   assert.ok(fits(pack.rect), 'çerçeve: ' + JSON.stringify(pack.rect));
   assert.equal(pack.colored, true); assert.ok(near(pack.color, o.pack) < 18, `${pack.color} ~ ${o.pack}`);
 });
+const DIM = [0.694, 0.678, 0.645];   // loş oda: beyaz masa #aaa69e görünür
+test('loş fotoğrafta paket rengi beyaz masaya göre aydınlatılır; koyu paketler koyu kalır', () => {
+  for (const [pack, ink] of [['#f2e03b', '#1c1814'], ['#c8202c', '#ffffff'], ['#6e1426', '#ffffff'], ['#14234f', '#ffffff'], ['#1b1b1d', '#d9b45a']]) {
+    const r = find({ pack, ink, table: '#f5f5f5', dim: DIM }).pack; assert.ok(r && r.colored, pack); assert.ok(near(r.color, pack) < 12, `${r.color} ~ ${pack}`);
+  }
+  assert.equal(find({ pack: '#f4f4f2', table: '#f5f5f5', dim: DIM, ink: '#b01020' }).pack?.colored || false, false, 'loş beyaz paket renkli sayılmaz');
+});
+test('renkli masa beyaz sanılmaz; ölçü yoksa yalnız hakiye dönen sarı sınırlı açılır', () => {
+  assert.ok(near(find({ pack: '#c8202c', ink: '#ffffff', table: '#a9c4e4' }).pack.color, '#c8202c') < 12);
+  const wood = find({ pack: '#f2e03b', table: '#8a5a34', wood: true, dim: DIM }).pack; assert.ok(rgb(wood.color)[0] > 210 && near(wood.color, '#a99926') > 60, wood.color);
+  for (const c of ['#14234f', '#6e1426', '#1b1b1d', '#b98a57', '#1d4fa3', '#1f7a45']) assert.deepEqual(P.lighten(rgb(c), [140, 90, 50]), rgb(c), c + ' ahşap masada değişmez');
+});
+test('kenardaki küçük düz yazı çerçeveye alınmaz, logoya yakın kavisli yazı içeride kalır', () => {
+  for (const o of [{ edge: 0.4 }, { edge: 0.38 }, { edge: 0.39, tilt: 8 }, { edge: 0.39, pack: '#c8202c', ink: '#ffffff' }, { edge: 0.4, dim: DIM, table: '#f5f5f5', pack: '#f2e03b' }]) {
+    const s = find(o); assert.ok(s.pack.rect.y0 > 0.375 && s.pack.rect.y0 < 0.4, JSON.stringify([o, s.pack.rect])); assert.ok(s.pack.rect.y1 > 0.62);
+    if (o.tilt) continue;
+    // Kavisli yazının altı harfi, oval ve alt yazının yedi harfi: en az 14 ayrı parça; eksik uyarısı çıkmaz.
+    const c = cut(s, s.pack.rect); assert.ok(c.r.ok && c.r.reliable); assert.equal(c.missing, 0);
+    let n = 0; const seen = new Uint8Array(c.r.width * c.r.height);
+    for (let i = 0; i < seen.length; i++) if (!seen[i] && c.r.data[4 * i + 3] > 128) { let size = 0; const q = [i]; seen[i] = 1; while (q.length) { const k = q.pop(), x = k % c.r.width; size++; for (const m of [x ? k - 1 : -1, x < c.r.width - 1 ? k + 1 : -1, k - c.r.width, k + c.r.width]) if (m >= 0 && m < seen.length && !seen[m] && c.r.data[4 * m + 3] > 128) { seen[m] = 1; q.push(m); } } if (size > 60) n++; }
+    assert.ok(n >= 14 && n <= 15, 'parça sayısı ' + n);
+  }
+  // Emin olunamazsa içeride: yazı logoya bitişikse çerçeve onu da kapsar.
+  assert.ok(find({ edge: 0.365 }).pack.rect.y0 < 0.375);
+});
 test('beyaz paket: çerçeve oturur, zemin rengi önerilmez', () => {
   for (const o of [{ pack: '#f4f4f2', table: '#9a6a3c', wood: true, ink: '#b01020' }, { pack: '#fbfbfa', table: '#8d9094', ink: '#103a8a' }]) { const { pack } = find(o); assert.ok(pack && fits(pack.rect)); assert.equal(pack.colored, false); }
 });
