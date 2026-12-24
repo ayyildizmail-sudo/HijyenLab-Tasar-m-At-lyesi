@@ -78,13 +78,14 @@
       rect = moveCorner(rect, c, x, y); changed();
     });
   }
-  box.addEventListener('pointerdown', e => { if (!source || busy || !rect) return; e.preventDefault(); const p = point(e); drag = { move: true, from: p, start: rect }; if (box.setPointerCapture) box.setPointerCapture(e.pointerId); });
+  const swipe = e => e.pointerType !== 'mouse';
+  box.addEventListener('pointerdown', e => { if (!source || busy || !rect || swipe(e)) return; e.preventDefault(); const p = point(e); drag = { move: true, from: p, start: rect }; if (box.setPointerCapture) box.setPointerCapture(e.pointerId); });
   box.addEventListener('keydown', e => {
     const d = F.keyStep(e.key, e.shiftKey);
     if (!d || !rect || busy) return;
     e.preventDefault(); rect = moveRect(rect, d[0], d[1]); changed();
   });
-  canvas.addEventListener('pointerdown', e => { if (!source || busy) return; e.preventDefault(); const p = point(e); drag = { draw: p }; if (canvas.setPointerCapture) canvas.setPointerCapture(e.pointerId); });
+  canvas.addEventListener('pointerdown', e => { if (!source || busy || swipe(e)) return; e.preventDefault(); const p = point(e); drag = { draw: p }; if (canvas.setPointerCapture) canvas.setPointerCapture(e.pointerId); });
   const onMove = e => {
     if (!drag) return;
     const p = point(e);
