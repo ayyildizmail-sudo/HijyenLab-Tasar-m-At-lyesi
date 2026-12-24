@@ -2,6 +2,7 @@ import * as workers from 'cloudflare:workers';
 import { EmailMessage } from 'cloudflare:email';
 import { handleLeadIngest } from '../../../server/lead-service.mjs';
 import { notifyNewLead } from '../../../server/lead-notify.mjs';
+import { forwardLead } from '../../../server/lead-forward.mjs';
 import { watchLeadResponse } from '../../../server/lead-monitor.mjs';
 export const dynamic = 'force-dynamic';
 // Yeni talep kaydedilince (201) ürün sahibine kişisel veri içermeyen kısa bir bildirim e-postası gider.
@@ -20,7 +21,12 @@ async function handle(request: Request) {
   let response: Response;
   try {
     response = await handleLeadIngest(request, env, env.DB, Date.now(), {}, {
-      onCreated: (lead: unknown, id: string, now: number, meta?: { repeat?: boolean }) => notifyNewLead(env, lead, id, now, { EmailMessage, repeat: meta?.repeat === true }),
+      onCreated: (lead: unknown, id: string, now: number, meta?: { repeat?: boolean }) => {
+        const repeat = meta?.repeat === true;
+        // Satış paneline aktarım yanıttan sonra arka planda yürür; anahtar girilmemişse kapalıdır.
+        if (typeof workers.waitUntil === 'function') workers.waitUntil(forwardLead(env, lead, id, { repeat }));
+        return notifyNewLead(env, lead, id, now, { EmailMessage, repeat });
+      },
     });
   } catch (error) {
     watch(request, null);

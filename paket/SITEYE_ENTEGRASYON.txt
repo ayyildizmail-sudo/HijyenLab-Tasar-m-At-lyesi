@@ -100,7 +100,8 @@ C: Çıkmaması için: Cloudflare → hijyenlab.com → Rules → Transform Rule
    Hostname equals atolye.hijyenlab.com → Set static: X-Robots-Tag = noindex.
 
 S: Talepler nereye düşüyor? WordPress'e gelir mi?
-C: atolye.hijyenlab.com/admin paneline. WordPress'e gelmez. İstenirse e-postayla haber verilir (BENI_OKU ADIM 7).
+C: atolye.hijyenlab.com/admin paneline. WordPress'e gelmez. İstenirse e-postayla haber verilir (BENI_OKU ADIM 7),
+   satış paneline de aktarılır (ADIM 8).
    Müşteri isterse WhatsApp'tan da yazar.
 
 S: Talepler ne kadar saklanır?

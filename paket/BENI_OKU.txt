@@ -93,6 +93,7 @@ ADIM 3 · ayarlar.json DOSYASINI DOLDURUN
   accessAud               2.4'teki 64 karakter
   bildirimAlici           boş bırakın (yeni talep e-postası; ADIM 7'de isterseniz açılır)
   bildirimGonderen        boş bırakın
+  satisPaneliAdresi       panel.hijyenlab.com (hazır; satış paneli kurulmadan da zararı yoktur)
   cloudflareHesapKimligi  yalnız birden çok Cloudflare hesabınız varsa: Account ID
 
   Kontrol (hiçbir şey yayınlamaz):
@@ -143,10 +144,24 @@ ADIM 7 · YENİ TALEP E-POSTASI (isteğe bağlı, sonradan da açılır)
   Emin değilseniz atlayın; talepler panelde yine görünür.
 
 
+
+ADIM 8 · TALEPLERİ SATIŞ PANELİNE DE AKTARMA (satış paneli kurulduktan SONRA)
+----------------------------------------------------------------------------
+  Satış paneli ayrı pakettir ve kendi talimatıyla kurulur. İkisi de çalışınca birbirine bağlanır:
+  8.1 En az 32 karakterlik rastgele bir anahtar üretin:
+          node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+  8.2 Aynı anahtarı iki yere girin: satış panelinin .env dosyasında ATOLYE_ANAHTARI satırına (sonra paneli
+      yeniden başlatın) ve atölyeye:   node kur.mjs --anahtar
+  8.3 Atölyeden "TEST - silinecek" adıyla bir talep gönderin: hem atölye panelinde hem satış panelinde görünmeli.
+      Satış panelinde yoksa iki anahtar aynı değildir ya da sunucunun saati yanlıştır.
+  Anahtarı e-postaya, sohbete ya da belgeye yazmayın. Anahtar girilmezse aktarım kapalıdır; atölye normal çalışır.
+  Satış paneli kapansa bile talepler atölye panelinde kaydedilmeye devam eder.
+
+
 GÜNCELLEME
 ----------
   Yeni paket gelince: yeni klasöre açın, eski klasördeki ayarlar.json'u kopyalayın, "node kur.mjs" çalıştırın.
-  Talepler korunur. Veritabanı değişecekse önce geri dönüş noktası alınır; alınamazsa kurulum durur.
+  Talepler ve girilen anahtar korunur. Veritabanı değişecekse önce geri dönüş noktası alınır; alınamazsa kurulum durur.
 
 GERİ DÖNÜŞ
 ----------

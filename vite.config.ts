@@ -44,6 +44,7 @@ const ownDeployConfig = ownCloudflare
         ADMIN_USER_IDS: process.env.HL_ADMIN_USER_IDS || "[]",
         NOTIFY_TO: process.env.HL_NOTIFY_TO || "",
         NOTIFY_FROM: process.env.HL_NOTIFY_FROM || "",
+        SATIS_PANEL_URL: process.env.HL_SATIS_PANEL_URL || "",
         PANEL_URL: process.env.HL_DOMAIN ? "https://" + process.env.HL_DOMAIN + "/admin" : "",
       },
     }

@@ -2,6 +2,7 @@
 //   node kur.mjs --dene     bilgisayarda deneme (hesap gerekmez, hiçbir şey yayınlanmaz)
 //   node kur.mjs --kontrol  ayarları ve paketi denetler (hiçbir şey yayınlanmaz)
 //   node kur.mjs            Cloudflare'e kurar ya da günceller
+//   node kur.mjs --anahtar  satış paneline aktarım anahtarını girer (ekranda görünmez)
 //   node kur.mjs --canli    yayındaki atölyeyi denetler (yalnız okur)
 import { spawnSync } from 'node:child_process';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
@@ -16,7 +17,7 @@ const dur = mesaj => { console.error('\nDURDU: ' + mesaj + '\n'); process.exit(1
 const baslik = metin => console.log('\n== ' + metin);
 
 if (Number(process.versions.node.split('.')[0]) < 22) dur('Node.js 22 veya üstü gerekli (https://nodejs.org, LTS). Kurulu sürüm: ' + process.version);
-if (!['', '--dene', '--kontrol', '--canli'].includes(kip)) dur('Bilinmeyen seçenek: ' + kip);
+if (!['', '--dene', '--kontrol', '--anahtar', '--canli'].includes(kip)) dur('Bilinmeyen seçenek: ' + kip);
 
 let ayar;
 try { ayar = JSON.parse(readFileSync('ayarlar.json', 'utf8').replace(/^\uFEFF/, '')); }
@@ -25,6 +26,7 @@ const al = ad => String(ayar[ad] || '').trim();
 const alan = al('alanAdi').toLowerCase(), yonetici = al('yoneticiEposta').toLowerCase(), aud = al('accessAud');
 const takim = al('accessTakimAdresi').toLowerCase().replace(/^https?:\/\//, '').replace(/\/+$/, '');
 const alici = al('bildirimAlici'), gonderen = al('bildirimGonderen'), hesap = al('cloudflareHesapKimligi');
+const satis = al('satisPaneliAdresi').toLowerCase();
 const EPOSTA = /^[^\s@<>"]+@[^\s@<>"]+\.[a-z]{2,}$/i;
 
 function ayarlariDenetle() {
@@ -36,6 +38,7 @@ function ayarlariDenetle() {
   if (aud && !/^[a-f0-9]{64}$/i.test(aud)) eksik.push('accessAud: 64 karakterlik "Application Audience (AUD) Tag"');
   if (!!alici !== !!gonderen) eksik.push('bildirimAlici ve bildirimGonderen birlikte doldurulur ya da ikisi de boş kalır');
   for (const [ad, deger] of [['bildirimAlici', alici], ['bildirimGonderen', gonderen]]) if (deger && !EPOSTA.test(deger)) eksik.push(ad + ': geçerli bir e-posta');
+  if (satis && !/^([a-z0-9-]+\.)+[a-z]{2,}$/.test(satis)) eksik.push('satisPaneliAdresi: yalnız ad yazılır, örnek panel.hijyenlab.com');
   if (hesap && !/^[a-f0-9]{32}$/i.test(hesap)) eksik.push('cloudflareHesapKimligi: 32 karakter');
   if (eksik.length) dur('ayarlar.json düzeltilmeli:\n  - ' + eksik.join('\n  - '));
 }
@@ -55,7 +58,7 @@ function yaz(veritabani, yerel = false) {
   w.send_email = alici && !yerel ? [{ name: 'NOTIFY_EMAIL', destination_address: alici }] : [];
   w.vars = { HOSTING: 'own-cloudflare', LEAD_COLLECTION_ENABLED: 'true', LEAD_RETENTION_DAYS: '365',
     ACCESS_TEAM_DOMAIN: takim, ACCESS_AUD: aud, ADMIN_USER_IDS: JSON.stringify([yonetici || 'deneme@example.com']),
-    NOTIFY_TO: alici, NOTIFY_FROM: gonderen, PANEL_URL: alan ? 'https://' + alan + '/admin' : '' };
+    NOTIFY_TO: alici, NOTIFY_FROM: gonderen, SATIS_PANEL_URL: satis && !yerel ? 'https://' + satis : '', PANEL_URL: alan ? 'https://' + alan + '/admin' : '' };
   writeFileSync(AYAR, JSON.stringify(w, null, 2));
   writeFileSync(GOC, JSON.stringify({ name: AD, compatibility_date: w.compatibility_date, d1_databases: [{ ...w.d1_databases[0], migrations_dir: 'goc' }] }, null, 2));
 }
@@ -72,6 +75,12 @@ if (kip === '--canli') {
   const adres = process.argv[3] || (alan ? 'https://' + alan : '');
   if (!adres) dur('Adresi yazın: node kur.mjs --canli https://....workers.dev');
   process.exit(canli(adres) ? 0 : 1);
+}
+
+if (kip === '--anahtar') {
+  baslik('Satış paneli anahtarı');
+  console.log('Satış panelindeki ATOLYE_ANAHTARI değerinin aynısını yapıştırın (en az 32 karakter). Yazarken görünmez.');
+  process.exit(wrangler(['secret', 'put', 'ATOLYE_ANAHTARI', '--name', AD], true).code);
 }
 
 if (kip === '--dene') {
