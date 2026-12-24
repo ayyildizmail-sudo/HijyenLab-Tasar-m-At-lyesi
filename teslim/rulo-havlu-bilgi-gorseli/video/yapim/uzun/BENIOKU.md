@@ -20,3 +20,5 @@
 - sofra44: coverr-clapping-hands-covered-in-flour-460
 
 `el.py` + `elfilm.py`: arşivdeki kart tutan elde (Coverr: coverr-online-shopping-with-credit-card) kart yerine gerçek 7×12 paket oturtulur.
+
+Elde paket: `gpaket.py` dokunulmamış gerçek fotoğrafı (onceki_paket_muyessera.jpg) kendi kenarıyla keser, `el.py` büküp ele oturtur. Düzleştirilmiş kesimle yapılan ilk deneme (Paket_Elde_Deneme) yapay bulundu.

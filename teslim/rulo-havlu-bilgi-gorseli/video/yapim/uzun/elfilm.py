@@ -1,6 +1,6 @@
 import sys; _a=sys.argv; sys.argv=['x']; import el; sys.argv=_a
 from motor import *
-F_=24; UST=570; PH=H-UST; Y=yazilar('el'); E0=6.2; N=int((E0+3.6)*F_); pe=Parca('../otel/mendil_7x12_marriott.png',760)
+F_=24; UST=570; PH=H-UST; Y=yazilar('el'); E0=6.2; N=int((E0+3.6)*F_); pe=Parca('gpaket_son.png',790)
 def kare(i):
     t=i/F_; S=Sahne((196,220,236),0,0,1.); al=1-e5((t-E0)/.6)
     if t>E0+.45: g=(t-E0-.45)/.6; S.koy(pe,0,20,-4+(1-eb(g,1.7))*-32,260*(1-e5(g)),yuk=13)
