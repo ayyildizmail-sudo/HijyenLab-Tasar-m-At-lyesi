@@ -2,7 +2,7 @@
 from motor import *
 F=24; Y=yazilar('koku'); KL='/tmp/claude-0/s/063606834060/scratchpad/insan/cov/k/'
 # klip, bas kare, kaynak kare/film karesi, merkez x, merkez y, bugu rengi (BGR), kazanc, yazilar
-S_=[('ko114',85,.9,1140,540,(214,222,232),(1.18,1.0,1.02,1.25),'a'),('ko81',60,1.6,1030,600,(206,178,236),(1.25,1.0,1.1,1.3),'b'),('ko72',330,1.,930,540,(186,222,190),(1.12,1.0,1.0,1.02),'c'),('ko35',58,.62,1180,540,(150,196,250),(1.08,1.0,1.02,1.05),'d'),('ko3',16,.9,1090,500,(160,232,250),(1.05,1.0,1.02,1.08),'e')]
+S_=[('ko100',243,.78,965,540,(214,222,232),(1.22,1.0,1.02,1.18),'a'),('ko81',60,1.6,1030,600,(206,178,236),(1.25,1.0,1.1,1.3),'b'),('ko72',330,1.,930,540,(186,222,190),(1.12,1.0,1.0,1.02),'c'),('ko35',58,.62,1180,540,(150,196,250),(1.08,1.0,1.02,1.05),'d'),('ko3',16,.9,1090,500,(160,232,250),(1.05,1.0,1.02,1.08),'e')]
 I0=3.0; BU,SI,DU=.5,1.25,1.75; D=BU+SI+DU; T0=[0]+[I0+D*k for k in range(5)]   # T0[k]: k. sahneye bugu baslangici
 SON=T0[5]; N=int((SON+BU+SI+3.0+3.8)*F); CR=np.float32([206,222,234]); _c={}
 hv=cv2.rotate(cv2.imread('../post/acik.png',-1),cv2.ROTATE_90_CLOCKWISE); hv=cv2.rotate(hv,cv2.ROTATE_90_COUNTERCLOCKWISE); hw=20*34.; havlu=Parca(hv,hw); hh=hw*hv.shape[0]/hv.shape[1]
@@ -15,7 +15,10 @@ def klip(k,t):
         p+=1
     ok,a=c.retrieve(); im=a if ok else im; _c[ad]=(c,p,im); a=im.astype('f4'); HH=a.shape[0]
     z=(HH/H)/(1.03+.012*t); M=np.float32([[z,0,cx-z*W/2],[0,z,min(max(cy,z*H/2),HH-z*H/2)-z*H/2]]); a=cv2.warpAffine(a,M,(W,H),flags=cv2.INTER_CUBIC|cv2.WARP_INVERSE_MAP,borderMode=1).clip(0,255)
-    a+=.55*(a-G(a,2.2)); g=a.mean(2,keepdims=True); a=((g+(a-g)*sat)*kz).clip(0,255); return a*(1-(.45*np.clip(1-np.abs(sy-.67)/.24,0,1)**.8 if k==4 else .42*np.clip(1-sy*2.6,0,1))[...,None])
+    if k==0:   # kolyedeki yazi silinir, yuz aydinlanir
+        y0,y1,x0,x1=1230,1640,440,960; r=a[y0:y1,x0:x1]; o=G(cv2.morphologyEx(r,cv2.MORPH_OPEN,cv2.getStructuringElement(2,(41,41))),7); q=np.zeros((y1-y0,x1-x0),'f4'); q[45:-45,45:-45]=1; q=G(q,16)[...,None]; a[y0:y1,x0:x1]=r*(1-q)+o*q
+        a=255*(a/255)**.80
+    a+=.55*(a-G(a,2.2)); g=a.mean(2,keepdims=True); a=((g+(a-g)*sat)*kz).clip(0,255); return a*(1-(.45*np.clip(1-np.abs(sy-.67)/.24,0,1)**.8 if k==4 else .55*np.clip((sy-.52)/.25,0,1) if k==0 else .42*np.clip(1-sy*2.6,0,1))[...,None])
 _n=np.random.default_rng(8); BN=cv2.resize(G(_n.normal(0,1,(48,27)),2.2),(W,H),interpolation=2); BN=BN/BN.std()
 def bugu(a,k,g):
     """g 0-1: cam bugusu"""
