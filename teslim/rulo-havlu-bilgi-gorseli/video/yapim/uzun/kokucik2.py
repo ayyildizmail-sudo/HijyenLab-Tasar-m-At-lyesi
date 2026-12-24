@@ -68,7 +68,7 @@ def sahne(k,u,sur,PKk):
     # parcalar: agizdan cikar, aralikli zarif bir yay cizer, orada suzulur (yigilma yok)
     L_=[]
     if v>0:
-        YL=yay(k,A,ax)
+        a0=np.float32([np.cos(ro),np.sin(ro)]); YL=yay(k,np.float32([412,1110])+a0*(PKk['mx']+4),a0)   # dizilis paketin sabit durusuna gore: her karede ayni
         for j,(s1,hd,sc,ro_,ya,ii,gc) in enumerate(YL):
             a=v-gc
             if a<=0: continue
