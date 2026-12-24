@@ -2,20 +2,19 @@
 
 Bu dosya projenin **tek güncel durum belgesi**. Eski sürüm notları `docs/arsiv/` klasöründe. Onlar tarihsel kayıt, güncel durumu anlatmıyor.
 
-Son güncelleme: **18 Aralık 2026**, dal `ozellik/cerceve-secimi` (commit `7f54f2ce`). Bölüm 0 bugünkü durumu anlatır; 1–7 ve sonraki tarihli bölümler eski kayıttır, çeliştikleri yerde bölüm 0 geçerlidir.
+Son güncelleme: **24 Aralık 2026**, dal `ozellik/cerceve-secimi`. Bölüm 0 bugünkü durumu anlatır; sonraki tarihli bölümler eski kayıttır, çeliştikleri yerde bölüm 0 geçerlidir.
 
-## 0. Bugünkü durum (18 Aralık 2026)
+## 0. Bugünkü durum (24 Aralık 2026)
 
 ### 0.1 Ortamlar
 
 | Ortam | Kaynak | Durum |
 |---|---|---|
-| Canlı site (Cloudflare) | `main` | Son güncelleme 4 Kasım 2026 (`f8148837`). Aşağıdaki işlerin hiçbiri canlıda değil. |
-| Yayın adayı | `yayin/hazirlik` | `7f54f2ce`. Çalışma dalıyla aynı; DENEME/demo yazıları yok. `main` ile birleştirilmedi. |
-| Çalışma dalı | `ozellik/cerceve-secimi` | `7f54f2ce`. En güncel kod. |
-| Deneme sitesi (GitHub Pages) | `onizleme` dalı, `cok-dil/` ve `cok-dil/yd/` | `yayin/hazirlik` `7f54f2ce` kopyası. Site oturumunun dosyaları (`site-gorsel/` vb.) aynı dalda. Yalnız statik ön yüz; sunucu yok. |
-
-Test kapısı (18 Aralık 2026): **296 dosya, 296 geçti, 0 başarısız**; birim, ürün kuralı, sürüm, regresyon ve lint adımları da geçti. Sunucu testleri (`npm run test:server`) bu tarihte ayrıca çalıştırılmadı.
+| Canlı | `main` | Son güncelleme 4 Kasım 2026. Aşağıdaki işlerin hiçbiri canlıda değil. |
+| Yayın adayı | `yayin/hazirlik` | Onaylanmış son sürüm. `main` ile birleştirilmedi. |
+| Çalışma dalı | `ozellik/cerceve-secimi` | En güncel kod. |
+| Deneme sitesi (GitHub Pages) | `onizleme`, `cok-dil/` ve `cok-dil/yd/` | Yalnız statik ön yüz; sunucu yok. |
+| Kurulum paketi | `paket/` + `scripts/paket-yap.mjs` | Web yöneticisine giden hazır paket; GitHub gerektirmez. |
 
 ### 0.2 Denetim listesi (madde 1–16) nereden geliyor
 
@@ -50,18 +49,10 @@ Liste dışında aynı dönemde yapılanlar (ürün sahibi isteği): WhatsApp d�
 
 ### 0.3 Yayına kadar kalan işler (tek liste)
 
-**A. Dışarıdan bilgi ya da ürün sahibi onayı gerekenler**
-1. Cloudflare hesabı ve DNS bilgisi (web yöneticisinden). Bu belgedeki son bilgiye göre bekliyor.
-2. `yayin/hazirlik` → `main` birleştirme ve yayın onayı.
-3. Talep bildirimi e-posta ayarı (`HL_NOTIFY_TO`, `HL_NOTIFY_FROM`; `docs/CLOUDFLARE_KURULUM.md` 5a).
-
-**B. Yayın günü, bu sırayla**
-4. Canlı D1 yedeği; göçler `0004` → `0005` → `0006`, mümkünse önce deneme D1'inde (`docs/YEDEK_VE_GOC.md`). Önce veritabanı, sonra kod.
-5. Kod yayını (`.github/workflows/deploy.yml`, onay kutusuna `YAYINLA`).
-6. Panel güvenlik testi canlı adreste: `node scripts/admin-spoof-check.mjs https://<canlı-adres>`. Canlıda henüz çalıştırılmadı.
-7. Cloudflare WAF hız kuralı (talep seli bildirimi susturmasın; kurul uzmanı I). Hesap ayarı gerekir.
-8. Sitedeki Türkçe iframe adresine `?lang=tr`.
-9. Gerçek iPhone Safari ve Android Chrome üzerinde elle kabul testi (Arapça sağdan sola dahil). Şimdiye kadar yalnız Playwright emülasyonu.
+1. Web yöneticisi: Cloudflare hesabı, hijyenlab.com DNS'inin taşınması, kurulum (`paket/BENI_OKU.txt`).
+2. Panelin yönetici e-postası ve istenirse bildirim adresi.
+3. Canlı adreste panel güvenlik testi (`node kur.mjs --canli`). Canlıda henüz çalıştırılmadı.
+4. Gerçek iPhone ve Android telefonda, sitenin içinden elle deneme (`docs/CANLI_KONTROL_LISTESI.md`, B).
 
 **C. 17 Aralık kurul raporunda tek uzmanın bulduğu, 16 maddelik listeye alınmayan konular.** Güncel sürümde yeniden denenmedi; hangilerinin yayından önce yapılacağına ürün sahibi karar verecek.
 10. C: 4 renkten 3 renge indirgemede renk değişimi. — YAPILDI (18 Aralık): Birleştirme bilinçli bir özellik ve müşteriye açıkça yazılıyor ("Özgün logo 4 renk; teklif 3 renkle hazırlandı", özgün renk → önerilen renk, "Özgün 4 renk için görüşelim"). Yeni kural: önce aynı renk ailesindeki tonlar birleşir; farklı aileler birleşmek zorundaysa en az yer kaplayan renk değişir (`tests/flexo-smallest-area-merge.test.cjs`). 600 rastgele deneme logosunda hiçbir durumda eskisinden kötü değil, 42'sinde daha küçük bir alan değişti. Sınır: marka adı logodaki en küçük renk alanıysa yine o değişir (yazı tanıma yok). Renkli zeminin 10.000 adet koşulunun daha erken gösterilmesi ayrıca karar bekliyor.

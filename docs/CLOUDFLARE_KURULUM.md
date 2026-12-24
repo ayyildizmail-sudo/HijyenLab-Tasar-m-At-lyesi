@@ -1,5 +1,8 @@
 # Tasarım Atölyesi – kendi Cloudflare hesabına kurulum
 
+> **Önerilen yol:** Web yöneticisine hazır kurulum paketi gönderilir (`paket/BENI_OKU.txt`, tek komut: `node kur.mjs`; GitHub gerekmez).
+> Paketi hazırlama: bu dosyanın sonundaki "Kurulum paketi" bölümü. Aşağıdaki GitHub yolu, yayını depodan yapmak isteyenler içindir.
+
 Bu belge web yöneticisi içindir. Uygulama şirketin kendi Cloudflare hesabında, Workers + D1 ile çalışır.
 Panel (`/admin`) yalnız ürün sahibine açıktır. Giriş, Cloudflare Access ile e-postaya gelen tek kullanımlık kodla yapılır.
 Uygulama hiçbir yapay zekâ servisini çağırmaz. Görseller müşterinin tarayıcısında işlenir, sunucuya gönderilmez.
@@ -11,6 +14,7 @@ Uygulama hiçbir yapay zekâ servisini çağırmaz. Görseller müşterinin tara
    - Alan adının DNS'i başka yerdeyse Cloudflare iki ad sunucusu verir. Bunları alan adı firmasında tanımlayın.
    - Önce mevcut tüm DNS kayıtlarının (web sitesi, e-posta/MX, SPF, DKIM) Cloudflare'e doğru aktarıldığını kontrol edin.
    - WordPress sitesinin kayıtlarını değiştirmeyin.
+   - Bütün mevcut kayıtlar "DNS only" (gri bulut) olsun; turuncu olursa e-posta durabilir. Kayıt listesi: `paket/BENI_OKU.txt`, ADIM 1.
 3. Atölye için alt alan önerisi: `atolye.hijyenlab.com`. Kaydı elle açmayın; 5. adımda otomatik oluşur.
 
 ## 2. Veritabanı (D1)
@@ -39,8 +43,8 @@ Ayrıca hesap kimliğini (**Account ID**) not edin. Sağ menüde görünür.
 1. Zero Trust → Settings → Authentication → Login methods yolunda **One-time PIN** seçeneğinin açık olduğundan emin olun.
 2. Zero Trust → Access → Applications → Add → Self-hosted yolunda uygulamayı ekleyin:
    - Uygulama alanları:
-     - `atolye.hijyenlab.com/admin`
-     - `atolye.hijyenlab.com/api/admin`
+     - `atolye.hijyenlab.com/admin` ve `atolye.hijyenlab.com/admin/*`
+     - `atolye.hijyenlab.com/api/admin` ve `atolye.hijyenlab.com/api/admin/*`
      - `atolye.hijyenlab.com/api/logo-source-search` (eski bir yol; uygulamada artık yok ama korumada kalsın)
    - Policy: Action = Allow, Include = Emails → yalnız ürün sahibinin e-postası.
    - Oturum süresi: 24 saat önerilir.
@@ -61,9 +65,9 @@ Cloudflare kuralını açmak için:
 
 1. Cloudflare → hijyenlab.com → Security → WAF → **Rate limiting rules** → Create rule.
 2. Kural adı: `atolye-talep-siniri`.
-3. Eşleşme: **Request Method** equals `POST` **ve** **URI Path** equals `/api/leads`. (Alan adını kısıtlamak için ayrıca Hostname equals `atolye.hijyenlab.com`.)
-4. Sayım: **IP** başına. Ücretsiz planda 10 saniyede 2 istek; ücretli planda 10 dakikada 10 istek önerilir.
-5. Eylem: **Block**; süre: planın izin verdiği en uzun süre.
+3. Eşleşme: **URI Path** equals `/api/leads`. (Ücretsiz planda yalnız yol seçilebilir; yöntem ve alan adı seçenekleri yoktur.)
+4. Sayım: **IP** başına, 10 saniyede 2 istek (ücretsiz planın tek süresi 10 saniyedir).
+5. Eylem: **Block**, 10 saniye.
 6. Kaydedin. Ardından Security → Events ekranında kuralın göründüğünü kontrol edin.
 
 Bu kural yalnız gönderimleri sınırlar; sayfaların açılmasını etkilemez.
@@ -219,3 +223,13 @@ npx wrangler d1 time-travel info hijyenlab-atolye
 KVKK metniyle uyumlu varsayılan: talep kayıtları 365 gün. Kullanım ölçümü (ziyaret adımı sayımı) uygulamadan kaldırıldı.
 
 Değiştirmek için `HL_LEAD_RETENTION_DAYS` değişkenini kullanın. KVKK metnindeki sürelerin üstüne çıkmayın.
+
+## Kurulum paketi
+
+```bash
+HL_DEPLOY=cloudflare HL_D1_DATABASE_ID=00000000-0000-4000-8000-000000000001 npm run build
+node scripts/paket-yap.mjs <çıktı klasörü>
+```
+
+Çıkan `HijyenLab_Atolye_Kurulum` klasörü ziplenip gönderilir. Hesaba bağlı değerler pakete girmez; `kur.mjs` bunları
+web yöneticisinin doldurduğu `ayarlar.json` dosyasından yazar. Kaynaklar `paket/` klasöründedir.

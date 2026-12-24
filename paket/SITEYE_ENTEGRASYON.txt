@@ -1,0 +1,129 @@
+HİJYENLAB TASARIM ATÖLYESİ · SİTEYE ENTEGRASYON
+===============================================
+KISA CEVAP
+  Atölye ayrı bir adreste (atolye.hijyenlab.com) çalışır; WordPress sayfasında bir iframe içinde görünür.
+  HijyenLab'ın yeni site paketini (hijyenlab-kurulum.zip eklentisi) kuruyorsanız BU İŞ HAZIRDIR: 11 dilin ana
+  sayfasında çerçeve, adresler, telefon görünümü ve ölçüm kodu gelir. Ek kod yapıştırmayın.
+  Sizin yapacağınız: önce atölyeyi kurmak (BENI_OKU.txt), adresleri açıp görmek, SONRA site eklentisini kurmak.
+
+SIRA (değiştirmeyin)
+  1. Atölye yayında:  https://atolye.hijyenlab.com/?lang=tr  ve  https://atolye.hijyenlab.com/yd/?lang=en  açılıyor
+  2. Site eklentisi kuruluyor
+  3. Aşağıdaki "Son kontrol" yapılıyor
+  Ters sırada kurulursa sitedeki atölye kutusu boş kalır.
+
+
+ADRESLER
+--------
+  Türkçe ana sayfa  /        https://atolye.hijyenlab.com/?lang=tr            fiyatlı (TL)
+  /en/ /de/ /fr/ /es/ /ru/   https://atolye.hijyenlab.com/yd/?lang=<dil>      fiyatsız, "teklif iste"
+  /ro/ /ar/ /el/ /bg/ /it/   (ör. /en/ için .../yd/?lang=en)
+  Yabancı sayfaya /yd/ olmayan adresi KOYMAYIN: yurt dışı müşterisi Türkiye fiyatını görmemeli.
+
+  İsteğe bağlı ekler (adresin sonuna):
+    &urun=BM12      o ürün seçili açılır. Kodlar: BM11, BM12, BM13, BM15, BM21,
+                    BM545, OSHIBORI, BM41 (ısıtıcı)
+    &numune=1       ücretsiz numune formuyla açılır
+
+
+KOD (yalnız yeni site paketi KULLANILMIYORSA)
+---------------------------------------------
+  Elementor'da "HTML" bileşenine yapıştırın. Türkçe örnek; diğer dillerde src adresi ile title değişir.
+
+<div id="hl-atolye-uygulama">
+  <iframe id="hl-atolye"
+    src="https://atolye.hijyenlab.com/?lang=tr"
+    title="HijyenLab Tasarım Atölyesi"
+    loading="lazy"
+    allow="web-share; clipboard-write"
+    referrerpolicy="strict-origin-when-cross-origin"
+    style="display:block;width:100%;height:100vh;min-height:640px;border:0"></iframe>
+</div>
+
+  Bu kadarı çalışır. Telefonda daha rahat kullanım için sayfaya bir de tam ekran bağlantısı koyun:
+<a href="https://atolye.hijyenlab.com/?lang=tr">Atölyeyi tam ekran aç</a>
+  Atölye bu yolla açılınca üstte "HijyenLab'a dön" şeridi kendiliğinden çıkar.
+
+
+SORU - CEVAP
+------------
+S: WordPress sunucusuna ya da veritabanına bir şey kuruluyor mu?
+C: Hayır. Atölye Cloudflare'de çalışır, kendi veritabanı vardır. WordPress yalnız çerçeveyi gösterir.
+
+S: hijyenlab.com sitesi Cloudflare'e mi taşınıyor?
+C: Hayır. Site ve e-posta bugünkü sunucuda kalır. Yalnız DNS kayıtları Cloudflare'de tutulur, hepsi gri bulut.
+
+S: Neden hijyenlab.com/atolye gibi bir adres değil?
+C: Atölye PHP değil, ayrı bir uygulamadır; alt alan adı WordPress'e ve önbelleğe dokunmadan çalışmasını sağlar.
+
+S: Çerçeve boş / "bağlanmayı reddetti" diyor.
+C: Atölye güvenlik için yalnız https://www.hijyenlab.com ve https://hijyenlab.com içinde açılır. Deneme (staging)
+   adresinde boş görünmesi normaldir. Deneme adresinizi HijyenLab'a yazın, geçici izinli paket gönderilsin.
+   Canlı sitede boşsa: adres https mi, atölye tek başına açılıyor mu, sitedeki güvenlik eklentisi ya da
+   Content-Security-Policy başlığı iframe'i engelliyor mu, bakın (engelliyorsa frame-src'ye
+   https://atolye.hijyenlab.com eklenir).
+
+S: iframe'e "sandbox" ekleyebilir miyim?
+C: Hayır. Dosya yükleme, teklif indirme ve WhatsApp bağlantıları çalışmaz.
+
+S: "allow" kısmı ne işe yarar?
+C: Teklif görselini paylaşma ve bağlantı kopyalama. Silmeyin. Kamera, mikrofon, konum izni istenmez.
+
+S: Yükseklik ne olmalı?
+C: Ekran boyu (100vh, en az 640 px). İçerik boyuna uzatmayın: atölyenin açılan pencereleri çerçevenin ortasında
+   çıkar, uzun çerçevede ekranın dışına düşer. Müşteri atölyenin içinde kaydırır.
+
+S: Telefonda nasıl görünüyor?
+C: Yeni site paketinde atölye, sayfanın içinde ekranı kaplayan bir pencerede açılır; üstte "Sayfaya devam et"
+   düğmesi vardır, telefonun geri tuşu da kapatır. Yarım kalan tasarım kaybolmaz.
+
+S: Menüdeki "Fiyat alın" nereye gitmeli?
+C: Yeni site paketinde her dilde o dilin ana sayfasındaki #hl-atolye-uygulama çapasına
+   (ör. /#hl-atolye-uygulama, /en/#hl-atolye-uygulama). Bu adı değiştirmeyin.
+
+S: Önbellek ve hız eklentileri?
+C: Atölyeyi etkilemez, ayrı adrestedir. iframe satırını değiştiren "lazy load iframe" ayarı varsa atölyeyi hariç
+   tutun. Cloudflare'de Rocket Loader ve Email Address Obfuscation kapalı olsun.
+
+S: Google Analytics / reklam ölçümü?
+C: Atölye kendisi ölçüm kodu YÜKLEMEZ. Olayları siteye postMessage ile bildirir; site GA4'e aktarır (yeni site
+   paketinde hazır). Biçim: { type:'hl_atolye', event:'<ad>', params:{...} }. Kişisel bilgi içermez.
+   Olaylar: hl_atolye_hazir, hl_atolye_yukseklik, hl_atolye_logo, hl_atolye_urun, hl_atolye_tasarim,
+   hl_atolye_teklif, hl_atolye_paylas, hl_atolye_whatsapp, hl_atolye_numune, hl_atolye_isitici.
+   Kendiniz dinleyecekseniz e.origin === 'https://atolye.hijyenlab.com' denetimini koyun.
+
+S: Çerez izni gerekiyor mu?
+C: Atölye reklam ya da ölçüm çerezi kullanmaz. Kendi aydınlatma metni vardır: atolye.hijyenlab.com/kvkk.html
+
+S: Google'da atölye ayrı sonuç olarak çıkar mı?
+C: Çıkmaması için: Cloudflare → hijyenlab.com → Rules → Transform Rules → Modify Response Header →
+   Hostname equals atolye.hijyenlab.com → Set static: X-Robots-Tag = noindex.
+
+S: Talepler nereye düşüyor? WordPress'e gelir mi?
+C: atolye.hijyenlab.com/admin paneline. WordPress'e gelmez. İstenirse e-postayla haber verilir (BENI_OKU ADIM 7).
+   Müşteri isterse WhatsApp'tan da yazar.
+
+S: Talepler ne kadar saklanır?
+C: 365 gün; sonra kendiliğinden silinir.
+
+S: Fiyatı, metni ya da ürünü ben değiştirebilir miyim?
+C: Hayır; uygulama/ klasörüne dokunmayın. HijyenLab yeni paket gönderir, siz "node kur.mjs" çalıştırırsınız.
+
+S: Aylık ücreti var mı?
+C: Cloudflare'in ücretsiz planıyla başlanır: günde 100.000 uygulama isteği; sayfa ve görseller bu sayıya girmez.
+   Sınır aşılırsa ücretli Workers planına geçilir, yeniden kurulum gerekmez.
+
+S: Site yenilenir ya da WordPress çökerse atölye ne olur?
+C: Etkilenmez; tek başına atolye.hijyenlab.com adresinde çalışmaya devam eder. Tersi de geçerlidir.
+
+S: WordPress güncellemesi atölyeyi bozar mı?
+C: Hayır. Yalnız çerçevenin bulunduğu bölümü silmeyin.
+
+
+SON KONTROL (gerçek telefon ve bilgisayarla, sitenin İÇİNDEN)
+-------------------------------------------------------------
+  [ ] Türkçe ana sayfada atölye açılıyor; logo yükleniyor, paket görünüyor, fiyat geliyor
+  [ ] /en/ ve /ar/ sayfalarında açılıyor; hiçbir yerde fiyat yok; Arapça sağdan sola
+  [ ] Bir iPhone ve bir Android telefonda: açma, fotoğraf yükleme, kapatma, geri tuşu
+  [ ] "WhatsApp" düğmesi WhatsApp'ı açıyor
+  [ ] Siteden gönderilen deneme talebi panelde görünüyor

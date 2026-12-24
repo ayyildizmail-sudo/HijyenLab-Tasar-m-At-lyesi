@@ -1,0 +1,176 @@
+HİJYENLAB TASARIM ATÖLYESİ · KURULUM
+====================================
+Web yöneticisi içindir. Kod yazmanız, derleme yapmanız ya da GitHub'a girmeniz gerekmez; paket hazır derlenmiştir.
+
+NE KURULUYOR?
+  Müşteri logosunu yükler, ıslak mendil / havlu paketini görür, ön teklif alır. Uygulama HijyenLab'ın kendi
+  Cloudflare hesabında çalışır; WordPress sitesinin içinde bir çerçeve (iframe) olarak görünür.
+  WordPress sunucusuna bir şey kurulmaz. Görseller müşterinin tarayıcısında işlenir, sunucuya gönderilmez.
+
+PAKETTE
+  BENI_OKU.txt             bu dosya: kurulum, kontrol, geri dönüş
+  SITEYE_ENTEGRASYON.txt   WordPress'e nasıl bağlanır: adresler, kod, soru-cevap
+  ayarlar.json             dolduracağınız tek dosya
+  kur.mjs                  kurulum komutu
+  SURUM.txt                paketin tarihi ve sürümü
+  uygulama/                hazır uygulama (değiştirmeyin)
+
+GEREKENLER
+  - HijyenLab adına bir Cloudflare hesabı (ücretsiz plan). Hesap HijyenLab'ın e-postasıyla açılır,
+    siz Members bölümünden eklenirsiniz.
+  - Alan adının ad sunucularını (nameserver) değiştirme yetkisi ve cPanel girişi.
+  - Bilgisayarınızda Node.js 22 veya üstü (nodejs.org, LTS).
+
+SÜRE: çalışma 1-2 saat; ad sunucusu değişikliğinin yayılması 24 saati bulabilir. Site yayınından 2 gün önce başlayın.
+
+
+ADIM 0 · BİLGİSAYARDA DENEYİN (hesap gerekmez, isteğe bağlı)
+------------------------------------------------------------
+  Zip'i açın, klasörün içinde komut satırı açın:
+      node kur.mjs --dene
+  http://127.0.0.1:8788/?lang=tr adresinde atölye açılır. Hiçbir şey yayınlanmaz. Kapatmak: Ctrl+C.
+
+
+ADIM 1 · ALAN ADINI CLOUDFLARE'E ALIN
+-------------------------------------
+  Atölyenin adresi atolye.hijyenlab.com olacak. Bunun için hijyenlab.com'un DNS'i Cloudflare'de olmalı.
+  Web sitesi ve e-posta bugünkü sunucuda KALIR; yalnız DNS kayıtlarının tutulduğu yer değişir.
+
+  ÖNEMLİ: e-posta da bu alan adıyla çalışıyor. Bir kayıt eksik taşınırsa e-posta durur. Sırayı bozmayın.
+
+  1.1 cPanel → Zone Editor: bütün kayıtların ekran görüntüsünü alın.
+      Dışarıdan info@hijyenlab.com'a deneme e-postası atın, geldiğini görün.
+  1.2 Alan adı firmasında DNSSEC açıksa kapatın (24 Aralık 2026'da kapalıydı).
+  1.3 Cloudflare → Add a domain → hijyenlab.com → Free plan. Kayıtlar kendiliğinden taranır.
+  1.4 Taranan kayıtları cPanel'dekilerle TEK TEK karşılaştırın, eksikleri ekleyin. 24 Aralık 2026'da dışarıdan
+      görülen kayıtlar (cPanel'de bunların dışında kayıt varsa onu da ekleyin):
+
+        Tür    Ad                                              Değer
+        A      hijyenlab.com                                   31.210.57.74
+        CNAME  www                                             hijyenlab.com
+        CNAME  mail                                            hijyenlab.com
+        A      ftp, cpanel, webmail, webdisk, whm,
+               cpcontacts, cpcalendars, autoconfig,
+               autodiscover                                    31.210.57.74  (her biri ayrı kayıt)
+        MX     hijyenlab.com                                   hijyenlab.com, öncelik 0
+        TXT    hijyenlab.com                                   v=spf1 ip4:31.210.57.74 +a +mx ~all
+        TXT    default._domainkey                              v=DKIM1; k=rsa; p=...  (cPanel'den AYNEN kopyalayın)
+        SRV    _autodiscover._tcp                              0 0 443  cpanelemaildiscovery.cpanel.net
+        SRV    _caldav._tcp, _carddav._tcp                     0 0 2079 hijyenlab.com
+        SRV    _caldavs._tcp, _carddavs._tcp                   0 0 2080 hijyenlab.com
+
+  1.5 Bütün kayıtlar "DNS only" (GRİ BULUT) olsun, turuncu OLMASIN. Turuncu olursa e-posta durur.
+  1.6 atolye için kayıt AÇMAYIN; kurulum kendisi açar.
+  1.7 Cloudflare'in verdiği iki ad sunucusunu alan adı firmasında tanımlayın. Durum "Active" olana kadar bekleyin.
+  1.8 Dışarıdan info@hijyenlab.com'a yeniden deneme e-postası atın, bir de o adresten dışarı gönderin. Site açılıyor mu bakın.
+      E-posta gelmiyorsa: eksik kaydı 1.1'deki görüntüye bakarak ekleyin.
+  Email Routing'i hijyenlab.com için AÇMAYIN: MX kayıtlarını değiştirir, şirket e-postası durur.
+
+
+ADIM 2 · YÖNETİM PANELİNİN GİRİŞİ (Cloudflare Access)
+-----------------------------------------------------
+  Talepler atolye.hijyenlab.com/admin panelinde görünür. Panele yalnız HijyenLab'ın belirlediği kişi,
+  e-postasına gelen tek kullanımlık kodla girer. Şifre yoktur.
+  2.1 Cloudflare → Zero Trust. İlk girişte takım adı sorar (ör. hijyenlab) ve Free planı seçtirir. Ödeme yöntemi
+      ister; Free planda ücret alınmaz.
+  2.2 Access controls → Applications → Create new application → Self-hosted. Ad: Atölye paneli.
+      Şu DÖRT adresi ekleyin (alt alan: atolye, alan: hijyenlab.com, yol sırasıyla):
+          admin      admin/*      api/admin      api/admin/*
+      Yalnız bu dördü. Yolsuz "atolye.hijyenlab.com" EKLEMEYİN; müşteriler de giriş ekranına takılır.
+  2.3 Kural (policy): Allow → Include → Emails → yalnız panel yöneticisinin e-postası.
+      Giriş yöntemi: One-time PIN. Oturum süresi: 24 saat.
+  2.4 Kaydedin. Uygulamayı düzenle → Additional settings → "Application Audience (AUD) Tag" (64 karakter): not edin.
+  2.5 Zero Trust → Settings: takım adını not edin. Adresi <takım adı>.cloudflareaccess.com olur.
+  2.6 Bu adımı atlarsanız atölye çalışır, talepler kaydedilir, ama panel herkese kapalı kalır. Sonra tamamlayıp
+      ADIM 4'teki komutu yeniden çalıştırmanız yeterlidir.
+
+
+ADIM 3 · ayarlar.json DOSYASINI DOLDURUN
+----------------------------------------
+  alanAdi                 atolye.hijyenlab.com (hazır, değiştirmeyin)
+  yoneticiEposta          paneli açacak kişinin e-postası (HijyenLab'dan alın; 2.3'tekiyle aynı)
+  accessTakimAdresi       2.5'teki adres, ör. hijyenlab.cloudflareaccess.com
+  accessAud               2.4'teki 64 karakter
+  bildirimAlici           boş bırakın (yeni talep e-postası; ADIM 7'de isterseniz açılır)
+  bildirimGonderen        boş bırakın
+  cloudflareHesapKimligi  yalnız birden çok Cloudflare hesabınız varsa: Account ID
+
+  Kontrol (hiçbir şey yayınlamaz):
+      node kur.mjs --kontrol
+
+
+ADIM 4 · KURUN
+--------------
+      node kur.mjs
+  Tarayıcı açılır, Cloudflare'e girip "Allow" dersiniz. Komut sırayla veritabanını açar, tabloları kurar,
+  atölyeyi yayına alır, atolye.hijyenlab.com adresini bağlar ve canlı adresi denetler.
+  Sonda "KURULUM TAMAM" yazmalı. Yarıda kalırsa ekranda yazanı düzeltip aynı komutu yeniden çalıştırın;
+  ikinci kez çalıştırmak talepleri silmez, hiçbir şeyi çoğaltmaz.
+
+
+ADIM 5 · FORM KORUMASI (Cloudflare, 2 dakika)
+---------------------------------------------
+  Aynı adresten dakikada 5'ten fazla talep zaten kabul edilmez. Bu kural saldırıyı daha uygulamaya varmadan keser.
+  Cloudflare → hijyenlab.com → Security → Rate limiting rules → Create rule:
+      Ad: atolye-talep-siniri      Koşul: URI Path equals /api/leads
+      Aynı IP'den 10 saniyede 2 istek → Block, 10 saniye
+  Ücretsiz planda tek kural ve yalnız bu seçenekler vardır; yeterlidir.
+
+
+ADIM 6 · KONTROL LİSTESİ
+------------------------
+  [ ] https://atolye.hijyenlab.com/?lang=tr açılıyor, fiyat görünüyor
+  [ ] https://atolye.hijyenlab.com/yd/?lang=en açılıyor, hiçbir yerde fiyat YOK
+  [ ] Gizli pencerede https://atolye.hijyenlab.com/admin → Cloudflare giriş ekranı geliyor, panel görünmüyor
+  [ ] Yöneticinin e-postasıyla kod gelip panel açılıyor; başka bir e-postayla açılmıyor
+  [ ] "TEST - silinecek" adıyla bir teklif talebi gönderin → panelde görünüyor. Durumunu "Kapatıldı" yapın.
+  [ ] node kur.mjs --canli → "CANLI KONTROL TAMAM" ve "SONUÇ: GEÇTİ"
+  [ ] Şirket e-postası hem alıyor hem gönderiyor
+  Hepsi tamamsa siteyi bağlayın: SITEYE_ENTEGRASYON.txt
+
+
+ADIM 7 · YENİ TALEP E-POSTASI (isteğe bağlı, sonradan da açılır)
+----------------------------------------------------------------
+  Açılırsa her yeni talepte kısa bir e-posta gider (müşteri bilgisi içermez, panel bağlantısı içerir); ayrıca
+  her gün 18:07'de atölye kendini denetler, son 24 saatte talep yoksa ya da veritabanına ulaşılamıyorsa haber verir.
+  7.1 Cloudflare → Compute → Email Service → Email Routing → Settings → Subdomains → bildirim.hijyenlab.com ekleyin.
+      ANA ALAN ADINDA (hijyenlab.com) AÇMAYIN; şirket e-postası durur. Eklemeden önce ekranda ana alanın MX
+      kaydının değişmeyeceğini görün.
+  7.2 Destination addresses → bildirimin gideceği adres (ör. info@hijyenlab.com) → gelen onay e-postasını onaylayın.
+  7.3 ayarlar.json: bildirimAlici = o adres, bildirimGonderen = atolye@bildirim.hijyenlab.com
+      → node kur.mjs → deneme talebi gönderin, e-postanın geldiğini görün.
+      Kurulum e-posta yüzünden durursa ya da e-posta gelmezse iki satırı boşaltıp komutu yeniden çalıştırın.
+  Emin değilseniz atlayın; talepler panelde yine görünür.
+
+
+GÜNCELLEME
+----------
+  Yeni paket gelince: yeni klasöre açın, eski klasördeki ayarlar.json'u kopyalayın, "node kur.mjs" çalıştırın.
+  Talepler korunur. Veritabanı değişecekse önce geri dönüş noktası alınır; alınamazsa kurulum durur.
+
+GERİ DÖNÜŞ
+----------
+  Atölye sorunluysa: Cloudflare → Workers & Pages → hijyenlab-atolye → Deployments → önceki sürüm → Rollback.
+  Veritabanı da geri alınacaksa: kurulum ekranında yazan "Geri dönüş gerekirse: ..." komutu. O noktadan sonra
+  gelen talepler silinir; önce HijyenLab'a sorun. Ücretsiz planda en çok 7 gün geriye dönülür.
+  Siteden çıkarmak gerekirse çerçeveyi gizlemek yeterlidir; atölyeyi ya da DNS'i silmeyin.
+
+SIK GÖRÜLEN DURUMLAR
+--------------------
+  "Node.js 22 veya üstü gerekli"          nodejs.org'dan LTS sürümü kurun, komut satırını yeniden açın.
+  Yayında "zone" / alan adı hatası        hijyenlab.com Cloudflare'de henüz "Active" değil (ADIM 1.7) ya da
+                                          girilen hesap hijyenlab.com'un bulunduğu hesap değil.
+  Yayında "already has DNS record" hatası atolye için elle açılmış kayıt var; o kaydı silin, komutu yineleyin.
+  Canlı denetim ilk seferde geçmedi       adres ve sertifika yeni açılıyor; 10 dakika sonra: node kur.mjs --canli
+  "Error 1102" ya da "Error 1027"         ücretsiz planın sınırı aşıldı. Cloudflare → Workers → Paid plana geçin
+                                          (HijyenLab'a sorarak); yeniden kurulum gerekmez.
+  /admin "yetki" ya da 401 veriyor        accessAud / accessTakimAdresi / yoneticiEposta yanlış ya da boş.
+                                          Düzeltip node kur.mjs çalıştırın.
+
+GÜVENLİK
+--------
+  - Pakette şifre, anahtar ya da müşteri bilgisi yoktur. ayarlar.json'daki değerler gizli anahtar değildir.
+  - Cloudflare hesabında iki adımlı doğrulamayı açın.
+  - Kurulum bitince bilgisayarınızdaki oturumu kapatabilirsiniz: npx wrangler logout
+
+Sorunda: hangi adımda olduğunuzu ve ekrandaki yazıyı HijyenLab'a gönderin.

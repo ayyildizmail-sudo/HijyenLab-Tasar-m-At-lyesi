@@ -21,7 +21,7 @@ Betik sırası:
 2. `npx wrangler d1 time-travel restore hijyenlab-atolye --bookmark <bookmark> --config wrangler.migrations.json`
 3. Önceki kod sürümünü yeniden yayına alın (Cloudflare panelinde Workers → Deployments → önceki sürüm → Rollback), çünkü yeni kod yeni sütunları bekleyebilir.
 4. Panelde eski taleplerin göründüğünü, yeni talebin kaydolduğunu kontrol edin.
-- Time Travel geri dönüşü son 30 gün içindeki noktalara yapılabilir (Cloudflare'in yayımladığı süre; ücretsiz planda 7 gün olabilir — hesapta `wrangler d1 time-travel info` ile doğrulayın).
+- Time Travel geri dönüşü ücretsiz planda son 7 gün, ücretli planda son 30 gün içindeki noktalara yapılabilir.
 - Geri dönüş, o noktadan sonra gelen talepleri de siler. Önce `--export` ile o anki hâli ayrıca alın.
 
 ---

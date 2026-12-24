@@ -6,9 +6,8 @@ canlı WordPress'teki kurulum webmaster tarafından ayrıca doğrulanmalıdır.
 ## 1. Uygulamanın adresi
 
 - Atölye Cloudflare'de çalışır (Worker). Hedef adres: `https://atolye.hijyenlab.com`.
-- hijyenlab.com'un DNS'i hostingde (cPanel) duruyor; e-posta kayıtları (MX, SPF, DKIM) orada kalmalı.
-  Atölye adresinin nasıl bağlanacağı (ör. Cloudflare for SaaS ile yalnız CNAME + doğrulama TXT kaydı, ya da geçici
-  `workers.dev` adresi) webmaster ile birlikte kararlaştırılır. DNS'in tamamı Cloudflare'e taşınmaz.
+- Bunun için hijyenlab.com'un DNS kayıtları Cloudflare'e alınır (ücretsiz plan). Web sitesi ve e-posta bugünkü sunucuda
+  kalır; bütün mevcut kayıtlar aynen kopyalanır ve "DNS only" (gri bulut) olur. Adım adım: `paket/BENI_OKU.txt`, ADIM 1.
 - Ana site (hijyenlab.com) WordPress'te kalır; değişmez.
 
 ## 2. Adresler (dil başına)
