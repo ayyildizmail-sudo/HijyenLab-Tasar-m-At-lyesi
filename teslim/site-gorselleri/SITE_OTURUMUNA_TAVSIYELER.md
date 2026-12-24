@@ -13,7 +13,7 @@ Denetçi oturumu yeni sitenin önizlemesini (onizleme dalı) telefon ekranında 
 
 ## Görseller (tasarım değişmeden)
 7. Rulo sayfasında açılmış gerçek havlu yok. Bu klasördeki gerçek fotoğraf görselleri kullanılabilir:
-   - `2_gercek_el_gercek_rulo`: "Rulo ıslak havlu nedir?" görseli yerine ya da yanına. Alt metin: "Elde tutulan rulo ıslak havlu".
+   - Elde tutulan rulo: `2_gercek_el_gercek_rulo` kullanılmasın (kullanıcı eli estetik bulmadı). Yerine gerçek çekim beklenecek.
    - `1_acik_havlu_paket_rulo` / `1b_acik_havlu_olculu`: teknik bilgiler bölümü. Alt metin: "Açılmış 25×30 cm rulo ıslak havlu, 17 cm paketi ve rulo hâli".
    - `3_kumas_yakindan`: kumaş anlatımı ya da dokununca büyüyen fotoğraf.
 8. Rulo sayfasındaki "5.200 adet = 13 koli" görselinde koliler palet üstünde; Türkiye içi gönderim kargoyla olduğu için Türkçe sayfada paletsiz olabilir.
