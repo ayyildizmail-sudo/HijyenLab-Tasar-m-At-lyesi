@@ -47,12 +47,16 @@ Bölüm her dilde aynı yapıdadır; iframe tıklanınca yüklenir (`data-src`, 
 
 ### Telefonda tam ekran (yayından önce)
 
-- Telefonda (767 px ve altı) atölye çerçevede açılmaz. "Atölyeyi aç" düğmesi ve `#hl-atolye-uygulama` çapasına giden bağlantılar
-  atölyeyi **aynı sekmede tam ekran** açar; böylece çerez bandı ve "Sayfaya devam et" düğmesi atölyeyi örtmez.
-- Adres: `https://atolye.hijyenlab.com/?lang=tr&geri=<bulunulan sayfanın adresi>` (yabancı dilde `/yd/?lang=<dil>&geri=…`).
-  `geri` değeri `encodeURIComponent` ile yazılır. Sayfa adresinde `kaynak` varsa atölye adresine aynen eklenir.
-- Atölye üstte "← Geri dön" şeridi gösterir ve müşteriyi geldiği sayfaya götürür. Yalnız HijyenLab adresleri kabul edilir.
-- Tablet ve bilgisayarda çerçeve aynı kalır.
+- Telefonda (760 px ve altı) atölye **aynı sayfada, ekranı kaplayan pencerede** açılır. Müşteri siteden ayrılmaz; atölye
+  adresine yönlendirme yapılmaz.
+- Pencereyi "Atölyeyi aç" kutusu ve `#hl-atolye-uygulama` çapasına giden bağlantılar açar.
+- Üstte ana siteye ait 48 px'lik mavi şerit durur; içindeki "Sayfaya devam et ✕" düğmesi pencereyi kapatır. Telefonun geri
+  tuşu da kapatır. Atölye şeridin altında kalan alanın tamamını kullanır (`100dvh − 48 px − üst güvenli alan`).
+- Kapatınca iframe yalnız gizlenir, `src` **değiştirilmez**; yeniden açılınca tasarım kaldığı yerden devam eder.
+- Pencere açıkken arkadaki sayfa kaymaz; çerez bandı ve sayfanın diğer düğmeleri atölyeyi örtmez.
+- Atölye çerçevenin içindeyken kendi "← HijyenLab'a dön" şeridini göstermez; üstte yalnız sitenin şeridi görünür.
+- 761 px ve üstünde (tablet, bilgisayar) çerçeve sayfanın içinde kalır.
+- Kod site paketindedir: ana sayfanın "TELEFONDA TAM EKRAN ATÖLYE" bölümü (betik ve CSS). Her dilin ana sayfasında aynıdır.
 
 ## 4. Yükseklik
 
@@ -61,6 +65,7 @@ Bölüm her dilde aynı yapıdadır; iframe tıklanınca yüklenir (`data-src`, 
   (`{type:'hl_atolye', event:'hl_atolye_yukseklik', params:{yukseklik:N}}`). Site çerçeveyi yalnız **küçültür**
   (`min(N, CSS yüksekliği)`, en az 320 px); büyütmez. Çerçeveyi içerik boyuna uzatmak önerilmez: atölyenin açılır
   pencereleri çerçevenin ortasında açılır ve telefonda ekranın dışına düşebilir.
+- Telefondaki tam ekran pencerede yükseklik yukarıdaki bölüme göre belirlenir; `hl_atolye_yukseklik` mesajı orada etkisizdir.
 - Mesajlar yalnız `e.source === iframe.contentWindow` ve `e.origin === 'https://atolye.hijyenlab.com'` ise kabul edilir.
   Dinlenen olaylar: `hl_atolye_hazir`, `hl_atolye_yukseklik`, `hl_atolye_tasarim`, `hl_atolye_logo`, `hl_atolye_teklif`,
   `hl_atolye_urun_hazir`, `hl_atolye_urun_alindi`. Analitik (GA4) olayları yalnız atölye siteye gömülüyken gelir;
