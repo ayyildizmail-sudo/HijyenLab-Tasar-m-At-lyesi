@@ -40,10 +40,12 @@
   function whatsappUrl(text) { return 'https://wa.me/?text=' + encodeURIComponent(text); }
   function mailtoUrl(subject, body) { return 'mailto:?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body); }
   // Ana sitedeki atölye bölümüne, seçili ürünle gider. Tasarımın kendisi bağlantıda yoktur.
-  function atelierLink(lang, product, siteTarget) {
+  // kaynak: bağlantının nereden geldiğini gösteren sabit kod (kişisel bilgi taşımaz).
+  const SOURCES = { whatsapp: 'PAYLAS-WA', eposta: 'PAYLAS-EPOSTA', sistem: 'PAYLAS-MENU', baglanti: 'PAYLAS-LINK' };
+  function atelierLink(lang, product, siteTarget, method) {
     const base = typeof siteTarget === 'function' ? siteTarget(lang) : 'https://www.hijyenlab.com/';
     const id = /^[A-Z0-9]{2,12}$/.test(String(product || '')) ? product : 'BM12';
-    return base + '?urun=' + id + '#hl-atolye-uygulama';
+    return base + '?urun=' + id + (SOURCES[method] ? '&kaynak=' + SOURCES[method] : '') + '#hl-atolye-uygulama';
   }
   const api = { PDF_FOOTER, buildPdf, dataUrlBytes, whatsappUrl, mailtoUrl, atelierLink };
   if (typeof module !== 'undefined' && module.exports) { module.exports = api; return; }
@@ -61,18 +63,22 @@
     finally { link.remove(); setTimeout(() => URL.revokeObjectURL(url), 60000); }
   }
   function loadImage(src) { return new Promise((resolve, reject) => { const img = new Image(); img.onload = () => resolve(img); img.onerror = () => reject(Error('Görsel hazırlanamadı.')); img.src = src; }); }
-  // Tasarım görseli + altta dile göre "baskıya hazır değildir" notu (JPEG).
-  async function designJpeg() {
+  // Tasarım görseli + altta şerit: solda HijyenLab logosu, ortada "baskıya hazır değildir" notu, sağda web adresi.
+  async function designImage(type) {
     const label = doc.querySelector('#design [data-product-label]'), caption = t(PDF_FOOTER) + (label && label.textContent ? ' · ' + t(label.textContent.trim()) : '');
     // Kiril harfler ayrı yazı tipi dosyasında: çizmeden önce yüklenmesi beklenir (en çok 3 sn).
     try { await Promise.race([doc.fonts.load('600 34px Blinker', caption), new Promise(r => setTimeout(r, 3000))]); } catch { /* yedek yazı tipiyle çizilir */ }
-    const png = root.imageData(), img = await loadImage(png), band = 96, c = doc.createElement('canvas');
+    const png = root.imageData(), [img, logo] = await Promise.all([loadImage(png), loadImage('assets/hijyenlab-logo-ekran.png')]), band = 96, edge = 40, c = doc.createElement('canvas');
     c.width = img.naturalWidth; c.height = img.naturalHeight + band;
     const g = c.getContext('2d');
-    g.fillStyle = '#ffffff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0);
-    g.fillStyle = '#0b2286'; g.font = '600 34px Blinker, Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.direction = (root.HLI18n && root.HLI18n.dir) || 'ltr';
-    g.fillText(caption, c.width / 2, img.naturalHeight + band / 2, c.width - 60);
-    return { dataURL: c.toDataURL('image/jpeg', 0.92), width: c.width, height: c.height };
+    // PNG'de tasarımın saydam zemini korunur; yalnız şerit beyazdır.
+    const top = img.naturalHeight, middle = top + band / 2, logoH = 58, logoW = logoH * logo.naturalWidth / logo.naturalHeight;
+    g.fillStyle = '#ffffff'; g.fillRect(0, type === 'image/png' ? top : 0, c.width, c.height); g.drawImage(img, 0, 0); g.drawImage(logo, edge, middle - logoH / 2, logoW, logoH);
+    g.fillStyle = '#0b2286'; g.textBaseline = 'middle'; g.textAlign = 'right'; g.font = '600 30px Blinker, Arial, sans-serif';
+    const site = 'www.hijyenlab.com', left = edge + logoW + 30, right = c.width - edge - g.measureText(site).width - 30; g.fillText(site, c.width - edge, middle);
+    g.textAlign = 'center'; g.font = '600 26px Blinker, Arial, sans-serif'; g.direction = (root.HLI18n && root.HLI18n.dir) || 'ltr';
+    g.fillText(caption, (left + right) / 2, middle, right - left);
+    return { dataURL: c.toDataURL(type, 0.92), width: c.width, height: c.height };
   }
   function guard() {
     if (typeof root.showContentSafetyBlock === 'function' && root.showContentSafetyBlock()) return false;
@@ -84,12 +90,12 @@
   }
   async function downloadPng() {
     if (!guard()) return;
-    try { root.downloadLocalImage(root.imageData(), fileBase() + '.png'); track('png', 'tasarim'); say(t('İndirme başlatıldı. Baskıya hazır dosya değildir.')); }
+    try { root.downloadLocalImage((await designImage('image/png')).dataURL, fileBase() + '.png'); track('png', 'tasarim'); say(t('İndirme başlatıldı. Baskıya hazır dosya değildir.')); }
     catch (e) { say(e && e.message ? e.message : t('İndirme başlatılamadı. Tarayıcınızın indirme iznini kontrol edip yeniden deneyin.')); }
   }
   async function downloadPdf() {
     if (!guard()) return;
-    try { const j = await designJpeg(); saveBytes(buildPdf(dataUrlBytes(j.dataURL).bytes, j.width, j.height), 'application/pdf', fileBase() + '.pdf'); track('pdf', 'tasarim'); say(t('PDF indirme başlatıldı. Baskıya hazır dosya değildir.')); }
+    try { const j = await designImage('image/jpeg'); saveBytes(buildPdf(dataUrlBytes(j.dataURL).bytes, j.width, j.height), 'application/pdf', fileBase() + '.pdf'); track('pdf', 'tasarim'); say(t('PDF indirme başlatıldı. Baskıya hazır dosya değildir.')); }
     catch (e) { say(e && e.message ? e.message : t('İndirme başlatılamadı. Tarayıcınızın indirme iznini kontrol edip yeniden deneyin.')); }
   }
   // İçerik: tasarım (dosya oluşturulur) ya da teklif (ekrandaki teklif JPG'si).
@@ -100,14 +106,15 @@
       let name = t('HijyenLab-On-Teklif') + '.jpg'; try { name = root.HijyenLabReorder?.fileName?.() || name; } catch { /* kodsuz ad kalır */ }
       return { dataURL: src, name };
     }
-    const j = await designJpeg();
+    const j = await designImage('image/jpeg');
     return { dataURL: j.dataURL, name: fileBase() + '.jpg' };
   }
-  function message(content) {
-    return content === 'teklif'
+  function message(content, method) {
+    return (content === 'teklif'
       ? t('HijyenLab ön teklifim ekte. Birlikte değerlendirebilir miyiz?')
-      : t('HijyenLab Tasarım Atölyesinde hazırladığım ambalaj tasarımı ekte. Görüşünüzü alabilir miyim?');
+      : t('HijyenLab Tasarım Atölyesinde hazırladığım ambalaj tasarımı ekte. Görüşünüzü alabilir miyim?')) + '\n\n' + link(method);
   }
+  const link = method => atelierLink(lang(), product(), root.HijyenLabSiteReturn && root.HijyenLabSiteReturn.target, method);
   async function shareSystem(content, menu) {
     if (content === 'tasarim' && !guard()) return;
     let file;
@@ -117,7 +124,7 @@
     try { shareFile = new File([bytes], file.name, { type }); } catch { shareFile = null; }
     const nav = root.navigator;
     if (shareFile && nav && typeof nav.share === 'function' && typeof nav.canShare === 'function' && nav.canShare({ files: [shareFile] })) {
-      try { await nav.share({ files: [shareFile], title: t('Ambalaj tasarımı – HijyenLab'), text: message(content) }); track('sistem', content); return; }
+      try { await nav.share({ files: [shareFile], title: t('Ambalaj tasarımı – HijyenLab'), text: message(content, 'sistem') }); track('sistem', content); return; }
       catch (e) { if (e && e.name === 'AbortError') return; /* izin yoksa (ör. iframe) seçeneklere geçilir */ }
     }
     menu.hidden = false;
@@ -128,15 +135,15 @@
     try { file = await sharedFile(content); } catch (e) { say(e.message); return; }
     const { bytes, type } = dataUrlBytes(file.dataURL);
     saveBytes(bytes, type, file.name);
-    const text = message(content);
+    const text = message(content, method);
     if (method === 'whatsapp') { root.open(whatsappUrl(text), '_blank', 'noopener'); say(t('Görsel indirildi. WhatsApp mesajına ekleyin.')); }
     else { root.location.href = mailtoUrl(t('Ambalaj tasarımı – HijyenLab'), text); say(t('Görsel indirildi. E-postaya ekleyin.')); }
     track(method, content);
   }
   async function copyLink(content) {
-    const link = atelierLink(lang(), product(), root.HijyenLabSiteReturn && root.HijyenLabSiteReturn.target);
-    try { await root.navigator.clipboard.writeText(link); say(t('Atölye bağlantısı kopyalandı. Bağlantı tasarımı içermez; görseli ayrıca ekleyin.')); track('baglanti', content); }
-    catch { root.prompt(t('Bağlantıyı kopyalayın:'), link); track('baglanti', content); }
+    const address = link('baglanti');
+    try { await root.navigator.clipboard.writeText(address); say(t('Atölye bağlantısı kopyalandı. Bağlantı tasarımı içermez; görseli ayrıca ekleyin.')); track('baglanti', content); }
+    catch { root.prompt(t('Bağlantıyı kopyalayın:'), address); track('baglanti', content); }
   }
   function button(label, cls, onClick) { const b = doc.createElement('button'); b.type = 'button'; b.className = cls; b.textContent = label; b.addEventListener('click', onClick); return b; }
   function shareMenu(content) {

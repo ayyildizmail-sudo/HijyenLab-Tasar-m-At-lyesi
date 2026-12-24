@@ -31,6 +31,11 @@ assert.equal(share.atelierLink('tr','BM15',target),'https://www.hijyenlab.com/?u
 assert.equal(share.atelierLink('de','OSHIBORI',target),'https://www.hijyenlab.com/de/?urun=OSHIBORI#hl-atolye-uygulama');
 assert.equal(share.atelierLink('tr','<script>',target),'https://www.hijyenlab.com/?urun=BM12#hl-atolye-uygulama','geçersiz kod varsayılana döner');
 assert.equal(share.atelierLink('tr','BM11'),'https://www.hijyenlab.com/?urun=BM11#hl-atolye-uygulama');
+// Kurul 51 (24.12.2026): bağlantıda sabit kaynak kodu; dosyaların alt şeridinde logo ve web adresi; mesajda atölye bağlantısı.
+assert.equal(share.atelierLink('tr','BM15',target,'whatsapp'),'https://www.hijyenlab.com/?urun=BM15&kaynak=PAYLAS-WA#hl-atolye-uygulama');
+assert.equal(share.atelierLink('de','BM15',target,'eposta'),'https://www.hijyenlab.com/de/?urun=BM15&kaynak=PAYLAS-EPOSTA#hl-atolye-uygulama');
+assert.equal(share.atelierLink('tr','BM15',target,'<x>'),'https://www.hijyenlab.com/?urun=BM15#hl-atolye-uygulama','bilinmeyen yöntem kod eklemez');
+{const s=fs.readFileSync('frontend/design-share.js','utf8');assert.ok(s.includes("loadImage('assets/hijyenlab-logo-ekran.png')")&&s.includes("'www.hijyenlab.com'"));assert.ok(s.includes("designImage('image/png')")&&s.includes("'\\n\\n' + link(method)"));assert.doesNotMatch(s,/downloadLocalImage\(root\.imageData\(\)/);}
 // 4) Ölçüm olayı: yöntem zorunlu, liste dışı değer gitmez, görsel/veri taşımaz.
 assert.ok(events.EVENTS.includes('hl_atolye_paylas'));
 assert.deepEqual(events.SHARE_METHODS,['png','pdf','sistem','whatsapp','eposta','baglanti']);
