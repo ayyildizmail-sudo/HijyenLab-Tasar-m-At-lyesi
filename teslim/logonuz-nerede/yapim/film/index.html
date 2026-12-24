@@ -1,0 +1,45 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=1080, height=1920"><script src="a/gsap.min.js"></script><style>
+@font-face{font-family:L;src:url(a/l2.woff2);unicode-range:U+0100-02FF,U+1E00-1EFF}@font-face{font-family:L;src:url(a/l1.woff2);unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:B;src:url(a/b6.ttf);font-weight:600}@font-face{font-family:B;src:url(a/b7.ttf);font-weight:700}
+*{margin:0;box-sizing:border-box}body{width:1080px;height:1920px;overflow:hidden;background:#2a1d14}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden}
+#serit{position:absolute;left:0;top:0;width:4320px;height:1920px}
+.s{position:absolute;top:0;width:1080px;height:1920px;overflow:hidden}.kam{position:absolute;left:-80px;top:-80px;width:1240px;height:2080px;transform-origin:50% 55%}
+.kam>img.z{position:absolute;inset:0;width:1240px;height:2080px}
+.u{position:absolute}.u img{position:absolute;left:0;top:0;width:100%}
+.pen{position:absolute;left:-130px;top:-60px;width:1500px;height:2200px;mix-blend-mode:multiply}
+.t{position:absolute;left:0;width:1080px;text-align:center;color:#fff;white-space:nowrap}
+.kel{font:700 176px/1 B;letter-spacing:-.022em}.soru{font:500 104px/1.16 L;letter-spacing:-.014em}
+.h{display:inline-block;overflow:hidden;vertical-align:top;padding:.06em .012em .17em;margin:-.06em -.012em -.17em}.h>i{display:inline-block;font-style:normal}
+.golge{text-shadow:0 2px 26px rgba(20,10,4,.34)}
+</style></head><body>
+<div id="root" data-composition-id="root" data-start="0" data-duration="10.2" data-width="1080" data-height="1920">
+<svg width="0" height="0" style="position:absolute"><filter id="hiz" x="-10%" y="0" width="120%" height="100%"><feGaussianBlur id="bl" stdDeviation="0 0"/></filter></svg>
+<div id="serit"></div>
+<div class="t soru golge" id="q" style="top:330px"><div class="sat">Logonuz nerede</div><div class="sat">görünsün?</div></div>
+<div class="t kel golge" id="k1" style="top:372px">Toplantıda.</div>
+<div class="t kel golge" id="k2" style="top:372px">Yolda.</div>
+<div class="t kel" id="k3" style="top:372px;color:#2b241c">Mağazada.</div>
+<div class="t soru golge" id="f" style="top:272px;font-size:96px"><div class="sat">Nerede olursa olsun</div><div class="sat">sizin adınızla.</div></div>
+<div class="t" id="alt" style="top:1386px;font:600 46px/1.2 B">Logonuza özel ıslak havlu</div>
+<img id="logo" src="a/logo-beyaz.png" style="position:absolute;left:456px;top:1454px;width:168px">
+<div class="t" id="ilet" style="top:1550px;font:600 35px/1.2 B">www.hijyenlab.com &nbsp;·&nbsp; WhatsApp 0542 569 98 69</div>
+</div>
+<script>
+const P=90,S=document.getElementById('serit');
+const u=(ad,oran,cx,cy,w,r)=>{const o=w/900,W=(ad=='havlu'?HW:900)+2*P,h=(ad=='havlu'?HH:HP)+2*P;return `<div class="u ${ad}" style="left:${cx-W*o/2}px;top:${cy-h*o/2}px;width:${W*o}px;height:${h*o}px;transform:rotate(${r}deg)"><img src="a/${ad}_g.png"><img src="a/${ad}.png"></div>`};
+const HP=495,HW=519,HH=800;
+const T=[['ahsap',u('akbank',1,620,1140,830,-5)],['deri',u('petrol_ofisi',1,622,1130,830,4)],['mermer',u('vestel',1,616,1150,830,-3)],
+['keten',u('havlu',1,900,928,555,15)+u('akbank',1,430,805,520,-8)+u('petrol_ofisi',1,575,1033,520,4)+u('vestel',1,430,1251,520,-3)]];
+S.innerHTML=T.map((x,i)=>`<div class="s" style="left:${i*1080}px"><div class="kam" id="c${i}"><img class="z" src="a/z_${x[0]}.jpg">${x[1]}<img class="pen" id="p${i}" src="a/pen${i}.png"></div></div>`).join('');
+document.querySelectorAll('.kel,.sat').forEach(e=>{e.innerHTML=[...e.textContent].map(c=>c==' '?' ':`<span class="h"><i>${c}</i></span>`).join('')});
+const tl=gsap.timeline({paused:true}),H=q=>q+' i';
+const gir=(q,t,s=.03)=>tl.fromTo(H(q),{yPercent:165},{yPercent:0,duration:.55,ease:'expo.out',stagger:s},t), cik=(q,t)=>tl.to(H(q),{yPercent:-165,duration:.3,ease:'power2.in',stagger:.012},t);
+// kamera: her sahnede yavas yaklasma, sahneler arasinda masadan masaya gecis
+const Z=[[0,3.75],[3.3,5.4],[4.95,7.05],[6.6,10.2]];
+Z.forEach(([a,b],i)=>{tl.fromTo('#c'+i,{scale:i==3?1.05:1,rotation:i%2?.5:-.5},{scale:i==3?1:1.065,rotation:0,duration:b-a,ease:i==3?'power2.out':'sine.inOut'},a);tl.fromTo('#p'+i,{x:-40,y:-20},{x:45,y:25,duration:b-a,ease:'none'},a)});
+[3.3,4.95,6.6].forEach((t,i)=>{tl.to(S,{x:-1080*(i+1),duration:.5,ease:'power3.inOut'},t);tl.set(S,{filter:'url(#hiz)'},t+.04);tl.fromTo('#bl',{attr:{stdDeviation:'0 0'}},{attr:{stdDeviation:'30 0'},duration:.21,ease:'power2.in',immediateRender:false},t+.04);tl.to('#bl',{attr:{stdDeviation:'0 0'},duration:.21,ease:'power2.out'},t+.25);tl.set(S,{filter:'none'},t+.47)});
+cik('#q',1.55);gir('#k1',1.85);cik('#k1',3.12);gir('#k2',3.55);cik('#k2',4.78);gir('#k3',5.2);cik('#k3',6.42);gir('#f',7.0,.018);
+tl.fromTo('#alt',{autoAlpha:0,y:26},{autoAlpha:1,y:0,duration:.5,ease:'power3.out'},7.75);tl.fromTo('#logo',{autoAlpha:0,y:26},{autoAlpha:1,y:0,duration:.5,ease:'power3.out'},7.9);tl.fromTo('#ilet',{autoAlpha:0,y:22},{autoAlpha:1,y:0,duration:.5,ease:'power3.out'},8.05);
+window.__timelines=window.__timelines||{};window.__timelines.root=tl;
+</script></body></html>
