@@ -22,10 +22,9 @@ async function handle(request: Request) {
   try {
     response = await handleLeadIngest(request, env, env.DB, Date.now(), {}, {
       onCreated: (lead: unknown, id: string, now: number, meta?: { repeat?: boolean }) => {
-        const repeat = meta?.repeat === true;
         // Satış paneline aktarım yanıttan sonra arka planda yürür; anahtar girilmemişse kapalıdır.
-        if (typeof workers.waitUntil === 'function') workers.waitUntil(forwardLead(env, lead, id, { repeat }));
-        return notifyNewLead(env, lead, id, now, { EmailMessage, repeat });
+        if (typeof workers.waitUntil === 'function') workers.waitUntil(forwardLead(env, lead, id, { repeat: meta?.repeat === true }));
+        return notifyNewLead(env, lead, id, now, { EmailMessage, repeat: meta?.repeat === true });
       },
     });
   } catch (error) {
