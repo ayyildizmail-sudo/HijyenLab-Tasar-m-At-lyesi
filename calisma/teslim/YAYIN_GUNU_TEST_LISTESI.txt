@@ -58,6 +58,8 @@ C. SİTE GENELİ (bir kez)
   - Kurulum "Sonuç" kutusunda ⚠️ ya da ❌ satırı kalmamış.
   - Rich Results Test (search.google.com/test/rich-results): ana sayfa, bir ürün sayfası, bir blog yazısı.
     Ürün sayfasında "offers eksik / geçersiz öğe" çıkması beklenir (fiyat sitede yazılmıyor); düzeltmeyin.
+    Ana sayfanın kaynağında (sağ tık → Kaynağı görüntüle) "legalName" geçiyor ve Rich Results Test'te "Kuruluş"
+    (Organization) yalnız BİR kez çıkıyor. İki kez çıkıyorsa bize yazın.
   - https://atolye.hijyenlab.com/admin → Cloudflare Access giriş ekranı;
     atölye paketinin klasöründe "node kur.mjs --canli" → "SONUÇ: GEÇTİ".
   - Dışarıdan info@hijyenlab.com'a bir e-posta atın → geliyor.

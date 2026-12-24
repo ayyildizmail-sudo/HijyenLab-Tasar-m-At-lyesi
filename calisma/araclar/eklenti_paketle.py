@@ -3,6 +3,8 @@
 # Sıra: derleme betikleri → son_duzeltmeler.py → eklenti_paketle.py → paketle.py
 import html, os, re, glob, json, zipfile
 
+from kurum_bilgisi import kurum
+
 K = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 T = K + '/teslim'
 KAYNAK = K + '/eklenti/hijyenlab-kurulum'
@@ -216,6 +218,7 @@ with zipfile.ZipFile(OUT, 'w', zipfile.ZIP_DEFLATED) as z:
         z.write(f, 'hijyenlab-kurulum/veri/gorseller/hijyenlab-site/' + os.path.basename(f))
     # 12.12.2026: Ortam Kütüphanesi için görsel başlık ve alt metinleri (eklenti Hazırlıkta okur)
     z.writestr('hijyenlab-kurulum/veri/gorsel-bilgi.json', json.dumps(gorsel_bilgi(sayfalar), ensure_ascii=False, indent=0))
+    z.writestr('hijyenlab-kurulum/veri/kurum.json', json.dumps(kurum(), ensure_ascii=False))  # madde 10: şirket bilgisi
     for f in ['hijyenlab-baslik-kodu.html', 'llms.txt', 'hijyenlab-form-eposta.php']:
         z.write(f'{T}/{f}', 'hijyenlab-kurulum/veri/' + f)
 print(OUT, 'sürüm', SURUM, say, 'ana sayfa görseli:', len(ana_gorsel), round(os.path.getsize(OUT) / 1e6, 1), 'MB')

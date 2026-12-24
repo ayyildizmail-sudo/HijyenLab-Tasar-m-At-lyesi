@@ -35,6 +35,46 @@ function hlk_ayar_yaz($k, $v) {
     update_option('hlk_ayar', $a, true);
 }
 
+// 25.12.2026 (madde 10): şirket bilgisi (schema.org) sayfanın ilk HTML'inde hazır gelir. Başlık kodundaki betik
+// data-hl etiketini görünce ikinci kez eklemez. Kaynak: veri/kurum.json (araclar/kurum_bilgisi.py üretir).
+function hlk_kurum() {
+    static $k = null;
+    if ($k !== null) return $k;
+    $k = array();
+    $f = HLK_VERI . 'kurum.json';
+    if (!hlk_ayar('baslik_kodu') || !is_readable($f)) return $k;
+    $d = json_decode((string) file_get_contents($f), true);
+    if (!is_array($d) || empty($d['tr'])) return $k;
+    $dil = hlk_dil();
+    return $k = isset($d[$dil]) ? $d[$dil] : $d['tr'];
+}
+add_action('wp_head', function () {
+    $k = hlk_kurum();
+    if (!$k) return;
+    $cikti = array($k[0]);
+    // Site adı kaydı yalnız ana sayfada; Yoast etkinse onu zaten Yoast yazar
+    if (!defined('WPSEO_VERSION') && is_front_page() && isset($k[1])) $cikti[] = $k[1];
+    echo "\n" . '<script type="application/ld+json" data-hl="1">' . wp_json_encode($cikti, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) . "</script>\n";
+}, 0);
+// Yoast'un kendi kuruluş kaydı çıkarılır, ona yapılan atıflar bizim kayda bağlanır (tek şirket kaydı kalır)
+add_filter('wpseo_schema_graph', function ($g) {
+    $k = hlk_kurum();
+    if (!$k || !is_array($g)) return $g;
+    $eski = array(); $yeni = array();
+    foreach ($g as $p) {
+        $tip = isset($p['@type']) ? (array) $p['@type'] : array();
+        if (in_array('Organization', $tip, true) && !in_array('Person', $tip, true)) {
+            if (!empty($p['@id'])) $eski[$p['@id']] = $k[0]['@id'];
+            continue;
+        }
+        $yeni[] = $p;
+    }
+    array_walk_recursive($yeni, function (&$v, $a) use ($eski) {
+        if ($a === '@id' && is_string($v) && isset($eski[$v])) $v = $eski[$v];
+    });
+    return $yeni;
+}, 99);
+
 // Tek başlık kodu (WPCode yerine): çerez izni, Google Analytics, şirket bilgisi
 add_action('wp_head', function () {
     if (!hlk_ayar('baslik_kodu')) return;
