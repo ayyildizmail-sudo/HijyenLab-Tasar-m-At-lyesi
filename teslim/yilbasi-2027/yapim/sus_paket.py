@@ -32,7 +32,7 @@ def baski(mod,logo,cikis,renk='kirmizi',pan=.29,tohum=1,buyut=1.):
                 if (int(xx_/ad)+j)%2: yildiz(desen,xx_,yy_,ad*.30)
                 else: cv2.circle(desen,(int(xx_),int(yy_)),max(int(ad*.055),2),1.,-1,cv2.LINE_AA)
     lg=cv2.imread(logo,-1); q,p=np.where(lg[...,3]>20); lg=lg[q.min():q.max()+1,p.min():p.max()+1].astype('f4'); lg[...,:3]*=lg[...,3:]/255
-    kk=min(P*2*.80/lg.shape[1],(y1-y0)*.46/lg.shape[0]); lg=cv2.resize(lg,None,fx=kk,fy=kk,interpolation=3 if kk<1 else 2).clip(0,255); lh,lw=lg.shape[:2]; X,Y=int(cx-lw/2),int(mod.cy-lh/2)
+    kk=min(P*2*.80/lg.shape[1],(y1-y0)*.55/lg.shape[0]); lg=cv2.resize(lg,None,fx=kk,fy=kk,interpolation=3 if kk<1 else 2).clip(0,255); lh,lw=lg.shape[:2]; X,Y=int(cx-lw/2),int(mod.cy-lh/2)
     Z=Z*(1-krem[...,None])+np.float32([232,243,250])*krem[...,None]; dsn=desen*(1-krem)
     if renk=='altin': Z=Z*(1-dsn[...,None])+np.float32([22,14,150])*dsn[...,None]
     else: yal=np.maximum(yal,dsn)
@@ -42,8 +42,9 @@ def baski(mod,logo,cikis,renk='kirmizi',pan=.29,tohum=1,buyut=1.):
     pr=(1-Z.min(2,keepdims=True)); o+=pr*np.clip((sk-1.0)*2.6,0,.30)*170          # mat filmde yumusak parlama
     u=mod.xx/w; gol=.84+.20*np.sin(u*9+mod.yy/h*2.2)+1.9*(G(s,3)[...,]-1); altin=np.float32([86,170,226])*np.clip(gol,.62,1.28)[...,None]+np.clip(gol-1.02,0,.4)[...,None]*np.float32([170,150,90])
     o=o*(1-yal)+altin*np.clip(sk,.6,1.15)*yal; cv2.imwrite(cikis,np.dstack([o.clip(0,252),al.astype('f4')]).astype('u1'))
+    fo=np.maximum(yal[...,0],(1-wr(krem))*.55 if renk=='altin' else 0); cv2.imwrite(cikis.replace('/y_','/f_'),(fo*255*(al/255.)).clip(0,255).astype('u1'))
 D,E=bas.D,bas.E
-LS=[('divan',bas,E+'divan','kirmizi',.29),('mehmet',bas,E+'yedi_mehmet','kirmizi',.27),('cotto',bas,D+'cotto','altin',.29),('mov',bas,E+'movenpick','kirmizi',.30),('garson',bas,E+'garson_sukru','krem',.36),('sahan',bas,E+'sahan','kirmizi',.26),('zehra',bas_rulo,D+'zehra_bora','kirmizi',.27),('ajlan',bas,D+'ajlan','altin',.27),('vom',bas,D+'vom','kirmizi',.28)]
+LS=[('divan',bas,E+'fourseasons','kirmizi',.29),('mehmet',bas,E+'marriott','kirmizi',.27),('cotto',bas,E+'sheraton','altin',.29),('mov',bas,E+'movenpick','kirmizi',.30),('garson',bas,'ag/lg_hyatt','krem',.36),('sahan',bas,E+'total','kirmizi',.28),('zehra',bas_rulo,E+'doubletree','kirmizi',.29),('ajlan',bas,E+'tui','altin',.31),('vom',bas,E+'hilton','kirmizi',.28)]   # anahtar = agactaki yer, logo = marka
 if __name__=='__main__':
     for i,(n,md,lg,rk,p) in enumerate(LS): baski(md,lg+'.png',f'ag/y_{n}.png',rk,p,i)
     T=[]
