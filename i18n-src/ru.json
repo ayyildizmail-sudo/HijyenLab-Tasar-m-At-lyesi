@@ -1774,5 +1774,7 @@
  "Logo sola kaydırıldı.": "Логотип сдвинут влево.",
  "Logo sağa kaydırıldı.": "Логотип сдвинут вправо.",
  "Logo yukarı kaydırıldı.": "Логотип сдвинут вверх.",
- "Logo aşağı kaydırıldı.": "Логотип сдвинут вниз."
+ "Logo aşağı kaydırıldı.": "Логотип сдвинут вниз.",
+ "Logonuzdaki bazı yazılar eksik kalmış olabilir. Eksik varsa “Çerçeveyi düzelt” ile çerçeveyi yalnız logonuzun etrafına getirin.": "Возможно, часть надписей логотипа потерялась. Если это так, нажмите «Поправить рамку» и расположите рамку только вокруг логотипа.",
+ "Paketin rengi logo sanılmış olabilir. Yalnız logonuzu istiyorsanız “Çerçeveyi düzelt” ile çerçeveyi daraltın.": "Возможно, цвет упаковки был принят за часть логотипа. Если вам нужен только логотип, нажмите «Поправить рамку» и уменьшите рамку."
 }

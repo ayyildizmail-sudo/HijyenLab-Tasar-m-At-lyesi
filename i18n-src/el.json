@@ -1774,5 +1774,7 @@
  "Logo sola kaydırıldı.": "Το λογότυπο μετακινήθηκε αριστερά.",
  "Logo sağa kaydırıldı.": "Το λογότυπο μετακινήθηκε δεξιά.",
  "Logo yukarı kaydırıldı.": "Το λογότυπο μετακινήθηκε προς τα πάνω.",
- "Logo aşağı kaydırıldı.": "Το λογότυπο μετακινήθηκε προς τα κάτω."
+ "Logo aşağı kaydırıldı.": "Το λογότυπο μετακινήθηκε προς τα κάτω.",
+ "Logonuzdaki bazı yazılar eksik kalmış olabilir. Eksik varsa “Çerçeveyi düzelt” ile çerçeveyi yalnız logonuzun etrafına getirin.": "Ίσως λείπει κάποιο κείμενο από το λογότυπό σας. Αν ναι, πατήστε «Διορθώστε το πλαίσιο» και τοποθετήστε το πλαίσιο μόνο γύρω από το λογότυπό σας.",
+ "Paketin rengi logo sanılmış olabilir. Yalnız logonuzu istiyorsanız “Çerçeveyi düzelt” ile çerçeveyi daraltın.": "Ίσως το χρώμα της συσκευασίας θεωρήθηκε μέρος του λογοτύπου. Αν θέλετε μόνο το λογότυπό σας, πατήστε «Διορθώστε το πλαίσιο» και μικρύνετε το πλαίσιο."
 }

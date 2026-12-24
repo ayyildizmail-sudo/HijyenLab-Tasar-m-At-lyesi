@@ -1774,5 +1774,7 @@
  "Logo sola kaydırıldı.": "Logo spostato a sinistra.",
  "Logo sağa kaydırıldı.": "Logo spostato a destra.",
  "Logo yukarı kaydırıldı.": "Logo spostato in alto.",
- "Logo aşağı kaydırıldı.": "Logo spostato in basso."
+ "Logo aşağı kaydırıldı.": "Logo spostato in basso.",
+ "Logonuzdaki bazı yazılar eksik kalmış olabilir. Eksik varsa “Çerçeveyi düzelt” ile çerçeveyi yalnız logonuzun etrafına getirin.": "Potrebbe mancare parte del testo del vostro logo. In tal caso, usate «Correggete la cornice» per posizionare la cornice solo intorno al logo.",
+ "Paketin rengi logo sanılmış olabilir. Yalnız logonuzu istiyorsanız “Çerçeveyi düzelt” ile çerçeveyi daraltın.": "Il colore della confezione potrebbe essere stato scambiato per una parte del logo. Se volete solo il vostro logo, riducete la cornice con «Correggete la cornice»."
 }

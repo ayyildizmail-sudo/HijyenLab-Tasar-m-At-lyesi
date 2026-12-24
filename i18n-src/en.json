@@ -1774,5 +1774,7 @@
  "Logo sola kaydırıldı.": "Logo moved left.",
  "Logo sağa kaydırıldı.": "Logo moved right.",
  "Logo yukarı kaydırıldı.": "Logo moved up.",
- "Logo aşağı kaydırıldı.": "Logo moved down."
+ "Logo aşağı kaydırıldı.": "Logo moved down.",
+ "Logonuzdaki bazı yazılar eksik kalmış olabilir. Eksik varsa “Çerçeveyi düzelt” ile çerçeveyi yalnız logonuzun etrafına getirin.": "Some of the text in your logo may be missing. If so, use “Adjust the frame” to place the frame around your logo only.",
+ "Paketin rengi logo sanılmış olabilir. Yalnız logonuzu istiyorsanız “Çerçeveyi düzelt” ile çerçeveyi daraltın.": "The colour of the pack may have been taken as part of the logo. If you want only your logo, use “Adjust the frame” to make the frame smaller."
 }

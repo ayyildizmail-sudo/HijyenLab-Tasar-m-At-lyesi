@@ -1774,5 +1774,7 @@
  "Logo sola kaydırıldı.": "تم نقل الشعار إلى اليسار.",
  "Logo sağa kaydırıldı.": "تم نقل الشعار إلى اليمين.",
  "Logo yukarı kaydırıldı.": "تم نقل الشعار إلى الأعلى.",
- "Logo aşağı kaydırıldı.": "تم نقل الشعار إلى الأسفل."
+ "Logo aşağı kaydırıldı.": "تم نقل الشعار إلى الأسفل.",
+ "Logonuzdaki bazı yazılar eksik kalmış olabilir. Eksik varsa “Çerçeveyi düzelt” ile çerçeveyi yalnız logonuzun etrafına getirin.": "قد يكون بعض النص في شعاركم ناقصًا. إن كان كذلك، فاضغطوا «عدّلوا الإطار» وضعوا الإطار حول شعاركم فقط.",
+ "Paketin rengi logo sanılmış olabilir. Yalnız logonuzu istiyorsanız “Çerçeveyi düzelt” ile çerçeveyi daraltın.": "ربما اعتُبر لون العبوة جزءًا من الشعار. إن أردتم شعاركم فقط، فاضغطوا «عدّلوا الإطار» وصغّروا الإطار."
 }

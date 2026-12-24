@@ -1774,5 +1774,7 @@
  "Logo sola kaydırıldı.": "Logoul a fost mutat la stânga.",
  "Logo sağa kaydırıldı.": "Logoul a fost mutat la dreapta.",
  "Logo yukarı kaydırıldı.": "Logoul a fost mutat în sus.",
- "Logo aşağı kaydırıldı.": "Logoul a fost mutat în jos."
+ "Logo aşağı kaydırıldı.": "Logoul a fost mutat în jos.",
+ "Logonuzdaki bazı yazılar eksik kalmış olabilir. Eksik varsa “Çerçeveyi düzelt” ile çerçeveyi yalnız logonuzun etrafına getirin.": "Este posibil ca o parte din textul logoului să lipsească. Dacă lipsește ceva, folosiți „Ajustați cadrul” și încadrați doar logoul.",
+ "Paketin rengi logo sanılmış olabilir. Yalnız logonuzu istiyorsanız “Çerçeveyi düzelt” ile çerçeveyi daraltın.": "Este posibil ca ambalajul să fi fost considerat parte din logo din cauza culorii. Dacă doriți doar logoul, micșorați cadrul cu „Ajustați cadrul”."
 }

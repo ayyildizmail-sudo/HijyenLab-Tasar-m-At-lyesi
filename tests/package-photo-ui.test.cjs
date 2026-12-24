@@ -27,8 +27,8 @@ assert.match(ui, /id="photoFrameRotate"[^>]*>↻ Döndür</);
 assert.match(ui, /id="photoFrameContinue"[^>]*>Evet, devam et</);
 assert.match(ui, />Fotoğraf net değil — tasarımcımız hazırlasın</);
 assert.match(ui, /help\.messageLink\(t\(TEAM_MESSAGE\)\)/);
-// Başlangıç çerçevesi: ortada %60 (PhotoFrame.DEFAULT_RECT); müşteri her zaman onaylar.
-assert.match(ui, /rect = \{ \.\.\.\(options\.rect \|\| DEFAULT_RECT\) \}/);
+// Başlangıç çerçevesi: bulunan paketteki logonun çevresi, paket bulunamazsa ortada %60; müşteri her zaman onaylar.
+assert.match(ui, /rect = \{ \.\.\.\(options\.rect \|\| pack\?\.rect \|\| DEFAULT_RECT\) \}/);
 
 // Ayırma: yalnız renk ayrımı (PhotoInkSeparation); yazı tanıma/yeniden çizim ve eski tahmin yolu kullanılmaz.
 assert.match(ui, /root\.PhotoInkSeparation\.separate\(image\.data/); assert.match(ui, /new root\.Worker\('photo-ink-worker\.js'\)/); assert.match(ui, /SEPARATE_LIMIT_MS = 5000/);

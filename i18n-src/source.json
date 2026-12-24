@@ -4967,5 +4967,7 @@
  ],
  "Logo aşağı kaydırıldı.": [
   "frontend/app.js"
- ]
+ ],
+ "Logonuzdaki bazı yazılar eksik kalmış olabilir. Eksik varsa “Çerçeveyi düzelt” ile çerçeveyi yalnız logonuzun etrafına getirin.": [],
+ "Paketin rengi logo sanılmış olabilir. Yalnız logonuzu istiyorsanız “Çerçeveyi düzelt” ile çerçeveyi daraltın.": []
 }

@@ -1774,5 +1774,7 @@
  "Logo sola kaydırıldı.": "Logo nach links verschoben.",
  "Logo sağa kaydırıldı.": "Logo nach rechts verschoben.",
  "Logo yukarı kaydırıldı.": "Logo nach oben verschoben.",
- "Logo aşağı kaydırıldı.": "Logo nach unten verschoben."
+ "Logo aşağı kaydırıldı.": "Logo nach unten verschoben.",
+ "Logonuzdaki bazı yazılar eksik kalmış olabilir. Eksik varsa “Çerçeveyi düzelt” ile çerçeveyi yalnız logonuzun etrafına getirin.": "In Ihrem Logo könnte etwas Text fehlen. Falls ja, legen Sie den Rahmen über „Rahmen anpassen“ nur um Ihr Logo.",
+ "Paketin rengi logo sanılmış olabilir. Yalnız logonuzu istiyorsanız “Çerçeveyi düzelt” ile çerçeveyi daraltın.": "Die Farbe der Verpackung wurde möglicherweise als Teil des Logos erkannt. Wenn Sie nur Ihr Logo möchten, verkleinern Sie den Rahmen über „Rahmen anpassen“."
 }
