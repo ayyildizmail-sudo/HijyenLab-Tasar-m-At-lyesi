@@ -44,6 +44,9 @@ assert.match(ui, /if \(!r\.ok \|\| !r\.reliable\) \{[^}]*view\('team'\)/);
 assert.match(ui, /<h1>Logonuz böyle mi görünüyor\?<\/h1>/);
 assert.match(ui, /id="photoFrameApply"[^>]*>Evet</);
 assert.match(ui, /id="photoFrameAdjust"[^>]*>Çerçeveyi düzelt</);
+// Yan çıkan logo aynı ekranda çevrilir; logo yeniden ayrılmaz.
+assert.match(ui, /id="photoFrameTurn"[^>]*>↻ Döndür</);
+{ const turn = ui.slice(ui.indexOf("$('photoFrameTurn').addEventListener"), ui.indexOf('// Ayırma, eğik')); assert.match(turn, /turned\(result\.cut\)/); assert.match(turn, /source = turned\(source\)/); assert.doesNotMatch(turn, /separate\(/); }
 // Onaylanan logo temiz logo dosyası gibi olağan yoldan gider (baskı rengi sayımı, ambalaj, fiyat).
 assert.match(ui, /await routeUploadedFile\(chosen\.file, 'logo'\)/);
 

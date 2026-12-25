@@ -21,6 +21,14 @@ near(F.moveRect(r, -2, -2), { x0: 0, y0: 0, x1: 0.5, y1: 0.3 });
 // 90° saat yönünde döndürme: sol üstteki çerçeve sağ üste gider; dört dönüş başlangıca döner.
 near(F.rotateRect({ x0: 0, y0: 0, x1: 0.5, y1: 0.25 }), { x0: 0.75, y0: 0, x1: 1, y1: 0.5 });
 let q = r; for (let i = 0; i < 4; i++) q = F.rotateRect(q); near(q, r);
+{ // Dönmüş logonun zemin deseni: köşe kayması + dönüş, noktayı görselle aynı yere taşır.
+  let W0 = 300, H0 = 200, at = [30, 50], w = W0, h = H0;
+  for (let k = 1; k <= 4; k++) {
+    at = [h - at[1], at[0]]; [w, h] = [h, w];
+    const a = (k % 4) * Math.PI / 2, [tx, ty] = F.turnShift(k % 4, w, h), x = Math.cos(a) * 30 - Math.sin(a) * 50 + tx, y = Math.sin(a) * 30 + Math.cos(a) * 50 + ty;
+    assert.ok(Math.hypot(x - at[0], y - at[1]) < 1e-9, 'tur ' + k);
+  }
+}
 // Piksel olarak: 1512×2016 dik fotoğrafta logonun bölgesi, döndürme sonrası 2016×1512'de aynı pikselleri kapsar.
 {
   const W = 1512, H = 2016, logo = { x0: 55 / W, y0: 860 / H, x1: 800 / W, y1: 1230 / H }, a = F.pixelBox(logo, W, H);
