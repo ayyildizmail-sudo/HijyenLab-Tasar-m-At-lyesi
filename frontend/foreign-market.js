@@ -66,7 +66,7 @@
   }
 
   // 2) Fiyat sayfası yerine teklif isteği.
-  let panel = null, sent = false, thanked = false, capabilities = null, tried = false, pendingDraft = null;
+  let panel = null, sent = false, sending = false, thanked = false, capabilities = null, tried = false, pendingDraft = null;
   function errorLine(id) { return el('p', { id: id + 'Error', className: 'foreignError', hidden: true }); }
   function field(id, label, input, hint) { input.id = id; const l = el('label', { className: 'foreignField', htmlFor: id }, el('span', { textContent: label })); l.append(input); if (hint) l.append(el('small', { textContent: hint })); return l; }
   // Koli/palet görseli (yazısız): 1 palet = 36 koli. Küçük durur, dokununca büyür; yazı her dilde metin olarak verilir.
@@ -163,7 +163,7 @@
     if (sentRequests.size) syncSent();
     mark();
     c.whatsapp.href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(message());
-    c.send.disabled = sent;
+    c.send.disabled = sent || sending;
     // Isıtıcı dolap (BM21 hariç), fiyatsız; özet sayfasındaki blok buraya taşınır.
     const heater = $('heaterOffer');
     if (heater && heater.parentElement !== $('fqHeater')) $('fqHeater').append(heater);
@@ -250,13 +250,23 @@
     line.replaceChildren(text);
     if (reach) line.append(' ', el('a', { href: root.HijyenLabContactHelp?.emailLink?.('Fiyat teklifi isteği', message()) || 'mailto:' + EMAIL, textContent: EMAIL }), ' · ', el('a', { href: panel.controls.whatsapp.href, target: '_blank', rel: 'noopener', textContent: 'WhatsApp' }));
   }
-  async function leadEnabled() {
-    if (capabilities) return capabilities.leadEnabled === true;
-    try { const r = await root.fetch('/api/lead-capabilities', { credentials: 'same-origin', cache: 'no-store' }); capabilities = r.ok ? await r.json() : {}; } catch { capabilities = {}; }
-    return capabilities.leadEnabled === true && capabilities.leadConsentVersion === 'lead-v1';
+  // Yanıt vermeyen bağlantı formu kilitlemesin: 30 saniyede bırakılır, müşteri yeniden dener.
+  async function request(path, options) {
+    const controller = new AbortController(), timer = setTimeout(() => controller.abort(), 30000);
+    try { return await root.fetch(path, { credentials: 'same-origin', cache: 'no-store', signal: controller.signal, ...options }); } finally { clearTimeout(timer); }
   }
+  // true: açık, false: kapalı, null: sorulamadı (bağlantı). Yalnız "açık" yanıtı saklanır; diğerleri sonraki basışta yeniden sorulur.
+  async function leadEnabled() {
+    if (capabilities) return true;
+    let value;
+    try { const r = await request('/api/lead-capabilities'); if (!r.ok) return null; value = await r.json(); } catch { return null; }
+    if (value?.leadEnabled !== true || value.leadConsentVersion !== 'lead-v1') return false;
+    capabilities = value; return true;
+  }
+  // Yanıtı alınamayan talep aynı numarayla yeniden gider; sunucu aynı numaralı aynı talebi ikinci kez kaydetmez.
+  const unconfirmed = new Map();
   async function submit() {
-    if (sent) return;
+    if (sent || sending) return;
     const c = panel.controls, n = cartonsValue(), custom = customFragrance(), info = contact();
     tried = true;
     const problem = problems();
@@ -264,22 +274,26 @@
     let base = null; try { base = root.getHijyenLabLeadRequestContext?.('contact_request') || null; } catch { base = null; }
     const size = cartonSize();
     if (!base || !size) { say(t('Talep hazırlanamadı. Lütfen bize yazın:'), true); return; }
-    if (!(await leadEnabled())) { say(t('Talep formu şu anda kullanılamıyor. Lütfen bize yazın:'), true); return; }
     const standard = !custom && base.fragrance ? base.fragrance : null;
     const kind = !custom && standard && (base.printMode === 'unprinted' || base.design) ? 'complete' : 'contact_request';
-    const payload = { requestId: root.crypto.randomUUID(), kind, printMode: base.printMode, consent: { accepted: true, version: 'lead-v1' }, productId: base.productId, quantity: n * size, fragrance: custom ? null : standard, contact: info, design: base.printMode === 'unprinted' ? null : base.design, heaterQuantity: base.heaterQuantity || null, ...quoteCodeField(), market: { lang: I.lang, country: c.country.value, cartons: n, customFragrance: custom } };
-    const key = requestKey();
-    c.send.disabled = true; say(t('Talebiniz gönderiliyor…'));
+    const payload = { kind, printMode: base.printMode, consent: { accepted: true, version: 'lead-v1' }, productId: base.productId, quantity: n * size, fragrance: custom ? null : standard, contact: info, design: base.printMode === 'unprinted' ? null : base.design, heaterQuantity: base.heaterQuantity || null, ...quoteCodeField(), market: { lang: I.lang, country: c.country.value, cartons: n, customFragrance: custom } };
+    const key = requestKey(), content = JSON.stringify(payload);
+    if (!unconfirmed.has(content)) unconfirmed.set(content, root.crypto.randomUUID());
+    sending = true; c.send.disabled = true; say(t('Talebiniz gönderiliyor…'));
     try {
-      const response = await root.fetch('/api/leads', { method: 'POST', credentials: 'same-origin', cache: 'no-store', headers: { 'content-type': 'application/json' }, body: JSON.stringify(payload) });
+      const enabled = await leadEnabled();
+      if (enabled === false) { say(t('Talep formu şu anda kullanılamıyor. Lütfen bize yazın:'), true); return; }
+      if (enabled === null) throw Error('connection');
+      const response = await request('/api/leads', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ requestId: unconfirmed.get(content), ...payload }) });
       if (!response.ok) throw Object.assign(Error('http'), { status: response.status });
-      sentRequests.add(key); tried = false; thanked = false;
+      unconfirmed.delete(content); sentRequests.add(key); tried = false; thanked = false;
+      if (requestKey() !== key) say('');
       root.HijyenLabAtolyeEvents?.send('hl_atolye_teklif', { hl_adim: 'talep' });
       root.HijyenLabStepHistory?.markSent();
     } catch (error) {
       if (error && error.status === 422) say(t('Bu ifade içerik kurallarımıza uygun değil. Lütfen metni düzenleyin; diğer seçimleriniz korunur.'));
       else say(t(error && error.status === 429 ? 'Şu anda çok sayıda talep geliyor; talebiniz kaydedilemedi. Lütfen bize yazın:' : 'Talebiniz gönderilemedi. Lütfen yeniden deneyin veya bize yazın:'), true);
-    } finally { sync(); }
+    } finally { sending = false; sync(); }
   }
 
   // 3) Ücretsiz numune: kargo ücreti müşteriye aittir.

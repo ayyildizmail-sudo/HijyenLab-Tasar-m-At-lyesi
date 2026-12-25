@@ -100,3 +100,25 @@ test('logo notu: baskılı üründe logonun ayrıca isteneceği yazar, baskısı
     await p.context().close();
   }
 });
+test('kötü internet: form kendiliğinden düzelir, düğme gönderim bitene kadar kapalıdır, yeniden deneme aynı numarayla gider', { timeout: 60000 }, async () => {
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 } }), p = await context.newPage(), sent = [];
+  let capabilities = 'kopuk', leads = 'beklet', release;
+  await p.route('**/api/lead-capabilities', r => capabilities === 'kopuk' ? r.abort() : r.fulfill({ json: { leadEnabled: capabilities === 'acik', leadConsentVersion: 'lead-v1' } }));
+  await p.route('**/api/leads', async r => { sent.push(r.request().postDataJSON()); if (leads === 'beklet') { await new Promise(done => { release = done; }); return r.abort(); } return r.fulfill({ status: 201, json: {} }); });
+  await p.goto(base + '?lang=en'); await ready(p);
+  await p.evaluate(() => setPrintMode('unprinted')); await p.waitForFunction(() => isUnprinted()); await p.evaluate(() => go(2)); await p.waitForSelector('#fqSend', { state: 'visible' });
+  await p.selectOption('#fqCountry', 'DE'); await p.fill('#fqCompany', 'Test GmbH'); await p.fill('#fqName', 'Test Person'); await p.fill('#fqEmail', 'a@b.co'); await p.check('#fqConsent');
+  const status = text => p.waitForFunction(x => document.getElementById('fqStatus').textContent.includes(x) && !document.getElementById('fqSend').disabled, text);
+  await p.click('#fqSend'); await status('could not be sent'); assert.equal(sent.length, 0);
+  capabilities = 'kapali'; await p.click('#fqSend'); await status('unavailable'); assert.equal(sent.length, 0);
+  capabilities = 'acik'; await p.click('#fqSend');
+  await p.waitForFunction(() => document.getElementById('fqSend').disabled); while (!release) await p.waitForTimeout(50);
+  await p.waitForTimeout(2500); assert.equal(await p.locator('#fqSend').isDisabled(), true, 'gönderim sürerken düğme açılmaz');
+  await p.evaluate(() => document.getElementById('fqSend').dispatchEvent(new MouseEvent('click'))); assert.equal(sent.length, 1);
+  release(); await status('could not be sent');
+  leads = 'tamam'; await p.click('#fqSend'); await p.waitForFunction(() => /^Thank you/.test(document.getElementById('fqStatus').textContent));
+  assert.equal(sent.length, 2); assert.deepEqual(sent[1], sent[0], 'aynı talep aynı numarayla'); assert.match(sent[0].requestId, /^[0-9a-f-]{36}$/);
+  await p.fill('#fqEmail', 'yeni@b.co'); await p.click('#fqSend'); await p.waitForFunction(() => /^Thank you/.test(document.getElementById('fqStatus').textContent));
+  assert.notEqual(sent[2].requestId, sent[0].requestId, 'değişen talep yeni numara alır');
+  await context.close();
+});
