@@ -506,7 +506,7 @@ function hlk_onbellek_temizle() {
 }
 
 function hlk_kopyala($kaynak, $hedef) {
-    if (!wp_mkdir_p($hedef)) return array(0, 0);
+    if (!wp_mkdir_p($hedef)) return array(0, max(1, count(array_filter((array) glob($kaynak . '/*'), 'is_file')))); // klasör açılamadı: hepsi yazılamadı
     $tamam = 0; $hata = 0;
     foreach ((array) glob($kaynak . '/*') as $f) {
         if (!is_file($f)) continue;
@@ -626,6 +626,11 @@ function hlk_hazirlik($kapat = array()) {
     foreach (array('hijyenlab-yeni-sayfalar', 'hijyenlab-blog', 'hijyenlab-site') as $k) {
         list($t, $h) = hlk_kopyala(HLK_VERI . 'gorseller/' . $k, WP_CONTENT_DIR . '/uploads/' . $k);
         $s[] = array($h ? 'hata' : 'tamam', "Görseller → /wp-content/uploads/$k/ ($t dosya" . ($h ? ", $h dosya YAZILAMADI: klasör izinlerine bakın" : '') . ')');
+    }
+    // görselsiz site yayına çıkmasın: hiçbir ayara dokunmadan dur
+    if (in_array('hata', array_column($s, 0), true)) {
+        $s[] = array('hata', 'Hazırlık burada durdu: görseller tamamlanmadan ayarlar, eklentiler ve sayfalar değiştirilmez. /wp-content/uploads/ klasörünün yazma iznini ve boş disk alanını düzeltip yeniden deneyin.');
+        return $s;
     }
     $s = array_merge($s, hlk_ortam_kaydet());
     // llms.txt
@@ -1275,9 +1280,10 @@ async function calis(adim,dil){ yaz('— '+(dil?dil.toUpperCase()+' · ':'')+adi
   isle(await ist(adim,dil),adim); }
 function bitti(){ ozet.innerHTML='<b>Bitti.</b> ✅ '+say.tamam+' · ⚠️ '+say.uyari+' · ❌ '+say.hata+(say.hata||say.uyari?' — ⚠️ ve ❌ satırlarını okuyun; çoğu ne yapılacağını söyler.':' — sorun yok.'); mesgul=false; fetch(location.href,{credentials:'same-origin'}).then(function(r){return r.text();}).then(function(t){ var m=t.match(/<div id="hlk-tablo">([\\s\\S]*?)<\\/div>/); if(m){ document.getElementById('hlk-tablo').innerHTML=m[1]; bagla(); } }); }
 function koptu(){ say.hata++; yaz('❌ Bağlantı koptu: sunucudan yanıt gelmedi. İşlem burada durdu.'); ozet.innerHTML='<b>Durdu.</b> ❌ Bağlantı koptu. İnterneti kontrol edip bir dakika bekleyin, sonra aynı düğmeye yeniden basın. Yapılmış olanlar çoğalmaz, yalnızca güncellenir.'; mesgul=false; }
-async function yurut(is){ if(!basla())return; try{ await is(); }catch(e){ koptu(); return; } bitti(); }
+function durdu(){ ozet.innerHTML='<b>Durdu.</b> ❌ Hazırlık hata verdi. Yeni sayfalar kurulmadı, ana sayfalar değiştirilmedi. Aşağıdaki ❌ satırlarını okuyun, sorunu giderip "Hepsini kur" düğmesine yeniden basın.'; mesgul=false; }
+async function yurut(is){ if(!basla())return; try{ if(await is()==='dur'){ durdu(); return; } }catch(e){ koptu(); return; } bitti(); }
 function basla(){ if(mesgul)return false; mesgul=true; say={tamam:0,uyari:0,hata:0,bilgi:0}; ozet.textContent='Çalışıyor… sekmeyi kapatmayın.'; return true; }
-document.getElementById('hlk-hepsi').onclick=function(){ yurut(async function(){ await calis('hazirlik'); for(var i=0;i<D.length;i++) await calis('sayfalar',D[i]); for(i=0;i<D.length;i++) await calis('ana',D[i]); for(i=0;i<D.length;i++) await calis('kontrol',D[i]); }); };
+document.getElementById('hlk-hepsi').onclick=function(){ yurut(async function(){ await calis('hazirlik'); if(say.hata) return 'dur'; for(var i=0;i<D.length;i++) await calis('sayfalar',D[i]); for(i=0;i<D.length;i++) await calis('ana',D[i]); for(i=0;i<D.length;i++) await calis('kontrol',D[i]); }); };
 function bagla(){ document.querySelectorAll('.hlk-tek').forEach(function(b){ b.onclick=function(){ if(b.dataset.adim==='ana' && !confirm(b.dataset.dil.toUpperCase()+' ana sayfası yeni tasarımla değiştirilsin mi? (Eskisi yedeklenir.)'))return; yurut(function(){ return calis(b.dataset.adim,b.dataset.dil); }); }; }); }
 bagla();
 document.getElementById('hlk-geri').onclick=function(){ if(!confirm('Eklentinin kurduğu bütün sayfalar çöp kutusuna taşınsın; ana sayfalar, kapatılan eklentiler ve Hazırlığın değiştirdiği ayarlar eski hâline dönsün mü?'))return; yurut(function(){ return calis('geri_al'); }); };
