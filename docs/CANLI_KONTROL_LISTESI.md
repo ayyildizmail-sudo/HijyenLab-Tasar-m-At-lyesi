@@ -35,6 +35,7 @@ Ayrıntılı adımlar `docs/CLOUDFLARE_KURULUM.md` içindedir; parantezdeki numa
 
 - [ ] `https://atolye.hijyenlab.com/?lang=tr` ve `?lang=en` açılıyor.
 - [ ] `https://atolye.hijyenlab.com/yd/` (yabancı sürüm) açılıyor; sayfada TL, $, KDV veya fiyat yok.
+- [ ] `https://atolye.hijyenlab.com/?lang=tr` Türkiye'den fiyatlı, yurt dışından (ör. VPN ile Almanya) fiyatsız teklif formuyla açılıyor (`server/market-page.mjs`).
 - [ ] **Güvenlik başlıkları ve önbellek** (bilgisayarda komut satırı):
   - [ ] `curl -sI https://atolye.hijyenlab.com/` ve `curl -sI https://atolye.hijyenlab.com/yd/` → ikisinde de `content-security-policy` (içinde `frame-ancestors`), `strict-transport-security`, `referrer-policy` ve `x-content-type-options: nosniff` var.
   - [ ] `curl -sI "https://atolye.hijyenlab.com/hl-hemen.js?v=deneme"` → `cache-control: public, max-age=31536000, immutable`.

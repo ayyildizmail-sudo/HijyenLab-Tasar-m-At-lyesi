@@ -189,6 +189,8 @@ SIK GÖRÜLEN DURUMLAR
   Canlı denetim ilk seferde geçmedi       adres ve sertifika yeni açılıyor; 10 dakika sonra: node kur.mjs --canli
   "Error 1102" ya da "Error 1027"         ücretsiz planın sınırı aşıldı. Cloudflare → Workers → Paid plana geçin
                                           (HijyenLab'a sorarak); yeniden kurulum gerekmez.
+  Türkçe sayfada fiyat yok, teklif formu   yurt dışından ya da VPN ile bağlısınız. Hata değildir; Türkiye dışında
+  var                                     TL fiyatı bilerek gösterilmez.
   /admin "yetki" ya da 401 veriyor        accessAud / accessTakimAdresi / yoneticiEposta yanlış ya da boş.
                                           Düzeltip node kur.mjs çalıştırın.
 

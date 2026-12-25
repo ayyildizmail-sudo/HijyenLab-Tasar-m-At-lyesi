@@ -28,6 +28,8 @@ const ownDeployConfig = ownCloudflare
         ? { routes: [{ pattern: process.env.HL_DOMAIN, custom_domain: true }] }
         : {}),
       workers_dev: !process.env.HL_DOMAIN,
+      // Yalnız ana sayfa önce Worker'dan geçer: Türkiye dışından açılışta fiyatsız akış (server/market-page.mjs).
+      assets: { binding: "ASSETS", run_worker_first: ["/", "/index.html"] },
       // Yeni talep bildirimi: Cloudflare Email Routing ile yalnız doğrulanmış tek adrese gönderir.
       ...(process.env.HL_NOTIFY_TO
         ? { send_email: [{ name: "NOTIFY_EMAIL", destination_address: process.env.HL_NOTIFY_TO }] }

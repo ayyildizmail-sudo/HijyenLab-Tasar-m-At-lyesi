@@ -3,9 +3,13 @@ import { runWithConnectorBinding } from "../lib/connector-context";
 import type { ConnectorBinding } from "../lib/connector-contract.mjs";
 import { EmailMessage } from "cloudflare:email";
 import { dailyLeadCheck } from "../server/lead-monitor.mjs";
+import { isMainPage, marketPage } from "../server/market-page.mjs";
 
 const worker = {
   fetch(request: Request, env: Cloudflare.Env, ctx: ExecutionContext<{ CONNECTORS?: ConnectorBinding }>) {
+    // Ana sayfa: Türkiye dışından açılırsa fiyatsız akış (vite.config.ts → assets.run_worker_first).
+    const assets = (env as { ASSETS?: Fetcher }).ASSETS;
+    if (assets && isMainPage(request)) return marketPage(request, assets);
     let binding = ctx.props?.CONNECTORS;
     // Local preview emulates the same request-scoped capability. This branch and
     // the auxiliary service binding are absent from production builds.
