@@ -13,8 +13,11 @@ Yardımcı listeler bu dosyanın SONUNDA, ek olarak durur (ayrı dosya yoktur):
   EK D · YAYIN_PROVASI (deneme sitesinde 15 dakikalık kontrol)
 Tasarım Atölyesi ayrı bir pakettir: HijyenLab_Atolye_Kurulum.zip. Onu HijyenLab ayrıca gönderir; kurulumu o
 paketin içindeki BENI_OKU.txt anlatır (aşağıda 0. bölüm).
+Satış paneli de ayrı bir pakettir ve adı buna benzer. KARIŞTIRMAYIN:
+  HijyenLab_Webmaster_Paketi.zip = yeni site (bu paket)     HijyenLab_Webmaster.zip = satış paneli (kendi talimatı var)
 Metinde "MENU_LISTESI.txt" gibi bir ad geçerse, o adın ekine bakın. Elinizde bu paketten önce gelmiş başka
-talimat ya da liste varsa KULLANMAYIN. Geçerli olanlar: site için bu dosya, atölye için BENI_OKU.txt.
+talimat ya da liste varsa KULLANMAYIN. Geçerli olanlar: site için bu dosya, atölye için BENI_OKU.txt,
+satış paneli için kendi paketindeki talimat.
 
 Eklenti şunları kendisi yapar:
   - 11 dilde (tr en de fr es ru ro ar el bg it) 6 ürün sayfası, blog sayfası ve 21 blog yazısı
@@ -55,7 +58,9 @@ düğmesine BASMAYIN: düğme kurulumu yapar ve siteyi aynı anda yayına alır,
       kayıtları gri bulut kalır.
   0.4 Cloudflare ayarları: SSL/TLS → "Full (strict)". Scrape Shield → "Email Address Obfuscation" KAPALI.
       Speed → "Rocket Loader" KAPALI.
-  0.5 İsteğe bağlı ama önerilir: DMARC kaydı ekleyin: _dmarc TXT "v=DMARC1; p=none".
+  0.5 İsteğe bağlı ama önerilir: DMARC kaydı: _dmarc TXT "v=DMARC1; p=none". Önce DNS'te _dmarc kaydı var mı bakın.
+      VARSA YENİSİNİ EKLEMEYİN, olanı değiştirmeyin: iki DMARC kaydı olursa ikisi de geçersiz sayılır.
+      (Satış paneli talimatı da bu kaydı ister; aynı kayıttır, toplam BİR tane olmalı.)
   0.6 Formdan giden e-postalar için WP Mail SMTP bağlı olmalı (Ayarlar → WP Mail SMTP → test e-postası).
   0.7 atolye alt adresinin DNS kaydını elle açmayın; atölye kurulumu kendisi açar.
   0.8 Kabul: https://atolye.hijyenlab.com/?lang=tr ve https://atolye.hijyenlab.com/yd/?lang=en açılıyor;
