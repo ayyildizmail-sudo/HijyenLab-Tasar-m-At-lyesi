@@ -4,7 +4,7 @@
 .hl-blog .yol{font-size:14px;color:var(--gri);padding-top:22px}.hl-blog .yol a{color:var(--lac);text-decoration:none}
 .hl-blog article{padding-block:22px 10px}
 .hl-blog .ust{font-size:14px;color:var(--gri);margin-bottom:8px}
-.hl-blog .ust span{background:var(--buz);color:#0b2286;font-weight:700;border-radius:999px;padding:2px 10px;margin-right:8px}
+.hl-blog .ust span{background:var(--buz);color:#0b2286;font-weight:700;border-radius:999px;padding:2px 10px;margin-inline-end:8px}
 .hl-blog h1{font-size:38px;line-height:1.1;color:var(--lac);margin:0 0 14px;font-family:inherit}
 .hl-blog h2{font-size:25px;line-height:1.2;color:#0b2286;margin:30px 0 8px;font-family:inherit}
 .hl-blog h3{font-family:inherit}
