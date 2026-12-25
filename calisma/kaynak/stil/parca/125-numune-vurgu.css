@@ -1,0 +1,5 @@
+/* 25.12.2026 denetim 4: numune başlığındaki vurgu kutusu üst ve alt satırın harflerine değmez */
+html body .hl-nm h2{line-height:1.12;isolation:isolate}
+html body .hl-nm h2 em{position:relative;background:none;white-space:nowrap}
+html body .hl-nm h2 em::before{content:"";position:absolute;z-index:-1;left:0;right:0;top:.14em;bottom:.1em;border-radius:.16em;background:var(--lac)}
+html[dir=rtl] body .hl-nm h2{line-height:1.62}html[dir=rtl] body .hl-nm h2 em::before{top:-.09em;bottom:-.03em}
