@@ -4,6 +4,7 @@ Aynı müşteriler üst üste kullanılmaz. Yeni görselden önce buraya bakıl�
 
 | Müşteri | Son kullanım |
 |---|---|
+| Şekerci Hacı Cevat Efendi | 28 Aralık 2026, "Tadı damakta. Şekeri parmakta." (paket bizim tasarım önerimiz, gerçek paketi beyaz) |
 | Four Seasons Istanbul | 27 Aralık 2026, "Hoş geldiniz." |
 | Yirmibir | 26 Aralık 2026, "Hesap geldi." |
 | Hürrem Sultan Hamamı, CemCem, BOTAŞ, Akbank | 25 Aralık 2026, "Havlu aynı, imza sizin." |
@@ -17,3 +18,5 @@ Aynı müşteriler üst üste kullanılmaz. Yeni görselden önce buraya bakıl�
 **Kullanılmaz:** Marriott (kullanıcı istemiyor, 25 Aralık 2026).
 
 **İzin:** Hürrem Sultan Hamamı, BOTAŞ ve Akbank için kullanıcı 25 Aralık 2026'da onayladı. Gerçek 20×25 paketlerin izni 23 Aralık 2026'da alındı. Four Seasons için izin soruldu, kullanıcı 25 Aralık 2026'da onayladı.
+
+Kullanıcı 25 Aralık 2026'da bütün müşterilerin paylaşım izni olduğunu söyledi.

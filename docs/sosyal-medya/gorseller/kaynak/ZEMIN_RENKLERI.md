@@ -14,6 +14,7 @@ Kullanıcı 25 Aralık 2026'da onayladı. Yeni görselden önce buraya bakılır
 | Canlı | Mercan | #ea6a4e | #f58a6e | beyaz |
 | Canlı | Turkuaz | #1b9a94 | #35b7b0 | beyaz |
 | Koyu | Bordo | #6a1830 | #8c2843 | beyaz |
+| Koyu | Fıstık yeşili | #1d4a37 | #2f6a50 | beyaz |
 | Koyu | Petrol | #0d4b53 | #17666f | beyaz |
 
 CSS: `radial-gradient(circle at 32% 24%, IŞIK, ZEMİN 72%)`
@@ -23,4 +24,4 @@ CSS: `radial-gradient(circle at 32% 24%, IŞIK, ZEMİN 72%)`
 - Zemin, paketin rengine yakın seçilmez.
 - Koyu ve canlı zeminde havlu için `hesap_geldi/N_koyu.png` kullanılır (opak, gri görünmez).
 
-**Plan:** 26 Ara kobalt (yapıldı) · 27 Ara krem (yapıldı) · 28 Ara hardal · 29 Ara ağaç videosu (koyu) · sonraki gönderi kobalt.
+**Plan:** 26 Ara kobalt (yapıldı) · 27 Ara krem (yapıldı) · 28 Ara fıstık yeşili (yapıldı) · 29 Ara ağaç videosu (koyu) · sonraki gönderi kobalt.
