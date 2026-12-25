@@ -1,0 +1,11 @@
+/* çok dar telefonlar (320 px): uzun sözcükler kutudan taşmasın; 341 px ve üstünde hiçbir şey değişmez */
+@media (max-width:340px){
+html body section.hl-sr[class*="hl-"] h2:lang(ru):not(#hl-x1):not(#hl-x2){font-size:28px!important}
+html body section.hl-sr.hl-sr .hl-cevre-oge{padding-inline:8px!important}
+html body section.hl-sr.hl-sr .hl-cevre-oge b{font-size:13.5px!important}
+.hl-yeni .oz{padding:18px 10px}
+.hl-yeni .oz span{font-size:15.5px}
+html[lang^="ar"] .hl-serit.hl-serit-iki>a.hl-serit-w{flex-grow:1!important}
+html[lang^="ar"] .hl-serit.hl-serit-iki>a.hl-serit-t{padding-inline:4px!important;gap:6px!important;font-size:14px!important}
+html[lang^="ar"] .hl-serit.hl-serit-iki>a.hl-serit-t svg{width:18px!important;height:18px!important}
+}

@@ -53,7 +53,8 @@
    "120-yuksek-kontrast.css",
    "123-sertifika-telefon.css",
    "125-numune-vurgu.css",
-   "126-onay-odak.css"
+   "126-onay-odak.css",
+   "127-dar-ekran.css"
   ],
   "ana-bg": [
    "001-d7-mobil.css",
@@ -108,7 +109,8 @@
    "120-yuksek-kontrast.css",
    "123-sertifika-telefon.css",
    "125-numune-vurgu.css",
-   "126-onay-odak.css"
+   "126-onay-odak.css",
+   "127-dar-ekran.css"
   ],
   "ana-de": [
    "001-d7-mobil.css",
@@ -163,7 +165,8 @@
    "120-yuksek-kontrast.css",
    "123-sertifika-telefon.css",
    "125-numune-vurgu.css",
-   "126-onay-odak.css"
+   "126-onay-odak.css",
+   "127-dar-ekran.css"
   ],
   "ana-el": [
    "001-d7-mobil.css",
@@ -218,7 +221,8 @@
    "120-yuksek-kontrast.css",
    "123-sertifika-telefon.css",
    "125-numune-vurgu.css",
-   "126-onay-odak.css"
+   "126-onay-odak.css",
+   "127-dar-ekran.css"
   ],
   "ana-en": [
    "001-d7-mobil.css",
@@ -273,7 +277,8 @@
    "120-yuksek-kontrast.css",
    "123-sertifika-telefon.css",
    "125-numune-vurgu.css",
-   "126-onay-odak.css"
+   "126-onay-odak.css",
+   "127-dar-ekran.css"
   ],
   "ana-es": [
    "001-d7-mobil.css",
@@ -328,7 +333,8 @@
    "120-yuksek-kontrast.css",
    "123-sertifika-telefon.css",
    "125-numune-vurgu.css",
-   "126-onay-odak.css"
+   "126-onay-odak.css",
+   "127-dar-ekran.css"
   ],
   "ana-fr": [
    "001-d7-mobil.css",
@@ -383,7 +389,8 @@
    "120-yuksek-kontrast.css",
    "123-sertifika-telefon.css",
    "125-numune-vurgu.css",
-   "126-onay-odak.css"
+   "126-onay-odak.css",
+   "127-dar-ekran.css"
   ],
   "ana-it": [
    "001-d7-mobil.css",
@@ -438,7 +445,8 @@
    "120-yuksek-kontrast.css",
    "123-sertifika-telefon.css",
    "125-numune-vurgu.css",
-   "126-onay-odak.css"
+   "126-onay-odak.css",
+   "127-dar-ekran.css"
   ],
   "ana-ro": [
    "001-d7-mobil.css",
@@ -493,7 +501,8 @@
    "120-yuksek-kontrast.css",
    "123-sertifika-telefon.css",
    "125-numune-vurgu.css",
-   "126-onay-odak.css"
+   "126-onay-odak.css",
+   "127-dar-ekran.css"
   ],
   "ana-ru": [
    "001-d7-mobil.css",
@@ -548,7 +557,8 @@
    "120-yuksek-kontrast.css",
    "123-sertifika-telefon.css",
    "125-numune-vurgu.css",
-   "126-onay-odak.css"
+   "126-onay-odak.css",
+   "127-dar-ekran.css"
   ],
   "ana-tr": [
    "001-d7-mobil.css",
@@ -603,7 +613,8 @@
    "120-yuksek-kontrast.css",
    "123-sertifika-telefon.css",
    "125-numune-vurgu.css",
-   "126-onay-odak.css"
+   "126-onay-odak.css",
+   "127-dar-ekran.css"
   ],
   "urun-01": [
    "006-atla-css.css",
@@ -626,7 +637,8 @@
    "117-masaustu-menu.css",
    "120-yuksek-kontrast.css",
    "122-teknik-satir.css",
-   "124-urun-soru-isareti.css"
+   "124-urun-soru-isareti.css",
+   "127-dar-ekran.css"
   ],
   "urun-02": [
    "006-atla-css.css",
@@ -648,7 +660,8 @@
    "117-masaustu-menu.css",
    "120-yuksek-kontrast.css",
    "122-teknik-satir.css",
-   "124-urun-soru-isareti.css"
+   "124-urun-soru-isareti.css",
+   "127-dar-ekran.css"
   ],
   "urun-03": [
    "006-atla-css.css",
@@ -670,7 +683,8 @@
    "117-masaustu-menu.css",
    "120-yuksek-kontrast.css",
    "122-teknik-satir.css",
-   "124-urun-soru-isareti.css"
+   "124-urun-soru-isareti.css",
+   "127-dar-ekran.css"
   ],
   "urun-04": [
    "006-atla-css.css",
@@ -691,7 +705,8 @@
    "116-tablet-serit.css",
    "117-masaustu-menu.css",
    "120-yuksek-kontrast.css",
-   "124-urun-soru-isareti.css"
+   "124-urun-soru-isareti.css",
+   "127-dar-ekran.css"
   ],
   "urun-05": [
    "006-atla-css.css",
@@ -714,7 +729,8 @@
    "117-masaustu-menu.css",
    "120-yuksek-kontrast.css",
    "122-teknik-satir.css",
-   "124-urun-soru-isareti.css"
+   "124-urun-soru-isareti.css",
+   "127-dar-ekran.css"
   ],
   "urun-06": [
    "006-atla-css.css",
@@ -736,7 +752,8 @@
    "117-masaustu-menu.css",
    "120-yuksek-kontrast.css",
    "122-teknik-satir.css",
-   "124-urun-soru-isareti.css"
+   "124-urun-soru-isareti.css",
+   "127-dar-ekran.css"
   ],
   "urun-07": [
    "006-atla-css.css",
@@ -758,7 +775,8 @@
    "117-masaustu-menu.css",
    "120-yuksek-kontrast.css",
    "122-teknik-satir.css",
-   "124-urun-soru-isareti.css"
+   "124-urun-soru-isareti.css",
+   "127-dar-ekran.css"
   ],
   "urun-08": [
    "006-atla-css.css",
@@ -779,7 +797,8 @@
    "116-tablet-serit.css",
    "117-masaustu-menu.css",
    "120-yuksek-kontrast.css",
-   "124-urun-soru-isareti.css"
+   "124-urun-soru-isareti.css",
+   "127-dar-ekran.css"
   ],
   "urun-09": [
    "006-atla-css.css",
@@ -802,7 +821,8 @@
    "117-masaustu-menu.css",
    "120-yuksek-kontrast.css",
    "122-teknik-satir.css",
-   "124-urun-soru-isareti.css"
+   "124-urun-soru-isareti.css",
+   "127-dar-ekran.css"
   ],
   "urun-10": [
    "006-atla-css.css",
@@ -824,7 +844,8 @@
    "117-masaustu-menu.css",
    "120-yuksek-kontrast.css",
    "122-teknik-satir.css",
-   "124-urun-soru-isareti.css"
+   "124-urun-soru-isareti.css",
+   "127-dar-ekran.css"
   ],
   "urun-11": [
    "006-atla-css.css",
@@ -846,7 +867,8 @@
    "117-masaustu-menu.css",
    "120-yuksek-kontrast.css",
    "122-teknik-satir.css",
-   "124-urun-soru-isareti.css"
+   "124-urun-soru-isareti.css",
+   "127-dar-ekran.css"
   ],
   "urun-12": [
    "006-atla-css.css",
@@ -867,7 +889,8 @@
    "116-tablet-serit.css",
    "117-masaustu-menu.css",
    "120-yuksek-kontrast.css",
-   "124-urun-soru-isareti.css"
+   "124-urun-soru-isareti.css",
+   "127-dar-ekran.css"
   ],
   "blog-01": [
    "002-kesit.css",
@@ -885,7 +908,8 @@
    "097-mockup-zemin.css",
    "116-tablet-serit.css",
    "117-masaustu-menu.css",
-   "120-yuksek-kontrast.css"
+   "120-yuksek-kontrast.css",
+   "127-dar-ekran.css"
   ],
   "blog-02": [
    "002-kesit.css",
@@ -903,7 +927,8 @@
    "097-mockup-zemin.css",
    "116-tablet-serit.css",
    "117-masaustu-menu.css",
-   "120-yuksek-kontrast.css"
+   "120-yuksek-kontrast.css",
+   "127-dar-ekran.css"
   ],
   "blog-03": [
    "108-blog-stil.css",
@@ -920,7 +945,8 @@
    "097-mockup-zemin.css",
    "116-tablet-serit.css",
    "117-masaustu-menu.css",
-   "120-yuksek-kontrast.css"
+   "120-yuksek-kontrast.css",
+   "127-dar-ekran.css"
   ],
   "blog-04": [
    "002-kesit.css",
@@ -938,7 +964,8 @@
    "097-mockup-zemin.css",
    "116-tablet-serit.css",
    "117-masaustu-menu.css",
-   "120-yuksek-kontrast.css"
+   "120-yuksek-kontrast.css",
+   "127-dar-ekran.css"
   ],
   "blog-05": [
    "107-blog-stil.css",
@@ -955,7 +982,8 @@
    "097-mockup-zemin.css",
    "116-tablet-serit.css",
    "117-masaustu-menu.css",
-   "120-yuksek-kontrast.css"
+   "120-yuksek-kontrast.css",
+   "127-dar-ekran.css"
   ],
   "blog-06": [
    "002-kesit.css",
@@ -973,7 +1001,8 @@
    "097-mockup-zemin.css",
    "116-tablet-serit.css",
    "117-masaustu-menu.css",
-   "120-yuksek-kontrast.css"
+   "120-yuksek-kontrast.css",
+   "127-dar-ekran.css"
   ],
   "blog-07": [
    "002-kesit.css",
@@ -991,7 +1020,8 @@
    "097-mockup-zemin.css",
    "116-tablet-serit.css",
    "117-masaustu-menu.css",
-   "120-yuksek-kontrast.css"
+   "120-yuksek-kontrast.css",
+   "127-dar-ekran.css"
   ],
   "blog-08": [
    "111-blog-stil.css",
@@ -1008,7 +1038,8 @@
    "097-mockup-zemin.css",
    "116-tablet-serit.css",
    "117-masaustu-menu.css",
-   "120-yuksek-kontrast.css"
+   "120-yuksek-kontrast.css",
+   "127-dar-ekran.css"
   ],
   "blog-09": [
    "110-blog-stil.css",
@@ -1025,7 +1056,8 @@
    "097-mockup-zemin.css",
    "116-tablet-serit.css",
    "117-masaustu-menu.css",
-   "120-yuksek-kontrast.css"
+   "120-yuksek-kontrast.css",
+   "127-dar-ekran.css"
   ],
   "blog-10": [
    "002-kesit.css",
@@ -1043,7 +1075,8 @@
    "097-mockup-zemin.css",
    "116-tablet-serit.css",
    "117-masaustu-menu.css",
-   "120-yuksek-kontrast.css"
+   "120-yuksek-kontrast.css",
+   "127-dar-ekran.css"
   ],
   "blog-11": [
    "002-kesit.css",
@@ -1061,7 +1094,8 @@
    "097-mockup-zemin.css",
    "116-tablet-serit.css",
    "117-masaustu-menu.css",
-   "120-yuksek-kontrast.css"
+   "120-yuksek-kontrast.css",
+   "127-dar-ekran.css"
   ],
   "blog-12": [
    "002-kesit.css",
@@ -1079,7 +1113,8 @@
    "097-mockup-zemin.css",
    "116-tablet-serit.css",
    "117-masaustu-menu.css",
-   "120-yuksek-kontrast.css"
+   "120-yuksek-kontrast.css",
+   "127-dar-ekran.css"
   ],
   "blog-13": [
    "108-blog-stil.css",
@@ -1096,7 +1131,8 @@
    "097-mockup-zemin.css",
    "116-tablet-serit.css",
    "117-masaustu-menu.css",
-   "120-yuksek-kontrast.css"
+   "120-yuksek-kontrast.css",
+   "127-dar-ekran.css"
   ],
   "blog-14": [
    "107-blog-stil.css",
@@ -1113,7 +1149,8 @@
    "097-mockup-zemin.css",
    "116-tablet-serit.css",
    "117-masaustu-menu.css",
-   "120-yuksek-kontrast.css"
+   "120-yuksek-kontrast.css",
+   "127-dar-ekran.css"
   ],
   "blog-15": [
    "002-kesit.css",
@@ -1131,7 +1168,8 @@
    "097-mockup-zemin.css",
    "116-tablet-serit.css",
    "117-masaustu-menu.css",
-   "120-yuksek-kontrast.css"
+   "120-yuksek-kontrast.css",
+   "127-dar-ekran.css"
   ]
  },
  "sayfalar": {
