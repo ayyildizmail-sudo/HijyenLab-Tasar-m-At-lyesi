@@ -20,8 +20,9 @@ function topKeys(input){return input?.schemaVersion===6?TOP.concat('printMode','
 // Legacy 'existing' is accepted only to read old drafts; returned metadata always uses new plates.
 // Validation does not mutate or delete the original stored record.
 function validateResume(input){
- // Eski taslaklarda bulunmayan isteğe bağlı alanlar: approved (müşteri ön yüzü onaylamıştı), foreign (yurt dışı teklif formu).
- const optional=['approved','foreign'].filter(key=>Object.hasOwn(input||{},key));
+ // Eski taslaklarda bulunmayan isteğe bağlı alanlar: approved (müşteri ön yüzü onaylamıştı), foreign (yurt dışı teklif formu),
+ // finish (Parlak yüzey), heater (Türkçe sayfada teklife eklenen ısıtıcı adedi).
+ const optional=['approved','foreign','finish','heater'].filter(key=>Object.hasOwn(input||{},key));
  exact(input,['lead','cliche','stage','quoteSource','declaration','fragranceConfirmed','quantityInput','cartonInput','rearTone',...optional]);
  exact(input.lead,['customer','contact','phone','province','district']);const lead={};
  for(const [key,max] of [['customer',120],['contact',100],['phone',25],['province',100],['district',100]])lead[key]=str(input.lead[key],max);
@@ -31,6 +32,8 @@ function validateResume(input){
  for(const key of ['quantityInput','cartonInput']){str(input[key],24);if(!/^[-+0-9.eE]*$/.test(input[key]))fail('INVALID','Taslak adet girişi geçersiz.');}
  if(!['','#ffffff','#111111'].includes(input.rearTone))fail('INVALID','Taslak arka logo tonu geçersiz.');
  const extra={};if(optional.includes('approved'))extra.approved=bool(input.approved);
+ if(optional.includes('finish')){if(!['matte','gloss'].includes(input.finish))fail('INVALID','Taslak yüzey seçimi geçersiz.');extra.finish=input.finish;}
+ if(optional.includes('heater')){extra.heater=number(input.heater,1,20);if(!Number.isInteger(input.heater))fail('INVALID','Taslak ısıtıcı adedi geçersiz.');}
  if(optional.includes('foreign')){const f=input.foreign;exact(f,['cartons','country','company','name','email','phone','heater']);extra.foreign={heater:number(f.heater,0,20)};for(const [key,max] of [['cartons',8],['country',2],['company',120],['name',120],['email',254],['phone',32]])extra.foreign[key]=str(f[key],max);if(!Number.isInteger(f.heater)||!/^([A-Z]{2})?$/.test(f.country))fail('INVALID','Taslak teklif formu geçersiz.');}
  return {...extra,quantityInput:input.quantityInput,cartonInput:input.cartonInput,rearTone:input.rearTone,lead,cliche:'new',stage:input.stage,quoteSource:input.quoteSource,declaration,fragranceConfirmed:bool(input.fragranceConfirmed)};
 }

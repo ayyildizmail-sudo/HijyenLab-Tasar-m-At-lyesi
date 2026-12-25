@@ -53,3 +53,9 @@ test('v4 pending writes use order; revoke clear cannot resurrect, failures are n
  idb.paused=true;const pending=store.save(v4()).catch(e=>e);await tick();const clearing=store.clear();idb.release();assert.equal((await pending).code,'STALE');await clearing;assert.equal(await store.load(),null);
  idb.quota=true;await rejects(store.save(v4()),'QUOTA');assert.equal(idb.records.size,0);idb.quota=false;idb.failCommit=true;await rejects(store.save(v4()),'UNAVAILABLE');assert.equal(idb.records.size,0);
 });
+test('Parlak yüzey ve ısıtıcı adedi taslakta saklanır; geçersiz değer reddedilir',()=>{
+ const value=v4(),withExtras=extra=>({...value,resume:{...value.resume,...extra}});
+ const got=D.validate(withExtras({finish:'gloss',heater:3}));assert.equal(got.resume.finish,'gloss');assert.equal(got.resume.heater,3);
+ const old=D.validate(value);assert.equal('finish' in old.resume,false);assert.equal('heater' in old.resume,false);
+ for(const bad of [{finish:'satin'},{finish:''},{heater:0},{heater:21},{heater:1.5},{heater:'2'}])assert.throws(()=>D.validate(withExtras(bad)),e=>e.code==='INVALID',JSON.stringify(bad));
+});
