@@ -179,7 +179,7 @@ el.innerHTML=D.map((o,k)=>`<article class="day${done[o.id]?" done":""}${o.id===t
  <div class="media">${media(o)}</div>
  <div class="txt"><p class="what">${o.what}</p>${o.story?`<p class="note">${o.story}</p>`:""}${o.i?`<p class="note">Story: Story görselini yükle, Çıkartma → Bağlantı → wa.me/905425699869 ekle, yazının altındaki boşluğa koy.</p>`:""}
   <div class="cap"><h3>Instagram metni <button data-c="ig" data-k="${k}">Kopyala</button></h3><p>${o.igFull}</p></div>
-  <div class="cap"><h3>X metni${o.xt?" · "+o.xt[0]:""} <button data-c="x" data-k="${k}">Kopyala</button></h3><p>${o.x}</p></div>${o.x2?`
+  ${o.x?`<div class="cap"><h3>X metni${o.xt?" · "+o.xt[0]:""} <button data-c="x" data-k="${k}">Kopyala</button></h3><p>${o.x}</p></div>`:""}${o.x2?`
   <div class="cap"><h3>X metni · ${o.xt[1]} <button data-c="x2" data-k="${k}">Kopyala</button></h3><p>${o.x2}</p></div>`:""}
   <button data-done="${o.id}" class="${done[o.id]?"ok":""}">${done[o.id]?"Yapıldı ✓":"Yapıldı"}</button></div>
 </article>`).join("");
