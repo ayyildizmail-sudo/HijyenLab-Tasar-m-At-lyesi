@@ -13,6 +13,7 @@
 // - Paketler küçültülür (boşluk, yorum, dosya içi adlar). Üst düzey adlar değişmez; vendor dosyaları lisans notuyla aynen kalır.
 // - data-later işaretli dosyalar açılışta yüklenmez; hl-sonra.js paketine girer ve ilk ekrandan sonra iner.
 // - Her paket sözdizimi denetiminden geçer; sorun olursa betik hata verir.
+// - load-guard.js (eksik yükleme uyarısı) ayrı ve en başta kalır: paket gelmezse de uyarıyı o gösterir.
 // Kullanım: node scripts/bundle-frontend.mjs <çıktı-klasörü>
 import { readFile, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
@@ -33,12 +34,14 @@ const clean = src => src.replace(/\?.*$/, '');
 const strictTop = code => /^(?:\s|\/\*[\s\S]*?\*\/|\/\/[^\n]*\n)*(['"])use strict\1/.test(code);
 const hash = text => createHash('sha256').update(text).digest('hex').slice(0, 12);
 
+const GUARD = 'load-guard.js', isGuard = tag => tag.startsWith('<script src="' + GUARD);
 const items = [];
 for (const m of head.matchAll(TAG)) {
   if (m[2]) { items.push({ kind: 'css', src: clean(m[2]), tag: m[0], at: m.index }); continue; }
   const attrs = m[1], src = /\bsrc="([^"]+)"/.exec(attrs);
   if (!src) throw new Error('index.html: satır içi betik paketlenemez: ' + m[0]);
   if (/\b(?:async|type|nomodule|integrity)\b/.test(attrs)) throw new Error('index.html: beklenmeyen betik özniteliği: ' + m[0]);
+  if (clean(src[1]) === GUARD) { if (items.length) throw new Error(GUARD + ' ilk betik olmalı'); continue; }
   items.push({ kind: /\bdata-later\b/.test(attrs) ? 'later' : /\bdefer\b/.test(attrs) ? 'defer' : 'sync', src: clean(src[1]), tag: m[0], at: m.index });
 }
 const keep = items.filter(i => i.src === 'i18n/i18n.js');
@@ -156,6 +159,7 @@ const cssTag = '<style>' + cssText + '</style>';
 // başlığın sonunda ertelenen paketler. Diğer etiketler kaldırılır.
 let first = true, firstCss = true;
 let newHead = head.replace(TAG, tag => {
+  if (isGuard(tag)) return tag;
   if (tag === keep[0].tag) { first = false; return tag + syncTag; }
   if (tag.startsWith('<link')) { if (firstCss) { firstCss = false; return cssTag; } return ''; }
   return '';

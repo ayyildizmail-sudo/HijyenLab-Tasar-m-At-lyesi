@@ -17,8 +17,10 @@ test('gerçek atölye: 10 dosyanın altında, sıra ve kapsam aynı', async () =
     const before = headTags(await readFile(join(tmp, 'index.html'), 'utf8'));
     const r = bundle(tmp); assert.equal(r.status, 0, r.stderr);
     const html = await readFile(join(tmp, 'index.html'), 'utf8');
-    const after = headTags(html);
-    assert.ok(after.length < 9, 'açılış dosyası: ' + after.length + ' (yurt dışında + sözlük)');
+    // Eksik yükleme uyarısı en başta ve paketlerin dışında kalır.
+    const guard = '<script src="load-guard.js?v=', all = headTags(html), after = all.slice(1);
+    assert.ok(all[0][0].startsWith(guard) && before[0][0] === all[0][0]);
+    assert.ok(all.length < 10, 'açılış dosyası: ' + all.length + ' (yurt dışında + sözlük)');
     assert.equal(after.filter(m => m[2]).length, 0, 'ayrı CSS dosyası kalmadı');
     assert.equal(src(after[0]), 'i18n/i18n.js');
     // Paketlerdeki dosya listesi, özgün sırayla birebir aynı olmalı (hemen çalışanlar önce, ertelenenler sonra).
@@ -29,8 +31,8 @@ test('gerçek atölye: 10 dosyanın altında, sıra ve kapsam aynı', async () =
       const head = /^\/\* HijyenLab atölye paketi: (.*?) \*\//.exec(await readFile(join(tmp, s), 'utf8'));
       order.push(...head[1].split(', '));
     }
-    const scripts = before.filter(m => !m[2]).map(src).filter(s => s !== 'i18n/i18n.js');
-    const sync = before.filter(m => !m[2] && !/\bdefer\b/.test(m[1])).map(src).filter(s => s !== 'i18n/i18n.js');
+    const scripts = before.filter(m => !m[2]).map(src).filter(s => !['load-guard.js', 'i18n/i18n.js'].includes(s));
+    const sync = before.filter(m => !m[2] && !/\bdefer\b/.test(m[1])).map(src).filter(s => !['load-guard.js', 'i18n/i18n.js'].includes(s));
     const deferred = before.filter(m => !m[2] && /\bdefer\b/.test(m[1]) && !/data-later/.test(m[1])).map(src);
     assert.deepEqual(order, [...sync, ...deferred]);
     // data-later işaretli dosyalar açılışta istenmez; özgün sırayla hl-sonra.js paketindedir ve adresi sayfada yazılıdır.
