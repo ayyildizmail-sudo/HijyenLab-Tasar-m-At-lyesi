@@ -3,7 +3,7 @@ P=os.getcwd(); F='/home/user/HijyenLab-Tasar-m-At-lyesi/teslim/3d-paket-denemesi
 T={'zumrut':('Dokusu gözle<br>görülür.','Rulo ıslak havlu','#fff','#cfe3da','#e2c48d','#e2c48d','#0c3029','logo-beyaz.png'),
 'antrasit':('İlk dokunuş<br>sizin logonuzla.','Rulo ıslak havlu','#fff','#ddd3ca','#e0b98a','#e0b98a','#2a2321','logo-beyaz.png'),
 'kiremit':('Yumuşacık açılır,<br>ferahlatır.','Rulo ıslak havlu','#fff','#ffe6da','#ffe0c2','#fff','#8f4630','logo-beyaz.png')}
-O=[('Çapraz doku','nonwoven kumaş'),('25×30 cm','açık ölçü'),('Sıcak ya da soğuk','ısıtıcıda, dolapta'),('Flambau çiçeği','en çok tercih edilen')]
+O=[('Çapraz doku','nonwoven kumaş'),('25×30 cm','açık ölçü'),('Sıcak ya da soğuk','ısıtıcıda, dolapta'),('Flambeau çiçeği','en çok tercih edilen')]
 for t,(h,s,ink,sub,ac,pb,pf,lg) in T.items():
     li=''.join(f'<li><b>{a}</b><span>{b}</span></li>' for a,b in O)
     open(t+'.html','w').write(f'''<!doctype html><meta charset=utf-8><style>

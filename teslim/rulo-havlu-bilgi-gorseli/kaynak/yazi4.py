@@ -4,7 +4,7 @@ T={'zeytin':('Açın, serinleyin.<br>Ya da ısıtın.','Rulo ıslak havlu','#fff
  'petrol':('Küçük paket,<br>büyük karşılama.','Rulo ıslak havlu','#fff','#cfe0e2','#f0d3a0','#fff','#143a42','logo-beyaz.png'),
  'kiremit':('Rengi de sizin,<br>logosu da.','Rulo ıslak havlu','#fff','#f6dccd','#ffdfae','#fff','#6b2f1b','logo-beyaz.png')}
 K=[('Çapraz doku','nonwoven kumaş'),('25×30 cm','açık ölçü'),('50 mikron OPP','ambalaj filmi'),('Size özel baskı','logonuz ve renginiz')]
-O=[('Çapraz doku','nonwoven kumaş'),('25×30 cm','açık ölçü'),('Sıcak ya da soğuk','ısıtıcıda, dolapta'),('Flambau çiçeği','en çok tercih edilen')]
+O=[('Çapraz doku','nonwoven kumaş'),('25×30 cm','açık ölçü'),('Sıcak ya da soğuk','ısıtıcıda, dolapta'),('Flambeau çiçeği','en çok tercih edilen')]
 for t,(h,s,ink,sub,ac,pb,pf,lg) in T.items():
     li=''.join(f'<li><b>{a}</b><span>{b}</span></li>' for a,b in (K if t=='kiremit' else O))
     open(t+'.html','w').write(f'''<!doctype html><meta charset=utf-8><style>

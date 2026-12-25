@@ -105,7 +105,7 @@
 "koku": {
 "a1": "<h1 style=\"left:84px;top:1270px;font-size:104px\">Gözünüzü kapatın.</h1>",
 "a2": "<p style=\"left:90px;top:1415px;font:600 46px B\">Derin bir nefes alın.</p>",
-"b1": "<h1 style=\"left:84px;top:210px;font-size:124px\">Flambau çiçeği</h1>",
+"b1": "<h1 style=\"left:84px;top:210px;font-size:124px\">Flambeau çiçeği</h1>",
 "b2": "<p style=\"left:90px;top:375px;font:600 42px B\">Çiçeksi. En çok tercih edilen kokumuz.</p>",
 "c1": "<h1 style=\"left:84px;top:210px;font-size:150px\">Yeşil çay</h1>",
 "c2": "<p style=\"left:90px;top:400px;font:600 42px B\">Ferah</p>",
@@ -142,7 +142,7 @@
 "bahce": {
 "a1": "<h1 style=\"left:84px;top:1240px;font-size:104px;color:#3b2608;\">Bu paketin içinde</h1>",
 "a2": "<h1 style=\"left:84px;top:1360px;font-size:104px;color:#3b2608;\">bir bahçe var.</h1>",
-"b1": "<style>h1,p{color:#fff}</style><h1 style=\"left:84px;top:1555px;font-size:98px;\">Flambau çiçeği</h1>",
+"b1": "<style>h1,p{color:#fff}</style><h1 style=\"left:84px;top:1555px;font-size:98px;\">Flambeau çiçeği</h1>",
 "b2": "<style>h1,p{color:#fff}</style><p style=\"left:90px;top:1700px;font:600 42px B;\">Çiçeksi. En çok tercih edilen kokumuz.</p>",
 "c1": "<style>h1,p{color:#fff}</style><h1 style=\"left:84px;top:1555px;font-size:98px;\">Yeşil çay</h1>",
 "c2": "<style>h1,p{color:#fff}</style><p style=\"left:90px;top:1700px;font:600 42px B;\">Ferah</p>",
@@ -175,7 +175,7 @@
 "cik": {
 "a1": "<h1 style=\"color:#6e1430;left:84px;top:1430px;font-size:104px;\">Bu paketi açınca</h1>",
 "a2": "<h1 style=\"color:#6e1430;left:84px;top:1548px;font-size:104px;\">ne olur?</h1>",
-"b1": "<h1 style=\"color:#6e1430;left:84px;top:1470px;font-size:104px;\">Flambau çiçeği</h1>",
+"b1": "<h1 style=\"color:#6e1430;left:84px;top:1470px;font-size:104px;\">Flambeau çiçeği</h1>",
 "b2": "<p style=\"color:#6e1430;left:90px;top:1610px;font:600 44px B\">Çiçeksi. En çok tercih edilen kokumuz.</p>",
 "c1": "<h1 style=\"color:#24402c;left:84px;top:1470px;font-size:104px;\">Yeşil çay</h1>",
 "c2": "<p style=\"color:#24402c;left:90px;top:1610px;font:600 44px B\">Ferah</p>",

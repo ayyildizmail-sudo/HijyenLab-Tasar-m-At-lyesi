@@ -231,7 +231,7 @@ def oppcard(im,u,dur):
     p=EO(cl((u-1.0)/0.7))*(1-EI(cl((u-(dur-0.5))/0.4)))
     glass(im,OPPC,W-64-OPPC['w'],230,p,opp_icon)
 
-SCC=card_assets('KOKU','Flambau çiçeği','En çok tercih edilen koku.',w=590)
+SCC=card_assets('KOKU','Flambeau çiçeği','En çok tercih edilen koku.',w=590)
 PINK=np.array([226,198,255],np.float32)  # BGR soft floral pink-lilac
 rngp=np.random.default_rng(11)
 PETALS=[(rngp.uniform(0,1),rngp.uniform(-1,1),rngp.uniform(7,15),rngp.uniform(0,6.28),rngp.uniform(.6,1.2)) for _ in range(22)]
