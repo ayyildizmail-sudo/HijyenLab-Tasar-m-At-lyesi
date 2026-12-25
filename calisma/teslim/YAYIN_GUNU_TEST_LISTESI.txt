@@ -20,6 +20,7 @@ A. HER DİLDE (11 dil × 2 ekran)
      GA4 DebugView'da hl_atolye_talep var.
   6. Form (yalnız TR, EN, AR'de): alanları doldurun, EN AZ 3 SANİYE bekleyin, gönderin → WhatsApp dolu mesajla
      açılıyor; 1 dakika içinde info@hijyenlab.com'a e-posta geliyor (konu: "Web sitesi formu (EN): ...").
+     TR formda bir de "E-posta ile gönder" düğmesini deneyin: WhatsApp açılmaz, "Talebiniz bize ulaştı" yazar, e-posta gelir.
      Not: 10 dakika içinde aynı bilgisayardan 6. gönderim reddedilir; bu koruma, hata değil.
   7. WhatsApp, e-posta ve telefon bağlantıları çalışıyor. Telefon numarası yalnız TR'de üstte görünüyor.
   8. Sayfa kaynağı (sağ tık → Sayfa kaynağını görüntüle):

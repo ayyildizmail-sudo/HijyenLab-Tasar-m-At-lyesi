@@ -1,0 +1,5 @@
+/* 25.12.2026 madde 3: Türkçe form: WhatsApp ana düğme, e-posta sade ikinci düğme */
+html body .hl-il .hl-form .hl-gonder-ik{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+html body .hl-il .hl-form button.hl-ep-ikinci{background:#fff;color:var(--lac);box-shadow:inset 0 0 0 2px var(--lac)}
+html body .hl-il .hl-form button.hl-ep-ikinci:hover{background:#eef3ff;color:var(--koyu)}
+html body .hl-il .hl-form button[disabled]{opacity:.6;cursor:wait}
