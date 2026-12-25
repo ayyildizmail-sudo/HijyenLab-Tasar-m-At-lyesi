@@ -209,6 +209,13 @@ test('Turkish custom fragrance: bounded, needs 20,000 units, no standard fragran
  assert.equal(api.validateLead(custom({productId:'OSHIBORI',quantity:10000})),true);
  assert.equal(api.validateLead(custom({productId:'OSHIBORI',quantity:9999})),false);
  assert.equal(api.validateLead(custom({productId:'BM21',quantity:10000})),false,'BM21 özel kokuda 20.000 kuralı sürer');
+ // Baskısız Oshibori'de aynı kural; kokusu sabit olan diğer baskısız ürünlerde ve ürünü belirsiz baskısız talepte yok.
+ const blank=(extra={})=>custom({printMode:'unprinted',design:null,productId:'OSHIBORI',quantity:10000,...extra});
+ assert.equal(api.validateLead(blank()),true);assert.equal(api.validateLead(blank({quantity:9750})),false);assert.equal(api.validateLead(blank({quantity:10100})),false,'tam koli');
+ assert.equal(api.validateLead(blank({productId:'BM21',quantity:20000})),false);assert.equal(api.validateLead(blank({kind:'contact_request',productId:null,quantity:null})),false);
+ const abroad=cartons=>foreign({printMode:'unprinted',design:null,productId:'OSHIBORI',kind:'contact_request',fragrance:null,quantity:250*cartons},{cartons,customFragrance:'Vanilla'});
+ assert.equal(api.validateLead(abroad(36)),true);assert.equal(api.validateLead({...abroad(72),productId:'BM12',quantity:400*72}),false);
+ {const db=database(),p=blank();await expect(await ingest(db,p),201);assert.equal(db.sql.prepare('SELECT custom_fragrance c FROM leads WHERE id=?').get(p.requestId).c,'Lavanta');}
  const db=database(),p=custom({customFragrance:'  Lavanta  '});await expect(await ingest(db,p),201);
  assert.equal(db.sql.prepare('SELECT custom_fragrance FROM leads WHERE id=?').get(p.requestId).custom_fragrance,'Lavanta');
  const t=lead();await expect(await ingest(db,t),201);

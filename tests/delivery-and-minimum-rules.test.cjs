@@ -26,5 +26,8 @@ test('tekrar sipariş: Türkiye 20 gün, yurt dışı 20 gün + nakliye, baskıs
  assert.match(text,/Koli sayısı: 40 \(16\.000 adet\)/);assert.match(text,/Önceki adet: 14\.400/);
 });
 test('baskısız "en az 1 koli" yalnız Türkiye içinde; yurt dışında 1 palet',()=>{
- const ui=read('unprinted-ui.js');assert.match(ui,/abroad\?' · Klişe bedeli yok · en az 1 palet \(36 koli\)':' · Klişe bedeli yok\. En az 1 koli\.'/);
+ const ui=read('unprinted-ui.js');assert.match(ui,/abroad\?' · Klişe bedeli yok · en az 1 palet \(36 koli\)':' · Klişe bedeli yok\. '\+least\+'\.'/);
+ // Baskısız Oshibori'de özel koku seçiliyse en az koli, özel koku alt sınırıdır: 10.000 / 250 = 40.
+ const line=ui.split('\n').map(x=>/const least=(.*?);/.exec(x)).find(Boolean)[1],least=new Function('customScent','fragranceOrderMinimum','rules','return '+line);
+ assert.equal(least('',()=>0,{unitsPerBox:250}),'En az 1 koli');assert.equal(least('Nane',()=>10000,{unitsPerBox:250}),'En az 40 koli');
 });

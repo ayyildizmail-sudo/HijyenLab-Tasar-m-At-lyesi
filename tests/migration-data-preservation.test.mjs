@@ -121,6 +121,35 @@ test('0009 teklif kodu göçü mevcut talepleri ve geçmişi korur; kod biçimi 
   assert.equal(db.prepare("SELECT COUNT(*) n FROM lead_status_audit WHERE lead_id='d1'").get().n, 0, 'yabancı anahtar korunur');
 });
 
+// 0010 tabloyu yeniden kurar: teklif kodu ve özel koku dahil bütün sütunlar, durum geçmişi ve analitik birebir korunur.
+test('0010 baskısız Oshibori özel koku göçü verileri korur; diğer baskısız ürünlerde özel koku yazılamaz', () => {
+  const db = new DatabaseSync(':memory:');
+  db.exec('PRAGMA foreign_keys=ON');
+  files.filter(f => f < '0010').forEach(f => apply(db, f));
+  const ins = db.prepare('INSERT INTO leads (id,kind,print_mode,created_at,expires_at,status,revision,product_id,quantity,fragrance,contact_json,design_json,phone_key,consent_version,payload_hash,heater_quantity,lang,market_json,is_repeat,custom_fragrance,quote_code,quote_json) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)');
+  ins.run('g1', 'complete', 'printed', 1, 100, 'quote_sent', 2, 'BM12', 20000, null, '{"companyName":"Örnek"}', '{}', 'k1', 'lead-v1', 'h1', 2, 'tr', null, 0, 'Lavanta', 'HL-AB23CD', '{"totalKurus":100,"plateIncluded":true}');
+  ins.run('g2', 'contact_request', 'unprinted', 2, 100, 'new', 0, 'OSHIBORI', 9000, null, '{}', null, 'e:x', 'lead-v1', 'h2', null, 'de', '{"country":"DE","cartons":36,"customFragrance":"Vanille"}', 1, null, null, null);
+  db.prepare('INSERT INTO lead_status_audit (lead_id,actor_id,changed_at,from_status,to_status,from_revision) VALUES (?,?,?,?,?,?)').run('g1', 'owner', 5, 'new', 'contacted', 0);
+  db.prepare('INSERT INTO lead_analytics_events VALUES (?,?,?,?,?,?,?,?,?)').run('e1', 's1', 'visit', 'BM12', '2026-11-01', 1, 100, 'g1', 'analytics-v1');
+  const all = () => ['leads', 'lead_status_audit', 'lead_analytics_events'].map(t => db.prepare('SELECT * FROM ' + t).all());
+  const names = () => db.prepare("SELECT name FROM sqlite_master WHERE name NOT LIKE 'sqlite%' ORDER BY name").all().map(r => r.name);
+  const columns = () => db.prepare('PRAGMA table_info(leads)').all().map(c => c.name).sort();
+  const before = all(), schema = names(), cols = columns();
+  apply(db, '0010_lead_unprinted_custom_fragrance.sql');
+  assert.deepEqual(all(), before); assert.deepEqual(names(), schema); assert.deepEqual(columns(), cols);
+  assert.deepEqual(db.prepare('PRAGMA foreign_key_check').all(), []);
+  assert.equal(db.prepare('PRAGMA integrity_check').get().integrity_check, 'ok');
+  const add = (id, mode, product, fragrance, custom) => ins.run(id, product ? 'complete' : 'contact_request', mode, 1, 2, 'new', 0, product, 10000, fragrance, '{}', null, 'k', 'lead-v1', 'h', null, null, null, 0, custom, null, null);
+  add('g3', 'unprinted', 'OSHIBORI', null, 'Nane');
+  assert.throws(() => add('g4', 'unprinted', 'BM12', null, 'Nane'), /CHECK/);
+  assert.throws(() => add('g5', 'unprinted', null, null, 'Nane'), /CHECK/);
+  assert.throws(() => add('g6', 'unprinted', 'OSHIBORI', 'lemon', 'Nane'), /CHECK/);
+  assert.throws(() => db.prepare("UPDATE leads SET quote_code='HL-AB1OCD' WHERE id='g1'").run(), /CHECK/);
+  assert.throws(() => db.prepare("UPDATE leads SET quote_json='nope' WHERE id='g1'").run(), /CHECK/);
+  db.prepare("DELETE FROM leads WHERE id='g1'").run();
+  assert.equal(db.prepare('SELECT COUNT(*) n FROM lead_status_audit').get().n, 0, 'yabancı anahtar korunur');
+});
+
 // D1 (workerd) uzun LIKE/GLOB desenini "LIKE or GLOB pattern too complex" ile reddeder; Node SQLite reddetmez.
 // 0009'un ilk sürümü yerel wrangler dev'de bu yüzden talep yazamadı. Göçlerdeki desenler kısa tutulur.
 test('göçlerdeki GLOB/LIKE desenleri D1 sınırına takılmayacak kadar kısa', () => {

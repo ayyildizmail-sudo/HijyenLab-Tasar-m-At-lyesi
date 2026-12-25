@@ -28,7 +28,7 @@ Ayrıntılı adımlar `docs/CLOUDFLARE_KURULUM.md` içindedir; parantezdeki numa
 - [ ] Actions → **Cloudflare yayını** → Run workflow → onay kutusuna `YAYINLA`. (§6)
 - [ ] Yayın günlüğünde "Veritabanı göçleri (uzak D1, önce zorunlu yedek)" adımı yeşil ve şu satır var: **"Yedek (geri dönüş noktası) alındı: …"**. Bu satırdaki bookmark değerini güvenli bir yere not edin.
   - Yedek alınamazsa betik göçü uygulamaz ve yayın durur. Bu bir korumadır; zorlamayın, `docs/YEDEK_VE_GOC.md`'ye bakın.
-- [ ] Bekleyen göç varsa (`0009_lead_quote_code` dahil) uygulandı; yoksa günlükte "bekleyen göç yok" görünür.
+- [ ] Bekleyen göç varsa (`0010_lead_unprinted_custom_fragrance` dahil) uygulandı; yoksa günlükte "bekleyen göç yok" görünür.
 - [ ] (Önerilir) Yayından önce ayrıca elle dışa aktarma: `node scripts/d1-guvenli-goc.mjs hijyenlab-atolye --config wrangler.migrations.json --export yedek.sql`. Dosya kişisel veri içerir: depoya, sohbete, ortak klasöre koymayın.
 
 ### A3. Yayından hemen sonra (15 dakika)

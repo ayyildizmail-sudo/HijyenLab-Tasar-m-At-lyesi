@@ -197,9 +197,9 @@ Canlıda elle tetikleme gerekmez; doğrulama için yukarıdaki Triggers ve Logs 
 
 Gönderimle kendiliğinden yayın olmaz.
 
-### Yeni göç varsa önce yedek (ör. `0009_lead_quote_code`)
+### Yeni göç varsa önce yedek (ör. `0010_lead_unprinted_custom_fragrance`)
 
-İş akışı göçü yayından hemen önce `scripts/d1-guvenli-goc.mjs` ile uygular: önce Time Travel geri dönüş noktası alır, alamazsa göçü uygulamaz ve yayını durdurur (ayrıntı: `docs/YEDEK_VE_GOC.md`). Göçü kendisi geri almaz. `drizzle/` altında yeni bir `.sql` dosyası geldiyse (en son `0009_lead_quote_code.sql`: talebe teklif kodu ve ön teklif tutarı sütunları ile kod indeksi) yayını başlatmadan **önce** canlı veritabanının yedeğini alın:
+İş akışı göçü yayından hemen önce `scripts/d1-guvenli-goc.mjs` ile uygular: önce Time Travel geri dönüş noktası alır, alamazsa göçü uygulamaz ve yayını durdurur (ayrıntı: `docs/YEDEK_VE_GOC.md`). Göçü kendisi geri almaz. `drizzle/` altında yeni bir `.sql` dosyası geldiyse (en son `0010_lead_unprinted_custom_fragrance.sql`: baskısız Oshibori talebinde özel koku) yayını başlatmadan **önce** canlı veritabanının yedeğini alın:
 
 ```sh
 npx wrangler d1 export hijyenlab-atolye --remote --output yedek-$(date +%Y%m%d-%H%M).sql
@@ -208,7 +208,7 @@ npx wrangler d1 time-travel info hijyenlab-atolye
 
 - İkinci komutun verdiği zamanı not edin; geri dönüş `wrangler d1 time-travel restore` ile yapılır.
 - Yedek dosyası müşteri talepleri (kişisel veri) içerir: depoya, sohbete veya ortak klasöre koymayın.
-- `0009` yalnız sütun ve indeks ekler; eski talepler aynen kalır, kodları boştur. Ayrıntı: `docs/YEDEK_VE_GOC.md`.
+- `0009` yalnız sütun ve indeks ekler; eski talepler aynen kalır, kodları boştur. `0010` talep tablosunu yeniden kurar; kayıtlar aynen korunur. Ayrıntı: `docs/YEDEK_VE_GOC.md`.
 
 ## 7. Yayın sonrası denetim
 

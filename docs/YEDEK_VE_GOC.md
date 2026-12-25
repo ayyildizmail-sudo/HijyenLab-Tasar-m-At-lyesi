@@ -82,3 +82,10 @@ Canlıya çıkış sırası:
 3. **Kontrol et:** panelde eski talepler görünüyor mu; yeni bir talepte “Kod: HL-…” rozeti çıkıyor mu; “Teklif koduyla ara” bu talebi buluyor mu.
 
 Geri dönüş: eski kod yeni sütunları okumaz, bu yüzden yalnız kodu geri almak yeterlidir. Veri bozulursa `wrangler d1 time-travel restore hijyenlab-atolye --timestamp <göç-öncesi-zaman>` ya da alınan yedek.
+
+## 0010 göçü: baskısız Oshibori'de özel koku (`0010_lead_unprinted_custom_fragrance.sql`)
+
+- Ne değişir: `leads` tablosunun özel koku kuralı baskısız Oshibori'yi de kabul eder. Diğer baskısız ürünlerde özel koku yine yazılamaz.
+- SQLite kuralı yerinde değiştiremediği için tablo 0008'deki yöntemle yeniden kurulur; eski talepler, teklif kodları, durum geçmişi ve analitik aynen kalır.
+- Denendi: `tests/migration-data-preservation.test.mjs` (0000–0009 uygulanmış, örnek veri dolu kopya). Gerçek canlı veriyle denenmedi; dolu bir veritabanında önce yedek alın.
+- Geri dönüş: tablo yeniden kurulduğu için veri bozulursa yukarıdaki `time-travel restore` ya da alınan yedek kullanılır.
