@@ -98,6 +98,9 @@ function hasContinuousRamp(data,width,height,alphaOnly=false){
     if(alphaOnly&&usable){if(x<1||y<1||x>=width-1||y>=height-1)usable=false;
      for(let dy=-1;dy<=1&&usable;dy++)for(let dx=-1;dx<=1&&usable;dx++){const j=((y+dy)*width+x+dx)*4;if(!data[j+3]||dist(source,[data[j],data[j+1],data[j+2]])>12)usable=false;}
     }
+    // Neredeyse dik bir çizginin tek piksellik yumuşak kenarı renk geçişi değildir:
+    // gerçek geçişte yandaki piksel (en az bir yanda) hemen hemen aynı renktedir.
+    if(!alphaOnly&&usable)usable=[-1,1].some(side=>{const at=row+side;if(at<0||at>=across)return false;const j=i+side*(vertical?4:width*4);return data[j+3]>=220&&dist(source,[data[j],data[j+1],data[j+2]])<=24;});
     if(!usable){start=previous=null;run=0;direction=[0,0,0];continue;}
     const delta=previous&&c.map((v,k)=>v-previous[k]);
     const smooth=delta&&Math.hypot(...delta)<=8&&delta.every((v,k)=>!direction[k]||!v||Math.sign(v)===direction[k]);

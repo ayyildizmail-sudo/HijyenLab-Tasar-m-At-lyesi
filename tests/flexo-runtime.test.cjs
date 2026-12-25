@@ -20,3 +20,10 @@ test('renk geçişli logoda uyarı ön yüzde çıkar, onay kartı gizlenir; ert
   assert.equal(h.ctx.deferUncertainPrintNotice({blocked:true,count:null}),true,'diğer belirsizliklerde onaydan önce uyarı yok');
   assert(ui.includes("classList?.toggle('hlGradientLogo',gradient)")&&css.includes('body.hlGradientLogo #extractionApproval'));
 });
+test('dike yakın çizginin yumuşak kenarı renk geçişi sayılmaz; dar gerçek geçiş sayılır',()=>{
+  const content=paint=>{const w=192,h=192,c=createCanvas(w,h),g=c.getContext('2d'),d=g.createImageData(w,h);for(let y=0;y<h;y++)for(let x=0;x<w;x++)d.data.set([...paint(x,y),255],(y*w+x)*4);g.putImageData(d,0,0);return setup(c).ctx.state.productionCompatibility.content;};
+  const Y=[255,215,0],R=[200,16,46],mix=t=>Y.map((v,k)=>Math.round(v+(R[k]-v)*Math.max(0,Math.min(1,t))));
+  // Kenar 60 satırda bir piksel kayar: tek sütunda yumuşak, komşuları düz renk.
+  for(const flip of [false,true])assert.notEqual(content((x,y)=>{const [a,b]=flip?[y,x]:[x,y];return a<40?R:mix(a-(95+b/60));}),'continuous-gradient');
+  assert.equal(content((x,y)=>x>=94&&x<98?mix(y/191):R),'continuous-gradient','4 piksellik çizgide gerçek geçiş');
+});
