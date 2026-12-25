@@ -113,8 +113,9 @@
     return Number.isSafeInteger(m) && m > 0 ? m : 1;
   }
 
-  // Tekrar siparişte teslim: baskılı yaklaşık 20 gün (klişe hazır), baskısız 5 gün; Oshibori'de Türkiye içinde sipariş aşamasında teyit edilir.
+  // Tekrar siparişte teslim: baskılı yaklaşık 20 gün (klişe hazır), baskısız 5 gün (özel kokuda siparişte teyit); Oshibori'de Türkiye içinde sipariş aşamasında teyit edilir.
   function deliveryLine(order, now, abroad) {
+    if (order.m === 'unprinted' && order.f === 'Diğer') return 'Teslim tarihi sipariş aşamasında teyit edilir.';
     if (order.m === 'unprinted') return abroad ? 'Baskısız ürün: palet bazında, 5 günde hazır. Nakliye süresi teklifinizde bildirilir.' : 'Tahmini teslim: yaklaşık 5 gün.';
     if (abroad) return 'Tekrar sipariş: 20 gün üretim + nakliye.';
     if (order.p === 'OSHIBORI') return 'Teslim tarihi sipariş aşamasında teyit edilir.';

@@ -32,6 +32,7 @@ function syncUnprintedUI(){
  $('previewCaption').textContent='Baskısız · Beyaz ambalaj · '+fixedLabel+' kokulu';$('minimumNote').textContent=(globalThis.HLI18n?.abroad?'En az 1 palet (36 koli) · ':least+' · ')+rules.unitsPerBox.toLocaleString('tr-TR')+' adet / koli · '+fixedLabel+' kokulu';
  for(const el of document.querySelectorAll('[data-commercial-prices]'))el.textContent=oshibori?'Baskısız beyaz ürün: 1 USD + KDV/adet; TCMB döviz satış kuru ile TL hesaplanır.':'Baskısız beyaz ürün: '+money(rules.whiteUnitKurus)+'/adet.';
  for(const el of document.querySelectorAll('[data-commercial-quantities]'))el.textContent=least+' ve tam koli katları · '+cartonContentLabel(rules)+'. Klişe bedeli yok. Bodrum teslimatı ücretsiz; diğer adreslerde koli başına '+money(rules.freightPerBoxKurus)+' kargo.';
+ for(const el of document.querySelectorAll('[data-commercial-delivery]'))el.textContent=customScent?'Teslim tarihi sipariş aşamasında teyit edilir;':'Teslim süresi yaklaşık 5 gündür;';
  $('inks').value='0';$('fragrancePriceValue').textContent='Koku: '+fixedLabel+(oshibori?'':' · Baskısız ürünlerde sabit');
 }
 async function setPrintMode(mode){

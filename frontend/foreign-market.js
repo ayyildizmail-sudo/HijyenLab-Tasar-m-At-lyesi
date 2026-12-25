@@ -1,7 +1,7 @@
 /* Yabancı pazar akışı (?lang≠tr). Türkçede hiçbir şey yapmaz.
  * Kurallar (iş kararı): TL fiyat, KDV, il/ilçe ve Türkiye kargo hesabı gösterilmez; fiyat yerine "teklif iste".
  * En az sipariş 1 palet = 36 koli; altında form gönderilmez, ürün karıştırmak isteyen e-posta ile yazar. Adet koli ile girilir.
- * Özel koku en az 2 palet (72 koli); Oshibori'de 1 palet (36 koli) (Fragrance.customPallets). Baskılı: üretim 25 gün, nakliye teklifte. Baskısız: 5 günde hazır.
+ * Özel koku en az 2 palet (72 koli); Oshibori'de 1 palet (36 koli) (Fragrance.customPallets). Baskılı: üretim 25 gün, nakliye teklifte. Baskısız: 5 günde hazır (özel kokuda teslim tarihi siparişte teyit edilir).
  * Numune ücretsiz, kargo müşteriye ait. Isıtıcı dolap fiyatsız gösterilir. Kur API'si çağrılmaz. */
 (function (root) {
   'use strict';
@@ -41,7 +41,7 @@
   function unprinted() { return root.selectedPrintMode === 'unprinted'; }
   function productLabel() { const p = product(); return p ? t(p.label) : productId(); }
   function fragranceInfo() { try { return typeof root.fragranceSnapshot === 'function' ? root.fragranceSnapshot() : null; } catch { return null; } }
-  function deliveryText() { return unprinted() ? t('Baskısız ürün: palet bazında, 5 günde hazır. Nakliye süresi teklifinizde bildirilir.') : t('Üretim süresi 25 gün. Nakliye süresi teklifinizde bildirilir.'); }
+  function deliveryText() { return unprinted() && customFragrance() ? t('Teslim tarihi sipariş aşamasında teyit edilir.') : unprinted() ? t('Baskısız ürün: palet bazında, 5 günde hazır. Nakliye süresi teklifinizde bildirilir.') : t('Üretim süresi 25 gün. Nakliye süresi teklifinizde bildirilir.'); }
   function mail(subject, text) { return el('a', { href: root.HijyenLabContactHelp?.emailLink?.(subject) || 'mailto:' + EMAIL, textContent: text || EMAIL }); }
   // En az sipariş cümlesi + tıklanabilir e-posta; withSize: ürünün koli/palet adedi eklenir. Metin aynıysa DOM'a dokunulmaz.
   function fillMinimum(node, withSize) {
