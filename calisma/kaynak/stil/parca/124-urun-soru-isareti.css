@@ -1,0 +1,5 @@
+/* 25.12.2026 denetim 3: ürün sayfası sorularında ana sayfadakiyle aynı artı işareti (açılınca eksi) */
+.hl-yeni details>summary{position:relative;padding-inline-end:64px}
+.hl-yeni details>summary::-webkit-details-marker{display:none}
+.hl-yeni details>summary::after{content:"";position:absolute;inset-inline-end:18px;top:50%;width:32px;height:32px;margin-top:-16px;border-radius:50%;background:linear-gradient(#0b2286,#0b2286) center/12px 2px no-repeat,linear-gradient(#0b2286,#0b2286) center/2px 12px no-repeat,var(--buz,#c9f0ff)}
+.hl-yeni details[open]>summary::after{background:linear-gradient(#0b2286,#0b2286) center/12px 2px no-repeat,var(--buz,#c9f0ff)}
