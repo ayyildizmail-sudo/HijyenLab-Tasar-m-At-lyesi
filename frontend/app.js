@@ -365,7 +365,7 @@ else if(mode==='auto'){const priorPhotoEvidence=!cleanNativeSurface&&(detection.
   if(ingressMode==='auto'&&globalThis.PackagePhotoUI?.claimPhoto?.(file))return;}
  photoKind=mode==='artwork'?'artwork':'photo';return photoFileHandler({target:{files:[file],value:''}});
 }
-$('unifiedUpload').onchange=async e=>{const file=e.target.files[0];e.target.value='';await routeUploadedFile(file);};
+$('unifiedUpload').onchange=async e=>{const file=e.target.files[0];e.target.value='';await (typeof pickFrontFile==='function'?pickFrontFile(file):routeUploadedFile(file));};
 $('asLogo').onclick=()=>routeUploadedFile(lastUploadedFile,'logo');$('asArtwork').onclick=()=>routeUploadedFile(lastUploadedFile,'artwork');$('asPhoto').onclick=()=>routeUploadedFile(lastUploadedFile,'photo');
 const previousReset=$('reset').onclick;$('reset').onclick=()=>{lastUploadedFile=null;$('inputOverride').hidden=true;previousReset();go(1);};
 

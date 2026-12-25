@@ -16,3 +16,6 @@ test('HEIC distinguished',()=>a.equal(inspect(ftyp('heic')).type,'heif'));
 test('AVIF preferred over mif1',()=>a.equal(inspect(ftyp('avif')).type,'avif'));
 test('zero/negative dimensions rejected',()=>{a.throws(()=>dimensions(0,1));a.throws(()=>dimensions(-3,3));});
 console.log(JSON.stringify({pass:n,fail:0,scope:'header recognition and limits only; no browser codec or visual fidelity tests'}));
+{const {PHOTO_LIMITS}=require('../frontend/upload-format.js'),jpeg=(w,h)=>{const b=Buffer.from('ffd8ffc0000b080000000001011100ffd9','hex');b.writeUInt16BE(h,7);b.writeUInt16BE(w,9);return b;};
+ test('24 MP phone JPEG exceeds the normal limit but fits the shrink limit',()=>{a.throws(()=>inspect(jpeg(5712,4284)));a.equal(inspect(jpeg(5712,4284),PHOTO_LIMITS).width,5712);a.equal(inspect(jpeg(8192,6144),PHOTO_LIMITS).height,6144);a.throws(()=>inspect(jpeg(9000,7000),PHOTO_LIMITS));});
+ test('PNG keeps the normal pixel limit even with photo limits',()=>{const b=Buffer.from(png);b.writeUInt32BE(6000,16);b.writeUInt32BE(5000,20);a.throws(()=>inspect(b,PHOTO_LIMITS));});}
