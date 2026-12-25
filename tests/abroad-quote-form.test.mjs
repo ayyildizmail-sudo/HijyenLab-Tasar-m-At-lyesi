@@ -87,3 +87,15 @@ test('logolu taslak yenilenince kalınan adım açılır; tasarımsız Geri tasa
   await p.goBack(); await p.goForward(); await p.reload(); await ready(p); await p.goBack(); await p.waitForTimeout(600);
   assert.equal(await p.evaluate(() => step), 1);
 });
+test('logo notu: baskılı üründe logonun ayrıca isteneceği yazar, baskısızda görünmez; her dilde çevrilidir', async () => {
+  for (const [query, text] of [['?lang=en', /logo file is not sent/], ['?lang=ar', /ملف شعاركم/]]) {
+    const p = await open(query);
+    await p.evaluate(() => go(2)); await p.waitForSelector('#foreignQuote', { state: 'attached' });
+    const note = () => p.evaluate(() => { const e = document.getElementById('fqLogoNote'); return { text: e.textContent, hidden: e.hidden, beforeSend: !!(e.compareDocumentPosition(document.getElementById('fqSend')) & 4) }; });
+    await p.evaluate(() => setPrintMode('printed')); await p.waitForTimeout(300);
+    let n = await note(); assert.match(n.text, text); assert.equal(n.hidden, false); assert.equal(n.beforeSend, true);
+    await p.evaluate(() => setPrintMode('unprinted')); await p.waitForTimeout(300); await p.evaluate(() => go(2)); await p.waitForTimeout(300);
+    n = await note(); assert.equal(n.hidden, true); assert.equal(await p.locator('#fqLogoNote').isVisible(), false);
+    await p.context().close();
+  }
+});

@@ -114,6 +114,7 @@
       el('p', { className: 'hint', textContent: t('Fiyat teklifinizi kısa sürede iletiyoruz. Bu form sipariş değildir; ödeme alınmaz.') }),
       // Isıtıcı isteğe bağlı ek üründür; iletişim bilgilerinden sonra, onaydan önce sorulur.
       heaterHost,
+      el('p', { id: 'fqLogoNote', className: 'hint', textContent: t('Logo dosyanız bu formla gönderilmez; teklif için sizden ayrıca isteyeceğiz.') }),
       consentLabel, errorLine('fqConsent'), privacy, statusLine, send, whatsapp);
     pricing.querySelector('h1')?.after(panel);
     const controls = { cartons, country, company, name, email, phone, consent, send, whatsapp, statusLine };
@@ -146,6 +147,7 @@
     const customMin = pure.customCartons(productId());
     if (custom && document.activeElement !== c.cartons && n < customMin) c.cartons.value = String(customMin);
     $('fqProduct').textContent = productLabel() + ' · ' + (unprinted() ? t('Baskısız') : t('Logolu / Baskılı'));
+    $('fqLogoNote').hidden = unprinted();
     $('fqDelivery').textContent = deliveryText();
     fillMinimum($('fqMinimum'), true);
     const f = fragranceInfo();

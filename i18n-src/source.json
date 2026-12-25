@@ -1322,6 +1322,9 @@
  "Fiyat teklifinizi kısa sürede iletiyoruz. Bu form sipariş değildir; ödeme alınmaz.": [
   "foreign-market.js"
  ],
+ "Logo dosyanız bu formla gönderilmez; teklif için sizden ayrıca isteyeceğiz.": [
+  "foreign-market.js"
+ ],
  "Fiyat ve iletişim bilgileri": [
   "app.js"
  ],
