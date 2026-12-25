@@ -121,6 +121,53 @@ def _uydur(G, sab_alfa, kutu, adimlar):
     return p, en
 
 
+# şablon ışığı+maskesi, kutuya göre; kaynaktaki baskı (mürekkep) dışlanır
+def _isik_uyumu(g,ink,sab,x0,y0,w,h,on={}):
+    H,W=g.shape
+    k=(id(sab),w,h)
+    if k not in on:
+        if len(on)>4000:on.clear()
+        s=sab.resize((w,h),Image.BILINEAR);on[k]=(np.asarray(s.convert('RGB').convert('L')).astype(np.float32),np.asarray(s.split()[3])>200)
+    L,M=on[k]
+    a,b=max(0,y0),min(H,y0+h);c,d=max(0,x0),min(W,x0+w)
+    if (b-a)*(d-c)<.6*w*h:return -1
+    m=M[a-y0:b-y0,c-x0:d-x0]&~ink[a:b,c:d]
+    if m.sum()<200:return -1
+    p=g[a:b,c:d][m];q=L[a-y0:b-y0,c-x0:d-x0][m]
+    p=p-p.mean();q=q-q.mean();n=(p*p).sum()*(q*q).sum()
+    return float((p*q).sum()/n**.5) if n>0 else -1
+def _isikla_uydur(src,kutu,adaylar,serbest=.03):
+    """kutu: kaba (x0,y0,x1,y1). Döner (ad,skor,kutu)"""
+    A=np.asarray(src).astype(np.int16);g=A.mean(2).astype(np.float32)
+    ink=nd.binary_dilation((A.max(2)-A.min(2)>28)|(g<120),iterations=2)
+    en=None
+    x0,y0,x1,y1=kutu
+    for ad in adaylar:
+        sab=SABLON[ad];r=sab.height/sab.width;w0=x1-x0
+        f=max(1,w0//170)                     # kaba arama küçük boyda
+        gs=np.asarray(Image.fromarray(g).resize((src.width//f,src.height//f),Image.BOX));is_=np.asarray(Image.fromarray(ink).resize((src.width//f,src.height//f)))
+        b=(-2,)
+        for w in range(int(w0*.94/f),int(w0*1.05/f)+1,2):
+            h=round(w*r)
+            for y in range(int(y0/f-.12*w),int(y0/f+.12*w)+1,2):
+                for x in range(int((x0-.03*w0)/f),int((x1+.03*w0)/f)-w+1,2):
+                    v=_isik_uyumu(gs,is_,sab,x,y,w,h)
+                    if v>b[0]:b=(v,x,y,w,h)
+        if b[0]<0:continue
+        v,x,y,w,h=b;p=[x*f,y*f,w*f,h*f];v=_isik_uyumu(g,ink,sab,*p)
+        for st in ((8,4,2,1) if f>2 else (4,2,1)):
+            iyi=True
+            while iyi:
+                iyi=False
+                for q in ([st,0,0,0],[-st,0,0,0],[0,st,0,0],[0,-st,0,0],[0,0,st,0],[0,0,-st,0],[-st,0,st,0],[st,0,-st,0],[0,0,0,st],[0,0,0,-st],[0,-st,0,st],[0,st,0,-st]):
+                    n=[a+c for a,c in zip(p,q)]
+                    if abs(n[3]/n[2]/r-1)>serbest:continue
+                    u=_isik_uyumu(g,ink,sab,*n)
+                    if u>v+1e-6:v,p,iyi=u,n,True
+        if en is None or v>en[1]:en=(ad,v,(p[0],p[1],p[0]+p[2],p[1]+p[3]))
+    return en
+
+
 def _kaydir(G, sab_alfa, kutu, adimlar, yatay=False):
     p = list(kutu)
     en = _puan(G, sab_alfa, p)
@@ -170,7 +217,7 @@ def sablon_adaylari(ad):
     """Dosya adından (dile özgü adlar Türkçe karşılığına çevrilir) ürün türü → şablon adayları."""
     ad = tr_ad(ad)
     if 'oshibori' in ad:
-        return ('osh-paket-bos', 'bm12-front-tok', 'havlu')
+        return ('bm12-front', 'havlu')   # 25.12.2026: gerçek kalıp bm12-front (ışık uyumu 0,97-0,99); osh-paket-bos paketi kırpıyordu
     if 'katli' in ad or '20x25' in ad:
         return ('bm545-front',)
     if 'mendil' in ad or '7x12' in ad:
@@ -179,6 +226,10 @@ def sablon_adaylari(ad):
         return ('bm12-front',)
     return ('bm12-front', 'bm12-front-tok')
 
+
+# baştan başa desenli paket: ışık eşleşmesi yapılamaz, konumu aynı dizideki kardeşleriyle aynıdır
+SABIT_KUTU = {'logolu-islak-havlu-referans-uluova.webp': ('bm12-front', 1.0, (9, 0, 411, 182)),
+              'logolu-islak-havlu-referans-yakamengen.webp': ('bm12-front', 1.0, (9, 0, 411, 182))}
 
 _OTURUM = None
 
@@ -284,6 +335,10 @@ def isle(girdi, rapor=False, adaylar=None):
         if 'havlu' in adaylar:   # Oshibori: havlu rulosu her zaman paketin altında durur
             alt = any(p[3] <= y0 + 0.1 * (y1 - y0) for a, _, p in paketler if a != 'havlu')
             aday = ('havlu',) if alt else tuple(a for a in adaylar if a != 'havlu')
+        if Path(girdi).name in SABIT_KUTU:
+            ad, v, p = SABIT_KUTU[Path(girdi).name]
+            paketler.append((ad, 1000.0, list(p)))
+            continue
         # renkli paket (mavi, kırmızı, siyah…): sınırı doğrudan renginden/koyuluğundan bulunur, en güvenilir eşleşme budur
         bolge = A[y0:y1, x0:x1]
         doy = (bolge.max(2) - bolge.min(2) > 60) | (bolge.max(2) < 90)
@@ -299,6 +354,14 @@ def isle(girdi, rapor=False, adaylar=None):
                 ad = min((a_ for a_ in aday if a_ != 'havlu'),
                          key=lambda a_: abs(SABLON[a_].height / SABLON[a_].width - r))
                 paketler.append((ad, 1000.0, p))
+                continue
+        # beyaz paket: konum ve boy, paketin kendi ışık/gölgesinin şablonla uyumundan bulunur (kenar taraması
+        # açık renkli alt kenarı kaçırıp altta ikinci bir paket kenarı bırakıyordu)
+        pk = tuple(a_ for a_ in aday if a_ != 'havlu')
+        if pk:
+            e2 = _isikla_uydur(im, (x0, y0, x1, y1), pk)
+            if e2 and e2[1] > 0.7:
+                paketler.append((e2[0], 500.0 * e2[1], [int(q) for q in e2[2]]))
                 continue
         for ad in aday:
             sab = SABLON[ad].split()[3]

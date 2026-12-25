@@ -273,6 +273,8 @@ for f in glob.glob(T + '/gorseller/*'):
         open(W + '/site-gorsel/' + os.path.basename(f), 'w', encoding='utf-8').write(c)
         continue
     shutil.copy2(f, W + '/site-gorsel/')
+for f in glob.glob(T + '/google-kare/*'):  # Google kare sayfa görselleri
+    shutil.copy2(f, W + '/site-gorsel/')
 for f in glob.glob(T + '/yeni-sayfalar/gorseller/*'):
     shutil.copy2(f, W + '/sayfa-gorsel/')
 

@@ -97,6 +97,18 @@ for s in sayfalar:
     if s['tur'] == 'yazi' and s['grup'][5:] in _gun:
         s['guncelleme'] = _gun[s['grup'][5:]]
 
+# 25.12.2026: Google arama sonucu için kare sayfa görseli (google_kare_uret.py); paylaşım kartı (og:image) ayrı kalır
+def kare(s):
+    g = 'ana' if s['grup'] == 'blog-00' else s['grup']
+    for ad in (f"google-{g}-{s['dil']}.webp", f'google-{g}.webp'):
+        if os.path.isfile(f'{T}/google-kare/{ad}'):
+            return ad
+    raise AssertionError('kare görsel yok: ' + s['adres'])
+
+
+for s in sayfalar:
+    s['kare'] = kare(s)
+
 # denetim
 say = {}
 for s in sayfalar:
@@ -215,6 +227,8 @@ with zipfile.ZipFile(OUT, 'w', zipfile.ZIP_DEFLATED) as z:
         z.write(f'{T}/{f}', 'hijyenlab-kurulum/veri/gorseller/hijyenlab-site/' + f)
     for f in sorted(glob.glob(T + '/paylasim/*.jpg')):  # 09.12.2026: dil ve ürün paylaşım kartları
         z.write(f, 'hijyenlab-kurulum/veri/gorseller/hijyenlab-site/' + os.path.basename(f))
+    for ad_ in sorted({s_['kare'] for s_ in sayfalar}):
+        z.write(f'{T}/google-kare/{ad_}', 'hijyenlab-kurulum/veri/gorseller/hijyenlab-site/' + ad_)
     for s_ in sayfalar:
         p_ = s_.get('paylasim', '')
         assert not p_ or '/' in p_ or os.path.isfile(f'{T}/{p_}') or os.path.isfile(f'{T}/paylasim/{p_}'), p_
