@@ -27,3 +27,18 @@ test('dike yakın çizginin yumuşak kenarı renk geçişi sayılmaz; dar gerçe
   for(const flip of [false,true])assert.notEqual(content((x,y)=>{const [a,b]=flip?[y,x]:[x,y];return a<40?R:mix(a-(95+b/60));}),'continuous-gradient');
   assert.equal(content((x,y)=>x>=94&&x<98?mix(y/191):R),'continuous-gradient','4 piksellik çizgide gerçek geçiş');
 });
+test('yavaş ve çapraz renk geçişi tanınır; düz renkler ve hafif gürültü geçiş sayılmaz',()=>{
+  const content=(paint,extra)=>{const w=320,h=160,c=createCanvas(w,h),g=c.getContext('2d'),d=g.createImageData(w,h);for(let y=0;y<h;y++)for(let x=0;x<w;x++)d.data.set([...paint(x,y),255],(y*w+x)*4);g.putImageData(d,0,0);return setup(c,extra).ctx.state.productionCompatibility.content;};
+  const mix=t=>[250,200,20].map((v,k)=>Math.round(v+([150,30,140][k]-v)*t)),W=[255,255,255];
+  // 20 piksellik parçalar: hiçbir satırda ya da sütunda 32 piksellik kesintisiz geçiş yok.
+  const pieces=(x,y)=>x%26<20&&y%26<20?mix((x+y)/480):W;
+  assert.equal(content(pieces),'continuous-gradient');
+  assert.notEqual(content(pieces,{extractionApproximate:true}),'continuous-gradient','fotoğraftan çıkarılan logoda ışık tonu geçiş sayılmaz');
+  const noise=(x,y)=>((x*7+y*13)%5)-2,flat=[[200,16,46],[18,58,140],[255,215,0]];
+  assert.notEqual(content((x,y)=>x%26<20&&y%26<20?flat[Math.floor(x/26)%3].map(v=>Math.max(0,Math.min(255,v+noise(x,y)))):W),'continuous-gradient');
+});
+test('küçükten büyütülmüş bulanık düz logo ton zinciri nedeniyle geçiş sayılmaz',()=>{
+  const small=createCanvas(100,50),g=small.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,100,50);g.fillStyle='#0b5d3b';g.beginPath();g.arc(25,25,20,0,7);g.fill();g.fillStyle='#f2a900';g.fillRect(55,15,35,20);
+  const big=createCanvas(400,200),b=big.getContext('2d');b.drawImage(small,0,0,400,200);const d=b.getImageData(0,0,400,200).data;
+  assert.notEqual(PrintInks.estimate(d,400,200,{acceptedArtwork:true,nativeArtwork:true}).contentEvidence.content,'continuous-gradient');
+});
