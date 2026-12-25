@@ -106,6 +106,7 @@ Koli başına ücretlendirilir. Bodrum teslimatlarında kargo ücreti alınmaz.
 - Serin: +4°C buzdolabında bekletilip serin servis edilir.
 - Mevsime ve sektöre göre öner: kebapçı, ocakbaşı, fine dining, uzak doğu mutfağı ve kış ayları için sıcak servis;
   beach club, havuz başı, otel lobisi, yaz terasları, tekne turları ve transfer için serin servis.
+- Kolonyalı ürünler ısıtılmaz (ısıtıcı dolapta da mikrodalgada da).
 
 ## Isıtıcı dolap (ayrıca satılır)
 - Islak havlu ısıtıcı dolap, model RTD-23A: silikon contalı kapaklı, iki çıkarılabilir tel sepetli; 60–70 ambalajlı ıslak havlu alır,

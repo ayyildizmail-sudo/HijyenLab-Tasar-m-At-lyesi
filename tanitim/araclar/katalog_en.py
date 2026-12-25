@@ -95,7 +95,7 @@ CEVIRI = [
     ("Ambalajlı ıslak havluları yaklaşık 70–80°C'de sıcak tutan, silikon contalı kapaklı, iki raflı ısıtıcı dolap.", "A two-shelf warmer with a silicone-sealed door that keeps packed wet towels at about 70–80°C."),
     ("<dt>Kapasite</dt><dd>23 litre · 60–70 ambalajlı ıslak havlu</dd><dt>Sıcaklık</dt><dd>Yaklaşık 70–80°C, ambalajıyla birlikte</dd><dt>Raf</dt><dd>2 adet, çıkarılabilir paslanmaz sepet</dd><dt>Güç</dt><dd>200 W · 220–230 V, 50/60 Hz</dd><dt>Ölçü</dt><dd>45,2 × 28,5 × 35 cm (G × D × Y)</dd><dt>Satış</dt><dd>Ayrıca satılır; fiyat için teklif alın</dd>",
      "<dt>Capacity</dt><dd>23 litres · 60–70 packed wet towels</dd><dt>Temperature</dt><dd>About 70–80°C, in the pack</dd><dt>Shelves</dt><dd>2 removable stainless baskets</dd><dt>Power</dt><dd>200 W · 220–230 V, 50/60 Hz</dd><dt>Size</dt><dd>45.2 × 28.5 × 35 cm (W × D × H)</dd><dt>Sale</dt><dd>Sold separately; ask for a quote</dd>"),
-    ("7×12 ıslak mendil sıcak veya serin servis için önerilmez.", "The 7×12 wet wipe is not recommended for hot or chilled service."),
+    ("7×12 ıslak mendil sıcak veya serin servis için önerilmez. Kolonyalı ürünler ısıtılmaz.", "The 7×12 wet wipe is not recommended for hot or chilled service. Cologne products must not be heated."),
     ("Isıtıcı dolap: tedarikçi ürün fotoğrafı. Buzdolabı: temsili çizim. Paketler temsilidir.", "Towel warmer: supplier photo. Fridge: illustration. Packs are illustrative."),
     # 4. Tasarım ve sipariş
     ('<div class="ust-etiket">Markanıza özel tasarım</div>', '<div class="ust-etiket">Designed for your brand</div>'),
