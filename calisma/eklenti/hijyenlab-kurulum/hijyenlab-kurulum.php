@@ -1146,6 +1146,8 @@ function hlk_durum() {
     } else {
         $s[] = array('uyari', 'WPML etkin değil: yalnızca Türkçe kurulabilir.');
     }
+    $kl = trim((string) wp_parse_url(home_url('/'), PHP_URL_PATH), '/');
+    if ($kl !== '') $s[] = array('hata', 'Site alt klasörde çalışıyor (/' . $kl . '/): görseller ve form bozuk görünür. Sayfalar kök adrese göre hazırlandı. Deneme sitesini alt alan adında kurun (ör. deneme.hijyenlab.com).');
     $s[] = array(get_option('permalink_structure') ? 'tamam' : 'hata', get_option('permalink_structure') ? 'Kalıcı bağlantılar açık.' : 'Ayarlar → Kalıcı bağlantılar: "Yazı adı" seçin (şu an "Düz").');
     $s[] = array(get_option('show_on_front') === 'page' && get_option('page_on_front') ? 'tamam' : 'hata', 'Ana sayfa: ' . (get_option('page_on_front') ? '#' . get_option('page_on_front') . ' "' . get_the_title(get_option('page_on_front')) . '"' : 'statik sayfa seçili değil'));
     $up = WP_CONTENT_DIR . '/uploads';

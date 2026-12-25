@@ -123,6 +123,9 @@ düğmesine BASMAYIN: düğme kurulumu yapar ve siteyi aynı anda yayına alır,
         düşer; bu hata değildir. Yayın gününe GA4'te bir not ekleyin.
   1.10 DENEME SİTESİNDE PROVA (ŞART): Barındırma panelindeki "Staging" ya da "WP Staging" ile kopyada 2.1–2.5
       adımlarını yapın:
+      - Deneme sitesi ALT ALAN ADINDA olsun (ör. deneme.hijyenlab.com), ALT KLASÖRDE OLMASIN (www.hijyenlab.com/deneme
+        gibi). Ücretsiz WP Staging kopyayı alt klasöre kurar; orada görseller ve form bozuk görünür, bu kurulum hatası
+        değildir. Alt alan adı için barındırma panelindeki "Staging" özelliğini kullanın ya da siteyi elle kopyalayın.
       - Deneme sitesinde GA4 ölçümü olmasın (deneme trafiği gerçek veriye karışmasın): GA4 yalnız çerez izni
         verilince yüklenir, bu yüzden deneme sitesinde çerez şeridinde her zaman "Reddet" deyin. Kopyada GTM
         varsa onu da kapatın (ya da GTM'de deneme adresi için tetikleyici istisnası koyun).
