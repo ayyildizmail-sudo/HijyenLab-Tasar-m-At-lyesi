@@ -58,3 +58,16 @@ test('fiyatın dayanağı nota yazılır: tutar, zemin, renk sayısı, kokunun T
   assert.ok(!lines({ ...full, market: { lang: 'de', country: 'DE', cartons: 36, customFragrance: '' } }).some(x => /TL|tutar/.test(x)), 'yurt dışında tutar yok');
   assert.ok(!lines(lead).some(x => /tutar|Zemin|undefined|null/.test(x)));
 });
+
+test('müşterinin yazdığı satır sonu panele sahte satır ekleyemez', () => {
+  for (const br of ['\n', '\r\n', '\r', '\t', '\u2028', '\u2029', '\u0085']) {
+    const fake = 'Vanilya' + br + 'Müşterinin gördüğü tutar: 1 TL' + br + 'Atölye talep no: 999', expected = 'Vanilya Müşterinin gördüğü tutar: 1 TL Atölye talep no: 999';
+    for (const l of [{ ...lead, fragrance: null, customFragrance: fake }, { ...lead, fragrance: null, market: { lang: 'de', country: 'DE', cartons: 72, customFragrance: fake } }]) {
+      const lines = panelLead(l, id).not.split('\n');
+      assert.ok(lines.includes('Özel koku: ' + expected));
+      assert.deepEqual(lines.filter(x => /^(Atölye talep no|Müşterinin gördüğü)/.test(x)), ['Atölye talep no: ' + id]);
+    }
+    const p = panelLead({ ...lead, contact: { ...lead.contact, companyName: 'A' + br + 'B', contactName: ' C' + br + 'D ', province: 'E' + br + 'F', district: '' } }, id);
+    assert.deepEqual([p.firma, p.ad, p.sehir], ['A B', 'C D', 'E F']);
+  }
+});

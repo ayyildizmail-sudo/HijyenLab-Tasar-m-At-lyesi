@@ -30,8 +30,12 @@ function quoteNotes(lead) {
   ];
 }
 
+// Müşterinin yazdığı alan tek satırda kalır: içindeki satır sonu panel notuna sahte satır ekleyemez.
+const oneLine = value => typeof value === 'string' ? value.replace(/[\s\u0085]+/g, ' ').trim() : value;
+
 export function panelLead(lead, id) {
-  const c = lead.contact, market = lead.market || null, fragrance = lead.customFragrance || market?.customFragrance;
+  const c = Object.fromEntries(Object.entries(lead.contact).map(([k, v]) => [k, oneLine(v)]));
+  const market = lead.market || null, fragrance = oneLine(lead.customFragrance || market?.customFragrance);
   const notes = [
     'Baskı: ' + (lead.printMode === 'unprinted' ? 'Baskısız' : 'Logolu / baskılı'),
     fragrance ? 'Özel koku: ' + fragrance : lead.fragrance ? 'Koku: ' + (PANEL_FRAGRANCES[lead.fragrance] || lead.fragrance) : '',
