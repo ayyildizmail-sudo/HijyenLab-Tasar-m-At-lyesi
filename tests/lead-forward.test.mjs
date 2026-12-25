@@ -40,7 +40,21 @@ test('yeniden deneme: yalnız bağlantı hatası ve 5xx, en çok bir kez, yeni n
 test('alanlar: Türkiye ve yurt dışı', () => {
   const tr = panelLead(lead, id);
   assert.deepEqual([tr.sehir, tr.adet, tr.tasarim_no, tr.urun], ['İstanbul / Şişli', '5200', 'HL-ABC234', '25 × 30 cm Rulo Islak Havlu']);
-  assert.match(tr.not, /Koku: flambau[\s\S]*Isıtıcı: 1 adet/);
+  assert.match(tr.not, /Koku: Flambau[\s\S]*Isıtıcı: 1 adet/);
   const yd = panelLead({ ...lead, quoteCode: undefined, quantity: null, market: { lang: 'de', country: 'DE', cartons: 72 }, contact: { ...lead.contact, province: '', district: '' } }, id);
   assert.deepEqual([yd.sehir, yd.adet, yd.tasarim_no], ['DE', '72 koli', id]);
+});
+test('fiyatın dayanağı nota yazılır: tutar, zemin, renk sayısı, kokunun Türkçe adı', () => {
+  const design = { background: '#0032a0', frontInkColors: [], quoteGround: 'colored', inkCount: 3 };
+  const full = { ...lead, kind: 'complete', fragrance: 'lemon', quoteTotal: { totalKurus: 1968050, plateIncluded: true }, design };
+  const lines = l => panelLead(l, id).not.split('\n');
+  assert.deepEqual(lines(full), ['Baskı: Logolu / baskılı', 'Koku: Limon', 'Müşterinin gördüğü tutar: 19.680,50 TL (KDV hariç)', 'Zemin: Renkli (#0032a0)', 'Baskı rengi sayısı: 3 (renkli zemin dahil)', 'Isıtıcı: 1 adet', 'Atölye talep no: ' + id]);
+  assert.ok(lines({ ...full, design: { ...design, groundPantone: '286 C' } }).includes('Zemin: Renkli (Pantone 286 C)'));
+  assert.ok(lines({ ...full, quoteTotal: { totalKurus: 100, plateIncluded: false } }).includes('Müşterinin gördüğü tutar: 1,00 TL (KDV ve klişe hariç)'));
+  const white = lines({ ...full, design: { ...design, background: '#ffffff', quoteGround: 'white', inkCount: 1 } });
+  assert.ok(white.includes('Zemin: Beyaz') && white.includes('Baskı rengi sayısı: 1'));
+  assert.ok(lines({ ...full, design: { source: 'declared', ground: 'colored', inkCount: 2 } }).includes('Zemin: Renkli'));
+  assert.ok(!lines({ ...full, printMode: 'unprinted', design: null }).some(x => /^(Zemin|Baskı rengi)/.test(x)));
+  assert.ok(!lines({ ...full, market: { lang: 'de', country: 'DE', cartons: 36, customFragrance: '' } }).some(x => /TL|tutar/.test(x)), 'yurt dışında tutar yok');
+  assert.ok(!lines(lead).some(x => /tutar|Zemin|undefined|null/.test(x)));
 });

@@ -1,4 +1,5 @@
 import { PRODUCT_NAMES } from './lead-notify.mjs';
+import { quoteTotal } from './lead-service.mjs';
 // Kaydedilen talebi HijyenLab satış paneline aktarır. Yalnız sunucudan, HMAC-SHA256 imzasıyla gönderilir.
 // ATOLYE_ANAHTARI (Worker secret) boşsa ya da 32 karakterden kısaysa KAPALIDIR: hiçbir istek çıkmaz.
 // Talebin asıl kaydı atölyenin veritabanındadır; buradaki hata ne kaydı ne müşterinin ekranını etkiler.
@@ -15,11 +16,26 @@ export async function sign(key, time, nonce, body) {
   return [...new Uint8Array(mac)].map(b => b.toString(16).padStart(2, '0')).join('');
 }
 
+// Satış panelinin fiyat listesindeki (fiyatlar.json → kokular) yazım: teklif formunda koku kendiliğinden seçilir.
+export const PANEL_FRAGRANCES = { flambau: 'Flambau', green_tea: 'Yeşil Çay', bodrum_mandarin: 'Bodrum Mandalinası', lemon: 'Limon' };
+
+// Müşteri ekranındaki fiyatın dayanağı: tutar, zemin, baskı rengi sayısı. Yurt dışında tutar yoktur (fiyat gösterilmez).
+function quoteNotes(lead) {
+  const total = quoteTotal(lead), d = lead.printMode === 'unprinted' ? null : lead.design, ground = d?.source === 'declared' ? d.ground : d?.quoteGround;
+  const tone = d?.groundPantone ? ' (Pantone ' + d.groundPantone + ')' : /^#[0-9a-f]{6}$/i.test(d?.background || '') && d.background.toLowerCase() !== '#ffffff' ? ' (' + d.background + ')' : '';
+  return [
+    total ? 'Müşterinin gördüğü tutar: ' + (total.totalKurus / 100).toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' TL (KDV' + (total.plateIncluded ? '' : ' ve klişe') + ' hariç)' : '',
+    ground ? 'Zemin: ' + (ground === 'white' ? 'Beyaz' : 'Renkli' + tone) : '',
+    Number.isInteger(d?.inkCount) ? 'Baskı rengi sayısı: ' + d.inkCount + (ground === 'colored' ? ' (renkli zemin dahil)' : '') : '',
+  ];
+}
+
 export function panelLead(lead, id) {
   const c = lead.contact, market = lead.market || null, fragrance = lead.customFragrance || market?.customFragrance;
   const notes = [
     'Baskı: ' + (lead.printMode === 'unprinted' ? 'Baskısız' : 'Logolu / baskılı'),
-    fragrance ? 'Özel koku: ' + fragrance : lead.fragrance ? 'Koku: ' + lead.fragrance : '',
+    fragrance ? 'Özel koku: ' + fragrance : lead.fragrance ? 'Koku: ' + (PANEL_FRAGRANCES[lead.fragrance] || lead.fragrance) : '',
+    ...quoteNotes(lead),
     market ? 'Yurt dışı · dil ' + market.lang : '',
     lead.heaterQuantity ? 'Isıtıcı: ' + lead.heaterQuantity + ' adet' : '',
     'Atölye talep no: ' + id,

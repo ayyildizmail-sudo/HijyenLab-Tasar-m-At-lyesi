@@ -214,3 +214,13 @@ test('quote total snapshot: only current Turkish summary, integer kuruş, plate 
  assert.deepEqual({...run({subtotal:500,plateUnknown:false})},{totalKurus:500,plateIncluded:true});
  assert.equal(run({subtotal:500},false),null);assert.equal(run({subtotal:500},true,true),null);assert.equal(run(null),null);assert.equal(run({subtotal:NaN}),null);assert.equal(run({subtotal:0}),null);
 });
+test('talep, fiyatın dayandığı zemini ve baskı rengi sayısını taşır',()=>{
+ const source=fs.readFileSync('frontend/app.js','utf8'),from=(a,b)=>{const i=source.indexOf(a);assert(i>=0);return source.slice(i,source.indexOf(b,i)+b.length);};
+ let inks='3',ground='#1e6b3a';
+ const sandbox={$:()=>({value:inks}),effectiveBackground:()=>ground,isUnprinted:()=>false,UnprintedFlow:{validQuantity:()=>false},productRules:()=>({}),state:{requestedQuantity:10000,text:'Marka',logo:'x',photoLayout:null,bg:'#1e6b3a',font:'sans-serif'},rearContent:{},leadValues:()=>({customer:'İşletme',contact:'Yetkili',phone:'05001234567',province:'',district:''}),fragranceSnapshot:()=>({id:'lemon'}),currentProduct:()=>({id:'BM12'}),getHijyenLabSummaryHelpContext:()=>({quantity:10000})};
+ vm.runInNewContext(from('function quoteBasis(){','\n')+from('globalThis.getHijyenLabLeadRequestContext=function','\n};\n'),sandbox);
+ const design=()=>{const d=sandbox.getHijyenLabLeadRequestContext('complete').design;return [d.quoteGround,d.inkCount];};
+ assert.deepEqual(design(),['colored',3]);
+ inks='';ground='#ffffff';assert.deepEqual(design(),['white',undefined],'sayı belirsizse uydurulmaz');
+ sandbox.isUnprinted=()=>true;assert.equal(sandbox.getHijyenLabLeadRequestContext('contact_request').design,null);
+});

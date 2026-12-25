@@ -288,3 +288,8 @@ test('reddedilen talebin gövdesi de okunur (bağlantı sonraki istek için sağ
   assert.equal((await api.handleLeadIngest(r,env,{})).status,status);assert.equal(r.bodyUsed,true);
  }
 });
+test('tasarımda fiyat dayanağı (quoteGround, inkCount) isteğe bağlıdır ve sınırlıdır',()=>{
+ const make=extra=>{const l=lead();return {...l,design:{...l.design,...extra}};};
+ for(const ok of [{},{quoteGround:'white'},{quoteGround:'colored',inkCount:3},{inkCount:0},{inkCount:6}])assert.equal(api.validateLead(make(ok)),true,JSON.stringify(ok));
+ for(const bad of [{quoteGround:'red'},{quoteGround:null},{inkCount:7},{inkCount:-1},{inkCount:'2'},{inkCount:null},{inkCount:1.5}])assert.equal(api.validateLead(make(bad)),false,JSON.stringify(bad));
+});
