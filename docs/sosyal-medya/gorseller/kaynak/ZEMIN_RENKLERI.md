@@ -1,0 +1,26 @@
+# Zemin rengi düzeni
+
+Kullanıcı 25 Aralık 2026'da onayladı. Yeni görselden önce buraya bakılır.
+
+**4'lü sıra:** Kobalt → Açık → Canlı → Koyu, sonra yine kobalt. Günde tek gönderi olunca kobalt profilde çapraz çizgi oluşturur.
+
+| Sıra | Ad | Zemin | Işık (sol üst) | Yazı ve logo |
+|---|---|---|---|---|
+| Kobalt | Kobalt | #0b2a9e | #2149d2 | beyaz |
+| Açık | Krem | #f1e3c8 | #fbf3e2 | kobalt #0b2286 |
+| Açık | Buz mavisi | #c3dcf2 | #e0eefa | kobalt |
+| Açık | Pudra | #f3cdc6 | #fbe3de | kobalt |
+| Canlı | Hardal | #f0b02e | #f9c95c | kobalt |
+| Canlı | Mercan | #ea6a4e | #f58a6e | beyaz |
+| Canlı | Turkuaz | #1b9a94 | #35b7b0 | beyaz |
+| Koyu | Bordo | #6a1830 | #8c2843 | beyaz |
+| Koyu | Petrol | #0d4b53 | #17666f | beyaz |
+
+CSS: `radial-gradient(circle at 32% 24%, IŞIK, ZEMİN 72%)`
+
+- Her turda açık, canlı ve koyu renk değişir.
+- Yazı ve logo yalnız beyaz ya da kobalt.
+- Zemin, paketin rengine yakın seçilmez.
+- Koyu ve canlı zeminde havlu için `hesap_geldi/N_koyu.png` kullanılır (opak, gri görünmez).
+
+**Plan:** 26 Ara kobalt (yapıldı) · 27 Ara krem · 28 Ara hardal · 29 Ara ağaç videosu (koyu) · sonraki gönderi kobalt.
