@@ -4,6 +4,7 @@ Aynı müşteriler üst üste kullanılmaz. Yeni görselden önce buraya bakıl�
 
 | Müşteri | Son kullanım |
 |---|---|
+| Four Seasons Istanbul | 27 Aralık 2026, "Hoş geldiniz." |
 | Yirmibir | 26 Aralık 2026, "Hesap geldi." |
 | Hürrem Sultan Hamamı, CemCem, BOTAŞ, Akbank | 25 Aralık 2026, "Havlu aynı, imza sizin." |
 | Divan, Mövenpick, Cotto, Garson Şükrü | 24 Aralık 2026, koku videosu |
@@ -11,6 +12,8 @@ Aynı müşteriler üst üste kullanılmaz. Yeni görselden önce buraya bakıl�
 
 **Sıradakiler (gerçek paket fotoğrafı var):** Meşhur Aydın Çorbacısı, İnspera, Aslancı Gurme, Fresko Lounge.
 
+**Ara verildi:** D Resort (kullanıcı sık kullanıldığını söyledi, 25 Aralık 2026).
+
 **Kullanılmaz:** Marriott (kullanıcı istemiyor, 25 Aralık 2026).
 
-**İzin:** Hürrem Sultan Hamamı, BOTAŞ ve Akbank için kullanıcı 25 Aralık 2026'da onayladı. Gerçek 20×25 paketlerin izni 23 Aralık 2026'da alındı.
+**İzin:** Hürrem Sultan Hamamı, BOTAŞ ve Akbank için kullanıcı 25 Aralık 2026'da onayladı. Gerçek 20×25 paketlerin izni 23 Aralık 2026'da alındı. Four Seasons için izin soruldu, kullanıcı 25 Aralık 2026'da onayladı.
