@@ -19,7 +19,7 @@
     '60–70 ambalajlı ıslak havlu alır, yaklaşık 70–80°C’de sıcak tutar',
     '23 litre · 200 W · 220–230 V, 50/60 Hz',
     'Dış ölçü yaklaşık 45,2 × 28,5 × 35 cm (genişlik × derinlik × yükseklik)',
-    'Cam kapak, iki çıkarılabilir paslanmaz tel sepet'
+    'Silikon contalı kapak, iki çıkarılabilir paslanmaz tel sepet'
   ]);
   function clampQuantity(value) { const n = Math.round(Number(value)); return Number.isFinite(n) ? Math.min(MAX_QUANTITY, Math.max(1, n)) : 1; }
   function idFromQuery(search) { try { return String(new URLSearchParams(String(search || '')).get('urun') || '').trim().toUpperCase() === ID; } catch { return false; } }
