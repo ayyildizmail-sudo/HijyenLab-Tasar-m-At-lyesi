@@ -466,7 +466,7 @@ if(location.hash==='#hl-atolye-uygulama')ac();})();</script>
       /* İletişim formu → WhatsApp: alan adları görünen etiketlerden alınır (her dilde çalışır) */
       (function(){var f=document.currentScript&&document.currentScript.previousElementSibling;if(!f||!f.classList.contains('hl-form'))f=document.querySelector('.hl-il .hl-form');if(!f)return;var t0=Date.now();/* D15 form uyarıları sayfa dilinde */var hlUyari=["Compilate questo campo.", "Confermate di aver letto l'informativa sulla privacy.", "Inserite un indirizzo e-mail valido."];f.querySelectorAll('input[required],textarea[required],input[type=email]').forEach(function(el){el.addEventListener('invalid',function(){el.setCustomValidity(el.type==='checkbox'?hlUyari[1]:(el.validity.valueMissing?hlUyari[0]:(el.type==='email'?hlUyari[2]:'')));});['input','change'].forEach(function(ev){el.addEventListener(ev,function(){el.setCustomValidity('');});});});
       function ad(el){var l=el.closest('label');if(!l)return '';for(var i=0;i<l.childNodes.length;i++){var n=l.childNodes[i];if(n.nodeType===3&&n.textContent.trim())return n.textContent.replace('*','').trim();}return '';}
-      f.addEventListener('submit',function(e){e.preventDefault();if(!f.reportValidity())return;/* Satış 11: yabancı dillerde ana yol e-posta; WhatsApp ikinci düğme */var wa=!!(e.submitter&&e.submitter.classList.contains('hl-wa-dugme'));var sat=[f.querySelector('.hl-wa-bas').textContent.trim()];
+      /* eski Safari hangi düğmeye basıldığını bildirmez; son basılan düğme saklanır */f.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('button[type="submit"]');if(b)f.hlDg=b;},true);f.addEventListener('submit',function(e){var dg=e.submitter||f.hlDg;e.preventDefault();if(!f.reportValidity())return;/* Satış 11: yabancı dillerde ana yol e-posta; WhatsApp ikinci düğme */var wa=!!(dg&&dg.classList.contains('hl-wa-dugme'));var sat=[f.querySelector('.hl-wa-bas').textContent.trim()];
       f.querySelectorAll('input[type=text],input[type=tel],input[type=email],select,textarea').forEach(function(el){var v=el.value.trim();if(el.name==='hl-web')return;if(el.tagName==='SELECT'&&el.selectedIndex===0)v='';if(v)sat.push(ad(el)+': '+v);});
       var kod='';try{kod=sessionStorage.getItem('hl_rk')||'';}catch(x){}if(kod)sat.push('('+kod+')');
       /* madde 14: form yalnız sunucu talebi alınca, bir kez sayılır */var sayildi=0;function say(){if(sayildi)return;sayildi=1;window.dataLayer=window.dataLayer||[];(function(){window.dataLayer.push(arguments);})('event','hl_form',{dil:document.documentElement.lang||'',kanal:wa?'whatsapp':'eposta'});}
@@ -592,12 +592,12 @@ Ufficio delle imposte: Zincirlikuyu · Codice fiscale: 470 133 1618</p></div></s
 </dialog>
 
 <script>
-/* Gizlilik metni: bağlantıya basınca sayfa içinde açılır; tarayıcı desteklemiyorsa metne kaydırır */
+/* Gizlilik metni: bağlantıya basınca sayfa içinde açılır; eski tarayıcıda (iOS 15.3 ve öncesi) sabit kutu olarak açılır */
 (function(){var d=document.getElementById('gizlilik');if(!d)return;document.body.appendChild(d);
-function ac(e){if(e)e.preventDefault();if(d.showModal){if(!d.open)d.showModal();}else{d.setAttribute('open','');d.scrollIntoView();}}
-document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-hl-gizlilik]');if(a){ac(e);var h=a.getAttribute('data-hl-hedef');var x=h&&document.getElementById(h);if(x)setTimeout(function(){x.scrollIntoView();},30);}});
-d.querySelector('.hl-gz-kapat').addEventListener('click',function(){d.close?d.close():d.removeAttribute('open');});
-d.addEventListener('click',function(e){if(e.target===d)d.close();});
+function ac(e){if(e)e.preventDefault();if(d.showModal){if(!d.open)d.showModal();}else{d.classList.add('hl-eski');d.setAttribute('open','');d.querySelector('.hl-gz-kapat').focus();}}function kapa(){d.close?d.close():d.removeAttribute('open');}
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-hl-gizlilik]');if(a){ac(e);var h=a.getAttribute('data-hl-hedef');var x=h&&document.getElementById(h);if(x)setTimeout(function(){x.scrollIntoView();},30);}else if(!d.showModal&&!d.contains(e.target))kapa();});
+d.querySelector('.hl-gz-kapat').addEventListener('click',kapa);
+d.addEventListener('click',function(e){if(e.target===d)kapa();});
 if(location.hash==='#gizlilik')ac();if(location.hash==='#impressum'){ac();var x=document.getElementById('hl-impressum');if(x)setTimeout(function(){x.scrollIntoView();},30);}})();
 </script>
 

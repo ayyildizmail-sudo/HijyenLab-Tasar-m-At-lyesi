@@ -124,3 +124,5 @@ html body .hl-sr .hl-belgeler .hl-muhur:not(.hl-muhur-logo){background:rgba(255,
 @media(max-width:340px){html:lang(ru) body .hl-urunler .hl-kart.hl-genis .hl-gorsel .hl-rozet.hl-rozet,html:lang(bg) body .hl-urunler .hl-kart.hl-genis .hl-gorsel .hl-rozet.hl-rozet{padding-inline:7px!important;left:7px!important}}
 /* dar telefon: "Hemen arayın" düğmesinde numaranın son rakamı kesilmesin (yalnız Türkçe sayfada bu düğme var) */
 @media(max-width:345px){html:lang(tr) body .hl-ac .hl-sol .hl-ilt.hl-ilt a{padding-inline:6px!important;gap:6px!important}html:lang(tr) body .hl-ac .hl-sol .hl-ilt.hl-ilt a .hl-i{width:28px!important;height:28px!important;min-width:28px!important}html:lang(tr) body .hl-ac .hl-sol .hl-ilt.hl-ilt a .hl-i svg{width:17px!important;height:17px!important}}
+@supports not (aspect-ratio:1/1){.hk-sahne::before{content:"";display:block;padding-top:95.24%}}
+@supports not (aspect-ratio:1/1){.hk-isik{height:60%}}

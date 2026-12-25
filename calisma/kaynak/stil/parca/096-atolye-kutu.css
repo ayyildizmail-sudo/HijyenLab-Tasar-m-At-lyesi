@@ -14,3 +14,4 @@ html body .hl-at .hl-baslat:hover .hl-baslat-i,html body .hl-at .hl-baslat:focus
 html body .hl-at .hl-baslat .hl-baslat-g{margin-bottom:6px;border-radius:12px}
 html body .hl-at .hl-baslat .hl-baslat-i{width:60px;height:60px;align-self:center}html body .hl-at .hl-baslat small{align-self:center}}
 @media(prefers-reduced-motion:reduce){html body .hl-at .hl-baslat .hl-baslat-g video{display:none}}
+@supports not (aspect-ratio:1/1){html body .hl-at .hl-baslat .hl-baslat-g::before{content:"";display:block;padding-top:51.2%}}

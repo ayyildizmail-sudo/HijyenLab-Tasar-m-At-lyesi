@@ -8,3 +8,6 @@
 .hl-gz-kapat:focus-visible{outline:3px solid #9fe2ff;outline-offset:2px}
 /* temanın kendi yukarı çık düğmesi (The7) gizlenir; sayfadaki kobalt düğme kullanılır */
 .scroll-top,#the7-back-to-top,.dt-btn-to-top{display:none!important}
+/* <dialog> bilmeyen eski tarayıcı (iOS 15.3 ve öncesi): kapalıyken gizli, açılınca ortada sabit kutu */
+.hl-gizlilik:not([open]){display:none}
+.hl-gizlilik.hl-eski[open]{display:block;position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2147483000;background:#fff;box-shadow:0 0 0 200vmax rgba(5,15,60,.6);-webkit-overflow-scrolling:touch}
