@@ -92,9 +92,10 @@ test('logo notu: baskılı üründe logonun ayrıca isteneceği yazar, baskısı
     const p = await open(query);
     await p.evaluate(() => go(2)); await p.waitForSelector('#foreignQuote', { state: 'attached' });
     const note = () => p.evaluate(() => { const e = document.getElementById('fqLogoNote'); return { text: e.textContent, hidden: e.hidden, beforeSend: !!(e.compareDocumentPosition(document.getElementById('fqSend')) & 4) }; });
-    await p.evaluate(() => setPrintMode('printed')); await p.waitForTimeout(300);
+    const settled = hidden => p.waitForFunction(h => document.getElementById('fqLogoNote').hidden === h, hidden);
+    await p.evaluate(() => setPrintMode('printed')); await settled(false);
     let n = await note(); assert.match(n.text, text); assert.equal(n.hidden, false); assert.equal(n.beforeSend, true);
-    await p.evaluate(() => setPrintMode('unprinted')); await p.waitForTimeout(300); await p.evaluate(() => go(2)); await p.waitForTimeout(300);
+    await p.evaluate(() => setPrintMode('unprinted')); await p.evaluate(() => go(2)); await settled(true);
     n = await note(); assert.equal(n.hidden, true); assert.equal(await p.locator('#fqLogoNote').isVisible(), false);
     await p.context().close();
   }
