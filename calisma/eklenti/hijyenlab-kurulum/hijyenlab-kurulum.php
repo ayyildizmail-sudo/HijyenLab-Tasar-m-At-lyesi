@@ -643,13 +643,13 @@ function hlk_hazirlik($kapat = array()) {
     if (is_file($rob)) {
         hlk_yedek_al('dosya', 'robots.txt', (string) @file_get_contents($rob));
         if (!is_file(ABSPATH . 'robots.txt.hlk-yedek')) @copy($rob, ABSPATH . 'robots.txt.hlk-yedek');
-        $s[] = @file_put_contents($rob, hlk_robots_metni()) ? array('tamam', 'robots.txt düzeltildi (eskisi yedeklendi; "Geri al" geri yükler).') : array('uyari', 'robots.txt dosyası yazılamadı. Elle: Aşama "Elle yapılacaklar" madde 3.');
+        $s[] = @file_put_contents($rob, hlk_robots_metni()) ? array('tamam', 'robots.txt düzeltildi (eskisi yedeklendi; "Geri al" geri yükler).') : array('uyari', 'robots.txt dosyası yazılamadı. Sitenin ana klasöründeki robots.txt dosyasına yazma izni verin, sonra "1. Hazırlık" düğmesine yeniden basın.');
     } else {
         $s[] = array('tamam', 'robots.txt tek grup olarak üretiliyor.');
     }
     // sürekli ayarlar
     foreach (array('baslik_kodu', 'site_duzeltmeleri', 'form', 'impressum', 'xdefault_en', 'menu_fiyat') as $k) hlk_ayar_yaz($k, true);
-    $s[] = array('tamam', 'Başlık kodu (çerez izni + Google Analytics + şirket bilgisi), telefonda yakınlaştırma, tel: bağlantısı, Impressum bağlantısı, form → e-posta, hreflang x-default → İngilizce ve menüde turuncu "Fiyat alın" düğmesi açıldı.');
+    $s[] = array('tamam', 'Başlık kodu (çerez izni + Google Analytics + şirket bilgisi), telefonda yakınlaştırma, tel: bağlantısı, Impressum bağlantısı, form → e-posta, hreflang x-default → İngilizce ve menüde petrol mavisi "Fiyat alın" düğmesi açıldı.');
     // WPCode'daki eski başlık kodu: çift olmasın
     global $wpdb;
     $eski = $wpdb->get_col("SELECT ID FROM {$wpdb->posts} WHERE post_type='wpcode' AND post_status='publish' AND (post_content LIKE '%TEK BAŞLIK KODU%' OR post_content LIKE '%hijyenlab_form_talep%')");
@@ -885,7 +885,7 @@ function hlk_sayfa_kur($x) {
     hlk_yazi_gunu_yaz($x, $html);
     hlk_yoast_yenile($id);
     $ad = get_post_field('post_name', $id);
-    if ($ad !== $x['slug']) return array('uyari', $x['adres'] . ": sayfa kuruldu ama adresi \"$ad\" oldu (aynı adlı başka bir sayfa/yazı/çöp kutusu kaydı var). O kaydı kaldırıp bu dili yeniden kurun.");
+    if ($ad !== $x['slug']) return array('uyari', $x['adres'] . ": sayfa kuruldu ama adresi \"$ad\" oldu (aynı adı kullanan başka bir sayfa, yazı, Ortam Kütüphanesi görseli ya da çöp kutusu kaydı var). Sayfa, yazı ya da çöp kutusu kaydıysa kaldırın; görselse SİLMEYİN, yalnız kısa adını değiştirin. Sonra bu dili yeniden kurun.");
     return array($mevcut ? 'guncel' : 'yeni', '');
 }
 
@@ -1303,7 +1303,7 @@ function hlk_sayfa() {
     echo '<h2>Ön kontrol</h2><ul style="max-width:900px">';
     foreach (hlk_durum() as $d) echo '<li>' . $ikon[$d[0]] . ' ' . esc_html($d[1]) . '</li>';
     echo '</ul>';
-    echo '<h2>Tek düğme</h2>' . hlk_kapat_kutulari() . '<p><button id="hlk-hepsi" class="button button-primary button-hero">Hepsini kur (yaklaşık 10–20 dakika)</button></p>';
+    echo '<h2>Tek düğme</h2>' . hlk_kapat_kutulari() . '<p><button id="hlk-hepsi" class="button button-primary button-hero">Hepsini kur (yaklaşık 15–25 dakika)</button></p>';
     echo '<p style="max-width:900px;color:#555">Sırası: 1) Hazırlık → 2) her dilde ürün sayfaları ve blog → 3) her dilde ana sayfa → 4) her sayfanın açılıp açılmadığının kontrolü. Sekmeyi kapatmayın; bitince aşağıda özet çıkar. '
         . 'Yarıda kalırsa düğmeye yeniden basın; kurulmuş olanlar yalnızca güncellenir, yarım kalanlar (taslak) tamamlanır.</p>';
     echo '<h2>Dil dil</h2><p><button class="button hlk-tek" data-adim="hazirlik">1. Hazırlık (bütün site; yukarıdaki kutulara bakar)</button></p><div id="hlk-tablo">' . hlk_durum_tablosu() . '</div>';

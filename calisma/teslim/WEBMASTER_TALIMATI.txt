@@ -226,7 +226,8 @@ Header always set Referrer-Policy "strict-origin-when-cross-origin"
         Dosya sunucuda hazır: /wp-content/uploads/hijyenlab-site/hijyenlab-logo-kobalt.svg (yedek: .png).
         Alt bilgideki beyaz logo aynı kalır.
       - Menü (11 dil, ≈ 1,5–2 saat): Görünüm → Menüler (WPML'de her dil ayrı). "Ürünler" üst öğesi, altında 6 ürün
-        sayfası, ayrı "Blog" öğesi, en sağda "Fiyat alın". Adlar ve adresler: MENU_LISTESI.txt.
+        sayfası, ayrı "Blog" öğesi. Adlar ve adresler: MENU_LISTESI.txt.
+        "Fiyat alın" düğmesini menüye ELLE EKLEMEYİN; eklenti her dilde kendisi ekler.
         "Ürünler" üst öğesinin bağlantısı "#" OLMASIN; listede yazan çapa adresi olsun (ör. /#urunler, /en/#products).
         Türkçe menüde "Sertifikalar" → "Belgeler" (adres aynı: /#sertifikalar).
       - Yüzen menü (YALNIZ MASAÜSTÜ): The7 → Theme Options → Header → "Floating navigation" (sürüme göre

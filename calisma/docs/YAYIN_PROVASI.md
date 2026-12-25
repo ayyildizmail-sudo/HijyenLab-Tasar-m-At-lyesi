@@ -28,7 +28,7 @@ doğrudan https://atolye.hijyenlab.com/?lang=tr ve https://atolye.hijyenlab.com/
 - [ ] Yurt dışı akışında (TR dışındaki 10 dil) "3,000 pieces" ya da benzeri adet uyarısı ÇIKMIYOR. Yurt dışında en az sipariş 1 palettir.
 - [ ] Tarayıcının Ağ (Network) sekmesinde atölye boyunca /api/logo-restoration ve /api/logo-source-search istekleri YOK.
 - [ ] Atölye logo yüklemeden teklif adımına kadar hatasız ilerliyor.
-- [ ] Numune formu: alanları doldurun, en az 3 saniye bekleyin, gönderin; onay mesajı çıkıyor.
+- [ ] Numune formu (atölyenin açılış ekranında, "Ücretsiz numune isteyin"): alanları doldurun, en az bir ürün işaretleyin, gönderin. Türkçede WhatsApp, diğer dillerde e-posta uygulaması dolu mesajla açılıyor. Mesajı müşteri kendisi gönderir; onay yazısı çıkmaz ve talep panele düşmez.
 - [ ] WhatsApp geçişi: ana sayfadaki WhatsApp düğmesi ve atölyedeki WhatsApp adımı, dolu mesajla WhatsApp'ı açıyor.
 
 ## 4. Erişilebilirlik (1 dk)
