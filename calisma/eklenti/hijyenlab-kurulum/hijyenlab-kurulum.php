@@ -1265,7 +1265,8 @@ var D=$diller, N='$n', IK=$ik, log=document.getElementById('hlk-log'), ozet=docu
 function yaz(t){ if(log.textContent==='Henüz bir şey yapılmadı.')log.textContent=''; log.textContent+=t+'\\n'; log.scrollTop=log.scrollHeight; }
 function ist(adim,dil,bas){ var f=new FormData(); f.append('action','hlk_islem'); f.append('n',N); f.append('adim',adim); if(dil)f.append('dil',dil); if(bas!=null)f.append('bas',bas);
   if(adim==='hazirlik') document.querySelectorAll('.hlk-kapat:checked').forEach(function(c){ f.append('kapat[]',c.value); });
-  return fetch(ajaxurl,{method:'POST',body:f,credentials:'same-origin'}).then(function(r){return r.text();}).then(function(t){ var j; try{j=JSON.parse(t);}catch(e){ return {success:false,data:'Sunucu yanıtı okunamadı (zaman aşımı ya da PHP hatası): '+t.replace(/<[^>]+>/g,' ').slice(0,300)}; } return j; }); }
+  var k=new AbortController(), sure=setTimeout(function(){k.abort();},360000); // 6 dakika yanıt yoksa bağlantı kopmuş say
+  return fetch(ajaxurl,{method:'POST',body:f,credentials:'same-origin',signal:k.signal}).then(function(r){return r.text();}).finally(function(){clearTimeout(sure);}).then(function(t){ var j; try{j=JSON.parse(t);}catch(e){ return {success:false,data:'Sunucu yanıtı okunamadı (zaman aşımı ya da PHP hatası): '+t.replace(/<[^>]+>/g,' ').slice(0,300)}; } return j; }); }
 function isle(j,etiket){ if(!j.success){ say.hata++; yaz('❌ '+etiket+': '+(j.data||'hata')); return; } (j.data.satirlar||[]).forEach(function(s){ say[s[0]]=(say[s[0]]||0)+1; yaz(IK[s[0]]+' '+s[1]); }); }
 async function parcali(say_adim,adim,dil,P){ var j=await ist(say_adim,dil); if(!j.success){isle(j,dil);return;} P=j.data.parca||P; var n=Math.max(1,j.data.adet); for(var b=0;b<n;b+=P){ isle(await ist(adim,dil,b),dil+' '+adim); } }
 async function calis(adim,dil){ yaz('— '+(dil?dil.toUpperCase()+' · ':'')+adim+' …');
@@ -1273,11 +1274,13 @@ async function calis(adim,dil){ yaz('— '+(dil?dil.toUpperCase()+' · ':'')+adi
   if(adim==='sayfalar') return parcali('sayfalar_say','sayfalar',dil,7);
   isle(await ist(adim,dil),adim); }
 function bitti(){ ozet.innerHTML='<b>Bitti.</b> ✅ '+say.tamam+' · ⚠️ '+say.uyari+' · ❌ '+say.hata+(say.hata||say.uyari?' — ⚠️ ve ❌ satırlarını okuyun; çoğu ne yapılacağını söyler.':' — sorun yok.'); mesgul=false; fetch(location.href,{credentials:'same-origin'}).then(function(r){return r.text();}).then(function(t){ var m=t.match(/<div id="hlk-tablo">([\\s\\S]*?)<\\/div>/); if(m){ document.getElementById('hlk-tablo').innerHTML=m[1]; bagla(); } }); }
+function koptu(){ say.hata++; yaz('❌ Bağlantı koptu: sunucudan yanıt gelmedi. İşlem burada durdu.'); ozet.innerHTML='<b>Durdu.</b> ❌ Bağlantı koptu. İnterneti kontrol edip bir dakika bekleyin, sonra aynı düğmeye yeniden basın. Yapılmış olanlar çoğalmaz, yalnızca güncellenir.'; mesgul=false; }
+async function yurut(is){ if(!basla())return; try{ await is(); }catch(e){ koptu(); return; } bitti(); }
 function basla(){ if(mesgul)return false; mesgul=true; say={tamam:0,uyari:0,hata:0,bilgi:0}; ozet.textContent='Çalışıyor… sekmeyi kapatmayın.'; return true; }
-document.getElementById('hlk-hepsi').onclick=async function(){ if(!basla())return; await calis('hazirlik'); for(var i=0;i<D.length;i++) await calis('sayfalar',D[i]); for(i=0;i<D.length;i++) await calis('ana',D[i]); for(i=0;i<D.length;i++) await calis('kontrol',D[i]); bitti(); };
-function bagla(){ document.querySelectorAll('.hlk-tek').forEach(function(b){ b.onclick=async function(){ if(b.dataset.adim==='ana' && !confirm(b.dataset.dil.toUpperCase()+' ana sayfası yeni tasarımla değiştirilsin mi? (Eskisi yedeklenir.)'))return; if(!basla())return; await calis(b.dataset.adim,b.dataset.dil); bitti(); }; }); }
+document.getElementById('hlk-hepsi').onclick=function(){ yurut(async function(){ await calis('hazirlik'); for(var i=0;i<D.length;i++) await calis('sayfalar',D[i]); for(i=0;i<D.length;i++) await calis('ana',D[i]); for(i=0;i<D.length;i++) await calis('kontrol',D[i]); }); };
+function bagla(){ document.querySelectorAll('.hlk-tek').forEach(function(b){ b.onclick=function(){ if(b.dataset.adim==='ana' && !confirm(b.dataset.dil.toUpperCase()+' ana sayfası yeni tasarımla değiştirilsin mi? (Eskisi yedeklenir.)'))return; yurut(function(){ return calis(b.dataset.adim,b.dataset.dil); }); }; }); }
 bagla();
-document.getElementById('hlk-geri').onclick=async function(){ if(!confirm('Eklentinin kurduğu bütün sayfalar çöp kutusuna taşınsın; ana sayfalar, kapatılan eklentiler ve Hazırlığın değiştirdiği ayarlar eski hâline dönsün mü?'))return; if(!basla())return; await calis('geri_al'); bitti(); };
+document.getElementById('hlk-geri').onclick=function(){ if(!confirm('Eklentinin kurduğu bütün sayfalar çöp kutusuna taşınsın; ana sayfalar, kapatılan eklentiler ve Hazırlığın değiştirdiği ayarlar eski hâline dönsün mü?'))return; yurut(function(){ return calis('geri_al'); }); };
 })();
 </script>
 JS;
