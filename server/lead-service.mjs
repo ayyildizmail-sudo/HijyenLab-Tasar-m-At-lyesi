@@ -97,8 +97,11 @@ const ipHits=new Map();
 export function ipAllowed(ip,now=Date.now()){if(!ip)return true;for(const [k,v] of ipHits)if(v.every(ts=>now-ts>=IP_WINDOW_MS))ipHits.delete(k);const hits=(ipHits.get(ip)||[]).filter(ts=>now-ts<IP_WINDOW_MS);if(hits.length>=IP_MAX){ipHits.set(ip,hits);return false;}hits.push(now);ipHits.set(ip,hits);return true;}
 export function resetIpLimit(){ipHits.clear();}
 export async function handleLeadIngest(request,env,db,now=Date.now(),moderationOptions={},hooks={}){
- if(request.method!=='POST')return error('method_not_allowed',405);if(!capabilities(env).leadEnabled)return error('collection_disabled',503);if(!mutationAllowed(request))return error('origin_not_allowed',403);if(!ipAllowed(request.headers.get('cf-connecting-ip'),now))return error('rate_limited',429);if(!(await durableAllowed(env?.LEADS_RL,request.headers.get('cf-connecting-ip'))))return error('rate_limited',429);if(new URL(request.url).search)return error('invalid_request',400);
- let value;try{value=await body(request);}catch{return error('invalid_request',400);}if(!validateLead(value))return error('invalid_request',400);
+ if(request.method!=='POST')return error('method_not_allowed',405);if(!capabilities(env).leadEnabled)return error('collection_disabled',503);
+ // Gövde (en çok 16 KB) reddetmeden önce okunur: okunmadan bırakılırsa aynı bağlantıdaki sonraki istek kopabiliyor (yerel sunucuda ölçüldü).
+ let value,unreadable=false;try{value=await body(request);}catch{unreadable=true;}
+ if(!mutationAllowed(request))return error('origin_not_allowed',403);if(!ipAllowed(request.headers.get('cf-connecting-ip'),now))return error('rate_limited',429);if(!(await durableAllowed(env?.LEADS_RL,request.headers.get('cf-connecting-ip'))))return error('rate_limited',429);if(new URL(request.url).search)return error('invalid_request',400);
+ if(unreadable||!validateLead(value))return error('invalid_request',400);
  const moderation=await guardTransmission(value,{localOnly:true,...moderationOptions});
  if(!moderation.allowed)return error(moderation.state==='blocked'?'content_blocked':moderation.state==='review_needed'?'content_review_needed':'content_check_unavailable',moderation.state==='blocked'?422:moderation.state==='review_needed'?409:503);
  const id=value.requestId.toLowerCase(),phone=value.contact.phone.replace(/\D/g,'')||'e:'+value.contact.email.trim().toLowerCase(),market=value.market||null,total=quoteTotal(value),expires=now+days(env.LEAD_RETENTION_DAYS,365)*DAY;

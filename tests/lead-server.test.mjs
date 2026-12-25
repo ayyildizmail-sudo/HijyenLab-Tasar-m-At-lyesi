@@ -281,3 +281,10 @@ test('quote code is stored only in strict form, invalid code becomes null; owner
  assert.throws(()=>db.sql.prepare("UPDATE leads SET quote_json='{' WHERE id=?").run(good.requestId),/CHECK/);
  api.resetIpLimit?.();
 });
+test('reddedilen talebin gövdesi de okunur (bağlantı sonraki istek için sağlam kalır)',async()=>{
+ const env={LEAD_COLLECTION_ENABLED:'true',LEAD_RETENTION_DAYS:'30',HOSTING:'own-cloudflare',ADMIN_USER_IDS:'["x@example.com"]'};
+ for(const [headers,status] of [[{origin:'https://evil.example'},403],[{origin:'https://atolye.example'},400]]){
+  const r=new Request('https://atolye.example/api/leads',{method:'POST',headers:{'content-type':'application/json',...headers},body:'{"heaterQuantity":99}'});
+  assert.equal((await api.handleLeadIngest(r,env,{})).status,status);assert.equal(r.bodyUsed,true);
+ }
+});
