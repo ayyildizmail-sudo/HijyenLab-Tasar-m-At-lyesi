@@ -6,7 +6,8 @@
 #visibilityWarning button{min-height:44px;padding:0 18px}
 #visibilityWarning .visibilityActions{display:flex;flex-wrap:wrap;gap:10px}
 #visibilityWarning .visibilityActions button{flex:1 1 220px}
-body.hlNoLogo #next,body.hlNoLogo #approveInk{display:none!important}
+body.hlNoLogo #next,body.hlNoLogo #approveInk,body.hlGradientLogo #extractionApproval{display:none!important}
+body.hlGradientLogo #printPolicyNotice{display:grid;gap:10px}body.hlGradientLogo #printPolicyNotice p{margin:0}body.hlGradientLogo #printPolicyNotice button{min-height:44px;margin:0}body.hlGradientLogo #printPolicyNotice [hidden]{display:none}
 #photoTextCheck{margin:10px 0;padding:12px 14px;border-radius:12px;background:#fffbe6;border:1px solid #d4a017;color:#5c4400;font-size:16px;line-height:1.45}
 #photoTextCheck p{margin:0 0 10px}
 #photoTextCheck button{min-height:44px;padding:0 18px}

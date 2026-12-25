@@ -285,7 +285,7 @@
  "Bu görselden ambalaj tasarımı oluşturulamadı.": "No pack design could be created from this image.",
  "Bu görselden sponsor logosu güvenle ayrılamadı. Şeffaf logo veya düz açık zeminli görsel kullanın.": "The sponsor logo could not be separated reliably from this image. Use a transparent logo or an image with a plain light background.",
  "Bu görselden tek bir yaklaşık önizleme oluşturulamadı. Başka bir görsel yükleyebilir veya aşağıdaki iletişim düğmelerinden yardım alabilirsiniz.": "A single approximate preview could not be created from this image. You can upload another image or get help using the contact buttons below.",
- "Bu görselin baskı önizlemesi için renk uyarlaması gerekiyor. Sürekli degrade bu üretimde desteklenmiyor; tram yalnız üreticinin bu işe özel doğruladığı sınırlı uygulamalarda değerlendirilebilir.": "This image needs colour adaptation for the print preview. Continuous gradients are not supported in this production; halftone screens can only be considered for limited applications verified by the manufacturer for this specific job.",
+ "Logonuzda renk geçişi var, bu baskıda düz renk kullanılıyor. Düz renkli logonuzu yükleyin ya da WhatsApp’tan bize yazın, birlikte uyarlayalım.": "Your logo has a colour gradient, but this printing uses flat colours. Upload a flat-colour version of your logo or write to us on WhatsApp and we will adapt it together.",
  "Bu görselin klişe sayısı teknik inceleme gerektiriyor.": "The number of printing plates for this image requires technical review.",
  "Bu görünüm uygun mu?": "Does this look right?",
  "Bu görünümle devam et": "Continue with this look",
