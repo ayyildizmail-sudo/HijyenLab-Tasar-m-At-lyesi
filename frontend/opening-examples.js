@@ -39,15 +39,17 @@ function mount(doc){
  function requestRender(){if(!active||!image||frame!==null)return;if(!root.requestAnimationFrame){render();return;}frame=root.requestAnimationFrame(()=>{frame=null;if(active&&image)render();});}
  function contains(node){return !!node&&!!panel.contains?.(node);}
  function isHovered(){return hovered&&!!hoverCapability?.matches;}
- function focusBlocks(){return focused||contains(doc.activeElement);}
+ // Yalnız klavye odağı bekletir; dokunarak ya da fareyle basılan ok ve yüz düğmesi otomatik gösterimi durdurmaz.
+ function keyboardFocus(node){try{return typeof node.matches!=='function'||node.matches(':focus-visible');}catch{return true;}}
+ function focusBlocks(){const node=doc.activeElement;return contains(node)?keyboardFocus(node):focused;}
  function canRun(){return active&&inView&&!dismissed&&!doc.hidden&&!motion?.matches&&!isHovered()&&!focusBlocks();}
  function canAdvance(){return !!image&&canRun();}
  function schedule(){stop();const reduced=!!motion?.matches;
   playback.textContent=failed?'Bu görsel yüklenemedi. Oklarla devam edebilirsiniz.':reduced?'Hareket azaltma açık. Örnekler oklarla değiştirilebilir.':'';
-  if(failed&&canRun()){if(index>=list().length-1){dismiss();return;}index++;face='front';load();return;}
-  if(canAdvance()){const generation=timerGeneration;timer=root.setInterval(()=>{if(generation!==timerGeneration)return;if(!canAdvance()){schedule();return;}if(index>=list().length-1){dismiss();return;}index++;face='front';load();},SAMPLE_DURATION_MS);}}
+  if(failed&&canRun()){if(index>=list().length-1){dismiss(true);return;}index++;face='front';load();return;}
+  if(canAdvance()){const generation=timerGeneration;timer=root.setInterval(()=>{if(generation!==timerGeneration)return;if(!canAdvance()){schedule();return;}if(index>=list().length-1){dismiss(true);return;}index++;face='front';load();},SAMPLE_DURATION_MS);}}
  function load(){stop();cancelPending();cancelRender();image=null;failed=false;render();const s=list()[index],ticket=++revision;if(!s){schedule();return;}const img=new root.Image();pendingImage=img;img.decoding='async';img.onload=()=>{if(ticket!==revision||!active||dismissed)return;pendingImage=null;img.onload=null;img.onerror=null;image=img;render();schedule();};const png=s.files[face]+'?v='+s.hashes[face].slice(0,12),web=s.web?.[face]?s.web[face]+'?v='+s.hashes[face].slice(0,12):null;img.onerror=()=>{if(ticket!==revision)return;if(web&&img.src.includes('.webp')){img.src=png;return;}pendingImage=null;img.onload=null;img.onerror=null;image=null;failed=true;if(!active||dismissed)return;schedule();};img.src=web||png;}
- function dismiss(){if(!active)return;const moveFocus=contains(doc.activeElement);dismissed=true;revision++;image=null;cancelPending();cancelRender();releaseCanvas();stop();active=false;hovered=false;focused=false;if(!panel.hidden)panel.hidden=true;main.classList.remove('showOpeningExamples');coverPreview(false);if(moveFocus)doc.getElementById('focusUpload')?.focus?.();}
+ function dismiss(auto){if(!active)return;const moveFocus=contains(doc.activeElement);dismissed=true;revision++;image=null;cancelPending();cancelRender();releaseCanvas();stop();active=false;hovered=false;focused=false;if(!panel.hidden)panel.hidden=true;main.classList.remove('showOpeningExamples');coverPreview(false);if(moveFocus)doc.getElementById('focusUpload')?.focus?.({preventScroll:auto===true});}
  function sync(){const chosen=productId(root.selectedProductId,root.ProductCatalog);if(lastId&&chosen!==lastId)dismissed=false;const s=typeof state==='undefined'?{}:state,next=eligible(s,!doc.getElementById('design').hidden,root.HijyenLabPrintMode?.get()==='unprinted')&&!dismissed&&all.some(sample=>sample.product===chosen);
   if(!next){if(active){active=false;stop();revision++;image=null;cancelPending();cancelRender();releaseCanvas();hovered=false;focused=false;}if(!panel.hidden)panel.hidden=true;main.classList.remove('showOpeningExamples');coverPreview(false);return;}
   if(panel.hidden)panel.hidden=false;main.classList.add('showOpeningExamples');coverPreview(true);if(!active||lastId!==chosen){active=true;lastId=chosen;index=0;face='front';stop();doc.getElementById('sampleProduct').textContent=root.ProductCatalog.get(lastId).label;load();}
