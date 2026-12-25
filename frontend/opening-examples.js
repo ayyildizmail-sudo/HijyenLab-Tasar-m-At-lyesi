@@ -12,13 +12,13 @@ function productId(id,catalog){return catalog.items.some(p=>p.id===id)?id:catalo
 function mount(doc){
  if(doc.getElementById('openingExamples'))return;
  const preview=doc.querySelector('#design .preview'),main=doc.querySelector('main'),upload=doc.getElementById('unifiedUpload');if(!preview||!upload)return;
- let index=0,face='front',dismissed=false,paused=false,timer=null,revision=0,lastId='',image=null,failed=false,active=false,pendingImage=null,frame=null,hovered=false,focused=false,allowFocusedPlay=false,timerGeneration=0,inView=!root.IntersectionObserver;
+ let index=0,face='front',dismissed=false,timer=null,revision=0,lastId='',image=null,failed=false,active=false,pendingImage=null,frame=null,hovered=false,focused=false,timerGeneration=0,inView=!root.IntersectionObserver;
  const motion=root.matchMedia?.('(prefers-reduced-motion: reduce)'),hoverCapability=root.matchMedia?.('(any-hover: hover)');
  const SAMPLE_DURATION_MS=2500;
  const panel=doc.createElement('section');panel.id='openingExamples';panel.setAttribute('aria-label','Gönderilen tasarım provaları');
- panel.innerHTML='<p class="sampleEyebrow">TASARIM ÖRNEKLERİ</p><p id="sampleProduct"></p><div class="sampleFaces"><button type="button" id="sampleFront" aria-pressed="true">Ön yüz</button><button type="button" id="sampleBack" aria-pressed="false">Arka yüz</button></div><canvas width="1" height="1" role="img"></canvas><div class="sampleControls"><button type="button" id="samplePrevious" aria-label="Önceki örnek">←</button><button type="button" id="sampleNext" aria-label="Sonraki örnek">→</button><button type="button" id="samplePause">Durdur</button></div><p id="samplePlaybackStatus" class="sampleVisuallyHidden" role="status" aria-live="polite"></p>';
+ panel.innerHTML='<p class="sampleEyebrow">TASARIM ÖRNEKLERİ</p><p id="sampleProduct"></p><div class="sampleFaces"><button type="button" id="sampleFront" aria-pressed="true">Ön yüz</button><button type="button" id="sampleBack" aria-pressed="false">Arka yüz</button></div><canvas width="1" height="1" role="img"></canvas><div class="sampleControls"><button type="button" id="samplePrevious" aria-label="Önceki örnek">←</button><button type="button" id="sampleNext" aria-label="Sonraki örnek">→</button></div><p id="samplePlaybackStatus" class="sampleVisuallyHidden" role="status" aria-live="polite"></p>';
  const actions=doc.querySelector('.simplePrimary');if(actions)actions.before(preview);preview.before(panel);
- const canvas=panel.querySelector('canvas'),c=canvas.getContext('2d'),pause=doc.getElementById('samplePause'),playback=doc.getElementById('samplePlaybackStatus');
+ const canvas=panel.querySelector('canvas'),c=canvas.getContext('2d'),playback=doc.getElementById('samplePlaybackStatus');
  function list(){const own=all.filter(s=>s.product===lastId);if(international()){const global=own.filter(s=>INTERNATIONAL.includes(s.id));if(global.length)return global;}return own.slice(0,5);}
  function render(){
   const entries=list(),s=entries[index];
@@ -39,23 +39,23 @@ function mount(doc){
  function requestRender(){if(!active||!image||frame!==null)return;if(!root.requestAnimationFrame){render();return;}frame=root.requestAnimationFrame(()=>{frame=null;if(active&&image)render();});}
  function contains(node){return !!node&&!!panel.contains?.(node);}
  function isHovered(){return hovered&&!!hoverCapability?.matches;}
- function focusBlocks(){return (focused||contains(doc.activeElement))&&!(allowFocusedPlay&&doc.activeElement===pause);}
- function canRun(){return active&&inView&&!dismissed&&!paused&&!doc.hidden&&!motion?.matches&&!isHovered()&&!focusBlocks();}
+ function focusBlocks(){return focused||contains(doc.activeElement);}
+ function canRun(){return active&&inView&&!dismissed&&!doc.hidden&&!motion?.matches&&!isHovered()&&!focusBlocks();}
  function canAdvance(){return !!image&&canRun();}
- function schedule(){stop();const reduced=!!motion?.matches;if(reduced&&doc.activeElement===pause)doc.getElementById('sampleNext').focus?.();pause.hidden=reduced;pause.textContent=paused?'Başlat':'Durdur';pause.setAttribute('aria-label',paused?'Örneklerin otomatik gösterimini başlat':'Örneklerin otomatik gösterimini durdur');
-  playback.textContent=failed?'Bu görsel yüklenemedi. Oklarla devam edebilirsiniz.':reduced?'Hareket azaltma açık. Örnekler oklarla değiştirilebilir.':paused?'Otomatik gösterim durduruldu.':'';
+ function schedule(){stop();const reduced=!!motion?.matches;
+  playback.textContent=failed?'Bu görsel yüklenemedi. Oklarla devam edebilirsiniz.':reduced?'Hareket azaltma açık. Örnekler oklarla değiştirilebilir.':'';
   if(failed&&canRun()){if(index>=list().length-1){dismiss();return;}index++;face='front';load();return;}
   if(canAdvance()){const generation=timerGeneration;timer=root.setInterval(()=>{if(generation!==timerGeneration)return;if(!canAdvance()){schedule();return;}if(index>=list().length-1){dismiss();return;}index++;face='front';load();},SAMPLE_DURATION_MS);}}
  function load(){stop();cancelPending();cancelRender();image=null;failed=false;render();const s=list()[index],ticket=++revision;if(!s){schedule();return;}const img=new root.Image();pendingImage=img;img.decoding='async';img.onload=()=>{if(ticket!==revision||!active||dismissed)return;pendingImage=null;img.onload=null;img.onerror=null;image=img;render();schedule();};const png=s.files[face]+'?v='+s.hashes[face].slice(0,12),web=s.web?.[face]?s.web[face]+'?v='+s.hashes[face].slice(0,12):null;img.onerror=()=>{if(ticket!==revision)return;if(web&&img.src.includes('.webp')){img.src=png;return;}pendingImage=null;img.onload=null;img.onerror=null;image=null;failed=true;if(!active||dismissed)return;schedule();};img.src=web||png;}
- function dismiss(){if(!active)return;const moveFocus=contains(doc.activeElement);dismissed=true;allowFocusedPlay=false;revision++;image=null;cancelPending();cancelRender();releaseCanvas();stop();active=false;hovered=false;focused=false;if(!panel.hidden)panel.hidden=true;main.classList.remove('showOpeningExamples');coverPreview(false);if(moveFocus)doc.getElementById('focusUpload')?.focus?.();}
+ function dismiss(){if(!active)return;const moveFocus=contains(doc.activeElement);dismissed=true;revision++;image=null;cancelPending();cancelRender();releaseCanvas();stop();active=false;hovered=false;focused=false;if(!panel.hidden)panel.hidden=true;main.classList.remove('showOpeningExamples');coverPreview(false);if(moveFocus)doc.getElementById('focusUpload')?.focus?.();}
  function sync(){const chosen=productId(root.selectedProductId,root.ProductCatalog);if(lastId&&chosen!==lastId)dismissed=false;const s=typeof state==='undefined'?{}:state,next=eligible(s,!doc.getElementById('design').hidden,root.HijyenLabPrintMode?.get()==='unprinted')&&!dismissed&&all.some(sample=>sample.product===chosen);
-  if(!next){if(active){active=false;allowFocusedPlay=false;stop();revision++;image=null;cancelPending();cancelRender();releaseCanvas();hovered=false;focused=false;}if(!panel.hidden)panel.hidden=true;main.classList.remove('showOpeningExamples');coverPreview(false);return;}
-  if(panel.hidden)panel.hidden=false;main.classList.add('showOpeningExamples');coverPreview(true);if(!active||lastId!==chosen){allowFocusedPlay=false;active=true;lastId=chosen;index=0;face='front';stop();doc.getElementById('sampleProduct').textContent=root.ProductCatalog.get(lastId).label;load();}
+  if(!next){if(active){active=false;stop();revision++;image=null;cancelPending();cancelRender();releaseCanvas();hovered=false;focused=false;}if(!panel.hidden)panel.hidden=true;main.classList.remove('showOpeningExamples');coverPreview(false);return;}
+  if(panel.hidden)panel.hidden=false;main.classList.add('showOpeningExamples');coverPreview(true);if(!active||lastId!==chosen){active=true;lastId=chosen;index=0;face='front';stop();doc.getElementById('sampleProduct').textContent=root.ProductCatalog.get(lastId).label;load();}
  }
- doc.getElementById('samplePrevious').onclick=()=>{allowFocusedPlay=false;const count=list().length;if(!count)return;index=(index+count-1)%count;face='front';load();};doc.getElementById('sampleNext').onclick=()=>{allowFocusedPlay=false;if(index>=list().length-1){dismiss();return;}index++;face='front';load();};pause.onclick=()=>{if(motion?.matches)return;paused=!paused;allowFocusedPlay=!paused;schedule();};
- function chooseFace(next){allowFocusedPlay=false;if(face===next){render();schedule();return;}face=next;load();}
+ doc.getElementById('samplePrevious').onclick=()=>{const count=list().length;if(!count)return;index=(index+count-1)%count;face='front';load();};doc.getElementById('sampleNext').onclick=()=>{if(index>=list().length-1){dismiss();return;}index++;face='front';load();};
+ function chooseFace(next){if(face===next){render();schedule();return;}face=next;load();}
  doc.getElementById('sampleFront').onclick=()=>chooseFace('front');doc.getElementById('sampleBack').onclick=()=>chooseFace('back');
- panel.addEventListener('focusin',()=>{focused=true;allowFocusedPlay=false;schedule();});panel.addEventListener('focusout',e=>{focused=contains(e.relatedTarget);allowFocusedPlay=false;schedule();const settle=()=>{focused=contains(doc.activeElement);schedule();};if(root.queueMicrotask)root.queueMicrotask(settle);else Promise.resolve().then(settle);});
+ panel.addEventListener('focusin',()=>{focused=true;schedule();});panel.addEventListener('focusout',e=>{focused=contains(e.relatedTarget);schedule();const settle=()=>{focused=contains(doc.activeElement);schedule();};if(root.queueMicrotask)root.queueMicrotask(settle);else Promise.resolve().then(settle);});
  // Touch boundary/compatibility events and sticky CSS :hover must not stop autoplay.
  function hoverEnter(e){if(!hoverCapability?.matches||(root.PointerEvent&&e.pointerType!=='mouse'&&e.pointerType!=='pen'))return;hovered=true;schedule();}
  function hoverLeave(e){if(root.PointerEvent&&e.pointerType!=='mouse'&&e.pointerType!=='pen')return;hovered=false;schedule();}

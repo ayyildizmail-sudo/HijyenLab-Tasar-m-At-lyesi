@@ -619,9 +619,6 @@
  "Başka fikirler göster": [
   "logo-design-ui.js"
  ],
- "Başlat": [
-  "opening-examples.js"
- ],
  "Bekleyen taslak kaydı iptal edildi.": [
   "draft-store.js"
  ],
@@ -1120,9 +1117,6 @@
  ],
  "Doğrulanabilir teklif önizlemesi": [
   "app.js"
- ],
- "Durdur": [
-  "opening-examples.js"
  ],
  "Döndür": [
   "index.html"
@@ -2494,9 +2488,6 @@
  ],
  "Otomatik fiyat için toplam 1, 2 veya 3 baskı rengini seçin. 4+ veya emin olmadığınız renkler için bizimle görüşün.": [
   "declared-quote.js"
- ],
- "Otomatik gösterim durduruldu.": [
-  "opening-examples.js"
  ],
  "Otomatik seçim markanın tamamını kapsamıyor. Özgün görsel korundu; eksik tasarım onaylanamaz.": [
   "app.js"
@@ -4157,12 +4148,6 @@
  ],
  "Örnek tasarım 9": [
   "preview-sources.js"
- ],
- "Örneklerin otomatik gösterimini başlat": [
-  "opening-examples.js"
- ],
- "Örneklerin otomatik gösterimini durdur": [
-  "opening-examples.js"
  ],
  "Örneğin: dondurma, çiçek veya sade": [
   "logo-design-ui.js"
