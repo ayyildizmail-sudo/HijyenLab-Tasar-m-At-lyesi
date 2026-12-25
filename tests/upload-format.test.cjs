@@ -19,3 +19,9 @@ console.log(JSON.stringify({pass:n,fail:0,scope:'header recognition and limits o
 {const {PHOTO_LIMITS}=require('../frontend/upload-format.js'),jpeg=(w,h)=>{const b=Buffer.from('ffd8ffc0000b080000000001011100ffd9','hex');b.writeUInt16BE(h,7);b.writeUInt16BE(w,9);return b;};
  test('24 MP phone JPEG exceeds the normal limit but fits the shrink limit',()=>{a.throws(()=>inspect(jpeg(5712,4284)));a.equal(inspect(jpeg(5712,4284),PHOTO_LIMITS).width,5712);a.equal(inspect(jpeg(8192,6144),PHOTO_LIMITS).height,6144);a.throws(()=>inspect(jpeg(9000,7000),PHOTO_LIMITS));});
  test('PNG keeps the normal pixel limit even with photo limits',()=>{const b=Buffer.from(png);b.writeUInt32BE(6000,16);b.writeUInt32BE(5000,20);a.throws(()=>inspect(b,PHOTO_LIMITS));});}
+{const {failureText}=require('../frontend/upload-format.js'),{uploadFailure}=require('../frontend/experience-ui.js');const E=(name,message)=>Object.assign(Error(message),{name});
+ test('technical errors become clear customer messages',()=>{
+  a.equal(uploadFailure(failureText(E('PasswordException','No password given'))).short,'Bu PDF şifreli. Şifresiz bir kopyasını yükleyin.');
+  for(const e of [E('InvalidPDFException','Invalid PDF structure.'),E('InvalidStateError','The source image could not be decoded.'),E('EncodingError','x'),E('TypeError','y')])a.equal(uploadFailure(failureText(e)).short,'Bu dosya açılamadı. PNG, JPG, SVG veya PDF olarak yeniden seçin.');
+  a.equal(failureText(Error('Dosya en fazla 8 MB olmalı.')),'Dosya en fazla 8 MB olmalı.');a.equal(failureText(Error(''),'Dosya okunamadı.'),'Dosya okunamadı.');
+ });}

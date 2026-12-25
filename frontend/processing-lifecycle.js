@@ -242,7 +242,7 @@ async function routeUploadedFile(file,mode='auto'){
   if(state.designBlocked){processingSession.fail(token,'No supported source-preserving extraction.');state.processingResult=null;}
   else if(context.produced&&(state.logo||state.photoLayout)){state.logoName=file.name;finalizeProcessingResult();}else processingSession.pendingSelection(token,'Decoded input awaiting explicit region or PDF page selection; no new design output.');
   if(info.type==='gif'||info.type==='webp')status('Görsel yüklendi; hareketli dosyalarda yalnız ilk kare kullanılır.');
- }catch(error){if(processingSession.isCurrent(token)){processingSession.fail(token,error.message);state.processingResult=null;status(error.message||'Bu dosya çözülemedi. PNG, JPG veya PDF olarak dışa aktarın.');}}
+ }catch(error){if(processingSession.isCurrent(token)){processingSession.fail(token,error.message);state.processingResult=null;status((typeof UploadFormat!=='undefined'&&UploadFormat.failureText?UploadFormat.failureText(error,'Bu dosya çözülemedi. PNG, JPG veya PDF olarak dışa aktarın.'):error.message||'Bu dosya çözülemedi. PNG, JPG veya PDF olarak dışa aktarın.'));}}
  finally{try{if(processingContext===context){const w=processingStep(4,'Baskı renkleri sayılıyor.');if(w)await w;}
  if(processingContext===context){state.designProcessing=false;printInkKey=null;syncPrintInks();refresh();if(state.designBlocked){
   if(['auto','photo'].includes(mode)&&globalThis.ReferenceRecovery?.showSourcePreview&&!contentSafetyError())await globalThis.ReferenceRecovery.showSourcePreview();
