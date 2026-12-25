@@ -41,6 +41,8 @@ test('yabancı pazar: en az 1 palet (36 koli), özel koku 2 palet (72 koli), ül
   assert.equal(M.customCartons('OSHIBORI'), 36); assert.equal(M.customCartons('BM12'), 72); assert.equal(M.customCartons('BM21'), 72);
   assert.equal(M.cartonError(36, true, 'OSHIBORI'), ''); assert.match(M.cartonError(35, true, 'OSHIBORI'), /1 palet \(36 koli\)/); assert.match(M.cartonError(71, true, 'BM545'), /2 palet/);
   const c = M.countries('de-DE'); assert.ok(c.length > 180); assert.ok(c.some(x => x.code === 'DE' && x.name === 'Deutschland'));
+  for (const code of ['AW', 'BM', 'PR', 'KY', 'GP', 'MQ', 'RE', 'PF', 'GU', 'GI', 'JE', 'IM']) assert.ok(c.some(x => x.code === code && x.name !== code), code);
+  assert.equal(new Set(M.REGIONS).size, M.REGIONS.length);
   assert.equal(M.defaultCountry, undefined);
 });
 test('her yabancı sözlük kaynaktaki tüm metinleri kapsar ve her dilin gizlilik bildirimi var', () => {
