@@ -44,7 +44,7 @@ def _hepsi(sql, *a):
 
 def _giris(p):
     c = p.app.test_client()
-    c.post("/giris", data={"sifre": "test-sifre"})
+    c.post("/giris", data={"sifre": "test-sifre-uzun-1"})
     return c
 
 
@@ -141,7 +141,7 @@ def test_teklif_formu_talepten_dolar_ve_teklif_musteriye_baglanir(panel_, tmp_pa
         csrf = o["csrf"]
     y = c.post("/teklif/yeni", data={"csrf": csrf, "atolye": no, "firma": "Deniz Otel", "kisi": "", "eposta": "",
                "teslim_yeri": "Bodrum, Muğla", "koku": "Flambau", "urun1": "BM12", "zemin1": "beyaz",
-               "renkler1": "lacivert", "adet1": "5200", "logo": (logo.open("rb"), "l.png")})
+               "renk1": "lacivert", "adet1": "5200", "logo": (logo.open("rb"), "l.png")})
     assert y.status_code == 302
     [t] = _hepsi("SELECT * FROM teklif")
     assert t["musteri_id"] == _hepsi("SELECT id FROM musteri")[0]["id"]

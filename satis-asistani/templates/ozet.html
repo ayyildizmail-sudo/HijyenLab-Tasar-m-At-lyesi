@@ -5,8 +5,18 @@
   <ul>{% for e in eksikler %}<li>{{ e }}</li>{% endfor %}</ul></div>{% endif %}
 {% if cikis %}<div class="uyari"><b>{{ cikis }} olası listeden çıkma talebi</b> bekliyor. Yasal olarak 3 iş günü içinde bakılmalı.
   <a href="{{ url_for('gelen', f='cikis') }}">Şimdi bak</a></div>{% endif %}
-{% if islenemeyen %}<div class="uyari"><b>{{ islenemeyen }} mail işlenemedi</b> (3 denemede de hata verdi). Gelen kutusu diğer maillere devam ediyor; bunlara elle bakın.
-  <a href="{{ url_for('gelen', f='islenemedi') }}">Göster</a></div>{% endif %}
+{% if mail_kontrol.hata_sayisi >= 2 %}<div class="uyari" style="background:#fef3f2;border-color:#fda29b"><b>Mail kutusuna bağlanılamıyor</b> ({{ mail_kontrol.hata_basi[:16] }} tarihinden beri). Yeni mailler panele düşmüyor; mail kutunuza kendiniz bakın. Panel her kontrolde yeniden dener.
+  <br><span class="soluk">{{ mail_kontrol.hata }}</span></div>{% endif %}
+{% if belirsiz %}<div class="uyari" style="background:#fef3f2;border-color:#fda29b"><b>{{ belirsiz }} mail gitmiş olabilir.</b> Yeniden göndermeden önce Gönderilmiş kutusuna bakın.
+  <a href="{{ url_for('taslaklar') }}">Kontrol et</a></div>{% endif %}
+{% if gonderilemeyen %}<div class="uyari"><b>{{ gonderilemeyen }} mail gönderilemedi.</b> Metinleri listede duruyor.
+  <a href="{{ url_for('taslaklar') }}">Yeniden dene</a></div>{% endif %}
+{% if bakilacak %}<div class="uyari"><b>Bakmanız gereken {{ bakilacak }} mail var.</b> Bunlara hazır cevap yazılmadı.
+  <a href="{{ url_for('gelen', f='bak') }}">Göster</a></div>{% endif %}
+{% if denemede_kalan %}<div class="uyari"><b>Şu müşterilere gerçek cevap gitmedi</b> (denemede onaylamıştınız): {% for k in denemede_kalan[:15] %}{{ k.ad or k.kime }}{% if not loop.last %}, {% endif %}{% endfor %}{% if denemede_kalan|length > 15 %} ve {{ denemede_kalan|length - 15 }} kişi daha{% endif %}.
+  <a href="{{ url_for('taslaklar') }}">Onay listesine git</a></div>{% endif %}
+{% if islenemeyen %}<div class="uyari"><b>{{ islenemeyen }} mail okunamadı, siz bakın.</b> Panel diğer maillere devam ediyor.
+  <a href="{{ url_for('gelen', f='islenemedi') }}">Şu mailler</a></div>{% endif %}
 {% if deneme_kayit %}<div class="bilgi">Deneme modunda <b>{{ deneme_kayit }}</b> mail "gönderilmiş gibi" kaydedildi. Gerçek gönderime geçmeden önce
   bunları sıfırlayın; yoksa bu işletmelere ilk mail hiç gitmez.
   <form method="post" action="{{ url_for('deneme_sifirla') }}" style="display:inline" onsubmit="return confirm('Deneme kayıtları sıfırlansın mı? Bu işletmeler yeniden yeni sayılır.')">
@@ -20,7 +30,7 @@
     <p class="soluk">info@ adresine gelen mailleri okur, sınıflandırır, gerekenlere cevap taslağı hazırlar.</p>
     <form method="post" action="{{ url_for('is_baslat', ad='gelen') }}"><input type="hidden" name="csrf" value="{{ csrf }}">
       <button>Kontrol et</button></form>
-    <p class="soluk" style="margin-top:6px">Yalnız son kontrolden sonra gelen yeni mailler işlenir.</p>
+    <p class="soluk" style="margin-top:6px">Son kontrol: <b>{{ mail_kontrol.son[:16] if mail_kontrol.son else 'henüz yapılmadı' }}</b>{% if mail_kontrol.hata_sayisi %} (son deneme başarısız){% endif %}. Yalnız sonradan gelen yeni mailler işlenir.</p>
   </div>
   <div class="kart">
     <h3>2. Müşteri bul</h3>

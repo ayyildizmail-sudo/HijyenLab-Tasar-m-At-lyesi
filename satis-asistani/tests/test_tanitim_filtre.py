@@ -59,7 +59,7 @@ def test_panel_kutusu_secenekleri_gosterir_ve_iletir(monkeypatch):
     alinan = {}
     monkeypatch.setattr(panel, "arka_planda", lambda ad, f, *a: alinan.setdefault("a", a) or True)
     c = panel.app.test_client()
-    c.post("/giris", data={"sifre": "test-sifre"})
+    c.post("/giris", data={"sifre": "test-sifre-uzun-1"})
     html = c.get("/").get_data(as_text=True)
     assert '<option value="Bodrum">Bodrum (2)</option>' in html and "(3)" in html
     with c.session_transaction() as s:

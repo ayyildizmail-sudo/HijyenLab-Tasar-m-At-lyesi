@@ -58,6 +58,8 @@ class Siniflandirma:
     telefon: str = ""
     teklif_bilgileri: TeklifBilgileri = field(default_factory=TeklifBilgileri)
     eksik_bilgiler: list[str] = field(default_factory=list)
+    siz_cevaplayin: str = ""        # doluysa hazır cevap yazılmaz (ör. "sipariş iptali"); insan cevaplar
+    yabanci_dil: bool = False       # Türkçe yazılmamış: kısa İngilizce cevap taslağı hazırlanır
 
 
 @dataclass
@@ -91,9 +93,11 @@ S = r"(?![a-z0-9])"       # kelime sonu (ek almayan kelimeler için)
 # --- Kategori kuralları (sadeleştirilmiş metinde aranır) ------------------------------
 
 OTOMATIK_KONU = (B + r"(otomatik\s+(yanit|cevap)|auto(matic)?[\s-]*(reply|response)|out\s+of\s+(the\s+)?office|"
-                 r"ofis\s+disinda|izindeyim|yillik\s+izin|tatildeyim|abwesenheit|absence)")
+                 r"abwesenheit|absence)")
+IZINDE = B + r"(ofis\s+disinda|izindeyi[mz]|yillik\s+izin|tatildeyi[mz])"
 SPAM = (B + r"(seo\s+hizmet|google'?da\s+(ilk|1\.)\s+sira|backlink|kripto|bitcoin|forex|casino|bahis|"
-        r"kazandiniz|piyango|loto|cekilis(e|i)\s+katil|lottery|you\s+have\s+won|viagra|"
+        r"kazandiniz|piyango|loto|cekilis(e|i)\s+katil|lottery|seo\s+(service|agency|expert)|rank\w*\s+on\s+google|"
+        r"web\s*(site)?\s+(design|development)\s+(service|agency|company)|business\s+loan|you\s+have\s+won|viagra|"
         r"web\s+sitenize\s+(ozel\s+)?(trafik|ziyaretci)|crypto|investment\s+opportunity)")
 FATURA = (B + r"(e-?fatura|e-?arsiv|fatura(niz|nız)?\s+(olusturuldu|ektedir|ekte|gonderildi|hazir)|faturaniz|"
           r"irsaliye|hesap\s+ekstre|ekstreniz|odeme\s+(bildirimi|hatirlatma)|tahsilat\s+bildirimi|"
@@ -102,10 +106,11 @@ SIPARIS = (B + r"(siparis\w*|grafig\w*\s+onayl\w*|tasarim\w*\s+onayl\w*|onayliyo
            r"uretime\s+baslay\w*|on\s+odeme\w*|havale(yi|si)?\s+yapt\w*|order)")
 TEKLIF = (B + r"(fiyat\w*|teklif\w*|ne\s+kadar|kac\s+(para|tl|lira)|ucret\w*|maliyet\w*|"
           r"price\w*|quot(e|ation)|bayi\s+fiyat|liste\s+fiyat)")
-ADET_KELIME = r"\d[\d.,\s]*\s*(bin\s*)?(adet|tane|pcs|paket)" + S
+ADET_KELIME = r"\d[\d.,\s]{0,20}(bin\s{0,5})?(adet|tane|pcs|paket)" + S
 NUMUNE = B + r"(numune\w*|ornek\s+(gonder|isti|rica|yolla)\w*|sample\w*|deneme\s+icin\s+(birkac|biraz))"
 SIKAYET = (B + r"(sikayet\w*|memnun\s+(degil|kalma)\w*|hatali|bozuk|kusurlu|eksik\s+geldi|yanlis\s+geldi|"
-           r"gec\s+kald\w*|hala\s+gelmedi|rezalet|iade\s+(etmek|istiyor)\w*|complaint)")
+           r"gec\s+kald\w*|hala\s+gelmedi|rezalet|iade\s+(etmek|istiyor)\w*|kurumus\w*|kokuyor|kufl\w*|"
+           r"para(mi|mizi)\s+(geri|iade)\w*|complaint)")
 OLUMLU = (B + r"(evet|olur|isteriz|istiyoruz|isterim|gorelim|gormek\s+ister|gonderin|gonderebilirsiniz|"
           r"ilgileniyor(uz|um)|ilgimizi\s+cekti|memnuniyetle|tabii|tabi\s+ki|elbette|harika|"
           r"bekliyoruz|yes|sure|please\s+send)" + S)
@@ -113,6 +118,67 @@ OLUMSUZ = (B + r"(ilgilenmiyor(uz|um)|ihtiyacimiz\s+yok|gerek\s+yok|dusunmuyor(u
            r"(calistigimiz|mevcut)\s+(bir\s+)?(firma|tedarikci)\w*|tedarikcimiz\s+var|simdilik\s+(hayir|gerek)|"
            r"su\s+an\s+icin\s+(hayir|gerek|ihtiyac)|hayir\s+tesekkur|tesekkurler\s+ama|not\s+interested)")
 SORU = B + r"(nasil|nedir|var\s+mi|mumkun\s+mu|olur\s+mu|yapiyor\s+musunuz|ne\s+zaman|hangi|kac\s+gun)" + S
+
+# Hazır cevabın yanlış olacağı konular: taslak yazılmaz, "Bunu siz cevaplayın" denir.
+IPTAL = (B + r"(iptal\s+(et|ed|istiyor|olsun)\w*|siparis\w*\s+(\w+\s+)?iptal\w*|vazgec(tik|tim|iyor)\w*|"
+         r"cancel\s+(my|our|the)\s+order|order\s+cancel\w*)")
+IS_BASVURUSU = (B + r"(is\s+basvuru\w*|ozgecmis\w*|cv(['’]?(m|mi|im|imi|niz))?" + S + r"|staj\w*|is\s+ariyorum|is\s+ilan\w*|"
+                r"acik\s+pozisyon\w*|eleman\s+(ariyor|alimi)\w*|job\s+application|curriculum\s+vitae)")
+FATURA_SORUSU = (B + r"fatura\w*\W+(\w+\W+){0,6}(almadik|alamadik|gelmedi|gonder\w*|ulasmadi|nerede|hatali|yanlis\w*|duzelt\w*|"
+                 r"iste\w*|kes\w*|rica)|" + B + r"(cari\s+hesap|mutabakat|hesap\s+ekstre\w*)")
+KARGO_SORUSU = (B + r"(kargo\w*|siparis(im|imiz|lerimiz)\w*|urun(ler|lerimiz|umuz)\w*|teslimat\w*|sevkiyat\w*|koli(ler|miz)\w*)\W+"
+                r"(\w+\W+){0,5}(nerede|ne\s+zaman|ulasmadi|gelmedi|gelecek|cikti\s+mi|yola|takip)|" + B +
+                r"(kargo\s+takip|takip\s+(no|numara)\w*|tracking\s+(no|number))")
+TEDARIKCI = (B + r"(firma|sirket|fabrika)(miz|mizin)?\W+(\w+\W+){0,10}(uret(mekte|iyor|im\s+yap)\w*|hizmet\s+ver\w*|tedarik\s+et\w*)|"
+             + B + r"(hizmetlerimizi|urunlerimizi|teklifimizi)\W+(\w+\W+){0,4}(tanit|sun|incele)\w*|"
+             + B + r"(we\s+are\s+a?\s*(\w+\s+){0,3}(manufacturer|supplier|factory)|our\s+factory)")
+ISTEK = B + r"(istiyor\w*|rica\s+eder\w*|ihtiyac\w*|almak\s+ister\w*|(fiyat|teklif)\w*\s+(alabilir|gonderir|verir|iletir)\w*|ne\s+kadar)"
+
+
+def siz_cevaplayin_konusu(s: str, konu: str, adet_var: bool, fiyat: bool) -> str:
+    """Hazır cevap verilmemesi gereken konu; yoksa boş metin. s ve konu sadeleştirilmiş."""
+    if _var(IPTAL, s):
+        return "iptal / vazgeçme"
+    if _var(IS_BASVURUSU, s) and not adet_var:
+        return "iş başvurusu"
+    if _var(TEDARIKCI, s) and not adet_var and not _var(ISTEK, s):
+        return "tedarikçi / tanıtım yazısı"
+    if adet_var or fiyat:            # yeni iş soruyor: teslimat ya da fatura sözü ona ek
+        return ""
+    if _var(KARGO_SORUSU, s):
+        return "kargo / teslimat sorusu"
+    if _var(FATURA_SORUSU, s) and not _var(r"fatura\w*\s+(olusturuldu|ektedir|ekte)", s):
+        return "fatura sorusu"
+    return ""
+
+
+# --- Dil ---------------------------------------------------------------------------------
+
+_TR_SOZLER = set("ve bir bu icin ile merhaba adet fiyat teklif siparis lutfen tesekkurler tesekkur ederiz ederim istiyoruz "
+                 "istiyorum var yok mi mu misiniz musunuz selamlar selam iyi gunler calismalar logolu islak havlu mendil "
+                 "nedir kac bize biz size sizin olarak daha cok evet hayir tamam kargo numune bilgi alabilir".split())
+_YABANCI_SOZLER = set("the and for you your please we would like are with is of to hello hi dear regards price quote "
+                      "need want from our can how much order thanks thank "
+                      "und wir fur sie bitte ein eine ist mit hallo guten tag preis angebot von nicht mochten "
+                      "bonjour nous vous pour les des une est avec prix devis merci "
+                      "hola para por con los las una precio gracias somos queremos "
+                      "buongiorno vorremmo per il prezzo grazie siamo che "
+                      "goedendag wij graag een voor het prijs".split())
+
+
+def yabanci_dil_mi(metin: str) -> bool:
+    """Mail Türkçe dışında bir dilde mi? Emin olunamayan kısa mailler Türkçe sayılır."""
+    metin = metin[:3000]
+    harf = [c for c in metin if c.isalpha()]
+    if len(harf) < 8:
+        return False
+    if sum(ord(c) > 0x2FF for c in harf) > len(harf) * 0.3:     # Kiril, Arap, Yunan, Çin...
+        return True
+    kelimeler = re.findall(r"[a-z]+", sade(metin))
+    tr = sum(k in _TR_SOZLER for k in kelimeler) + 2 * len(re.findall(r"[ğışİĞŞ]", metin))
+    yab = sum(k in _YABANCI_SOZLER for k in kelimeler)
+    return yab >= 2 and yab > tr * 1.5
+
 
 ONEM = {
     Kategori.siparis: 5, Kategori.sikayet: 5, Kategori.teklif_talebi: 4, Kategori.tanitima_olumlu_cevap: 4,
@@ -153,14 +219,14 @@ def urun_kodu_bul(metin: str) -> str:
     return gecerli.pop() if len(gecerli) == 1 else ""
 
 
-_SAYI = r"(\d{1,3}(?:[.,\s]\d{3})+|\d+)"
+_SAYI = r"(?<!\d)(\d{1,3}(?:[.,\s]\d{3}){1,3}|\d{1,9})"
 
 
 def adet_bul(metin: str) -> int:
     """'5.000 adet', '10 bin adet', '20000 tane', '15k' gibi; birden çok farklı adet varsa 0 (siz doldurun)."""
     s = sade(metin)
     bulunan = set()
-    for m in re.finditer(_SAYI + r"\s*(bin|k)?\s*(adet|tane|pcs|adt|paket)?(?![a-z0-9])", s):
+    for m in re.finditer(_SAYI + r"\s{0,5}(bin|k)?\s{0,5}(adet|tane|pcs|adt|paket)?(?![a-z0-9])", s):
         sayi, bin_, birim = m.group(1), m.group(2), m.group(3)
         if not birim and bin_ != "k":
             continue
@@ -307,8 +373,18 @@ def siniflandir(mail: dict, onceki_yazisma: str = "") -> Siniflandirma:
         return Siniflandirma(kategori=kat, guven=guven, ozet="", onem=ONEM[kat], cevap_gerekli=cevap,
                              fiyat_soruyor=fiyat, numune_istiyor=numune)
 
-    if mail.get("otomatik") or _var(OTOMATIK_KONU, s_konu) or (kelime < 60 and _var(OTOMATIK_KONU, s_govde)):
+    # "Yıllık izin öncesi sipariş vermek istiyoruz" otomatik yanıt değildir
+    is_istegi = adet_var or _var(r"siparis\w*\s+(\w+\s+)?(ver|gec|olustur)|istiyor(uz|um)|rica\s+eder|" + TEKLIF, s_govde)
+    kisa = kelime < 60
+    izinde = (_var(OTOMATIK_KONU, s_konu) or (kisa and _var(OTOMATIK_KONU, s_govde))
+              or ((_var(IZINDE, s_konu) or (kisa and _var(IZINDE, s_govde))) and not is_istegi))
+    ozel = siz_cevaplayin_konusu(s, s_konu, adet_var, fiyat)
+    if mail.get("otomatik") or izinde:
         r = sonuc(Kategori.otomatik_yanit, 0.95, False)
+    elif ozel and not _var(SIKAYET, s):
+        r = sonuc(Kategori.diger, 0.5, False)
+        r.siz_cevaplayin = ozel
+        r.onem = 5 if ozel.startswith("iptal") else 2 if ozel.startswith(("iş", "tedarik")) else 4
     else:
         adaylar = []   # (kategori, güven, cevap gerekli mi) — öncelik sırasıyla
         if _var(SIKAYET, s):
@@ -347,6 +423,12 @@ def siniflandir(mail: dict, onceki_yazisma: str = "") -> Siniflandirma:
                                                r"gecen\s+(sefer|siparis)|onceki\s+siparis)", s))
     r.teklif_bilgileri = t
     r.logo_eki_var = logo_eki_var_mi(mail)
+    if r.kategori not in (Kategori.otomatik_yanit, Kategori.spam, Kategori.tanitima_olumsuz_cevap,
+                          Kategori.tedarikci_veya_fatura):
+        r.yabanci_dil = mail.get("form_dili", "tr") != "tr" or yabanci_dil_mi(f"{'' if bize_cevap else konu}\n{yeni}")
+        if r.yabanci_dil:
+            r.guven = min(r.guven, 0.5)
+            r.cevap_gerekli = not r.siz_cevaplayin
     r.firma_adi = firma_bul(yeni)
     r.telefon = telefon_bul(yeni)
     if r.kategori == Kategori.teklif_talebi:
@@ -356,8 +438,13 @@ def siniflandir(mail: dict, onceki_yazisma: str = "") -> Siniflandirma:
     return r
 
 
+YABANCI_DIL = "Yabancı dil"
+
+
 def _ozet(r: Siniflandirma, konu: str) -> str:
-    parca = [ETIKET[r.kategori]]
+    parca = [f"Bunu siz cevaplayın: {r.siz_cevaplayin}" if r.siz_cevaplayin else ETIKET[r.kategori]]
+    if r.yabanci_dil:
+        parca.insert(0, YABANCI_DIL)
     t = r.teklif_bilgileri
     bilgi = [x for x in (t.urun_kodu, f"{t.adet:,} adet".replace(",", ".") if t.adet else "", t.sehir) if x]
     if bilgi:
@@ -420,6 +507,8 @@ def cevap_yaz(mail: dict, s: Siniflandirma, onceki_yazisma: str = "", hesaplanan
     logo = "" if s.logo_eki_var else LOGO_ISTE
     insan = ""
 
+    if s.yabanci_dil:
+        return ingilizce_cevap(mail.get("konu") or "", logo_var=s.logo_eki_var)
     if k == Kategori.teklif_talebi:
         eksik_sorular = [EKSIK_SORULARI[e] for e in s.eksik_bilgiler if e in EKSIK_SORULARI]
         if hesaplanan_teklif:
@@ -458,6 +547,90 @@ def cevap_yaz(mail: dict, s: Siniflandirma, onceki_yazisma: str = "", hesaplanan
     return CevapTaslagi(konu="", metin=metin, insan_bakmali=insan)
 
 
+def ingilizce_cevap(konu: str, logo_var: bool = False) -> CevapTaslagi:
+    """Türkçe yazmayan kişiye kısa, fiyatsız cevap."""
+    metin = ("Hello,\n\nThank you for your message. We have received it and will get back to you shortly.\n\n"
+             "So that we can prepare your offer, please let us know the product, the quantity, the delivery country"
+             + (" and your company name.\n\n" if logo_var else ", your company name, and send us your logo file.\n\n")
+             + "Kind regards,\n" + imza_en())
+    return CevapTaslagi(konu=("Re: " + konu) if konu else "Your message", metin=metin,
+                        insan_bakmali="Yabancı dilde yazılmış: cevabı kontrol edin.")
+
+
+def imza_en() -> str:
+    return imza().replace("Satış ·", "Sales ·").replace("0 (542)", "+90 542")
+
+
+# --- Atölye'den gelen talebin notu ----------------------------------------------------------
+
+YURT_DISI_EN_AZ_KOLI = 36      # özel koku ve yurt dışı siparişte Atölye'nin alt sınırı
+
+
+def atolye_notu(notlar: str) -> dict:
+    """Atölye'nin "Başlık: değer" satırları -> sözlük. Yalnız satır başındaki başlıklar okunur; olmayan alan boştur."""
+    satirlar = {}
+    for satir in (notlar or "").splitlines():
+        ad, ayrac, deger = satir.partition(":")
+        if ayrac and ad.strip() not in satirlar:
+            satirlar[ad.strip()] = deger.strip()
+    d = {"baskisiz": satirlar.get("Baskı", "").lower().startswith("baskısız"), "koku": satirlar.get("Koku", ""),
+         "ozel_koku": satirlar.get("Özel koku", ""), "zemin": "", "zemin_hex": "", "zemin_pantone": "",
+         "renk_sayisi": None, "tutar": None, "tutar_metni": satirlar.get("Müşterinin gördüğü tutar", ""),
+         "klise_dahil": True, "dil": atolye_dili(notlar), "yurt_disi": yurt_disi_mi(notlar)}
+    m = re.match(r"(Beyaz|Renkli)(?:\s*\((.+)\))?", satirlar.get("Zemin", ""))
+    if m:
+        d["zemin"] = m.group(1).lower()
+        ton = (m.group(2) or "").strip()
+        if re.fullmatch(r"#[0-9a-fA-F]{6}", ton):
+            d["zemin_hex"] = ton.lower()
+        elif ton.lower().startswith("pantone"):
+            d["zemin_pantone"] = ton
+    m = re.match(r"(\d{1,2})\b", satirlar.get("Baskı rengi sayısı", ""))
+    if m:
+        d["renk_sayisi"] = int(m.group(1))
+    m = re.match(r"(\d{1,3}(?:\.\d{3})*|\d+)(?:,(\d{1,2}))?\s*TL", d["tutar_metni"])
+    if m:
+        d["tutar"] = float(m.group(1).replace(".", "") + "." + (m.group(2) or "0"))
+        d["klise_dahil"] = "klişe hariç" not in d["tutar_metni"]
+    return d
+
+
+def yurt_disi_mi(notlar: str) -> bool:
+    return re.search(r"^Yurt dışı · dil \w+", notlar or "", re.M) is not None
+
+
+ULKELER = {"DE": "Almanya", "NL": "Hollanda", "BE": "Belçika", "FR": "Fransa", "GB": "Birleşik Krallık", "UK": "Birleşik Krallık",
+           "AT": "Avusturya", "CH": "İsviçre", "IT": "İtalya", "ES": "İspanya", "PT": "Portekiz", "GR": "Yunanistan",
+           "BG": "Bulgaristan", "RO": "Romanya", "PL": "Polonya", "SE": "İsveç", "DK": "Danimarka", "NO": "Norveç",
+           "FI": "Finlandiya", "IE": "İrlanda", "US": "ABD", "CA": "Kanada", "AE": "Birleşik Arap Emirlikleri",
+           "SA": "Suudi Arabistan", "QA": "Katar", "KW": "Kuveyt", "IQ": "Irak", "RU": "Rusya", "UA": "Ukrayna",
+           "AZ": "Azerbaycan", "GE": "Gürcistan", "CY": "Kıbrıs", "IL": "İsrail", "EG": "Mısır", "MA": "Fas", "LY": "Libya",
+           "CZ": "Çekya", "HU": "Macaristan", "RS": "Sırbistan", "HR": "Hırvatistan", "SI": "Slovenya", "SK": "Slovakya",
+           "LU": "Lüksemburg", "AL": "Arnavutluk", "MK": "Kuzey Makedonya", "BA": "Bosna Hersek", "KZ": "Kazakistan"}
+
+
+def yurt_disi_bilgisi(t) -> dict:
+    """Yurt dışı talebinde ülke adı, koli ve toplam adet (ürün tanınırsa)."""
+    koli = re.match(r"(\d+)\s*koli", (t["adet"] or "").strip())
+    urun = fiyatlar()["urunler"].get(urun_kodu_bul(t["urun"] or ""))
+    n = int(koli.group(1)) if koli else None
+    kod = (t["sehir"] or "").strip()
+    return {"ulke": ULKELER.get(kod.upper(), kod), "koli": n, "adet": n * urun["koli_ici"] if n and urun else None}
+
+
+def ozel_koku_uyarisi(ozel_koku: str, urun_kodu: str = "", adet: int | None = None, koli: int | None = None) -> str:
+    """Özel koku alt sınırının altındaysa uyarı. Yurt içinde adet, yurt dışında koli üzerinden."""
+    if not ozel_koku:
+        return ""
+    f = fiyatlar()
+    sinir = f["ozel_koku_min_adet_oshibori"] if urun_kodu == "OSHIBORI" else f["ozel_koku_min_adet"]
+    if koli is not None:
+        return "" if koli >= YURT_DISI_EN_AZ_KOLI else f"Özel koku yurt dışında en az {YURT_DISI_EN_AZ_KOLI} koli içindir."
+    if adet is not None and adet < sinir:
+        return f"Özel koku bu üründe en az {sinir:,} adet içindir.".replace(",", ".")
+    return ""
+
+
 # --- Atölye'den gelen talebe cevap ----------------------------------------------------------
 
 def atolye_dili(notlar: str) -> str:
@@ -470,8 +643,9 @@ def atolye_cevabi(t: dict) -> tuple[str, str]:
     """Atölye talebine (konu, metin): 'talebinizi aldık'. Türkçe dışındaki talepler İngilizce cevaplanır.
     Atölye logoyu sunucuya göndermediği için baskılı işlerde logo dosyası istenir."""
     notlar = t.get("notlar") or ""
-    turkce = atolye_dili(notlar) == "tr"
-    baskisiz = "Baskı: Baskısız" in notlar
+    n = atolye_notu(notlar)
+    turkce = not n["yurt_disi"] or n["dil"] == "tr"
+    baskisiz = n["baskisiz"]
     adet = _tek_satir(t.get("adet"), 40)
     if adet.isdigit():
         adet = f"{int(adet):,}".replace(",", ".") + " adet" if turkce else f"{int(adet):,} pcs"
@@ -482,7 +656,10 @@ def atolye_cevabi(t: dict) -> tuple[str, str]:
         for tr, en in (("Rulo Islak Havlu", "rolled wet towel"), ("Katlı Islak Havlu", "folded wet towel"),
                        ("Islak Mendil", "wet wipe"), ("Pamuk Havlu", "cotton towel")):
             urun = urun.replace(tr, en)
-    alanlar = (("Ürün", "Product", urun), ("Miktar", "Quantity", adet),
+    alanlar = (("Ürün", "Product", urun), ("Baskı", "Printing", ("Baskısız" if turkce else "Unprinted") if baskisiz else ""),
+               ("Koku", "Scent", (f"{_tek_satir(n['ozel_koku'])} " + ("(özel koku)" if turkce else "(custom scent)"))
+                if n["ozel_koku"] else ""),
+               ("Miktar", "Quantity", adet),
                ("Teslimat", "Delivery", _tek_satir(t.get("sehir"), 100)),
                ("Tasarım no", "Design no", _tek_satir(t.get("tasarim_no"), 40)))
     bilgi = "\n".join(f"- {tr if turkce else en}: {deger}" for tr, en, deger in alanlar if deger)
@@ -499,7 +676,7 @@ def atolye_cevabi(t: dict) -> tuple[str, str]:
                                 "otherwise high resolution).")
     parca = [f"Hello {kisi}," if kisi else "Hello,", "Thank you for your request through our Design Studio.", bilgi,
              "We will prepare your quotation and send it to this address. If you would like to change anything, "
-             "just let us know.", logo, "Kind regards,\n" + imza()]
+             "just let us know.", logo, "Kind regards,\n" + imza_en()]
     return "We have received your HijyenLab request", "\n\n".join(p for p in parca if p)
 
 

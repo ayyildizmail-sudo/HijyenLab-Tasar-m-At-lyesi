@@ -1,5 +1,5 @@
 {
-  "surum": "2026-11-25",
+  "surum": "2026-12-25",
   "para_birimi": "TL",
   "kdv_orani": 0.2,
   "kdv_dahil_degil": true,
@@ -40,7 +40,7 @@
       "ad": "20×25 cm katlı ıslak havlu",
       "koli_ici": 625,
       "beyaz": 2.4,
-      "renkli": 2.8,
+      "renkli": 2.9,
       "min_beyaz": 5000,
       "min_renkli": 10000
     },
@@ -77,6 +77,7 @@
   ],
   "standart_koku": "Flambau",
   "ozel_koku_min_adet": 20000,
+  "ozel_koku_min_adet_oshibori": 10000,
   "uretim_gun_yeni_klise": 25,
   "uretim_gun_mevcut_klise": 20,
   "teklif_gecerlilik_gun": 15,
@@ -84,7 +85,7 @@
   "ek_urunler": {
     "ISITICI_RTD23A": {
       "ad": "Islak havlu ısıtıcı dolap (RTD-23A)",
-      "fiyat": 350,
+      "fiyat": 360,
       "para_birimi": "USD",
       "kdv_dahil_degil": true,
       "kargo_tl": 350,

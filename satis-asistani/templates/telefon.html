@@ -13,7 +13,8 @@
   <details><summary>Telefon konuşma notu</summary><pre class="kart-metin">{{ x.not_ }}</pre></details>
   <form method="post" action="{{ url_for('telefon_durum', mid=m.id, durum=durum) }}" style="display:flex;gap:6px;flex-wrap:wrap">
     <input type="hidden" name="csrf" value="{{ csrf }}">
-    {% for kod, ad in durumlar.items() if kod != 'aranacak' %}<button name="durum" value="{{ kod }}" class="ikincil">{{ ad }}</button>{% endfor %}
+    {% if m.durum == 'listeden_cikti' %}<button name="durum" value="geri_al" class="ikincil" data-sor="DİKKAT: Bu işletme aranmak istemediğini söylemişti. Geri alınsın mı? Emin misiniz?">Geri al</button>
+    {% else %}{% for kod, ad in durumlar.items() if kod != 'aranacak' %}<button name="durum" value="{{ kod }}" class="ikincil" {% if kod == 'listeden_cikti' %}data-sor="{{ m.ad }}: 'Ret dedi' olarak işaretlensin mi? Emin misiniz?"{% endif %}>{{ ad }}</button>{% endfor %}{% endif %}
   </form>
 </div>
 {% else %}<div class="kart soluk">Bu listede işletme yok.</div>{% endfor %}

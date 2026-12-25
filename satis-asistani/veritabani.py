@@ -65,7 +65,9 @@ CREATE TABLE IF NOT EXISTS taslak (
     profil_surumu TEXT,
     bulgular TEXT,              -- güvenlik kontrolü bulguları (JSON)
     hesaplanan_teklif TEXT,     -- teklif_hesapla.py çıktısı
-    durum TEXT NOT NULL DEFAULT 'onay_bekliyor',  -- onay_bekliyor, gonderildi, reddedildi, hata
+    durum TEXT NOT NULL DEFAULT 'onay_bekliyor',
+        -- onay_bekliyor; gonderiliyor (o an gidiyor); gonderildi; hata (gitmedi, listede kalır, yeniden denenebilir);
+        -- belirsiz (gitmiş olabilir, siz bakmadan yeniden gönderilemez); reddedildi; deneme
     hata TEXT,
     olusturma TEXT NOT NULL DEFAULT (datetime('now','localtime')),
     gonderim TEXT
@@ -108,7 +110,7 @@ CREATE TABLE IF NOT EXISTS is_kilidi (
 );
 
 CREATE TABLE IF NOT EXISTS giris_denemesi (   -- panelde hatalı şifre denemeleri (IP başına engel için)
-    ip TEXT NOT NULL,
+    ip TEXT NOT NULL,            -- IP adresi ya da tanınan cihaz ("cihaz:...")
     zaman REAL NOT NULL          -- unix zamanı
 );
 CREATE INDEX IF NOT EXISTS giris_denemesi_ip ON giris_denemesi(ip, zaman);
@@ -133,6 +135,11 @@ CREATE TABLE IF NOT EXISTS atolye_talep (    -- Atölye'den gelen talepler: mü�
 CREATE TABLE IF NOT EXISTS atolye_nonce (    -- kullanılmış istek numaraları (tekrar gönderme işe yaramasın)
     nonce TEXT PRIMARY KEY,
     zaman REAL NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS durum_kaydi (     -- son mail kontrolü gibi tek değerler (Özet sayfası için)
+    ad TEXT PRIMARY KEY,
+    deger TEXT
 );
 
 CREATE TABLE IF NOT EXISTS mail_hata (
@@ -162,12 +169,17 @@ CREATE TABLE IF NOT EXISTS denetim (
 # Eski veritabanlarına sonradan eklenen sütunlar
 EK_SUTUNLAR = {
     "musteri": {"eposta_kaynak": "TEXT", "marka": "TEXT", "puan": "INTEGER NOT NULL DEFAULT 0",
-                "mevcut_musteri": "INTEGER NOT NULL DEFAULT 0", "cikis_token": "TEXT"},
+                "mevcut_musteri": "INTEGER NOT NULL DEFAULT 0", "cikis_token": "TEXT",
+                "onceki_durum": "TEXT",            # listeden çıkarma geri alınırsa dönülecek durum
+                "telefonla_gorusuldu": "INTEGER NOT NULL DEFAULT 0"},
     "mail": {"referanslar": "TEXT", "ekler": "TEXT", "guven": "REAL",
              "insan_baksin": "INTEGER NOT NULL DEFAULT 0", "teklif_karti": "TEXT", "ek_yollari": "TEXT",
-             "cikis_incele": "INTEGER NOT NULL DEFAULT 0"},
+             "cikis_incele": "INTEGER NOT NULL DEFAULT 0",
+             "kaynak": "TEXT"},                    # site_formu: web sitesindeki formdan
     "taslak": {"orijinal_metin": "TEXT", "profil_surumu": "TEXT", "bulgular": "TEXT", "hesaplanan_teklif": "TEXT",
-               "ekler": "TEXT", "teklif_id": "INTEGER"},
+               "ekler": "TEXT", "teklif_id": "INTEGER",
+               "mesaj_id": "TEXT", "gonderme_baslangic": "REAL"},   # gönderim yarım kalırsa ne gittiği bilinsin
+    "teklif": {"logo_yolu": "TEXT", "atolye_id": "INTEGER", "onceki_durum": "TEXT"},
     "atolye_talep": {"musteri_id": "INTEGER", "taslak_id": "INTEGER", "islem_notu": "TEXT"},
 }
 
@@ -225,22 +237,38 @@ def bugun() -> str:
 # --- Panel giriş engeli (uygulama yeniden başlasa da sürer; IP başına) ------------------
 
 GIRIS_DENEME_SINIRI = 5          # bu kadar hatalı denemede...
-GIRIS_ENGEL_SN = 15 * 60         # ...bu süre boyunca o IP'den giriş denenemez
+GIRIS_ENGEL_SN = 15 * 60         # ...bu süre boyunca o IP'den (ya da cihazdan) giriş denenemez
+GENEL_DENEME_SINIRI = 25         # bütün IP'lerden toplam: aşılırsa daha önce girilmemiş cihazlardan giriş 15 dk kapanır
+CIHAZ = "cihaz:"                 # daha önce bu tarayıcıdan girilmişse sayaç IP'ye değil cihaza bağlıdır
 
 
-def giris_engelli_mi(con, ip: str, simdi_sn: float) -> bool:
+def giris_engelli_mi(con, kim: str, simdi_sn: float) -> bool:
     con.execute("DELETE FROM giris_denemesi WHERE zaman < ?", (simdi_sn - GIRIS_ENGEL_SN,))
-    n = con.execute("SELECT COUNT(*) FROM giris_denemesi WHERE ip=? AND zaman >= ?",
-                    (ip, simdi_sn - GIRIS_ENGEL_SN)).fetchone()[0]
-    return n >= GIRIS_DENEME_SINIRI
+    n = con.execute("SELECT COUNT(*) FROM giris_denemesi WHERE ip=?", (kim,)).fetchone()[0]
+    if n >= GIRIS_DENEME_SINIRI:
+        return True
+    if kim.startswith(CIHAZ):        # tanınan cihaz: dışarıdan yapılan denemeler sizi kilitlemesin
+        return False
+    return con.execute("SELECT COUNT(*) FROM giris_denemesi WHERE ip NOT LIKE 'cihaz:%'").fetchone()[0] >= GENEL_DENEME_SINIRI
 
 
-def hatali_giris_kaydet(con, ip: str, simdi_sn: float) -> None:
-    con.execute("INSERT INTO giris_denemesi (ip, zaman) VALUES (?, ?)", (ip, simdi_sn))
+def hatali_giris_kaydet(con, kim: str, simdi_sn: float) -> None:
+    con.execute("INSERT INTO giris_denemesi (ip, zaman) VALUES (?, ?)", (kim, simdi_sn))
 
 
-def giris_denemelerini_sil(con, ip: str) -> None:
-    con.execute("DELETE FROM giris_denemesi WHERE ip=?", (ip,))
+def giris_denemelerini_sil(con, kim: str) -> None:
+    con.execute("DELETE FROM giris_denemesi WHERE ip=?", (kim,))
+
+
+# --- Tek değerler ---------------------------------------------------------------------
+
+def durum_yaz(con, ad: str, deger: str | None) -> None:
+    con.execute("INSERT OR REPLACE INTO durum_kaydi (ad, deger) VALUES (?, ?)", (ad, deger))
+
+
+def durum_oku(con, ad: str) -> str | None:
+    r = con.execute("SELECT deger FROM durum_kaydi WHERE ad=?", (ad,)).fetchone()
+    return r[0] if r else None
 
 
 # --- Atölye kapısı -------------------------------------------------------------------
@@ -269,7 +297,8 @@ ATOLYE_SAKLAMA_GUN = 365      # Atölye müşteriye "talep kaydı en fazla 1 yı
 
 def eski_atolye_taleplerini_sil(con) -> int:
     """Süresi dolan Atölye taleplerini, gönderilmemiş taslaklarını ve yalnız bu talepten doğmuş, hiç yazışma ya da
-    teklif olmamış müşteri kayıtlarını siler. Yazışılan, teklif verilen ve başka kaynaktan gelen müşteriler kalır."""
+    teklif olmamış müşteri kayıtlarını siler. Yazışılan, telefonla görüşülen, teklif verilen ve başka kaynaktan
+    gelen müşteriler kalır."""
     sinir = (simdi_dt() - timedelta(days=ATOLYE_SAKLAMA_GUN)).strftime("%Y-%m-%d %H:%M:%S")
     eskiler = con.execute("SELECT id, musteri_id, taslak_id FROM atolye_talep WHERE zaman <= ?", (sinir,)).fetchall()
     for t in eskiler:
@@ -278,6 +307,7 @@ def eski_atolye_taleplerini_sil(con) -> int:
         con.execute(f"DELETE FROM denetim WHERE taslak_id IN ({gonderilmemis})", (t["taslak_id"],))
         con.execute(f"DELETE FROM taslak WHERE id IN ({gonderilmemis})", (t["taslak_id"],))
         con.execute("DELETE FROM musteri WHERE id=:i AND kaynak='atolye' AND mevcut_musteri=0 AND durum!='musteri_oldu' "
+                    "AND telefonla_gorusuldu=0 "
                     "AND NOT EXISTS (SELECT 1 FROM atolye_talep WHERE musteri_id=:i) "
                     "AND NOT EXISTS (SELECT 1 FROM taslak WHERE musteri_id=:i) "
                     "AND NOT EXISTS (SELECT 1 FROM mail WHERE musteri_id=:i) "
@@ -292,7 +322,7 @@ class IsMesgul(RuntimeError):
 
 
 @contextmanager
-def is_kilidi(ad: str, sure_sn: int = 3600):
+def is_kilidi(ad: str, sure_sn: int = 15 * 60):
     import time
     sahip = f"{os.getpid()}-{secrets.token_hex(4)}"
     with baglanti() as con:
@@ -344,18 +374,20 @@ def alan_anahtari(web: str) -> str:
     return "" if (not w or "." not in w or w in _GENEL_ALANLAR) else w
 
 
-def mukerrer_bul(con, ad: str = "", ilce: str = "", telefon: str = "", web: str = "") -> int | None:
-    """Aynı işletme zaten kayıtlıysa id'sini döner: aynı telefon, aynı web alanı veya aynı ilçede aynı ad."""
+def mukerrer_bul(con, ad: str = "", ilce: str = "", telefon: str = "", web: str = "", sehir: str = "") -> int | None:
+    """Aynı işletme zaten kayıtlıysa id'sini döner: aynı telefon, aynı web alanı veya aynı ilçede aynı ad
+    (iki kayıtta da şehir yazılı ve farklıysa aynı ad yetmez)."""
     tel, alan, anahtar = tel_anahtari(telefon), alan_anahtari(web), ad_anahtari(ad)
     if not (tel or alan or anahtar):
         return None
-    for r in con.execute("SELECT id, ad, ilce, telefon, web FROM musteri"):
+    for r in con.execute("SELECT id, ad, ilce, sehir, telefon, web FROM musteri"):
         if tel and tel_anahtari(r["telefon"]) == tel:
             return r["id"]
         if alan and alan_anahtari(r["web"]) == alan:
             return r["id"]
         if anahtar and len(anahtar) >= 4 and ad_anahtari(r["ad"]) == anahtar and \
-                ad_anahtari(r["ilce"] or "") == ad_anahtari(ilce or ""):
+                ad_anahtari(r["ilce"] or "") == ad_anahtari(ilce or "") and \
+                not (sehir and r["sehir"] and ad_anahtari(sehir) != ad_anahtari(r["sehir"])):
             return r["id"]
     return None
 
@@ -373,8 +405,9 @@ def _eksikleri_doldur(con, mid: int, alan: dict) -> None:
         con.execute("UPDATE musteri SET puan=? WHERE id=?", (alan["puan"], mid))
 
 
-def musteri_ekle(con, **alan) -> int | None:
-    """Aynı kaynak_id, aynı e-posta, aynı telefon, aynı web alanı veya aynı ilçede aynı ad varsa yeni kayıt
+def musteri_ekle(con, ayri_ac: bool = False, **alan) -> int | None:
+    """ayri_ac=True: aynı telefon ya da ad olsa da ayrı müşteri açılır (yalnız e-posta tekrarı engellenir).
+    Aynı kaynak_id, aynı e-posta, aynı telefon, aynı web alanı veya aynı ilçede aynı ad varsa yeni kayıt
     açmaz (mevcut kaydın boş alanlarını tamamlar), None döner."""
     if alan.get("eposta"):
         alan["eposta"] = alan["eposta"].strip().lower()
@@ -384,7 +417,8 @@ def musteri_ekle(con, **alan) -> int | None:
     if alan.get("kaynak_id") and con.execute("SELECT 1 FROM musteri WHERE kaynak_id=?",
                                              (alan["kaynak_id"],)).fetchone():
         return None
-    var = mukerrer_bul(con, alan.get("ad", ""), alan.get("ilce", ""), alan.get("telefon", ""), alan.get("web", ""))
+    var = None if ayri_ac else mukerrer_bul(con, alan.get("ad", ""), alan.get("ilce", ""), alan.get("telefon", ""),
+                                            alan.get("web", ""), alan.get("sehir", ""))
     if var:
         _eksikleri_doldur(con, var, alan)
         return None
@@ -436,14 +470,73 @@ def kara_listede_mi(con, eposta: str) -> bool:
     ).fetchone() is not None
 
 
+# Onay ekranında duran taslaklar: bekleyen + gönderilemeyen
+LISTEDE = "('onay_bekliyor','hata')"
+
+_ADRES_KALIBI = re.compile(r"[^\s@<>,;:\"]*@[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}")
+_ORTAK_POSTA = {"gmail.com", "googlemail.com", "hotmail.com", "hotmail.com.tr", "outlook.com", "outlook.com.tr", "live.com",
+                "msn.com", "yahoo.com", "yahoo.com.tr", "icloud.com", "me.com", "yandex.com", "yandex.com.tr",
+                "yandex.ru", "mynet.com", "proton.me", "protonmail.com", "windowslive.com", "gmx.de", "web.de", "mail.ru"}
+
+
+def kara_liste_adres_hatasi(eposta: str) -> str:
+    """Elle yazılan adres kara listeye uygun değilse açıklaması, uygunsa boş metin."""
+    e = (eposta or "").strip().lower()
+    if not _ADRES_KALIBI.fullmatch(e):
+        return "Bu bir mail adresi değil. adres@firma.com ya da bütün firma için @firma.com yazın."
+    if e.startswith("@") and e[1:] in _ORTAK_POSTA:
+        return f"{e} yazarsanız bütün {e[1:]} kullanıcıları engellenir. Müşterinin tam adresini yazın."
+    return ""
+
+
+def kendi_cikti_mi(sebep: str) -> bool:
+    """Müşteri kendisi mi çıkmak istedi (geri alırken ayrıca uyarılır)?"""
+    return any(x in (sebep or "") for x in ("istedi", "tek tık"))
+
+
 def kara_listeye_ekle(con, eposta: str, sebep: str) -> None:
     eposta = eposta.strip().lower()
-    con.execute("INSERT OR IGNORE INTO kara_liste (eposta, sebep) VALUES (?, ?)", (eposta, sebep))
-    con.execute("UPDATE musteri SET durum='listeden_cikti' WHERE eposta=?", (eposta,))
-    con.execute(
-        "UPDATE taslak SET durum='reddedildi', hata='listeden çıktı' "
-        "WHERE kime=? AND durum='onay_bekliyor' AND tur!='cevap'", (eposta,)
-    )
+    con.execute("INSERT OR IGNORE INTO kara_liste (eposta, sebep, tarih) VALUES (?, ?, ?)", (eposta, sebep, simdi()))
+    con.execute("UPDATE musteri SET onceki_durum=durum, durum='listeden_cikti' WHERE eposta=? AND durum!='listeden_cikti'",
+                (eposta,))
+    kosul = "kime LIKE ?" if eposta.startswith("@") else "kime=?"
+    deger = "%" + eposta if eposta.startswith("@") else eposta
+    # Bekleyen teklif maili de durur; teklif yeniden mail taslağı oluşturulabilir hale döner
+    con.execute(f"UPDATE teklif SET durum='hazirlandi' WHERE durum='taslakta' AND id IN "
+                f"(SELECT teklif_id FROM taslak WHERE {kosul} AND durum IN {LISTEDE} AND tur='teklif')", (deger,))
+    con.execute(f"UPDATE taslak SET durum='reddedildi', hata='listeden çıktı' "
+                f"WHERE {kosul} AND durum IN {LISTEDE} AND tur!='cevap'", (deger,))
+
+
+def musteri_cikisini_geri_al(con, musteri_id: int) -> None:
+    """Müşteriyi listeden çıkarılmadan önceki durumuna döndürür. Silinen tanıtım taslağı geri gelmez."""
+    con.execute("UPDATE musteri SET durum=CASE WHEN COALESCE(onceki_durum,'') IN ('','listeden_cikti') THEN 'cevap_verdi' "
+                "WHEN onceki_durum='taslak_hazir' THEN 'yeni' ELSE onceki_durum END, onceki_durum=NULL "
+                "WHERE id=? AND durum='listeden_cikti'", (musteri_id,))
+
+
+def kara_listeden_cikar(con, eposta: str) -> bool:
+    eposta = eposta.strip().lower()
+    if not con.execute("DELETE FROM kara_liste WHERE eposta=?", (eposta,)).rowcount:
+        return False
+    if not kara_listede_mi(con, eposta):
+        for m in con.execute("SELECT id FROM musteri WHERE eposta=?", (eposta,)).fetchall():
+            musteri_cikisini_geri_al(con, m["id"])
+    return True
+
+
+def mail_istemiyor_mu(con, kime: str, musteri_id: int | None = None) -> str:
+    """Bu kişi listeden çıkmışsa ya da çıkmak istemiş olabilirse açıklaması, değilse boş metin."""
+    kime = (kime or "").strip().lower()
+    r = con.execute("SELECT sebep FROM kara_liste WHERE eposta IN (?, ?)", (kime, "@" + kime.split("@")[-1])).fetchone()
+    if r:
+        return "Bu kişi mail istemiyor" if kendi_cikti_mi(r["sebep"]) else f"Bu adres engelli ({r['sebep']})"
+    if musteri_id and con.execute("SELECT 1 FROM musteri WHERE id=? AND durum='listeden_cikti'", (musteri_id,)).fetchone():
+        return "Bu kişi mail istemiyor"
+    if con.execute("SELECT 1 FROM mail WHERE yon='gelen' AND cikis_incele=1 AND (kimden=? OR (musteri_id IS NOT NULL "
+                   "AND musteri_id=?))", (kime, musteri_id)).fetchone():
+        return "Bu kişi mail istemiyor olabilir (listeden çıkma talebine bakın)"
+    return ""
 
 
 def bugun_giden_tanitim_sayisi(con) -> int:
@@ -479,10 +572,20 @@ def deneme_kaydi_sayisi(con) -> int:
     return con.execute("SELECT COUNT(*) FROM mail WHERE yon='giden' AND deneme=1").fetchone()[0]
 
 
+DENEME_NOTU = "denemede onaylandı, gerçek mail gitmedi"
+
+
+def denemede_kalan_cevaplar(con):
+    """Deneme modunda onaylanmış ama gerçekte hiç gitmemiş cevap ve teklif mailleri (sıfırlamadan sonra onayda bekler)."""
+    return con.execute(f"SELECT t.id, t.kime, m.ad FROM taslak t LEFT JOIN musteri m ON m.id=t.musteri_id "
+                       f"WHERE t.durum IN {LISTEDE} AND t.hata=? ORDER BY t.id", (DENEME_NOTU,)).fetchall()
+
+
 def deneme_kayitlarini_sifirla(con) -> int:
     """Deneme modunda 'gönderilmiş gibi' kaydedilenleri geri alır; gerçek gönderime geçmeden önce çalıştırılır.
     Gerçek maili hiç gitmemiş müşteriler yeniden 'yeni' olur (ilk tanıtım gerçekten gider), deneme taslakları ve
     teklifleri gönderilmemiş sayılır, deneme giden mail kayıtları silinir (sahte yazışma zinciri kurulmasın).
+    Müşteriye yazılmış cevaplar ve teklif mailleri yeniden onaya döner; hiçbiri kendiliğinden gönderilmez.
     Dönüş: yeniden 'yeni' yapılan müşteri sayısı."""
     deneme_taslak = "SELECT taslak_id FROM denetim WHERE olay='gonderildi' AND deneme=1"
     con.execute(f"UPDATE taslak SET durum='deneme', hata='deneme modunda gönderilmiş gibi kaydedildi' "
@@ -492,12 +595,23 @@ def deneme_kayitlarini_sifirla(con) -> int:
                 "AND teklif_id IS NOT NULL) AND id IN (SELECT teklif_id FROM taslak WHERE durum='deneme' "
                 "AND teklif_id IS NOT NULL)")
     gercek = "SELECT musteri_id FROM mail WHERE yon='giden' AND deneme=0 AND musteri_id IS NOT NULL"
+    bize_yazan = ("SELECT musteri_id FROM mail WHERE yon='gelen' AND musteri_id IS NOT NULL UNION "
+                  "SELECT musteri_id FROM atolye_talep WHERE musteri_id IS NOT NULL UNION "
+                  "SELECT musteri_id FROM teklif WHERE musteri_id IS NOT NULL")
+    con.execute(f"UPDATE musteri SET durum='ilgileniyor' WHERE durum='teklif_verildi' AND id NOT IN ({gercek}) "
+                f"AND id IN ({bize_yazan}) AND id IN (SELECT musteri_id FROM mail WHERE yon='giden' AND deneme=1)")
     n = con.execute(f"UPDATE musteri SET durum='yeni', son_temas=NULL WHERE durum IN "
                     f"('yazildi','hatirlatildi','teklif_verildi') AND id NOT IN ({gercek}) AND id IN "
                     f"(SELECT musteri_id FROM mail WHERE yon='giden' AND deneme=1)").rowcount
-    con.execute("UPDATE taslak SET durum='reddedildi', hata='deneme kayıtları sıfırlandı' "
-                "WHERE durum='onay_bekliyor' AND tur IN ('hatirlatma','teklif_takip')")
+    con.execute(f"UPDATE taslak SET durum='reddedildi', hata='deneme kayıtları sıfırlandı' "
+                f"WHERE durum IN {LISTEDE} AND tur IN ('hatirlatma','teklif_takip')")
     con.execute("DELETE FROM mail WHERE yon='giden' AND deneme=1")
+    # Müşterinin beklediği gerçek cevaplar kaybolmasın: yeniden onaya düşer
+    suresi_dolan_teklifleri_isaretle(con)
+    con.execute("UPDATE taslak SET durum='onay_bekliyor', gonderim=NULL, hata=? WHERE durum='deneme' AND (tur='cevap' OR "
+                "(tur='teklif' AND teklif_id IN (SELECT id FROM teklif WHERE durum='hazirlandi')))", (DENEME_NOTU,))
+    con.execute("UPDATE teklif SET durum='taslakta' WHERE durum='hazirlandi' AND id IN (SELECT teklif_id FROM taslak "
+                "WHERE tur='teklif' AND durum='onay_bekliyor')")
     return n
 
 
@@ -511,6 +625,12 @@ def mail_hatasi_kaydet(con, klasor: str, uid: int, hata: str) -> int:
     con.execute("INSERT INTO mail_hata (klasor, uid, deneme, son_hata) VALUES (?, ?, 1, ?) ON CONFLICT(klasor, uid) "
                 "DO UPDATE SET deneme=deneme+1, son_hata=excluded.son_hata", (klasor, uid, hata[:500]))
     return con.execute("SELECT deneme FROM mail_hata WHERE klasor=? AND uid=?", (klasor, uid)).fetchone()[0]
+
+
+def tekrar_denenecek_uidler(con, klasor: str, en_fazla_deneme: int) -> list[int]:
+    """Önceki kontrollerde okunamayan / işlenemeyen ve hakkı dolmamış mailler."""
+    return [r[0] for r in con.execute("SELECT uid FROM mail_hata WHERE klasor=? AND deneme<? ORDER BY uid LIMIT 50",
+                                      (klasor, en_fazla_deneme))]
 
 
 def imap_durumu_kaydet(con, klasor: str, uidvalidity: int | None, son_uid: int) -> None:
@@ -543,8 +663,8 @@ def takip_bekleyen_teklifler(con, gun: int):
 
 
 def suresi_dolan_teklifleri_isaretle(con) -> int:
-    return con.execute("UPDATE teklif SET durum='suresi_doldu' WHERE durum IN ('hazirlandi','gonderildi') "
-                       "AND gecerlilik < ?", (bugun(),)).rowcount
+    return con.execute("UPDATE teklif SET onceki_durum=durum, durum='suresi_doldu' WHERE durum IN "
+                       "('hazirlandi','gonderildi') AND gecerlilik < ?", (bugun(),)).rowcount
 
 
 def mukerrerleri_birlestir(con) -> int:

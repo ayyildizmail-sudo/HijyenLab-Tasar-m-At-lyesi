@@ -10,6 +10,7 @@ Yazı tipi pakette gelir (fontlar/Inter, SIL OFL lisanslı; Türkçe karakterler
 from __future__ import annotations
 
 import sys
+import unicodedata
 from dataclasses import dataclass, field
 from datetime import date, timedelta
 from functools import lru_cache
@@ -42,6 +43,28 @@ ODEME = "%50 ön ödeme, kalan %50 ürün fotoğrafları paylaşıldıktan sonra
 ZEMIN_RGB = {"beyaz": (255, 255, 255), "siyah": (0, 0, 0), "lacivert": (11, 40, 80), "kırmızı": (196, 24, 32),
              "yeşil": (20, 110, 60), "mavi": (20, 90, 170), "bordo": (110, 20, 35), "kahverengi": (90, 55, 30),
              "gri": (120, 120, 125), "turuncu": (230, 110, 20), "sarı": (245, 195, 0), "mor": (90, 40, 120)}
+# Teklif formundaki baskı rengi kutucukları. Beyaz klişe sayılmaz.
+BASKI_RENKLERI = ["siyah", "lacivert", "mavi", "kırmızı", "bordo", "yeşil", "sarı", "turuncu", "mor", "pembe", "kahverengi",
+                  "gri", "altın", "gümüş", "beyaz"]
+
+
+def hex_rgb(kod: str) -> tuple[int, int, int] | None:
+    k = (kod or "").strip().lstrip("#")
+    try:
+        return (int(k[:2], 16), int(k[2:4], 16), int(k[4:], 16)) if len(k) == 6 else None
+    except ValueError:
+        return None
+
+
+def en_yakin_zemin(kod: str) -> str:
+    """'#1e6b3a' -> 'yeşil': müşterinin seçtiği tonun adı (beyaz hariç; renkli zemin renkli kalır)."""
+    rgb = hex_rgb(kod)
+    if not rgb:
+        return ""
+    return min((ad for ad in ZEMIN_RGB if ad != "beyaz"),
+               key=lambda ad: sum((a - b) ** 2 for a, b in zip(rgb, ZEMIN_RGB[ad])))
+
+
 LOGO_RENK = {"siyah": (20, 20, 20), "beyaz": (255, 255, 255), "lacivert": (11, 40, 80), "kırmızı": (214, 30, 36),
              "altın": (196, 154, 32), "yeşil": (20, 110, 60)}
 
@@ -56,6 +79,8 @@ class Secenek:
     tekrar_siparis: bool = False
     cmyk: bool = False
     etiket: str = ""
+    baskisiz: bool = False                  # hiç baskı yok: klişe ve logo yok, en az bir koli
+    zemin_hex: str = ""                     # müşterinin tam zemin tonu (#rrggbb); boşsa zemin adının rengi
 
 
 class TeklifHatasi(ValueError):
@@ -108,21 +133,25 @@ def _hesap(s: Secenek, teslim: str):
         raise TeklifHatasi(f"Bilinmeyen ürün: {s.urun}")
     if u.get("beyaz") is None:
         raise TeklifHatasi(f"{u['ad']}: fiyat otomatik hesaplanmaz ({u.get('not', 'teklif ile')}).")
+    if not s.baskisiz and not s.renkler and not s.cmyk:
+        raise TeklifHatasi("Baskı renklerini işaretleyin (ürün baskısızsa 'Baskısız' kutusunu).")
+    if not s.baskisiz and s.zemin.strip().lower() == "beyaz" and not s.cmyk and set(s.renkler) <= {"beyaz"}:
+        raise TeklifHatasi("Beyaz zeminde beyaz baskı görünmez; baskı rengini işaretleyin.")
     if s.urun not in OZELLIK:
         raise TeklifHatasi(f"{u['ad']} için teklif görseli şablonu yok.")
     return TH.hesapla(s.urun, s.adet, zemin=s.zemin, on_renkler=s.renkler,
                       arka_renkler=s.renkler if s.arka_baski else None, teslim_yeri=teslim,
-                      tekrar_siparis=s.tekrar_siparis, cmyk=s.cmyk, fiyatlar=fiyatlar())
+                      tekrar_siparis=s.tekrar_siparis, cmyk=s.cmyk, baskisiz=s.baskisiz, fiyatlar=fiyatlar())
 
 
-def _tablo(h, teslim: str, renk_sayisi: int) -> list[tuple[str, str]]:
-    bodrum = teslim.strip().lower().startswith("bodrum")
+def _tablo(h, teslim: str, renk_sayisi: int, cmyk: bool = False) -> list[tuple[str, str]]:
+    bodrum = TH.kargosuz_mu(teslim, fiyatlar())
     satir = [("Sipariş miktarı", f"{TH.tl(h.adet)} adet / {h.koli} koli"),
              ("Birim fiyat", f"{TH.tl(h.birim) if h.birim % 1 else TH.tl(h.birim) + ',00'} TL"),
              ("Ürün bedeli", f"{TH.tl(h.urun_bedeli)} TL"),
-             ("Teslim yeri", "Bodrum") if bodrum else ("Kargo", f"{TH.tl(h.kargo)} TL")]
+             ("Teslim", "Bodrum teslim, kargo ücretsiz") if bodrum else ("Kargo", f"{TH.tl(h.kargo)} TL")]
     if h.klise:
-        satir.append((f"Klişe ({renk_sayisi} baskı rengi)", f"{TH.tl(h.klise)} TL"))
+        satir.append(("Klişe (çok renkli baskı)" if cmyk else f"Klişe ({renk_sayisi} baskı rengi)", f"{TH.tl(h.klise)} TL"))
     else:
         satir.append(("Klişe", "Yok"))
     return satir
@@ -162,6 +191,42 @@ def _sar(metin: str, boyut: float, kalinlik: int, genislik: float) -> list[str]:
         else:
             sat = aday
     return satirlar + ([sat] if sat else [])
+
+
+AD_BOYUT, AD_EN_KUCUK = 48, 30
+
+
+def _ad_sigdir(metin: str, genislik: float, boyut: float = AD_BOYUT, en_kucuk: float = AD_EN_KUCUK,
+               kalinlik: int = 700) -> tuple[list[str], float]:
+    """Uzun firma adı kesilmez: önce küçülür, olmazsa iki satıra bölünür, gerekirse yine küçülür."""
+    b = boyut
+    while b >= en_kucuk:
+        if _gen(metin, b, kalinlik) <= genislik:
+            return [metin], b
+        b -= 2
+    kelime = metin.split()
+    b = boyut - 8
+    while b > 10:
+        adaylar = [(" ".join(kelime[:i]), " ".join(kelime[i:])) for i in range(1, len(kelime))]
+        if adaylar:
+            iki = min(adaylar, key=lambda x: max(_gen(p, b, kalinlik) for p in x))
+            if max(_gen(p, b, kalinlik) for p in iki) <= genislik:
+                return list(iki), b
+        elif _gen(metin, b, kalinlik) <= genislik:
+            return [metin], b
+        b -= 1
+    return _sar(metin, 10, kalinlik, genislik), 10
+
+
+@lru_cache(maxsize=2048)
+def _cizilebilir(harf: str) -> bool:
+    f = _font(30, 700)
+    return harf.isspace() or bytes(f.getmask(harf)) != bytes(f.getmask("\uffff"))
+
+
+def yazilabilir_mi(metin: str) -> bool:
+    """Teklif yazı tipinde bütün harfler var mı (Latin harfleri var; Arapça, Kiril vb. olmayabilir)?"""
+    return all(_cizilebilir(c) for c in metin)
 
 
 class _Tuval:
@@ -225,9 +290,11 @@ def _cipler(c: _Tuval | None, ciplar: list[str], y: float, x0: float, gen: float
     return len(satirlar) * (h_cip + 9)
 
 
-def _bilgi_kutulari(c, y, x0, gen, koku: str, sure: int) -> float:
-    kutular = [("KOKU", koku or KOKULAR),
-               ("ÜRETİM SÜRESİ", f"Grafik onayı ve ön ödeme sonrası yaklaşık {sure} gün."),
+def _bilgi_kutulari(c, y, x0, gen, koku: str, sure: int | None) -> float:
+    kutular = [("KOKU", koku or KOKULAR)]
+    if sure:
+        kutular.append(("ÜRETİM SÜRESİ", f"Grafik onayı ve ön ödeme sonrası yaklaşık {sure} gün."))
+    kutular += [
                ("ÖDEME", ODEME)]
     yy = y
     for baslik, metin in kutular:
@@ -268,7 +335,9 @@ def _sayfa(v: dict, x: list[dict], olcek: float) -> tuple[_Tuval, bool]:
                            "hijyenlab.com · info@hijyenlab.com · 0 (542) 569 98 69")):
         c.yazi(SAYFA_G / 2, alt_y + 5 + 16 + i * 30, s, 20, 600, R_IKINCIL, hiza="orta", satir=1.5)
 
-    sure = 20 if all(y["s"].tekrar_siparis for y in x) else 25
+    baskililar = [y["s"] for y in x if not y["s"].baskisiz]
+    # Baskısız üründe grafik onayı ve klişe yoktur; üretim süresi yazılmaz
+    sure = None if not baskililar else 20 if all(s.tekrar_siparis for s in baskililar) else 25
     bloklar = []   # (yükseklik, çizim fonksiyonu(y))
 
     def ekle(h, f):
@@ -280,27 +349,32 @@ def _sayfa(v: dict, x: list[dict], olcek: float) -> tuple[_Tuval, bool]:
         im_g = (360 if s.arka_baski else 600) * olcek
         im_h = im_g * urun_im.height / urun_im.width
         ust_bosluk, alt_bindirme = (-4, -8) if s.arka_baski else (6, -34)
-        ciplar = OZELLIK[s.urun] + [f'{x[0]["renk_metni"]} ({x[0]["renk_sayisi"]} renk)',
-                                    "Beyaz zemin" if s.zemin == "beyaz" else "Selefonlu"]
+        ciplar = OZELLIK[s.urun] + ([x[0]["renk_metni"]] if s.baskisiz or s.cmyk else
+                                    [f'{x[0]["renk_metni"]} ({x[0]["renk_sayisi"]} renk)'])
+        ciplar.append("Beyaz zemin" if s.zemin == "beyaz" else "Selefonlu")
         if s.arka_baski:
             ciplar.insert(0, "Ön + arka baskı")
         cip_h = _cipler(None, ciplar, 0, sol, gen)
-        ab_h = 26 * 1.21 if v.get("alt_baslik") else 0
-        ust_blok_h = max(ust_bosluk, 0) + im_h + alt_bindirme + 48 * 1.21 + ab_h + 4 + 28 * 1.21 + 12 + cip_h
+        ad_satir, ad_b = _ad_sigdir(v["musteri"], gen)
+        ad_h = len(ad_satir) * ad_b * 1.21
+        ab_satir, ab_b = _ad_sigdir(v.get("alt_baslik") or "", gen, 26, 20, 400)
+        ab_h = len(ab_satir) * ab_b * 1.21 if v.get("alt_baslik") else 0
+        ust_blok_h = max(ust_bosluk, 0) + im_h + alt_bindirme + ad_h + ab_h + 4 + 28 * 1.21 + 12 + cip_h
 
         def ust_blok(y):
             c.resim(urun_im, SAYFA_G / 2 - im_g / 2, y + ust_bosluk, im_g)
             y += ust_bosluk + im_h + alt_bindirme
-            c.yazi(SAYFA_G / 2, y, v["musteri"], 48, 700, hiza="orta")
-            y += 48 * 1.21
-            if ab_h:
-                c.yazi(SAYFA_G / 2, y, v["alt_baslik"], 26, renk=R_IKINCIL, hiza="orta")
-                y += ab_h
+            for p in ad_satir:
+                c.yazi(SAYFA_G / 2, y, p, ad_b, 700, hiza="orta")
+                y += ad_b * 1.21
+            for p in ab_satir if ab_h else []:
+                c.yazi(SAYFA_G / 2, y, p, ab_b, renk=R_IKINCIL, hiza="orta")
+                y += ab_b * 1.21
             c.yazi(SAYFA_G / 2, y + 4, h.urun, 28, 700, "#0F2A9E", hiza="orta")
             _cipler(c, ciplar, y + 4 + 28 * 1.21 + 12, sol, gen)
         ekle(ust_blok_h, ust_blok)
 
-        tablo = _tablo(h, v["teslim_yeri"], x[0]["renk_sayisi"])
+        tablo = _tablo(h, v["teslim_yeri"], x[0]["renk_sayisi"], s.cmyk)
         sat_h = 30 * 1.21 + 26 + 1
 
         def tablo_ciz(y):
@@ -325,13 +399,18 @@ def _sayfa(v: dict, x: list[dict], olcek: float) -> tuple[_Tuval, bool]:
             c.yazi(sol + gen - 28, y + (top_h - 60 * 1.21) / 2, f"{TH.tl(h.toplam)} TL", 60, 700, R_KOYU, hiza="sag")
         ekle(top_h, toplam)
     else:
-        ab_h = 26 * 1.21 if v.get("alt_baslik") else 0
+        ad_satir, ad_b = _ad_sigdir(v["musteri"], gen)
+        ab_satir, ab_b = _ad_sigdir(v.get("alt_baslik") or "", gen, 26, 20, 400)
+        ab_h = len(ab_satir) * ab_b * 1.21 if v.get("alt_baslik") else 0
 
         def baslik(y):
-            c.yazi(SAYFA_G / 2, y, v["musteri"], 48, 700, hiza="orta")
-            if ab_h:
-                c.yazi(SAYFA_G / 2, y + 48 * 1.21, v["alt_baslik"], 26, renk=R_IKINCIL, hiza="orta")
-        ekle(48 * 1.21 + ab_h, baslik)
+            for p in ad_satir:
+                c.yazi(SAYFA_G / 2, y, p, ad_b, 700, hiza="orta")
+                y += ad_b * 1.21
+            for p in ab_satir if ab_h else []:
+                c.yazi(SAYFA_G / 2, y, p, ab_b, renk=R_IKINCIL, hiza="orta")
+                y += ab_b * 1.21
+        ekle(len(ad_satir) * ad_b * 1.21 + ab_h, baslik)
         for i, y_ in enumerate(x, 1):
             h, s = y_["h"], y_["s"]
             urun_im = Image.open(y_["gorsel"]).convert("RGB")
@@ -339,7 +418,7 @@ def _sayfa(v: dict, x: list[dict], olcek: float) -> tuple[_Tuval, bool]:
             im_g = min(400, 330 * olcek * urun_im.width / urun_im.height)
             im_h = im_g * urun_im.height / urun_im.width
             satirlar = [(f"{TH.tl(h.adet)} adet / {h.koli} koli × {TH.tl(h.birim)} TL", f"{TH.tl(h.urun_bedeli)} TL")]
-            satirlar += _tablo(h, v["teslim_yeri"], y_["renk_sayisi"])[3:]
+            satirlar += _tablo(h, v["teslim_yeri"], y_["renk_sayisi"], s.cmyk)[3:]
             etiket = s.etiket or f"SEÇENEK {i} · {s.zemin.upper()} ZEMİN"
             p = f"{h.urun} · {y_['renk_metni']}"
             kart_h = 6 + im_h - 18 + (20 * 1.21 + 6) + 6 + 26 * 1.21 + 4 + len(satirlar) * 20 * 1.5 + 6 + 2 + 6 + 40 * 1.21 + 14 + 4
@@ -372,8 +451,9 @@ def _sayfa(v: dict, x: list[dict], olcek: float) -> tuple[_Tuval, bool]:
 
     bilgi_h = _bilgi_kutulari(None, 0, sol, gen, v.get("koku"), sure)
     ekle(bilgi_h, lambda y: _bilgi_kutulari(c, y, sol, gen, v.get("koku"), sure))
-    ekle(2 + 20 * 1.21 + 12, lambda y: c.yazi(sol + 2, y + 2, "Aynı grafikle tekrar siparişte klişe bedeli alınmaz.",
-                                             20, renk="#5F6B76"))
+    if baskililar:
+        ekle(2 + 20 * 1.21 + 12, lambda y: c.yazi(sol + 2, y + 2, "Aynı grafikle tekrar siparişte klişe bedeli alınmaz.",
+                                                 20, renk="#5F6B76"))
 
     toplam_h = sum(b[0] for b in bloklar)
     bos = alt_y - ust - toplam_h
@@ -405,33 +485,48 @@ def gecerlilik_tarihi(tarih: date, gun: int | None = None) -> date:
     return tarih + timedelta(days=gun or fiyatlar().get("teklif_gecerlilik_gun", 15))
 
 
-def olustur(teklif_no: str, musteri: str, teslim_yeri: str, secenekler: list[Secenek], logo: Path,
+def olustur(teklif_no: str, musteri: str, teslim_yeri: str, secenekler: list[Secenek], logo: Path | None,
             dizin: Path, alt_baslik: str = "", koku: str = "", tarih: date | None = None) -> dict:
     """Teklif görselini üretir. Dönüş: {'jpg': Path, 'satirlar': [...], 'genel_toplam': float}"""
     if not 1 <= len(secenekler) <= 3:
         raise TeklifHatasi("Teklifte 1 ile 3 arasında seçenek olmalı.")
     if not musteri.strip():
         raise TeklifHatasi("Firma adı boş olamaz.")
+    musteri, alt_baslik, koku = (" ".join(unicodedata.normalize("NFC", x).split()) for x in (musteri, alt_baslik, koku))
+    if not yazilabilir_mi(musteri):
+        raise TeklifHatasi("Firma adını Latin harfleriyle yazın.")
+    if not yazilabilir_mi(alt_baslik):
+        raise TeklifHatasi("Yetkili kişiyi ve teslim yerini Latin harfleriyle yazın.")
+    if not yazilabilir_mi(koku):
+        raise TeklifHatasi("Kokuyu Latin harfleriyle yazın.")
+    if logo is None and not all(s.baskisiz for s in secenekler):
+        raise TeklifHatasi("Baskılı ürün için logo gerekli.")
     dizin.mkdir(parents=True, exist_ok=True)
     tarih = tarih or date.today()
     hazir = []
     for i, s in enumerate(secenekler, 1):
         h = _hesap(s, teslim_yeri)
-        lg = logo_hazirla(logo, dizin / f"logo{i}.png", s.logo_rengi)
-        zrgb = ZEMIN_RGB.get(s.zemin.strip().lower(), (255, 255, 255))
-        on = M.urun_mockup(s.urun, lg, dizin / f"m{i}_on.jpg", zemin=zrgb)
+        zrgb = hex_rgb(s.zemin_hex) or ZEMIN_RGB.get(s.zemin.strip().lower(), (255, 255, 255))
+        if s.baskisiz:
+            bos = M.paket(s.urun)
+            on = M.mock(bos, None, dizin / f"m{i}_on.jpg", 0, isik_kaynagi=bos)
+        else:
+            lg = logo_hazirla(logo, dizin / f"logo{i}.png", s.logo_rengi)
+            on = M.urun_mockup(s.urun, lg, dizin / f"m{i}_on.jpg", zemin=zrgb)
         gorsel = on
-        if s.arka_baski:
+        if s.arka_baski and not s.baskisiz:
             arka = M.urun_mockup(s.urun, lg, dizin / f"m{i}_arka.jpg", zemin=zrgb, yuz="arka")
             gorsel = M.on_arka_birlestir(on, arka, dizin / f"m{i}_on_arka.jpg")
         hazir.append({"s": s, "h": h, "gorsel": Path(gorsel).resolve(),
-                      "renk_sayisi": TH.klise_rengi_sayisi(s.renkler, s.renkler if s.arka_baski else None, s.zemin),
-                      "renk_metni": _renk_metni(s.renkler, s.zemin)})
+                      "renk_sayisi": 0 if s.baskisiz else
+                      TH.klise_rengi_sayisi(s.renkler, s.renkler if s.arka_baski else None, s.zemin),
+                      "renk_metni": "Baskısız" if s.baskisiz else "Çok renkli baskı" if s.cmyk else
+                      _renk_metni(s.renkler, s.zemin)})
     v = {"teklif_no": teklif_no, "tarih": tarih.strftime("%d.%m.%Y"), "musteri": musteri.strip(),
          "alt_baslik": alt_baslik.strip(), "teslim_yeri": teslim_yeri.strip(), "koku": koku.strip()}
     guvenli_ad = "".join(c if c.isalnum() else "_" for c in musteri.strip())[:40].strip("_") or "Teklif"
     jpg = jpg_ciz(v, hazir, dizin / f"{guvenli_ad}_Fiyat_Teklifi_{teklif_no}.jpg")
-    satirlar = [{"urun": y["h"].urun, "kod": y["s"].urun, "zemin": y["s"].zemin, "adet": y["h"].adet,
+    satirlar = [{"urun": y["h"].urun + (" (baskısız)" if y["s"].baskisiz else ""), "kod": y["s"].urun, "renk_sayisi": y["renk_sayisi"], "zemin": y["s"].zemin, "adet": y["h"].adet,
                  "koli": y["h"].koli, "birim": y["h"].birim, "urun_bedeli": y["h"].urun_bedeli,
                  "kargo": y["h"].kargo, "klise": y["h"].klise, "toplam": y["h"].toplam, "notlar": y["h"].notlar}
                 for y in hazir]

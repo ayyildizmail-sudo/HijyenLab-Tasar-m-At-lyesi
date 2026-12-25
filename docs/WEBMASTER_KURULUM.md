@@ -60,7 +60,7 @@ Klasör yapısı (ZIP açılınca):
      (CIKIS_URL_KOK zorunludur: https ile başlamazsa uygulama canlı tanıtım maili göndermez.)
    Şu iki satırı BOŞ bırakın, Hakan Bey kendisi dolduracak (şifreleri bize ve size iletmiyor):
      MAIL_SIFRESI=   (info@hijyenlab.com'un mail şifresi)
-     PANEL_SIFRESI=   (panel giriş şifresi)
+     PANEL_SIFRESI=   (panel giriş şifresi, EN AZ 16 karakter; kısaysa panel açılmaz)
    Dosya izni: 600 (yalnız hesap sahibi okuyabilsin). Dosya Yöneticisi'nde .env'i görmek için Settings > Show Hidden Files açık olmalı.
    Şifreler boşken giriş sayfasının açılmaması/uyarı vermesi normaldir. Hakan Bey .env'i doldurduktan sonra Setup Python App ekranında "Restart" yapılmalı.
 
@@ -126,7 +126,7 @@ S: Teklif görseli için Chrome gerekiyor mu?
 C: Hayır. Teklif görseli Python'un Pillow kütüphanesiyle doğrudan çizilir; yazı tipi (Inter, SIL OFL lisanslı) satis-asistani/fontlar/ klasöründe pakette gelir. kur.sh örnek bir teklif çizip sonucu rapora yazar.
 
 S: Panel internete açık olunca güvenli mi?
-C: Şifreyle giriliyor; aynı adresten 5 hatalı denemede 15 dakika kilitleniyor (sayaç veritabanında, yeniden başlatmada sıfırlanmaz); http adresi https'e yönlendiriliyor (HSTS açık); tüm formlarda CSRF koruması var; çerezler yalnız HTTPS'te gidiyor (PANEL_HTTPS=1); 30 dakika işlem yapılmazsa ve en geç 8 saatte oturum kapanıyor; arama motorlarına kapalı (robots.txt + noindex); başka sitelerin çerçevesine gömülemiyor. Varsayılan ya da boş şifreyle panel açılmıyor. Yalnız /cik adresi şifresizdir (mail alıcısının tek tıkla listeden çıkması için, kişiye özel uzun bir kodla çalışır).
+C: Şifreyle giriliyor; şifre en az 16 karakter; aynı adresten 5, bütün adreslerden toplam 25 hatalı denemede 15 dakika kilitleniyor (sayaç veritabanında, yeniden başlatmada sıfırlanmaz; Hakan Bey'in daha önce girdiği cihaz başkalarının denemelerinden etkilenmez); http adresi https'e yönlendiriliyor (HSTS açık); tüm formlarda CSRF koruması var; çerezler yalnız HTTPS'te gidiyor (PANEL_HTTPS=1); 30 dakika işlem yapılmazsa ve en geç 8 saatte oturum kapanıyor; arama motorlarına kapalı (robots.txt + noindex); başka sitelerin çerçevesine gömülemiyor. Varsayılan ya da boş şifreyle panel açılmıyor. Yalnız /cik adresi şifresizdir (mail alıcısının tek tıkla listeden çıkması için, kişiye özel uzun bir kodla çalışır).
 
 S: Sunucuyu yorar mı?
 C: Hayır. Yapay zeka yok; mail sınıflandırma basit metin kurallarıdır, saniyeden kısa sürer. En ağır iş teklif görseli çizimidir (birkaç saniye).

@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block icerik %}
+<div class="kart"><h2>Bu sayfa eskimiş</h2>
+<p>Oturum yenilendiği için bu düğme çalışmadı; hiçbir şey gönderilmedi ve değişmedi.</p>
+<p>Onay listesinde yazdığınız cevap metni bu tarayıcıda duruyor; listeyi açınca geri gelir.</p>
+<p><a class="dugme" href="{{ url_for('taslaklar') }}">Onay listesini aç</a> <a href="{{ url_for('ozet') }}">Özet</a></p></div>
+{% endblock %}

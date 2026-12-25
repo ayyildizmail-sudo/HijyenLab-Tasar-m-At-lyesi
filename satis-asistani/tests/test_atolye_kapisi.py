@@ -86,7 +86,7 @@ def test_gecerli_talep_kaydedilir_hicbir_sey_gondermez(monkeypatch):
     assert sonrasi == oncesi and gonderilen == []
     # panelde görünür ve "Baktım" ile işaretlenir
     p2 = p.app.test_client()
-    p2.post("/giris", data={"sifre": "test-sifre"})
+    p2.post("/giris", data={"sifre": "test-sifre-uzun-1"})
     assert "gelen talep: <b>1</b>" in p2.get("/").get_data(as_text=True)
     assert "Örnek Otel" in p2.get("/atolye").get_data(as_text=True)
     with p2.session_transaction() as s:

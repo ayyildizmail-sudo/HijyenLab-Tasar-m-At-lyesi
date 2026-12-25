@@ -1,11 +1,12 @@
 """Onay paneli. Hosting'de: https://panel.hijyenlab.com (PANEL_HTTPS=1); yerelde: http://127.0.0.1:5000
 
-Güvenlik: şifreyle giriş, IP başına kalıcı hatalı giriş engeli, 30 dk hareketsizlikte ve en geç 8 saatte
+Güvenlik: şifreyle giriş (en az 16 karakter), kalıcı hatalı giriş engeli (IP başına ve toplam), 30 dk hareketsizlikte ve en geç 8 saatte
 oturum kapanır, HTTPS'e yönlendirme, arama motorlarına kapalı (robots.txt + noindex), güvenlik başlıkları.
 /cik (listeden çıkış) ve /robots.txt şifresizdir. /atolye/talep yalnız ATOLYE_ANAHTARI yazılıysa
 vardır ve yalnız o anahtarla imzalı istek kabul eder (atolye_kapisi.py)."""
 import json
 import os
+import re
 import secrets
 import tempfile
 import threading
@@ -14,6 +15,7 @@ from functools import wraps
 from pathlib import Path
 
 from flask import Flask, abort, flash, redirect, render_template, request, send_file, session, url_for
+from itsdangerous import BadSignature, URLSafeTimedSerializer
 
 import atolye_kapisi
 import iletisim_metinleri as im
@@ -47,7 +49,8 @@ def _gizli_anahtar() -> str:
 app.secret_key = _gizli_anahtar()
 if os.getenv("PANEL_HTTPS") == "1":   # panel internette (ör. https://panel.hijyenlab.com) yayındaysa
     from werkzeug.middleware.proxy_fix import ProxyFix
-    app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1, x_host=1)
+    # Ziyaretçinin IP'si yalnız ayarda belirtilen vekilden alınır: başlığı herkes yazabilir ve giriş engelini aşabilirdi.
+    app.wsgi_app = ProxyFix(app.wsgi_app, x_for=AYAR.guvenilen_vekil, x_proto=1, x_host=AYAR.guvenilen_vekil)
     app.config.update(SESSION_COOKIE_SECURE=True)
 OTURUM_EN_COK_SN = 8 * 3600     # girişten en geç bu kadar sonra oturum kapanır
 app.config.update(SESSION_COOKIE_HTTPONLY=True, SESSION_COOKIE_SAMESITE="Lax",
@@ -56,6 +59,30 @@ HTTPS = os.getenv("PANEL_HTTPS") == "1"
 HAREKETSIZ_SN = 30 * 60          # bu kadar işlem yapılmazsa oturum kapanır
 SIFRESIZ_SAYFALAR = ("giris", "cik", "robots", "static", "atolye_talep")
 VARSAYILAN_SIFRELER = {"", "degistirin"}
+EN_AZ_SIFRE = 16                 # bundan kısa PANEL_SIFRESI ile panel açılmaz
+CIHAZ_CEREZI = "tanidik"         # daha önce girilmiş tarayıcı: başkalarının denemeleri onu kilitlemez
+CIHAZ_SURESI = 180 * 24 * 3600
+
+
+def sifre_sorunu() -> str:
+    """PANEL_SIFRESI kullanılamıyorsa açıklaması."""
+    if AYAR.panel_sifresi in VARSAYILAN_SIFRELER:
+        return (".env içinde PANEL_SIFRESI boş veya varsayılan ('degistirin'). Kendi şifrenizi yazıp paneli yeniden başlatın.")
+    if len(AYAR.panel_sifresi) < EN_AZ_SIFRE:
+        return (f".env içindeki PANEL_SIFRESI çok kısa: en az {EN_AZ_SIFRE} karakter olmalı. Uzatıp paneli yeniden başlatın.")
+    return ""
+
+
+def _cihaz_imzasi() -> URLSafeTimedSerializer:
+    return URLSafeTimedSerializer(app.secret_key, salt="tanidik-cihaz")
+
+
+def _giris_kimligi() -> str:
+    """Hatalı deneme sayacının anahtarı: tanınan cihaz ya da IP."""
+    try:
+        return vt.CIHAZ + _cihaz_imzasi().loads(request.cookies.get(CIHAZ_CEREZI, ""), max_age=CIHAZ_SURESI)
+    except BadSignature:
+        return request.remote_addr or "?"
 
 # --- Arka plan işi (müşteri bulma, gelen kutusu vb. uzun sürebilir) -------------
 IS = {"calisiyor": False, "ad": "", "kayit": []}
@@ -143,7 +170,8 @@ def csrf_kontrol():
     session.setdefault("csrf", secrets.token_hex(16))
     if request.method == "POST" and request.endpoint not in ("giris", "cik", "robots"):
         if request.form.get("csrf") != session["csrf"]:
-            abort(400)
+            # Sayfa eski bir oturumdan kalmış: hiçbir şey yapılmaz, ne yapılacağı anlatılır
+            return render_template("eski_sayfa.html"), 400
 
 
 @app.post("/atolye/talep")
@@ -173,9 +201,12 @@ def atolye_talep():
 @giris_gerekli
 def atolye_talepleri():
     with vt.baglanti() as con:
-        talepler = con.execute("SELECT a.*, x.durum taslak_durum FROM atolye_talep a LEFT JOIN taslak x ON x.id=a.taslak_id "
+        talepler = con.execute("SELECT a.*, x.durum taslak_durum, m.telefonla_gorusuldu FROM atolye_talep a "
+                               "LEFT JOIN taslak x ON x.id=a.taslak_id LEFT JOIN musteri m ON m.id=a.musteri_id "
                                "ORDER BY a.bakildi, a.id DESC LIMIT 200").fetchall()
-    return render_template("atolye.html", talepler=talepler)
+    talepler = [dict(t) | {"yurt_disi": kurallar.yurt_disi_bilgisi(t) if kurallar.yurt_disi_mi(t["notlar"]) else None}
+                for t in talepler]
+    return render_template("atolye.html", talepler=talepler, tl=islemler.th.tl)
 
 
 @app.post("/atolye/<int:tid>/bakildi")
@@ -183,6 +214,10 @@ def atolye_talepleri():
 def atolye_bakildi(tid):
     with vt.baglanti() as con:
         con.execute("UPDATE atolye_talep SET bakildi=1 WHERE id=?", (tid,))
+        if request.form.get("telefon") == "1":       # telefonda anlaşılan müşteri 1 yıl sonra silinmez
+            con.execute("UPDATE musteri SET telefonla_gorusuldu=1, son_temas=? WHERE id=(SELECT musteri_id FROM atolye_talep "
+                        "WHERE id=?)", (vt.simdi(), tid))
+            flash("Telefonla görüşüldü olarak işaretlendi; bu müşteri 1 yıl sonra silinmez.")
     return redirect(url_for("atolye_talepleri"))
 
 
@@ -193,42 +228,57 @@ def ortak():
 
 @app.route("/giris", methods=["GET", "POST"])
 def giris():
-    if AYAR.panel_sifresi in VARSAYILAN_SIFRELER:
-        flash(".env içinde PANEL_SIFRESI boş veya varsayılan ('degistirin'). Kendi şifrenizi yazıp paneli yeniden başlatın.")
+    if sifre_sorunu():
+        flash(sifre_sorunu())
         return render_template("giris.html")
     if request.method == "POST":
         simdi = time.time()
-        ip = request.remote_addr or "?"
+        kim = _giris_kimligi()
         with vt.baglanti() as con:
-            if vt.giris_engelli_mi(con, ip, simdi):
+            con.execute("BEGIN IMMEDIATE")       # aynı anda gelen denemeler sırayla sayılsın
+            if vt.giris_engelli_mi(con, kim, simdi):
                 flash("Çok sayıda hatalı deneme. 15 dakika sonra tekrar deneyin.")
                 return render_template("giris.html"), 429
-            if secrets.compare_digest(request.form.get("sifre", "").encode("utf-8"),
+            if secrets.compare_digest(request.form.get("sifre", "").encode("utf-8", "replace"),
                                       AYAR.panel_sifresi.encode("utf-8")):
-                vt.giris_denemelerini_sil(con, ip)
+                vt.giris_denemelerini_sil(con, kim)
                 session.clear()                      # oturum sabitleme saldırısına karşı yeni oturum
                 session.permanent = True
                 session["csrf"] = secrets.token_hex(16)
                 session["giris"] = True
                 session["giris_zamani"] = session["son_islem"] = simdi
-                return redirect(url_for("ozet"))
-            vt.hatali_giris_kaydet(con, ip, simdi)
+                yanit = redirect(url_for("ozet"))
+                cihaz = kim.removeprefix(vt.CIHAZ) if kim.startswith(vt.CIHAZ) else secrets.token_hex(12)
+                yanit.set_cookie(CIHAZ_CEREZI, _cihaz_imzasi().dumps(cihaz), max_age=CIHAZ_SURESI, httponly=True,
+                                 samesite="Lax", secure=HTTPS, path=url_for("giris"))
+                return yanit
+            vt.hatali_giris_kaydet(con, kim, simdi)
         flash("Şifre yanlış.")
     return render_template("giris.html")
 
 
 # --- Sayfalar --------------------------------------------------------------------
 
+# İnsan bakması gereken ve cevap taslağı olmayan mailler (taslağı olan zaten onay listesinde görünür)
+BAKILACAK = ("g.yon='gelen' AND g.insan_baksin=1 AND g.cikis_incele=0 AND g.kategori!='islenemedi' "
+             f"AND NOT EXISTS (SELECT 1 FROM taslak x WHERE x.gelen_mail_id=g.id AND x.durum IN {vt.LISTEDE})")
+
+
 @app.route("/")
 @giris_gerekli
 def ozet():
     with vt.baglanti() as con:
         durumlar = con.execute("SELECT durum, COUNT(*) n FROM musteri GROUP BY durum ORDER BY n DESC").fetchall()
-        bekleyen = con.execute("SELECT tur, COUNT(*) n FROM taslak WHERE durum='onay_bekliyor' GROUP BY tur").fetchall()
+        bekleyen = con.execute(f"SELECT tur, COUNT(*) n FROM taslak WHERE durum IN {vt.LISTEDE} GROUP BY tur").fetchall()
         bugun = vt.bugun_giden_tanitim_sayisi(con)
         epostali = con.execute(f"SELECT COUNT(*) FROM musteri WHERE {islemler.TANITIM_ADAYI}").fetchone()[0]
         cikis = con.execute("SELECT COUNT(*) FROM mail WHERE cikis_incele=1").fetchone()[0]
         islenemeyen = con.execute("SELECT COUNT(*) FROM mail WHERE kategori='islenemedi' AND insan_baksin=1").fetchone()[0]
+        bakilacak = con.execute("SELECT COUNT(*) FROM mail g WHERE " + BAKILACAK).fetchone()[0]
+        gonderilemeyen = con.execute("SELECT COUNT(*) FROM taslak WHERE durum='hata'").fetchone()[0]
+        belirsiz = con.execute("SELECT COUNT(*) FROM taslak WHERE " + islemler.belirsiz_kosulu()).fetchone()[0]
+        denemede_kalan = vt.denemede_kalan_cevaplar(con)
+        mail_kontrol = islemler.mail_kontrol_durumu(con)
         deneme_kayit = vt.deneme_kaydi_sayisi(con)
         tanitim_sec = islemler.tanitim_secenekleri(con)
         atolye_bekleyen = con.execute("SELECT COUNT(*) FROM atolye_talep WHERE bakildi=0").fetchone()[0]
@@ -239,7 +289,9 @@ def ozet():
                            limit=AYAR.gunluk_tanitim_limiti, epostali=epostali, turler=musteri_bul.TURLER,
                            yedekler=yedek.yedekleri_listele()[:5], cikis=cikis, islenemeyen=islenemeyen,
                            deneme_kayit=deneme_kayit, eksikler=eksikler, dis=dis,
-                           atolye_bekleyen=atolye_bekleyen, tanitim_sec=tanitim_sec)
+                           atolye_bekleyen=atolye_bekleyen, tanitim_sec=tanitim_sec, bakilacak=bakilacak,
+                           gonderilemeyen=gonderilemeyen, belirsiz=belirsiz, denemede_kalan=denemede_kalan,
+                           mail_kontrol=mail_kontrol)
 
 
 @app.post("/deneme-sifirla")
@@ -247,7 +299,11 @@ def ozet():
 def deneme_sifirla():
     with vt.baglanti() as con:
         n = vt.deneme_kayitlarini_sifirla(con)
+        kalan = len(vt.denemede_kalan_cevaplar(con))
     flash(f"Deneme kayıtları sıfırlandı. {n} işletme yeniden 'yeni' oldu; ilk tanıtım maili gerçekten gidecek.")
+    if kalan:
+        flash(f"Denemede onayladığınız {kalan} cevap müşterilere gerçekte gitmemişti; hepsi yeniden onay listesinde. "
+              "Hiçbiri kendiliğinden gönderilmez.")
     return redirect(url_for("ozet"))
 
 
@@ -277,35 +333,65 @@ def is_baslat(ad):
     return redirect(url_for("ozet"))
 
 
+TASLAK_TURU = {"tanitim": "Tanıtım", "hatirlatma": "Hatırlatma", "cevap": "Cevap", "teklif": "Teklif maili",
+               "teklif_takip": "Teklif takibi"}
+
+
 @app.route("/taslaklar")
 @giris_gerekli
 def taslaklar():
     with vt.baglanti() as con:
         liste = con.execute(
             "SELECT t.*, m.ad musteri_ad, m.tur musteri_tur, g.konu gelen_konu, g.metin gelen_metin, g.ozet gelen_ozet, "
-            "g.teklif_karti, g.guven, g.insan_baksin, g.ekler gelen_ekler, k.teklif_no, k.gorsel teklif_gorsel, "
+            "g.teklif_karti, g.guven, g.insan_baksin, g.ekler gelen_ekler, g.kaynak gelen_kaynak, k.teklif_no, "
+            "k.gorsel teklif_gorsel, "
             "(SELECT MAX(a.id) FROM atolye_talep a WHERE a.taslak_id=t.id) atolye_id "
             "FROM taslak t LEFT JOIN musteri m ON m.id=t.musteri_id LEFT JOIN mail g ON g.id=t.gelen_mail_id "
             "LEFT JOIN teklif k ON k.id=t.teklif_id "
-            "WHERE t.durum='onay_bekliyor' ORDER BY (t.tur='cevap') DESC, t.id"
+            f"WHERE t.durum IN {vt.LISTEDE} ORDER BY (t.durum='hata') DESC, (t.tur='cevap') DESC, t.id"
         ).fetchall()
+        cikislar = {t["id"]: islemler.cikis_bulgusu(con, t["kime"], t["musteri_id"]) for t in liste}
+        notlar = {r["id"]: r["notlar"] for r in con.execute("SELECT id, notlar FROM atolye_talep WHERE id IN "
+                  "(SELECT MAX(a.id) FROM atolye_talep a WHERE a.taslak_id IS NOT NULL GROUP BY a.taslak_id)")}
+        belirsizler = con.execute("SELECT t.*, m.ad musteri_ad FROM taslak t LEFT JOIN musteri m ON m.id=t.musteri_id "
+                                  "WHERE " + islemler.belirsiz_kosulu().replace("durum", "t.durum") + " ORDER BY t.id").fetchall()
+        reddedilen = islemler.son_reddedilenler(con)
     liste = [dict(t) | {"bulgu_listesi": json.loads(t["bulgular"] or "[]"),
                         "ek_listesi": [Path(e).name for e in json.loads(t["ekler"] or "[]")]} for t in liste]
     for t in liste:
+        t["yurt_disi"] = kurallar.yurt_disi_mi(notlar.get(t["atolye_id"]) or "")
+        t["alici_var"] = bool(islemler._EPOSTA_KALIBI.fullmatch(t["kime"] or ""))
+        t["denemeden"] = t["hata"] == vt.DENEME_NOTU
+        # Taslak hazırlandıktan sonra "bana yazmayın" demiş olabilir: uyarı her açılışta yeniden bakılır
+        t["bulgu_listesi"] = [b for b in t["bulgu_listesi"] if b["tur"] != "mail_istemiyor"]
+        if cikislar[t["id"]]:
+            t["bulgu_listesi"].insert(0, cikislar[t["id"]])
+        t["mail_istemiyor"] = cikislar[t["id"]]
         for b in t["bulgu_listesi"]:
             b["anahtar"] = islemler.bulgu_anahtari(b)
-    return render_template("taslaklar.html", liste=liste, turler=musteri_bul.TURLER)
+    return render_template("taslaklar.html", liste=liste, turler=musteri_bul.TURLER, belirsizler=belirsizler,
+                           reddedilen=reddedilen, tur_adi=TASLAK_TURU)
 
 
 @app.post("/taslak/<int:tid>")
 @giris_gerekli
 def taslak_islem(tid):
-    if request.form.get("islem") == "gonder":
-        flash(islemler.taslak_gonder(tid, request.form.get("konu"), request.form.get("metin"),
-                                     request.form.getlist("gordum"), onaylayan=f"panel ({request.remote_addr})"))
+    f, kim = request.form, f"panel ({request.remote_addr})"
+    islem = f.get("islem")
+    if islem == "gonder":
+        flash(islemler.taslak_gonder(tid, f.get("konu"), f.get("metin"), f.getlist("gordum"), onaylayan=kim,
+                                     kime_yeni=f.get("kime")))
+    elif islem == "kaydet":
+        flash(islemler.taslak_kaydet(tid, f.get("konu"), f.get("metin")))
+    elif islem == "reddet":
+        islemler.taslak_reddet(tid, onaylayan=kim)
+        flash("Taslak reddedildi. Yanlışlıkla olduysa sayfanın altındaki 'Son reddettikleriniz'den geri alabilirsiniz.")
+    elif islem == "ret_geri_al":
+        flash(islemler.taslak_reddi_geri_al(tid, onaylayan=kim))
+    elif islem in ("gitmis", "gitmemis"):
+        flash(islemler.belirsiz_taslak_kapat(tid, islem == "gitmis", onaylayan=kim))
     else:
-        islemler.taslak_reddet(tid, onaylayan=f"panel ({request.remote_addr})")
-        flash("Taslak reddedildi.")
+        abort(400)
     return redirect(url_for("taslaklar"))
 
 
@@ -313,10 +399,12 @@ def taslak_islem(tid):
 @giris_gerekli
 def gelen():
     filtre = request.args.get("f", "")
-    sart = {"cikis": " AND g.cikis_incele=1", "islenemedi": " AND g.kategori='islenemedi' AND g.insan_baksin=1"}.get(filtre, "")
+    sart = {"cikis": " AND g.cikis_incele=1", "islenemedi": " AND g.kategori='islenemedi' AND g.insan_baksin=1", "bak": " AND " + BAKILACAK}.get(filtre, "")
     with vt.baglanti() as con:
         liste = con.execute(
-            "SELECT g.*, m.ad musteri_ad FROM mail g LEFT JOIN musteri m ON m.id=g.musteri_id "
+            "SELECT g.*, m.ad musteri_ad, (SELECT MAX(x.id) FROM taslak x WHERE x.gelen_mail_id=g.id AND x.durum IN "
+            f"{vt.LISTEDE}) taslak_id, EXISTS(SELECT 1 FROM kara_liste k WHERE k.eposta=g.kimden) listeden_cikti "
+            "FROM mail g LEFT JOIN musteri m ON m.id=g.musteri_id "
             "WHERE g.yon='gelen'" + sart + " ORDER BY g.id DESC LIMIT 200"
         ).fetchall()
     return render_template("gelen.html", liste=liste, filtre=filtre)
@@ -337,15 +425,20 @@ def gelen_islem(mid, islem):
                 if m and m["eposta"]:
                     vt.kara_listeye_ekle(con, m["eposta"], "listeden çıkmak istedi (elle onaylandı)")
             con.execute("UPDATE mail SET cikis_incele=0, insan_baksin=0 WHERE id=?", (mid,))
-            flash("Adres kara listeye alındı; bir daha tanıtım gitmez.")
+            flash("Listeden çıkarıldı; bir daha tanıtım gitmez. Yanlışlıkla olduysa 'Listeden çıkanlar' sayfasında 'Geri al'a basın.")
         elif islem == "cikis_degil":
             con.execute("UPDATE mail SET cikis_incele=0 WHERE id=?", (mid,))
             flash("Listeden çıkma talebi değil olarak işaretlendi.")
         elif islem == "bakildi":
             con.execute("UPDATE mail SET insan_baksin=0 WHERE id=?", (mid,))
-            flash("Elle bakıldı olarak işaretlendi.")
+            flash("Bakıldı olarak işaretlendi.")
+        elif islem == "cevap":
+            pass
         else:
             abort(404)
+    if islem == "cevap":
+        tid = islemler.bos_cevap_olustur(mid)
+        return redirect(url_for("taslaklar", _anchor=f"t{tid}"))
     return redirect(url_for("gelen", f=request.args.get("f", "")))
 
 
@@ -447,7 +540,7 @@ TELEFON_DURUM = {"aranacak": "Aranacak", "arandi": "Arandı",
 def telefon():
     durum = request.args.get("durum", "")
     sql = ("SELECT * FROM musteri WHERE (eposta IS NULL OR eposta='') AND telefon IS NOT NULL AND telefon!='' "
-           "AND mevcut_musteri=0 AND durum!='listeden_cikti'")
+           "AND mevcut_musteri=0" + ("" if durum == "listeden_cikti" else " AND durum!='listeden_cikti'"))
     with vt.baglanti() as con:
         if durum == "aranacak":
             liste = con.execute(sql + " AND durum IN ('yeni','atlandi') ORDER BY puan DESC, ad LIMIT 300").fetchall()
@@ -464,10 +557,19 @@ def telefon():
 @giris_gerekli
 def telefon_durum(mid):
     yeni = request.form.get("durum", "")
-    if yeni not in TELEFON_DURUM or yeni == "aranacak":
+    if (yeni not in TELEFON_DURUM or yeni == "aranacak") and yeni != "geri_al":
         abort(400)
     with vt.baglanti() as con:
-        con.execute("UPDATE musteri SET durum=?, son_temas=? WHERE id=?", (yeni, vt.simdi(), mid))
+        if yeni == "geri_al":
+            vt.musteri_cikisini_geri_al(con, mid)
+            flash("Geri alındı; işletme yeniden telefon listesinde.")
+        else:
+            # Telefonda anlaşılan müşteri 1 yıl kuralıyla silinmez
+            con.execute("UPDATE musteri SET onceki_durum=CASE WHEN ?='listeden_cikti' AND durum!='listeden_cikti' THEN durum "
+                        "ELSE onceki_durum END, durum=?, son_temas=?, telefonla_gorusuldu=? WHERE id=?",
+                        (yeni, yeni, vt.simdi(), int(yeni in ("arandi", "ilgileniyor")), mid))
+            if yeni == "listeden_cikti":
+                flash("'Ret dedi' olarak işaretlendi. Yanlışlıkla olduysa 'Ret dedi' listesinde 'Geri al'a basın.")
     return redirect(url_for("telefon", durum=request.args.get("durum", "")))
 
 
@@ -485,10 +587,20 @@ def rapor():
 @giris_gerekli
 def kara_liste():
     with vt.baglanti() as con:
-        if request.method == "POST" and request.form.get("eposta"):
-            vt.kara_listeye_ekle(con, request.form["eposta"], "elle eklendi")
+        if request.method == "POST":
+            adres = request.form.get("eposta", "")
+            if request.form.get("islem") == "geri_al":
+                flash(f"{adres} listeden çıkanlardan alındı; yeniden mail gönderilebilir." if vt.kara_listeden_cikar(con, adres)
+                      else "Bu adres zaten listede değil.")
+            else:
+                sorun = vt.kara_liste_adres_hatasi(adres)
+                if not sorun:
+                    vt.kara_listeye_ekle(con, adres, "elle eklendi")
+                flash(sorun or f"{adres.strip().lower()} eklendi; bir daha tanıtım gitmez.")
+            con.commit()
+            return redirect(url_for("kara_liste"))
         liste = con.execute("SELECT * FROM kara_liste ORDER BY tarih DESC").fetchall()
-    return render_template("kara_liste.html", liste=liste)
+    return render_template("kara_liste.html", liste=liste, kendi_cikti=vt.kendi_cikti_mi)
 
 
 @app.route("/denetim")
@@ -522,6 +634,12 @@ TEKLIF_DURUM = {"hazirlandi": "Hazırlandı", "taslakta": "Mail onayda", "gonder
                 "suresi_doldu": "Süresi doldu"}
 
 
+def _renk_listesi(metin: str) -> list[str]:
+    """'Siyah + Kırmızı' -> formdaki kutucuk adları."""
+    s = kurallar.sade(metin)
+    return [r for r in tg.BASKI_RENKLERI if re.search(rf"(?<![a-z]){kurallar.sade(r)}(?![a-z])", s)]
+
+
 def _karttan_oku(kart: str) -> dict:
     """Gelen mailin 'Teklif dosyası' kartından form ön değerleri."""
     d = {}
@@ -532,21 +650,55 @@ def _karttan_oku(kart: str) -> dict:
             if v and v != "?" and not v.startswith("belirtilmedi"):
                 d[k.strip()] = v
     adet = "".join(c for c in d.get("Adet", "") if c.isdigit())
+    koku = d.get("Koku", "")
+    standart = koku.lower() in [k.lower() for k in fiyatlar()["kokular"]]
     return {"firma": d.get("Firma", ""), "eposta": d.get("Gönderen", ""), "teslim_yeri": d.get("Teslim şehri", ""),
             "urun1": d.get("Ürün", "BM12") if d.get("Ürün") in TEKLIF_URUNLERI else "BM12",
-            "zemin1": (d.get("Zemin") or "beyaz").lower(), "renkler1": d.get("Baskı renkleri", "siyah"),
-            "adet1": adet, "koku": d.get("Koku", "")}
+            "zemin1": (d.get("Zemin") or "beyaz").lower(), "renk1": _renk_listesi(d.get("Baskı renkleri", "")),
+            "adet1": adet, "koku": koku if standart else "", "ozel_koku": "" if standart else koku}
 
 
 def _talepten_oku(t) -> dict:
     """Atölye talebinden teklif formu ön değerleri. Ürün tanınmazsa boş bırakılır, siz seçersiniz."""
     urun = kurallar.urun_kodu_bul(t["urun"] or "")
     sehir, _, ilce = (x.strip() for x in (t["sehir"] or "").partition("/"))
-    koku = next((s.split(":", 1)[1].strip() for s in (t["notlar"] or "").splitlines() if s.startswith("Koku:")), "")
     adet = (t["adet"] or "").strip()
+    n = kurallar.atolye_notu(t["notlar"] or "")
+    zemin = "beyaz"
+    if n["zemin"] == "renkli" and not n["baskisiz"]:      # ton belli değilse (ör. Pantone) zemini siz seçersiniz
+        zemin = tg.en_yakin_zemin(n["zemin_hex"]) or "?"
     return {"firma": t["firma"] or t["ad"], "kisi": t["ad"] if t["firma"] else "", "eposta": t["eposta"],
-            "teslim_yeri": f"{ilce}, {sehir}" if ilce else sehir, "koku": koku,
-            "urun1": urun if urun in TEKLIF_URUNLERI else "", "adet1": adet if adet.isdigit() else ""}
+            "teslim_yeri": f"{ilce}, {sehir}" if ilce else sehir, "koku": n["koku"], "ozel_koku": n["ozel_koku"],
+            "urun1": urun if urun in TEKLIF_URUNLERI else "", "adet1": adet if adet.isdigit() else "",
+            "zemin1": zemin, "zemin_hex1": n["zemin_hex"] if zemin not in ("beyaz", "?") else "",
+            "baskisiz1": "1" if n["baskisiz"] else ""}
+
+
+ADET_ANLASILMADI = "Adedi anlayamadım, rakamla yazın (ör. 20000)."
+
+
+def adet_oku(yazi: str, koli_ici: int = 0) -> int | None:
+    """'20000', '20.000', '20 000', '20,000', '20 bin', '20.000 adet', '50 koli' -> sayı. Boşsa None (minimum adet).
+    Anlaşılmazsa TeklifHatasi: yanlış adetle teklif hazırlanmaz."""
+    s = " ".join(kurallar.sade(yazi).split())
+    if not s:
+        return None
+    m = re.fullmatch(r"(\d{1,3}(?:[., ]\d{3})+|\d+|\d+[.,]\d)\s?(bin|k)?\s?(adet|tane|pcs|paket|koli)?\.?", s)
+    if not m:
+        raise tg.TeklifHatasi(ADET_ANLASILMADI)
+    ham, bin_, birim = m.groups()
+    ondalik = re.fullmatch(r"(\d+)[.,](\d)", ham)       # yalnız "2,5 bin" gibi
+    if ondalik and not bin_:
+        raise tg.TeklifHatasi(ADET_ANLASILMADI)
+    if ondalik:
+        n = int(ondalik[1]) * 1000 + int(ondalik[2]) * 100
+    else:
+        n = int(re.sub(r"[., ]", "", ham)) * (1000 if bin_ else 1)
+    if birim == "koli":
+        n *= koli_ici
+    if not 1 <= n <= 10_000_000:
+        raise tg.TeklifHatasi(ADET_ANLASILMADI)
+    return n
 
 
 def _form_secenekleri(f) -> list[tg.Secenek]:
@@ -555,12 +707,28 @@ def _form_secenekleri(f) -> list[tg.Secenek]:
         urun = f.get(f"urun{i}", "")
         if not urun:
             continue
-        renkler = [r.strip().lower() for r in f.get(f"renkler{i}", "").replace("+", ",").split(",") if r.strip()]
-        adet = f.get(f"adet{i}", "").replace(".", "").strip()
+        if urun not in TEKLIF_URUNLERI:
+            raise tg.TeklifHatasi(f"Seçenek {i}: ürünü listeden seçin.")
+        try:
+            adet = adet_oku(f.get(f"adet{i}", ""), fiyatlar()["urunler"][urun]["koli_ici"])
+        except tg.TeklifHatasi as h:
+            raise tg.TeklifHatasi(f"Seçenek {i}: {h}") from None
+        if f.get(f"baskisiz{i}") == "1":
+            secenekler.append(tg.Secenek(urun=urun, renkler=[], adet=adet, baskisiz=True))
+            continue
+        zemin = f.get(f"zemin{i}", "")
+        if zemin not in tg.ZEMIN_RGB:
+            raise tg.TeklifHatasi(f"Seçenek {i}: zemin rengini seçin.")
+        secilen = f.getlist(f"renk{i}")
+        renkler = [r for r in tg.BASKI_RENKLERI if r in secilen]
+        cmyk = f.get(f"cmyk{i}") == "1"
+        if not renkler and not cmyk:
+            raise tg.TeklifHatasi(f"Seçenek {i}: baskı renklerini işaretleyin (ürün baskısızsa 'Baskısız' kutusunu).")
+        hex_ = f.get(f"zemin_hex{i}", "").strip().lower()
         secenekler.append(tg.Secenek(
-            urun=urun, zemin=f.get(f"zemin{i}", "beyaz") or "beyaz", renkler=renkler,
-            adet=int(adet) if adet.isdigit() else None, logo_rengi=f.get(f"logo_rengi{i}", "orijinal"),
-            arka_baski=f.get(f"arka{i}") == "1", tekrar_siparis=f.get(f"tekrar{i}") == "1"))
+            urun=urun, zemin=zemin, renkler=renkler, adet=adet, logo_rengi=f.get(f"logo_rengi{i}", "orijinal"),
+            arka_baski=f.get(f"arka{i}") == "1", tekrar_siparis=f.get(f"tekrar{i}") == "1", cmyk=cmyk,
+            zemin_hex=hex_ if tg.en_yakin_zemin(hex_) == zemin else ""))
     return secenekler
 
 
@@ -601,6 +769,9 @@ def teklif_yeni():
             talep = con.execute("SELECT * FROM atolye_talep WHERE id=?", (request.values.get("atolye", type=int),)).fetchone()
         if not talep:
             abort(404)
+        if kurallar.yurt_disi_mi(talep["notlar"] or ""):
+            flash("Yurt dışı talebi, fiyatı siz belirleyin: TL teklifi hazırlanmaz.")
+            return redirect(url_for("atolye_talepleri"))
         if request.method == "GET":
             on = _talepten_oku(talep)
     if request.method == "GET" and mail_id:
@@ -611,12 +782,23 @@ def teklif_yeni():
         if hazir_logolar:
             on["hazir_logo"] = "1"
     if request.method == "POST":
-        on = f.to_dict()
+        on = f.to_dict() | {f"renk{i}": f.getlist(f"renk{i}") for i in (1, 2, 3)}
         dosya = request.files.get("logo")
         uzanti = Path(dosya.filename or "").suffix.lower() if dosya and dosya.filename else ""
         secilen = f.get("hazir_logo", type=int)
         logo = None
-        if uzanti:
+        secenekler, logosuz = [], False
+        try:
+            secenekler = _form_secenekleri(f)
+            logosuz = bool(secenekler) and all(s.baskisiz for s in secenekler)
+        except tg.TeklifHatasi as h:
+            flash(f"Teklif hazırlanamadı. {h}")
+        ozel_koku = " ".join(f.get("ozel_koku", "").split())[:60]
+        if not secenekler:
+            pass                             # hata yukarıda yazıldı; form dolu haliyle yeniden açılır
+        elif logosuz:
+            pass                             # baskısız üründe logo gerekmez
+        elif uzanti:
             if uzanti not in LOGO_UZANTILARI:
                 flash("Logo PNG, JPG veya WEBP olmalı. PDF logoyu önce resim olarak kaydedin.")
             else:
@@ -628,37 +810,47 @@ def teklif_yeni():
             logo = Path(hazir_logolar[secilen - 1])
         else:
             flash("Logo seçin: maildeki resimlerden birini işaretleyin veya bir dosya yükleyin.")
-        if logo:
+        if logo or logosuz:
             try:
                 tid = islemler.teklif_olustur(
-                    f.get("firma", ""), f.get("eposta", ""), f.get("teslim_yeri", ""), _form_secenekleri(f), logo,
-                    kisi=f.get("kisi", ""), koku=f.get("koku", ""), gelen_mail_id=mail_id,
-                    musteri_id=talep["musteri_id"] if talep else None)
+                    f.get("firma", ""), f.get("eposta", ""), f.get("teslim_yeri", ""), secenekler, logo,
+                    kisi=f.get("kisi", ""), koku=f"{ozel_koku} (özel koku)" if ozel_koku else f.get("koku", ""),
+                    gelen_mail_id=mail_id, musteri_id=talep["musteri_id"] if talep else None,
+                    atolye_id=talep["id"] if talep else None)
             except tg.TeklifHatasi as h:
                 flash(f"Teklif hazırlanamadı: {h}")
             else:
                 if talep:
                     with vt.baglanti() as con:
                         con.execute("UPDATE atolye_talep SET bakildi=1 WHERE id=?", (talep["id"],))
+                for s in secenekler if ozel_koku else []:
+                    uyari = kurallar.ozel_koku_uyarisi(ozel_koku, s.urun, s.adet or fiyatlar()["urunler"][s.urun]["min_beyaz"])
+                    if uyari:
+                        flash("Dikkat: " + uyari)
+                        break
                 flash("Teklif hazırlandı. Görseli kontrol edin; uygunsa mail taslağını oluşturun.")
                 return redirect(url_for("teklif_goster", tid=tid))
     urunler = {k: fiyatlar()["urunler"][k]["ad"] for k in TEKLIF_URUNLERI}
     return render_template("teklif_yeni.html", on=on, mail_id=mail_id, talep=talep, urunler=urunler,
                            hazir_logolar=[Path(y).name for y in hazir_logolar],
-                           zeminler=list(tg.ZEMIN_RGB), logo_renkleri=list(tg.LOGO_RENK),
-                           kokular=fiyatlar()["kokular"])
+                           zeminler=list(tg.ZEMIN_RGB), logo_renkleri=list(tg.LOGO_RENK), kokular=fiyatlar()["kokular"],
+                           baski_renkleri=tg.BASKI_RENKLERI, fiyat=fiyatlar(),
+                           not_=kurallar.atolye_notu(talep["notlar"] or "") if talep else None)
 
 
 @app.route("/teklif/<int:tid>")
 @giris_gerekli
 def teklif_goster(tid):
     with vt.baglanti() as con:
+        vt.suresi_dolan_teklifleri_isaretle(con)
         t = con.execute("SELECT * FROM teklif WHERE id=?", (tid,)).fetchone()
         if not t:
             abort(404)
         taslaklar = con.execute("SELECT id, tur, durum, olusturma, gonderim FROM taslak WHERE teklif_id=? ORDER BY id",
                                 (tid,)).fetchall()
+        talep = con.execute("SELECT * FROM atolye_talep WHERE id=?", (t["atolye_id"],)).fetchone() if t["atolye_id"] else None
     return render_template("teklif.html", t=t, satirlar=json.loads(t["satirlar"]), taslaklar=taslaklar,
+                           fark=islemler.atolye_tutar_farki(t, talep) if talep else None,
                            durumlar=TEKLIF_DURUM, tl=islemler.th.tl, takip_gun=AYAR.teklif_takip_gun)
 
 
@@ -682,7 +874,14 @@ def teklif_islem(tid, islem):
             islemler.teklif_taslagi_olustur(tid)
             flash("Teklif maili onay bekleyenlere eklendi (görsel ekli). Okuyup onaylayınca gider.")
             return redirect(url_for("taslaklar"))
-        if islem in ("kabul", "ret", "gonderildi"):
+        if islem == "duzelt":
+            flash(islemler.teklif_durumunu_duzelt(tid))
+        elif islem == "yenile":
+            yeni = islemler.teklif_yenile(tid)
+            flash("Teklif bugünkü fiyatlarla yenilendi. Görseli ve fiyatı kontrol edin; uygunsa mail taslağını oluşturun. "
+                  "Siz onaylamadan gitmez.")
+            return redirect(url_for("teklif_goster", tid=yeni))
+        elif islem in ("kabul", "ret", "gonderildi"):
             islemler.teklif_durumu(tid, islem)
             flash({"kabul": "Teklif kabul edildi olarak işaretlendi.", "ret": "Teklif reddedildi olarak işaretlendi.",
                    "gonderildi": "Başka yolla gönderildi olarak işaretlendi; 10. gün takibi bu tarihten sayılır."}[islem])
@@ -699,8 +898,8 @@ def calistir():
         yedek.gunluk_yedek()
     except Exception as h:  # yedek alınamazsa panel yine açılır
         print(f"UYARI: günlük yedek alınamadı: {h}")
-    if AYAR.panel_sifresi in VARSAYILAN_SIFRELER:
-        print("UYARI: .env içinde PANEL_SIFRESI boş veya varsayılan; kendi şifrenizi yazmadan panele giriş yapılamaz.")
+    if sifre_sorunu():
+        print("UYARI: " + sifre_sorunu())
     print("Panel: http://127.0.0.1:5000")
     app.run(host="127.0.0.1", port=5000, debug=False)
 

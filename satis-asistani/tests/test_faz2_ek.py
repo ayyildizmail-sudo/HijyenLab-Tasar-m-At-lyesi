@@ -59,7 +59,7 @@ def test_panel_teklif_maildeki_logoyla(monkeypatch, tmp_path):
                           ("Firma: Deniz\nÜrün: BM545\nTeslim şehri: Bodrum",)).lastrowid
         islemler.ek_kaydet(con, mid, [("logo.png", LOGO.read_bytes())])
     c = panel.app.test_client()
-    c.post("/giris", data={"sifre": "test-sifre"})
+    c.post("/giris", data={"sifre": "test-sifre-uzun-1"})
     with c.session_transaction() as s:
         csrf = s["csrf"]
     sayfa = c.get(f"/teklif/yeni?mail={mid}").get_data(as_text=True)
@@ -67,7 +67,7 @@ def test_panel_teklif_maildeki_logoyla(monkeypatch, tmp_path):
     assert c.get(f"/mail/{mid}/ek/1").status_code == 200 and c.get(f"/mail/{mid}/ek/2").status_code == 404
     r = c.post("/teklif/yeni", data={"csrf": csrf, "mail": mid, "firma": "Deniz", "eposta": "info@deniz.com",
                                      "teslim_yeri": "Bodrum", "urun1": "BM545", "zemin1": "beyaz",
-                                     "renkler1": "siyah", "hazir_logo": "1"})
+                                     "renk1": "siyah", "hazir_logo": "1"})
     assert r.status_code == 302 and "/teklif/" in r.headers["Location"]
 
 
@@ -86,7 +86,7 @@ def test_telefon_sayfasi_ve_durum():
         mid = vt.musteri_ekle(con, ad="Ocakbaşı Usta", tur="kebapci", ilce="Bodrum", telefon="0532 111 22 33")
         vt.musteri_ekle(con, ad="E-postalı", eposta="a@b.com", telefon="0532 999 88 77")
     c = panel.app.test_client()
-    c.post("/giris", data={"sifre": "test-sifre"})
+    c.post("/giris", data={"sifre": "test-sifre-uzun-1"})
     with c.session_transaction() as s:
         csrf = s["csrf"]
     sayfa = c.get("/telefon").get_data(as_text=True)
@@ -181,7 +181,7 @@ def test_rapor_huni():
     assert h["Tanıtım maili gönderildi"] == 1 and h["Cevap geldi"] == 1 and h["Kabul edildi"] == 1
     assert r["ek"]["kabul_tutari"] == 18680 and r["sektor"][0]["tur"] == "kebapci"
     c = panel.app.test_client()
-    c.post("/giris", data={"sifre": "test-sifre"})
+    c.post("/giris", data={"sifre": "test-sifre-uzun-1"})
     assert "Huni" in c.get("/rapor").get_data(as_text=True) and c.get("/rapor?donem=tum").status_code == 200
 
 

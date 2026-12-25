@@ -9,7 +9,7 @@ def _panel():
     return panel
 
 
-def _giris(c, sifre="test-sifre", ip="10.0.0.1"):
+def _giris(c, sifre="test-sifre-uzun-1", ip="10.0.0.1"):
     return c.post("/giris", data={"sifre": sifre}, environ_base={"REMOTE_ADDR": ip})
 
 

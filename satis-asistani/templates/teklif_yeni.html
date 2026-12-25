@@ -3,7 +3,7 @@
 <h2>Yeni teklif</h2>
 {% if mail_id %}<div class="bilgi">Bilgiler gelen mailin teklif kartından dolduruldu. Kontrol edip eksikleri tamamlayın.</div>{% endif %}
 {% if talep %}<div class="bilgi">Bilgiler Atölye talebinden dolduruldu: <b>{{ talep.urun }} · {{ talep.adet }}</b>{% if talep.tasarim_no %} · Tasarım {{ talep.tasarim_no }}{% endif %}
-  <pre class="kart-metin">{{ talep.notlar }}</pre>Zemin ve baskı renklerini siz kontrol edin. Atölye logo dosyasını göndermez; müşteriden gelen logoyu yükleyin.
+  <pre class="kart-metin">{{ talep.notlar }}</pre>{% if not_.baskisiz %}Baskısız ürün: logo gerekmez.{% else %}{% if not_.zemin_pantone %}<b>Müşterinin zemini {{ not_.zemin_pantone }}: en yakın zemini siz seçin.</b> {% elif on.zemin1 == '?' %}<b>Müşteri renkli zemin istiyor, tonu belli değil: zemini siz seçin.</b> {% endif %}{% if not_.renk_sayisi is not none %}<b>Müşterinin tasarımında {{ not_.renk_sayisi }} baskı rengi var{% if not_.zemin == 'renkli' %} (zemin dahil){% endif %}: hangileri olduğunu aşağıda işaretleyin.</b> {% endif %}Atölye logo dosyasını göndermez; müşteriden gelen logoyu yükleyin.{% endif %}
   {% if on.urun1 == '' %}<br><b>Bu ürün için fiyat otomatik hesaplanmıyor; ürünü elle seçin ya da teklifi elle hazırlayın.</b>{% endif %}</div>{% endif %}
 <form method="post" enctype="multipart/form-data" action="{{ url_for('teklif_yeni') }}">
   <input type="hidden" name="csrf" value="{{ csrf }}">
@@ -18,8 +18,10 @@
       <label>Teslim yeri (şehir/ilçe)<br><input name="teslim_yeri" value="{{ on.teslim_yeri or '' }}" required style="width:100%"></label>
       <label>Koku (mendil)<br><select name="koku" style="width:100%"><option value="">Dört koku listelensin</option>
         {% for k in kokular %}<option {% if (on.koku or '')|lower == k|lower %}selected{% endif %}>{{ k }}</option>{% endfor %}</select></label>
+      <label>Özel koku (listede olmayan)<br><input name="ozel_koku" value="{{ on.ozel_koku or '' }}" maxlength="60" style="width:100%">
+        <span class="soluk">En az {{ '{:,}'.format(fiyat.ozel_koku_min_adet).replace(',', '.') }} adet. Doluysa teklife bu yazılır.</span></label>
       <label>Logo dosyası (PNG, JPG){% if hazir_logolar %} <span class="soluk">veya aşağıdan maildeki resmi seçin</span>{% endif %}<br>
-        <input type="file" name="logo" accept=".png,.jpg,.jpeg,.webp" {% if not hazir_logolar %}required{% endif %}></label>
+        <input type="file" name="logo" accept=".png,.jpg,.jpeg,.webp" id="logo" {% if not hazir_logolar and not on.baskisiz1 %}required{% endif %}></label>
     </div>
     {% if hazir_logolar %}
     <div style="margin-top:10px"><b>Maildeki resimler</b> <span class="soluk">(logo olanı seçin)</span>
@@ -38,18 +40,53 @@
     <div class="izgara">
       <label>Ürün<br><select name="urun{{ i }}" style="width:100%" {% if i == 1 %}required{% endif %}>{% if i > 1 or (talep and not on.urun1) %}<option value="">—</option>{% endif %}
         {% for kod, ad in urunler.items() %}<option value="{{ kod }}" {% if on['urun' ~ i] == kod %}selected{% endif %}>{{ ad }} ({{ kod }})</option>{% endfor %}</select></label>
-      <label>Zemin<br><select name="zemin{{ i }}" style="width:100%">
-        {% for z in zeminler %}<option {% if (on['zemin' ~ i] or 'beyaz') == z %}selected{% endif %}>{{ z }}</option>{% endfor %}</select></label>
-      <label>Baskı renkleri (virgülle; beyaz sayılmaz)<br><input name="renkler{{ i }}" value="{{ on['renkler' ~ i] or ('siyah' if i == 1 else '') }}" style="width:100%"></label>
+      <label>Adet (boşsa minimum)<br><input name="adet{{ i }}" value="{{ on['adet' ~ i] or '' }}" inputmode="text" placeholder="ör. 20000" style="width:100%"></label>
+      <label style="align-self:center"><input type="checkbox" name="baskisiz{{ i }}" value="1" {% if on['baskisiz' ~ i] %}checked{% endif %}> <b>Baskısız</b> <span class="soluk">(logo ve klişe yok)</span></label>
+    </div>
+    <div class="baskili" style="margin-top:10px">
+      <div class="izgara">
+      {% set z_on = on['zemin' ~ i] or 'beyaz' %}
+      <label>Zemin<br><select name="zemin{{ i }}" style="width:100%">{% if z_on not in zeminler %}<option value="" selected>— seçin —</option>{% endif %}
+        {% for z in zeminler %}<option {% if z_on == z %}selected{% endif %}>{{ z }}</option>{% endfor %}</select>
+        <input type="hidden" name="zemin_hex{{ i }}" value="{{ on['zemin_hex' ~ i] or '' }}">{% if on['zemin_hex' ~ i] %}<span class="soluk hex">Müşterinin tonu <span style="display:inline-block;width:14px;height:14px;border:1px solid #999;vertical-align:-2px;background:{{ on['zemin_hex' ~ i] }}"></span> {{ on['zemin_hex' ~ i] }}</span>{% endif %}</label>
       <label>Logo rengi<br><select name="logo_rengi{{ i }}" style="width:100%"><option value="orijinal">Orijinal renkleri</option>
         {% for r in logo_renkleri %}<option {% if on['logo_rengi' ~ i] == r %}selected{% endif %}>{{ r }}</option>{% endfor %}</select></label>
-      <label>Adet (boşsa minimum)<br><input name="adet{{ i }}" value="{{ on['adet' ~ i] or '' }}" inputmode="numeric" style="width:100%"></label>
       <div><label><input type="checkbox" name="arka{{ i }}" value="1" {% if on['arka' ~ i] %}checked{% endif %}> Arka yüze de baskı</label><br>
            <label><input type="checkbox" name="tekrar{{ i }}" value="1" {% if on['tekrar' ~ i] %}checked{% endif %}> Tekrar sipariş (klişe yok)</label></div>
+      </div>
+      <div class="kutular" style="margin-top:10px"><b>Baskı renkleri</b> <span class="soluk">(logodaki renklerin hepsini işaretleyin; zemin rengi ayrıca sayılır)</span><br>
+        {% for r in baski_renkleri %}<label><input type="checkbox" name="renk{{ i }}" value="{{ r }}" {% if r in (on['renk' ~ i] or []) %}checked{% endif %}> {{ r }}{% if r == 'beyaz' %} <span class="soluk">(klişe sayılmaz)</span>{% endif %}</label>{% endfor %}
+        <label><input type="checkbox" name="cmyk{{ i }}" value="1" {% if on['cmyk' ~ i] %}checked{% endif %}> çok renkli / fotoğraf</label></div>
+      <div class="bilgi klise" style="margin:10px 0 0"></div>
     </div>
   </div>
   {% endfor %}
   <p><button>Teklif görselini hazırla</button> <span class="soluk">Mail gönderilmez; önce görseli görürsünüz.</span></p>
 </form>
+<script>
+const F = {{ {'renk': fiyat.klise_renk_basi, 'cmyk': fiyat.klise_cmyk, 'enfazla': fiyat.max_flekso_renk, 'beklenen': (not_.renk_sayisi if not_ else none)}|tojson }};
+const tl = n => n.toLocaleString("tr-TR") + " TL";
+function kliseGoster(i){
+  const q = n => document.querySelector(`[name="${n}${i}"]`), urun = q("urun"), kart = urun.closest(".kart");
+  const baskisiz = q("baskisiz").checked; kart.querySelector(".baskili").style.display = baskisiz ? "none" : "";
+  const kutu = kart.querySelector(".klise"), renk = [...document.querySelectorAll(`[name="renk${i}"]:checked`)].map(x => x.value);
+  const set = new Set(renk); if(q("zemin").value) set.add(q("zemin").value); set.delete("beyaz");
+  let m;
+  if(!renk.length && !q("cmyk").checked) m = "<b>Baskı renklerini işaretleyin.</b>";
+  else if(q("tekrar").checked) m = "Tekrar sipariş: <b>klişe yok</b>.";
+  else if(q("cmyk").checked || set.size > F.enfazla) m = `Çok renkli baskı: <b>klişe ${tl(F.cmyk)}</b>.`;
+  else m = `<b>${set.size} baskı rengi</b> (${[...set].join(", ") || "yok"}) → <b>klişe ${tl(set.size * F.renk)}</b>.`;
+  if(i === 1 && F.beklenen !== null && !baskisiz && renk.length && set.size !== F.beklenen && !q("cmyk").checked)
+    m += ` <b style="color:#b42318">Müşterinin tasarımında ${F.beklenen} renk var, siz ${set.size} işaretlediniz.</b>`;
+  kutu.innerHTML = m; kutu.hidden = !urun.value;
+}
+function hepsi(){ [1,2,3].forEach(kliseGoster);
+  const dolu = [1,2,3].filter(i => document.querySelector(`[name="urun${i}"]`).value);
+  const l = document.getElementById("logo");
+  if(!document.querySelector('[name="hazir_logo"]')) l.required = !(dolu.length && dolu.every(i => document.querySelector(`[name="baskisiz${i}"]`).checked)); }
+document.querySelectorAll('select[name^="zemin"]').forEach(s => s.addEventListener("change", () => {   // başka zemin seçilince müşterinin tonu bırakılır
+  const h = s.parentElement.querySelector('input[type="hidden"]'), y = s.parentElement.querySelector(".hex"); h.value = ""; if(y) y.remove(); }));
+document.addEventListener("change", hepsi); hepsi();
+</script>
 <p class="soluk">Renkli zeminde zemin rengi de bir baskı rengi (klişe) sayılır. Oshibori fiyatı dolar bazlı olduğu için otomatik hesaplanmaz.</p>
 {% endblock %}

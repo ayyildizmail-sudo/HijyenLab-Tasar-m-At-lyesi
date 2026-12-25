@@ -1,13 +1,21 @@
 {% extends "base.html" %}
 {% block icerik %}
 <h2>Atölye'den gelen talepler</h2>
-<div class="kart"><p class="soluk">Müşteri listeye eklenir, mail adresi varsa cevap taslağı hazırlanır. Siz onaylamadan hiçbir mail gitmez. Mail adresi yoksa müşteriyi telefonla arayın. Talepler 1 yıl sonra bu listeden kendiliğinden silinir.</p></div>
+<div class="kart"><p class="soluk">Müşteri listeye eklenir, mail adresi varsa cevap taslağı hazırlanır. Siz onaylamadan hiçbir mail gitmez. Mail adresi yoksa müşteriyi telefonla arayın. Talepler 1 yıl sonra bu listeden kendiliğinden silinir. Hiç yazışmadığınız müşterinin kaydı da silinir; telefonda anlaştıysanız "Telefonla görüştüm"e basın, kayıt kalır.</p></div>
 <div class="kart tablo"><table><tr><th>Tarih</th><th>Firma / Ad</th><th>İletişim</th><th>Şehir</th><th>Ürün / Adet</th><th>Not</th><th>Durum</th><th></th></tr>
 {% for t in talepler %}<tr{% if t.bakildi %} class="soluk"{% endif %}>
   <td>{{ t.zaman[:16] }}</td><td>{{ t.firma }}<br>{{ t.ad }}</td><td>{{ t.eposta }}<br>{{ t.telefon }}</td>
-  <td>{{ t.sehir }}</td><td>{{ t.urun }} {{ t.adet }}{% if t.tasarim_no %}<br><span class="soluk">Tasarım: {{ t.tasarim_no }}</span>{% endif %}</td>
+  <td>{% if t.yurt_disi %}{{ t.yurt_disi.ulke }}{% else %}{{ t.sehir }}{% endif %}</td><td>{{ t.urun }} {{ t.adet }}{% if t.yurt_disi and t.yurt_disi.adet %} = {{ tl(t.yurt_disi.adet) }} adet{% endif %}{% if t.tasarim_no %}<br><span class="soluk">Tasarım: {{ t.tasarim_no }}</span>{% endif %}</td>
   <td style="white-space:pre-line">{{ t.notlar }}</td>
-  <td>{{ t.islem_notu or 'Otomatik işlenemedi, siz bakın.' }}{% if t.taslak_durum == 'onay_bekliyor' %}<br><a href="{{ url_for('taslaklar') }}">Taslağa git</a>{% elif t.taslak_durum == 'gonderildi' %}<br><b>Cevap gönderildi.</b>{% endif %}</td>
-  <td><a class="dugme" href="{{ url_for('teklif_yeni', atolye=t.id) }}">Teklif hazırla</a><br>{% if t.bakildi %}Bakıldı{% else %}<form method="post" action="{{ url_for('atolye_bakildi', tid=t.id) }}"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="ikincil">Baktım</button></form>{% endif %}</td></tr>
+  <td>{{ t.islem_notu or 'Otomatik işlenemedi, siz bakın.' }}{% set d = t.taslak_durum %}
+    {% if d == 'onay_bekliyor' %}<br>Onayınızı bekliyor. <a href="{{ url_for('taslaklar') }}#t{{ t.taslak_id }}">Taslağa git</a>
+    {% elif d == 'hata' %}<br><b style="color:#b42318">Cevap gönderilemedi.</b> <a href="{{ url_for('taslaklar') }}#t{{ t.taslak_id }}">Yeniden dene</a>
+    {% elif d in ('belirsiz', 'gonderiliyor') %}<br><b style="color:#b42318">Cevap gitmiş olabilir.</b> <a href="{{ url_for('taslaklar') }}">Kontrol et</a>
+    {% elif d == 'gonderildi' %}<br><b>Cevap gönderildi{% if deneme %} (deneme, gerçekte gitmedi){% endif %}.</b>
+    {% elif d == 'reddedildi' %}<br>Cevap reddedildi, gönderilmedi.
+    {% elif d == 'deneme' %}<br>Denemede onaylandı, gerçekte gitmedi.{% endif %}</td>
+  <td>{% if t.yurt_disi %}<b>Yurt dışı talebi, fiyatı siz belirleyin</b>{% else %}<a class="dugme" href="{{ url_for('teklif_yeni', atolye=t.id) }}">Teklif hazırla</a>{% endif %}<br>
+    {% if t.telefonla_gorusuldu %}<span class="soluk">Telefonla görüşüldü</span><br>{% elif t.musteri_id %}<form method="post" action="{{ url_for('atolye_bakildi', tid=t.id) }}" style="margin-top:6px"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="ikincil" name="telefon" value="1">Telefonla görüştüm</button></form>{% endif %}
+    {% if t.bakildi %}Bakıldı{% else %}<form method="post" action="{{ url_for('atolye_bakildi', tid=t.id) }}" style="margin-top:6px"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="ikincil">Baktım</button></form>{% endif %}</td></tr>
 {% else %}<tr><td colspan="8" class="soluk">Henüz talep yok.</td></tr>{% endfor %}</table></div>
 {% endblock %}

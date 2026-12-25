@@ -57,6 +57,20 @@ GRAMAJ_KALIPLARI = [
 TUTAR = re.compile(r"\d{1,3}(?:\.\d{3})+(?:,\d{1,2})?|\d+,\d{1,2}|\d{3,}")
 
 
+# Mail kutusu adı olarak görünen genel kelimeler ("Satış", "Teslim"): tek başlarına müşteri adı sayılmaz
+GENEL_KELIMELER = set("satis satin alma alim teslim teslimat muhasebe finans info bilgi iletisim destek siparis yonetim "
+                      "mudurluk mudurlugu idari isler rezervasyon resepsiyon operasyon pazarlama musteri hizmetleri "
+                      "departmani birimi ofis merkez genel web site sitesi mail posta admin sales purchasing office "
+                      "contact reservation accounting marketing support otel hotel restoran restaurant kafe cafe spa "
+                      "logo urun urunler havlu islak mendil numune teklif fiyat kargo merhaba tesekkurler firma "
+                      "sirket isletme ve hijyenlab".split())
+
+
+def genel_ad_mi(ad: str) -> bool:
+    kelimeler = re.findall(r"[^\W_]+", _sade(ad))
+    return all(k in GENEL_KELIMELER for k in kelimeler)
+
+
 @dataclass
 class Bulgu:
     tur: str
@@ -79,7 +93,7 @@ def _ilk(kaliplar: list[str], s: str):
 
 def denetle(metin: str, *, fiyat_paylasilabilir: bool = False,
             alici_musteri: str = "", bilinen_musteriler: list[str] | None = None,
-            ek_yasaklar: list[str] | None = None, hesaplanan_teklif: str = "") -> list[Bulgu]:
+            ek_yasaklar: list[str] | None = None, hesaplanan_teklif: str = "", imza: str = "") -> list[Bulgu]:
     bulgular: list[Bulgu] = []
     s = _sade(metin)
 
@@ -117,9 +131,10 @@ def denetle(metin: str, *, fiyat_paylasilabilir: bool = False,
                               "deneme kolisi"))
 
     alici = _sade(alici_musteri)
+    s_ad = s.replace(_sade(imza), " ") if imza else s          # kendi imzamızdaki "Satış", "HijyenLab" sayılmaz
     for ad in bilinen_musteriler or []:
         a = _sade(ad)
-        if len(a) >= 4 and a != alici and re.search(rf"\b{re.escape(a)}\b", s):
+        if len(a) >= 4 and a != alici and not genel_ad_mi(ad) and re.search(rf"\b{re.escape(a)}\b", s_ad):
             bulgular.append(Bulgu("baska_musteri", "Başka bir müşterinin adı geçiyor", ad))
 
     return bulgular

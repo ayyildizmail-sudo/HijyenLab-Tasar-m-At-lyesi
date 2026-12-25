@@ -120,7 +120,7 @@ CEVIRI = [
     ("<b>Fotoğraf ve sevkiyat</b>Ürün fotoğrafını paylaşırız; kalan %50 ile sevk edilir.", "<b>Photo and shipping</b>We share a photo of your order; it ships on the remaining 50%."),
     ("Ticari koşullar", "Terms"),
     ("<li>Baskı klişesi renk başına tek seferlik ücretlendirilir; aynı tasarımla tekrar siparişte klişe bedeli alınmaz.</li>", "<li>Printing plates are charged once per colour; repeat orders with the same design carry no plate cost.</li>"),
-    ("<li>Kargo koli başına ücretlendirilir; Bodrum teslimatlarında nakliye ücreti yoktur.</li>", "<li>Shipping is charged per carton; delivery within Bodrum is free.</li>"),
+    ("<li>Kargo koli başına ücretlendirilir.</li>", "<li>Shipping is charged per carton.</li>"),
     ("<li>Numune ücretsizdir. Her çeşitten baskısız tek deneme kolisi ise ücretlidir.</li>", "<li>Samples are free. A plain trial carton of each product is charged.</li>"),
     ("<li>Üretim süresi: onay ve ön ödemeden sonra yaklaşık 25 gün; tekrar siparişte yaklaşık 20 gün.</li>", "<li>Lead time: about 25 days after approval and advance payment; about 20 days for repeat orders.</li>"),
     ("<li>Teklifler 15 gün geçerlidir; fiyatlara KDV dahil değildir.</li>", "<li>Quotes are valid for 15 days; prices exclude VAT.</li>"),

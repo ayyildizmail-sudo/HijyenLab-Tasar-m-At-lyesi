@@ -1,16 +1,30 @@
 {% extends "base.html" %}
 {% block icerik %}
 <h2>Onay bekleyen taslaklar ({{ liste|length }})</h2>
+{% if belirsizler %}<div class="kart hatali"><h3>Bu mailler gitmiş olabilir</h3>
+  <p>Gönderirken bağlantı koptu. Önce mail kutunuzun <b>Gönderilmiş</b> klasörüne bakın, sonra birini seçin. Siz seçmeden yeniden gönderilmez.</p>
+  {% for t in belirsizler %}<div style="border-top:1px solid #e4e7ec;padding:10px 0"><b>{{ t.musteri_ad or t.kime }}</b> → {{ t.kime }} · {{ t.konu }}
+    <details><summary>Metni göster</summary><pre class="kart-metin">{{ t.metin }}</pre></details>
+    <form method="post" action="{{ url_for('taslak_islem', tid=t.id) }}" class="satir" style="margin-top:6px"><input type="hidden" name="csrf" value="{{ csrf }}">
+      <button name="islem" value="gitmis">Baktım, gitmiş</button>
+      <button name="islem" value="gitmemis" class="ikincil" data-sor="Gönderilmiş klasöründe bu maili göremediniz mi? Taslak yeniden onay listesine alınacak.">Baktım, gitmemiş</button></form></div>{% endfor %}
+</div>{% endif %}
 {% for t in liste %}
-<div class="kart">
+<div class="kart{% if t.durum == 'hata' %} hatali{% endif %}" id="t{{ t.id }}">
   <div>
-    <span class="etiket">{{ t.tur }}</span>
+    <span class="etiket">{{ tur_adi.get(t.tur, t.tur) }}</span>
+    {% if t.durum == 'hata' %}<span class="etiket rozet-kirmizi">Gönderilemedi</span>{% endif %}
+    {% if t.mail_istemiyor %}<span class="etiket rozet-kirmizi">{{ t.mail_istemiyor.aciklama }}</span>{% endif %}
+    {% if not t.alici_var %}<span class="etiket rozet-kirmizi">Alıcı adresi yok</span>{% endif %}
+    {% if 'Yabancı dil' in (t.gelen_ozet or '') %}<span class="etiket rozet-sari">Yabancı dil</span>{% endif %}
+    {% if t.denemeden %}<span class="etiket rozet-sari">Denemede onaylandı, gerçekte gitmedi</span>{% endif %}
     {% if t.bulgu_listesi %}<span class="etiket rozet-kirmizi">{{ t.bulgu_listesi|length }} güvenlik bulgusu</span>{% endif %}
-    {% if t.insan_baksin %}<span class="etiket rozet-sari">insan baksın (güven {{ '%.2f'|format(t.guven or 0) }})</span>{% endif %}
+    {% if t.insan_baksin %}<span class="etiket rozet-sari">siz bakın (güven {{ '%.2f'|format(t.guven or 0) }})</span>{% endif %}
     <b>{{ t.musteri_ad or t.kime }}</b> {% if t.musteri_tur %}<span class="soluk">({{ turler.get(t.musteri_tur, t.musteri_tur) }})</span>{% endif %} → {{ t.kime }}
     <span class="soluk">· profil {{ t.profil_surumu or '?' }}</span>
   </div>
 
+  {% if t.durum == 'hata' and t.hata %}<div class="bulgu"><b>Gönderilemedi:</b> {{ t.hata }} Metniniz aşağıda duruyor. Kendiliğinden yeniden gönderilmez.</div>{% endif %}
   {% if t.gelen_metin %}
   <details style="margin:8px 0"><summary>Gelen mail: {{ t.gelen_konu }}</summary>
     <p class="soluk">{{ t.gelen_ozet }}</p>
@@ -26,14 +40,16 @@
   </div>
   {% endif %}
   {% if t.atolye_id %}
-  <div class="bilgi"><b>Atölye'den gelen talebin cevabı.</b> <a class="dugme" href="{{ url_for('teklif_yeni', atolye=t.atolye_id) }}">Teklif hazırla</a></div>
+  <div class="bilgi"><b>Atölye'den gelen talebin cevabı.</b> {% if t.yurt_disi %}Yurt dışı talebi, fiyatı siz belirleyin. <a href="{{ url_for('atolye_talepleri') }}">Talebi gör</a>{% else %}<a class="dugme" href="{{ url_for('teklif_yeni', atolye=t.atolye_id) }}">Teklif hazırla</a>{% endif %}</div>
   {% endif %}
   {% if t.hesaplanan_teklif %}
   <div class="bilgi"><b>Kodla hesaplanan teklif</b> (taslaktaki rakamlar buradan gelir)<pre class="kart-metin">{{ t.hesaplanan_teklif }}</pre></div>
   {% endif %}
 
-  <form method="post" action="{{ url_for('taslak_islem', tid=t.id) }}" onsubmit="tekGonderim(this, event)">
+  <form method="post" action="{{ url_for('taslak_islem', tid=t.id) }}" onsubmit="tekGonderim(this, event)" class="taslak" data-no="{{ t.id }}">
     <input type="hidden" name="csrf" value="{{ csrf }}">
+    {% if not t.alici_var %}<div class="bulgu"><b>Alıcı adresi yok.</b> Müşterinin mail adresini yazın: <input name="kime" type="email" placeholder="adres@firma.com"></div>{% endif %}
+    <div class="bilgi geri-geldi" hidden>Kaydedilmemiş yazınız geri getirildi. <button type="button" class="ikincil" onclick="yaziyiBirak(this)">Vazgeç, eski metne dön</button></div>
     <p><input name="konu" value="{{ t.konu }}" style="width:100%"></p>
     <textarea name="metin">{{ t.metin }}</textarea>
     {% if t.tur in ('tanitim', 'hatirlatma') %}<p class="soluk">Gönderilirken sonuna "listeden çıkma" notu ve şirket bilgisi otomatik eklenir.</p>{% endif %}
@@ -53,12 +69,41 @@
       {% endfor %}
     </div>
     {% endif %}
-    <p><button name="islem" value="gonder" id="gonder{{ t.id }}" {% if t.bulgu_listesi %}disabled{% endif %}>Onayla ve gönder</button>
-       <button name="islem" value="reddet" class="ikincil">Reddet</button></p>
+    <p class="satir"><button name="islem" value="gonder" id="gonder{{ t.id }}" {% if t.bulgu_listesi %}disabled{% endif %}>{{ 'Yeniden dene' if t.durum == 'hata' else 'Onayla ve gönder' }}</button>
+       <button name="islem" value="kaydet" class="ikincil">Kaydet</button>
+       <button name="islem" value="reddet" class="ikincil" data-sor="Bu taslak reddedilsin mi? Mail gönderilmez. Emin misiniz?">Reddet</button></p>
   </form>
 </div>
 {% else %}<div class="kart soluk">Onay bekleyen taslak yok.</div>{% endfor %}
+{% if reddedilen %}<div class="kart"><h3>Son reddettikleriniz</h3>
+  {% for r in reddedilen %}<form method="post" action="{{ url_for('taslak_islem', tid=r.id) }}" class="satir" style="margin:6px 0"><input type="hidden" name="csrf" value="{{ csrf }}">
+    <button name="islem" value="ret_geri_al" class="ikincil">Geri al</button> <span>{{ tur_adi.get(r.tur, r.tur) }} · {{ r.musteri_ad or r.kime }} · <span class="soluk">{{ r.konu }}</span></span></form>{% endfor %}</div>{% endif %}
 <script>
+// Yazılan metnin bu tarayıcıda yedeği: oturum kapanırsa ya da sayfa yenilenirse geri gelir, mail gidince silinir.
+const ON_EK = "taslak-";
+function yedekle(f){
+  const d = {taban: f.dataset.taban, konu: f.konu.value, metin: f.metin.value};
+  try { (d.konu + "\n" + d.metin === d.taban) ? localStorage.removeItem(ON_EK + f.dataset.no) : localStorage.setItem(ON_EK + f.dataset.no, JSON.stringify(d)); } catch(e) {}
+}
+function yaziyiBirak(b){
+  const f = b.closest("form"), i = f.dataset.taban.indexOf("\n");
+  f.konu.value = f.dataset.taban.slice(0, i); f.metin.value = f.dataset.taban.slice(i + 1);
+  localStorage.removeItem(ON_EK + f.dataset.no); b.parentElement.hidden = true;
+}
+document.querySelectorAll("form.taslak").forEach(f => {
+  f.dataset.taban = f.konu.value + "\n" + f.metin.value;
+  try {
+    const d = JSON.parse(localStorage.getItem(ON_EK + f.dataset.no) || "null");
+    if (d && d.konu + "\n" + d.metin !== f.dataset.taban) {
+      if (d.taban === f.dataset.taban) { f.konu.value = d.konu; f.metin.value = d.metin; f.querySelector(".geri-geldi").hidden = false; }
+      else localStorage.removeItem(ON_EK + f.dataset.no);      // metin panelde sonradan değişmiş
+    } else if (d) localStorage.removeItem(ON_EK + f.dataset.no);
+  } catch(e) {}
+  f.addEventListener("input", () => yedekle(f));
+});
+try { const var_ = new Set([...document.querySelectorAll("form.taslak")].map(f => ON_EK + f.dataset.no));
+  Object.keys(localStorage).filter(k => k.startsWith(ON_EK) && !var_.has(k)).forEach(k => localStorage.removeItem(k)); } catch(e) {}
+
 function tekGonderim(form, e){   // çift tıklamayla aynı mail iki kez gönderilmesin
   if(form.dataset.gonderildi){ e.preventDefault(); return; }
   form.dataset.gonderildi = "1";

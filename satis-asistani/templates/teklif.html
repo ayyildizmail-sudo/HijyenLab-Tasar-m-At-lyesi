@@ -14,11 +14,14 @@
         <tr><th>Ürün</th><th>Zemin</th><th>Adet</th><th>Birim</th><th>Ürün bedeli</th><th>Kargo</th><th>Klişe</th><th>Toplam</th></tr>
         {% for s in satirlar %}
         <tr><td>{{ s.urun }}</td><td>{{ s.zemin }}</td><td>{{ tl(s.adet) }} <span class="soluk">({{ s.koli }} koli)</span></td>
-            <td>{{ tl(s.birim) }}</td><td>{{ tl(s.urun_bedeli) }}</td><td>{{ tl(s.kargo) }}</td><td>{{ tl(s.klise) }}</td>
+            <td>{{ tl(s.birim) }}</td><td>{{ tl(s.urun_bedeli) }}</td><td>{{ tl(s.kargo) }}</td><td>{{ tl(s.klise) }}{% if s.renk_sayisi %} <span class="soluk">({{ s.renk_sayisi }} renk)</span>{% endif %}</td>
             <td><b>{{ tl(s.toplam) }} TL</b></td></tr>
         {% for n in s.notlar %}<tr><td colspan="8" class="soluk">Not: {{ n }}</td></tr>{% endfor %}
         {% endfor %}
       </table></div>
+      {% if fark %}<div class="{{ 'uyari' if fark.fark|abs >= 1 else 'bilgi' }}"><b>Müşterinin gördüğü tutar:</b> {{ fark.gorulen }}
+        {% if fark.fark|abs >= 1 %}<br><b>Bu teklif farklı:</b> {{ tl(fark.bizim) }} TL{% if not fark.klise_dahil %} (klişe hariç){% endif %}, müşterinin gördüğünden {{ tl(fark.fark|abs) }} TL {{ 'fazla' if fark.fark > 0 else 'az' }}. Göndermeden önce adet, zemin ve renkleri kontrol edin.
+        {% else %}<br>Bu teklifle aynı.{% endif %}</div>{% endif %}
       <p class="soluk">Tutarlar KDV hariçtir ve fiyatlar.json'dan kodla hesaplanmıştır.</p>
     </div>
     <div class="kart">
@@ -29,18 +32,28 @@
         <input type="hidden" name="csrf" value="{{ csrf }}"><button class="ikincil">Elden / başka yolla gönderdim</button></form>
       <p class="soluk">Mail, onay bekleyenler sayfasına düşer; siz okuyup onaylayınca gider. Gönderimden {{ takip_gun }} gün sonra cevap yoksa takip taslağı hazırlanır.</p>
       {% elif t.durum == 'taslakta' %}
-      <p>Mail taslağı <a href="{{ url_for('taslaklar') }}">onay bekleyenler</a> sayfasında.</p>
+      {% set son = taslaklar|selectattr('tur', 'equalto', 'teklif')|list|last %}
+      {% if son and son.durum == 'hata' %}<p><b style="color:#b42318">Mail gönderilemedi.</b> <a href="{{ url_for('taslaklar') }}#t{{ son.id }}">Yeniden dene</a></p>
+      {% elif son and son.durum in ('belirsiz', 'gonderiliyor') %}<p><b style="color:#b42318">Mail gitmiş olabilir.</b> <a href="{{ url_for('taslaklar') }}">Kontrol et</a></p>
+      {% else %}<p>Mail taslağı <a href="{{ url_for('taslaklar') }}">onay bekleyenler</a> sayfasında.</p>{% endif %}
+      {% elif t.durum == 'suresi_doldu' %}
+      <p>Bu teklifin süresi {{ t.gecerlilik }} tarihinde doldu.</p>
+      <form method="post" action="{{ url_for('teklif_islem', tid=t.id, islem='yenile') }}" style="display:inline">
+        <input type="hidden" name="csrf" value="{{ csrf }}"><button>Teklifi yenile (bugünkü fiyatla)</button></form>
       {% endif %}
-      {% if t.durum in ('gonderildi', 'cevap_geldi', 'taslakta', 'hazirlandi') %}
-      <form method="post" action="{{ url_for('teklif_islem', tid=t.id, islem='kabul') }}" style="display:inline">
+      {% if t.durum in ('gonderildi', 'cevap_geldi', 'taslakta', 'hazirlandi', 'suresi_doldu') %}
+      <form method="post" action="{{ url_for('teklif_islem', tid=t.id, islem='kabul') }}" style="display:inline" data-sor="Teklif 'Kabul edildi' olarak işaretlensin mi? Emin misiniz?">
         <input type="hidden" name="csrf" value="{{ csrf }}"><button>Kabul edildi</button></form>
-      <form method="post" action="{{ url_for('teklif_islem', tid=t.id, islem='ret') }}" style="display:inline">
+      <form method="post" action="{{ url_for('teklif_islem', tid=t.id, islem='ret') }}" style="display:inline" data-sor="Teklif 'Reddedildi' olarak işaretlensin mi? Emin misiniz?">
         <input type="hidden" name="csrf" value="{{ csrf }}"><button class="tehlike">Reddedildi</button></form>
+      {% elif t.durum in ('kabul', 'ret') %}
+      <form method="post" action="{{ url_for('teklif_islem', tid=t.id, islem='duzelt') }}" style="display:inline" data-sor="Teklif önceki durumuna dönsün mü?">
+        <input type="hidden" name="csrf" value="{{ csrf }}"><button class="ikincil">Durumu düzelt</button></form>
       {% endif %}
       <p style="margin-top:10px"><a href="{{ url_for('teklif_yeni') }}">Yeni teklif</a> · <a href="{{ url_for('teklifler') }}">Tüm teklifler</a></p>
     </div>
     {% if taslaklar %}<div class="kart"><b>Bu teklifin mailleri</b>
-      {% for x in taslaklar %}<div class="soluk">{{ 'Teklif maili' if x.tur == 'teklif' else 'Takip maili' }} · {{ x.durum }} · {{ x.gonderim or x.olusturma }}</div>{% endfor %}</div>{% endif %}
+      {% for x in taslaklar %}<div class="soluk">{{ 'Teklif maili' if x.tur == 'teklif' else 'Takip maili' }} · {{ {'onay_bekliyor': 'onayınızı bekliyor', 'gonderildi': 'gönderildi', 'reddedildi': 'reddedildi', 'hata': 'gönderilemedi', 'belirsiz': 'gitmiş olabilir', 'gonderiliyor': 'gönderiliyor', 'deneme': 'deneme'}.get(x.durum, x.durum) }} · {{ x.gonderim or x.olusturma }}</div>{% endfor %}</div>{% endif %}
   </div>
 </div>
 {% endblock %}

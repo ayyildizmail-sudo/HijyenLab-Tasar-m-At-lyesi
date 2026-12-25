@@ -15,7 +15,7 @@ def test_bm12_renkli_yeni_fiyat():
 
 
 def test_bm545_renkli_yeni_fiyat():
-    assert th.hesapla("BM545", zemin="lacivert", on_renkler=["altın"]).birim == 2.80
+    assert th.hesapla("BM545", zemin="lacivert", on_renkler=["altın"]).birim == 2.90
 
 
 def test_klise_zemin_dahil_beyaz_haric():

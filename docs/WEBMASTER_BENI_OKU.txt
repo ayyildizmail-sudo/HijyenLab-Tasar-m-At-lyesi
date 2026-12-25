@@ -63,7 +63,7 @@ Veritabanı (SQLite), Node, PHP, root GEREKMEZ.
       Uygun görürseniz açın ve bize haber verin; şifresini Hakan Bey girecek, panel ayarını biz yapacağız.
 
 Bu kadar. Şifreleri (mail şifresi, panel şifresi, yedek şifresi) Hakan Bey kendisi girecek;
-size ve bize iletilmiyor.
+size ve bize iletilmiyor. Panel şifresi en az 16 karakter olmalı, kısaysa panel açılmaz.
 
 Yeni sitede kullanılabilecek dosyalar (yeni site paketinin talimatı farklıysa o geçerlidir):
 - tanitim/HijyenLab_Katalog.pdf ve tanitim/sektor/*.pdf: sitedeki "Kataloğu indir" düğmesi için.

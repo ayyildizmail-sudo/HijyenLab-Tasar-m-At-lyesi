@@ -146,13 +146,13 @@ def test_panel_teklif_akisi(sahte_gorsel):
     import panel
     panel.app.config["TESTING"] = True
     c = panel.app.test_client()
-    c.post("/giris", data={"sifre": "test-sifre"})
+    c.post("/giris", data={"sifre": "test-sifre-uzun-1"})
     with c.session_transaction() as s:
         csrf = s["csrf"]
     with open(LOGO, "rb") as f:
         r = c.post("/teklif/yeni", data={"csrf": csrf, "firma": "Deniz Restoran", "eposta": "info@deniz.com",
                                          "teslim_yeri": "Bodrum", "urun1": "BM545", "zemin1": "beyaz",
-                                         "renkler1": "siyah", "logo": (f, "logo.png")},
+                                         "renk1": "siyah", "logo": (f, "logo.png")},
                    content_type="multipart/form-data")
     assert r.status_code == 302 and "/teklif/" in r.headers["Location"]
     tid = int(r.headers["Location"].rstrip("/").split("/")[-1])

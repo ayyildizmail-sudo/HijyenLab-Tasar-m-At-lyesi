@@ -3,7 +3,8 @@
 <h2>Listeden çıkanlar</h2>
 <div class="kart"><p class="soluk">Bu adreslere bir daha tanıtım maili gitmez. Bütün bir alan adını engellemek için <code>@firma.com</code> yazın.</p>
 <form method="post"><input type="hidden" name="csrf" value="{{ csrf }}"><input name="eposta" placeholder="adres@firma.com"> <button>Ekle</button></form></div>
-<div class="kart tablo"><table><tr><th>Adres</th><th>Sebep</th><th>Tarih</th></tr>
-{% for k in liste %}<tr><td>{{ k.eposta }}</td><td>{{ k.sebep }}</td><td class="soluk">{{ k.tarih }}</td></tr>
-{% else %}<tr><td colspan="3" class="soluk">Boş</td></tr>{% endfor %}</table></div>
+<div class="kart tablo"><table><tr><th>Adres</th><th>Sebep</th><th>Tarih</th><th></th></tr>
+{% for k in liste %}<tr><td>{{ k.eposta }}</td><td>{{ k.sebep }}</td><td class="soluk">{{ k.tarih }}</td>
+<td><form method="post" data-sor="{% if kendi_cikti(k.sebep) %}DİKKAT: Bu kişi listeden çıkmayı KENDİSİ istedi. Yeniden tanıtım maili göndermek yasal sorun olabilir. {% endif %}{{ k.eposta }} geri alınsın mı? Emin misiniz?"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="eposta" value="{{ k.eposta }}"><button class="ikincil" name="islem" value="geri_al">Geri al</button></form></td></tr>
+{% else %}<tr><td colspan="4" class="soluk">Boş</td></tr>{% endfor %}</table></div>
 {% endblock %}

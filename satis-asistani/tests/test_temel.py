@@ -92,7 +92,7 @@ def test_tanitim_akisi_limit_kara_liste_denetim(monkeypatch):
     with vt.baglanti() as con:
         taslaklar = con.execute("SELECT * FROM taslak ORDER BY id").fetchall()
     assert taslaklar[0]["kime"] == "info@isletme2.com"  # en yüksek puan önce
-    assert all(t["profil_surumu"] == "2026-12-10" and t["bulgular"] == "[]" for t in taslaklar)
+    assert all(t["profil_surumu"] == "2026-12-25" and t["bulgular"] == "[]" for t in taslaklar)
     ids = [t["id"] for t in taslaklar]
     assert "DENEME" in islemler.taslak_gonder(ids[0])
     assert "DENEME" in islemler.taslak_gonder(ids[1], konu="Düzenlenmiş konu")
@@ -101,7 +101,7 @@ def test_tanitim_akisi_limit_kara_liste_denetim(monkeypatch):
         giden = con.execute("SELECT * FROM mail WHERE yon='giden' ORDER BY id").fetchall()
         assert giden[1]["konu"] == "Düzenlenmiş konu" and "ÇIKAR" in giden[0]["metin"]
         d = con.execute("SELECT * FROM denetim ORDER BY id").fetchall()
-        assert len(d) == 2 and d[0]["olay"] == "gonderildi" and d[0]["profil_surumu"] == "2026-12-10"
+        assert len(d) == 2 and d[0]["olay"] == "gonderildi" and d[0]["profil_surumu"] == "2026-12-25"
         assert d[0]["ai_metni"].startswith("Merhaba")
 
 
@@ -181,7 +181,7 @@ def test_gelen_cevap_listeden_cikma_geri_donme(monkeypatch):
 def test_gelen_kutusu_uid_takibi(monkeypatch):
     cagri = []
 
-    def sahte_getir(son_uid, uidvalidity, klasor="INBOX"):
+    def sahte_getir(son_uid, uidvalidity, klasor="INBOX", **k):
         cagri.append((son_uid, uidvalidity))
         return 777, 12, [gelen("a@b.com", "Bülten", "x", otomatik=True, uid=12)]
 
@@ -244,7 +244,7 @@ def test_panel_giris_sayfalar_ve_cikis():
     assert c.get("/").status_code == 302
     c.get("/giris")
     assert c.post("/giris", data={"sifre": "yanlis"}).status_code == 200
-    c.post("/giris", data={"sifre": "test-sifre"})
+    c.post("/giris", data={"sifre": "test-sifre-uzun-1"})
     for yol in ("/", "/taslaklar", "/gelen", "/musteriler", "/kara-liste", "/denetim"):
         assert c.get(yol).status_code == 200, yol
     assert c.post("/musteri/ekle", data={"ad": "X"}).status_code == 400  # CSRF yok

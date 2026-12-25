@@ -82,7 +82,7 @@ Sonra `.env` dosyasını açıp doldurun:
 | `MAIL_SIFRESI` | Mail sağlayıcınızın **uygulama şifresi** bölümünden alın. Normal şifrenizi yazmayın. |
 | `IMAP_SUNUCU` / `SMTP_SUNUCU` | Sağlayıcınızın ayar sayfasından alın (aşağıdaki tabloya bakın). |
 | `YASAK_TERIMLER` | İsteğe bağlı: müşteriye asla yazılmaması gereken terimler, virgülle |
-| `PANEL_SIFRESI` | Kendiniz belirleyin. |
+| `PANEL_SIFRESI` | Kendiniz belirleyin, en az 16 karakter (kısaysa panel açılmaz). |
 
 | Sağlayıcı | IMAP | SMTP |
 |---|---|---|
@@ -106,7 +106,7 @@ Tarayıcıda **http://127.0.0.1:5000** adresini açın ve panel şifrenizle giri
 1. **Gelen kutusu → Kontrol et:** Gelen mailler sınıflandırılır, gerekenlere cevap taslağı hazırlanır.
 2. **Müşteri bul:** Bir ilçe yazın, örneğin Bodrum, Marmaris veya Fethiye. Bulunan işletmeler öncelik puanına göre sıralanır. Puanı sektör, Bodrum'da olması, zincir olması ve e-postası bulunması belirler.
 3. **Tanıtım taslakları → Taslak yaz:** Önce 5–10 işletmeyle başlayın.
-4. **Onay bekleyenler:** Taslakları okuyun, gerekirse düzeltin, gönderin.
+4. **Onay bekleyenler:** Taslakları okuyun, gerekirse düzeltin, gönderin. **Kaydet** metni göndermeden saklar. Gönderilemeyen mail listede "Gönderilemedi" olarak kalır; bağlantı yarıda koptuysa "gitmiş olabilir" bölümüne düşer ve siz Gönderilmiş klasörüne bakmadan yeniden gitmez. Reddettiğiniz taslağı sayfanın altından geri alabilirsiniz.
 5. **Telefon listesi:** E-postası olmayan işletmeler (çoğu kebapçı ve fast food böyledir) sektörüne göre telefon konuşma notuyla listelenir. Aradıktan sonra Arandı / İlgileniyor / İlgilenmiyor olarak işaretlersiniz. WhatsApp kullanılmaz. Aynı liste CSV olarak da indirilir.
 
 Deneme modunda birkaç gün kullanıp taslakları beğendiğinizde `.env` içinde `DENEME_MODU=0` yapın.

@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import json
 import math
+import re
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -31,6 +32,13 @@ def klise_rengi_sayisi(on_renkler: list[str], arka_renkler: list[str] | None = N
     renkler = {r.strip().lower() for r in on_renkler + (arka_renkler or [])}
     renkler.add(zemin.strip().lower())
     return len(renkler - BEYAZ_ADLARI)
+
+
+def kargosuz_mu(teslim_yeri: str, fiyatlar: dict) -> bool:
+    """Teslim yerinde Bodrum geçiyor mu ("Yalıkavak, Bodrum", "Muğla / Bodrum")? Sokak adı ve bodrum kat sayılmaz."""
+    s = (teslim_yeri or "").replace("İ", "i").replace("I", "ı").lower()
+    return any(re.search(rf"(?<!\w){re.escape(y)}(?!\w)(?!\s*(kat|mah|mh|cad|cd|sok|sk|bul))", s)
+               for y in fiyatlar["kargosuz_teslim_yerleri"])
 
 
 @dataclass
@@ -54,7 +62,7 @@ def hesapla(urun_kodu: str, adet: int | None = None, zemin: str = "beyaz",
     u = f["urunler"][urun_kodu]
     if u.get("beyaz") is None:
         raise ValueError(f"{u['ad']}: fiyat otomatik hesaplanmaz ({u.get('not', 'teklif ile')}).")
-    renkli = zemin.strip().lower() not in BEYAZ_ADLARI
+    renkli = zemin.strip().lower() not in BEYAZ_ADLARI and not baskisiz
     notlar: list[str] = []
 
     min_adet = u["min_renkli"] if renkli else u["min_beyaz"]
@@ -74,9 +82,9 @@ def hesapla(urun_kodu: str, adet: int | None = None, zemin: str = "beyaz",
     birim = u["renkli"] if renkli else u["beyaz"]
     urun_bedeli = round(adet * birim, 2)
 
-    if any(teslim_yeri.strip().lower().startswith(y) for y in f["kargosuz_teslim_yerleri"]):
+    if kargosuz_mu(teslim_yeri, f):
         kargo = 0.0
-        notlar.append("Bodrum teslim: kargo ücreti yok.")
+        notlar.append("Bodrum teslim, kargo ücretsiz.")
     else:
         kargo = koli * f["kargo_koli_basi"]
 

@@ -14,7 +14,7 @@ KOK = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(KOK))
 os.environ["VERITABANI"] = os.path.join(tempfile.mkdtemp(), "test.db")
 os.environ["DENEME_MODU"] = "1"
-os.environ["PANEL_SIFRESI"] = "test-sifre"
+os.environ["PANEL_SIFRESI"] = "test-sifre-uzun-1"
 os.environ["GUNLUK_TANITIM_LIMITI"] = "2"
 os.environ["MAIL_ADRESI"] = "info@hijyenlab.com"
 os.environ["GONDERIM_PENCERESI"] = "0"

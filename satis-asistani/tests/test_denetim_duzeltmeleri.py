@@ -38,13 +38,13 @@ def test_sorunlu_mail_gelen_kutusunu_kilitlemez(monkeypatch):
     kutu = [gelen("a@a.com", metin="zehir", uid=10, message_id="<z@x>"),
             gelen("b@b.com", metin="5000 adet BM12 teklif", uid=11, message_id="<t@x>")]
 
-    def getir(son_uid, uv, klasor="INBOX"):
-        m = [x for x in kutu if x["uid"] > son_uid]
-        return 1, (m[-1]["uid"] if m else son_uid), m
+    def getir(son_uid, uv, klasor="INBOX", tekrar=None):
+        m = [x for x in kutu if x["uid"] > son_uid or x["uid"] in (tekrar or [])]
+        return 1, max([son_uid] + [x["uid"] for x in m]), m
     monkeypatch.setattr(eposta, "yeni_mailleri_getir", getir)
-    for _ in range(3):
-        sonuc = islemler.gelen_kutusunu_isle(ilerleme=lambda s: None)
-    assert sonuc.get("islenemedi") == 1 and sonuc.get("cevap_taslagi") == 1
+    sonuclar = [islemler.gelen_kutusunu_isle(ilerleme=lambda s: None) for _ in range(3)]
+    assert sonuclar[0].get("cevap_taslagi") == 1        # sonraki mail beklemeden işlenir
+    assert sonuclar[2].get("islenemedi") == 1
     with vt.baglanti() as con:
         assert con.execute("SELECT kategori FROM mail WHERE kimden='a@a.com'").fetchone()[0] == "islenemedi"
         assert con.execute("SELECT COUNT(*) FROM taslak WHERE kime='b@b.com'").fetchone()[0] == 1
@@ -279,15 +279,15 @@ def test_panel_giris_deneme_siniri(monkeypatch):
     c = panel.app.test_client()
     for _ in range(5):
         c.post("/giris", data={"sifre": "yanlis"})
-    assert c.post("/giris", data={"sifre": "test-sifre"}).status_code == 429
+    assert c.post("/giris", data={"sifre": "test-sifre-uzun-1"}).status_code == 429
 
 
 def test_panel_turkce_karakterli_sifre(monkeypatch):
     import panel
-    monkeypatch.setattr(panel, "AYAR", dataclasses.replace(panel.AYAR, panel_sifresi="Güçlü-Şifre-İ"))
+    monkeypatch.setattr(panel, "AYAR", dataclasses.replace(panel.AYAR, panel_sifresi="Güçlü-Şifre-İğneAda"))
     c = panel.app.test_client()
     assert c.post("/giris", data={"sifre": "yanlış-ğü"}).status_code == 200      # 500 değil
-    assert c.post("/giris", data={"sifre": "Güçlü-Şifre-İ"}).status_code == 302
+    assert c.post("/giris", data={"sifre": "Güçlü-Şifre-İğneAda"}).status_code == 302
 
 
 def test_panel_varsayilan_sifreyle_acilmaz(monkeypatch):
@@ -304,7 +304,7 @@ def test_olasi_cikis_panelden_onaylanir():
         mid = con.execute("INSERT INTO mail (yon, kimden, konu, metin, cikis_incele, insan_baksin) "
                           "VALUES ('gelen', 'x@x.com', 'k', 'istemiyoruz', 1, 1)").lastrowid
     c = panel.app.test_client()
-    c.post("/giris", data={"sifre": "test-sifre"})
+    c.post("/giris", data={"sifre": "test-sifre-uzun-1"})
     with c.session_transaction() as s:
         csrf = s["csrf"]
     assert "olası listeden çıkma" in c.get("/").get_data(as_text=True)
