@@ -563,7 +563,8 @@ def imza_en() -> str:
 
 # --- Atölye'den gelen talebin notu ----------------------------------------------------------
 
-YURT_DISI_EN_AZ_KOLI = 36      # özel koku ve yurt dışı siparişte Atölye'nin alt sınırı
+# Yurt dışında özel kokunun alt sınırı (1 palet = 36 koli); Atölye'deki kuralla aynı
+YURT_DISI_KOKU_KOLI_OSHIBORI, YURT_DISI_KOKU_KOLI = 36, 72
 
 
 def atolye_notu(notlar: str) -> dict:
@@ -625,7 +626,8 @@ def ozel_koku_uyarisi(ozel_koku: str, urun_kodu: str = "", adet: int | None = No
     f = fiyatlar()
     sinir = f["ozel_koku_min_adet_oshibori"] if urun_kodu == "OSHIBORI" else f["ozel_koku_min_adet"]
     if koli is not None:
-        return "" if koli >= YURT_DISI_EN_AZ_KOLI else f"Özel koku yurt dışında en az {YURT_DISI_EN_AZ_KOLI} koli içindir."
+        en_az = YURT_DISI_KOKU_KOLI_OSHIBORI if urun_kodu == "OSHIBORI" else YURT_DISI_KOKU_KOLI
+        return "" if koli >= en_az else f"Özel koku yurt dışında bu üründe en az {en_az} koli ({en_az // 36} palet) içindir."
     if adet is not None and adet < sinir:
         return f"Özel koku bu üründe en az {sinir:,} adet içindir.".replace(",", ".")
     return ""

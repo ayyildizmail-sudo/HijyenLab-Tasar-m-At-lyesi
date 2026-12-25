@@ -436,3 +436,15 @@ def test_uzun_not_4000_harfe_kadar_saklanir_ve_numara_kaybolmaz(panel_):
     son = _hepsi("SELECT * FROM atolye_talep ORDER BY id DESC")[0]
     assert (len(son["notlar"]), son["talep_no"]) == (4000, "t-cok-uzun")
     assert "/teklif/yeni?atolye=" in _giris(panel_).get("/atolye").get_data(as_text=True)
+
+
+# --- Yurt dışında özel koku: Oshibori 36, diğer ürünler 72 koli ------------------------------
+
+@pytest.mark.parametrize("urun,koli,uyari", [
+    ("Oshibori", 35, "36 koli"), ("Oshibori", 36, ""), ("25 × 30 cm Rulo Islak Havlu", 40, "72 koli"),
+    ("25 × 30 cm Rulo Islak Havlu", 71, "72 koli"), ("25 × 30 cm Rulo Islak Havlu", 72, "")])
+def test_yurt_disi_ozel_koku_siniri(panel_, urun, koli, uyari):
+    _gonder(panel_, sehir="DE", urun=urun, adet=f"{koli} koli", telefon="",
+            **{"not": "Baskı: Logolu / baskılı\nÖzel koku: Lavanta\nYurt dışı · dil de"})
+    s = _giris(panel_).get("/atolye").get_data(as_text=True)
+    assert ("Özel koku yurt dışında" in s) == bool(uyari) and (not uyari or f"en az {uyari}" in s)
