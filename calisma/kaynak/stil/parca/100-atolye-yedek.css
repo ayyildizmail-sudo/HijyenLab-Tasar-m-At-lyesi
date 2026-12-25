@@ -8,3 +8,7 @@ html body .hl-at .hl-yedek-d a{display:inline-flex;align-items:center;justify-co
 html body .hl-at .hl-yedek-wa{background:#128c4a;color:#fff}
 html body .hl-at .hl-yedek-ep{background:#fff;color:#1638c4;border:2px solid #1638c4}
 @media(max-width:560px){html body .hl-at .hl-yedek-d a{flex:1 1 100%}}
+/* atölye açılırken: boş ekran yerine kısa yazı */
+html body .hl-at .hl-yukle{position:absolute;left:0;right:0;top:min(50%,320px);z-index:2;margin:0;padding:0 24px;text-align:center;font:600 18px/1.5 Blinker,"Noto Sans Arabic",Helvetica,Arial,sans-serif;color:#0b2286;pointer-events:none}
+html:lang(ru) body .hl-at .hl-yukle,html:lang(bg) body .hl-at .hl-yukle,html:lang(el) body .hl-at .hl-yukle{font-family:Commissioner,HLYedekK,Blinker,HLYedek,Helvetica,Arial,sans-serif}
+@media (max-width:760px){html body .hl-at .hl-yukle{display:none}html.hl-tam-acik body .hl-at .hl-yukle{display:block;position:fixed;top:45%;z-index:2147483002}}
