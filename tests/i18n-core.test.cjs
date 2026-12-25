@@ -85,3 +85,10 @@ test('etiket öneki ayrı çevrilir; sayılar dilin biçimiyle; 1/2/3 renk, koku
     for (const v of Object.values(dict)) for (const m of v.matchAll(/(?<![\d.,])\d{1,3}(?:[.,   ]\d{3})+(?!\d)/g)) assert.equal(m[0], new Intl.NumberFormat(I.LOCALES[lang]).format(Number(m[0].replace(/\D/g, ''))), lang + ': ' + v.slice(0, 60));
   }
 });
+test('zaten çevrilmiş ürün adı ikinci kez çevrilmez', () => {
+  const ar = I.create('ar'); ar.register('ar', { 'Oshibori': 'أوشيبوري (Oshibori)' });
+  const once = ar.t('Oshibori · deneme');
+  assert.equal(once, 'أوشيبوري (Oshibori) · deneme');
+  assert.equal(ar.t(once), once);
+  assert.equal(ar.t(once + ': x Oshibori y'), once + ': x أوشيبوري (Oshibori) y');
+});
