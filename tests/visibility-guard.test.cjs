@@ -26,3 +26,10 @@ test('guard is loaded after app.js and blocks approval in capture phase',()=>{
  const html=fs.readFileSync('frontend/index.html','utf8');assert(html.indexOf('visibility-guard.js')>html.indexOf('app.js?'));
  const src=fs.readFileSync('frontend/visibility-guard.js','utf8');assert(src.includes("addEventListener('click', guard, true)"));
 });
+test('thin line art on an opaque white picture is a logo, a few specks are not',()=>{
+ const line=img(400,200,(x,y)=>y===100||x===200?[20,20,20,255]:[255,255,255,255]);
+ for(const ground of ['#ffffff','#17263b']){const m=guard.measure(line,ground);assert.equal(m.thin,true,ground);assert.equal(m.empty,false);assert.equal(m.invisible,false);}
+ const speck=guard.measure(img(400,200,(x,y)=>x<7&&y<7?[20,20,20,255]:[255,255,255,255]),'#ffffff');assert.equal(speck.thin,false);assert.equal(speck.empty,true);
+ assert.equal(guard.measure(text([16,47,89]),'#ffffff').thin,false);
+ const src=fs.readFileSync('frontend/visibility-guard.js','utf8');assert(src.includes('decode(s.logo, 2400)'));
+});

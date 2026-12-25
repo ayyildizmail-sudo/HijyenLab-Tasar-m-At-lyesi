@@ -895,6 +895,9 @@
  "Bu görselden tek bir yaklaşık önizleme oluşturulamadı. Başka bir görsel yükleyebilir veya aşağıdaki iletişim düğmelerinden yardım alabilirsiniz.": [
   "app.js"
  ],
+ "Logonuzda çok ince çizgiler var, baskıda kaybolabilir. Devam ederseniz tasarımı ekibimiz kontrol eder.": [
+  "visibility-guard.js"
+ ],
  "Logonuzda renk geçişi var, bu baskıda düz renk kullanılıyor. Düz renkli logonuzu yükleyin ya da WhatsApp’tan bize yazın, birlikte uyarlayalım.": [
   "print-inks-ui.js"
  ],
