@@ -4,6 +4,7 @@ Aynı müşteriler üst üste kullanılmaz. Yeni görselden önce buraya bakıl�
 
 | Müşteri | Son kullanım |
 |---|---|
+| Uluova Süt | 8 Ocak 2027, "Uluova × HijyenLab" ortak videosu (Uluova onayı bekleniyor) |
 | Manca | 30 Aralık 2026, "Bir paket nasıl giyinir?" videosu |
 | Şekerci Hacı Cevat Efendi | 28 Aralık 2026, "Tadı damakta. Şekeri parmakta." (paket bizim tasarım önerimiz, gerçek paketi beyaz) |
 | Four Seasons Istanbul | 27 Aralık 2026, "Hoş geldiniz." |

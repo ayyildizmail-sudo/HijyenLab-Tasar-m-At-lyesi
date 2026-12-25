@@ -1,0 +1,4 @@
+const {chromium}=require('playwright');const [,,a,n,N]=process.argv;(async()=>{const b=await chromium.launch({args:['--allow-file-access-from-files','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']}),p=await b.newPage({viewport:{width:1080,height:1920}});p.on('pageerror',e=>console.log('HATA',e.message));p.on('console',e=>e.type()=='error'&&console.log(e.text()));await p.goto('file://'+__dirname+'/bizim.html');await p.waitForFunction(()=>window.hazir,null,{timeout:60000});
+if(a=='t'){console.log(await p.evaluate(()=>SONU));for(const t of n.split(',')){const z=Date.now();await p.evaluate(t=>kare(+t),t);await p.screenshot({path:`bizim_${t}.jpg`,type:'jpeg',quality:88});console.log(t,Date.now()-z)}}
+else for(let i=+a;i<+N;i+=+n){await p.evaluate(t=>kare(t),i/30);await p.screenshot({path:`kare_bizim/${String(i).padStart(4,'0')}.jpg`,type:'jpeg',quality:95})}
+await b.close()})()

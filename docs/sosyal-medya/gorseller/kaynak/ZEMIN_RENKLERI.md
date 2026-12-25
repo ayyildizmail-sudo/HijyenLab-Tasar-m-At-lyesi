@@ -24,4 +24,4 @@ CSS: `radial-gradient(circle at 32% 24%, IŞIK, ZEMİN 72%)`
 - Zemin, paketin rengine yakın seçilmez.
 - Koyu ve canlı zeminde havlu için `hesap_geldi/N_koyu.png` kullanılır (opak, gri görünmez).
 
-**Plan:** 26 Ara kobalt (yapıldı) · 27 Ara krem (yapıldı) · 28 Ara fıstık yeşili (yapıldı) · 29 Ara ağaç videosu (koyu) · 30 Ara Manca videosu (domates kırmızısı, yapıldı) · sonraki gönderi kobalt.
+**Plan:** 26 Ara kobalt (yapıldı) · 27 Ara krem (yapıldı) · 28 Ara fıstık yeşili (yapıldı) · 29 Ara ağaç videosu (koyu) · 30 Ara Manca videosu (domates kırmızısı, yapıldı) · sonraki gönderi kobalt. · 8 Oca Uluova ortak videosu (çimen yeşili, yonca dokulu, #3f6a2e; onay bekleniyor), 7 ve 9 Ocak yeşil olmasın.
