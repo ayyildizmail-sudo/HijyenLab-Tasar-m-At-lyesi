@@ -120,8 +120,9 @@ test('rate-limited lead shows a clear busy message and a WhatsApp continue link 
  f.get('requestConsent').checked=true;await f.get('requestSend').onclick();
  assert.equal(f.get('requestStatus').textContent,api.BUSY_MESSAGE);assert.match(api.BUSY_MESSAGE,/WhatsApp/);assert.equal(f.get('requestWhatsApp').hidden,false);assert.match(f.get('requestWhatsApp').href,/^https:\/\/wa\.me\/905425699869\?text=/);
  assert.match(messages[0],/formdan gönderemedim/);assert.match(messages[0],/Adet: 625/);assert(!messages[0].includes('Test kişi'),'mesaja ad eklenmez');
- // Başka hata türünde WhatsApp bağlantısı çıkmaz; pencere yeniden açılınca gizlenir.
- status=503;f.get('requestCancel').onclick();f.get('requestComplete').onclick();assert.equal(f.get('requestWhatsApp').hidden,true);f.get('requestConsent').checked=true;await f.get('requestSend').onclick();assert.equal(f.get('requestWhatsApp').hidden,true);assert.match(f.get('requestStatus').textContent,/doğrulanamadı/);
+ // Pencere yeniden açılınca bağlantı gizlenir; sunucu hatasında yeniden çıkar, kayıt başarılı olunca kaybolur.
+ status=503;f.get('requestCancel').onclick();f.get('requestComplete').onclick();assert.equal(f.get('requestWhatsApp').hidden,true);f.get('requestConsent').checked=true;await f.get('requestSend').onclick();assert.equal(f.get('requestWhatsApp').hidden,false);assert.match(messages[1],/Adet: 625/);assert.match(f.get('requestStatus').textContent,/doğrulanamadı/);assert.equal(f.get('requestSend').disabled,false);
+ status=200;await f.get('requestSend').onclick();assert.equal(f.get('requestWhatsApp').hidden,true);assert.match(f.get('requestStatus').textContent,/kaydedildi/);
 });
 // Denetim Y2: yabancı dilde "Bana ulaşın" düğmesi yok (yurt dışı müşteri yalnız yurt dışı teklif formunu kullanır);
 // Türkçede (ya da çok dil katmanı yokken) düğme eskisi gibi var.
