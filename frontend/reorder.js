@@ -54,16 +54,26 @@
     const all = s.getAll(); all.onsuccess = () => { for (const rec of all.result || []) if (!fresh(rec, now)) s.delete(rec.code); }; return all;
   });
 
-  let current = null, currentKey = '';
+  let current = null, currentKey = '', currentTotal = null;
   function code() { return current ? current.c : null; }
-  // Aynı teklif bilgisi için aynı kodu verir; bilgi değişince yeni kod üretir. Teklif görseli, mesaj ve tekrar sipariş aynı kodu kullanır.
+  // Ekrandaki tasarımın kimliği: ön yüz, ek logolar, arka yüz. Koda ve bağlantıya yazılmaz, yalnız "değişti mi" diye bakılır.
+  function designKey(printed) {
+    if (!printed) return '';
+    let front = '', rear = null;
+    try { front = root.designFingerprint?.() || ''; } catch { front = ''; }
+    try { rear = root.rearQuoteSnapshot?.() || null; } catch { rear = null; }
+    return [front, rear && { ...rear, revision: 0 }];
+  }
+  // Aynı teklif bilgisi için aynı kodu verir; ürün, adet, koku, tasarım ya da fiyat (o.t) değişince yeni kod üretir. Teklif görseli, mesaj ve tekrar sipariş aynı kodu kullanır.
   function ensure(o) {
     if (!o || !PRODUCTS.includes(o.p)) return null;
-    const key = JSON.stringify([o.p, o.l, o.f, o.q, o.m]);
+    // Toplamı yalnız teklif görseli bildirir; bildirmeyen çağrı (özet paneli, mesaj) son toplamı değiştirmez.
+    const total = o.t === undefined ? currentTotal : o.t;
+    const key = JSON.stringify([o.p, o.l, o.f, o.q, o.m, total, designKey(o.m !== 'unprinted')]);
     if (key !== currentKey || !current) {
       const next = normalize({ v: 1, c: newCode(), p: o.p, l: o.l, f: o.f, q: o.q, m: o.m || 'printed' });
       if (!next) return null;
-      current = next; currentKey = key;
+      current = next; currentKey = key; currentTotal = total;
     }
     return current.c;
   }

@@ -12,6 +12,18 @@ assert.equal(R.fileName(), 'HijyenLab-On-Teklif-' + a + '.jpg');
 const b = R.ensure({ ...o, q: 10400 });
 assert.notEqual(b, a, 'adet değişince yeni kod');
 assert.equal(R.ensure({ ...o, p: 'YOK' }), null, 'bilinmeyen ürün');
+{ // Tasarım ya da fiyat değişince yeni kod; değişmeyince aynı kod. Baskısız üründe tasarım sayılmaz.
+  let design = 'yeşil', rear = { revision: 1, instagram: 'mercan' };
+  globalThis.designFingerprint = () => design; globalThis.rearQuoteSnapshot = () => rear;
+  const p = { ...o, t: 100 }, first = R.ensure(p);
+  rear = { revision: 9, instagram: 'mercan' }; assert.equal(R.ensure({ ...p, t: 100 }), first, 'aynı içerik aynı kod');
+  const seen = new Set([first]), fresh = why => { const c = R.ensure(p); assert(!seen.has(c), why); seen.add(c); assert.equal(R.ensure(p), c); };
+  design = 'lacivert'; fresh('ön yüz'); rear = { revision: 9, instagram: 'baska' }; fresh('arka yüz'); p.t = 200; fresh('fiyat');
+  assert.equal(R.ensure({ ...o }), R.code()); assert(seen.has(R.code()), 'toplam bildirmeyen özet paneli kodu değiştirmez');
+  const plain = { ...p, m: 'unprinted' }, u = R.ensure(plain); design = 'x'; assert.equal(R.ensure(plain), u, 'baskısızda tasarım etkisiz');
+  assert.deepEqual(Object.keys(R.decode(R.encode({ v: 1, c: u, ...plain }))).sort(), ['c', 'f', 'l', 'm', 'p', 'q', 'v'], 'fiyat ve tasarım bağlantıya yazılmaz');
+  delete globalThis.designFingerprint; delete globalThis.rearQuoteSnapshot;
+}
 const app = fs.readFileSync('frontend/app.js', 'utf8');
 assert(app.includes("globalThis.HijyenLabReorder?.ensure?.("), 'görsel çizilmeden önce kod oluşur');
 assert(app.includes("c.fillText('Teklif kodu:',"), 'görselde teklif kodu');
