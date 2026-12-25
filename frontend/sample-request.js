@@ -64,9 +64,9 @@
     if (abroad) {
       field('sampleEmail', 'E-posta', 'input', { type: 'email', autocomplete: 'email', maxlength: '254' });
       const country = field('sampleCountry', 'Ülke', 'select', { autocomplete: 'country' });
-      const option = (value, text) => { const o = doc.createElement('option'); o.value = value; o.textContent = text; country.append(o); };
+      const option = (value, text) => { const o = doc.createElement('option'); o.value = value; o.textContent = text; country.append(o); return o; };
       option('', 'Ülke seçin');
-      for (const c of root.HijyenLabForeignMarket?.countries(root.HLI18n.locale) || []) option(c.name, c.name);
+      for (const c of root.HijyenLabForeignMarket?.countries(root.HLI18n.locale) || []) option(c.name, c.name).setAttribute('data-no-i18n', ''); // ad zaten sayfanın dilinde (ör. Curaçao)
     }
     field('sampleAddress', 'Adres', 'textarea', { autocomplete: 'street-address', rows: '3', maxlength: '300' });
     const group = (id, legend, items, name) => {

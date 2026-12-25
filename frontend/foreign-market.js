@@ -86,7 +86,7 @@
     const cartonsWarn = el('p', { id: 'fqCartonsWarn', className: 'foreignWarn' }); cartonsWarn.setAttribute('aria-live', 'polite');
     const country = el('select', { required: true, autocomplete: 'country' });
     country.append(el('option', { value: '', textContent: t('Ülke seçin') }));
-    for (const c of pure.countries(I.locale)) country.append(el('option', { value: c.code, textContent: c.name }));
+    for (const c of pure.countries(I.locale)) { const o = el('option', { value: c.code, textContent: c.name }); o.setAttribute('data-no-i18n', ''); country.append(o); }
     const company = el('input', { type: 'text', maxLength: 120, autocomplete: 'organization', required: true });
     const name = el('input', { type: 'text', maxLength: 120, autocomplete: 'name', required: true });
     const email = el('input', { type: 'email', maxLength: 254, autocomplete: 'email', required: true });
