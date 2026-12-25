@@ -291,10 +291,12 @@ function hlk_bul($grup, $dil) {
     return $q ? (int) $q[0] : 0;
 }
 
+// Grubun numarası her zaman İLK kurulan (en küçük numaralı) sayfadan okunur. WPML yeni sayfaya kaydedilirken kendi
+// numarasını verir; en yeni sayfadan okunursa her dil ayrı grupta kalır ve dil bağlantıları kurulmaz.
 function hlk_grup_trid($grup) {
     if (!hlk_wpml()) return 0;
     $q = get_posts(array('post_type' => 'page', 'post_status' => 'any', 'posts_per_page' => -1, 'fields' => 'ids',
-        'suppress_filters' => true, 'meta_key' => '_hlk_grup', 'meta_value' => $grup));
+        'orderby' => 'ID', 'order' => 'ASC', 'suppress_filters' => true, 'meta_key' => '_hlk_grup', 'meta_value' => $grup));
     foreach ($q as $id) {
         $t = apply_filters('wpml_element_trid', null, $id, 'post_page');
         if ($t) return (int) $t;
@@ -951,6 +953,16 @@ function hlk_kontrol($dil, $bas, $adet) {
         foreach (hlk_sayfalar() as $y) if ($y['dil'] === $dil && $y['grup'] === $k['grup']) $x = $y;
         if (!$k['id']) { $s[] = array($x['tur'] === 'ana' ? 'uyari' : 'hata', $k['adres'] . ': henüz kurulmadı.'); continue; }
         if (get_post_status($k['id']) !== 'publish') { $s[] = array('uyari', $k['adres'] . ': taslak olarak kalmış (kurulum yarıda kesilmiş). Bu dilde "Sayfaları kur" / "Ana sayfayı değiştir" düğmesine yeniden basın.'); continue; }
+        // Dil bağlantısı: aynı sayfanın dilleri tek WPML grubunda olmalı; kopuksa bağla, bağlanmazsa bildir
+        if ($x['tur'] !== 'ana' && hlk_wpml()) {
+            $gt = hlk_grup_trid($x['grup']);
+            if ($gt && (int) apply_filters('wpml_element_trid', null, $k['id'], 'post_page') !== $gt) {
+                hlk_dil_ata($k['id'], $dil, $x['grup'], $gt);
+                $s[] = (int) apply_filters('wpml_element_trid', null, $k['id'], 'post_page') === $gt
+                    ? array('tamam', $k['adres'] . ': öbür dillerle bağlantısı kopuktu, bağlandı.')
+                    : array('uyari', $k['adres'] . ': öbür dillerle bağlantısı kurulamadı. Sayfayı düzenleme ekranındaki WPML kutusundan Türkçe sayfaya bağlayın.');
+            }
+        }
         // İçerik boş/bozuksa onar; eklentinin yazdığı hâl duruyorsa pakete göre güncelle; elle değiştirildiyse dokunma
         $html = hlk_html($x);
         $durum = hlk_icerik_durumu($k['id'], $html);
