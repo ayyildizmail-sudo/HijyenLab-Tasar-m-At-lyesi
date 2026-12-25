@@ -224,3 +224,13 @@ test('talep, fiyatın dayandığı zemini ve baskı rengi sayısını taşır',(
  inks='';ground='#ffffff';assert.deepEqual(design(),['white',undefined],'sayı belirsizse uydurulmaz');
  sandbox.isUnprinted=()=>true;assert.equal(sandbox.getHijyenLabLeadRequestContext('contact_request').design,null);
 });
+test('a saved request closes the send button for the same quote and says so; a changed quote or a failed send does not',async()=>{
+ const f=fixture(),notice=new Element('div'),summary=f.get('summary');notice.textContent='✓ Teklif önizlemesi hazır. Gönderim yapılmadı.';summary.append(notice);summary.querySelector=s=>s==='.notice'?notice:null;
+ let status=503,quantity=10000,posts=0,listener;const context=()=>({...partial(),kind:'complete',productId:'BM12',quantity,fragrance:'lemon',design:{source:'declared',ground:'white',inkCount:1},contact:{...partial().contact,companyName:'Test işletme'}});
+ const {api}=load('visitor-requests.js',{addEventListener:(k,fn)=>{if(k==='hijyenlab:quote-state')listener=fn;},getHijyenLabLeadRequestContext:()=>context(),fetch:async(path,opts)=>{posts++;const p=JSON.parse(opts.body);return status===200?ok({accepted:true,requestId:p.requestId}):bad(status);}});
+ api.mount(f.doc,{leadEnabled:true});const button=f.get('requestComplete'),send=async()=>{button.onclick();f.get('requestConsent').checked=true;await f.get('requestSend').onclick();};
+ await send();assert.equal(button.disabled,false);assert.match(notice.textContent,/Gönderim yapılmadı/);f.get('requestCancel').onclick();
+ status=200;await send();assert.equal(button.disabled,true);assert.equal(button.textContent,'Talebiniz iletildi');assert.equal(notice.textContent,'✓ Talebiniz iletildi. Talep numarası: '+id);f.get('requestCancel').onclick();assert.equal(notice.focused,true);
+ quantity=20000;listener();assert.equal(button.disabled,false);assert.equal(button.textContent,'Talebimi HijyenLab’a ilet');assert.match(notice.textContent,/Gönderim yapılmadı/);
+ quantity=10000;listener();assert.equal(button.disabled,true);assert.equal(posts,2);
+});
