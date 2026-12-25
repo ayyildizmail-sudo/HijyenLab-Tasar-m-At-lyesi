@@ -2,13 +2,13 @@
 .mp{--hh:0px;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:8px 0 8px}
 .mp::-webkit-scrollbar{display:none}
 .mp:focus-visible{outline:3px solid #1638c4;outline-offset:-3px}
-.mp-panel{position:relative;flex:0 0 100%;scroll-snap-align:center;height:min(620px,72svh);overflow:hidden;background:var(--g);color:var(--k);font-family:Blinker,Helvetica,Arial,sans-serif}
+.mp-panel{position:relative;flex:0 0 100%;scroll-snap-align:center;height:min(620px,72vh);height:min(620px,72svh);overflow:hidden;background:var(--g);color:var(--k);font-family:Blinker,Helvetica,Arial,sans-serif}
 .mp-big{position:absolute;left:50%;top:43%;width:max-content;white-space:nowrap;font-weight:700;letter-spacing:-.04em;line-height:.8;color:var(--wc);transform:translate(-50%,-50%);pointer-events:none}
-.mp-pack{position:absolute;left:50%;top:57%;width:min(60vw,560px,62svh);height:auto;transform:translate(-50%,-50%)}
-.mp-shadow{position:absolute;left:50%;top:calc(57% + min(60vw,560px,62svh) * .25);width:min(50vw,460px,52svh);height:min(7vw,60px);transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.38),rgba(0,0,0,0))}
-.mp-who{position:absolute;left:clamp(16px,4vw,40px);right:120px;bottom:clamp(22px,5svh,44px);font-weight:700;font-size:clamp(17px,1.6vw,22px)}
+.mp-pack{position:absolute;left:50%;top:57%;width:min(60vw,560px,62vh);width:min(60vw,560px,62svh);height:auto;transform:translate(-50%,-50%)}
+.mp-shadow{position:absolute;left:50%;top:calc(57% + min(60vw,560px,62vh) * .25);top:calc(57% + min(60vw,560px,62svh) * .25);width:min(50vw,460px,52vh);width:min(50vw,460px,52svh);height:min(7vw,60px);transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.38),rgba(0,0,0,0))}
+.mp-who{position:absolute;left:clamp(16px,4vw,40px);right:120px;bottom:clamp(22px,5vh,44px);bottom:clamp(22px,5svh,44px);font-weight:700;font-size:clamp(17px,1.6vw,22px)}
 .mp-who small{display:block;font-weight:600;font-size:13px;letter-spacing:.06em;text-transform:uppercase;opacity:.75;margin-bottom:4px}
-.mp-num{position:absolute;right:clamp(16px,4vw,40px);bottom:clamp(22px,5svh,44px);font-weight:700;font-size:clamp(28px,3.4vw,46px);line-height:1;font-variant-numeric:tabular-nums}
+.mp-num{position:absolute;right:clamp(16px,4vw,40px);bottom:clamp(22px,5vh,44px);bottom:clamp(22px,5svh,44px);font-weight:700;font-size:clamp(28px,3.4vw,46px);line-height:1;font-variant-numeric:tabular-nums}
 .mp-num span{font-weight:400;opacity:.8;font-size:.5em}
 @media(min-width:761px){.mp-num{right:calc(clamp(16px,4vw,40px) + 76px)}html[dir=rtl] .mp-num{right:auto;left:calc(clamp(16px,4vw,40px) + 76px)}}/* 21.12.2026: sayaç sağ alttaki sohbet ve yukarı düğmelerinin altında kalmasın */
 .mp-js .mp-big{opacity:0;translate:0 5vh;transition:opacity .45s ease,translate .6s cubic-bezier(.22,1,.36,1)}
@@ -20,7 +20,7 @@
 .mp-nok i.on{background:#1638c4;width:22px;border-radius:4px}
 @media(max-width:760px){
  .mp{margin:4px 0 8px;border-radius:0}
- .mp-panel{height:min(560px,68svh)}
+ .mp-panel{height:min(560px,68vh);height:min(560px,68svh)}
  .mp-big{top:46%}
  .mp-pack{top:47%;width:86vw}
  .mp-shadow{top:calc(47% + 86vw * .25);width:72vw;height:7vw}
@@ -33,3 +33,4 @@ html:lang(ru) .mp-panel,html:lang(bg) .mp-panel,html:lang(el) .mp-panel{font-fam
 /* 21.12.2026 (denetim 6, kullanıcı onayı C): açık/kırmızı zeminli panellerde alt yazılar okunsun; zemin rengi ve logo aynı, yalnız altta hafif gölge */
 .mp-panel.mp-golge{background:linear-gradient(to top,rgba(0,0,0,.42),rgba(0,0,0,.18) 22%,rgba(0,0,0,0) 40%),var(--g)}
 .mp-golge .mp-who small,.mp-golge .mp-num span{opacity:1}
+/* vh satırları svh bilmeyen eski telefonlar içindir (iOS 15.3 ve öncesi); yeni telefonlar arkasından gelen svh değerini kullanır */
