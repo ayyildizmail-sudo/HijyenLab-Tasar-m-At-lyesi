@@ -1,0 +1,2 @@
+/* Klavye: formdaki onay kutusunda odak halkası görünür */
+html body .hl-il .hl-form .hl-onay input[type="checkbox"]:focus-visible{outline:3px solid #1736c4!important;outline-offset:3px!important;box-shadow:none!important}
