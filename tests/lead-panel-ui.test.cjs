@@ -234,3 +234,7 @@ test('a saved request closes the send button for the same quote and says so; a c
  quantity=20000;listener();assert.equal(button.disabled,false);assert.equal(button.textContent,'Talebimi HijyenLab’a ilet');assert.match(notice.textContent,/Gönderim yapılmadı/);
  quantity=10000;listener();assert.equal(button.disabled,true);assert.equal(posts,2);
 });
+test('the request list names the requested heater quantity only when there is one',()=>{
+ for(const heaterQuantity of [2,null]){const f=fixture();const {api}=load('visitor-requests.js',{getHijyenLabLeadRequestContext:()=>({...partial(),heaterQuantity})});api.mount(f.doc,{leadEnabled:true});f.get('requestContact').onclick();
+  assert.equal(/\nIsıtıcı: 2 adet\n/.test(f.get('requestPreview').textContent),heaterQuantity===2);assert.equal(/Isıtıcı/.test(f.get('requestPreview').textContent),heaterQuantity===2);}
+});
