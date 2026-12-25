@@ -140,7 +140,8 @@ düğmesine BASMAYIN: düğme kurulumu yapar ve siteyi aynı anda yayına alır,
   1.11 SUNUCU AYARLARI (.htaccess, yaklaşık 30 dk). Bugün http://hijyenlab.com önce https://hijyenlab.com'a,
       sonra https://www.hijyenlab.com'a gidiyor (2 adım). Hedef: her istek TEK 301 ile https://www.hijyenlab.com/.
       Önce: cPanel → Dosya Yöneticisi → public_html/.htaccess dosyasının kopyasını alın (.htaccess-yedek).
-      a) cPanel → Alan Adları → "Force HTTPS Redirect" açıksa KAPATIN (bu kural onun yerine geçer).
+      a) cPanel → Alan Adları → YALNIZ hijyenlab.com satırında "Force HTTPS Redirect" açıksa KAPATIN (bu kural onun
+         yerine geçer). Öbür satırlara dokunmayın: panel.hijyenlab.com (satış paneli) satırında AÇIK kalmalı.
          .htaccess'te başka bir http→https ya da www kuralı varsa onu silin (çift kural 2 adım demektir).
       b) Aşağıdaki bloğu .htaccess'in EN ÜSTÜNE, "# BEGIN WordPress" ve önbellek eklentisi bloklarının ÖNÜNE yapıştırın:
 
