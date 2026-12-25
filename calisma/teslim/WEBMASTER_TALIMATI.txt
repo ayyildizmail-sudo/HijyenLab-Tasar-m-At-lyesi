@@ -104,6 +104,7 @@ düğmesine BASMAYIN: düğme kurulumu yapar ve siteyi aynı anda yayına alır,
          YOL 2 (GTM): GA4 GTM'den yüklenir. Başlık kodundaki GA4 yüklemesini kapatın (eklenti ayarı ya da
            başlık kodundaki GA4 satırı), eski gtag bloğunu kaldırın. GTM'deki GA4 etiketi çerez iznine bağlı
            çalışmalı (Consent Mode: analytics_storage); hl_* olayları dataLayer'dan GA4 etkinliğine aktarılmalı.
+           Olay bilgileri GTM'de eventModel altındadır: eventModel.dil, eventModel.bolum, eventModel.metin.
          Her iki yolda da: aynı yerdeki google-site-verification satırını SİLMEYİN (Search Console doğrulaması).
          Kontrol: GA4 DebugView'da her sayfa görüntülemesi TEK kez görünmeli.
       b) Google Ads dönüşümleri (AW-16857503124) eski siteye bağlı (Joinchat, callto, WPForms). Yeni tetikleyiciler
