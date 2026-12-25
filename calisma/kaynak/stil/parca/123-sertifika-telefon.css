@@ -1,0 +1,10 @@
+/* 25.12.2026 madde 16: sertifikalar telefonda yana kaymaz, 8 belge birden görünür: 4+4;
+   kelimeleri uzun dillerde (hl-ikili: en de fr ru ro el bg it) 2 sütun, simge yazının yanında */
+@media(max-width:760px){html body section.hl-sr.hl-sr .hl-belgeler{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:18px 6px!important;overflow:visible;max-width:560px;margin-inline:auto}
+html body section.hl-sr.hl-sr .hl-belgeler>li{width:auto!important;max-width:none!important;min-width:0;justify-content:flex-start}
+html body section.hl-sr.hl-sr .hl-belgeler.hl-ikili{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px 10px!important}
+html body section.hl-sr.hl-sr .hl-belgeler.hl-ikili>li{flex-direction:row!important;align-items:center!important;text-align:start!important;gap:9px!important}
+html body section.hl-sr.hl-sr .hl-belgeler.hl-ikili>li>.hl-muhur{flex:0 0 auto}
+html body section.hl-sr.hl-sr .hl-belgeler.hl-ikili>li>span:last-child{flex:1 1 0;min-width:0;text-align:start!important}}
+/* yeni heceleme yerleri yalnız telefonda geçerli; bilgisayar görünümü değişmez */
+@media(min-width:761px){html body section.hl-sr.hl-sr .hl-belgeler.hl-belgeler li>span:last-child{hyphens:none!important;-webkit-hyphens:none!important}html body section.hl-sr.hl-sr .hl-belgeler.hl-belgeler li .hl-hc{hyphens:manual!important;-webkit-hyphens:manual!important}}

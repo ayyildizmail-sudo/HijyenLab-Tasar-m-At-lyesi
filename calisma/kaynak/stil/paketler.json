@@ -50,7 +50,8 @@
    "117-masaustu-menu.css",
    "118-atolye-tam-ekran.css",
    "119-form-sonuc.css",
-   "120-yuksek-kontrast.css"
+   "120-yuksek-kontrast.css",
+   "123-sertifika-telefon.css"
   ],
   "ana-bg": [
    "001-d7-mobil.css",
@@ -102,7 +103,8 @@
    "117-masaustu-menu.css",
    "118-atolye-tam-ekran.css",
    "119-form-sonuc.css",
-   "120-yuksek-kontrast.css"
+   "120-yuksek-kontrast.css",
+   "123-sertifika-telefon.css"
   ],
   "ana-de": [
    "001-d7-mobil.css",
@@ -154,7 +156,8 @@
    "117-masaustu-menu.css",
    "118-atolye-tam-ekran.css",
    "119-form-sonuc.css",
-   "120-yuksek-kontrast.css"
+   "120-yuksek-kontrast.css",
+   "123-sertifika-telefon.css"
   ],
   "ana-el": [
    "001-d7-mobil.css",
@@ -206,7 +209,8 @@
    "117-masaustu-menu.css",
    "118-atolye-tam-ekran.css",
    "119-form-sonuc.css",
-   "120-yuksek-kontrast.css"
+   "120-yuksek-kontrast.css",
+   "123-sertifika-telefon.css"
   ],
   "ana-en": [
    "001-d7-mobil.css",
@@ -258,7 +262,8 @@
    "117-masaustu-menu.css",
    "118-atolye-tam-ekran.css",
    "119-form-sonuc.css",
-   "120-yuksek-kontrast.css"
+   "120-yuksek-kontrast.css",
+   "123-sertifika-telefon.css"
   ],
   "ana-es": [
    "001-d7-mobil.css",
@@ -310,7 +315,8 @@
    "117-masaustu-menu.css",
    "118-atolye-tam-ekran.css",
    "119-form-sonuc.css",
-   "120-yuksek-kontrast.css"
+   "120-yuksek-kontrast.css",
+   "123-sertifika-telefon.css"
   ],
   "ana-fr": [
    "001-d7-mobil.css",
@@ -362,7 +368,8 @@
    "117-masaustu-menu.css",
    "118-atolye-tam-ekran.css",
    "119-form-sonuc.css",
-   "120-yuksek-kontrast.css"
+   "120-yuksek-kontrast.css",
+   "123-sertifika-telefon.css"
   ],
   "ana-it": [
    "001-d7-mobil.css",
@@ -414,7 +421,8 @@
    "117-masaustu-menu.css",
    "118-atolye-tam-ekran.css",
    "119-form-sonuc.css",
-   "120-yuksek-kontrast.css"
+   "120-yuksek-kontrast.css",
+   "123-sertifika-telefon.css"
   ],
   "ana-ro": [
    "001-d7-mobil.css",
@@ -466,7 +474,8 @@
    "117-masaustu-menu.css",
    "118-atolye-tam-ekran.css",
    "119-form-sonuc.css",
-   "120-yuksek-kontrast.css"
+   "120-yuksek-kontrast.css",
+   "123-sertifika-telefon.css"
   ],
   "ana-ru": [
    "001-d7-mobil.css",
@@ -518,7 +527,8 @@
    "117-masaustu-menu.css",
    "118-atolye-tam-ekran.css",
    "119-form-sonuc.css",
-   "120-yuksek-kontrast.css"
+   "120-yuksek-kontrast.css",
+   "123-sertifika-telefon.css"
   ],
   "ana-tr": [
    "001-d7-mobil.css",
@@ -570,7 +580,8 @@
    "118-atolye-tam-ekran.css",
    "119-form-sonuc.css",
    "121-form-tr-eposta.css",
-   "120-yuksek-kontrast.css"
+   "120-yuksek-kontrast.css",
+   "123-sertifika-telefon.css"
   ],
   "urun-01": [
    "006-atla-css.css",
