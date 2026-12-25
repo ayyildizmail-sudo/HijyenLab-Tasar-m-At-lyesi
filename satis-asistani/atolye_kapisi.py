@@ -5,6 +5,7 @@
   İmza = hex(HMAC(anahtar, "<zaman>.<tek_kullanimlik>." + gövde)), başlıklar:
   X-Atolye-Zaman (unix saniye), X-Atolye-Nonce (16-64 harf/rakam), X-Atolye-Imza.
 - Zamanı 5 dakikadan eski/ileri istek ve daha önce kullanılmış nonce reddedilir (tekrar gönderme işe yaramaz).
+- Aynı talep yeniden gönderilirse (nottaki "Atölye talep no" ve bütün alanlar aynı) ikinci kayıt açılmaz, yine 200 döner.
 - Müşteri izni (musteri_izni: true) yoksa talep alınmaz.
 - Gelen talep HİÇBİR ŞEY GÖNDERMEZ: müşteri kaydı açılır (varsa ona bağlanır) ve mail adresi varsa "talebinizi aldık"
   taslağı onay bekleyenlere düşer (islemler.atolye_talebini_isle).
@@ -17,10 +18,11 @@ import re
 EN_AZ_ANAHTAR = 32
 ZAMAN_PENCERESI_SN = 5 * 60
 EN_FAZLA_GOVDE = 64 * 1024
+TALEP_NO_KALIBI = re.compile(r"^Atölye talep no:[ \t]*(\S{1,100})[ \t]*$", re.M)
 NONCE_KALIBI = re.compile(r"^[A-Za-z0-9_-]{16,64}$")
 # Kabul edilen alanlar ve en fazla uzunlukları; başka alan kaydedilmez
 ALANLAR = {"firma": 200, "ad": 200, "eposta": 200, "telefon": 40, "sehir": 100,
-           "urun": 200, "adet": 40, "not": 2000, "tasarim_no": 100}
+           "urun": 200, "adet": 40, "not": 4000, "tasarim_no": 100}
 
 
 class Red(Exception):
@@ -69,4 +71,8 @@ def dogrula(anahtar: str, zaman: str, nonce: str, imza: str, govde: bytes, simdi
         temiz[ad] = deger.strip()[:uzunluk] if isinstance(deger, str) else ""
     if not (temiz["eposta"] or temiz["telefon"]):
         raise Red(422, "iletişim bilgisi yok")
+    # Numara, not kısaltılmadan ÖNCE okunur: uzun notun sonunda olsa da kaybolmaz
+    ham_not = veri.get("not") if isinstance(veri.get("not"), str) else ""
+    numaralar = TALEP_NO_KALIBI.findall(ham_not.replace("\r\n", "\n"))
+    temiz["talep_no"] = numaralar[-1] if numaralar else ""
     return temiz

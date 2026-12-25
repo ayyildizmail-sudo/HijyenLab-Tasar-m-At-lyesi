@@ -180,7 +180,8 @@ EK_SUTUNLAR = {
                "ekler": "TEXT", "teklif_id": "INTEGER",
                "mesaj_id": "TEXT", "gonderme_baslangic": "REAL"},   # gönderim yarım kalırsa ne gittiği bilinsin
     "teklif": {"logo_yolu": "TEXT", "atolye_id": "INTEGER", "onceki_durum": "TEXT"},
-    "atolye_talep": {"musteri_id": "INTEGER", "taslak_id": "INTEGER", "islem_notu": "TEXT"},
+    "atolye_talep": {"musteri_id": "INTEGER", "taslak_id": "INTEGER", "islem_notu": "TEXT",
+                     "talep_no": "TEXT"},
 }
 
 
@@ -283,12 +284,25 @@ def atolye_nonce_kullan(con, nonce: str, simdi_sn: float, pencere_sn: float) -> 
         return False
 
 
+_TALEP_ALANLARI = ("firma", "ad", "eposta", "telefon", "sehir", "urun", "adet", "not", "tasarim_no")
+
+
+def atolye_talep_bul(con, t: dict) -> int | None:
+    """Aynı talep daha önce kaydedildiyse numarası. Bilgilerden biri bile farklıysa aynı sayılmaz: talep kaybolmasın."""
+    if not t.get("talep_no"):
+        return None
+    kosul = " AND ".join(f"{'notlar' if a == 'not' else a}=?" for a in _TALEP_ALANLARI)
+    r = con.execute(f"SELECT id FROM atolye_talep WHERE talep_no=? AND {kosul} ORDER BY id LIMIT 1",
+                    (t["talep_no"], *(t[a] for a in _TALEP_ALANLARI))).fetchone()
+    return r["id"] if r else None
+
+
 def atolye_talep_ekle(con, t: dict) -> int:
     cur = con.execute(
-        "INSERT INTO atolye_talep (zaman, firma, ad, eposta, telefon, sehir, urun, adet, notlar, tasarim_no) "
-        "VALUES (?,?,?,?,?,?,?,?,?,?)",
+        "INSERT INTO atolye_talep (zaman, firma, ad, eposta, telefon, sehir, urun, adet, notlar, tasarim_no, talep_no) "
+        "VALUES (?,?,?,?,?,?,?,?,?,?,?)",
         (simdi(), t["firma"], t["ad"], t["eposta"], t["telefon"], t["sehir"], t["urun"], t["adet"],
-         t["not"], t["tasarim_no"]))
+         t["not"], t["tasarim_no"], t.get("talep_no", "")))
     return cur.lastrowid
 
 

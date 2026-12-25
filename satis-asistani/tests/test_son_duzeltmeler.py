@@ -400,3 +400,39 @@ def test_kisa_cikis_istekleri(metin):
 @pytest.mark.parametrize("metin", ["Paketin üstüne adres yazmayın artık, yalnız logo olsun", "Arka yazı çıkarılmak isteniyor mu bilmiyorum"])
 def test_baski_istegi_cikis_sayilmaz(metin):
     assert not eposta.listeden_cikma_mi("Ynt: tasarım", metin)
+
+
+# --- Aynı talebin yeniden gönderilmesi, uzun not --------------------------------------------
+
+def test_ayni_talep_yeniden_gelirse_ikinci_kayit_acilmaz(panel_):
+    no = _gonder(panel_)
+    assert _gonder(panel_) == no
+    assert [len(_hepsi(f"SELECT * FROM {t}")) for t in ("atolye_talep", "musteri", "taslak")] == [1, 1, 1]
+    assert _gonder(panel_, adet="8000") != no                                   # numara aynı, bilgi farklı: kaybolmaz
+    assert _gonder(panel_, **{"not": "Koku: Limon\nAtölye talep no: t-9"}) != no    # aynı tasarımla yeni talep
+    assert len(_hepsi("SELECT * FROM atolye_talep")) == 3
+
+
+def test_numarasiz_talep_hep_kaydedilir(panel_):
+    assert _gonder(panel_, **{"not": "Koku: Limon"}) != _gonder(panel_, **{"not": "Koku: Limon"})
+
+
+def test_yarim_kalan_talep_yeniden_gelince_tamamlanir(monkeypatch, panel_):
+    asil = islemler.atolye_talebini_isle
+    monkeypatch.setattr(islemler, "atolye_talebini_isle", lambda no: 1 / 0)
+    no = _gonder(panel_)
+    assert _hepsi("SELECT * FROM taslak") == []
+    monkeypatch.setattr(islemler, "atolye_talebini_isle", asil)
+    assert _gonder(panel_) == no and len(_hepsi("SELECT * FROM taslak")) == 1
+
+
+def test_uzun_not_4000_harfe_kadar_saklanir_ve_numara_kaybolmaz(panel_):
+    uzun = {"not": "Ön yazı: " + "ş" * 3500 + "\nAtölye talep no: t-uzun"}
+    no = _gonder(panel_, **uzun)
+    assert _hepsi("SELECT notlar FROM atolye_talep")[0]["notlar"] == uzun["not"]
+    cok_uzun = {"not": "Ön yazı: " + "ş" * 5000 + "\nAtölye talep no: t-cok-uzun"}
+    no2 = _gonder(panel_, **cok_uzun)
+    assert no2 != no and _gonder(panel_, **cok_uzun) == no2
+    son = _hepsi("SELECT * FROM atolye_talep ORDER BY id DESC")[0]
+    assert (len(son["notlar"]), son["talep_no"]) == (4000, "t-cok-uzun")
+    assert "/teklif/yeni?atolye=" in _giris(panel_).get("/atolye").get_data(as_text=True)

@@ -65,7 +65,7 @@ def test_yeni_musteri_ve_taslak_hazirlanir(panel_):
 
 def test_ayni_musteri_ikinci_kez_acilmaz_taslak_tekrarlanmaz(panel_):
     _gonder(panel_)
-    _gonder(panel_)
+    _gonder(panel_, **{"not": "Baskı: Logolu / baskılı\nKoku: Flambau\nAtölye talep no: t-2"})
     _gonder(panel_, eposta="baska@deniz-otel.com", tasarim_no="HL-XYZ567")      # aynı telefon
     assert len(_hepsi("SELECT * FROM musteri")) == 1
     assert [t["kime"] for t in _hepsi("SELECT kime FROM taslak ORDER BY id")] == ["ayse@deniz-otel.com", "baska@deniz-otel.com"]

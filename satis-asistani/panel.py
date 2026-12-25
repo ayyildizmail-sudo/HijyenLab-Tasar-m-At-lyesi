@@ -189,7 +189,8 @@ def atolye_talep():
     with vt.baglanti() as con:
         if not vt.atolye_nonce_kullan(con, h["X-Atolye-Nonce"], simdi, atolye_kapisi.ZAMAN_PENCERESI_SN):
             return app.response_class("", status=409)
-        tid = vt.atolye_talep_ekle(con, t)
+        # Cevabımız Atölye'ye ulaşmadıysa aynı talep yeniden gelir: ikinci kayıt açılmaz
+        tid = vt.atolye_talep_bul(con, t) or vt.atolye_talep_ekle(con, t)
     try:                    # talep artık kayıtlı; buradaki hata onu kaybettirmez, panelde "siz bakın" diye durur
         islemler.atolye_talebini_isle(tid)
     except Exception:

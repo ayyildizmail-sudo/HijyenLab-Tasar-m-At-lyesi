@@ -82,7 +82,7 @@ def test_gecerli_talep_kaydedilir_hicbir_sey_gondermez(monkeypatch):
         t = con.execute("SELECT * FROM atolye_talep").fetchone()
         sonrasi = {t2: con.execute(f"SELECT COUNT(*) FROM {t2}").fetchone()[0] for t2 in oncesi}
     assert (t["firma"], t["adet"], t["bakildi"]) == ("Örnek Otel", "5000", 0)
-    assert len(t["notlar"]) == 2000
+    assert len(t["notlar"]) == 4000
     assert sonrasi == oncesi and gonderilen == []
     # panelde görünür ve "Baktım" ile işaretlenir
     p2 = p.app.test_client()
