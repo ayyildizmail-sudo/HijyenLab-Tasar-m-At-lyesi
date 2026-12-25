@@ -1043,6 +1043,12 @@ html body .hl-il .hl-form .hl-form-not.hl-hata{color:#8a350a;background:#fff5ee;
 html body .hl-il .hl-form .hl-form-not.hl-tamam::before{content:"✓ " / "";font-weight:800}
 html body .hl-il .hl-form .hl-form-not a{color:inherit;text-decoration:underline;white-space:nowrap}
 
+/* 25.12.2026 madde 3: Türkçe form: WhatsApp ana düğme, e-posta sade ikinci düğme */
+html body .hl-il .hl-form .hl-gonder-ik{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+html body .hl-il .hl-form button.hl-ep-ikinci{background:#fff;color:var(--lac);box-shadow:inset 0 0 0 2px var(--lac)}
+html body .hl-il .hl-form button.hl-ep-ikinci:hover{background:#eef3ff;color:var(--koyu)}
+html body .hl-il .hl-form button[disabled]{opacity:.6;cursor:wait}
+
 /* 24.12.2026 madde 9: yalnız yüksek kontrast modunda (Windows vb.). Zemin rengi kalkınca düğmeler çerçeveyle belli olur; normal görünüm değişmez. */
 @media (forced-colors:active){
  html body .btn,html body .bt1,html body .bt3,html body .wa-m,html body .u-fiyat,html body .u-ara,html body .hl-serit a.hl-serit-t.hl-serit-t,html body .hl-serit a.hl-serit-w.hl-serit-w,html body .hl-ilt.hl-ilt a.wa.wa,html body .hl-ilt.hl-ilt a.tel.tel,html body .hl-kartlar>a.hl-kanal,html body .hl-form button,html body .hl-gonder-ik button,html body .hl-baslat,html body .hl-vid,html body .hl-yukari{border:2px solid ButtonText!important}
