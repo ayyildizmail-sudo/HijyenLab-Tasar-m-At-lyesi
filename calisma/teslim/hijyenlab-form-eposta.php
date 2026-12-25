@@ -62,7 +62,9 @@ function hijyenlab_form_talep(WP_REST_Request $r) {
     $gun = (int) get_transient($gun_key);
     if ($gun >= ($supheli ? 20 : 150)) return new WP_REST_Response(array('ok' => false, 'hata' => 'cok'), 429);
 
-    $mesaj = trim(wp_strip_all_tags((string) $r->get_param('m')));
+    // E-posta düz metindir; etiket ayıklanmaz (yoksa "<5000" yazan müşterinin mesajının devamı silinirdi). Yalnız kontrol karakterleri çıkar.
+    $mesaj = wp_check_invalid_utf8((string) $r->get_param('m'), true);
+    $mesaj = trim(preg_replace('/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/', '', str_replace(array("\r\n", "\r"), "\n", $mesaj)));
     $mesaj = mb_substr($mesaj, 0, 3000);
     if (mb_strlen($mesaj) < 10) {
         return new WP_REST_Response(array('ok' => false), 400);
