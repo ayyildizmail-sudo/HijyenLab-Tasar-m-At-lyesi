@@ -12,7 +12,8 @@
 
   function validate(input, abroad) {
     const name = clean(input.name, 80), phone = clean(input.phone, 25), address = clean(input.address, 300);
-    if (name.length < 3 || !/\s/.test(name)) return { field: 'sampleName', message: 'Adınızı ve soyadınızı yazın.' };
+    // Yurt dışında ad tek parça olabilir (Japonca ve Çincede ad soyad bitişik yazılır); en az bir harf yeter.
+    if (abroad ? !/\p{L}/u.test(name) : name.length < 3 || !/\s/.test(name)) return { field: 'sampleName', message: abroad ? 'Adınızı yazın.' : 'Adınızı ve soyadınızı yazın.' };
     if (!abroad && clean(input.company, 120).length < 2) return { field: 'sampleCompany', message: 'İşletme adını yazın.' };
     const digits = phone.replace(/\D/g, '');
     if (!/^\+?[0-9 ()-]+$/.test(phone) || digits.length < 7 || digits.length > 15) return { field: 'samplePhone', message: 'Geçerli bir telefon numarası yazın.' };

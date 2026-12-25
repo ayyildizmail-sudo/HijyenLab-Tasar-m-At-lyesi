@@ -41,3 +41,12 @@ assert.equal(S.sampleProduct({ search: '?numune=1', hash: '' }), '');
 assert.equal(S.sampleProduct({ search: '?urun=BM12', hash: '' }), '', 'numune istenmiyorsa işaretleme yok');
 assert(require('node:fs').readFileSync('frontend/sample-request.js', 'utf8').includes('const pre = sampleProduct(root.location);'));
 console.log('PASS sample request deep link: ?urun=KOD preselects the product checkbox.');
+{ // Yurt dışında tek parça ad kabul edilir; Türkiye'de ad ve soyad istenir.
+  const { validate } = require('../frontend/sample-request.js'), check = require('node:assert/strict');
+  const base = { company: 'Mercan', phone: '0532 123 45 67', address: 'Deneme sokak no 5', email: 'a@example.com', country: 'JP', products: ['OSHIBORI'] };
+  for (const name of ['田中太郎', '李', 'Madonna', 'محمد علي']) check.equal(validate({ ...base, name }, true), null, name);
+  for (const name of ['', '   ', '123 45', '...']) check.equal(validate({ ...base, name }, true).message, 'Adınızı yazın.', name);
+  check.equal(validate({ ...base, name: 'Madonna' }, false).message, 'Adınızı ve soyadınızı yazın.');
+  check.equal(validate({ ...base, name: 'Ayşe Deneme' }, false), null);
+  console.log('PASS yurt dışı numune adı');
+}
