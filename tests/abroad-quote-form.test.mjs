@@ -122,3 +122,18 @@ test('kötü internet: form kendiliğinden düzelir, düğme gönderim bitene ka
   assert.notEqual(sent[2].requestId, sent[0].requestId, 'değişen talep yeni numara alır');
   await context.close();
 });
+test('Türkçe sayfa: açılışta bağlantı koparsa talep düğmeleri sonradan kendiliğinden ve bir kez gelir', { timeout: 60000 }, async () => {
+  const run = async (answers, wake) => {
+    const context = await browser.newContext({ viewport: { width: 390, height: 844 } }), p = await context.newPage(); let asked = 0;
+    await p.route('**/api/lead-capabilities', r => { const a = answers[Math.min(asked++, answers.length - 1)]; return a === 'kopuk' ? r.abort() : typeof a === 'number' ? r.fulfill({ status: a, json: {} }) : r.fulfill({ json: a }); });
+    await p.goto(base + '?lang=tr'); await ready(p); await wake?.(p);
+    const count = () => p.evaluate(() => ['requestContact', 'requestComplete', 'visitorRequestDialog'].map(id => document.querySelectorAll('#' + id).length));
+    return { p, count, asked: () => asked, close: () => context.close() };
+  };
+  const open = { leadEnabled: true, leadConsentVersion: 'lead-v1' };
+  await Promise.all([
+    (async () => { const x = await run(['kopuk', 503, open]); assert.deepEqual(await x.count(), [0, 0, 0]); await x.p.waitForSelector('#requestContact', { state: 'attached', timeout: 25000 }); assert.equal(x.asked(), 3); await x.p.evaluate(() => { dispatchEvent(new Event('online')); }); await x.p.waitForTimeout(500); assert.deepEqual(await x.count(), [1, 1, 1]); assert.equal(x.asked(), 3, 'yanıt gelince yeniden sorulmaz'); await x.close(); })(),
+    (async () => { const x = await run(['kopuk', open], p => p.evaluate(() => { dispatchEvent(new Event('online')); })); await x.p.waitForSelector('#requestContact', { state: 'attached', timeout: 2000 }); assert.deepEqual(await x.count(), [1, 1, 1]); await x.close(); })(),
+    ...[404, { leadEnabled: false }].map(async answer => { const x = await run([answer]); await x.p.waitForTimeout(4000); assert.deepEqual(await x.count(), [0, 0, 0]); assert.equal(x.asked(), 1); await x.close(); }),
+  ]);
+});

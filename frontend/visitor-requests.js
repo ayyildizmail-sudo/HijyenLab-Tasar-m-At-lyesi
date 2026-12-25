@@ -51,5 +51,12 @@ if(!foreignMarket()){const help=doc.createElement('button');help.type='button';h
 const complete=doc.createElement('button');complete.type='button';complete.id='requestComplete';complete.className='outline full';complete.textContent='Talebimi HijyenLab’a ilet';complete.onclick=()=>open('complete',complete);doc.getElementById('summary').append(complete);function sync(){let ready=false;try{ready=!!root.getHijyenLabLeadRequestContext?.('complete');}catch{}complete.disabled=!ready;}new MutationObserver(sync).observe(doc.getElementById('summary'),{subtree:true,attributes:true,attributeFilter:['hidden','src']});root.addEventListener('hijyenlab:quote-state',sync);sync();}
 api.mount=mount;
 if(typeof document!=='undefined'){const footer=document.querySelector('footer');if(footer&&!document.getElementById('privacyLink')){const link=document.createElement('a');link.id='privacyLink';link.href='kvkk.html';link.target='_blank';link.rel='noopener';link.textContent='KVKK Aydınlatma Metni';footer.append(' · ',link);}}
-if(typeof document!=='undefined')root.fetch('/api/lead-capabilities',{credentials:'same-origin',cache:'no-store'}).then(r=>r.ok?r.json():null).then(value=>{const flags=capabilities(value);if(flags.leadEnabled)mount(document,flags);}).catch(()=>{});
+// Talep alınıyor mu? Yanıt gelmezse (bağlantı koptu ya da sunucu hatası) düğmeler eksik kalmasın: üç kez aralıklı,
+// ayrıca internet geri gelince ve teklif ekranı değişince yeniden sorulur. Yanıt gelince bir daha sorulmaz.
+if(typeof document!=='undefined'){let answered=false,asking=false,last=0;const waits=[3000,10000,30000];
+ const ask=async()=>{if(answered||asking)return;asking=true;last=Date.now();const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),15000);let value=null;
+  try{const r=await root.fetch('/api/lead-capabilities',{credentials:'same-origin',cache:'no-store',signal:controller.signal});if(r.ok){value=await r.json();answered=true;}else if(r.status<500&&r.status!==429)answered=true;}catch{}finally{clearTimeout(timer);asking=false;}
+  if(!answered){if(waits.length)setTimeout(ask,waits.shift());return;}
+  const flags=capabilities(value);if(flags.leadEnabled)mount(document,flags);};
+ root.addEventListener('online',ask);root.addEventListener('hijyenlab:quote-state',()=>{if(Date.now()-last>5000)ask();});ask();}
 })(globalThis);
