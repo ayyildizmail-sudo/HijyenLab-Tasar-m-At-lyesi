@@ -40,7 +40,7 @@ test('yeniden deneme: yalnız bağlantı hatası ve 5xx, en çok bir kez, yeni n
 test('alanlar: Türkiye ve yurt dışı', () => {
   const tr = panelLead(lead, id);
   assert.deepEqual([tr.sehir, tr.adet, tr.tasarim_no, tr.urun], ['İstanbul / Şişli', '5200', 'HL-ABC234', '25 × 30 cm Rulo Islak Havlu']);
-  assert.match(tr.not, /Koku: Flambau[\s\S]*Isıtıcı: 1 adet/);
+  assert.match(tr.not, /Koku: Flambeau[\s\S]*Isıtıcı: 1 adet/);
   const yd = panelLead({ ...lead, quoteCode: undefined, quantity: null, market: { lang: 'de', country: 'DE', cartons: 72 }, contact: { ...lead.contact, province: '', district: '' } }, id);
   assert.deepEqual([yd.sehir, yd.adet, yd.tasarim_no], ['DE', '72 koli', id]);
 });

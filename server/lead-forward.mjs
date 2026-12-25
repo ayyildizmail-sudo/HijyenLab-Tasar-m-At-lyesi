@@ -17,7 +17,7 @@ export async function sign(key, time, nonce, body) {
 }
 
 // Satış panelinin fiyat listesindeki (fiyatlar.json → kokular) yazım: teklif formunda koku kendiliğinden seçilir.
-export const PANEL_FRAGRANCES = { flambau: 'Flambau', green_tea: 'Yeşil Çay', bodrum_mandarin: 'Bodrum Mandalinası', lemon: 'Limon' };
+export const PANEL_FRAGRANCES = { flambau: 'Flambeau', green_tea: 'Yeşil Çay', bodrum_mandarin: 'Bodrum Mandalinası', lemon: 'Limon' };
 
 // Müşteri ekranındaki fiyatın dayanağı: tutar, zemin, baskı rengi sayısı. Yurt dışında tutar yoktur (fiyat gösterilmez).
 function quoteNotes(lead) {
