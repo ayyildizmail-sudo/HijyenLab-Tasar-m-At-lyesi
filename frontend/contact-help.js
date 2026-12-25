@@ -280,10 +280,31 @@
     if (root.ResizeObserver) new root.ResizeObserver(measure).observe(bar);
     updateViewport();
   }
-  const api = Object.freeze({ CONTACT, links, messageLink, emailLink, buildMessage, differentProductMessage, openDifferentProductDraft, summaryDraftText, summaryDirectLink, sourceTag, openSummaryDraft, setSummaryHandler, openInstitutionDraft, openDeclaredQuoteDraft, mount });
+  // Telefon yazılışı: noktalı, eğik çizgili, Arap/Fars rakamlı ya da rehberden yapıştırılan numara düz biçime çevrilir.
+  // Harf gibi başka bir işaret varsa yazı aynen kalır; formun kendi kuralı uyarır.
+  function plainPhone(value) {
+    const raw = String(value ?? '');
+    const plain = raw.replace(/[\u0660-\u0669\u06f0-\u06f9]/g, d => String(d.charCodeAt(0) & 15)).normalize('NFKC')
+      .replace(/[\u200b-\u200f\u202a-\u202e\u2060-\u2069\ufeff]/g, '').replace(/[\u2010-\u2015\u2212]/g, '-')
+      .replace(/[./\\\u00b7\u2022]/g, ' ').replace(/\s+/g, ' ').trim();
+    return /^\+?[0-9 ()-]+$/.test(plain) ? plain : raw;
+  }
+  // Yalnız müşterinin iletişim alanları; ambalajın arkasına basılan telefon (rearPhone) yazıldığı gibi kalır.
+  const PHONE_FIELDS = ['contactPhone', 'requestPhone', 'samplePhone', 'fqPhone', 'heaterProductPhone'];
+  function mountPhoneFields(doc) {
+    doc.addEventListener('change', e => {
+      const input = e.target;
+      if (!input || !PHONE_FIELDS.includes(input.id)) return;
+      const plain = plainPhone(input.value);
+      if (plain === input.value) return;
+      input.value = plain; input.dispatchEvent(new root.Event('input', { bubbles: true }));
+    }, true);
+  }
+  const api = Object.freeze({ plainPhone, CONTACT, links, messageLink, emailLink, buildMessage, differentProductMessage, openDifferentProductDraft, summaryDraftText, summaryDirectLink, sourceTag, openSummaryDraft, setSummaryHandler, openInstitutionDraft, openDeclaredQuoteDraft, mount });
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else {
     root.HijyenLabContactHelp = api;
+    mountPhoneFields(root.document);
     if (root.document.readyState === 'loading') root.document.addEventListener('DOMContentLoaded', () => mount(root.document), { once: true });
     else mount(root.document);
   }

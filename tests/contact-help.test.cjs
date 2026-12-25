@@ -182,3 +182,9 @@ inkPolicy={blocked:false,count:3};trigger.onclick();assert(!draft.value.includes
 for(const bad of [null,-1,0,4.5,Infinity,13,'4'])assert(!api.buildMessage({printInkCount:bad}).includes('baskı rengi içeriyor'));
 console.log('PASS colour-limit help includes actual bounded count, excludes PII, waits for customer action and invalidates stale policy context');
 inkPolicy={blocked:true,count:null};trigger.onclick();assert.match(draft.value,/üç renk sınırı içinde doğrulanamadı/);assert(!draft.value.includes('0 baskı'));dialog.close();
+{ // Telefon yazılışı düz biçime çevrilir; harf varsa yazı aynen kalır.
+ const cases=[['0532.123.45.67','0532 123 45 67'],['030/1234567','030 1234567'],['٠٥٠١٢٣٤٥٦٧','0501234567'],['+٩٦٦ ٥٠ ١٢٣ ٤٥٦٧','+966 50 123 4567'],['۰۹۱۲۳۴۵۶۷۸۹','09123456789'],['\u202a+49\u00a0(0)30–12\u202c','+49 (0)30-12'],['0532 123 45 67','0532 123 45 67'],['','']];
+ for(const [from,to] of cases)assert.equal(api.plainPhone(from),to,from);
+ for(const same of ['abc 123','0532 123 dahili 4','05x2.11'])assert.equal(api.plainPhone(same),same);
+ assert.match(source,/PHONE_FIELDS = \['contactPhone', 'requestPhone', 'samplePhone', 'fqPhone', 'heaterProductPhone'\]/);
+ console.log('PASS phone spellings');}
