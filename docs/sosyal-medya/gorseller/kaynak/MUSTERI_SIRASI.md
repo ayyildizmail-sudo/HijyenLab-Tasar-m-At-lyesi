@@ -4,11 +4,12 @@ Aynı müşteriler üst üste kullanılmaz. Yeni görselden önce buraya bakıl�
 
 | Müşteri | Son kullanım |
 |---|---|
+| Yirmibir | 26 Aralık 2026, "Hesap geldi." |
 | Hürrem Sultan Hamamı, CemCem, BOTAŞ, Akbank | 25 Aralık 2026, "Havlu aynı, imza sizin." |
 | Divan, Mövenpick, Cotto, Garson Şükrü | 24 Aralık 2026, koku videosu |
 | Sahan | 21 Aralık 2026, 7×12 mendil |
 
-**Sıradakiler (gerçek paket fotoğrafı var):** Yirmibir, Meşhur Aydın Çorbacısı, İnspera, Aslancı Gurme, Fresko Lounge.
+**Sıradakiler (gerçek paket fotoğrafı var):** Meşhur Aydın Çorbacısı, İnspera, Aslancı Gurme, Fresko Lounge.
 
 **Kullanılmaz:** Marriott (kullanıcı istemiyor, 25 Aralık 2026).
 
