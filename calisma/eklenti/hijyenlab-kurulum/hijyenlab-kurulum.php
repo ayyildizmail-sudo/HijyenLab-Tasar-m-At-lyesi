@@ -1016,12 +1016,57 @@ function hlk_404_testi() {
 }
 
 // Geri al: eklentinin kurduğu sayfalar çöp kutusuna, ana sayfalar eski hâline, Hazırlığın değiştirdiği her şey ilk değerine
-function hlk_geri_al() {
+// Küçük istekler hâlinde çalışır: $devam true ise ekran yeniden çağırır. Sıra: önce ana sayfalar (ziyaretçi ilk onları görür),
+// sonra ürün/blog sayfaları, görsel kayıtları, en son ayarlar. Kesilirse aynı düğme kaldığı yerden sürdürür.
+function hlk_geri_al(&$devam = false) {
+    global $wpdb;
     $s = array();
-    $y = hlk_yedek();
+    $devam = false;
     hlk_kses_kapat();
+    $bul = function ($tur, $meta, $adet) {
+        return get_posts(array('post_type' => $tur, 'post_status' => 'any', 'posts_per_page' => $adet, 'fields' => 'ids', 'orderby' => 'ID', 'order' => 'ASC',
+            'suppress_filters' => true, 'meta_query' => array(array('key' => $meta, 'compare' => 'EXISTS'))));
+    };
+    // 1) eski ana sayfalar geri gelir
+    $n = 0;
+    foreach ($bul('page', '_hlk_yedek', 4) as $id) {
+        $ay = get_post_meta($id, '_hlk_yedek', true);
+        if (!is_array($ay) || !wp_update_post(wp_slash(array('ID' => $id, 'post_content' => $ay['post_content'])))) {
+            $s[] = array('uyari', "Ana sayfa #$id eski hâline döndürülemedi; site yedeğinden geri yükleyin.");
+            continue;
+        }
+        foreach (array_merge(hlk_ana_meta_anahtarlari(), array('_hlk_ozet')) as $k) delete_post_meta($id, $k);
+        foreach ($ay['meta'] as $k => $v) update_post_meta($id, $k, wp_slash($v));
+        delete_post_meta($id, '_hlk_ana'); delete_post_meta($id, '_hlk_yedek');
+        hlk_yoast_yenile($id);
+        $s[] = array('tamam', 'Ana sayfa #' . $id . ' (' . strtoupper(hlk_dil_kodu($id)) . ') eski hâline döndü.');
+        $n++;
+    }
+    if ($n) { hlk_onbellek_temizle(); $devam = true; return $s; }
+    // 2) eklentinin oluşturduğu ana sayfalar, sonra ürün ve blog sayfaları çöp kutusuna
+    foreach (array('_hlk_yeni_ana', '_hlk_grup') as $meta) {
+        $n = 0;
+        foreach ($bul('page', $meta, 20) as $id) if (wp_trash_post($id)) $n++;
+        if (!$n) continue;
+        $kalan = count($bul('page', $meta, -1));
+        $s[] = array('tamam', $n . ' sayfa çöp kutusuna taşındı' . ($kalan ? " (kalan $kalan)." : '.'));
+        if (!$kalan) hlk_onbellek_temizle();
+        $devam = true;
+        return $s;
+    }
+    delete_option('hlk_yazi_gun');
+    // 3) Ortam Kütüphanesi kayıtları (görsel dosyaları silinmez; yalnız kayıtlar kalkar)
+    $n = 0;
+    foreach ($bul('attachment', '_hlk_gorsel', 200) as $id) { // wp_delete_post dosyayı da silerdi; kayıt doğrudan kaldırılır
+        $wpdb->delete($wpdb->postmeta, array('post_id' => (int) $id));
+        if ($wpdb->delete($wpdb->posts, array('ID' => (int) $id, 'post_type' => 'attachment'))) $n++;
+        clean_post_cache((int) $id);
+    }
+    if ($n) { $s[] = array('tamam', $n . ' görselin Ortam Kütüphanesi kaydı kaldırıldı.'); $devam = true; return $s; }
+    // 4) ayarlar
+    $y = hlk_yedek();
     if (!function_exists('activate_plugin')) require_once ABSPATH . 'wp-admin/includes/plugin.php';
-    // 1) kapatılan eklentiler (çerez eklentisi başlık kodundan önce geri gelsin)
+    // 4a) kapatılan eklentiler (çerez eklentisi başlık kodundan önce geri gelsin)
     if (!empty($y['eklenti'])) {
         if (!current_user_can('activate_plugins')) {
             $s[] = array('uyari', 'Eklenti açma yetkiniz yok: ' . implode(', ', $y['eklenti']) . ' Eklentiler sayfasından açılmalı.');
@@ -1033,37 +1078,11 @@ function hlk_geri_al() {
             }
         }
     }
-    // 2) WPCode parçacıkları
+    // 4b) WPCode parçacıkları
     foreach ((array) (isset($y['wpcode']) ? $y['wpcode'] : array()) as $id => $durum) {
         if (get_post((int) $id)) { wp_update_post(array('ID' => (int) $id, 'post_status' => $durum)); $s[] = array('tamam', "WPCode parçacığı #$id yeniden açıldı."); }
     }
-    // 3) sayfalar
-    $q = get_posts(array('post_type' => 'page', 'post_status' => 'any', 'posts_per_page' => -1, 'fields' => 'ids', 'suppress_filters' => true,
-        'meta_query' => array('relation' => 'OR', array('key' => '_hlk_grup', 'compare' => 'EXISTS'), array('key' => '_hlk_yeni_ana', 'compare' => 'EXISTS'))));
-    foreach ($q as $id) wp_trash_post($id);
-    delete_option('hlk_yazi_gun');
-    if ($q) $s[] = array('tamam', count($q) . ' sayfa çöp kutusuna taşındı.');
-    $q = get_posts(array('post_type' => 'page', 'post_status' => 'any', 'posts_per_page' => -1, 'fields' => 'ids', 'suppress_filters' => true, 'meta_key' => '_hlk_yedek'));
-    foreach ($q as $id) {
-        $ay = get_post_meta($id, '_hlk_yedek', true);
-        if (!is_array($ay)) continue;
-        wp_update_post(wp_slash(array('ID' => $id, 'post_content' => $ay['post_content'])));
-        foreach (array_merge(hlk_ana_meta_anahtarlari(), array('_hlk_ozet')) as $k) delete_post_meta($id, $k);
-        foreach ($ay['meta'] as $k => $v) update_post_meta($id, $k, wp_slash($v));
-        delete_post_meta($id, '_hlk_yedek'); delete_post_meta($id, '_hlk_ana');
-        hlk_yoast_yenile($id);
-        $s[] = array('tamam', 'Ana sayfa #' . $id . ' (' . strtoupper(hlk_dil_kodu($id)) . ') eski hâline döndü.');
-    }
-    // 3b) Ortam Kütüphanesi kayıtları (görsel dosyaları silinmez; yalnız kayıtlar kalkar)
-    $q = get_posts(array('post_type' => 'attachment', 'post_status' => 'any', 'posts_per_page' => -1, 'fields' => 'ids', 'meta_key' => '_hlk_gorsel'));
-    global $wpdb;
-    foreach ($q as $id) { // wp_delete_post dosyayı da silerdi; kayıt doğrudan kaldırılır
-        $wpdb->delete($wpdb->postmeta, array('post_id' => (int) $id));
-        $wpdb->delete($wpdb->posts, array('ID' => (int) $id, 'post_type' => 'attachment'));
-        clean_post_cache((int) $id);
-    }
-    if ($q) $s[] = array('tamam', count($q) . ' görselin Ortam Kütüphanesi kaydı kaldırıldı.');
-    // 4) silinen meta değerleri (canonical, "KARGO ÜCRETSİZ" açıklamaları)
+    // 4c) silinen meta değerleri (canonical, "KARGO ÜCRETSİZ" açıklamaları)
     $n = 0;
     foreach ((array) (isset($y['meta']) ? $y['meta'] : array()) as $k => $degerler) {
         list($pid, $mk) = explode('|', $k, 2);
@@ -1204,13 +1223,13 @@ add_action('wp_ajax_hlk_islem', function () {
             case 'kontrol_say': wp_send_json_success(array('adet' => count(hlk_kontrol_listesi($dil))));
             case 'kontrol': $r = hlk_kontrol($dil, $bas, 4); break;
             case 'test404': $r = hlk_404_testi(); break;
-            case 'geri_al': $r = hlk_geri_al(); break;
+            case 'geri_al': $r = hlk_geri_al($devam); break;
             default: wp_send_json_error('adim');
         }
     } catch (\Throwable $e) {
         $r = array(array('hata', 'Beklenmeyen hata: ' . $e->getMessage() . ' (' . basename($e->getFile()) . ':' . $e->getLine() . ')'));
     }
-    wp_send_json_success(array('satirlar' => $r));
+    wp_send_json_success(array('satirlar' => $r, 'devam' => !empty($devam)));
 });
 
 function hlk_durum_tablosu() {
@@ -1277,6 +1296,7 @@ async function parcali(say_adim,adim,dil,P){ var j=await ist(say_adim,dil); if(!
 async function calis(adim,dil){ yaz('— '+(dil?dil.toUpperCase()+' · ':'')+adim+' …');
   if(adim==='kontrol'){ await parcali('kontrol_say','kontrol',dil,4); if(dil==='tr') isle(await ist('test404'),'404 testi'); return; }
   if(adim==='sayfalar') return parcali('sayfalar_say','sayfalar',dil,7);
+  if(adim==='geri_al'){ for(var j,i=0;i<300;i++){ j=await ist(adim); isle(j,adim); if(!j.success||!j.data.devam)return; } return; }
   isle(await ist(adim,dil),adim); }
 function bitti(){ ozet.innerHTML='<b>Bitti.</b> ✅ '+say.tamam+' · ⚠️ '+say.uyari+' · ❌ '+say.hata+(say.hata||say.uyari?' — ⚠️ ve ❌ satırlarını okuyun; çoğu ne yapılacağını söyler.':' — sorun yok.'); mesgul=false; fetch(location.href,{credentials:'same-origin'}).then(function(r){return r.text();}).then(function(t){ var m=t.match(/<div id="hlk-tablo">([\\s\\S]*?)<\\/div>/); if(m){ document.getElementById('hlk-tablo').innerHTML=m[1]; bagla(); } }); }
 function koptu(){ say.hata++; yaz('❌ Bağlantı koptu: sunucudan yanıt gelmedi. İşlem burada durdu.'); ozet.innerHTML='<b>Durdu.</b> ❌ Bağlantı koptu. İnterneti kontrol edip bir dakika bekleyin, sonra aynı düğmeye yeniden basın. Yapılmış olanlar çoğalmaz, yalnızca güncellenir.'; mesgul=false; }
