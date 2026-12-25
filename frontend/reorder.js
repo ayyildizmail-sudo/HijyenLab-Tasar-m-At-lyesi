@@ -24,10 +24,22 @@
     if (!label) return null;
     return { v: 1, c: o.c, p: o.p, l: label, f: fragrance, q: o.q, m: o.m };
   }
+  // Bağlantıdaki ad ekrana ve mesaja yazılmaz: ürün adı kodundan, koku yalnız kendi listemizden gelir
+  // ("Flambeau": baskısız havluların sabit kokusunun kısa adı, fragrance-ui.js).
+  // Böylece değiştirilmiş bir bağlantı sayfamızda başka bir yazı gösteremez.
+  function listed(order) {
+    if (!order) return null;
+    /* eslint-disable @typescript-eslint/no-require-imports */
+    const node = typeof module !== 'undefined' && module.exports;
+    const catalog = node ? require('./product-catalog.js') : root.ProductCatalog, scents = node ? require('./fragrance.js') : root.Fragrance;
+    /* eslint-enable @typescript-eslint/no-require-imports */
+    const label = clean(catalog?.get?.(order.p)?.label, 140) || order.p, known = [...(scents?.CHOICES || []), { label: 'Flambeau' }].find(c => order.f === c.label || (c.id === 'other' && order.f.startsWith(c.label + ':')));
+    return { ...order, l: label, f: known ? known.label : '' };
+  }
   function encode(order) { const n = normalize(order); return n ? b64(JSON.stringify(n)) : null; }
   function decode(token) { try { return normalize(JSON.parse(unb64(String(token)))); } catch { return null; } }
   function linkFor(order, base) { const t = encode(order); return t ? base.split('#')[0] + '#tekrar=' + t : null; }
-  function fromHash(hash) { const m = /^#tekrar=([A-Za-z0-9_-]{10,800})$/.exec(hash || ''); return m ? decode(m[1]) : null; }
+  function fromHash(hash) { const m = /^#tekrar=([A-Za-z0-9_-]{10,800})$/.exec(hash || ''); return m ? listed(decode(m[1])) : null; }
 
   // cartons: yurt dışında miktar koli olarak sorulur.
   function message(order, quantity, cartons) {
@@ -142,7 +154,7 @@
     const I = root.HLI18n, market = root.HijyenLabForeignMarket, t = s => I ? I.t(s) : s, num = n => I ? I.number(n) : n.toLocaleString('tr-TR');
     let size = null; try { size = I?.abroad && market ? root.ProductCatalog.rules(order.p).unitsPerBox : null; } catch { size = null; }
     const facts = doc.createElement('p'); facts.setAttribute('data-no-i18n', '');
-    facts.textContent = (order.m === 'unprinted' ? t('Baskısız') + ' · ' : '') + t(order.l) + ' · ' + t('Koku:') + ' ' + t(order.f || 'Belirtilmedi') + ' · ' + t('Önceki adet:') + ' ' + num(order.q);
+    facts.textContent = (order.m === 'unprinted' ? t('Baskısız') + ' · ' : '') + t(order.l) + (order.f ? ' · ' + t('Koku:') + ' ' + t(order.f) : '') + ' · ' + t('Önceki adet:') + ' ' + num(order.q);
     const delivery = doc.createElement('p'); delivery.id = 'reorderDelivery'; delivery.textContent = deliveryLine(order, new Date(), !!I?.abroad);
     const label = doc.createElement('label'); label.textContent = size ? 'Koli sayısı' : 'Yeni adet';
     const qty = doc.createElement('input'); qty.id = 'reorderQty'; qty.type = 'number'; qty.min = '1'; qty.max = '1000000'; qty.step = '1'; qty.value = String(order.q); qty.inputMode = 'numeric';
