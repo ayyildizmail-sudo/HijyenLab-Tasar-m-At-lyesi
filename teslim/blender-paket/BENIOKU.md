@@ -12,3 +12,7 @@
 - Boş paket "Bir şey eksik." → D Resort "Şimdi tamam." → Cotto "Bu da tamam." → Vestel "O da tamam." → İnspera + D Resort + Sarıyer "Sırada siz varsınız."
 - Cotto ve Vestel gerçek D Resort paketi üstünde baskı örneğidir. Kullanıcı görüşü bekliyor; paylaşılmadı.
 - Sıra: `logo.py` → `film.py 1080 1920 8 film "range(0,221)"` (yaklaşık 45 dk) → `metin.js` → `kur.py`.
+
+## Eski / yeni karşılaştırması
+- `Eski_Yeni.png`, `Yeni_Kare.png`: gerçek paketin gövde kırışıkları geri getirildi, parlaklık düzensizleştirildi, düşük güçte ortam ışığı eklendi (Poly Haven, CC0: photo_studio_loft_hall 1k). Ortam ışığı fazla açılırsa paket düzleşiyor. Kullanıcı görüşü bekliyor.
+- `hazir3.py` → `E=.5 KB=.22 python iyi.py yeni.png 1080 1920 40 photo_studio_loft_hall .2 120 26000`. Video eski yöntemle duruyor.
