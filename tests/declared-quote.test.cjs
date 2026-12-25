@@ -36,3 +36,8 @@ test('declaration observer settles: disabled mutation cannot loop through custom
  const proceed={get disabled(){return disabled;},set disabled(value){disabled=value;writes++;queue.push(()=>scope.syncDeclaration());}};
  const attrs={};const scope={state:{},root:{DeclaredQuote:D},isDeclaredQuote:()=>false,proceed,choices:[{b:{getAttribute:k=>attrs[k],setAttribute:(k,v)=>attrs[k]=v},kind:'ground',value:'white'}]};vm.createContext(scope);vm.runInContext(fn,scope);scope.syncDeclaration();let turns=0;while(queue.length&&turns<20){turns++;queue.shift()();}assert.equal(queue.length,0,'observer microtasks must settle');assert.equal(writes,1,'unchanged disabled state must not write another mutation');scope.syncDeclaration();scope.syncDeclaration();assert.equal(writes,1);
 });
+test('özel koku: adı ve ürünün alt sınırı tamamsa teklif oluşur, eksikse oluşmaz',()=>{
+ const make=(quantity,customName)=>{const s=snapshot('BM12','white',1),rules=s.rules;return {...s,quantity:String(quantity),price:ctx.pricing(quantity,'#ffffff','Muğla','Bodrum','new',1,rules),fragrance:{id:'other',productFamily:'towels',label:'Diğer: '+customName,customName,minimumQuantity:20000}};};
+ assert(D.snapshotValid(make(20000,'Yasemin')));assert(S.create().quoteToken(make(20000,'Yasemin')));
+ assert(!D.snapshotValid(make(19600,'Yasemin')));assert(!D.snapshotValid(make(20000,'  ')));assert(!D.snapshotValid({...make(20000,'Yasemin'),fragrance:{id:'baska',productFamily:'towels',customName:'Yasemin'}}));
+});

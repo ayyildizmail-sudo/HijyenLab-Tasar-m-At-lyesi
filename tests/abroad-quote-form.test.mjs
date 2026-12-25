@@ -54,6 +54,26 @@ test('yurt dışı teklif formu', { timeout: 90000 }, async () => {
   assert.deepEqual(await p.evaluate(() => [fqCartons.value, fqCountry.value, fqCompany.value, fqName.value, fqConsent.checked]), ['36', 'DE', 'Test GmbH', 'Test Person', false], 'onay kutusu saklanmaz');
 });
 
+test('gönderimden sonra ürün, koli ya da e-posta değişince yeni istek gönderilebilir', { timeout: 60000 }, async () => {
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 } }), p = await context.newPage(), sent = [];
+  await p.route('**/api/lead-capabilities', r => r.fulfill({ json: { leadEnabled: true, leadConsentVersion: 'lead-v1' } }));
+  await p.route('**/api/leads', r => { sent.push(r.request().postDataJSON()); return r.fulfill({ status: 201, json: {} }); });
+  await p.goto(base + '?lang=en'); await ready(p);
+  await p.evaluate(() => setPrintMode('unprinted')); await p.waitForTimeout(400); await p.evaluate(() => go(2)); await p.waitForSelector('#fqSend', { state: 'visible' });
+  await p.selectOption('#fqCountry', 'DE'); await p.fill('#fqCompany', 'Test GmbH'); await p.fill('#fqName', 'Test Person'); await p.fill('#fqEmail', 'a@b.co'); await p.check('#fqConsent');
+  const state = () => p.evaluate(() => [document.getElementById('fqSend').disabled, /^Thank you/.test(document.getElementById('fqStatus').textContent)]);
+  const send = async count => { await p.click('#fqSend'); await p.waitForFunction(() => document.getElementById('fqSend').disabled && /^Thank you/.test(document.getElementById('fqStatus').textContent)); assert.equal(sent.length, count); };
+  await send(1); await p.waitForTimeout(1500); assert.deepEqual(await state(), [true, true], 'aynı istek kapalı kalır');
+  await p.fill('#fqEmail', 'dogru@b.co'); assert.deepEqual(await state(), [false, false]); await send(2);
+  await p.fill('#fqEmail', 'a@b.co'); assert.deepEqual(await state(), [true, true], 'gönderilmiş bilgilere dönüş ikinci kayıt açmaz');
+  await p.fill('#fqCartons', '72'); assert.deepEqual(await state(), [false, false]); await send(3);
+  await p.evaluate(() => { const s = document.getElementById('productSelect'); s.value = 'BM21'; s.dispatchEvent(new Event('change', { bubbles: true })); });
+  await p.waitForFunction(() => selectedProductId === 'BM21'); await p.evaluate(() => go(2)); await p.waitForSelector('#fqSend', { state: 'visible' }); await p.waitForTimeout(900);
+  assert.deepEqual(await state(), [false, false], 'yeni ürün'); await send(4);
+  assert.deepEqual(sent.map(x => [x.productId, x.market.cartons, x.contact.email]), [['BM12', 36, 'a@b.co'], ['BM12', 36, 'dogru@b.co'], ['BM12', 72, 'a@b.co'], ['BM21', 72, 'a@b.co']]);
+  await context.close();
+});
+
 test('logolu taslak yenilenince kalınan adım açılır; tasarımsız Geri tasarım adımında kalır', { timeout: 90000 }, async () => {
   const p = await open('?lang=tr');
   await p.setInputFiles('#unifiedUpload', path.join(root, 'tests/fixtures/i18n-smoke-logo.png'));

@@ -66,7 +66,7 @@
   }
 
   // 2) Fiyat sayfası yerine teklif isteği.
-  let panel = null, sent = false, capabilities = null, tried = false, pendingDraft = null;
+  let panel = null, sent = false, thanked = false, capabilities = null, tried = false, pendingDraft = null;
   function errorLine(id) { return el('p', { id: id + 'Error', className: 'foreignError', hidden: true }); }
   function field(id, label, input, hint) { input.id = id; const l = el('label', { className: 'foreignField', htmlFor: id }, el('span', { textContent: label })); l.append(input); if (hint) l.append(el('small', { textContent: hint })); return l; }
   // Koli/palet görseli (yazısız): 1 palet = 36 koli. Küçük durur, dokununca büyür; yazı her dilde metin olarak verilir.
@@ -127,6 +127,19 @@
   // Teklif kodu (reorder.js) talebe eklenir; panelde bu kodla aranır. Yurt dışında TL fiyat gönderilmez.
   function quoteCodeField() { let code = null; try { code = root.HijyenLabReorder?.code?.(); } catch { code = null; } return typeof code === 'string' && /^HL-[A-HJ-NP-Z2-9]{6}$/.test(code) ? { quoteCode: code } : {}; }
   function customFragrance() { const f = fragranceInfo(); return f && f.id === 'other' ? String(f.customName || '').trim() : ''; }
+  // Gönderilen isteğin özeti. Ürün, koli, koku, baskı ya da iletişim değişince bu yeni bir istektir: teşekkür yazısı kalkar,
+  // düğme açılır. Aynı bilgilere dönülürse istek yine gönderilmiş görünür.
+  const sentRequests = new Set();
+  function requestKey() {
+    const c = panel.controls, ground = root.effectiveBackground?.() || '';
+    return JSON.stringify([productId(), unprinted(), cartonsValue(), customFragrance() || fragranceInfo()?.id || '', inkLine(), unprinted() ? '' : ground, root.HijyenLabHeaterOffer?.requestedQuantity(productId()) || 0, c.country.value, contact()]);
+  }
+  function syncSent() {
+    sent = sentRequests.has(requestKey());
+    if (sent && !thanked) say(t('Teşekkürler. Talebiniz alındı; fiyat teklifinizi kısa sürede iletiyoruz.'));
+    else if (!sent && thanked) say('');
+    thanked = sent;
+  }
   function sync() {
     if (!panel) return;
     const c = panel.controls, size = cartonSize(), n = cartonsValue(), custom = customFragrance();
@@ -145,6 +158,7 @@
     const warn = $('fqCartonsWarn');
     if (Number.isSafeInteger(count) && count >= 1 && count < PALLET_CARTONS) fillMinimum(warn, false);
     else { delete warn.dataset.minimum; const text = cartonProblem || tried && !typed ? t(cartonProblem || pure.cartonError(NaN)) : ''; if (warn.textContent !== text) warn.textContent = text; }
+    if (sentRequests.size) syncSent();
     mark();
     c.whatsapp.href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(message());
     c.send.disabled = sent;
@@ -252,14 +266,14 @@
     const standard = !custom && base.fragrance ? base.fragrance : null;
     const kind = !custom && standard && (base.printMode === 'unprinted' || base.design) ? 'complete' : 'contact_request';
     const payload = { requestId: root.crypto.randomUUID(), kind, printMode: base.printMode, consent: { accepted: true, version: 'lead-v1' }, productId: base.productId, quantity: n * size, fragrance: custom ? null : standard, contact: info, design: base.printMode === 'unprinted' ? null : base.design, heaterQuantity: base.heaterQuantity || null, ...quoteCodeField(), market: { lang: I.lang, country: c.country.value, cartons: n, customFragrance: custom } };
+    const key = requestKey();
     c.send.disabled = true; say(t('Talebiniz gönderiliyor…'));
     try {
       const response = await root.fetch('/api/leads', { method: 'POST', credentials: 'same-origin', cache: 'no-store', headers: { 'content-type': 'application/json' }, body: JSON.stringify(payload) });
       if (!response.ok) throw Object.assign(Error('http'), { status: response.status });
-      sent = true;
+      sentRequests.add(key); tried = false; thanked = false;
       root.HijyenLabAtolyeEvents?.send('hl_atolye_teklif', { hl_adim: 'talep' });
       root.HijyenLabStepHistory?.markSent();
-      say(t('Teşekkürler. Talebiniz alındı; fiyat teklifinizi kısa sürede iletiyoruz.'));
     } catch (error) {
       if (error && error.status === 422) say(t('Bu ifade içerik kurallarımıza uygun değil. Lütfen metni düzenleyin; diğer seçimleriniz korunur.'));
       else say(t(error && error.status === 429 ? 'Şu anda çok sayıda talep geliyor; talebiniz kaydedilemedi. Lütfen bize yazın:' : 'Talebiniz gönderilemedi. Lütfen yeniden deneyin veya bize yazın:'), true);
