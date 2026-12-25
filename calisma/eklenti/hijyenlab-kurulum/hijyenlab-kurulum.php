@@ -670,6 +670,7 @@ function hlk_hazirlik($kapat = array()) {
         deactivate_plugins($dosya);
         $s[] = array('tamam', $e['ad'] . ' devre dışı bırakıldı (' . ($e['grup'] === 'cerez' ? 'yeni çerez şeridi başlık kodunda' : 'sayfalarda kendi WhatsApp düğmesi var') . '; "Her şeyi geri al" yeniden açar).');
     }
+    $s = array_merge($s, hlk_dil_adresi_bosalt());
     // WPML: yeni diller
     if (hlk_wpml()) {
         global $sitepress;
@@ -716,6 +717,27 @@ function hlk_hazirlik($kapat = array()) {
     $s = array_merge($s, hlk_canonical_temizle());
     hlk_onbellek_temizle();
     $s[] = array('tamam', 'Önbellek temizlendi. Değiştirilen ayarların eski değerleri kaydedildi ("Her şeyi geri al" geri yükler).');
+    return $s;
+}
+
+// Ortam Kütüphanesi'ndeki el.png gibi bir görselin adresi /el/ olur ve Yunanca ana sayfanın adresini kapar.
+// Yalnız görselin sayfa adresi değişir; dosyası ve görselin kullanıldığı yerler aynı kalır ("Geri al" geri yükler).
+function hlk_dil_adresi_bosalt() {
+    global $wpdb;
+    $s = array();
+    foreach (array_diff(explode(',', HLK_DILLER), array('tr')) as $d) {
+        $q = $wpdb->get_results($wpdb->prepare("SELECT ID, post_type FROM {$wpdb->posts} WHERE post_name=%s AND post_parent=0 AND post_type IN ('attachment','page','post') AND post_status NOT IN ('trash','auto-draft')", $d));
+        foreach ($q as $p) {
+            $id = (int) $p->ID;
+            if ($p->post_type !== 'attachment') { $s[] = array('uyari', "/$d/ adresini #$id \"" . get_the_title($id) . '" kullanıyor; ' . strtoupper($d) . ' ana sayfasıyla çakışır. O sayfanın kısa adını değiştirin.'); continue; }
+            hlk_yedek_al('kisa_ad', $id, $d);
+            $wpdb->update($wpdb->posts, array('post_name' => "gorsel-$d-$id"), array('ID' => $id));
+            delete_post_meta($id, '_wp_old_slug', $d);
+            clean_post_cache($id);
+            hlk_yoast_yenile($id);
+            $s[] = array('tamam', "/$d/ adresi boşaltıldı: aynı adı kullanan görselin (#$id) sayfa adresi değişti, dosyası aynı.");
+        }
+    }
     return $s;
 }
 
@@ -1093,6 +1115,14 @@ function hlk_geri_al(&$devam = false) {
         $n++;
     }
     if ($n) $s[] = array('tamam', "$n silinmiş Yoast değeri (canonical / açıklama) geri yüklendi.");
+    // 4d) dil adresini kapayan görsellerin kısa adı
+    foreach ((array) (isset($y['kisa_ad']) ? $y['kisa_ad'] : array()) as $id => $ad) {
+        if (!get_post((int) $id)) continue;
+        $wpdb->update($wpdb->posts, array('post_name' => $ad), array('ID' => (int) $id));
+        clean_post_cache((int) $id);
+        hlk_yoast_yenile((int) $id);
+        $s[] = array('tamam', "Görsel #$id eski adresine (/$ad/) döndü.");
+    }
     // 5) seçenekler
     foreach ((array) (isset($y['secenek']) ? $y['secenek'] : array()) as $ad => $v) {
         if (!empty($v['var'])) update_option($ad, $v['deger']); else delete_option($ad);

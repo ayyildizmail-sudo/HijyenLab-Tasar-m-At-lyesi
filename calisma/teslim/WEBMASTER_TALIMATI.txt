@@ -214,9 +214,9 @@ Header always set Referrer-Policy "strict-origin-when-cross-origin"
 
   2.4 404 EKLENTİSİ (yönlendirmeler 1.2'de kurulduysa): Eklentiler → "All 404 Redirect to Homepage" →
       Devre dışı bırak. Deneme: hijyenlab.com/olmayan-bir-adres-xyz/ → hata sayfası (ana sayfaya gitmemeli).
-      /el/ adresini açın: görsele (el.png) gidiyorsa Yoast → Ayarlar → Gelişmiş → Ortam sayfaları →
-      "Ortam sayfalarını etkinleştir" KAPALI olsun ya da Ortam Kütüphanesi'nde el.png'nin kısa adını (slug)
-      değiştirin (ör. el-ikon). Sonra /el/ Yunanca ana sayfayı açmalı.
+      /el/ adresini açın: Yunanca ana sayfa açılmalı. Eskiden bu adres el.png görseline gidiyordu; "Hazırlık"
+      görselin kısa adını (slug) kendisi değiştirir, dosyasına dokunmaz. Hâlâ görsele gidiyorsa önce gizli
+      pencerede deneyin (tarayıcı eski yönlendirmeyi hatırlar); sürerse WPML → Diller'de Yunancanın etkin olduğuna bakın.
 
   2.5 LOGO VE MENÜ
       - Logo: The7 → Theme Options → Header → Logo (Retina dahil) ve Görünüm → Özelleştir → Site simgesi.
