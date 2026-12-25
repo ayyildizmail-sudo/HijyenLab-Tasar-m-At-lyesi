@@ -1167,7 +1167,7 @@ add_action('admin_menu', function () {
 
 add_action('wp_ajax_hlk_islem', function () {
     if (!current_user_can('manage_options') || !check_ajax_referer('hlk', 'n', false)) wp_send_json_error('yetki', 403);
-    @set_time_limit(300);
+    if (function_exists('set_time_limit')) @set_time_limit(300);
     $adim = isset($_POST['adim']) ? sanitize_key($_POST['adim']) : '';
     $dil = isset($_POST['dil']) ? sanitize_key($_POST['dil']) : '';
     $bas = isset($_POST['bas']) ? max(0, (int) $_POST['bas']) : 0;
