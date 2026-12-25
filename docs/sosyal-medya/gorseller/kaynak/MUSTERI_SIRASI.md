@@ -4,6 +4,7 @@ Aynı müşteriler üst üste kullanılmaz. Yeni görselden önce buraya bakıl�
 
 | Müşteri | Son kullanım |
 |---|---|
+| Yakamengen III | 13 Ocak 2027, "Yakamengen × HijyenLab" ortak videosu; 3 Şubat 2027, "Sizin hikâyeniz ne?" (ikisi de Yakamengen onayı bekliyor) |
 | Uluova Süt | 8 Ocak 2027, "Uluova × HijyenLab" ortak videosu; 29 Ocak 2027, "Sıra sizin renklerinizde." (ikisi de Uluova onayı bekliyor) |
 | Manca | 30 Aralık 2026, "Bir paket nasıl giyinir?" videosu |
 | Şekerci Hacı Cevat Efendi | 28 Aralık 2026, "Tadı damakta. Şekeri parmakta." (paket bizim tasarım önerimiz, gerçek paketi beyaz) |
