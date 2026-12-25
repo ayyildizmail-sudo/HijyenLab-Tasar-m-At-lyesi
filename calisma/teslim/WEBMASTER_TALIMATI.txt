@@ -81,6 +81,8 @@ düğmesine BASMAYIN: düğme kurulumu yapar ve siteyi aynı anda yayına alır,
 -----------------------------------------------------------------
   1.1 Not alın (geri dönüş için): her dilin menüsünün ekran görüntüsü; GTM'deki yayında olan sürüm numarası;
       The7 logo ayarı.
+      Bugünkü hız: https://pagespeed.web.dev → https://www.hijyenlab.com/ → "Mobil" sonucunun ekran görüntüsü
+      (3.4'te yeni siteyle karşılaştırılır).
   1.2 Yönlendirmeler: YONLENDIRME_LISTESI.txt'teki adımlar. Search Console ve GA4'ten eski adresleri dışa aktarın,
       "Redirection" eklentisiyle 301 kurun. 404 eklentisini henüz KAPATMAYIN (yayın günü, 2.4).
       Sayfalar → "test-anasayfa" → Taslağa alın.
@@ -269,6 +271,22 @@ Sorunda: Araçlar → HijyenLab Kurulum → "Sonuç" kutusunun ekran görüntüs
   3.2 Google Ads → Dönüşümler: "kayıt yok" ya da "etkin değil" uyarısı olmamalı.
   3.3 Paylaşım önizlemelerini yenileyin: Facebook Paylaşım Hata Ayıklayıcı (developers.facebook.com/tools/debug)
       ve LinkedIn Post Inspector (linkedin.com/post-inspector): 11 ana sayfa → "Yeniden kazı / Inspect".
+  3.4 HIZ ÖLÇÜMÜ (≈ 15 dk): https://pagespeed.web.dev → "Mobil" sekmesi. Dört sayfa, her biri 3 kez; ortadaki sonucu
+      yazın:
+        https://www.hijyenlab.com/
+        https://www.hijyenlab.com/en/
+        https://www.hijyenlab.com/rulo-islak-havlu/
+        https://www.hijyenlab.com/blog/ifra-nedir-islak-havlu-kokulari/
+      Bakılacak iki değer (üstteki "gerçek kullanıcı" bölümü ilk haftalarda boş ya da eski siteye ait olabilir;
+      alttaki ölçüm sonucuna bakın):
+                                          İyi              Bize yazın
+        LCP (en büyük içerik)             2,5 sn ve altı   4 sn üzeri
+        CLS (sayfanın kayması)            0,1 ve altı      0,25 üzeri
+      Arada kalan sonuçta bir şey yapmayın; bir hafta sonra yeniden ölçün. 100 üzerinden puan her ölçümde değişir,
+      tek başına ölçü değildir.
+      Sonuç kötüyse önce şuna bakın: WP Fastest Cache açık mı, sayfayı ikinci açışta hızlanıyor mu, 1.4'teki iki
+      ayar KAPALI mı. Düzelmezse sonuç sayfasının bağlantısını bize gönderin. Hızlandırmak için yeni eklenti
+      kurmayın, "Combine JS" ve "Render Blocking JS" ayarlarını açmayın (form ve atölye bozulabilir).
 
 
 4. İZLEME
