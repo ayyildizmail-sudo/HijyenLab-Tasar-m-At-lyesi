@@ -307,6 +307,12 @@ Sorunda: Araçlar → HijyenLab Kurulum → "Sonuç" kutusunun ekran görüntüs
       4–6 hafta sonra: Search Console → Performans → Sayfalar. Ana sayfa (/ ve dil ana sayfaları) ile ıslak mendil
       sayfası aynı aramalarda (ör. "logolu ıslak mendil", "custom wet wipes") birbirinin yerine çıkıyor mu bakın.
       Çıkıyorsa sonucu bize iletin; başlıkları kendiniz değiştirmeyin.
+      Her ay: YAPAY ZEKÂDAN GELENLER. GA4 → Raporlar → Edinme → Trafik edinme → birincil boyut "Oturum kaynağı".
+      Arama kutusuna sırayla yazın: chatgpt, perplexity, gemini, copilot, claude. Her biri için oturum sayısını ve
+      önemli etkinlik (hl_form, hl_whatsapp, hl_atolye_talep) sayısını HijyenLab'a iletin.
+      Kanal listesindeki "AI Assistant" satırı tek başına yetmez; bir kısmı "Referral" ya da "Unassigned" altında
+      kalabilir. GA4 yalnız çereze izin verenleri sayar, gerçek sayı daha yüksektir. Form ve WhatsApp mesajlarının
+      sonundaki (#ChatGPT), (#Perplexity) gibi işaretler de aynı bilgiyi verir; silmeyin.
   4.5 Atölye: Cloudflare → Workers → Metrikler (hata oranı); sorun olursa atölye paketindeki
       BENI_OKU.txt → "GERİ DÖNÜŞ" bölümü.
   4.6 Search Console'da ürün sayfaları için "geçersiz öğe" (Ürün; "offers" eksik) görünebilir. Fiyat sitede
