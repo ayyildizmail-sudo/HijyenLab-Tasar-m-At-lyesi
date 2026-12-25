@@ -18,7 +18,7 @@ regionButton.onclick=async()=>{
  if(state.designProcessing){showDesignIssue();return;}
  const operation=++regionOperation,ticket=++loading;invalidateQuote();
  try{
-  if(state.extractionSourceLimited)throw Error('Bu fotoğraftaki marka ayrıntılarının tamamı güvenle ayrılamadı. Alan seçerek bu belirsizliği atlayamayız; daha net kaynak yükleyin.');const source=selectedPdfLogoFile||lastUploadedFile;if(!source)throw Error('Önce bir görsel yükleyin.');
+  if(state.extractionSourceLimited)throw Error('Bu fotoğraftaki marka ayrıntılarının tamamı güvenle ayrılamadı. Alan seçerek bu belirsizliği atlayamayız; daha net kaynak yükleyin.');const source=lastUploadedFile;if(!source)throw Error('Önce bir görsel yükleyin.');
   let data;if(/\.svg$/i.test(source.name)){data=svgSafe(await source.text()).data;}else if(/\.pdf$/i.test(source.name)){throw Error('Önce PDF içinden bir sayfa seçin.');}else data=await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(source);});
   const img=await loadImage(data);if(operation!==regionOperation||ticket!==loading)return;
   status('');regionSource=img;regionCanvas.width=900;regionCanvas.height=Math.max(400,Math.min(1800,Math.round(900*img.height/img.width)));regionSourceData=data;regionQuad=null;regionSelected=false;regionBusy=false;invalidateRegionResult();
