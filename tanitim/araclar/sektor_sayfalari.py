@@ -20,7 +20,7 @@ URUN = {
     "doku": ("../gorseller/doku_pamuk_havlu.jpg", "Oshibori", "%100 pamuk havlu · 22,5×24,5 cm"),
 }
 SERVIS = {
-    "sicak": ("../varliklar/isitici_rtd23a_paketli.jpg", "Sıcak servis", "Isıtıcı dolapta ambalajıyla 80°C’de hazır bekler (dolap ayrıca satılır)."),
+    "sicak": ("../varliklar/isitici_rtd23a_paketli.jpg", "Sıcak servis", "Isıtıcı dolapta ambalajıyla yaklaşık 70–80°C’de hazır bekler (dolap ayrıca satılır)."),
     "serin": ("../varliklar/buzdolabi_paketli.jpg", "Serin servis", "+4°C buzdolabında bekletilip serin sunulur."),
 }
 
@@ -80,7 +80,7 @@ SAYFALAR = {
               "taşısın. Beyaz zeminde sade, şık ve tek tek paketli.",
         urunler=["rulo", "katli", "renkli"],
         faydalar=[("Tek tek paketli", "Her müşteri için yeni, açılmamış bir havlu; özenli bir hizmet hissi."),
-                  ("Sıcak havlu ikramı", "Isıtıcı dolapta ambalajıyla 80°C’de bekler; tıraş ve bakım sonrası sıcak havlu."),
+                  ("Sıcak havlu ikramı", "Isıtıcı dolapta ambalajıyla yaklaşık 70–80°C’de bekler; tıraş ve bakım sonrası sıcak havlu."),
                   ("Sade ya da renkli", "Beyaz zemine logonuz ya da salonunuzun renginde zemin; tasarımı biz hazırlarız.")],
         servis=["sicak"],
     ),
@@ -107,7 +107,7 @@ URUN_EN = {
     "doku": ("Oshibori", "100% cotton terry · 22.5×24.5 cm"),
 }
 SERVIS_EN = {
-    "sicak": ("Hot service", "Kept ready at 80°C in its pack in a towel warmer (warmer sold separately)."),
+    "sicak": ("Hot service", "Kept ready at about 70–80°C in its pack in a towel warmer (warmer sold separately)."),
     "serin": ("Chilled service", "Kept in a +4°C fridge and served chilled."),
 }
 GERCEK_EN = {
@@ -144,7 +144,7 @@ SAYFALAR_EN = {
         giris="After a shave, after a treatment: let the single-use wet towel every client uses carry your salon's "
               "name. Simple and stylish on white, individually wrapped.",
         faydalar=[("Individually wrapped", "A fresh, unopened towel for every client; a sense of real care."),
-                  ("A hot towel welcome", "Kept at 80°C in its pack in a towel warmer; a hot towel after a shave or treatment."),
+                  ("A hot towel welcome", "Kept at about 70–80°C in its pack in a towel warmer; a hot towel after a shave or treatment."),
                   ("Simple or coloured", "Your logo on white, or a pack in your salon's colour; we do the design.")],
     ),
     "toptanci": dict(
