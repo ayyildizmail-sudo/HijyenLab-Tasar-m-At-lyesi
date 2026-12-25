@@ -43,7 +43,7 @@ Angebot anfordern   →   /de/#hl-atolye-uygulama   (eklenti ekler; eklenti yoks
 Produits   (üst öğe; bağlantı: /fr/#produits — "#" YAZMAYIN; telefonda ve klavyeyle alt menü açılmalı)
    └ Serviettes humides roulées   →   /fr/serviettes-humides-rouleau/
    └ Serviettes humides pliées   →   /fr/serviettes-humides-pliees/
-   └ Lingettes personnalisées   →   /fr/lingettes-personnalisees/
+   └ Lingettes humides   →   /fr/lingettes-personnalisees/
    └ Oshibori   →   /fr/serviettes-oshibori/
    └ Réchauffeur de serviettes chaudes   →   /fr/rechauffeur-serviettes-chaudes/
    └ Serviettes chaudes et froides   →   /fr/serviettes-chaudes-et-froides/
@@ -76,7 +76,7 @@ Pedir presupuesto   →   /es/#hl-atolye-uygulama   (eklenti ekler; eklenti yoks
 Produse   (üst öğe; bağlantı: /ro/#produse — "#" YAZMAYIN; telefonda ve klavyeyle alt menü açılmalı)
    └ Șervețele umede rulate   →   /ro/servetele-umede-rulou/
    └ Șervețele umede pliate   →   /ro/servetele-umede-pliate/
-   └ Șervețele umede cu logo   →   /ro/servetele-umede-personalizate/
+   └ Șervețele umede în plic   →   /ro/servetele-umede-personalizate/
    └ Oshibori   →   /ro/oshibori/
    └ Încălzitor de șervețele   →   /ro/incalzitor-servetele-umede/
    └ Șervețele calde și reci   →   /ro/servire-servetele-calde-si-reci/
