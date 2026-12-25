@@ -306,9 +306,14 @@ def zemin_bul(metin: str) -> str:
     return {"kirmizi": "kırmızı", "yesil": "yeşil", "sari": "sarı", "gumus": "gümüş", "altin": "altın"}.get(r, r)
 
 
+def koku_yazimi(koku: str) -> str:
+    """Eski yazım "Flambau" (Atölye notu, eski teklif) -> "Flambeau"."""
+    return re.sub("flambau", "Flambeau", koku or "", flags=re.I)
+
+
 def koku_bul(metin: str) -> str:
-    s = sade(metin)
-    for ad in ("Bodrum Mandalinası", "Yeşil Çay", "Limon", "Flambau"):
+    s = sade(koku_yazimi(metin))
+    for ad in ("Bodrum Mandalinası", "Yeşil Çay", "Limon", "Flambeau"):
         if sade(ad)[:-1] in s:
             return ad
     return ""
@@ -574,7 +579,7 @@ def atolye_notu(notlar: str) -> dict:
         ad, ayrac, deger = satir.partition(":")
         if ayrac and ad.strip() not in satirlar:
             satirlar[ad.strip()] = deger.strip()
-    d = {"baskisiz": satirlar.get("Baskı", "").lower().startswith("baskısız"), "koku": satirlar.get("Koku", ""),
+    d = {"baskisiz": satirlar.get("Baskı", "").lower().startswith("baskısız"), "koku": koku_yazimi(satirlar.get("Koku", "")),
          "ozel_koku": satirlar.get("Özel koku", ""), "zemin": "", "zemin_hex": "", "zemin_pantone": "",
          "renk_sayisi": None, "tutar": None, "tutar_metni": satirlar.get("Müşterinin gördüğü tutar", ""),
          "klise_dahil": True, "dil": atolye_dili(notlar), "yurt_disi": yurt_disi_mi(notlar)}

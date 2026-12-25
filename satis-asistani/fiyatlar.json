@@ -70,12 +70,12 @@
   ],
   "max_flekso_renk": 3,
   "kokular": [
-    "Flambau",
+    "Flambeau",
     "Yeşil Çay",
     "Bodrum Mandalinası",
     "Limon"
   ],
-  "standart_koku": "Flambau",
+  "standart_koku": "Flambeau",
   "ozel_koku_min_adet": 20000,
   "ozel_koku_min_adet_oshibori": 10000,
   "uretim_gun_yeni_klise": 25,

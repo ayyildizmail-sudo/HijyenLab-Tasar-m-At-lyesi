@@ -958,7 +958,7 @@ def teklif_yenile(teklif_id: int) -> int:
         if not logo:
             raise tg.TeklifHatasi("Eski teklifin logo dosyası bulunamadı; 'Yeni teklif' ile logoyu yükleyerek hazırlayın.")
     return teklif_olustur(t["firma"], t["eposta"] or "", t["teslim_yeri"] or "", secenekler, logo, kisi=t["kisi"] or "",
-                          koku=t["koku"] or "", musteri_id=t["musteri_id"], gelen_mail_id=t["gelen_mail_id"],
+                          koku=kr.koku_yazimi(t["koku"]), musteri_id=t["musteri_id"], gelen_mail_id=t["gelen_mail_id"],
                           atolye_id=t["atolye_id"])
 
 

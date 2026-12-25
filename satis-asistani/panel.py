@@ -651,7 +651,7 @@ def _karttan_oku(kart: str) -> dict:
             if v and v != "?" and not v.startswith("belirtilmedi"):
                 d[k.strip()] = v
     adet = "".join(c for c in d.get("Adet", "") if c.isdigit())
-    koku = d.get("Koku", "")
+    koku = kurallar.koku_yazimi(d.get("Koku", ""))
     standart = koku.lower() in [k.lower() for k in fiyatlar()["kokular"]]
     return {"firma": d.get("Firma", ""), "eposta": d.get("Gönderen", ""), "teslim_yeri": d.get("Teslim şehri", ""),
             "urun1": d.get("Ürün", "BM12") if d.get("Ürün") in TEKLIF_URUNLERI else "BM12",

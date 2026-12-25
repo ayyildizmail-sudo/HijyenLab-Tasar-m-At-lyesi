@@ -41,7 +41,7 @@ Yanında bir **tanıtım kataloğu** (PDF) hazırlandı. Potansiyel müşteriler
 - Fiyatlar teyit edildi (25.11.2026), KDV (%20) hariçtir.
 - **Klişe:** renk başına 1.000 TL, tek seferlik. Aynı tasarımla tekrar siparişte alınmaz. Özel CMYK klişe 10.000 TL.
 - **Kargo:** koli başına 200 TL. Bodrum teslimatlarında nakliye ücreti alınmaz.
-- **Mendil kokuları:** Flambau (standart), Limon, Bodrum Mandalinası, Yeşil Çay. Başka koku için en az Oshibori 10.000, diğer ürünler 20.000 adet.
+- **Mendil kokuları:** Flambeau (standart), Limon, Bodrum Mandalinası, Yeşil Çay. Başka koku için en az Oshibori 10.000, diğer ürünler 20.000 adet.
 - **Kumaş:** Dört rulo ölçüsü ve 20×25 katlı aynı kumaş: nonwoven, çapraz doku ("noktalı" veya "delikli" denmez). 7×12 mendil de nonwoven. Nonwoven ürünlerde gramaj konuşulmaz ve teklif edilmez. Yalnız Oshibori %100 pamuk havlu; diğer ürünler için "pamuk" denmez. Rulo ürünler tekli ambalaj, 50 mikron OPP. Ölçüler iç kumaş ölçüsüdür; 30×30 ve 30×35, 25×30 ile aynı ambalajı (16×17 cm) kullanır.
 - **Kumaşı anlatma:** Teknik terim yerine sade dil: "Kağıt peçete değil; kumaş gibi yumuşak, tek tek paketli ıslak havlu." Onaylı özellikler (nonwoven): yırtılmaz, dağılmaz, tüy bırakmaz, sıkınca su damlamaz, ıslak ve kokulu. "Küçük paketten büyük havlu": 17 cm paket → 25×30 cm, 14 cm paket → 20×25 cm, 7×12 cm paket → 16×18 cm mendil. İlk tanıtımda kumaş için tek cümle; ayrıntı ilgilenen müşteriye.
 - **Numune:** Olumlu cevap veren, teklif isteyen ve A grubu müşterilere **ücretsiz numune, kargo dahil** teklif edilir; adres, yetkili ve ürünler istenir; gönderim tarihi sözü verilmez. İlk soğuk mailde numune yok.

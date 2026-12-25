@@ -134,13 +134,13 @@ def test_teklif_formu_talepten_dolar_ve_teklif_musteriye_baglanir(panel_, tmp_pa
     c = _giris(panel_)
     s = c.get(f"/teklif/yeni?atolye={no}").get_data(as_text=True)
     assert 'value="Deniz Otel"' in s and 'value="Bodrum, Muğla"' in s and 'value="5200"' in s
-    assert re.search(r'<option value="BM12" selected>', s) and re.search(r"<option selected>Flambau", s)
+    assert re.search(r'<option value="BM12" selected>', s) and re.search(r"<option selected>Flambeau", s)
     logo = tmp_path / "l.png"
     Image.new("RGB", (300, 120), "navy").save(logo)
     with c.session_transaction() as o:
         csrf = o["csrf"]
     y = c.post("/teklif/yeni", data={"csrf": csrf, "atolye": no, "firma": "Deniz Otel", "kisi": "", "eposta": "",
-               "teslim_yeri": "Bodrum, Muğla", "koku": "Flambau", "urun1": "BM12", "zemin1": "beyaz",
+               "teslim_yeri": "Bodrum, Muğla", "koku": "Flambeau", "urun1": "BM12", "zemin1": "beyaz",
                "renk1": "lacivert", "adet1": "5200", "logo": (logo.open("rb"), "l.png")})
     assert y.status_code == 302
     [t] = _hepsi("SELECT * FROM teklif")

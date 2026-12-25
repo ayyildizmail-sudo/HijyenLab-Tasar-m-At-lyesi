@@ -60,7 +60,7 @@ logosu ve renkleriyle hazırlar ve düzenli olarak tedarik eder.
   "fiyatını size teklifle bildirelim" denir; rakam yalnız fiyat paylaşımı açıksa yazılır.
 
 ## Koku (ıslak mendil)
-Flambau (standart), Limon, Bodrum Mandalinası, Yeşil Çay. Başka bir koku (özel koku) için en az adet: Oshibori 10.000, diğer ürünler 20.000.
+Flambeau (standart), Limon, Bodrum Mandalinası, Yeşil Çay. Başka bir koku (özel koku) için en az adet: Oshibori 10.000, diğer ürünler 20.000.
 Yurt dışında özel koku: Oshibori en az 1 palet (36 koli), diğer ürünler en az 2 palet (72 koli).
 
 ## Kargo

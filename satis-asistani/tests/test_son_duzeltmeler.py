@@ -255,7 +255,7 @@ def test_baskisiz_urun_atolye_ile_ayni_fiyat():
 def test_panelden_baskisiz_teklif(panel_):
     c = _giris(panel_)
     s = _yolla(c, "/teklif/yeni", firma="Deniz Otel", eposta="info@deniz.com", teslim_yeri="İzmir", urun1="BM12", adet1="400",
-               baskisiz1="1", koku="Flambau").get_data(as_text=True)
+               baskisiz1="1", koku="Flambeau").get_data(as_text=True)
     assert "Teklif hazırlandı" in s
     [t] = _hepsi("SELECT * FROM teklif")
     assert t["genel_toplam"] == 1360 and "baskısız" in json.loads(t["satirlar"])[0]["urun"]
@@ -448,3 +448,12 @@ def test_yurt_disi_ozel_koku_siniri(panel_, urun, koli, uyari):
             **{"not": "Baskı: Logolu / baskılı\nÖzel koku: Lavanta\nYurt dışı · dil de"})
     s = _giris(panel_).get("/atolye").get_data(as_text=True)
     assert ("Özel koku yurt dışında" in s) == bool(uyari) and (not uyari or f"en az {uyari}" in s)
+
+
+def test_flambeau_eski_yazimla_da_taninir(panel_):
+    for metin in ("Koku flambau olsun", "FLAMBAU", "flambeau kokulu"):
+        assert kr.koku_bul(metin) == "Flambeau"
+    for yazim in ("Flambau", "Flambeau"):
+        no = _gonder(panel_, **{"not": f"Koku: {yazim}\nAtölye talep no: t-{yazim}"})
+        s = _giris(panel_).get(f"/teklif/yeni?atolye={no}").get_data(as_text=True)
+        assert "<option selected>Flambeau" in s

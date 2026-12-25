@@ -38,7 +38,7 @@ OZELLIK = {
     "BM545": ["Katlı", "Nonwoven, çapraz doku", "50 mikron OPP (14 × 19 cm)", "625 adet/koli"],
     "BM21": ["Nonwoven", "Triplex ambalaj", "Tekli paket", "1.000 adet/koli"],
 }
-KOKULAR = "Flambau, Yeşil Çay, Bodrum Mandalinası, Limon"
+KOKULAR = "Flambeau, Yeşil Çay, Bodrum Mandalinası, Limon"
 ODEME = "%50 ön ödeme, kalan %50 ürün fotoğrafları paylaşıldıktan sonra sevk öncesi."
 ZEMIN_RGB = {"beyaz": (255, 255, 255), "siyah": (0, 0, 0), "lacivert": (11, 40, 80), "kırmızı": (196, 24, 32),
              "yeşil": (20, 110, 60), "mavi": (20, 90, 170), "bordo": (110, 20, 35), "kahverengi": (90, 55, 30),
