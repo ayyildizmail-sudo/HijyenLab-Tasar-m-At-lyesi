@@ -144,6 +144,10 @@ const D=[
   x:"Yılbaşı gecesi misafiriniz masadan kalkarken aklında ne kalsın?",
   x2:"2027 ağacında yeni süsler var. Hepsi logolu ıslak havlu paketi.\nhttps://wa.me/905425699869?text=Merhaba%2C%20X%20hesabinizdan%20geliyorum",
   story:"Reels'i paylaşırken 'Hikayende de paylaş' açık olsun + 'Logonu gönder' bağlantı çıkartması."},
+ {id:"30",d:"30 Ara",w:"Çarşamba",t:"12:30 Instagram",v:"16_manca_paket_giyiniyor",tek:1,what:"Bir paket nasıl giyinir? Manca videosu (sessiz, müziği Instagram'da seç)",
+  ig:"Bir paket nasıl giyinir?\n\nÖnce sarısı, sonra siyahı, en son imzası. Manca'nın deseni ıslak havlu paketine kenarından kenarına oturdu, boş yer bırakmadık.\n\nSizin paketiniz nasıl görünsün? Logonuzu gönderin, tasarımınız en geç 2 saatte ücretsiz gelsin.",
+  cta:"WhatsApp: 0542 569 98 69",
+  story:"Reels'i paylaşırken 'Hikayende de paylaş' açık olsun + 'Logonu gönder' bağlantı çıkartması."},
  {id:"o03",d:"3 Oca",w:"Pazar",v:"10_paket_acilisi",what:"Paket açılışı videosu (sessiz)",
   ig:"Paketin ilk açılışı misafirinizin elinde.\nKapalı, hijyenik, tek kullanımlık.\n\nAmbalajına sizin logonuz basılır. Logonuzu WhatsApp'tan gönderin, en geç 2 saatte ücretsiz tasarlayalım.",
   x:"Paketin ilk açılışı misafirinizin elinde. Kapalı, hijyenik; ambalajında sizin logonuz.\n"+XC},
@@ -163,7 +167,7 @@ const D=[
  {id:"o17",d:"17 Oca",w:"Pazar",v:"14_mikro_doku",what:"Mikro: Doku (Story)",ig:"Nonwoven kumaş, çapraz dokulu yüzey. Yumuşak, ince, hafif.",x:"Nonwoven kumaş, çapraz dokulu yüzey. Yumuşak, ince, hafif.\n"+XC},
  {id:"o21",d:"21 Oca",w:"Perşembe",v:"15_mikro_servis",what:"Mikro: Servis (Story)",ig:"Sıcak ya da soğuk servis: ısıtıcıda ısıtılır, dolapta soğutulur.",x:"Sıcak ya da soğuk servis: ısıtıcıda ısıtılır, dolapta soğutulur.\n"+XC}
 ];
-const COL={"12": ["#1638c4", "Kobalt"], "13": ["#fde3ec", "Flambau pembesi"], "14": ["#c9f0ff", "Buz mavisi"], "15": ["#28686b", "Aqua koyusu"], "16": ["#a8420c", "Kiremit"], "17": ["#e2f1d9", "Çay yeşili"], "18": ["#1638c4", "Kobalt"], "19": ["#dcf2ef", "Su yeşili"], "20": ["#ffe6d1", "Mandalina"], "21": ["#e7cfa6", "Kraft"], "22": ["#111a33", "Gerçek çekim, gece kapanış"], "23": ["#fff3c2", "Limon sarısı"], "24": ["#1638c4", "Dört koku rengi"], "25": ["#ecd1b5", "Şeftali"], "26": ["#0b2a9e", "Kobalt"], "27": ["#f1e3c8", "Krem"], "28": ["#2f6a50", "Fıstık yeşili"], "29": ["#1f2a1c", "Gece, ağaç yeşili"], "o03": ["#2a3344", "Gerçek çekim"], "o05": ["#f8faf3", "Açık krem, gerçek koli"], "o07": ["#2a3344", "Gerçek çekim"], "o10": ["#111a33", "Gece"], "o12": ["#f8faf3", "Açık krem, palet"], "o14": ["#111a33", "Gece"], "o17": ["#111a33", "Gece"], "o21": ["#111a33", "Gece"]};
+const COL={"12": ["#1638c4", "Kobalt"], "13": ["#fde3ec", "Flambau pembesi"], "14": ["#c9f0ff", "Buz mavisi"], "15": ["#28686b", "Aqua koyusu"], "16": ["#a8420c", "Kiremit"], "17": ["#e2f1d9", "Çay yeşili"], "18": ["#1638c4", "Kobalt"], "19": ["#dcf2ef", "Su yeşili"], "20": ["#ffe6d1", "Mandalina"], "21": ["#e7cfa6", "Kraft"], "22": ["#111a33", "Gerçek çekim, gece kapanış"], "23": ["#fff3c2", "Limon sarısı"], "24": ["#1638c4", "Dört koku rengi"], "25": ["#ecd1b5", "Şeftali"], "26": ["#0b2a9e", "Kobalt"], "27": ["#f1e3c8", "Krem"], "28": ["#2f6a50", "Fıstık yeşili"], "29": ["#1f2a1c", "Gece, ağaç yeşili"], "30": ["#d6452a", "Domates kırmızısı"], "o03": ["#2a3344", "Gerçek çekim"], "o05": ["#f8faf3", "Açık krem, gerçek koli"], "o07": ["#2a3344", "Gerçek çekim"], "o10": ["#111a33", "Gece"], "o12": ["#f8faf3", "Açık krem, palet"], "o14": ["#111a33", "Gece"], "o17": ["#111a33", "Gece"], "o21": ["#111a33", "Gece"]};
 D.forEach(o=>{o.col=COL[o.id];o.igFull=o.ig+"\n\n"+(o.cta||CTA)+"\n\n"+TAGS;});
 let done={};try{done=JSON.parse(localStorage.getItem("hl_done")||"{}")}catch(e){}
 const save=()=>{try{localStorage.setItem("hl_done",JSON.stringify(done))}catch(e){}};
