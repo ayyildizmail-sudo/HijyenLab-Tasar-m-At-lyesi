@@ -9,6 +9,8 @@ let previewCovered=false;
 function coverPreview(next){const previous=previewCovered;previewCovered=next;if(previous&&!next&&root.dispatchEvent&&root.Event)root.dispatchEvent(new root.Event('hijyenlab:opening-preview-visible'));}
 function eligible(s,visible,unprinted){return !!visible&&!unprinted&&!['logo','photoLayout','sourcePhoto','logoDesign','textDesign','designProcessing','designBlocked','screenSelectionRequired'].some(k=>s[k]);}
 function productId(id,catalog){return catalog.items.some(p=>p.id===id)?id:catalog.defaultId;}
+// Etiket parça parça çevrilir: ürün adının içinde de " · " vardır, tek cümle olarak çevrilirse bir kısmı Türkçe kalıyordu.
+function sampleLabel(n,name,face){const t=x=>typeof root.HLI18n?.t==='function'?root.HLI18n.t(x):x;return t('Tasarım örneği')+' '+n+' · '+t(name)+' · '+t(face==='front'?'ön yüz':'arka yüz');}
 function mount(doc){
  if(doc.getElementById('openingExamples'))return;
  const preview=doc.querySelector('#design .preview'),main=doc.querySelector('main'),upload=doc.getElementById('unifiedUpload');if(!preview||!upload)return;
@@ -24,7 +26,7 @@ function mount(doc){
   const entries=list(),s=entries[index];
   const missing=!s;canvas.hidden=missing;panel.querySelector('.sampleFaces').hidden=missing;
   for(const f of ['front','back'])doc.getElementById(f==='front'?'sampleFront':'sampleBack').setAttribute('aria-pressed',String(face===f));
-  canvas.setAttribute('aria-label',s?'Tasarım örneği '+(index+1)+' · '+root.ProductCatalog.get(lastId).label+' · '+(face==='front'?'ön yüz':'arka yüz'):'');
+  canvas.setAttribute('aria-label',s?sampleLabel(index+1,root.ProductCatalog.get(lastId).label,face):'');
   if(!s||!image){releaseCanvas();return;}const r=s[face],box=canvas.getBoundingClientRect?.()||{width:321,height:321*610/1000},p=root.HijyenLabGalleryRaster?.plan(box.width,box.height,root.devicePixelRatio,frameCrop(entries,r));
   if(!p){releaseCanvas();return;}if(canvas.width!==p.width)canvas.width=p.width;if(canvas.height!==p.height)canvas.height=p.height;
   c.clearRect(0,0,canvas.width,canvas.height);c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';
@@ -68,5 +70,5 @@ function mount(doc){
  let densityMedia=null;function watchDensity(){densityMedia?.removeEventListener?.('change',densityChanged);densityMedia=root.matchMedia?.('(resolution: '+(root.devicePixelRatio||1)+'dppx)');densityMedia?.addEventListener?.('change',densityChanged);}function densityChanged(){requestRender();watchDensity();}watchDensity();
  upload.addEventListener('click',dismiss,true);doc.addEventListener('click',e=>{if(e.target.closest?.('label[for="unifiedUpload"]'))dismiss();},true);doc.addEventListener('visibilitychange',schedule);doc.addEventListener('change',sync);root.addEventListener?.('hijyenlab:print-mode-change',sync);motion?.addEventListener?.('change',schedule);new root.MutationObserver(sync).observe(doc.getElementById('design'),{subtree:true,attributes:true,attributeFilter:['hidden','disabled']});sync();
 }
-root.HijyenLabOpeningExamples={eligible,productId,mount,coversPreview:()=>previewCovered};if(root.document.readyState==='loading')root.document.addEventListener('DOMContentLoaded',()=>mount(root.document),{once:true});else mount(root.document);
+root.HijyenLabOpeningExamples={eligible,productId,sampleLabel,mount,coversPreview:()=>previewCovered};if(root.document.readyState==='loading')root.document.addEventListener('DOMContentLoaded',()=>mount(root.document),{once:true});else mount(root.document);
 })(window);
