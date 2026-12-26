@@ -24,6 +24,19 @@ await cp('frontend', out, { recursive: true, filter: path => !path.endsWith('/pa
 
 await edit('index.html', s => s.replace('<meta charset="utf-8">', '<meta charset="utf-8"><meta name="hl-build" content="yd">'));
 
+// Bağlantı paylaşılınca çıkan kart: önizleme robotları betik çalıştırmaz, bu yüzden metinler burada İngilizce yazılır.
+const CARD = {
+  'description': 'Upload your logo and see your own wet towel or wet wipe pack right away. No sign-up needed.',
+  'og:locale': 'en_GB',
+  'og:title': 'Wet Towel &amp; Wet Wipe Design Studio | HijyenLab',
+  'og:description': 'Upload your logo and see your own wet towel or wet wipe pack right away. No sign-up needed.',
+  'og:url': 'https://atolye.hijyenlab.com/yd/',
+  'og:image:alt': 'A café, a restaurant and a hotel whose signs are wet towel and wet wipe packs printed with their logos',
+};
+for (const [key, text] of Object.entries(CARD)) {
+  await edit('index.html', s => s.replace(new RegExp('(<meta (?:name|property)="' + key + '" content=")[^"]*'), (m, start) => start + text));
+}
+
 await edit('product-catalog.js', s => s
   .replace(/(make\('[A-Z0-9]+',[^;]*?),\d+,\d+,(\d+),(\d+)\)/g, '$1,0,0,$2,$3)')
   .replace(/platePerInkKurus:\d+/g, 'platePerInkKurus:0')
