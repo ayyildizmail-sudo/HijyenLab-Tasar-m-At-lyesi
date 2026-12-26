@@ -77,3 +77,23 @@ test('uyarı mevcut WhatsApp yolunu kullanır ve her yeni yüklemede sıfırlan�
   for(const key of ['Yazıların tamamı görünüyor mu? Eksik varsa net dosyayı WhatsApp’tan gönderin.','Net dosyayı WhatsApp’tan gönder','Fotoğraftaki kâğıt rengi beyaz ambalaj olarak alındı. İsterseniz rengini değiştirebilirsiniz.'])assert.ok(dict.includes(JSON.stringify(key).slice(1,-1))||dict.includes(key),lang+': '+key);
  }
 });
+
+// Ton geçişli tabelada (bir yanı koyu, bir yanı açık) zemin bulucu tabelanın yalnız bir bölümünü alır; harfler kesilir ya da kaybolur.
+test('ton geçişli tabelada kesilen ya da kaybolan harf işaretlenir; düz tabelada işaretlenmez',async()=>{
+ const run=async(ground,tone,angle)=>{
+  const c=createCanvas(1200,900),g=c.getContext('2d');g.fillStyle='#a08f7c';g.fillRect(0,0,1200,900);g.translate(600,430);g.rotate(angle*Math.PI/180);
+  g.fillStyle=ground;g.fillRect(-380,-120,760,240);const l=g.createLinearGradient(-380,0,380,0);l.addColorStop(0,`rgba(0,0,0,${tone})`);l.addColorStop(1,`rgba(255,255,255,${tone*.3})`);g.fillStyle=l;g.fillRect(-380,-120,760,240);
+  g.fillStyle='#ffffff';g.font='bold 104px "TestCard"';g.textAlign='center';g.textBaseline='middle';g.fillText('SALON',0,0);
+  global.document={createElement:()=>createCanvas(1,1)};try{return IS.prepare(await loadImage(c.toBuffer('image/jpeg',88)),make,PR,{});}finally{delete global.document;}
+ };
+ for(const angle of [0,-8,6])for(const ground of ['#8a1522','#17624a']){const flat=await run(ground,0,angle);assert.ok(flat?.canvas);assert.equal(flat.cutLetters,false,ground+' düz '+angle);}
+ // [zemin, ton, eğim, beklenen]: hafif geçişte harfler tam çıkabilir; ince çizgi eksiği de, kaybolan harf de işaretlenir.
+ for(const [ground,tone,angle,cut] of [['#8a1522',.25,0,false],['#8a1522',.25,-8,true],['#8a1522',.35,0,true],['#8a1522',.35,-8,true],['#17624a',.35,0,true],['#17624a',.35,6,true]]){
+  const toned=await run(ground,tone,angle);assert.ok(toned?.canvas);assert.equal(toned.cutLetters,cut,[ground,tone,angle].join(' '));
+ }
+ // Koyu gölgeli açık kartvizitte gölge "kayıp harf" sanılmaz.
+ for(const options of [{},{card:'#ffffff'},{card:'#d8e8f8',ink:'#1a1a1a',sub:'#1a1a1a'},{ink:'#1a1a1a',sub:'#1a1a1a'}])assert.equal((await sign(options)).cutLetters,false,JSON.stringify(options));
+ // İşaretlenen sonuç ambalaja konmaz: logo dosyası oluşturulmadan önce çerçeve ekranına geçilir.
+ const life=fs.readFileSync(path.join(__dirname,'../frontend/processing-lifecycle.js'),'utf8'),body=life.slice(life.indexOf('async function recoverIlluminatedSign('));
+ const claim=body.indexOf('if(sign?.cutLetters&&globalThis.PackagePhotoUI?.claimPhoto?.(file))return true;');assert.ok(claim>0&&claim<body.indexOf("'tabela-baski-katmani.png'"));
+});
