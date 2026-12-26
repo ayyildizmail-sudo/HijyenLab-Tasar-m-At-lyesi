@@ -146,8 +146,8 @@ IT  Adres:     /it/salviette-calde-e-fredde/
 RULO ISLAK HAVLU
 ======================================================================
 TR  Adres:     /rulo-islak-havlu/
-    Başlık:    Logolu Rulo Islak Havlu · Rulo Islak Mendil 25×30
-    Açıklama:  Otel, restoran ve kafeler için logolu rulo ıslak havlu. 25×25, 25×30, 30×30, 30×35 cm; 60 gr/m² yırtılmayan kumaş, dört koku. Ücretsiz numune.
+    Başlık:    Rulo Islak Havlu · Logolu, Baskılı Rulo Islak Mendil
+    Açıklama:  Logo baskılı rulo ıslak havlu (rulo ıslak mendil): 25×25, 25×30, 30×30, 30×35 cm. Otel ve restoranlar için sıcak ya da soğuk. Ücretsiz numune.
 
 EN  Adres:     /en/roll-wet-towels/
     Başlık:    Custom Printed Rolled Wet Towels · 25×30 cm | HijyenLab
