@@ -8,7 +8,7 @@ Aynı müşteriler üst üste kullanılmaz. Yeni görselden önce buraya bakıl�
 | Yakamengen III | 13 Ocak 2027, "Yakamengen × HijyenLab" ortak videosu; 10 Şubat 2027, "Sizin hikâyeniz ne?" (ikisi de Yakamengen onayı bekliyor) |
 | Uluova Süt | 8 Ocak 2027, "Uluova × HijyenLab" ortak videosu; 3 Şubat 2027, "Sıra sizin renklerinizde." (ikisi de Uluova onayı bekliyor) |
 | Manca | 30 Aralık 2026, "Bir paket nasıl giyinir?" videosu |
-| Four Seasons Istanbul | 27 Aralık 2026, "Hoş geldiniz." |
+| Four Seasons Istanbul | Henüz paylaşılmadı. "Hoş geldiniz." görseli hazır duruyor, 27 Aralık'ta yerine müşterisiz "Sosu kim sildi?" kondu |
 | Yirmibir | 26 Aralık 2026, "Hesap geldi." |
 | Hürrem Sultan Hamamı, CemCem, BOTAŞ, Akbank | 25 Aralık 2026, "Havlu aynı, imza sizin." |
 | Divan, Mövenpick, Cotto, Garson Şükrü | 24 Aralık 2026, koku videosu |
