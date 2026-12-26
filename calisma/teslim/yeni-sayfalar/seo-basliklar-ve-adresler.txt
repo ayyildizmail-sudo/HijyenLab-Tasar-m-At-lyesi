@@ -9,7 +9,7 @@ TR  Adres:     /oshibori/
     Açıklama:  Otel ve restoranlar için logolu, tek tek paketli %100 pamuklu oshibori. Isıtıcısıyla sıcak, buzdolabında soğuk servis. Ücretsiz numune.
 
 EN  Adres:     /en/oshibori-towels/
-    Başlık:    Oshibori Towels with Your Logo · 100% Cotton | HijyenLab
+    Başlık:    Disposable Oshibori Towels with Logo · 100% Cotton
     Açıklama:  Custom-printed, individually wrapped 100% cotton oshibori for hotels and restaurants. Serve hot from the warmer or cold from the fridge. Free samples.
 
 DE  Adres:     /de/oshibori-tuecher/
@@ -103,7 +103,7 @@ TR  Adres:     /sicak-soguk-havlu-servisi/
     Açıklama:  Logolu sıcak soğuk ıslak havlu: ısıtıcıda 70–80°C'de sıcak, buzdolabında +4°C'de soğuk. Restoran, otel ve spa için rulo, katlı havlu ve oshibori.
 
 EN  Adres:     /en/hot-cold-towel-service/
-    Başlık:    Hot and Cold Towel Service for Restaurants & Hotels
+    Başlık:    Hot Towels for Restaurants & Hotels · Hot & Cold Service
     Açıklama:  One towel, two ways to welcome: hot towels at 70–80°C in winter, cold towels at +4°C in summer. With custom-printed rolled, folded towels and oshibori.
 
 DE  Adres:     /de/heisse-und-kalte-tuecher/
@@ -150,7 +150,7 @@ TR  Adres:     /rulo-islak-havlu/
     Açıklama:  Logo baskılı rulo ıslak havlu (rulo ıslak mendil): 25×25, 25×30, 30×30, 30×35 cm. Otel ve restoranlar için sıcak ya da soğuk. Ücretsiz numune.
 
 EN  Adres:     /en/roll-wet-towels/
-    Başlık:    Custom Printed Rolled Wet Towels · 25×30 cm | HijyenLab
+    Başlık:    Custom Rolled Wet Towels · Refresher Towels 25×30 cm
     Açıklama:  Custom-printed rolled wet towels for hotels, restaurants and cafés. 25×25 to 30×35 cm, 60 g/m² tear-resistant fabric, four fragrances. Free samples.
 
 DE  Adres:     /de/feuchte-rolltuecher/
@@ -244,7 +244,7 @@ TR  Adres:     /logolu-islak-mendil/
     Açıklama:  Baskılı ıslak mendil: logonuz 7×12 cm pakette, içinde 16×18 cm mendil. Restoran, paket servis ve promosyon için. En az 10.000 adet, dört koku.
 
 EN  Adres:     /en/custom-printed-wet-wipes/
-    Başlık:    Custom Printed Wet Wipes for Restaurants | HijyenLab
+    Başlık:    Custom Wet Wipes for Restaurants, Individually Wrapped
     Açıklama:  Wet wipes with your logo in a pocket-sized 7×12 cm pack. For restaurants, takeaway and promotions; 50 g/m², four fragrances. Free samples.
 
 DE  Adres:     /de/erfrischungstuecher-mit-logo/
