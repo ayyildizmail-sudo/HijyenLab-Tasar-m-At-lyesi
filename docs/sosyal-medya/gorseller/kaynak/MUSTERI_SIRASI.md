@@ -4,10 +4,10 @@ Aynı müşteriler üst üste kullanılmaz. Yeni görselden önce buraya bakıl�
 
 | Müşteri | Son kullanım |
 |---|---|
+| Şekerci Hacı Cevat Efendi | 28 Aralık 2026, "Tadı damakta. Şekeri parmakta."; 20 Ocak 2027, "Hacı Cevat × HijyenLab" ortak videosu; 10 Şubat 2027, "Sıra sizin logonuzda." (videolar Hacı Cevat onayı bekliyor; paket bizim tasarım önerimiz, gerçek paketi beyaz) |
 | Yakamengen III | 13 Ocak 2027, "Yakamengen × HijyenLab" ortak videosu; 3 Şubat 2027, "Sizin hikâyeniz ne?" (ikisi de Yakamengen onayı bekliyor) |
 | Uluova Süt | 8 Ocak 2027, "Uluova × HijyenLab" ortak videosu; 29 Ocak 2027, "Sıra sizin renklerinizde." (ikisi de Uluova onayı bekliyor) |
 | Manca | 30 Aralık 2026, "Bir paket nasıl giyinir?" videosu |
-| Şekerci Hacı Cevat Efendi | 28 Aralık 2026, "Tadı damakta. Şekeri parmakta." (paket bizim tasarım önerimiz, gerçek paketi beyaz) |
 | Four Seasons Istanbul | 27 Aralık 2026, "Hoş geldiniz." |
 | Yirmibir | 26 Aralık 2026, "Hesap geldi." |
 | Hürrem Sultan Hamamı, CemCem, BOTAŞ, Akbank | 25 Aralık 2026, "Havlu aynı, imza sizin." |
