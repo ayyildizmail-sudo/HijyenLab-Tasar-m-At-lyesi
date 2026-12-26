@@ -473,7 +473,7 @@ def _imza_oku(profil: str) -> str:
     m = re.search(r"^## İmza\s*\n(.*?)(?=^## |\Z)", metin, re.S | re.M)
     imza = (m.group(1).strip() if m else "")
     return imza or ("Hakan Ayyıldız\nSatış · HijyenLab · İKA Kurumsal Tedarik Hizmetleri Ltd. Şti.\n"
-                    "0 (542) 569 98 69 · hijyenlab.com")
+                    "0 (542) 569 98 69 · https://www.hijyenlab.com/")
 
 
 def imza() -> str:
@@ -563,7 +563,7 @@ def ingilizce_cevap(konu: str, logo_var: bool = False) -> CevapTaslagi:
 
 
 def imza_en() -> str:
-    return imza().replace("Satış ·", "Sales ·").replace("0 (542)", "+90 542")
+    return imza().replace("Satış ·", "Sales ·").replace("0 (542)", "+90 542").replace("hijyenlab.com/", "hijyenlab.com/en/")
 
 
 # --- Atölye'den gelen talebin notu ----------------------------------------------------------

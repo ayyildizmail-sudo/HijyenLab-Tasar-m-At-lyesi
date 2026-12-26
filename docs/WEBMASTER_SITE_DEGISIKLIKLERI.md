@@ -55,9 +55,9 @@ Reklam Kurulu, kanıtlanamayan üstünlük ve sağlık iddialarına ceza verebil
 
 ## 5. Eklenecekler
 
-- **Katalog indirme düğmesi:** "Kataloğu indir (PDF)" düğmesi; dosya: `tanitim/HijyenLab_Katalog.pdf`.
+- **Katalog indirme düğmesi:** "Kataloğu indir (PDF)" düğmesi; dosya: `tanitim/hijyenlab-islak-havlu-islak-mendil-katalogu.pdf`.
   Sektör sayfaları da konabilir: `tanitim/sektor/*.pdf` (Otel, Restoran, Kuaför, Toptancı/Ajans).
-  Referanslar: `tanitim/HijyenLab_Referanslar.pdf`.
+  Referanslar: `tanitim/hijyenlab-referanslar.pdf`.
 - **Üretim süresi:** "Grafik onayı ve ön ödemeden sonra yaklaşık 25 gün; tekrar siparişte yaklaşık 20 gün."
 - **Gizlilik / KVKK sayfası:** iletişim formu ad, telefon ve e-posta topluyor; formun altına aydınlatma
   metni bağlantısı ekleyin.

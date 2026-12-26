@@ -154,7 +154,7 @@ Logolu görsel söz verildiği gibi en geç 2 saat içinde hazırlanır (iş gü
 ## İmza
 Hakan Ayyıldız
 Satış · HijyenLab · İKA Kurumsal Tedarik Hizmetleri Ltd. Şti.
-0 (542) 569 98 69 · hijyenlab.com
+0 (542) 569 98 69 · https://www.hijyenlab.com/
 
 ## Üslup
 Samimi ama kurumsal, kısa (tanıtımda 50-90 kelime), "siz" diliyle. Abartılı reklam dili yok.

@@ -9,7 +9,7 @@ KOK = Path(__file__).resolve().parent.parent
 
 CEVIRI = [
     ('<html lang="tr">', '<html lang="en">'),
-    ("<title>HijyenLab Kurumsal Ürün Kataloğu</title>", "<title>HijyenLab Corporate Product Catalogue</title>"),
+    ("<title>Logolu Islak Havlu ve Islak Mendil Kataloğu | HijyenLab</title>", "<title>Custom Wet Towels, Wet Wipes &amp; Oshibori Catalogue | HijyenLab</title>"),
     # 1. Kapak
     ("Masada kalan son şey: logonuz.", "The last thing left on the table: your logo."),
     ("İşletmenizin markası, müşterinizin her temasında.</b> Tek tek paketli, logolu ıslak havlu, ıslak mendil ve Oshibori; restoran, otel, kafe ve hizmet işletmelerine özel üretim.",

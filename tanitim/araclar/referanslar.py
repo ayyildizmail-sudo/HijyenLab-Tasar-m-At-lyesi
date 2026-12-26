@@ -88,7 +88,7 @@ def sayfa():
     bolumler = "".join(f'<h2>{e(b)}</h2><div class="g8">' + "".join(kart(g, i) for g, i in l) + "</div>"
                        for b, l in GRUPLAR)
     bas = '<div class="bas"><img src="varliklar/hijyenlab_logo.svg" alt="HijyenLab"><h1>{}<span>{}</span></h1></div>'
-    return (f'<!doctype html><html lang="tr"><head><meta charset="utf-8"><title>HijyenLab · Referanslarımız</title>'
+    return (f'<!doctype html><html lang="tr"><head><meta charset="utf-8"><title>Logolu Islak Havlu Referansları | HijyenLab</title>'
             f'<style>{CSS}</style></head><body><section class="s">'
             + bas.format("Referanslarımız", "Müşterilerimiz için ürettiğimiz logolu ıslak havlu ve mendiller")
             + f'<div class="ic">{bolumler}</div>'

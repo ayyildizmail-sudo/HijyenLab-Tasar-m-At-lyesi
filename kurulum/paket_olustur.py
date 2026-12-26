@@ -34,6 +34,12 @@ def dosyalar():
     yield KOK / "kurulum" / "kur.sh", ON + "kur.sh"
 
 
+# İngilizce PDF'ler webmaster paketine girmez (tam arşivde var)
+INGILIZCE_PDF = ("hijyenlab-wet-towels-wet-wipes-catalogue.pdf", "hijyenlab-hotel-wet-towels-oshibori.pdf",
+                 "hijyenlab-restaurant-custom-wet-wipes.pdf", "hijyenlab-salon-barber-hot-towels.pdf",
+                 "hijyenlab-wholesale-branded-wet-wipes.pdf")
+
+
 def birinci_parcada_mi(ad: str) -> bool:
     y = ad[len(ON):]
     if y.startswith("satis-asistani/") or y in ("KURULUM.md", "BENI_OKU.txt", "kur.sh"):
@@ -41,8 +47,10 @@ def birinci_parcada_mi(ad: str) -> bool:
     if not y.startswith("tanitim/"):
         return False
     t = y[len("tanitim/"):]
-    if "_en" in t.lower() or "catalogue_en" in t.lower():
-        return t.endswith((".html", ".py", ".txt"))   # İngilizce PDF ve görseller sonraki parçalarda
+    if t.endswith(INGILIZCE_PDF):
+        return False
+    if "_en" in t.lower():
+        return t.endswith((".html", ".py", ".txt"))   # İngilizce görseller sonraki parçalarda
     if "/" not in t:                                     # katalog, referanslar, js.txt betikleri, PDF'ler
         return True
     return t.startswith(("araclar/", "sektor/", "varliklar/bos_mockup/")) or t in (

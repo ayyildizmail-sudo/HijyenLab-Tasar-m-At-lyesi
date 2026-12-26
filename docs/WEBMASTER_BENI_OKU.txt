@@ -66,7 +66,7 @@ Bu kadar. Şifreleri (mail şifresi, panel şifresi, yedek şifresi) Hakan Bey k
 size ve bize iletilmiyor. Panel şifresi en az 16 karakter olmalı, kısaysa panel açılmaz.
 
 Yeni sitede kullanılabilecek dosyalar (yeni site paketinin talimatı farklıysa o geçerlidir):
-- tanitim/HijyenLab_Katalog.pdf ve tanitim/sektor/*.pdf: sitedeki "Kataloğu indir" düğmesi için.
+- tanitim/hijyenlab-islak-havlu-islak-mendil-katalogu.pdf ve tanitim/sektor/*.pdf: sitedeki "Kataloğu indir" düğmesi için.
 - tanitim/video/HijyenLab_tanitim.mp4 (+ _kapak.jpg): siteye konacak tanıtım videosu.
 
 Ayrıntı ve sık sorulan sorular: KURULUM.md

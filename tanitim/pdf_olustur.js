@@ -1,9 +1,9 @@
 // Kullanım: node pdf_olustur.js [önizleme_klasörü]
-//   -> HijyenLab_Katalog.pdf (Türkçe) ve HijyenLab_Catalogue_EN.pdf (İngilizce; önce: python araclar/katalog_en.py)
+//   -> hijyenlab-islak-havlu-islak-mendil-katalogu.pdf (Türkçe) ve hijyenlab-wet-towels-wet-wipes-catalogue.pdf (İngilizce; önce: python araclar/katalog_en.py)
 const { chromium } = require('playwright');
 const path = require('path');
 const fs = require('fs');
-const KATALOGLAR = [['katalog.html', 'HijyenLab_Katalog.pdf', 's'], ['katalog_en.html', 'HijyenLab_Catalogue_EN.pdf', 'en']];
+const KATALOGLAR = [['katalog.html', 'hijyenlab-islak-havlu-islak-mendil-katalogu.pdf', 's'], ['katalog_en.html', 'hijyenlab-wet-towels-wet-wipes-catalogue.pdf', 'en']];
 (async () => {
   const b = await chromium.launch();
   const p = await b.newPage();

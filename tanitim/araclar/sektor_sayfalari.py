@@ -1,7 +1,7 @@
 """Sektöre özel tek sayfalık tanıtımlar (A4, fiyatsız): restoran/kebapçı, otel, kuaför/güzellik merkezi/spa, toptancı/ajans.
 
 Kullanım (tanitim/ klasöründen): python araclar/sektor_sayfalari.py && node sektor_pdf.js
-Çıktı: sektor/<ad>.html ve sektor/HijyenLab_<Ad>.pdf; İngilizce: sektor/<ad>_en.html ve HijyenLab_<Ad>_EN.pdf
+Çıktı: sektor/<ad>.html ve sektor/hijyenlab-*.pdf; İngilizce: sektor/<ad>_en.html (PDF adları: sektor_pdf.js)
 Metinler firma_profili.md'deki sektör anlatımı ve onaylı kumaş ifadelerine dayanır.
 """
 from html import escape as e
@@ -46,6 +46,14 @@ GERCEK = {
                ("zehra_bora_katli", "Zehra Bora · katlı"), ("zehra_bora_mendil", "Zehra Bora · mendil")]),
     "toptanci": ("Farklı sektörlerden müşterilerimiz için ürettiklerimiz", [("hilton_rulo", "Hilton · otel"),
                  ("sahan_rulo", "Sahan · restoran"), ("akbank_rulo", "Akbank · kurumsal"), ("ibb_rulo", "İBB · kamu")]),
+}
+
+# PDF başlığı (arama sonucunda ve tarayıcı sekmesinde görünür; sayfada yazmaz)
+PDF_BASLIK = {
+    "restoran": ("Restoran İçin Logolu Islak Mendil ve Havlu", "Custom Wet Wipes and Towels for Restaurants"),
+    "otel": ("Oteller İçin Logolu Islak Havlu ve Oshibori", "Custom Wet Towels and Oshibori for Hotels"),
+    "kuafor": ("Kuaför ve Berber İçin Tek Kullanımlık Islak Havlu", "Individually Wrapped Hot Towels for Salons & Barbers"),
+    "toptanci": ("Toptan ve Promosyon Logolu Islak Mendil", "Branded Wet Wipes for Wholesalers & Agencies"),
 }
 
 BELGELER = [('ISO 9001:2015', 'Kalite'), ('ISO 14001:2026', 'Çevre'), ('ISO 22000:2018', 'Gıda güvenliği'), ('ISO 45001:2018', 'İş sağlığı'), ('GMP', 'İyi üretim'), ('CE', 'Uygunluk'), ('IFRA', 'Koku standardı')]
@@ -98,7 +106,7 @@ SAYFALAR = {
     ),
 }
 
-# ---- İngilizce (sektor/<ad>_en.html, sektor/HijyenLab_<Ad>_EN.pdf) ----
+# ---- İngilizce (sektor/<ad>_en.html) ----
 URUN_EN = {
     "mendil": ("7×12 wet wipe", "Opens to 16×18 cm · 4 scents"),
     "rulo": ("Rolled wet towel", "25×25 · 25×30 · 30×30 · 30×35 cm"),
@@ -259,7 +267,7 @@ def sayfa(ad: str, s: dict, dil: str = "tr") -> str:
         orta += (f'<div class="gr"><h3>{e(baslik_gr)}</h3>'
                  f'<div style="grid-template-columns:repeat({len(liste)},1fr)">{gercek}</div></div>')
     cagri = s.get("cagri", m["cagri"])
-    return (f'<!doctype html><html lang="{dil}"><head><meta charset="utf-8"><title>HijyenLab · {e(s["etiket"])}</title>'
+    return (f'<!doctype html><html lang="{dil}"><head><meta charset="utf-8"><title>{e(PDF_BASLIK[ad][dil == "en"])} | HijyenLab</title>'
             f'<style>{CSS}</style></head><body><section class="s">'
             f'<div class="bas"><div class="ust"><img src="../varliklar/hijyenlab_logo.svg" alt="HijyenLab"><div class="et">{e(s["etiket"])}</div></div>'
             f'<h1>{e(s["baslik"])}</h1><p class="giris">{e(s["giris"])}</p></div>'

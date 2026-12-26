@@ -197,14 +197,33 @@ def test_olumlu_cevaba_sektor_sayfasi_bir_kez_eklenir(monkeypatch):
         islemler.gelen_maili_isle(con, gelen("info@ocakbasi.com", metin="İlgileniyoruz, bilgi verir misiniz?"))
         islemler.gelen_maili_isle(con, gelen("info@ocakbasi.com", konu="Tekrar", metin="Bir sorumuz daha var."))
         ekler = [json.loads(r["ekler"]) for r in con.execute("SELECT ekler FROM taslak WHERE tur='cevap' ORDER BY id")]
-    assert gorulen[0] == "HijyenLab_Restoran_Kebapci.pdf" and Path(ekler[0][0]).exists()
+    assert gorulen[0] == "hijyenlab-restoran-logolu-islak-mendil.pdf" and Path(ekler[0][0]).exists()
     assert ekler[1] == [] and gorulen[1] == ""          # ikinci cevapta tekrar eklenmez
 
 
 def test_tanitim_maili_eksiz_gider():
     with vt.baglanti() as con:
-        assert islemler.sektor_eki(con, {"tur": "otel"}).endswith("sektor/HijyenLab_Otel.pdf")
-        assert islemler.sektor_eki(con, {"tur": "bilinmeyen"}).endswith("HijyenLab_Katalog.pdf")
+        assert islemler.sektor_eki(con, {"tur": "otel"}).endswith("sektor/hijyenlab-otel-logolu-islak-havlu.pdf")
+        assert islemler.sektor_eki(con, {"tur": "bilinmeyen"}).endswith("hijyenlab-islak-havlu-islak-mendil-katalogu.pdf")
+
+
+def test_tanitim_pdfleri_pakette_var():
+    for yol in (*islemler.SEKTOR_DOSYASI.values(), islemler.KATALOG_DOSYASI):
+        assert (islemler.TANITIM_KLASORU / yol).exists(), yol
+
+
+def test_eski_adla_giden_pdf_tekrar_eklenmez_teklif_dosyasi_sayilmaz():
+    with vt.baglanti() as con:
+        for i, (yol, beklenen) in enumerate((("/x/tanitim/sektor/HijyenLab_Otel.pdf", False),
+                                             ("/x/hijyenlab-satis-asistani/teklifler/teklif-1.pdf", True))):
+            mid = vt.musteri_ekle(con, ad=f"Otel {i}", tur="otel", eposta=f"info@otel{i}.com", kaynak="elle")
+            islemler._taslak_kaydet(con, "cevap", f"info@otel{i}.com", "k", "m", {"id": mid}, ekler=[yol])
+            assert bool(islemler.sektor_eki(con, {"id": mid, "tur": "otel"})) is beklenen
+
+
+def test_imzalarda_tiklanir_site_adresi_var():
+    assert kr.imza().endswith("https://www.hijyenlab.com/") and islemler.IMZA.endswith("https://www.hijyenlab.com/")
+    assert kr.imza_en().endswith("+90 542 569 98 69 · https://www.hijyenlab.com/en/")
 
 
 # --- Tanıtım maili: açılış, kanıt, çağrı ---------------------------------------------

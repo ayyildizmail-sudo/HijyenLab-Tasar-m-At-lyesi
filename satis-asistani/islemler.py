@@ -91,21 +91,23 @@ def _taslak_kaydet(con, tur: str, kime: str, konu: str, metin: str, musteri: dic
 TANITIM_KLASORU = Path(AYAR.tanitim_klasoru)
 SEKTOR_DOSYASI = {
     **dict.fromkeys(("restoran", "kebapci", "balik", "fast_food", "kafe", "pastane", "catering"),
-                    "sektor/HijyenLab_Restoran_Kebapci.pdf"),
-    **dict.fromkeys(("otel", "arac_kiralama"), "sektor/HijyenLab_Otel.pdf"),
-    **dict.fromkeys(("kuafor", "guzellik", "spa"), "sektor/HijyenLab_Kuafor_Guzellik_Merkezi.pdf"),
-    **dict.fromkeys(("toptanci", "ajans"), "sektor/HijyenLab_Toptanci_Ajans.pdf"),
+                    "sektor/hijyenlab-restoran-logolu-islak-mendil.pdf"),
+    **dict.fromkeys(("otel", "arac_kiralama"), "sektor/hijyenlab-otel-logolu-islak-havlu.pdf"),
+    **dict.fromkeys(("kuafor", "guzellik", "spa"), "sektor/hijyenlab-kuafor-berber-tek-kullanimlik-islak-havlu.pdf"),
+    **dict.fromkeys(("toptanci", "ajans"), "sektor/hijyenlab-toptan-promosyon-islak-mendil.pdf"),
 }
-KATALOG_DOSYASI = "HijyenLab_Katalog.pdf"
+KATALOG_DOSYASI = "hijyenlab-islak-havlu-islak-mendil-katalogu.pdf"
+TANITIM_PDFLERI = {Path(y).name for y in (*SEKTOR_DOSYASI.values(), KATALOG_DOSYASI)}
 
 
 def sektor_eki(con, musteri: dict | None) -> str | None:
     """Müşteriye daha önce tanıtım PDF'i eklenmediyse sektörüne uygun PDF'in yolunu döndürür."""
     if musteri and musteri.get("id"):
-        once = con.execute("SELECT 1 FROM taslak WHERE musteri_id=? AND ekler LIKE '%HijyenLab_%.pdf%' "
-                           "AND durum!='iptal' LIMIT 1", (musteri["id"],)).fetchone()
-        if once:
-            return None
+        for r in con.execute("SELECT ekler FROM taslak WHERE musteri_id=? AND durum!='iptal' AND ekler LIKE '%.pdf%'",
+                             (musteri["id"],)):
+            adlar = [Path(y).name for y in json.loads(r["ekler"])]
+            if any(a in TANITIM_PDFLERI or a.startswith("HijyenLab_") for a in adlar):   # HijyenLab_: eski dosya adları
+                return None
     yol = TANITIM_KLASORU / SEKTOR_DOSYASI.get((musteri or {}).get("tur") or "", KATALOG_DOSYASI)
     return str(yol) if yol.exists() else None
 
@@ -889,7 +891,7 @@ def tek_tik_cikis(token: str) -> bool:
 
 TEKLIF_KLASORU = Path(AYAR.veritabani).resolve().parent / "teklifler"
 IMZA = ("Saygılarımızla,\nHakan Ayyıldız\nSatış · HijyenLab · İKA Kurumsal Tedarik Hizmetleri Ltd. Şti.\n"
-        "0 (542) 569 98 69 · hijyenlab.com")
+        "0 (542) 569 98 69 · https://www.hijyenlab.com/")
 
 
 def _tr_tarih(gun: str) -> str:
