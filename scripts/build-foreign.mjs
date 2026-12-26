@@ -24,6 +24,23 @@ await cp('frontend', out, { recursive: true, filter: path => !path.endsWith('/pa
 
 await edit('index.html', s => s.replace('<meta charset="utf-8">', '<meta charset="utf-8"><meta name="hl-build" content="yd">'));
 
+// Tarayıcısında JavaScript kapalı olan müşteri: dil seçilemediği için uyarı 10 dilde yazılır. <title> Türkçe kalır (çevirinin anahtarı).
+const NO_SCRIPT = {
+  en: 'JavaScript must be enabled for Design Studio.',
+  de: 'Für das Design-Studio muss JavaScript aktiviert sein.',
+  fr: 'JavaScript doit être activé pour utiliser le Studio de création.',
+  es: 'El Estudio de diseño requiere JavaScript activado.',
+  it: 'Per il Design Studio è necessario abilitare JavaScript.',
+  ru: 'Для работы Дизайн-студии необходимо включить JavaScript.',
+  ro: 'Pentru Atelierul de design trebuie să fie activat JavaScript.',
+  ar: 'يجب تفعيل JavaScript لاستخدام استوديو التصميم.',
+  el: 'Για το Στούντιο σχεδιασμού πρέπει να είναι ενεργοποιημένη η JavaScript.',
+  bg: 'За Дизайн студиото трябва да е включен JavaScript.',
+};
+await edit('index.html', s => s.replace('<html lang="tr"', '<html lang="en"'));
+await edit('index.html', s => s.replace('Tasarım Atölyesi için JavaScript etkin olmalıdır.</noscript>',
+  Object.entries(NO_SCRIPT).map(([lang, text]) => `<p lang="${lang}"${lang === 'ar' ? ' dir="rtl"' : ''}>${text}</p>`).join('') + '</noscript>'));
+
 // Bağlantı paylaşılınca çıkan kart: önizleme robotları betik çalıştırmaz, bu yüzden metinler burada İngilizce yazılır.
 const CARD = {
   'description': 'Upload your logo and see your own wet towel or wet wipe pack right away. No sign-up needed.',

@@ -9,6 +9,12 @@ test('yd sürümü: fiyatsız katalog, fiyatsız sözlük, Türkçe yok', () => 
     const html = fs.readFileSync(path.join(out, 'index.html'), 'utf8');
     assert.match(html, /<meta charset="utf-8"><meta name="hl-build" content="yd">/);
     assert.match(html, /frame-ancestors|Content-Security-Policy/);
+    // JavaScript kapalıysa uyarı 10 dilde görünür; Türkçe sayfadaki uyarı değişmez.
+    assert.match(html, /<html lang="en"/);
+    const warning = /<noscript>[\s\S]*?<\/noscript>/.exec(html)[0], langs = [...warning.matchAll(/<p lang="([a-z]{2})"( dir="rtl")?>[^<]*JavaScript[^<]*<\/p>/g)];
+    assert.deepEqual(langs.map(m => m[1]).sort(), require('../frontend/i18n/i18n.js').LANGS.filter(l => l !== 'tr').sort());
+    assert.deepEqual(langs.filter(m => m[2]).map(m => m[1]), ['ar']); assert.doesNotMatch(warning, /etkin olmalıdır/);
+    assert.match(fs.readFileSync('frontend/index.html', 'utf8'), /<html lang="tr"[\s\S]*Tasarım Atölyesi için JavaScript etkin olmalıdır\.<\/noscript>/);
     assert.equal(fs.existsSync(path.join(out, 'kvkk.html')), false);
     assert.equal(fs.existsSync(path.join(out, 'kvkk-en.html')), true);
     const catalog = fs.readFileSync(path.join(out, 'product-catalog.js'), 'utf8');
