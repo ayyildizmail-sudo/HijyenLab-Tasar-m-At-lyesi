@@ -71,3 +71,13 @@ test('"← Geri dön" 10 dilde çevrili', () => {
     assert.ok(j['← Geri dön'] && j['← Geri dön'] !== '← Geri dön', l);
   }
 });
+test('şirket başlığındaki www.hijyenlab.com bağlantısı seçili dilin sayfasını açar', () => {
+  const selector = '.companyInformation a[href^="https://www.hijyenlab.com"]';
+  assert.match(fs.readFileSync('frontend/index.html', 'utf8'), /class="companyInformation">(?:(?!<\/div>).)*<a href="https:\/\/www\.hijyenlab\.com" target="_blank"/s, 'sayfada bağlantı var');
+  for (const [lang, href] of [['de', 'https://www.hijyenlab.com/de/'], ['ar', 'https://www.hijyenlab.com/ar/'], ['tr', 'https://www.hijyenlab.com/']]) {
+    const site = { href: 'https://www.hijyenlab.com' }, el = () => ({ appendChild() {}, setAttribute() {} });
+    const win = { document: { readyState: 'complete', querySelector: q => q === selector ? site : null, createElement: el, head: el(), body: { firstChild: null, insertBefore() {} } }, HLI18n: { lang } }; win.top = win;
+    vm.runInNewContext(fs.readFileSync('frontend/site-return.js', 'utf8'), { window: win });
+    assert.equal(site.href, href, lang);
+  }
+});
