@@ -1,0 +1,76 @@
+<meta charset=utf8><style>
+@font-face{font-family:BG;src:url(../uluova_inek/mv/package/files/bricolage-grotesque-latin-ext-standard-normal.woff2);font-weight:200 800;font-stretch:75% 100%;unicode-range:U+0100-02FF,U+0131,U+0130}
+@font-face{font-family:BG;src:url(../uluova_inek/mv/package/files/bricolage-grotesque-latin-standard-normal.woff2);font-weight:200 800;font-stretch:75% 100%}
+*{margin:0}body{width:1080px;height:1920px;position:relative;overflow:hidden;font-family:BG;color:#fff;background:#14171c}canvas{position:absolute;left:0;top:0}
+.t{position:absolute;left:72px;white-space:nowrap}.b{top:236px;font:800 164px/.94 BG;font-stretch:80%;letter-spacing:-.016em}.a{top:1392px;font:500 46px/1.3 BG}
+#hl{position:absolute;right:72px;top:92px;width:170px;height:62px;background:#fff;-webkit-mask:url(../uluova_inek/mv/logo-w.png) center/contain no-repeat}
+#gr{position:absolute;inset:0;background:url(../uluova_inek/mv/gren.png);mix-blend-mode:overlay;opacity:.22}</style>
+<canvas id=c width=1080 height=1920></canvas><div id=yz></div><canvas id=k width=1080 height=1920></canvas><div id=yz2></div><div id=hl></div><div id=gr></div>
+<script type=module>
+const $=i=>document.getElementById(i),im=s=>new Promise((r,j)=>{const i=new Image;i.onload=()=>r(i);i.onerror=()=>j(s);i.src=s}),x=$('c').getContext('2d'),kx=$('k').getContext('2d');
+const cl=v=>Math.max(0,Math.min(1,v)),mx=(a,b,t)=>a+(b-a)*t,pr=(t,a,b)=>cl((t-a)/(b-a)),eo=v=>1-Math.pow(1-v,3),ei=v=>v*v*v,io=v=>v<.5?4*v*v*v:1-Math.pow(-2*v+2,3)/2,sn=v=>v*v*(3-2*v),vur=(q,g,h=9,f=24)=>q>0&&q<.8?Math.exp(-q*h)*Math.cos(q*f)*g:0;
+await document.fonts.load('800 100px BG','ıİşğ');await document.fonts.load('800 100px BG');await document.fonts.load('500 40px BG');await document.fonts.load('500 40px BG','ıİşğ');
+const Z=[];for(let i=0;i<3;i++)Z.push(await im(`z${i}.jpg`));const bos=await im('m_bos.png'),po=await im('po.png'),hv=await im('../haci_cevat/N_koyu.png'),IZ=[];for(let i=0;i<4;i++)IZ.push(await im(`iz${i}.png`));
+// ---- paketler (depodaki 7×12 mendil mockup'ı)
+const paket=(renk,kalem,logo)=>{const k=document.createElement('canvas');k.width=bos.width;k.height=bos.height;const q=k.getContext('2d');q.drawImage(bos,0,0);if(renk){q.globalCompositeOperation='multiply';q.fillStyle=renk;q.fillRect(0,0,k.width,k.height);q.globalCompositeOperation='destination-in';q.drawImage(bos,0,0)}
+ if(logo){q.globalCompositeOperation='multiply';const w=k.width*.62,h=w*po.height/po.width;q.drawImage(po,(k.width-w)/2,(k.height-h)/2,w,h)}
+ q.globalCompositeOperation='source-over';if(kalem){q.strokeStyle=q.fillStyle=kalem;q.lineWidth=5;q.setLineDash([20,14]);q.beginPath();q.roundRect(k.width*.27,k.height*.27,k.width*.46,k.height*.46,40);q.stroke();q.textAlign='center';q.textBaseline='middle';q.font='800 96px BG';q.fillText('logonuz',k.width/2,k.height*.55);q.font='500 56px BG';q.fillText('sizin',k.width/2,k.height*.40)}return k};
+const PO=paket(0,0,1),MAVI=paket('#3a62df','#fff'),RP=[MAVI,paket('#f3b13f','#5b2d06'),paket('#e2673c','#fff'),paket('#f4efe4','#1d2b4a'),paket('#2f9e86','#fff'),paket('#7d55b5','#fff'),paket('#d8364a','#fff')];
+const koy=(p,cx,cy,w,r,y=1)=>{x.save();x.translate(cx,cy);x.rotate(r);const h=w*p.height/p.width;x.shadowColor=`rgba(0,0,0,${.62})`;x.shadowBlur=w*.045*y;x.shadowOffsetX=w*.014*y;x.shadowOffsetY=w*.028*y;x.drawImage(p,-w/2,-h/2,w,h);x.restore()};
+// ---- zaman
+const V0=.2,D0=6.7,D1=9.0,HA=10.3,HB=13.0,EB=16.6,YB=19.4,Y2=20.6,DR=22.4,DS=24.6;window.SONU=31.5;
+const hiz=t=>t<D0?3900:t<D1?3900*Math.pow(1-(t-D0)/(D1-D0),1.7):t<YB?0:t<Y2?3000*sn(pr(t,YB,Y2)):t<DR?3000:3000*Math.pow(1-pr(t,DR,DS),1.7);
+const PT=[0];for(let i=1;i<=32*240;i++)PT.push(PT[i-1]+hiz((i-.5)/240)/240);const P=t=>{const q=Math.max(0,t)*240,i=Math.min(PT.length-2,Math.floor(q));return mx(PT[i],PT[i+1],q-i)};
+const P1=P(D1),P2=P(32),SX=750,PIT=740;
+const yol=t=>{const v=hiz(t)/30*.5,H=Z[0].height,o=P(t)%H;const ciz=(i,a)=>{x.globalAlpha=a;for(let y=o-H;y<1920;y+=H)x.drawImage(Z[i],0,Math.round(y))};if(v<20){ciz(0,1);if(v>2)ciz(1,pr(v,2,20))}else{ciz(1,1);ciz(2,pr(v,20,60))}x.globalAlpha=1};
+const sc=document.createElement('canvas');sc.width=140;sc.height=460;{const q=sc.getContext('2d');q.fillStyle='#efece3';q.beginPath();q.roundRect(8,6,124,448,6);q.fill();q.globalCompositeOperation='multiply';q.filter='brightness(5.2) contrast(.62)';q.globalAlpha=.6;q.drawImage(Z[0],300,300,140,460,0,0,140,460);q.filter='none';q.globalAlpha=1;q.globalCompositeOperation='destination-in';q.beginPath();q.roundRect(8,6,124,448,6);q.fill()}
+const serit=(cy,v)=>{if(v<3){x.drawImage(sc,SX-62,cy-207,124,414);return}const h=414+v,g=x.createLinearGradient(0,cy-h/2,0,cy+h/2),e=Math.min(.5,v/h);g.addColorStop(0,'rgba(206,203,194,0)');g.addColorStop(e,'rgba(206,203,194,.92)');g.addColorStop(1-e,'rgba(206,203,194,.92)');g.addColorStop(1,'rgba(206,203,194,0)');x.fillStyle=g;x.fillRect(SX-54,cy-h/2,108,h)};
+// ---- ışık: akşamdan geceye, sonra sabaha
+const isik=t=>{const ak=1-sn(pr(t,.8,3.6)),sb=sn(pr(t,YB+.6,DS+.4)),ge=1-Math.max(ak,sb);let g;
+ if(ak>0){x.save();x.globalCompositeOperation='overlay';x.globalAlpha=ak;g=x.createLinearGradient(0,300,1080,1500);g.addColorStop(0,'rgba(255,170,80,.75)');g.addColorStop(1,'rgba(120,50,60,.35)');x.fillStyle=g;x.fillRect(0,0,1080,1920);x.restore()}
+ if(sb>0){x.save();x.globalCompositeOperation='overlay';x.globalAlpha=sb;g=x.createLinearGradient(0,200,1080,1700);g.addColorStop(0,'rgba(190,220,255,.55)');g.addColorStop(1,'rgba(90,130,190,.25)');x.fillStyle=g;x.fillRect(0,0,1080,1920);x.restore()}
+ if(ge>0){x.save();x.globalAlpha=ge;x.globalCompositeOperation='overlay';g=x.createRadialGradient(500,1150,60,520,1050,980);g.addColorStop(0,'rgba(255,240,205,.72)');g.addColorStop(.5,'rgba(210,215,235,.22)');g.addColorStop(1,'rgba(20,30,60,.3)');x.fillStyle=g;x.fillRect(0,0,1080,1920);x.restore();}
+ g=x.createRadialGradient(540,960,420,540,960,1200);g.addColorStop(0,'rgba(6,9,16,0)');g.addColorStop(1,`rgba(6,9,16,${.35+.3*ge})`);x.fillStyle=g;x.fillRect(0,0,1080,1920)};
+// ---- parmak izleri (ekranın üstünde)
+const BA=[[3.55,0,330,900,470,-.22],[4.55,1,800,1080,480,.24],[5.55,2,390,1500,470,-.10],[6.15,3,860,1610,400,.5],[6.38,1,140,1230,360,-.6],[6.6,0,650,700,350,.1]];
+const havlu=(t,he)=>{const HW=2150,HH=HW*hv.height/hv.width,cx=mx(-1420,2500,he);kx.save();kx.translate(cx,960+14*Math.sin(t*2.2));kx.rotate(.035+.02*Math.sin(he*3.1));kx.shadowColor='rgba(0,0,0,.65)';kx.shadowBlur=90;kx.shadowOffsetX=24;kx.shadowOffsetY=30;kx.drawImage(hv,-HW/2,-HH/2,HW,HH);kx.shadowColor='transparent';kx.globalCompositeOperation='source-atop';
+ const g=kx.createLinearGradient(-HW/2,-160,HW/2,160);for(let i=0;i<=24;i++){const w=Math.sin(i*1.05+t*.9)*.5+Math.sin(i*2.3-t*.5)*.5;g.addColorStop(i/24,w>0?`rgba(255,255,255,${.30*w})`:`rgba(40,52,70,${-.18*w})`)}kx.fillStyle=g;kx.fillRect(-HW/2,-HH/2,HW,HH);
+ const e=kx.createLinearGradient(HW/2-46,0,HW/2,0);e.addColorStop(0,'rgba(255,255,255,0)');e.addColorStop(.55,'rgba(255,255,255,.55)');e.addColorStop(1,'rgba(60,70,90,.38)');kx.fillStyle=e;kx.fillRect(HW/2-46,-HH/2,46,HH);kx.restore()};
+const HM=t=>io(pr(t,HA,HA+.85))*.5+io(pr(t,HB-.85,HB))*.5+.012*(pr(t,HA+.5,HB-.5)-.5)*pr(t,HA,HA+.85)*(1-pr(t,HB-.85,HB));
+let toh=5;const rs=()=>(toh=(toh*16807)%2147483647)/2147483647,NEM=[...Array(46)].map(()=>({y:rs()*1920,h:2+16*rs()*rs(),o:rs(),x:rs()*700-200,w:500+900*rs()})),DM=[...Array(170)].map(()=>({x:rs()*1080,y:rs()*1920,r:1.5+6*Math.pow(rs(),4),o:rs()}));
+// ---- yazılar
+const EL=(h,c,k='yz')=>{const d=document.createElement('div');d.className='t '+c;d.innerHTML=h;$(k).appendChild(d);return d};
+const T1=EL('Yol uzun.','b'),A1=EL('Pompa.','b'),A2=EL('Kahve.','b'),A3=EL('Direksiyon.','b'),A4=EL('Ekranınıza<br>da bulaştı.','b'),S1=EL('Silin, geçsin.','b','yz2'),T2=EL('Eller temiz.','b'),T3=EL('7×12 cm.<br>Cebe sığar.','b'),T4=EL('Renk sizin.<br>Logo sizin.','b'),T5=EL('Her molada<br>sizin logonuz.','b'),T6=EL('Logonuzu gönderin, tasarımınız<br>en geç 2 saatte ücretsiz gelsin.<div style="font:800 58px/1 BG;font-stretch:88%;margin-top:30px">WhatsApp 0542 569 98 69</div>','a');S1.style.color='#0b2286';
+const gir=(e,t,a,b,d=60,s=.42)=>{const g=eo(pr(t,a,a+s)),c=ei(pr(t,b-.16,b));e.style.opacity=(a<0?1:g)*(1-c);e.style.transform=`translateY(${(a<0?0:(1-g)*d)-c*40}px)`};
+window.kare=t=>{
+ let sars=0;for(const b of BA)sars+=vur(t-b[0],7,12,46);
+ x.setTransform(1,0,0,1,0,0);x.fillStyle='#14171c';x.fillRect(0,0,1080,1920);x.save();x.translate(sars*.4,sars);
+ const v=hiz(t)/30*.5,bir=t<YB,ort=t>HA+1.2;yol(t);
+ const M=EB+.0;
+ if(!ort){isik(t);const o=P(t)-P1;for(let k=Math.floor((-600-1010-o)/PIT)-1;k<=Math.ceil((2600-1010-o)/PIT);k++){const cy=1010+k*PIT+o;if(cy<-700||cy>2700)continue;if(k==0){if(v<22)koy(PO,SX,cy,560,Math.PI/2);else koy(PO,SX,cy,560,Math.PI/2)}else serit(cy,v)}}
+ else if(t<YB+.01){isik(t);
+  // kahraman paket: yavaş yakınlaşma, kenarına makro, geri
+  const mk=io(pr(t,EB,EB+1.0))*(1-io(pr(t,YB-1.0,YB-.1))),n=sn(pr(t,HA+1.3,EB));let w=mx(900,950,n),cx=540,cy=1090+6*Math.sin(t*1.3),r=-.075+.012*Math.sin(t*.9);w=mx(w,640,mk);cy=mx(cy,1130,mk);r=mx(r,-.22+.10*pr(t,EB,YB),mk);koy(PO,cx,cy,w,r);
+  // ışık süpürmesi
+  {const s=pr(t,HB+.1,HB+1.3);if(s>0&&s<1){x.save();x.translate(cx,cy);x.rotate(r);x.beginPath();x.rect(-w/2,-w*.29,w,w*.58);x.clip();const q=mx(-w*.9,w*.9,io(s)),g=x.createLinearGradient(q-130,0,q+130,60);g.addColorStop(0,'rgba(255,255,255,0)');g.addColorStop(.5,'rgba(255,255,255,.55)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(-w/2,-w*.3,w,w*.6);x.restore()}}}
+ else{isik(t);
+  // yolda akan renkli paketler: üç şerit; ortadaki sona kalan bizimki
+  const o=P(t)-P2,W0=430,PY=600,gk=io(pr(t,DS-.15,DS+1.15)),yk=io(pr(t,YB,YB+.8));
+  const tas=P(t)-P(YB);
+  for(const c of[-1,0,1])for(let k=Math.floor((-700-1090-o-c*200)/PY)-1;k<=Math.ceil((2700-1090-o-c*200)/PY);k++){if(c==0&&k==0)continue;const cy=1090+k*PY+o+(c?c*200:0);if(cy<-500||cy>2500||cy-tas>-260)continue;const j=((k*3+c*2)%6+6)%6+1;const ac=c*330*(1+2.2*gk*gk+.5*gk),dy=(k<0?-1:1)*(c==0||1?1:0)*1500*gk*gk;koy(RP[j],540+ac,cy+dy,W0,Math.PI/2)}
+  // PO paketi yola karışır ve aşağı kayar
+  {const cy=mx(1090,1090,yk)+tas;if(cy<2700)koy(PO,540,cy,mx(945,W0,yk),mx(-.075,Math.PI/2,yk),mx(1,1,yk))}
+  const cy=1090+o;if(cy>-900)koy(MAVI,540,mx(cy,1050,gk),mx(W0,mx(890,925,pr(t,DS+1,SONU)),gk),mx(Math.PI/2,-.07+.010*Math.sin(t*.9),gk),1)}
+ x.restore();
+ // okunurluk: paketler akarken üst bölüm koyulaşır
+ {const a=io(pr(t,YB+.2,YB+.9))*(1-io(pr(t,DS+.3,DS+1.1)));if(a>0){const g=x.createLinearGradient(0,0,0,820);g.addColorStop(0,`rgba(12,15,22,${.95*a})`);g.addColorStop(.66,`rgba(12,15,22,${.90*a})`);g.addColorStop(1,'rgba(12,15,22,0)');x.fillStyle=g;x.fillRect(0,0,1080,820)}}
+ // ---- ekran katmanı
+ kx.clearRect(0,0,1080,1920);const he=HM(t),silen=t>HA,kn=silen?mx(-1420,2500,he)+930:-1;
+ if(t<HB){kx.save();if(silen){kx.beginPath();kx.moveTo(kn+34,0);kx.lineTo(1100,0);kx.lineTo(1100,1920);kx.lineTo(kn-34,1920);kx.closePath();if(kn<1080)kx.clip();else{kx.rect(0,0,0,0);kx.clip()}}
+  for(const[z,i,cx,cy,w,r]of BA){const q=t-z;if(q<-.10)continue;const b=pr(t,z-.10,z),a=q<0?b*.5:1,s=q<0?mx(1.35,1.0,b):1+vur(q,.02);kx.save();kx.translate(cx,cy);kx.rotate(r);kx.scale(s,s);kx.globalAlpha=a*.20;kx.fillStyle='#dfe6f0';kx.filter='blur(16px)';kx.beginPath();kx.ellipse(0,0,w*.36,w*.52,0,0,7);kx.fill();kx.filter=q<0?`blur(${8*(1-b)}px)`:'none';kx.globalAlpha=a*.66;kx.drawImage(IZ[i],-w/2,-w*.673,w,w*1.346);kx.restore()}kx.restore()}
+ // silinen yerde kalan nem, uçup gider
+ {const u=t-(HB-.45);if(t>HA+1.6&&u<2.6){const a=1-sn(cl(u/2.6));for(const n of NEM){const g=kx.createLinearGradient(n.x,0,n.x+n.w,0);g.addColorStop(0,'rgba(225,238,255,0)');g.addColorStop(.5,`rgba(225,238,255,${.13*a*n.o})`);g.addColorStop(1,'rgba(225,238,255,0)');kx.fillStyle=g;kx.fillRect(n.x,n.y,n.w,n.h)}for(const d of DM){const b=a*cl(1.6-u*.9-d.o*.8);if(b<=0)continue;kx.fillStyle=`rgba(235,244,255,${.34*b})`;kx.beginPath();kx.arc(d.x,d.y,d.r,0,7);kx.fill();kx.fillStyle=`rgba(255,255,255,${.7*b})`;kx.beginPath();kx.arc(d.x-d.r*.3,d.y-d.r*.35,d.r*.28,0,7);kx.fill()}}}
+ if(t>HA&&t<HB+.02)havlu(t,he);
+ $('hl').style.background=(t>HA&&t<HB&&mx(-1420,2500,he)+960>923&&mx(-1420,2500,he)-930<923)?'#0b2286':'#fff';
+ gir(T1,t,-1,3.45);gir(A1,t,3.5,4.48,24,.14);gir(A2,t,4.5,5.48,24,.14);gir(A3,t,5.5,6.62,24,.14);gir(A4,t,6.75,HA+.35);gir(S1,t,HA+.65,HB-.55);gir(T2,t,HB-.25,EB+.1);gir(T3,t,EB+.3,YB+.05);gir(T4,t,YB+.35,DS-.15);gir(T5,t,DS+.55,99);gir(T6,t,DS+1.35,99,40)};
+kare(0);window.hazir=1</script>

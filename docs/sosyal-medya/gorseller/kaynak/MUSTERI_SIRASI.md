@@ -24,4 +24,4 @@ Aynı müşteriler üst üste kullanılmaz. Yeni görselden önce buraya bakıl�
 
 Kullanıcı 25 Aralık 2026'da bütün müşterilerin paylaşım izni olduğunu söyledi.
 
-**Müşteri videoları (kullanıcı kararı, 26 Aralık 2026):** her hafta bir tane. 30 Ara Manca · 8 Oca Uluova ortak · 13 Oca Yakamengen ortak · 20 Oca Hacı Cevat ortak · 27 Oca Petrol Ofisi (henüz onaylanmadı) · 3 Şub Uluova bizim · 10 Şub Yakamengen bizim · 17 Şub Hacı Cevat bizim.
+**Müşteri videoları (kullanıcı kararı, 26 Aralık 2026):** her hafta bir tane. 30 Ara Manca · 8 Oca Uluova ortak · 13 Oca Yakamengen ortak · 20 Oca Hacı Cevat ortak · 27 Oca Petrol Ofisi (onaylandı; yalnız bizim gönderimiz, iş birliği yok) · 3 Şub Uluova bizim · 10 Şub Yakamengen bizim · 17 Şub Hacı Cevat bizim.
