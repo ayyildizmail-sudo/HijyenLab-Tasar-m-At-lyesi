@@ -1,0 +1,59 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=1080, height=1920"><script src="a/gsap.min.js"></script><script src="a/cg-kit.js"></script><style>
+@font-face{font-family:L;src:url(a/l2.woff2);unicode-range:U+0100-02FF,U+1E00-1EFF}@font-face{font-family:L;src:url(a/l1.woff2);unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:B;src:url(a/b6.ttf);font-weight:600}@font-face{font-family:B;src:url(a/b7.ttf);font-weight:700}
+*{margin:0;box-sizing:border-box}body{width:1080px;height:1920px;overflow:hidden;background:#2a1d14}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden}
+.l{position:absolute;inset:0;overflow:hidden}.kam{position:absolute;left:-80px;top:-80px;width:1240px;height:2080px;transform-origin:50% 55%}
+.kam>img.z{position:absolute;inset:0;width:1240px;height:2080px}
+.u{position:absolute}.u img{position:absolute;left:0;top:0;width:100%}
+.pen{position:absolute;left:-130px;top:-60px;width:1500px;height:2200px;mix-blend-mode:multiply}
+.t{position:absolute;left:0;width:1080px;text-align:center;color:#fff;white-space:nowrap}
+.kel{font:700 176px/1 B;letter-spacing:-.022em}.soru{font:500 104px/1.16 L;letter-spacing:-.014em}
+.h{display:inline-block;overflow:hidden;vertical-align:top;padding:.06em .012em .17em;margin:-.06em -.012em -.17em}.h>i{display:inline-block;font-style:normal}
+.golge{text-shadow:0 2px 26px rgba(20,10,4,.34)}
+.dr{font:600 66px/1 B;letter-spacing:-.01em}
+.cg-line{position:absolute;display:flex;align-items:baseline;white-space:nowrap;line-height:1}
+.cg-w{display:inline-block;font-family:B;font-weight:600;letter-spacing:-.012em;transform-origin:50% 86%}.cg-w.h{overflow:visible;padding:0;margin:0;font-weight:700;letter-spacing:-.03em}
+.cg-ch{display:inline-block;transform-origin:50% 86%}.f-white{color:#fff;text-shadow:0 2px 26px rgba(20,10,4,.34)}.f-koyu{color:#1d3140}.f-kobalt{color:#0b2286}
+.hap{position:absolute;height:92px;border-radius:46px;font:700 60px/90px B;text-align:center;white-space:nowrap;overflow:hidden}.hap b{font-weight:700;display:block}
+</style></head><body><div id="root" data-composition-id="root" data-start="0" data-duration="10.6" data-width="1080" data-height="1920"><div id="sahne"></div>
+<div class="l" style="mix-blend-mode:screen" id="bk"><img id="buhar" src="b/001.jpg" style="position:absolute;left:-10px;top:345px;width:1080px;height:900px"></div>
+<div class="l" id="ust"></div>
+<div id="y1" class="l"><div class="hap" id="h1" style="left:556px;top:252px;width:292px;font-size:54px;background:#fff;color:#3b2417"><b>70–80 °C</b></div></div><div id="y2" class="l"><div class="hap" id="h2" style="left:566px;top:252px;width:222px;background:#0b2286;color:#fff"><b>+4 °C</b></div></div><div class="t soru golge" id="f" style="top:272px;font-size:98px"><div class="sat">Dört mevsim</div><div class="sat">sizin logonuzla.</div></div>
+<div class="t" id="alt" style="top:1390px;font:600 44px/1.2 B">Logonuza özel rulo ıslak havlu</div><img id="logo" src="a/logo-beyaz.png" style="position:absolute;left:456px;top:1456px;width:168px"><div class="t" id="ilet" style="top:1550px;font:600 35px/1.2 B">www.hijyenlab.com &nbsp;·&nbsp; WhatsApp 0542 569 98 69</div>
+</div><script>
+const P=90,B={vom:[900,315.6],cotto:[900,315.6],dresort:[900,311.3],rulo:[688,149.6],acik:[688,725.8]};
+// cm: paket 17, rulo 13 -> olcek o ile birlikte kuculur
+const u=(ad,o,cx,cy,r)=>{const W=B[ad][0]+2*P,h=B[ad][1]+2*P;return `<div class="u" style="left:${cx+80-W*o/2}px;top:${cy+80-h*o/2}px;width:${W*o}px;height:${h*o}px;transform:rotate(${r}deg)"><img src="a/${ad}_g.png"><img src="a/${ad}.png"></div>`};
+const L=(i,z,ic)=>`<div class="l" id="s${i}"><div class="kam" id="c${i}"><img class="z" src="a/z_${z}.jpg">${ic}<img class="pen" id="p${i}" src="a/pen${i}.png"></div></div>`;
+sahne.innerHTML=L(0,'kis',u('rulo',.84,550,1130,-3)+u('vom',.84,540,1410,3));
+ust.innerHTML=L(1,'yaz',u('acik',.84,550,925,-3)+u('dresort',.84,540,1425,2))+L(2,'son',u('vom',.64,510,655,-2.5)+u('dresort',.64,570,868,1.8)+u('cotto',.64,505,1080,-1.5)+u('rulo',.64,560,1262,1));
+document.querySelectorAll('.kel,.sat,.dr').forEach(e=>{e.innerHTML=[...e.textContent].map(c=>c==' '?' ':`<span class="h"><i>${c}</i></span>`).join('')});
+const tl=gsap.timeline({paused:true}),H=q=>q+' i';
+const gir=(q,t,s=.03)=>tl.fromTo(H(q),{yPercent:165},{yPercent:0,duration:.55,ease:'expo.out',stagger:s},t),cik=(q,t)=>tl.to(H(q),{yPercent:-165,duration:.3,ease:'power2.in',stagger:.012},t);
+const mas=(q,a,t)=>{const o={p:-22},e=document.querySelector(q),y=()=>{const m=`linear-gradient(${a}deg,#000 ${o.p}%,rgba(0,0,0,0) ${o.p+22}%)`;e.style.webkitMaskImage=m;e.style.maskImage=m};y();tl.to(o,{p:101,duration:1.0,ease:'power2.inOut',onUpdate:y},t)};
+[[0,0,4.8],[1,3.6,7.8],[2,6.7,10.6]].forEach(([i,a,b])=>{tl.fromTo('#c'+i,{scale:i==2?1.05:1,rotation:i%2?.4:-.4},{scale:i==2?1:1.06,rotation:0,duration:b-a,ease:i==2?'power2.out':'sine.inOut'},a)});
+tl.fromTo('#p0',{x:-35,y:-20},{x:35,y:20,duration:4.8,ease:'none'},0);tl.fromTo('#p2',{x:-35,y:-20},{x:35,y:20,duration:3.9,ease:'none'},6.7);
+tl.fromTo('#p1',{x:-30,y:-10,rotation:-1.2,transformOrigin:'100% 0%'},{x:25,y:16,rotation:1.4,duration:2.1,ease:'sine.inOut',yoyo:true,repeat:1},3.6);
+mas('#s1',100,3.6);mas('#s2',280,6.7);tl.to('#bk',{opacity:0,duration:.6,ease:'power1.in'},3.6);
+
+// 1: ilk karede yazi hazir, sonra harfler dalgalanir
+CG.captions(tl,'#y1',[{base:330,left:202,words:[{t:'Kışın',at:0,d:.0005,size:136,in:'trail',stagger:0}]},{base:556,cx:540,words:[{t:'sıcak.',k:'h',size:290,at:0,d:.0005,in:'trail',stagger:0}]}]);
+const c1=document.querySelectorAll('#y1 .cg-w.h .cg-ch');
+tl.set('#y1 .cg-ch',{scale:1,opacity:1},0);
+tl.to(c1,{scaleY:1.13,y:-6,duration:.2,ease:'sine.out',stagger:.05},.35);tl.to(c1,{scaleY:1,y:0,duration:.34,ease:'back.out(1.45)',stagger:.05},.55);
+const hap=(q,t0,w)=>{tl.fromTo(q,{width:92,scale:0},{scale:1,duration:.26,ease:'back.out(1.6)'},t0);tl.to(q,{width:w,duration:.4,ease:'power3.out'},t0+.14);tl.fromTo(q+' b',{opacity:0},{opacity:1,duration:.2},t0+.3)};
+hap('#h1',.95,292);
+tl.to('#y1',{y:-50,opacity:0,duration:.24,ease:'power2.in'},3.55);
+// 2: kucuk soz soldan, buyuk soz harf harf
+CG.captions(tl,'#y2',[{base:330,left:202,words:[{t:'Yazın',at:4.15,d:.2,size:136,in:'slide',f:'koyu'}]},{base:542,cx:540,words:[{t:'soğuk.',k:'h',size:264,at:4.34,in:'trail',stagger:.045,f:'kobalt'}]}]);
+hap('#h2',4.9,222);
+tl.to('#y2',{y:-50,opacity:0,duration:.24,ease:'power2.in'},6.6);
+// 3: son sahne eski yazisiyla
+gir('#f',7.35,.02);
+[['#alt',8.0],['#logo',8.15],['#ilet',8.3]].forEach(([q,t])=>tl.fromTo(q,{autoAlpha:0,y:24},{autoAlpha:1,y:0,duration:.5,ease:'power3.out'},t));
+// kucuk soz solda, hap sagda: buyuk sozun kenarlarina hizali
+const hizala=()=>[1,2].forEach(i=>{const w=document.querySelector('#y'+i+' .cg-w.h'),l=document.querySelector('#y'+i+' .cg-line');const x=w.parentElement.offsetLeft+w.offsetLeft;l.style.left=(x+4)+'px';const h=document.querySelector('#h'+i);h.style.left=(x+w.offsetWidth-(i==1?292:222)-6)+'px'});
+document.fonts.ready.then(hizala);window.HZ=hizala;
+window.__timelines=window.__timelines||{};window.__timelines.root=tl;
+</script></body></html>
