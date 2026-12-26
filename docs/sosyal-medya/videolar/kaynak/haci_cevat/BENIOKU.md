@@ -3,7 +3,7 @@
 Kullanıcı 26 Aralık 2026'da videoları onayladı.
 
 - `videolar/18_Haci_Cevat_x_HijyenLab_Ortak_9x16.mp4` (33,6 sn): ortak gönderi, satış çağrısı ve WhatsApp yok. Plan: 20 Ocak 2027 Çarşamba 12:30.
-- `videolar/17_Haci_Cevat_Sira_Sizin_Logonuzda_9x16.mp4` (39,2 sn): bizim sürüm, WhatsApp'lı. Plan: 10 Şubat 2027 Çarşamba 12:30.
+- `videolar/17_Haci_Cevat_Sira_Sizin_Logonuzda_9x16.mp4` (39,2 sn): bizim sürüm, WhatsApp'lı. Plan: 17 Şubat 2027 Çarşamba 12:30.
 
 **İki sürüm de Hacı Cevat'ın onayı gelmeden paylaşılmaz.**
 

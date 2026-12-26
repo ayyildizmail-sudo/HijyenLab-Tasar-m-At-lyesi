@@ -4,9 +4,9 @@ Aynı müşteriler üst üste kullanılmaz. Yeni görselden önce buraya bakıl�
 
 | Müşteri | Son kullanım |
 |---|---|
-| Şekerci Hacı Cevat Efendi | 28 Aralık 2026, "Tadı damakta. Şekeri parmakta."; 20 Ocak 2027, "Hacı Cevat × HijyenLab" ortak videosu; 10 Şubat 2027, "Sıra sizin logonuzda." (videolar Hacı Cevat onayı bekliyor; paket bizim tasarım önerimiz, gerçek paketi beyaz) |
-| Yakamengen III | 13 Ocak 2027, "Yakamengen × HijyenLab" ortak videosu; 3 Şubat 2027, "Sizin hikâyeniz ne?" (ikisi de Yakamengen onayı bekliyor) |
-| Uluova Süt | 8 Ocak 2027, "Uluova × HijyenLab" ortak videosu; 29 Ocak 2027, "Sıra sizin renklerinizde." (ikisi de Uluova onayı bekliyor) |
+| Şekerci Hacı Cevat Efendi | 28 Aralık 2026, "Tadı damakta. Şekeri parmakta."; 20 Ocak 2027, "Hacı Cevat × HijyenLab" ortak videosu; 17 Şubat 2027, "Sıra sizin logonuzda." (videolar Hacı Cevat onayı bekliyor; paket bizim tasarım önerimiz, gerçek paketi beyaz) |
+| Yakamengen III | 13 Ocak 2027, "Yakamengen × HijyenLab" ortak videosu; 10 Şubat 2027, "Sizin hikâyeniz ne?" (ikisi de Yakamengen onayı bekliyor) |
+| Uluova Süt | 8 Ocak 2027, "Uluova × HijyenLab" ortak videosu; 3 Şubat 2027, "Sıra sizin renklerinizde." (ikisi de Uluova onayı bekliyor) |
 | Manca | 30 Aralık 2026, "Bir paket nasıl giyinir?" videosu |
 | Four Seasons Istanbul | 27 Aralık 2026, "Hoş geldiniz." |
 | Yirmibir | 26 Aralık 2026, "Hesap geldi." |
@@ -23,3 +23,5 @@ Aynı müşteriler üst üste kullanılmaz. Yeni görselden önce buraya bakıl�
 **İzin:** Hürrem Sultan Hamamı, BOTAŞ ve Akbank için kullanıcı 25 Aralık 2026'da onayladı. Gerçek 20×25 paketlerin izni 23 Aralık 2026'da alındı. Four Seasons için izin soruldu, kullanıcı 25 Aralık 2026'da onayladı.
 
 Kullanıcı 25 Aralık 2026'da bütün müşterilerin paylaşım izni olduğunu söyledi.
+
+**Müşteri videoları (kullanıcı kararı, 26 Aralık 2026):** her hafta bir tane. 30 Ara Manca · 8 Oca Uluova ortak · 13 Oca Yakamengen ortak · 20 Oca Hacı Cevat ortak · 27 Oca Petrol Ofisi (henüz onaylanmadı) · 3 Şub Uluova bizim · 10 Şub Yakamengen bizim · 17 Şub Hacı Cevat bizim.

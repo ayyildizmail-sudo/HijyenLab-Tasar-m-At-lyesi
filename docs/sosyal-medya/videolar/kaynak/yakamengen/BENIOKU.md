@@ -3,7 +3,7 @@
 Kullanıcı 25 Aralık 2026'da videoyu onayladı.
 
 - `videolar/16_Yakamengen_x_HijyenLab_Ortak_9x16.mp4`: ortak gönderi, satış çağrısı ve WhatsApp yok. Plan: 13 Ocak 2027 Çarşamba 12:30.
-- `videolar/15_Yakamengen_III_Sizin_Hikayeniz_9x16.mp4`: bizim sürüm, WhatsApp'lı. Plan: 3 Şubat 2027 Çarşamba 12:30.
+- `videolar/15_Yakamengen_III_Sizin_Hikayeniz_9x16.mp4`: bizim sürüm, WhatsApp'lı. Plan: 10 Şubat 2027 Çarşamba 12:30.
 
 **İki sürüm de Yakamengen'in onayı gelmeden paylaşılmaz.** Tabela, mengen çarkı ve taş duvar zemini onların Instagram fotoğraflarından alındı. Fotoğrafsız yedek sürüm yok.
 
