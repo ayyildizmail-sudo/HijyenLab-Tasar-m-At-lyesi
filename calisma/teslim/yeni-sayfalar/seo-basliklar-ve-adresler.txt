@@ -25,7 +25,7 @@ ES  Adres:     /es/oshibori/
     Açıklama:  Oshibori 100% algodón con su logotipo, envasado individualmente, para hoteles y restaurantes. Servicio caliente o frío. Muestras gratis.
 
 RU  Adres:     /ru/oshibori/
-    Başlık:    Осибори (oshibori) с логотипом: горячие полотенца из 100% хлопка
+    Başlık:    Осибори (ошибори) с логотипом: полотенца из 100% хлопка
     Açıklama:  Осибори (oshibori) из 100% хлопка с вашим логотипом, в индивидуальной упаковке, для отелей и ресторанов. Горячая и холодная подача. Бесплатные образцы.
 
 RO  Adres:     /ro/oshibori/
@@ -33,7 +33,7 @@ RO  Adres:     /ro/oshibori/
     Açıklama:  Oshibori din bumbac 100% cu logo, ambalat individual, pentru hoteluri și restaurante. Servire caldă cu încălzitor sau rece. Mostre gratuite.
 
 AR  Adres:     /ar/oshibori/
-    Başlık:    مناشف Oshibori بشعاركم · قطن 100% | HijyenLab
+    Başlık:    مناشف أوشيبوري (Oshibori) بشعاركم · قطن 100% | HijyenLab
     Açıklama:  مناشف Oshibori من القطن 100%، مغلّفة بشكل فردي ومطبوعة بشعاركم للفنادق والمطاعم. تُقدَّم ساخنة مع جهاز التسخين أو باردة من الثلاجة. عينات مجانية.
 
 EL  Adres:     /el/oshibori/
@@ -248,11 +248,11 @@ EN  Adres:     /en/custom-printed-wet-wipes/
     Açıklama:  Wet wipes with your logo in a pocket-sized 7×12 cm pack. For restaurants, takeaway and promotions; 50 g/m², four fragrances. Free samples.
 
 DE  Adres:     /de/erfrischungstuecher-mit-logo/
-    Başlık:    Erfrischungstücher & Feuchttücher mit Logo | HijyenLab
+    Başlık:    Erfrischungstücher mit Logo bedrucken | HijyenLab
     Açıklama:  Erfrischungstücher (Feuchttücher) mit Ihrem Logo im 7×12-cm-Päckchen. Für Restaurants, Lieferservice und als Werbeartikel; vier Düfte. Gratis Muster.
 
 FR  Adres:     /fr/lingettes-personnalisees/
-    Başlık:    Lingettes personnalisées pour restaurants | HijyenLab
+    Başlık:    Lingettes rince-doigts personnalisées avec logo | HijyenLab
     Açıklama:  Lingettes humides avec votre logo en sachet de 7×12 cm. Pour restaurants, vente à emporter et promotion ; 50 g/m², quatre parfums. Échantillons gratuits.
 
 ES  Adres:     /es/toallitas-humedas-personalizadas/
@@ -260,26 +260,26 @@ ES  Adres:     /es/toallitas-humedas-personalizadas/
     Açıklama:  Toallitas refrescantes monodosis con su logotipo, en sobre de 7×12 cm: restaurantes, comida para llevar y promociones. 4 fragancias. Muestras gratis.
 
 RU  Adres:     /ru/vlazhnye-salfetki-s-logotipom/
-    Başlık:    Влажные салфетки с логотипом для ресторанов | HijyenLab
+    Başlık:    Влажные салфетки с логотипом в индивидуальной упаковке
     Açıklama:  Влажные салфетки с логотипом в карманной упаковке 7×12 см для ресторанов, доставки и промо. 50 г/м², четыре аромата на выбор. Бесплатные образцы.
 
 RO  Adres:     /ro/servetele-umede-personalizate/
-    Başlık:    Șervețele umede cu logo pentru restaurante | HijyenLab
+    Başlık:    Șervețele umede ambalate individual cu logo | HijyenLab
     Açıklama:  Șervețele umede personalizate, în plic de buzunar de 7×12 cm. Pentru restaurante, comenzi la pachet și promoții; 50 g/m², patru parfumuri. Mostre gratuite.
 
 AR  Adres:     /ar/custom-wet-wipes/
-    Başlık:    مناديل مبللة مطبوعة بالشعار للمطاعم | HijyenLab
+    Başlık:    مناديل معطرة مطبوعة بالشعار للمطاعم | HijyenLab
     Açıklama:  مناديل مبللة مطبوعة بشعاركم في عبوة بحجم الجيب 7×12 سم. للمطاعم والطلبات الخارجية والترويج؛ 50 غرام/م²، أربعة عطور. عينات مجانية.
 
 EL  Adres:     /el/ygra-mantilakia-me-logotypo/
-    Başlık:    Υγρά μαντηλάκια με λογότυπο για εστιατόρια | HijyenLab
+    Başlık:    Αρωματικά υγρά μαντηλάκια με λογότυπο | HijyenLab
     Açıklama:  Υγρά μαντηλάκια με λογότυπο σε πακέτο τσέπης 7×12 cm για εστιατόρια, take away και διαφήμιση. 50 g/m², τέσσερα αρώματα. Δωρεάν δείγματα.
 
 BG  Adres:     /bg/mokri-karpichki-s-logo/
-    Başlık:    Мокри кърпички с лого за ресторанти | HijyenLab
+    Başlık:    Мокри кърпички с лого, единично опаковани | HijyenLab
     Açıklama:  Мокри кърпички с лого в джобно пакетче 7×12 см за ресторанти, храна за вкъщи и реклама. 50 г/м², четири аромата. Безплатни мостри.
 
 IT  Adres:     /it/salviettine-umidificate-personalizzate/
-    Başlık:    Salviettine umidificate con logo per ristoranti | HijyenLab
+    Başlık:    Salviette umidificate personalizzate con logo | HijyenLab
     Açıklama:  Salviettine al limone e rinfrescanti con logo, confezione tascabile 7×12 cm. Per ristoranti, asporto e promozioni; 4 profumazioni. Campioni gratuiti.
 
