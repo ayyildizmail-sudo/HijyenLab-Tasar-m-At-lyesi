@@ -252,6 +252,16 @@ function hlk_dil() {
     return $d;
 }
 
+// 26.12.2026: dil ana sayfasının tek adresi /en/, /de/ … Yoast canonical, og:url, şema ve site haritası bu adresi okur.
+// (WPML, başka bir dil açıkken /en/ yerine sayfanın /en/ adresine yönlenen uzun adresini verebiliyor.)
+add_filter('page_link', function ($url, $id, $ornek = false) {
+    if ($ornek) return $url;
+    $d = (string) get_post_meta($id, '_hlk_ana', true);
+    if ($d === '' || !in_array($d, explode(',', HLK_DILLER), true) || get_post_status($id) !== 'publish') return $url;
+    if (hlk_ana_sayfa_id($d) !== (int) $id) return $url; // sayfa artık o dilin ana sayfası değil
+    return rtrim((string) get_option('home'), '/') . '/' . ($d === 'tr' ? '' : $d . '/');
+}, 9999, 3);
+
 // Görsel site haritası (1.2.0): Yoast sayfa haritasına, eklentinin kurduğu sayfalardaki
 // HijyenLab görselleri (alt metniyle) eklenir; Google Görseller bu listeyi okur.
 add_filter('wpseo_sitemap_urlimages', function ($images, $post_id) {
