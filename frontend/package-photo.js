@@ -192,6 +192,24 @@
     return visit(r32(4), 0);
   }
 
-  const api = { LIMITS, MAX_INKS, flatten, findInks, extract, cameraPhoto, labToRgb };
+  // Kamera bilgisi silinmiş fotoğraf (ör. mesajlaşma uygulamasından kaydedilmiş): hazır logo dosyasında birkaç renk görüntünün
+  // çoğunu kaplar ve kenar tek renktir; sahne fotoğrafında ikisi de yoktur. data: en çok 400 piksellik RGBA görüntü.
+  function scenePhoto(data, w, h) {
+    if (w < 96 || h < 96) return false;
+    const border = Math.max(2, Math.floor(Math.min(w, h) * 0.025)), bins = new Uint32Array(32768), edge = [[], [], []];
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      const o = (y * w + x) * 4;
+      if (data[o + 3] < 250) return false;
+      bins[(data[o] >> 3) << 10 | (data[o + 1] >> 3) << 5 | data[o + 2] >> 3]++;
+      if (x < border || y < border || x >= w - border || y >= h - border) for (let c = 0; c < 3; c++) edge[c].push(data[o + c]);
+    }
+    const used = bins.filter(n => n > w * h * 0.0005).sort();
+    if (used.length < 80 || used.slice(-3).reduce((a, b) => a + b, 0) >= w * h * 0.4) return false;
+    const mid = edge.map(v => Uint8Array.from(v).sort()[v.length >> 1]);
+    let off = 0; for (let i = 0; i < edge[0].length; i++) if (mid.some((m, c) => Math.abs(edge[c][i] - m) >= 10)) off++;
+    return off >= edge[0].length * 0.4;
+  }
+
+  const api = { LIMITS, MAX_INKS, flatten, findInks, extract, cameraPhoto, scenePhoto, labToRgb };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.PackagePhoto = api;
 })(typeof window !== 'undefined' ? window : globalThis);

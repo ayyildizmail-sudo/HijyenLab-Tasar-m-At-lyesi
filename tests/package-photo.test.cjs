@@ -78,3 +78,20 @@ assert.doesNotMatch(src,/fetch\(|XMLHttpRequest|sendBeacon/);
 assert.match(html,/<script src="package-photo\.js\?v=[0-9a-f]+" defer><\/script>/);
 assert.ok(html.indexOf('pantone.js?v=')<html.indexOf('package-photo.js?v='),'pantone.js önce yüklenir');
 console.log('package-photo: tamam');
+
+// Kamera bilgisi silinmiş fotoğraf görüntüden tanınır; hazır logo dosyası (düz, gürültülü, iki renkli zeminli, saydam) tanınmaz.
+{
+ const W=400,H=300,paint=f=>{const d=new Uint8ClampedArray(W*H*4);for(let y=0;y<H;y++)for(let x=0;x<W;x++)d.set([...f(x,y),255],(y*W+x)*4);return d;};
+ let seed=7;const noise=n=>{seed=(seed*1103515245+12345)%2147483648;return (seed/2147483648-.5)*n;};
+ const label=(x,y)=>x>120&&x<280&&y>100&&y<200;
+ const scene=paint((x,y)=>label(x,y)?[235+noise(12),230+noise(12),220+noise(12)]:y<140?[60+x*.35+noise(14),90+y*.6+noise(14),130+x*.2+noise(14)]:[150-x*.2+noise(14),110+(y-140)*.4+noise(14),70+x*.1+noise(14)]);
+ assert.equal(PP.scenePhoto(scene,W,H),true,'sahne fotoğrafı');
+ const flat=(ground,n=0)=>paint((x,y)=>(label(x,y)&&(x>>4)%2?[200,30,40]:ground).map(v=>v+noise(n)));
+ assert.equal(PP.scenePhoto(flat([255,255,255]),W,H),false,'beyaz zeminli logo');
+ assert.equal(PP.scenePhoto(flat([20,60,120],10),W,H),false,'sıkıştırma izli renkli zeminli logo');
+ assert.equal(PP.scenePhoto(paint((x,y)=>label(x,y)?[255,255,255]:x<200?[180,20,40]:[20,50,120]),W,H),false,'iki renkli zemin');
+ assert.equal(PP.scenePhoto(paint((x,y)=>label(x,y)?[Math.min(255,x),y,120]:[255,255,255]),W,H),false,'renk geçişli logo, beyaz zemin');
+ const clear=scene.slice();clear[3]=0;assert.equal(PP.scenePhoto(clear,W,H),false,'saydam dosya fotoğraf değildir');
+ const life=require('node:fs').readFileSync(require('node:path').join(__dirname,'../frontend/processing-lifecycle.js'),'utf8');
+ assert.ok(life.indexOf('strippedScenePhoto(image,file)&&')>0&&life.indexOf('strippedScenePhoto(image,file)&&')<life.indexOf('IlluminatedSign.prepare(image'),'tabela adımından önce sorulur');
+}
