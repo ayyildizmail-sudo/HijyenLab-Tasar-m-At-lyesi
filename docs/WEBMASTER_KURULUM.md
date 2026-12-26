@@ -7,7 +7,7 @@ hijyenlab.com hostingimize (cPanel) bir web uygulaması kurmamız gerekiyor. Her
 (Sitede/sosyal medyada yayınlanacak video: tanitim/video/HijyenLab_tanitim.mp4, dikey 1080x1920, 40 sn; kapak görseli: tanitim/video/HijyenLab_tanitim_kapak.jpg. Yeni site paketinin talimatı farklıysa o geçerlidir.)
 (Not: tanitim/ klasöründeki .js.txt dosyaları yalnız katalog PDF'lerini ve videoyu yeniden üretmek içindir; Gmail .js içeren ZIP'leri engellediği için uzantıları böyle. Kurulumda bir şey yapmanız gerekmez.)
 
-Üç paket birlikte geliyor. Sıra: 1. Tasarım Atölyesi (DNS'in Cloudflare'e alınması da orada), 2. Yeni site, 3. Bu paket, 4. Atölye ile panelin bağlanması (Atölye paketinin son adımı; anahtarı Hakan Bey girer).
+Üç paket birlikte geliyor. Sıra: 1. Tasarım Atölyesi (kurulumu kendi paketindeki notta), 2. Yeni site, 3. Bu paket, 4. Atölye ile panelin bağlanması (Atölye paketinin son adımı; anahtarı Hakan Bey girer).
 
 == 1) UYGULAMA NEDİR? ==
 
@@ -35,7 +35,7 @@ Klasör yapısı (ZIP açılınca):
 
 (Terminal varsa 4., 5. ve 8. adımları "bash ~/hijyenlab-satis-asistani/kur.sh" tek komutla yapar; aşağıdakiler elle kurulum içindir.)
 
-1. Alt alan adı: panel.hijyenlab.com oluşturun. DNS Cloudflare'e alındıysa Cloudflare > DNS'e elle A kaydı ekleyin (Ad: panel, Değer: 31.210.57.74, "DNS only" / gri bulut); cPanel bu kaydı oraya eklemez. Sonra AutoSSL ile HTTPS sertifikası verin (HTTP -> HTTPS yönlendirmesi açık olsun).
+1. Alt alan adı: panel.hijyenlab.com oluşturun. DNS kaydı cPanel'de kendiliğinden oluşur; Zone Editor'da kontrol edin, yoksa A kaydı ekleyin (Ad: panel, Değer: 31.210.57.74). Bu kurulum için alan adının DNS'i başka yere taşınmaz. Sonra AutoSSL ile HTTPS sertifikası verin (HTTP -> HTTPS yönlendirmesi açık olsun).
 
 2. Dosyalar: ZIP'i ev dizinine açın (ör. /home/KULLANICI/hijyenlab-satis-asistani/). Web kök dizini (public_html) içine KOYMAYIN.
 
@@ -70,22 +70,19 @@ Klasör yapısı (ZIP açılınca):
    Bu komut gelen kutusunu okur, taslak hazırlar, günlük yedek alır, 1 yılı dolan Atölye taleplerini siler. MAİL GÖNDERMEZ.
    Şifreler girilene kadar cron.log'da "Gelen kutusu: HATA: IMAP ayarları eksik" satırı görmek normaldir; diğer işler yine çalışır.
 
-6. DNS — SPF / DKIM / DMARC (24.12.2026 kontrolü: DNS henüz bu hosting'de, ns1/ns2.cprapid.com; Atölye paketinin 1. adımında Cloudflare'e alınacak)
+6. DNS — SPF / DKIM / DMARC (24.12.2026 kontrolü: DNS bu hosting'de, ns1/ns2.cprapid.com; burada kalır)
    a) SPF: VAR (v=spf1 ip4:31.210.57.74 +a +mx ~all). Panel aynı sunucudan gönderdiği için yeterli. DOKUNMAYIN;
       ikinci bir v=spf1 kaydı eklemeyin. Bir gün başka bir gönderici eklenecekse aynı kayda "include:..." olarak
       birleştirilir (alan adında tek SPF kaydı olmalı).
    b) DKIM: VAR (default._domainkey). cPanel > Email Deliverability'de "Valid" görünmeli. "Repair" önerisi çıkarsa
       önce bize sorun.
-   c) DMARC: YOK. DNS Cloudflare'e alındıysa Cloudflare > DNS, alınmadıysa cPanel > Zone Editor içinde TXT kaydı
+   c) DMARC: YOK. cPanel > Zone Editor içinde TXT kaydı
       açın. _dmarc kaydı varsa EKLEMEYİN (yeni site talimatında da geçiyor; tam 1 tane olmalı):
         Ad: _dmarc
         Değer: v=DMARC1; p=none
       p=none yalnız izleme modudur, hiçbir maili engellemez. (rua= eklemeyin: raporlar uygulamanın okuduğu info@
       kutusuna düşmesin.) Birkaç hafta sorun görülmezse ileride p=quarantine konuşulur.
-   d) Cloudflare'e taşıma: Atölye paketinin 1. adımında anlatılıyor. Bütün kayıtlar (A, MX, SPF/TXT,
-      default._domainkey, mail ve diğerleri) AYNEN girilmeli ve "DNS only" (gri bulut) olmalı; yoksa info@ mail alamaz.
-      Taşımadan önce ve sonra dışarıdan info@'ya deneme maili atın, info@'dan dışarı da gönderin. Cloudflare hesabı
-      HijyenLab'ın kendi e-postasıyla açılmalı; şifresi Hakan Bey'de kalır.
+   d) MX, mail ve default._domainkey kayıtlarına dokunmayın; değişirse info@ mail alamaz.
    kur.sh SPF/DKIM/DMARC durumunu kendisi sorgulayıp KURULUM_RAPORU.txt'ye yazar.
 
 7. Dışa bağlantılar (sunucudan çıkışa açık olmalı; kur.sh ilk ikisini kendisi dener ve rapora yazar):
