@@ -112,6 +112,12 @@ function whiteFlatLogoFile(image){
  const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(image,0,0,c.width,c.height);
  return BackgroundAnalysis.inspectWhiteFlatFile(g.getImageData(0,0,c.width,c.height).data,c.width,c.height);
 }
+function strippedScenePhoto(image,file){
+ if(file.type!=='image/jpeg'||!globalThis.PackagePhoto?.scenePhoto)return false;
+ const scale=Math.min(1,400/Math.max(image.width,image.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(image.width*scale));c.height=Math.max(1,Math.round(image.height*scale));
+ const g=c.getContext('2d',{willReadFrequently:true});g.imageSmoothingQuality='high';g.drawImage(image,0,0,c.width,c.height);
+ return PackagePhoto.scenePhoto(g.getImageData(0,0,c.width,c.height).data,c.width,c.height);
+}
 async function recoverIlluminatedSign(identity,token,file){
  if(!globalThis.IlluminatedSign||!['image/jpeg','image/png'].includes(file.type)||typeof createImageBitmap!=='function')return false;
  const ticket=loading;
@@ -121,6 +127,7 @@ async function recoverIlluminatedSign(identity,token,file){
   const context=typeof SourceContext!=='undefined'?SourceContext.inspectImage(image):null;
   const screen=!!context;
   if(!screen&&whiteFlatLogoFile(image))return false;
+  if(!screen&&strippedScenePhoto(image,file)&&globalThis.PackagePhotoUI?.claimPhoto?.(file))return true;
   const sign=IlluminatedSign.prepare(image,(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c;},PhotoReference,{screen});
   const phoneScreenshot=context?.evidence?.startsWith('phone-')||context?.evidence==='mobile-preview-controls';
   if(!sign&&!phoneScreenshot)return false;
