@@ -148,8 +148,9 @@ AŞAMA 6 · SON KONTROL (≈ 2 saat) VE 4 HAFTA SONRA
   png, pdf, sistem, whatsapp, eposta, baglanti; "icerik": tasarim ya da teklif), hl_atolye_isitici (ısıtıcı eklendi),
   hl_atolye_numune (atölyedeki numune formu gönderildi), hl_atolye_whatsapp (atölyeden WhatsApp'a geçiş; "icerik":
   teklif ya da yardim; "yontem": mesaj ya da sistem) ve gerçek talep için hl_atolye_talep.
-  GA4 → Yönetici → Etkinlikler'de hl_form, hl_numune, hl_whatsapp, hl_telefon, hl_eposta, hl_atolye, hl_yazili_teklif,
-  hl_atolye_talep, hl_atolye_numune ve hl_atolye_whatsapp'ı "Önemli etkinlik" olarak işaretleyin.
+  GA4 → Yönetici → Etkinlikler'de "Önemli etkinlik" olarak yalnız şunları, yayından önce işaretleyin: hl_form,
+  hl_atolye_talep, hl_atolye_numune, hl_whatsapp, hl_yazili_teklif, hl_tekrar_siparis, hl_telefon, hl_eposta.
+  hl_numune, hl_atolye, hl_baskisiz ve hl_atolye_whatsapp'ı işaretlemeyin (WEBMASTER_TALIMATI.txt 1.9).
 
 
 EK A · TASARIM ATÖLYESİ (atolye.hijyenlab.com)

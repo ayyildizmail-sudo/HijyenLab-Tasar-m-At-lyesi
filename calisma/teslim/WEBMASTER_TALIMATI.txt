@@ -111,10 +111,14 @@ düğmesine BASMAYIN: düğme kurulumu yapar ve siteyi aynı anda yayına alır,
          Kontrol: GA4 DebugView'da her sayfa görüntülemesi TEK kez görünmeli.
       b) Google Ads dönüşümleri (AW-16857503124) eski siteye bağlı (Joinchat, callto, WPForms). Yeni tetikleyiciler
          (tür: Özel etkinlik):
-           WhatsApp dönüşümü  → etkinlik adı hl_whatsapp|hl_numune|hl_yazili_teklif|hl_atolye_numune ("Normal ifade" işaretli)
+           WhatsApp dönüşümü  → etkinlik adı ^(hl_whatsapp|hl_yazili_teklif|hl_tekrar_siparis)$ ("Normal ifade" işaretli)
            Form dönüşümü      → hl_form
            Telefon dönüşümü   → hl_telefon
-         Google Ads'te yeni bir dönüşüm açın: "Atölye talebi" → GTM tetikleyicisi hl_atolye_talep.
+         Google Ads'te iki yeni dönüşüm açın:
+           "Atölye talebi"    → GTM tetikleyicisi hl_atolye_talep
+           "Numune talebi"    → GTM tetikleyicisi hl_atolye_numune
+         hl_numune, hl_atolye ve hl_baskisiz'ı dönüşüm YAPMAYIN: bunlar yalnız düğmeye basıldığını gösterir,
+         talep gönderildiğini göstermez; aynı kişi iki kez sayılır.
       c) GTM'deki eski GA4 etkinlik etiketleri ("Telefon Buton Tıklama", "Telefon Tıklama Form", "WhatsApp Button"
          vb.) yeni hl_* olaylarıyla aynı şeyi sayar: duraklatın.
   1.9 GA4 → Yönetici:
@@ -122,6 +126,15 @@ düğmesine BASMAYIN: düğme kurulumu yapar ve siteyi aynı anda yayına alır,
       - Veri saklama → 14 ay.
       - Veri akışı → Etiketleme ayarları → İç trafiği tanımla: ofis IP'si (ofis IP adresini HijyenLab ile birlikte
         belirleyin); Veri filtreleri → "İç trafik" etkin.
+      - Etkinlikler → "Önemli etkinlik" (yayından ÖNCE yapın; GA4 geriye dönük saymaz). Etkinlik listede henüz
+        yoksa "Yeni önemli etkinlik" ile adını elle yazın:
+          hl_form                                             form gönderildi
+          hl_atolye_talep                                     atölyeden teklif istendi
+          hl_atolye_numune                                    atölyedeki numune formu gönderildi
+          hl_whatsapp, hl_yazili_teklif, hl_tekrar_siparis    WhatsApp'a geçildi
+          hl_telefon, hl_eposta                               telefona ya da e-postaya basıldı
+        İşaretlemeyin: hl_numune, hl_atolye, hl_baskisiz (yalnız düğmeye basıldı) ve hl_atolye_whatsapp (aynı talebi
+        ikinci kez sayabilir). Bunlar raporda yine görünür. Biri bugün işaretliyse işaretini kaldırın.
       - Not: yeni kod GA4'ü ancak ziyaretçi çereze izin verince yükler. Yayından sonra oturum sayısı belirgin
         düşer; bu hata değildir. Yayın gününe GA4'te bir not ekleyin.
   1.10 DENEME SİTESİNDE PROVA (ŞART): Barındırma panelindeki "Staging" ya da "WP Staging" ile kopyada 2.1–2.5
@@ -267,9 +280,8 @@ Sorunda: Araçlar → HijyenLab Kurulum → "Sonuç" kutusunun ekran görüntüs
 
 3. YAYINDAN 1 GÜN SONRA
 -----------------------
-  3.1 GA4 → Yönetici → Etkinlikler: hl_form, hl_numune, hl_whatsapp, hl_telefon, hl_eposta, hl_atolye,
-      hl_yazili_teklif, hl_atolye_talep, hl_atolye_numune ve hl_atolye_whatsapp → "Önemli etkinlik" (olaylar ilk
-      tıklamadan sonra listede görünür).
+  3.1 GA4 → Yönetici → Etkinlikler: 1.9'daki "Önemli etkinlik" listesinin işaretli olduğunu ve hl_numune, hl_atolye,
+      hl_baskisiz, hl_atolye_whatsapp'ın işaretli OLMADIĞINI kontrol edin.
       hl_atolye_talep atölyeden gelen gerçek taleptir. hl_atolye_numune: atölyedeki numune formu gönderildi.
       hl_atolye_whatsapp: atölyeden WhatsApp'a geçildi (icerik: teklif ya da yardim; yontem: mesaj ya da sistem).
       hl_atolye_whatsapp Google Ads'e eklenmez (teklif talebi hl_atolye_talep ile zaten sayılır).

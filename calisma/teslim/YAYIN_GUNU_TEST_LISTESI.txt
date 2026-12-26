@@ -40,6 +40,7 @@ A. HER DİLDE (11 dil × 2 ekran)
      Araçlar → HijyenLab Kurulum'da bütün diller için "Kontrol"ü bir kez çalıştırın; tarih kendiliğinden düzelir.
  11. GA4 DebugView: hl_dil_secimi, hl_whatsapp, hl_eposta olayları doğru "dil" değeriyle geliyor.
      GTM Önizleme: WhatsApp, form ve telefon tıklamasında Ads dönüşümü tetikleniyor.
+     Yalnız "Ücretsiz numune" düğmesine basınca hiçbir Ads dönüşümü tetiklenmiyor.
  12. Paylaşım kartı: Facebook Paylaşım Hata Ayıklayıcı'da o dilin görseli ve başlığı görünüyor.
 
 B. DİLE ÖZEL
