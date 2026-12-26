@@ -127,13 +127,14 @@
   function cartonsValue() { const v = Number(panel.controls.cartons.value); return Number.isFinite(v) ? Math.round(v) : NaN; }
   // Teklif kodu (reorder.js) talebe eklenir; panelde bu kodla aranır. Yurt dışında TL fiyat gönderilmez.
   function quoteCodeField() { let code = null; try { code = root.HijyenLabReorder?.code?.(); } catch { code = null; } return typeof code === 'string' && /^HL-[A-HJ-NP-Z2-9]{6}$/.test(code) ? { quoteCode: code } : {}; }
+  function finishLabel() { try { return typeof currentFilmFinish === 'function' ? root.FilmFinish.label(currentFilmFinish()) : ''; } catch { return ''; } }
   function customFragrance() { const f = fragranceInfo(); return f && f.id === 'other' ? String(f.customName || '').trim() : ''; }
-  // Gönderilen isteğin özeti. Ürün, koli, koku, baskı ya da iletişim değişince bu yeni bir istektir: teşekkür yazısı kalkar,
+  // Gönderilen isteğin özeti. Ürün, koli, koku, baskı, kaplama ya da iletişim değişince bu yeni bir istektir: teşekkür yazısı kalkar,
   // düğme açılır. Aynı bilgilere dönülürse istek yine gönderilmiş görünür.
   const sentRequests = new Set();
   function requestKey() {
     const c = panel.controls, ground = root.effectiveBackground?.() || '';
-    return JSON.stringify([productId(), unprinted(), cartonsValue(), customFragrance() || fragranceInfo()?.id || '', inkLine(), unprinted() ? '' : ground, root.HijyenLabHeaterOffer?.requestedQuantity(productId()) || 0, c.country.value, contact()]);
+    return JSON.stringify([productId(), unprinted(), cartonsValue(), customFragrance() || fragranceInfo()?.id || '', inkLine(), unprinted() ? '' : ground, finishLabel(), root.HijyenLabHeaterOffer?.requestedQuantity(productId()) || 0, c.country.value, contact()]);
   }
   function syncSent() {
     sent = sentRequests.has(requestKey());
@@ -224,6 +225,7 @@
     if (Number.isSafeInteger(n) && n > 0) lines.push(t('Koli sayısı:') + ' ' + fmt(n) + (size ? ' (' + fmt(n * size) + ' ' + t('adet') + ')' : ''));
     const inks = inkLine(); if (inks) lines.push(inks);
     if (custom) lines.push(t('Özel koku:') + ' ' + custom); else if (f?.label) lines.push(t('Koku:') + ' ' + t(f.label));
+    if (finishLabel()) lines.push(t('Ambalaj kaplaması:') + ' ' + t(finishLabel()));
     if (heater) lines.push(t('Islak havlu ısıtıcısı BM41 (RTD-23A):') + ' ' + fmt(heater) + ' ' + t('adet'));
     if (c?.country.value) lines.push(t('Ülke:') + ' ' + countryName(c.country.value));
     if (c?.company.value.trim()) lines.push(t('Firma:') + ' ' + c.company.value.trim());

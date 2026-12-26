@@ -51,6 +51,8 @@ test('fiyatın dayanağı nota yazılır: tutar, zemin, renk sayısı, kokunun T
   assert.deepEqual(lines(full), ['Baskı: Logolu / baskılı', 'Koku: Limon', 'Müşterinin gördüğü tutar: 19.680,50 TL (KDV hariç)', 'Zemin: Renkli (#0032a0)', 'Baskı rengi sayısı: 3 (renkli zemin dahil)', 'Isıtıcı: 1 adet', 'Atölye talep no: ' + id]);
   assert.ok(lines({ ...full, design: { ...design, groundPantone: '286 C' } }).includes('Zemin: Renkli (Pantone 286 C)'));
   assert.ok(lines({ ...full, quoteTotal: { totalKurus: 100, plateIncluded: false } }).includes('Müşterinin gördüğü tutar: 1,00 TL (KDV ve klişe hariç)'));
+  for (const [finish, name] of [['gloss', 'Parlak selefon'], ['matte', 'Mat selefon']]) for (const d of [{ ...design, finish }, { source: 'declared', ground: 'colored', inkCount: 2, finish }]) assert.ok(lines({ ...full, design: d }).includes('Ambalaj kaplaması: ' + name));
+  assert.ok(!lines(full).some(x => /kaplama/.test(x)), 'seçim yoksa satır yok');
   const white = lines({ ...full, design: { ...design, background: '#ffffff', quoteGround: 'white', inkCount: 1 } });
   assert.ok(white.includes('Zemin: Beyaz') && white.includes('Baskı rengi sayısı: 1'));
   assert.ok(lines({ ...full, design: { source: 'declared', ground: 'colored', inkCount: 2 } }).includes('Zemin: Renkli'));

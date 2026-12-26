@@ -26,6 +26,7 @@ function quoteNotes(lead) {
   return [
     total ? 'Müşterinin gördüğü tutar: ' + (total.totalKurus / 100).toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' TL (KDV' + (total.plateIncluded ? '' : ' ve klişe') + ' hariç)' : '',
     ground ? 'Zemin: ' + (ground === 'white' ? 'Beyaz' : 'Renkli' + tone) : '',
+    d?.finish ? 'Ambalaj kaplaması: ' + (d.finish === 'gloss' ? 'Parlak selefon' : 'Mat selefon') : '',
     Number.isInteger(d?.inkCount) ? 'Baskı rengi sayısı: ' + d.inkCount + (ground === 'colored' ? ' (renkli zemin dahil)' : '') : '',
   ];
 }

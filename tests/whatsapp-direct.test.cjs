@@ -16,6 +16,10 @@ test('kaynak kodu: yalnız güvenli biçim, büyük harf, "(#KOD)"', () => {
   assert.equal(h.sourceTag('?kaynak=GOOGLE'), '(#GOOGLE)');
   for (const bad of ['?kaynak=', '?kaynak=IG OSH', '?kaynak=<script>', '?kaynak=A-B-C-D-E', '?kaynak=' + 'X'.repeat(25), '?kaynak=IG--OSH', '?kaynak=-IG', '']) assert.equal(h.sourceTag(bad), '', bad);
 });
+test('teklif mesajı: Mat/Parlak seçimi kokudan sonra; seçim yoksa satır yok', () => {
+  assert.match(help('', { finishLine: 'Ambalaj kaplaması: Parlak selefon' }).summaryDraftText(), /\nKoku: Limon\nAmbalaj kaplaması: Parlak selefon\n/);
+  assert.doesNotMatch(help('').summaryDraftText(), /kaplama/);
+});
 test('teklif mesajı: teklif kodu ve varsa kaynak kodu; doğrudan bağlantı HijyenLab numarasına', () => {
   let h = help('?kaynak=IG-OSH12');
   const text = h.summaryDraftText();
