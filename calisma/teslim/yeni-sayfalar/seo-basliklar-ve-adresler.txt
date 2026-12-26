@@ -240,8 +240,8 @@ IT  Adres:     /it/salviette-rinfrescanti-piegate/
 LOGOLU ISLAK MENDIL
 ======================================================================
 TR  Adres:     /logolu-islak-mendil/
-    Başlık:    Logolu Islak Mendil · Restoran ve Paket Servis İçin
-    Açıklama:  Cebe sığan 7×12 cm paketli logolu ıslak mendil. Restoran, paket servis ve promosyon için; 50 gr/m², dört koku seçeneği. Ücretsiz numune.
+    Başlık:    Logolu ve Baskılı Islak Mendil · Restoran, Paket Servis
+    Açıklama:  Baskılı ıslak mendil: logonuz 7×12 cm pakette, içinde 16×18 cm mendil. Restoran, paket servis ve promosyon için. En az 10.000 adet, dört koku.
 
 EN  Adres:     /en/custom-printed-wet-wipes/
     Başlık:    Custom Printed Wet Wipes for Restaurants | HijyenLab
