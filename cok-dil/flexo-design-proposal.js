@@ -294,10 +294,28 @@ function proposePixels(data,width,height){
   if(substrate[p])whitePixels++;else used.add(hex(target));
  }
  const palette=[...used];if(!palette.length||palette.length>3)return decline('rendered-palette-over-limit');
+ // Tek renkli logo: kenardaki açık ton, mürekkebin beyaz üstündeki payıdır. Tam mürekkebe boyanırsa harfler kalınlaşır,
+ // küçük yazıların içi kapanır; pay saydamlıkta saklanır, renk yine tek mürekkeptir.
+ const edgeCoverage=palette.length===1&&(blurredSingleInk||stableIds.length===1&&luminance(clusters[0].color)<=200);
+ if(edgeCoverage){
+  const ink=clusters[0].color,span=ink.map(v=>255-v),norm=span.reduce((sum,v)=>sum+v*v,0);
+  const share=new Float32Array(n);for(let p=0;p<n;p++)if(data[p*4+3])share[p]=Math.max(0,Math.min(1,span.reduce((sum,v,k)=>sum+v*(255-data[p*4+k]),0)/norm));
+  // Pay, harfin kendi içindeki en koyu yere göre ölçülür: açık renkli alt yazı da soluklaşmadan tam mürekkep kalır.
+  // Çevresinde hiç mürekkep olmayan, neredeyse beyaz leke (sıkıştırma izi) koyulaştırılmaz.
+  const peak=nearbyPeak(share,width,height,Math.max(3,Math.min(6,Math.round(Math.min(width,height)*.02))));
+  for(let p=0;p<n;p++)if(data[p*4+3])output[p*4+3]=Math.round(data[p*4+3]*Math.max(0,Math.min(1,(share[p]/(peak[p]<MIN_PEAK?1:peak[p])-.5)*EDGE_CONTRAST+.5)));
+ }
  const shape={passed:true,reason:evidence.reason,occupancy:evidence.occupancy,bounds:evidence.bounds,foregroundPixels:total,protectedPalePixels:evidence.protectedPalePixels,coreFraction:corePixels/total};
- return {applied:true,data:output,originalData:new Uint8ClampedArray(data),metadata:{method:'source-flat-flexo-proposal-v1',algorithmRevision:'continuous-source-family-v3',width,height,shapeEvidence:shape,actualProposedPalette:palette,proposedInkCount:palette.length,...(blurredSingleInk&&palette.length===1?{blurredSingleInk}:{}),whiteIsSubstrate:true,alphaUnchanged:true,sourceOriginalPreserved:true,customerApprovalRequired:true,commercialPermission:false,physicalInkCountConfirmed:false,changedPixels,whitePixels,contrastEvidence:{method:'source-core-sharp-adjacencies',checkedPairs:conflicts.size,preserved:true},paletteReduction:{method:'continuous-family-then-weighted-cores-with-adjacency-guards',gradientEvidence:{method:'sustained-interior-source-ramps',linkedModePairs:gradientLinks.size,flattenedFamilies:flattenedGradientFamilies},sourceCoreGroupCount:stable.length,maximumProposedInks:3,actualRenderedInkCount:palette.length},sourceCoreGroupCount:stable.length,limitations:['New flat-color design proposal, not original ink count or print master','Source pixel positions and alpha retained; gradients, shadows and metallic texture are flattened','Carrier/foreground are inferred locally; review all lettering and holes, especially near-white details','Customer approval of this output and separate producer review required; not all photographs or incomplete sources can be adapted']}};
+ return {applied:true,data:output,originalData:new Uint8ClampedArray(data),metadata:{method:'source-flat-flexo-proposal-v1',algorithmRevision:'continuous-source-family-v3',width,height,shapeEvidence:shape,actualProposedPalette:palette,proposedInkCount:palette.length,...(blurredSingleInk&&palette.length===1?{blurredSingleInk}:{}),whiteIsSubstrate:true,alphaUnchanged:!edgeCoverage,...(edgeCoverage?{edgeCoverage}:{}),sourceOriginalPreserved:true,customerApprovalRequired:true,commercialPermission:false,physicalInkCountConfirmed:false,changedPixels,whitePixels,contrastEvidence:{method:'source-core-sharp-adjacencies',checkedPairs:conflicts.size,preserved:true},paletteReduction:{method:'continuous-family-then-weighted-cores-with-adjacency-guards',gradientEvidence:{method:'sustained-interior-source-ramps',linkedModePairs:gradientLinks.size,flattenedFamilies:flattenedGradientFamilies},sourceCoreGroupCount:stable.length,maximumProposedInks:3,actualRenderedInkCount:palette.length},sourceCoreGroupCount:stable.length,limitations:['New flat-color design proposal, not original ink count or print master','Source pixel positions and alpha retained; gradients, shadows and metallic texture are flattened','Carrier/foreground are inferred locally; review all lettering and holes, especially near-white details','Customer approval of this output and separate producer review required; not all photographs or incomplete sources can be adapted']}};
 }
 async function digest(bytes){const value=await root.crypto.subtle.digest('SHA-256',bytes);return Array.from(new Uint8Array(value),v=>v.toString(16).padStart(2,'0')).join('');}
 async function propose(data,width,height,options={}){if(!/^[a-f0-9]{64}$/i.test(options.sourceSHA256||''))return {applied:false,reason:'source-hash-required'};const result=proposePixels(data,width,height);if(!result.applied)return result;result.metadata=Object.freeze({...result.metadata,sourceSHA256:options.sourceSHA256,sourcePixelSHA256:await digest(result.originalData),outputPixelSHA256:await digest(result.data),actualProposedPalette:Object.freeze(result.metadata.actualProposedPalette)});return result;}
+const EDGE_CONTRAST=1.5,MIN_PEAK=.1;
+function nearbyPeak(values,w,h,r){
+ const row=new Float32Array(values.length),out=new Float32Array(values.length);
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++){let m=0;for(let k=Math.max(0,x-r);k<=Math.min(w-1,x+r);k++)m=Math.max(m,values[y*w+k]);row[y*w+x]=m;}
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++){let m=0;for(let k=Math.max(0,y-r);k<=Math.min(h-1,y+r);k++)m=Math.max(m,row[k*w+x]);out[y*w+x]=m;}
+ return out;
+}
 const api=Object.freeze({propose,proposePixels});if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.FlexoDesignProposal=api;
 })(typeof globalThis!=='undefined'?globalThis:this);

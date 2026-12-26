@@ -132,9 +132,9 @@
   const straightened = q => !!q && !!(q.skew?.applied || q.perspective?.applied || q.cylinder?.applied || q.frame?.turned || q.lines);
   function selectedPixels() {
     const { sx, sy, sw, sh } = F.pixelBox(rect, source.width, source.height);
-    const k = Math.min(1, 1200 / Math.max(sw, sh)), c = doc.createElement('canvas');
+    const side = Math.max(sw, sh), k = side > 1200 ? 1200 / side : Math.min(4, Math.max(1, 900 / side)), c = doc.createElement('canvas');
     c.width = Math.max(8, Math.round(sw * k)); c.height = Math.max(8, Math.round(sh * k));
-    const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(source, sx, sy, sw, sh, 0, 0, c.width, c.height);
+    const g = c.getContext('2d', { willReadFrequently: true }); if (k > 1) g.imageSmoothingQuality = 'high'; g.drawImage(source, sx, sy, sw, sh, 0, 0, c.width, c.height);
     const image = g.getImageData(0, 0, c.width, c.height);
     const inPack = !!pack && root.PhotoPackage.isolate(image.data, c.width, c.height, rect, pack);
     return { image, inPack, box: [sx, sy, sx + sw, sy + sh] };
@@ -289,6 +289,11 @@
     Promise.resolve().then(() => { if (mine === seq) return open({ auto: true }); });
     return true;
   }
+  async function savedLogoFile(file) {
+    if (typeof whiteFlatLogoFile !== 'function' || typeof createImageBitmap !== 'function') return false;
+    let image;
+    try { image = await createImageBitmap(file); return whiteFlatLogoFile(image); } catch { return false; } finally { image?.close?.(); }
+  }
   const beforeRoute = routeUploadedFile;
   routeUploadedFile = async function (file, mode = 'auto', ...rest) {
     if (applying) return beforeRoute.call(this, file, mode, ...rest);
@@ -299,6 +304,8 @@
     if (file && mode === 'auto' && raster(file) && !unprinted() && /jpe?g/i.test((file.type || '') + (file.name || ''))) {
       let camera = false;
       try { camera = PP.cameraPhoto(new Uint8Array(await file.slice(0, 262144).arrayBuffer())); } catch { camera = false; }
+      if (mine !== seq) return;
+      if (camera) camera = !(await savedLogoFile(file));
       if (mine !== seq) return;
       if (camera) {
         owned.add(file);
