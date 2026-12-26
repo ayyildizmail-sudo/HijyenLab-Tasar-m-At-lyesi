@@ -68,7 +68,8 @@ test('gönderimden sonra ürün, koli ya da e-posta değişince yeni istek gönd
   await p.fill('#fqEmail', 'a@b.co'); assert.deepEqual(await state(), [true, true], 'gönderilmiş bilgilere dönüş ikinci kayıt açmaz');
   await p.fill('#fqCartons', '72'); assert.deepEqual(await state(), [false, false]); await send(3);
   await p.evaluate(() => { const s = document.getElementById('productSelect'); s.value = 'BM21'; s.dispatchEvent(new Event('change', { bubbles: true })); });
-  await p.waitForFunction(() => selectedProductId === 'BM21'); await p.evaluate(() => go(2)); await p.waitForSelector('#fqSend', { state: 'visible' }); await p.waitForTimeout(900);
+  // Yeni ürünün ambalaj görseli inene kadar teklif adımı açılmaz: görsel gelince geçilir.
+  await p.waitForFunction(() => { if (selectedProductId !== 'BM21') return false; if (step !== 2) go(2); return step === 2; }, null, { polling: 250 }); await p.waitForSelector('#fqSend', { state: 'visible' }); await p.waitForTimeout(900);
   assert.deepEqual(await state(), [false, false], 'yeni ürün'); await send(4);
   assert.deepEqual(sent.map(x => [x.productId, x.market.cartons, x.contact.email]), [['BM12', 36, 'a@b.co'], ['BM12', 36, 'dogru@b.co'], ['BM12', 72, 'a@b.co'], ['BM21', 72, 'a@b.co']]);
   await context.close();
