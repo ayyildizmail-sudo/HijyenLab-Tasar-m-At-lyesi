@@ -14,7 +14,7 @@ EN  Adres:     /en/oshibori-towels/
 
 DE  Adres:     /de/oshibori-tuecher/
     Başlık:    Oshibori-Tücher mit Logo · 100 % Baumwolle | HijyenLab
-    Açıklama:  Oshibori aus 100 % Baumwolle mit Logo, einzeln verpackt, für Hotels und Restaurants. Heiß aus dem Wärmer oder kalt aus dem Kühlschrank. Gratis Muster.
+    Açıklama:  Oshibori aus 100 % Baumwolle mit Logo, einzeln verpackt, für Hotels und Restaurants. Heiß aus dem Wärmer oder kalt aus dem Kühlschrank. Muster gratis.
 
 FR  Adres:     /fr/serviettes-oshibori/
     Başlık:    Serviettes oshibori personnalisées · 100 % coton | HijyenLab
@@ -155,7 +155,7 @@ EN  Adres:     /en/roll-wet-towels/
 
 DE  Adres:     /de/feuchte-rolltuecher/
     Başlık:    Gerollte Feuchttücher mit Logo · 25×30 cm | HijyenLab
-    Açıklama:  Gerollte Feuchttücher mit Ihrem Logo für Hotels, Restaurants und Cafés. 25×25 bis 30×35 cm, reißfester Vliesstoff 60 g/m², vier Düfte. Gratis Muster.
+    Açıklama:  Gerollte Feuchttücher mit Ihrem Logo für Hotels, Restaurants und Cafés. 25×25 bis 30×35 cm, reißfester Vliesstoff 60 g/m², vier Düfte. Muster gratis.
 
 FR  Adres:     /fr/serviettes-humides-rouleau/
     Başlık:    Serviettes humides roulées personnalisées | HijyenLab
@@ -202,7 +202,7 @@ EN  Adres:     /en/folded-wet-towels/
 
 DE  Adres:     /de/gefaltete-feuchttuecher/
     Başlık:    Gefaltete Feuchttücher mit Logo 20×25 cm | HijyenLab
-    Açıklama:  Gefaltetes Feuchttuch 20×25 cm im kleinen 14-cm-Päckchen. Gleicher Vliesstoff (60 g/m²) wie das gerollte Tuch, mit Logo, heiß oder kalt. Gratis Muster.
+    Açıklama:  Gefaltetes Feuchttuch 20×25 cm im kleinen 14-cm-Päckchen. Gleicher Vliesstoff (60 g/m²) wie das gerollte Tuch, mit Logo, heiß oder kalt. Muster gratis.
 
 FR  Adres:     /fr/serviettes-humides-pliees/
     Başlık:    Serviettes humides pliées personnalisées 20×25 | HijyenLab
@@ -249,7 +249,7 @@ EN  Adres:     /en/custom-printed-wet-wipes/
 
 DE  Adres:     /de/erfrischungstuecher-mit-logo/
     Başlık:    Erfrischungstücher mit Logo bedrucken | HijyenLab
-    Açıklama:  Erfrischungstücher (Feuchttücher) mit Ihrem Logo im 7×12-cm-Päckchen. Für Restaurants, Lieferservice und als Werbeartikel; vier Düfte. Gratis Muster.
+    Açıklama:  Erfrischungstücher (Feuchttücher) mit Ihrem Logo im 7×12-cm-Päckchen. Für Restaurants, Lieferservice und als Werbeartikel; vier Düfte. Muster gratis.
 
 FR  Adres:     /fr/lingettes-personnalisees/
     Başlık:    Lingettes rince-doigts personnalisées avec logo | HijyenLab

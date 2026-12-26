@@ -83,7 +83,7 @@ Nereye: WordPress sayfa adresi (kalıcı bağlantı) + Yoast SEO başlığı ve 
 
 16  Adres:     /bg/blog/topli-karpi-v-samoleta-i-na-yahtata/
     Dosya:     16-topli-karpi-v-samoleta-i-na-yahtata.html
-    Başlık:    Топли кърпи в самолета и на яхтата: кога и каква?
+    Başlık:    Топли кърпи в самолета и на яхтата: кога и какви?
     Açıklama:  Топли и студени кърпи в самолети и яхти: кога се поднасят, кой продукт да изберете и как се затоплят? Oshibori, навита мокра кърпа и поръчка с лого.
 
 17  Adres:     /bg/blog/dizayn-na-paketche-mokri-karpichki-saveti/
@@ -99,7 +99,7 @@ Nereye: WordPress sayfa adresi (kalıcı bağlantı) + Yoast SEO başlığı ve 
 19  Adres:     /bg/blog/mokri-karpichki-s-logo-za-sabitiya-i-kongresi/
     Dosya:     19-mokri-karpichki-s-logo-za-sabitiya-i-kongresi.html
     Başlık:    Мокри кърпички с лого за конгреси и изложения | HijyenLab
-    Açıklama:  Мокри кърпички с лого за конгреси, изложения, гала вечери и фестивали: къде се раздават, колко са нужни и кога да поръчате? Без печат за малки събития.
+    Açıklama:  Мокри кърпички с лого за конгреси, изложения, гала вечери и фестивали: къде се раздават, колко са нужни и кога да ги поръчате?
 
 20  Adres:     /bg/blog/studeni-karpi-za-baseyn-plazh-i-spa/
     Dosya:     20-studeni-karpi-za-baseyn-plazh-i-spa.html

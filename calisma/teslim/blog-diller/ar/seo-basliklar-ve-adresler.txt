@@ -3,7 +3,7 @@ Nereye: WordPress sayfa adresi (kalıcı bağlantı) + Yoast SEO başlığı ve 
 
 00  Adres:     /ar/blog/
     Dosya:     00-blog-ana-sayfa.html
-    Başlık:    المدونة · المناشف المبللة و Oshibori والساخنة | HijyenLab
+    Başlık:    المدونة · المناشف المبللة والساخنة والأوشيبوري | HijyenLab
     Açıklama:  كل ما تودّون معرفته عن المناشف المبللة الملفوفة و Oshibori وتقديم المناشف الساخنة والمقاسات والعطور والطلبات المطبوعة بشعاركم. مدونة HijyenLab.
 
 01  Adres:     /ar/blog/what-is-a-roll-wet-towel/
@@ -99,7 +99,7 @@ Nereye: WordPress sayfa adresi (kalıcı bağlantı) + Yoast SEO başlığı ve 
 19  Adres:     /ar/blog/custom-wet-wipes-for-events-and-conferences/
     Dosya:     19-custom-wet-wipes-for-events-and-conferences.html
     Başlık:    مناديل مبللة بالشعار للمؤتمرات والمعارض | HijyenLab
-    Açıklama:  مناديل مبللة مطبوعة بالشعار للمؤتمرات والمعارض والحفلات والمهرجانات: أين توزَّع، وكم قطعة تحتاجون، ومتى تطلبون؟ وخيار بدون طباعة للفعاليات الصغيرة.
+    Açıklama:  مناديل مبللة مطبوعة بالشعار للمؤتمرات والمعارض والحفلات والمهرجانات: أين توزَّع، وكم قطعة تحتاجون، ومتى تطلبون؟
 
 20  Adres:     /ar/blog/cold-towel-service-pool-beach-spa/
     Dosya:     20-cold-towel-service-pool-beach-spa.html

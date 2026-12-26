@@ -14,7 +14,7 @@ Nereye: WordPress sayfa adresi (kalıcı bağlantı) + Yoast SEO başlığı ve 
 02  Adres:     /ru/blog/chto-takoe-oshibori/
     Dosya:     02-chto-takoe-oshibori.html
     Başlık:    Что такое осибори (oshibori)? Гид по горячим полотенцам | HijyenLab
-    Açıklama:  Что такое oshibori (oshibori), чем оно отличается от влажного полотенца и как его нагреть? Горячее полотенце из 100% хлопка: подача и применение.
+    Açıklama:  Что такое осибори (oshibori), чем оно отличается от влажного полотенца и как его нагреть? Подача полотенец из 100% хлопка.
 
 03  Adres:     /ru/blog/kak-organizovat-podachu-goryachih-polotenec/
     Dosya:     03-kak-organizovat-podachu-goryachih-polotenec.html

@@ -19,7 +19,7 @@ Nereye: WordPress sayfa adresi (kalıcı bağlantı) + Yoast SEO başlığı ve 
 03  Adres:     /de/blog/heisse-tuecher-im-restaurant-servieren/
     Dosya:     03-heisse-tuecher-im-restaurant-servieren.html
     Başlık:    Heiße Tücher im Restaurant servieren | HijyenLab
-    Açıklama:  Heiße Tücher im Restaurant in drei Schritten: das richtige Produkt, der Heißtuchwärmer und der passende Moment. Mit Tipps und Idee für kalte Tücher.
+    Açıklama:  Heiße Tücher im Restaurant in drei Schritten: das richtige Produkt, der Heißtuchwärmer und der passende Moment. Mit Tipps auch für kalte Tücher.
 
 04  Adres:     /de/blog/groessen-erfrischungstuecher-feuchttuecher/
     Dosya:     04-groessen-erfrischungstuecher-feuchttuecher.html
@@ -59,7 +59,7 @@ Nereye: WordPress sayfa adresi (kalıcı bağlantı) + Yoast SEO başlığı ve 
 11  Adres:     /de/blog/checkliste-angebot-feuchttuecher/
     Dosya:     11-checkliste-angebot-feuchttuecher.html
     Başlık:    Angebot für Feuchttücher anfragen: Checkliste | HijyenLab
-    Açıklama:  Angaben für Ihr Angebot für Feuchttücher und Erfrischungstücher mit Logo: Produkt, Größe, Menge, Grund, Duft, Logo, Termin und Lieferung. Mit Liste.
+    Açıklama:  Was gehört in die Anfrage für Feuchttücher und Erfrischungstücher mit Logo? Produkt, Größe, Menge, Hintergrund, Duft, Logo, Termin, Lieferung.
 
 12  Adres:     /de/blog/feuchttuecher-monatsbedarf-restaurant/
     Dosya:     12-feuchttuecher-monatsbedarf-restaurant.html
@@ -99,7 +99,7 @@ Nereye: WordPress sayfa adresi (kalıcı bağlantı) + Yoast SEO başlığı ve 
 19  Adres:     /de/blog/erfrischungstuecher-mit-logo-fuer-events/
     Dosya:     19-erfrischungstuecher-mit-logo-fuer-events.html
     Başlık:    Erfrischungstücher mit Logo für Events | HijyenLab
-    Açıklama:  Erfrischungstücher mit Logo für Kongresse, Messen, Galas und Festivals: wo verteilen, wie viele bestellen und wann? Mit Mindestmenge ab 1 Palette erklärt.
+    Açıklama:  Erfrischungstücher mit Logo für Kongresse, Messen, Galas und Festivals: wo verteilen, wie viele und wann bestellen? Mindestmenge: 1 Palette.
 
 20  Adres:     /de/blog/kalte-tuecher-pool-strand-spa/
     Dosya:     20-kalte-tuecher-pool-strand-spa.html
