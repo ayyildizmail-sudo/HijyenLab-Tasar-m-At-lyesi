@@ -1056,7 +1056,15 @@ function hlk_kontrol($dil, $bas, $adet) {
         if ($kod !== 200) $sorun[] = "HTTP $kod";
         if ($durum !== 'elle' && strpos($b, 'hl-') === false) $sorun[] = 'yeni tasarım görünmüyor';
         if (preg_match('#<title>([^<]*)</title>#i', $b, $m) && trim(html_entity_decode($m[1], ENT_QUOTES, 'UTF-8')) !== $x['seo_baslik']) $sorun[] = 'Google başlığı farklı: "' . trim(html_entity_decode($m[1])) . '"';
-        if (preg_match('#<link[^>]+rel=["\']canonical["\'][^>]+href=["\']([^"\']+)#i', $b, $m) && untrailingslashit(strtok($m[1], '?')) !== untrailingslashit($beklenen)) $sorun[] = 'canonical yanlış: ' . $m[1];
+        // 26.12.2026: Google'a kapalı kalmış sayfa (noindex) ve hiç yazılmamış canonical da bildirilir
+        $kapali = (bool) preg_match('#<meta[^>]+name=["\']robots["\'][^>]*noindex#i', $b)
+            || stripos(implode(',', (array) wp_remote_retrieve_header($r, 'x-robots-tag')), 'noindex') !== false;
+        if ($kapali) $sorun[] = 'Google\'a kapalı (noindex). Deneme sitesinde doğrudur; CANLI sitede '
+            . ((string) get_option('blog_public') === '0' ? 'Ayarlar → Okuma → "Arama motorlarının bu siteyi dizine eklemesini engelle" kutusunu boşaltın'
+                : 'sayfanın Yoast → Gelişmiş ayarına ve sunucunun X-Robots-Tag başlığına bakın');
+        if (preg_match('#<link[^>]+rel=["\']canonical["\'][^>]+href=["\']([^"\']+)#i', $b, $m)) {
+            if (untrailingslashit(strtok($m[1], '?')) !== untrailingslashit($beklenen)) $sorun[] = 'canonical yanlış: ' . $m[1];
+        } elseif (!$kapali) $sorun[] = 'canonical yok (Yoast SEO etkin mi?)';
         if (preg_match_all('#gtag/js\?id=G-YTYTTW115Q#', $b) > 1) $sorun[] = 'Google Analytics iki kez yükleniyor';
         if (preg_match('#maximum-scale=1|user-scalable=(no|0)#i', $b)) $sorun[] = 'telefonda yakınlaştırma kapalı';
         if (stripos($b, 'KARGO ÜCRETSİZ') !== false) $sorun[] = 'eski "KARGO ÜCRETSİZ" yazısı duruyor';
