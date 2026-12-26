@@ -199,7 +199,7 @@ function separate(out,surface,inside,screen) {
   d.set([...ink,refine?refineNeonInk(a):a],i);
  }
  ctx.putImageData(frame,0,0);
- return {refine,evidence:textEvidence(alpha,contrast,offColor,out.width,out.height,refine)};
+ return {refine,ink,evidence:textEvidence(alpha,contrast,offColor,out.width,out.height,refine)};
 }
 function refineNeonInk(coverage) {
  if(coverage<=0)return 0;
@@ -225,6 +225,28 @@ function separateNeon(out,inside) {
     last-first<out.width*.38||active<out.height*.3||edge>Math.max(3,count*.012))return false;
  ctx.putImageData(frame,0,0);
  return true;
+}
+const CUT_MIN=.015,CUT_MAX=2,SOFT_STEP=8,SOFT_RANGE=70;
+function cutLetters(pixels,w,h,surface,quad,ink) {
+ const {box:[l,t,r,b],topAt,bottomAt,leftAt,rightAt,color}=surface;
+ const vector=ink.map((v,c)=>v-color[c]),norm=vector.reduce((n,v)=>n+v*v,0),q=quad?.map(p=>[p.x*w,p.y*h]);
+ const inside=q?(x,y)=>q.every(([ax,ay],n)=>{const [bx,by]=q[(n+1)%4];return (bx-ax)*(y-ay)-(by-ay)*(x-ax)>=0;}):
+  (x,y)=>x>=l&&x<r&&y>=t&&y<b&&x>=leftAt[y]&&x<=rightAt[y]&&y>=topAt[x]&&y<=bottomAt[x];
+ const isInk=(x,y)=>{const p=(y*w+x)*4,o=[0,1,2].map(c=>pixels[p+c]-color[c]),k=o.reduce((n,v,c)=>n+v*vector[c],0)/norm;return k>=.75&&k<=1.4&&o.every((v,c)=>Math.abs(v-k*vector[c])<28);};
+ const pale=luminance(color)>=200;
+ const soft=(p,n)=>!pale&&[0,1,2].every(c=>Math.abs(pixels[p*4+c]-pixels[n*4+c])<=SOFT_STEP&&Math.abs(pixels[n*4+c]-color[c])<=SOFT_RANGE);
+ const seen=new Uint8Array(w*h),queue=new Int32Array(w*h);let end=0,kept=0;
+ for(let y=t;y<b;y++)for(let x=l;x<r;x++)if(inside(x,y)){const p=y*w+x;seen[p]=isInk(x,y)?2:1;if(seen[p]===2)kept++;queue[end++]=p;}
+ for(let j=0;j<end;j++){const p=queue[j],x=p%w,y=(p-x)/w;for(const [xx,yy] of [[x-1,y],[x+1,y],[x,y-1],[x,y+1]]){const n=yy*w+xx;if(xx>=0&&yy>=0&&xx<w&&yy<h&&!seen[n]){const inked=isInk(xx,yy);if(inked||seen[p]===1&&soft(p,n)){seen[n]=inked?3:1;queue[end++]=n;}}}}
+ let lost=0;
+ for(let i=0;i<seen.length;i++){
+  if(seen[i]!==3)continue;
+  let n=1,x0=w,x1=0,y0=h,y1=0;queue[0]=i;seen[i]=4;
+  for(let j=0;j<n;j++){const p=queue[j],x=p%w,y=(p-x)/w;x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y);for(const m of [x?p-1:-1,x<w-1?p+1:-1,p-w,p+w])if(m>=0&&m<seen.length&&seen[m]===3){seen[m]=4;queue[n++]=m;}}
+  if(x1-x0<(r-l)*.6&&y1-y0<(b-t)*.6)lost+=n;
+ }
+ const ratio=kept?lost/kept:0;
+ return ratio>=CUT_MIN&&ratio<=CUT_MAX;
 }
 function prepare(img,makeCanvas,photo,{screen=false}={}) {
  const scale=Math.min(1,600/Math.max(img.width,img.height));
@@ -267,7 +289,7 @@ function prepare(img,makeCanvas,photo,{screen=false}={}) {
    const isTallDarkPanel=height>=width&&luminance(color)<85;
    const separated=!surface.parts&&separate(out,surface,inside,screen);
    const crispNeon=!!separated?.refine||!separated&&isTallDarkPanel&&separateNeon(out,inside);
-   if(separated||crispNeon)candidates.push({canvas:out,ground:hex(color),paperWhite:paperWhite(color),quad,box,crispNeon,evidence:separated?.evidence||null});
+   if(separated||crispNeon)candidates.push({canvas:out,ground:hex(color),paperWhite:paperWhite(color),quad,box,crispNeon,evidence:separated?.evidence||null,cutLetters:!!separated&&cutLetters(pixels,w,h,surface,quad,separated.ink)});
    if(candidates.length>1)return {ambiguous:true};
   }
  }

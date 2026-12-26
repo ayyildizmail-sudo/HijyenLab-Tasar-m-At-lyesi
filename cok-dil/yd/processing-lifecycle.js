@@ -130,6 +130,7 @@ async function recoverIlluminatedSign(identity,token,file){
   if(typeof lastUploadedFile!=='undefined')lastUploadedFile=file;
    if(!sign&&phoneScreenshot){blockScreenshotSelection(data);return true;}
    if(sign?.ambiguous){blockScreenshotSelection(data);status('Görselde birden fazla tabela alanı var. Özgün görsel inceleme için korundu.');return true;}
+   if(sign?.cutLetters&&globalThis.PackagePhotoUI?.claimPhoto?.(file))return true;
    if(sign?.canvas){
     const blob=await new Promise(resolve=>sign.canvas.toBlob(resolve,'image/png'));if(!processingSession.isCurrent(token)||ticket!==loading)return false;
     if(!blob)throw Error('Tabela önizlemesi hazırlanamadı.');
