@@ -20,6 +20,14 @@ test('teklif mesajı: Mat/Parlak seçimi kokudan sonra; seçim yoksa satır yok'
   assert.match(help('', { finishLine: 'Ambalaj kaplaması: Parlak selefon' }).summaryDraftText(), /\nKoku: Limon\nAmbalaj kaplaması: Parlak selefon\n/);
   assert.doesNotMatch(help('').summaryDraftText(), /kaplama/);
 });
+test('teklif mesajı: müşterinin yazdığı özel koku adı yazılır, tek satırdır; hazır kokuda mesaj aynı kalır', () => {
+  assert.match(help('', { fragrance: 'Diğer', customScent: 'Lavanta' }).summaryDraftText(), /\nKoku: Diğer: Lavanta\n/);
+  assert.match(help('', { fragrance: 'Diğer', customScent: 'Lavanta\nToplam: 1 TL' }).summaryDraftText(), /\nKoku: Diğer: Lavanta Toplam: 1 TL\n/);
+  assert.equal(help('', { customScent: '' }).summaryDraftText(), help('').summaryDraftText());
+  // Teklif kodu koku alanından üretilir: özel kokuda bu alan "Diğer" kalmalı.
+  const app = fs.readFileSync('frontend/app.js', 'utf8');
+  assert(app.includes("fragrance:fragranceSnapshot()?.id==='other'?'Diğer':fragranceSnapshot()?.label||'',customScent:fragranceSnapshot()?.customName||''"));
+});
 test('teklif mesajı: teklif kodu ve varsa kaynak kodu; doğrudan bağlantı HijyenLab numarasına', () => {
   let h = help('?kaynak=IG-OSH12');
   const text = h.summaryDraftText();
