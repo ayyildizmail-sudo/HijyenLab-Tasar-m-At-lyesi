@@ -27,6 +27,11 @@ test('yd sürümü: fiyatsız katalog, fiyatsız sözlük, Türkçe yok', () => 
       assert.doesNotMatch(s, /\d[\d.,]*\s*(TL\b|₺|\$(?!\{)|USD\b|€)/, f);
       assert.doesNotMatch(s, /\b(360|324|350)\b[^\n]{0,4}(\$|TL)/, f);
     }
+    // Sayı olarak duran tutarlar da yok: kuruş, sent ve dolar alanlarının hepsi 0 (kaynakta ise dolu; desen boşa çalışmıyor).
+    const field = /\b(\w+Kurus|minorUnits|\w+Usd|\w+_USD|\w+_TL)['"]?\s*[:=]\s*(\d[\d._e]*)/g;
+    const found = dir => fs.readdirSync(dir).filter(f => f.endsWith('.js')).flatMap(f => [...fs.readFileSync(path.join(dir, f), 'utf8').matchAll(field)].map(m => f + ' ' + m[1] + ' ' + m[2]));
+    assert(found('frontend').filter(x => !x.endsWith(' 0')).length >= 10);
+    assert.deepEqual(found(out).filter(x => !x.endsWith(' 0')), []);
     const i18n = fs.readFileSync(path.join(out, 'i18n', 'i18n.js'), 'utf8');
     assert.match(i18n, /ydBuild && picked === 'tr' \? 'en' : picked/);
   } finally { fs.rmSync(out, { recursive: true, force: true }); }

@@ -30,7 +30,13 @@ await edit('product-catalog.js', s => s
   .replace(/freightPerBoxKurus:\d+/g, 'freightPerBoxKurus:0')
   .replace(/unit=ready\?Number\(\(rate\.rate\*100\)\.toFixed\(4\)\):null/, 'unit=ready?0:null')
   .replace(/source:id==='BM11'\?'[^']*':id==='BM13'\?'[^']*':id==='BM12'\?'[^']*':'[^']*'/, "source:'yd'")
-  .replace(/source:'1 Kasım 2026[^']*'/, "source:'yd'"));
+  .replace(/source:'1 Kasım 2026[^']*'/, "source:'yd'")
+  .replace(/minorUnits:\d+/g, 'minorUnits:0'));
+
+// Aynı tutarlar bu dosyalarda da sayı olarak durur (kuruş, sent, dolar).
+await edit('app.js', s => s.replace(/((?:white|colored)UnitKurus|platePerInkKurus|freightPerBoxKurus):\d+/g, '$1:0'));
+await edit('oshibori-spec.js', s => s.replace(/minorUnits: ?\d+/g, 'minorUnits:0'));
+await edit('heater-offer.js', s => s.replace(/((?:list|towel)Usd): \d+/g, '$1: 0'));
 
 await edit('heater-product.js', s => s
   .replace(/const UNIT_USD = \d+;/, 'const UNIT_USD = 0;')
@@ -77,13 +83,15 @@ const catalog = await readFile(join(out, 'product-catalog.js'), 'utf8');
 const left = [...catalog.matchAll(/make\('([A-Z0-9]+)',[^;]*?,(\d+),(\d+),\d+,\d+\)/g)].filter(m => m[2] !== '0' || m[3] !== '0').map(m => m[1]);
 if (left.length) throw new Error('Katalogda fiyat kaldı: ' + left.join(', '));
 // Kalıntı denetimi: vendor dışı tüm JS/HTML/CSS'te sayılı fiyat (2,90 TL, 360 $, 1.000 TL …) kalmamalı.
+// Sayı olarak yazılmış tutar alanları (…Kurus, minorUnits, …Usd, …_TL) da 0 olmalı.
+const PRICE_FIELD = /\b(?:\w+Kurus|minorUnits|\w+Usd|\w+_USD|\w+_TL)['"]?\s*[:=]\s*(?!0(?![\d.]))[\d.]+/;
 const leaks = [];
 async function scan(dir) {
   for (const entry of await readdir(dir, { withFileTypes: true })) {
     const path = join(dir, entry.name);
     if (entry.isDirectory()) { if (entry.name !== 'vendor' && entry.name !== 'i18n' && entry.name !== 'models') await scan(path); continue; }
     if (!/\.(js|html|css)$/.test(entry.name)) continue;
-    const m = (await readFile(path, 'utf8')).match(NUMERIC_PRICE);
+    const text = await readFile(path, 'utf8'), m = text.match(NUMERIC_PRICE) || text.match(PRICE_FIELD);
     if (m) leaks.push(path + ': ' + m[0]);
   }
 }
