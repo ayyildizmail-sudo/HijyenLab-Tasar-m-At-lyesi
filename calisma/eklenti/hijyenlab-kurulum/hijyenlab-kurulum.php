@@ -277,7 +277,7 @@ add_filter('wpseo_sitemap_urlimages', function ($images, $post_id) {
         $images = array_merge(array(array('src' => $k, 'alt' => $b, 'title' => $b)), (array) $images);
     }
     foreach ($m[0] as $img) {
-        if (!preg_match('#src="(/wp-content/uploads/hijyenlab-(?:site|yeni-sayfalar|blog)/[^"?]+\.(?:webp|jpe?g|png))(?:\?[^"]*)?"#i', $img, $s)) continue;
+        if (!preg_match('#src="(/wp-content/uploads/hijyenlab-(?:site|yeni-sayfalar|blog)/[^"?]+\.(?:webp|jpe?g|png)(?:\?v=[0-9a-f]+)?)"#i', $img, $s)) continue;
         $u = home_url($s[1]);
         if (isset($var[$u])) continue;
         $var[$u] = true;
@@ -1065,6 +1065,7 @@ function hlk_kontrol($dil, $bas, $adet) {
         if (preg_match('#<link[^>]+rel=["\']canonical["\'][^>]+href=["\']([^"\']+)#i', $b, $m)) {
             if (untrailingslashit(strtok($m[1], '?')) !== untrailingslashit($beklenen)) $sorun[] = 'canonical yanlış: ' . $m[1];
         } elseif (!$kapali) $sorun[] = 'canonical yok (Yoast SEO etkin mi?)';
+        if (!empty($x['kare']) && (strpos($b, 'primaryImageOfPage') === false || strpos($b, strtok($x['kare'], '?')) === false)) $sorun[] = 'Google kare fotoğrafı sayfa kodunda yok (Yoast SEO etkin mi, önbellek silindi mi?)';
         if (preg_match_all('#gtag/js\?id=G-YTYTTW115Q#', $b) > 1) $sorun[] = 'Google Analytics iki kez yükleniyor';
         if (preg_match('#maximum-scale=1|user-scalable=(no|0)#i', $b)) $sorun[] = 'telefonda yakınlaştırma kapalı';
         if (stripos($b, 'KARGO ÜCRETSİZ') !== false) $sorun[] = 'eski "KARGO ÜCRETSİZ" yazısı duruyor';

@@ -25,6 +25,9 @@ for k, d in KL.items():
         if f.endswith('.webp'):
             L = f[:2] if f[2:3] == '-' and f[:2] in DILLER else 'tr'
             AD.setdefault((k, L, tr_karsilik(f)), f'{T}/{d}/{f}')
+for (k, L, a), y in list(AD.items()):  # 26.12.2026: blogdaki eş kopyalar kaldırıldı, tek kopya yeni-sayfalar/gorseller'de
+    if k == 'y':
+        AD.setdefault(('b', L, a), y)
 
 
 def ac(k, L, ad):
@@ -136,10 +139,13 @@ SAYFA = {
 }
 
 
+ADLAR = dict(x.rstrip('\n').split('\t') for x in list(open(sys.path[0] + '/google_kare_adlari.tsv', encoding='utf-8'))[1:])
+
+
 def yap(a):
     g, L = a
     f, d = SAYFA[g]
-    ad = f'google-{g}-{L}.webp' if d else f'google-{g}.webp'
+    ad = ADLAR[f'{g}-{L}' if d else g]  # 26.12.2026: açıklayıcı dosya adları (google_kare_adlari.tsv)
     f(L).convert('RGB').save(f'{OUT}/{ad}', quality=62, method=6)
     return ad
 

@@ -42,6 +42,8 @@ A. HER DİLDE (11 dil × 2 ekran)
      GTM Önizleme: WhatsApp, form ve telefon tıklamasında Ads dönüşümü tetikleniyor.
      Yalnız "Ücretsiz numune" düğmesine basınca hiçbir Ads dönüşümü tetiklenmiyor.
  12. Paylaşım kartı: Facebook Paylaşım Hata Ayıklayıcı'da o dilin görseli ve başlığı görünüyor.
+ 13. Google kare fotoğrafı: o dilin rulo havlu sayfasının kaynağında "primaryImageOfPage" ve "-1200x1200.webp" geçiyor,
+     bu fotoğrafın adresi tarayıcıda açılıyor (TR: tr-logolu-rulo-islak-havlu-rulo-mendil-1200x1200.webp).
 
 B. DİLE ÖZEL
   - TR: atölyede fiyat ve en az sipariş adetleri; menüde "Belgeler" adı.

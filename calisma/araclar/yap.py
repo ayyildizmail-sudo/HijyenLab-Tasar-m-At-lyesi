@@ -20,7 +20,7 @@ _ozet = {}
 
 def surum(m):
     yol = os.path.join(KLASOR[m.group(2)], m.group(3))
-    if m.group(3).startswith('google-'):  # 25.12.2026: Google kare sayfa görselleri
+    if os.path.isfile(os.path.join(T, 'google-kare', m.group(3))):  # Google kare sayfa görselleri
         yol = os.path.join(T, 'google-kare', m.group(3))
     if yol not in _ozet:
         _ozet[yol] = hashlib.md5(open(yol, 'rb').read()).hexdigest()[:8] if os.path.isfile(yol) else None

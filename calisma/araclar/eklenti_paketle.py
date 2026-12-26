@@ -1,7 +1,7 @@
 # HijyenLab Kurulum eklentisini (WordPress) teslim dosyalarından üretir.
 # Çıktı: calisma/teslim/hijyenlab-kurulum.zip  (paketle.py bunu pakete "1-eklenti/" olarak koyar)
 # Sıra: derleme betikleri → son_duzeltmeler.py → eklenti_paketle.py → paketle.py
-import html, os, re, glob, json, zipfile
+import hashlib, html, os, re, glob, json, zipfile
 
 from kurum_bilgisi import kurum
 
@@ -30,7 +30,7 @@ def bol(adres):
 
 
 def ilk_gorsel(dosya):
-    m = re.search(r'<img [^>]*src="/wp-content/uploads/(hijyenlab-blog/[^"?]+)(?:\?[^"]*)?"', open(dosya, encoding='utf-8').read())
+    m = re.search(r'<img [^>]*src="/wp-content/uploads/(hijyenlab-(?:blog|yeni-sayfalar)/[^"?]+)(?:\?[^"]*)?"', open(dosya, encoding='utf-8').read())
     return m.group(1) if m else 'hijyenlab-paylasim-1200x630.jpg'
 
 
@@ -98,11 +98,14 @@ for s in sayfalar:
         s['guncelleme'] = _gun[s['grup'][5:]]
 
 # 25.12.2026: Google arama sonucu için kare sayfa görseli (google_kare_uret.py); paylaşım kartı (og:image) ayrı kalır
+KARE_AD = dict(x.rstrip('\n').split('\t') for x in list(open(K + '/araclar/google_kare_adlari.tsv', encoding='utf-8'))[1:])
+
+
 def kare(s):
     g = 'ana' if s['grup'] == 'blog-00' else s['grup']
-    for ad in (f"google-{g}-{s['dil']}.webp", f'google-{g}.webp'):
-        if os.path.isfile(f'{T}/google-kare/{ad}'):
-            return ad
+    ad = KARE_AD.get(f"{g}-{s['dil']}") or KARE_AD.get(g)
+    if ad:  # sürüm etiketi yap.py ile aynı: sayfa, şema ve site haritası aynı adresi verir
+        return ad + '?v=' + hashlib.md5(open(f'{T}/google-kare/{ad}', 'rb').read()).hexdigest()[:8]
     raise AssertionError('kare görsel yok: ' + s['adres'])
 
 
@@ -228,7 +231,7 @@ with zipfile.ZipFile(OUT, 'w', zipfile.ZIP_DEFLATED) as z:
         z.write(f'{T}/{f}', 'hijyenlab-kurulum/veri/gorseller/hijyenlab-site/' + f)
     for f in sorted(glob.glob(T + '/paylasim/*.jpg')):  # 09.12.2026: dil ve ürün paylaşım kartları
         z.write(f, 'hijyenlab-kurulum/veri/gorseller/hijyenlab-site/' + os.path.basename(f))
-    for ad_ in sorted({s_['kare'] for s_ in sayfalar}):
+    for ad_ in sorted({s_['kare'].split('?')[0] for s_ in sayfalar}):
         z.write(f'{T}/google-kare/{ad_}', 'hijyenlab-kurulum/veri/gorseller/hijyenlab-site/' + ad_)
     for s_ in sayfalar:
         p_ = s_.get('paylasim', '')

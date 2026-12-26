@@ -126,12 +126,12 @@ for L in KART:
             continue
         t = open(f'{klasor}/{dosya}', encoding='utf-8').read()
         h = re.search(r'<h1[^>]*>(.*?)</h1>', t, re.S)
-        g = re.search(r'<img [^>]*src="/wp-content/uploads/(hijyenlab-blog|hijyenlab-site)/([^"?]+)[^"]*"', t)
+        g = re.search(r'<img [^>]*src="/wp-content/uploads/(hijyenlab-blog|hijyenlab-site|hijyenlab-yeni-sayfalar)/([^"?]+)[^"]*"', t)
         if not h or not g:
             print('atlandı', dosya)
             continue
         bas = html.unescape(re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', h.group(1)))).strip()
-        kay = T + ('/blog/gorseller/' if g.group(1) == 'hijyenlab-blog' else '/gorseller/') + g.group(2)
+        kay = T + {'hijyenlab-blog': '/blog/gorseller/', 'hijyenlab-site': '/gorseller/', 'hijyenlab-yeni-sayfalar': '/yeni-sayfalar/gorseller/'}[g.group(1)] + g.group(2)
         im = Image.open(kay)
         saydam = im.mode in ('RGBA', 'LA', 'P') and 'A' in im.convert('RGBA').getbands() and im.convert('RGBA').getextrema()[3][0] < 250
         png, (w, hh) = png_yap(kay)
