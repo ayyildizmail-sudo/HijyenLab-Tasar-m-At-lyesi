@@ -3,7 +3,8 @@
    - Yalnız iframe içindeyken (window.parent !== window) ve üst sayfa https://www.hijyenlab.com veya https://hijyenlab.com ise.
    - Olaylar: hl_atolye_logo, hl_atolye_urun (params.hl_urun), hl_atolye_teklif (params.hl_adim), hl_atolye_paylas (hl_yontem, hl_icerik),
      hl_atolye_isitici (teklife ısıtıcı eklendi), hl_atolye_numune (numune formu WhatsApp'a gönderildi),
-     hl_atolye_whatsapp (WhatsApp'a geçildi; params.hl_icerik: teklif | yardim, params.hl_yontem: mesaj | sistem).
+     hl_atolye_whatsapp (WhatsApp'a ya da yurt dışı ısıtıcı sayfasında e-postaya geçildi; params.hl_icerik: teklif | yardim,
+     params.hl_yontem: mesaj | sistem | eposta).
    - Her olayda params.hl_dil. Kişisel veri (ad, telefon, e-posta, dosya adı, logo) hiçbir zaman yok: parametreler izin listesinden.
    Ters yön (ana site → atölye): {type:'hl_site', komut:'urun', urun:'BM545'} gelirse ürün, tasarım korunarak değişir;
    yanıt {type:'hl_atolye', event:'hl_atolye_urun_hazir', params:{hl_dil, hl_urun, hl_sonuc:'tamam'|'gecersiz'}} mesajı gönderenin origin'ine gider.
@@ -31,7 +32,7 @@
   const SHARE_METHODS = Object.freeze(['png', 'pdf', 'sistem', 'whatsapp', 'eposta', 'baglanti']);
   const SHARE_CONTENT = Object.freeze(['tasarim', 'teklif']);
   const WHATSAPP_CONTENT = Object.freeze(['teklif', 'yardim']);
-  const WHATSAPP_METHODS = Object.freeze(['mesaj', 'sistem']);
+  const WHATSAPP_METHODS = Object.freeze(['mesaj', 'sistem', 'eposta']);
   function originOf(value) { try { return new URL(String(value)).origin; } catch { return null; } }
   // Doğrudan üst çerçevenin origin'i: önce ancestorOrigins[0] (Chromium/Safari), yoksa document.referrer.
   function targetOrigin(referrer, ancestorOrigins) {

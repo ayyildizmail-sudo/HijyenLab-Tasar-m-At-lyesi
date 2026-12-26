@@ -45,6 +45,11 @@ test('wiring: logo/product/quote hooks exist; no GA/gtag or third-party script; 
   assert(fs.readFileSync('frontend/app.js', 'utf8').includes("HijyenLabAtolyeEvents?.send('hl_atolye_teklif',{hl_adim:'teklif_gorseli'})"));
   assert(fs.readFileSync('frontend/visitor-requests.js', 'utf8').includes("HijyenLabAtolyeEvents?.send('hl_atolye_teklif',{hl_adim:'talep'})"));
   assert(fs.readFileSync('frontend/foreign-market.js', 'utf8').includes("HijyenLabAtolyeEvents?.send('hl_atolye_teklif', { hl_adim: 'talep' })"));
+  // Isıtıcı düğmesi yalnız WhatsApp'ı ya da e-postayı açar: "talep" değil, geçiş olarak sayılır.
+  const heater = fs.readFileSync('frontend/heater-product.js', 'utf8');
+  assert(!heater.includes("hl_adim: 'talep'"));
+  assert(heater.includes("send('hl_atolye_whatsapp', { hl_icerik: 'teklif', hl_yontem: link.href.startsWith('mailto:') ? 'eposta' : 'mesaj' })"));
+  assert.equal(ev.payload('hl_atolye_whatsapp', { hl_icerik: 'teklif', hl_yontem: 'eposta' }, 'de').params.hl_yontem, 'eposta');
   for (const f of fs.readdirSync('frontend').filter(f => /\.(js|html)$/.test(f))) assert(!/googletagmanager|google-analytics|gtag\(|dataLayer/.test(fs.readFileSync('frontend/' + f, 'utf8')), f);
   const html = fs.readFileSync('frontend/index.html', 'utf8'), headers = fs.readFileSync('frontend/_headers', 'utf8');
   assert(html.includes("connect-src 'self'")); assert(headers.includes("frame-ancestors 'self' https://www.hijyenlab.com https://hijyenlab.com"));
