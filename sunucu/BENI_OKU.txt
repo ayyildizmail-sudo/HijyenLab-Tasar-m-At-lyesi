@@ -10,7 +10,7 @@ Paketteki iki klasör yan yana durur:
 ADIM 1  cPanel > Domains: atolye.hijyenlab.com alt alan adını açın.
         Web klasörü (document root): atolye-sitesi/atolye   (public_html'in DIŞINDA)
         SSL sertifikasının (AutoSSL) çıktığını kontrol edin.
-ADIM 2  Zip'i ana dizinde "atolye-sitesi" klasörüne açın. Sonuç:
+ADIM 2  Zip'i ana dizine (home, public_html'in DIŞINA) yükleyip orada açın; "atolye-sitesi" klasörü oluşur. Sonuç:
         ~/atolye-sitesi/atolye/index.html     ~/atolye-sitesi/atolye-kapali/atolye.php
 ADIM 3  cPanel > MultiPHP Manager: atolye.hijyenlab.com için PHP 8.1 ya da üstünü seçin.
 ADIM 4  atolye-kapali/ayar.ornek.php dosyasını ayar.php adıyla kopyalayıp doldurun.
