@@ -13,6 +13,6 @@ for (const d of [web, path.join(web, 'yd')]) node('scripts/bundle-frontend.mjs',
 for (const f of ['_headers', 'admin-panel.js', 'admin-panel.css']) rmSync(path.join(web, 'yd', f), { force: true });
 cpSync('sunucu/acik', web, { recursive: true });
 cpSync('sunucu/kapali', path.join(hedef, 'atolye-kapali'), { recursive: true, filter: f => !/[\\/](ayar\.php|veri)$/.test(f) });
-cpSync('sunucu/BENI_OKU.txt', path.join(hedef, 'BENI_OKU.txt'));
+for (const f of ['BENI_OKU.txt', 'SITEYE_ENTEGRASYON.txt']) cpSync('sunucu/' + f, path.join(hedef, f));
 writeFileSync(path.join(hedef, 'SURUM.txt'), 'HijyenLab Tasarım Atölyesi · kendi sunucu · ' + new Date().toISOString().slice(0, 10) + ' · ' + execFileSync('git', ['rev-parse', '--short=9', 'HEAD'], { encoding: 'utf8' }).trim() + '\n');
 console.log('hazır:', hedef);

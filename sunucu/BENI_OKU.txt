@@ -19,7 +19,10 @@ ADIM 5  cPanel > Cron Jobs, 5 dakikada bir:
         php ~/atolye-sitesi/atolye-kapali/gonder.php
         (Sunucuda birden çok PHP varsa ADIM 3'te seçilen sürümün yolunu yazın, ör. /usr/local/bin/ea-php83)
 ADIM 6  Kontrol: php ~/atolye-sitesi/atolye-kapali/kontrol.php    -> son satır "SONUÇ: GEÇTİ" olmalı.
-        Sonra https://atolye.hijyenlab.com/ ve https://atolye.hijyenlab.com/yd/ adreslerini açın.
+        php ~/atolye-sitesi/atolye-kapali/kontrol.php --eposta   -> deneme e-postası gönderir
+        php ~/atolye-sitesi/atolye-kapali/kontrol.php --canli    -> son satır "CANLI KONTROL TAMAM" olmalı.
+        Sonra https://atolye.hijyenlab.com/ ve https://atolye.hijyenlab.com/yd/ adreslerini telefonda da açın.
+        Siteye nasıl bağlandığı: SITEYE_ENTEGRASYON.txt
 
 DİKKAT
 - atolye/.htaccess yalnız Atölye'nin kendi klasöründe durur; ana sitenin klasörüne kopyalanmaz (arama motoruna kapatır).
