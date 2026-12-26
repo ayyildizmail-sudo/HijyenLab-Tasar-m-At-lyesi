@@ -76,7 +76,7 @@ function acceptedRearInkPalette(prepared){
  const proposal=prepared.flatPrintProposal;
  if(proposal?.method==='rear-canonical-flat-proposal-v1'){
   const fail=()=>({count:null,colors:[],uncertain:true,method:'unverified-rendered-rear-proposal'}),colors=proposal.actualProposedPalette;
-  if(proposal.renderedPixelsVerified!==true||proposal.alphaUnchanged!==true||proposal.whiteIsSubstrate!==true||typeof rearContent==='undefined'||proposal.sourceSHA256!==rearContent.sponsorHash||!['sourceSHA256','sourcePixelSHA256','outputPixelSHA256'].every(k=>/^[a-f0-9]{64}$/i.test(proposal[k]||'')))return fail();
+  if(proposal.renderedPixelsVerified!==true||(proposal.alphaUnchanged!==true&&proposal.edgeCoverage!==true)||proposal.whiteIsSubstrate!==true||typeof rearContent==='undefined'||proposal.sourceSHA256!==rearContent.sponsorHash||!['sourceSHA256','sourcePixelSHA256','outputPixelSHA256'].every(k=>/^[a-f0-9]{64}$/i.test(proposal[k]||'')))return fail();
   if(!Array.isArray(colors)||!colors.length||colors.length>3||proposal.proposedInkCount!==colors.length||Array.from(colors).some(c=>!/^#[a-f0-9]{6}$/i.test(c)||c.toLowerCase()==='#ffffff')||new Set(colors.map(c=>c.toLowerCase())).size!==colors.length)return fail();
   const {width,height,canvas,data}=prepared;if(!canvas||canvas.width!==width||canvas.height!==height||width*height>4000000||data.length!==width*height*4)return fail();
   const actual=canvas.getContext('2d',{willReadFrequently:true}).getImageData(0,0,width,height).data,rgb=colors.map(c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16))),seen=new Set();
@@ -272,7 +272,7 @@ function syncRearInkNote(){
 function approvedFlatPhotoPalette(data,w,h,previewOnly=false){
  if(state.processingResult?.flatPrintProposal?.whiteKnockout)return globalThis.AdaptedPhotoUI?.paletteEstimate(previewOnly)||null;
  const proposal=state.processingResult?.flatPrintProposal;
- if(!proposal||!['audited-photo-glyph-flat-proposal-v1','source-flat-flexo-proposal-v1'].includes(proposal.method)||proposal.renderedPixelsVerified!==true||(proposal.originalKnownActualInkCount>3&&proposal.method!=='source-flat-flexo-proposal-v1')||!proposal.alphaUnchanged||!proposal.whiteIsSubstrate||state.recolorApplied||(!previewOnly&&state.extractionApprovalRequired)||!currentVisualArtworkReady(previewOnly)||(!previewOnly&&!processingSession.isApproved(designFingerprint())))return null;
+ if(!proposal||!['audited-photo-glyph-flat-proposal-v1','source-flat-flexo-proposal-v1'].includes(proposal.method)||proposal.renderedPixelsVerified!==true||(proposal.originalKnownActualInkCount>3&&proposal.method!=='source-flat-flexo-proposal-v1')||!(proposal.alphaUnchanged||proposal.edgeCoverage)||!proposal.whiteIsSubstrate||state.recolorApplied||(!previewOnly&&state.extractionApprovalRequired)||!currentVisualArtworkReady(previewOnly)||(!previewOnly&&!processingSession.isApproved(designFingerprint())))return null;
  if(proposal.sourceSHA256!==state.processingResult?.source?.sha256||!['sourcePixelSHA256','outputPixelSHA256'].every(k=>/^[a-f0-9]{64}$/i.test(proposal[k]||'')))return null;
  // A reprocessed emblem revision must not inherit the previous white-field palette or approval.
  if(proposal.adaptationMethod?.startsWith('source-independent-emblem-proposal-')&&(proposal.adaptationMethod!=='source-independent-emblem-proposal-v2'||state.processingResult?.method!==proposal.adaptationMethod))return null;

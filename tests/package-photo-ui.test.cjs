@@ -52,6 +52,9 @@ assert.match(ui, /await routeUploadedFile\(chosen\.file, 'logo'\)/);
 
 // Fotoğraf ayrımı: kamera EXIF'i olan JPEG doğrudan; diğerleri uygulamanın kendi fotoğraf kararıyla (routeImageCandidate).
 assert.match(ui, /PP\.cameraPhoto\(/);
+// Çekim tarihi taşıyan beyaz zeminli hazır logo çerçeveye gitmez; küçük kesit ayrılmadan önce büyütülür.
+assert.match(ui, /if \(camera\) camera = !\(await savedLogoFile\(file\)\);/);
+assert.match(ui, /side > 1200 \? 1200 \/ side : Math\.min\(4, Math\.max\(1, 900 \/ side\)\)/);
 assert.match(app, /const ingressMode=mode;/);
 assert.match(app, /if\(mode==='photo'&&!textureOnlyProposal\)\{photoSourceFiles\.add\(file\);[\s\S]{0,200}if\(ingressMode==='auto'&&globalThis\.PackagePhotoUI\?\.claimPhoto\?\.\(file\)\)return;\}/);
 // Çerçeveye alınan fotoğrafta eski tahmin/yazı okuma yolları çalışmaz.

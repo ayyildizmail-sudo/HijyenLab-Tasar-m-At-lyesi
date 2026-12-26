@@ -43,3 +43,16 @@ test('baskısız yolda tasarım yönergesi yok; kaydırma ve seçim ekran okuyuc
 test('sonuç ekranında 2 saat satırı var, baskısızda gizli', () => {
   const ui = read('experience-ui.js'); assert(ui.includes('Tasarımcımız tasarımınızı 2 saat içinde kontrol eder.')); assert(ui.includes('reviewPromise.hidden = blank'));
 });
+test('tek renkli küçük logoda harf kenarı kalınlaşmaz; açık renkli alt yazı soluklaşmaz', () => {
+  const W = 200, H = 90, c = createCanvas(W, H), x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, W, H);
+  // Üst satır: 12 piksellik lacivert çubuklar, aralarında 3 piksel boşluk; kenarları bir piksel yarı tonlu. Alt satır: açık gri, ince çizgili yazı.
+  for (let i = 0; i < 8; i++) { x.fillStyle = 'rgb(146,161,180)'; x.fillRect(20 + i * 17, 14, 14, 34); x.fillStyle = 'rgb(37,67,105)'; x.fillRect(21 + i * 17, 15, 12, 32); }
+  x.fillStyle = 'rgb(205,212,220)'; for (let i = 0; i < 12; i++) x.fillRect(30 + i * 5, 68, 2, 7);
+  const image = x.getImageData(0, 0, W, H).data, data = new Uint8ClampedArray(image);
+  for (let p = 0; p < W * H; p++) if (data[p * 4] === 255) data[p * 4 + 3] = 0;
+  const r = Flexo.proposePixels(data, W, H); assert(r.applied, r.reason);
+  const at = (px, py) => r.data[(py * W + px) * 4 + 3];
+  assert.equal(r.metadata.proposedInkCount, 1); assert.equal(r.metadata.edgeCoverage, true); assert.equal(r.metadata.alphaUnchanged, false);
+  assert.equal(at(26, 30), 255, 'harfin içi tam mürekkep'); assert(at(20, 30) > 60 && at(20, 30) < 200, 'yarı tonlu kenar yarı pay: ' + at(20, 30));
+  assert(at(50, 71) > 240, 'açık renkli alt yazı tam mürekkep: ' + at(50, 71));
+});
