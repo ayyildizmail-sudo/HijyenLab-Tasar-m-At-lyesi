@@ -361,8 +361,9 @@ YENİ BÖLÜM SIRASI (menünün altından itibaren, yukarıdan aşağıya):
 
 21) HIJYENLAB LOGO RENGİ: KOBALT (bütün diller)
    Logonun yeni rengi kobalt #1638c4. Pakette iki dosya var: hijyenlab-logo-kobalt.svg (vektör, öncelikli) ve
-   hijyenlab-logo-kobalt.png. Temanın üst bilgisindeki logoyu (The7 > Header > Logo; Retina logo dahil) ve
-   site simgesini (favicon) bu dosyalarla değiştirin. Alt bilgideki beyaz logo aynı kalır.
+   hijyenlab-logo-kobalt.png. Temanın üst bilgisindeki logoyu (The7 > Header > Logo; Retina logo dahil)
+   bu dosyalarla değiştirin. Alt bilgideki beyaz logo aynı kalır. Site simgesi (favicon) için yatay logoyu değil,
+   kare dosyayı kullanın: hijyenlab-site-simgesi-512.png (WEBMASTER_TALIMATI 2.5).
    Sitedeki bütün paket görselleri (ürünler, numune, baskı, ihracat bölümleri; bütün diller) kobalt logolu ve
    kobalt "renkli zemin" paketlerle yeniden üretildi; gorseller/ klasöründeki dosyaları yeniden yükleyin.
 

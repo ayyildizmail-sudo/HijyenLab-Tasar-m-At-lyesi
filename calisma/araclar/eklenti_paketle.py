@@ -192,6 +192,7 @@ def gorsel_bilgi(sayfalar):
             baslik = alt or insan_adi(ad)
             out[f'{k}/{ad}'] = {'t': baslik[:180], 'a': alt or baslik[:180]}
     out['hijyenlab-site/hijyenlab-logo-kobalt.png'] = {'t': 'HijyenLab logosu', 'a': 'HijyenLab logosu'}
+    out['hijyenlab-site/hijyenlab-site-simgesi-512.png'] = {'t': 'HijyenLab site simgesi', 'a': 'HijyenLab site simgesi'}
     return out
 
 
@@ -223,7 +224,7 @@ with zipfile.ZipFile(OUT, 'w', zipfile.ZIP_DEFLATED) as z:
             if os.path.relpath(f, T) in KULLANILMAYAN:
                 continue
             z.write(f, f'hijyenlab-kurulum/veri/gorseller/{hedef}/' + os.path.basename(f))
-    for f in ['hijyenlab-paylasim-1200x630.jpg', 'hijyenlab-paylasim-1200x630-en.jpg', 'hijyenlab-logo-kobalt.svg', 'hijyenlab-logo-kobalt.png']:
+    for f in ['hijyenlab-paylasim-1200x630.jpg', 'hijyenlab-paylasim-1200x630-en.jpg', 'hijyenlab-logo-kobalt.svg', 'hijyenlab-logo-kobalt.png', 'hijyenlab-site-simgesi-512.png']:
         z.write(f'{T}/{f}', 'hijyenlab-kurulum/veri/gorseller/hijyenlab-site/' + f)
     for f in sorted(glob.glob(T + '/paylasim/*.jpg')):  # 09.12.2026: dil ve ürün paylaşım kartları
         z.write(f, 'hijyenlab-kurulum/veri/gorseller/hijyenlab-site/' + os.path.basename(f))
@@ -236,7 +237,7 @@ with zipfile.ZipFile(OUT, 'w', zipfile.ZIP_DEFLATED) as z:
     ana_gorsel = sorted(f for f in glob.glob(f'{T}/gorseller/*') if os.path.isfile(f) and os.path.relpath(f, T) not in KULLANILMAYAN)
     assert ana_gorsel, 'teslim/gorseller boş'
     for f in ana_gorsel:
-        assert os.path.basename(f) not in ('hijyenlab-paylasim-1200x630.jpg', 'hijyenlab-paylasim-1200x630-en.jpg', 'hijyenlab-logo-kobalt.svg', 'hijyenlab-logo-kobalt.png'), f
+        assert os.path.basename(f) not in ('hijyenlab-paylasim-1200x630.jpg', 'hijyenlab-paylasim-1200x630-en.jpg', 'hijyenlab-logo-kobalt.svg', 'hijyenlab-logo-kobalt.png', 'hijyenlab-site-simgesi-512.png'), f
         z.write(f, 'hijyenlab-kurulum/veri/gorseller/hijyenlab-site/' + os.path.basename(f))
     # 12.12.2026: Ortam Kütüphanesi için görsel başlık ve alt metinleri (eklenti Hazırlıkta okur)
     z.writestr('hijyenlab-kurulum/veri/gorsel-bilgi.json', json.dumps(gorsel_bilgi(sayfalar), ensure_ascii=False, indent=0))

@@ -224,9 +224,13 @@ Header always set Referrer-Policy "strict-origin-when-cross-origin"
       pencerede deneyin (tarayıcı eski yönlendirmeyi hatırlar); sürerse WPML → Diller'de Yunancanın etkin olduğuna bakın.
 
   2.5 LOGO VE MENÜ
-      - Logo: The7 → Theme Options → Header → Logo (Retina dahil) ve Görünüm → Özelleştir → Site simgesi.
+      - Logo: The7 → Theme Options → Header → Logo (Retina dahil).
         Dosya sunucuda hazır: /wp-content/uploads/hijyenlab-site/hijyenlab-logo-kobalt.svg (yedek: .png).
         Alt bilgideki beyaz logo aynı kalır.
+      - Site simgesi (favicon): Görünüm → Özelleştir → Site Kimliği → Site simgesi → Ortam Kütüphanesi'nden
+        hijyenlab-site-simgesi-512.png (kare, mavi H). Yatay logoyu buraya KOYMAYIN; kareye sığmaz, kesilir.
+        Sonra The7 → Theme Options'taki eski favicon alanlarını boşaltın (iki simge birden yazılmasın).
+        Kontrol: hijyenlab.com/favicon.ico → mavi H görünmeli, WordPress'in "W" simgesi değil.
       - Menü (11 dil, ≈ 1,5–2 saat): Görünüm → Menüler (WPML'de her dil ayrı). "Ürünler" üst öğesi, altında 6 ürün
         sayfası, ayrı "Blog" öğesi. Adlar ve adresler: MENU_LISTESI.txt.
         "Fiyat alın" düğmesini menüye ELLE EKLEMEYİN; eklenti her dilde kendisi ekler.
