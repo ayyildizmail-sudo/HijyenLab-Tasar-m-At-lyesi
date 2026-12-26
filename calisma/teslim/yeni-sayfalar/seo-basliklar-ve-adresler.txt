@@ -100,7 +100,7 @@ SICAK VE SOĞUK HAVLU SERVISI
 ======================================================================
 TR  Adres:     /sicak-soguk-havlu-servisi/
     Başlık:    Sıcak Havlu ve Soğuk Havlu Servisi · Restoran ve Oteller
-    Açıklama:  Aynı havlu, iki karşılama: kışın 70–80°C'de sıcak havlu, yazın +4°C'de soğuk havlu. Logolu rulo, katlı havlu ve oshibori ile.
+    Açıklama:  Logolu sıcak soğuk ıslak havlu: ısıtıcıda 70–80°C'de sıcak, buzdolabında +4°C'de soğuk. Restoran, otel ve spa için rulo, katlı havlu ve oshibori.
 
 EN  Adres:     /en/hot-cold-towel-service/
     Başlık:    Hot and Cold Towel Service for Restaurants & Hotels
