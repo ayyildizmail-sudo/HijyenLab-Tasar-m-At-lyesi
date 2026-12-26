@@ -18,6 +18,23 @@ const tampered=R.encode({...order,l:'A\n\u0007B'});assert.equal(R.decode(tampere
  for(const f of ['Limon','Flambeau','Flambeau çiçeği','Bodrum mandalinası','Diğer'])assert.equal(hash({f}).f,f);
  assert.equal(hash({f:'Diğer: sahte yazı'}).f,'Diğer');
 }
+// Koku bütün dillerde bağlantıyla aynen geri gelir.
+{
+  // Yabancı dilde metin çeviricisi açıkken de bağlantı Türkçe adı taşımalı; yoksa listed() kokuyu tanımaz ve siler.
+  const scents = [...require('../frontend/fragrance.js').CHOICES.map(c => c.label), 'Flambeau'];
+  const once = globalThis.HLI18n;
+  try {
+    for (const lang of ['en', 'de', 'fr', 'es', 'it', 'ru', 'ro', 'ar', 'el', 'bg']) {
+      const words = Object.entries(require('../i18n-src/' + lang + '.json')).filter(([k, v]) => scents.includes(k) && v !== k);
+      assert(words.length, lang + ' sözlüğünde koku adı var');
+      globalThis.HLI18n = { message: s => words.reduce((t, [k, v]) => t.split(k).join(v), s) };
+      for (const f of scents) {
+        const token = R.encode({ v: 1, c: 'HL-ABCDEF', p: 'BM12', l: 'Rulo', f, q: 3000, m: 'printed' });
+        assert.equal(R.fromHash('#tekrar=' + token).f, f, lang + ' · ' + f);
+      }
+    }
+  } finally { if (once === undefined) delete globalThis.HLI18n; else globalThis.HLI18n = once; }
+}
 const m=R.message(order,15000);
 assert.match(m,/Teklif kodu: HL-/);assert.match(m,/Adet: 15\.000/);assert.match(m,/Önceki adet: 10\.000/);assert.match(m,/Koku: Yeşil çay/);
 assert(!/data:|image/i.test(link),'link carries no image');
