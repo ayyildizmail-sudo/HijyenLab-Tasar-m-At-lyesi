@@ -22,7 +22,8 @@
     const main = doc.querySelector('main'); if (!main) return;
     const get = id => doc.getElementById(id);
     const upload = doc.querySelector('.simplePrimary label'); if (upload) {
-      upload.id = 'focusUpload'; upload.tabIndex = 0;
+      upload.id = 'focusUpload'; upload.tabIndex = 0; upload.removeAttribute?.('for'); upload.setAttribute?.('role', 'button');
+      upload.addEventListener('click', () => get('unifiedUpload')?.click());
       upload.addEventListener('keydown', event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); get('unifiedUpload')?.click(); } });
     }
     const note = doc.createElement('p'); note.id = 'commercialChange'; note.className = 'commercialChange'; note.setAttribute('role', 'status'); note.setAttribute('aria-live', 'polite'); note.setAttribute('aria-atomic', 'true');

@@ -72,6 +72,7 @@ function hasContinuousRamp(data,width,height,alphaOnly=false){
     if(alphaOnly&&usable){if(x<1||y<1||x>=width-1||y>=height-1)usable=false;
      for(let dy=-1;dy<=1&&usable;dy++)for(let dx=-1;dx<=1&&usable;dx++){const j=((y+dy)*width+x+dx)*4;if(!data[j+3]||dist(source,[data[j],data[j+1],data[j+2]])>12)usable=false;}
     }
+    if(!alphaOnly&&usable)usable=[-1,1].some(side=>{const at=row+side;if(at<0||at>=across)return false;const j=i+side*(vertical?4:width*4);return data[j+3]>=220&&dist(source,[data[j],data[j+1],data[j+2]])<=24;});
     if(!usable){start=previous=null;run=0;direction=[0,0,0];continue;}
     const delta=previous&&c.map((v,k)=>v-previous[k]);
     const smooth=delta&&Math.hypot(...delta)<=8&&delta.every((v,k)=>!direction[k]||!v||Math.sign(v)===direction[k]);
@@ -79,6 +80,30 @@ function hasContinuousRamp(data,width,height,alphaOnly=false){
     previous=c;
    }
   }
+ }
+ return false;
+}
+
+function hasToneChain(data,width,height){
+ if(!data)return false;
+ const bins=new Map();let inner=0;
+ for(let y=1;y<height-1;y++)for(let x=1;x<width-1;x++){
+  const i=(y*width+x)*4;if(data[i+3]<220||whiteAt(data,i))continue;
+  let calm=true;
+  for(let dy=-1;dy<=1&&calm;dy++)for(let dx=-1;dx<=1;dx++){const j=((y+dy)*width+x+dx)*4;if(data[j+3]<220||Math.abs(data[j]-data[i])>6||Math.abs(data[j+1]-data[i+1])>6||Math.abs(data[j+2]-data[i+2])>6){calm=false;break;}}
+  if(!calm)continue;inner++;
+  const key=(data[i]>>3)<<10|(data[i+1]>>3)<<5|data[i+2]>>3;bins.set(key,(bins.get(key)||0)+1);
+ }
+ const least=Math.max(6,inner*.0015),left=new Set([...bins].filter(([,n])=>n>=least).map(([key])=>key));
+ while(left.size){
+  const first=left.values().next().value,chain=[first];left.delete(first);
+  for(let k=0;k<chain.length;k++){const key=chain[k],r=key>>10,g=key>>5&31,b=key&31;
+   for(let dr=-1;dr<=1;dr++)for(let dg=-1;dg<=1;dg++)for(let db=-1;db<=1;db++){const rr=r+dr,gg=g+dg,bb=b+db;if(rr<0||gg<0||bb<0||rr>31||gg>31||bb>31)continue;const near=rr<<10|gg<<5|bb;if(left.delete(near))chain.push(near);}}
+  const tones=chain.map(key=>[(key>>10)*8,(key>>5&31)*8,(key&31)*8]);
+  const span=Math.max(...tones.map(a=>Math.max(...tones.map(b=>dist(a,b)))));if(span<=64)continue;
+  const count=chain.map(key=>bins.get(key)),total=count.reduce((n,v)=>n+v,0);let held=0;
+  for(let k=0;k<3;k++){const top=count.indexOf(Math.max(...count));tones.forEach((tone,n)=>{if(dist(tone,tones[top])<=14){held+=count[n];count[n]=0;}});}
+  if(held<total*.93&&total>=inner*.1&&(tones.length<=span/8*2.2||total>=inner*.75))return true;
  }
  return false;
 }
@@ -127,7 +152,7 @@ function estimateRgb(data,width,height,options={}){
  const blend=c=>{for(let i=0;i<anchors.length;i++)for(let j=i+1;j<anchors.length;j++){const a=anchors[i],b=anchors[j],v=b.map((n,k)=>n-a[k]),den=v.reduce((n,x)=>n+x*x,0);if(!den)continue;const t=Math.max(0,Math.min(1,v.reduce((n,x,k)=>n+x*(c[k]-a[k]),0)/den));if(dist(c,a.map((n,k)=>n+t*v[k]))<22)return true;}return false;};
  const unresolved=unresolvedColors.filter(c=>!palette.some(p=>dist(p,c)<60)&&!blend(c)).length;
  const opacityRamp=hasContinuousRamp(data,width,height,true);
- const ramp=opacityRamp||(!recolor&&hasContinuousRamp(data,width,height));
+ const ramp=opacityRamp||(!recolor&&(hasContinuousRamp(data,width,height)||(options.nativeArtwork===true&&hasToneChain(data,width,height))));
  let uncertain=ramp||palette.length>6||(!recolor&&unresolved>Math.max(8,visible*.002))||palette.some(c=>Math.min(...c)>210&&Math.max(...c)-Math.min(...c)<18)||(!recolor&&dominantCoverage<.88)||(!recolor&&stable>0&&unexplained/stable>.06)||(!recolor&&visibleNonWhite>20&&stable===0);
  if(!ramp&&options.acceptedArtwork===true&&!recolor&&data&&data.length===width*height*4){
   const neutral=!text&&(!background||white(background))?neutralSingleInk(data,width,height,clusters):null;

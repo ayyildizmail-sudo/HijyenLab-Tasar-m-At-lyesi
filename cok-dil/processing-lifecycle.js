@@ -45,10 +45,9 @@ function disposePdf(){for(const render of pdfRenderTasks){try{render.cancel();}c
 // the shared lifecycle: later UI modules replace the reset button's onclick.
 function clearResetUploadSource(){
  if(typeof lastUploadedFile!=='undefined')lastUploadedFile=null;
- if(typeof selectedPdfLogoFile!=='undefined')selectedPdfLogoFile=null;
  if(typeof photoSourceImg!=='undefined'){photoSourceImg=null;photoSourceData=null;photoQuad=null;photoCandidates=[];photoRectified=null;photoSourceMask=null;photoDrag=null;photoTouched=false;}
  if(typeof clearWhiteCarrierProposal==='function')clearWhiteCarrierProposal();
- for(const id of ['inputOverride','visibleInterpretation','selectBrandRegion','photoEditor','pdfPicker','photoLogoCorrection','placePdfLogo']){const el=$(id);if(el)el.hidden=true;}
+ for(const id of ['inputOverride','visibleInterpretation','selectBrandRegion','photoEditor','pdfPicker','photoLogoCorrection']){const el=$(id);if(el)el.hidden=true;}
  $('pdfPages')?.replaceChildren();$('photoCandidates')?.replaceChildren();
  for(const id of ['originalReference','whiteCarrierOriginal','whiteCarrierProposed','brandRegionOriginal','brandRegionExtracted'])$(id)?.removeAttribute?.('src');
 }
@@ -243,7 +242,7 @@ async function routeUploadedFile(file,mode='auto'){
   if(state.designBlocked){processingSession.fail(token,'No supported source-preserving extraction.');state.processingResult=null;}
   else if(context.produced&&(state.logo||state.photoLayout)){state.logoName=file.name;finalizeProcessingResult();}else processingSession.pendingSelection(token,'Decoded input awaiting explicit region or PDF page selection; no new design output.');
   if(info.type==='gif'||info.type==='webp')status('Görsel yüklendi; hareketli dosyalarda yalnız ilk kare kullanılır.');
- }catch(error){if(processingSession.isCurrent(token)){processingSession.fail(token,error.message);state.processingResult=null;status(error.message||'Bu dosya çözülemedi. PNG, JPG veya PDF olarak dışa aktarın.');}}
+ }catch(error){if(processingSession.isCurrent(token)){processingSession.fail(token,error.message);state.processingResult=null;status((typeof UploadFormat!=='undefined'&&UploadFormat.failureText?UploadFormat.failureText(error,'Bu dosya çözülemedi. PNG, JPG veya PDF olarak dışa aktarın.'):error.message||'Bu dosya çözülemedi. PNG, JPG veya PDF olarak dışa aktarın.'));}}
  finally{try{if(processingContext===context){const w=processingStep(4,'Baskı renkleri sayılıyor.');if(w)await w;}
  if(processingContext===context){state.designProcessing=false;printInkKey=null;syncPrintInks();refresh();if(state.designBlocked){
   if(['auto','photo'].includes(mode)&&globalThis.ReferenceRecovery?.showSourcePreview&&!contentSafetyError())await globalThis.ReferenceRecovery.showSourcePreview();
@@ -278,24 +277,47 @@ async function workingCopy(file,info){
   return new File([blob],file.name,{type:png?'image/png':'image/jpeg'});
  }finally{bitmap.close?.();}
 }
+// 24 megapikseli ya da 8 MB'ı aşan JPEG (ör. çekim bilgisi silinmiş telefon fotoğrafı, büyük kaydedilmiş logo): yükleme akışına girmeden
+// cihazda küçültülür. Sınır içindeki dosya ve çerçeve ekranına giden kamera fotoğrafı (package-photo-ui.js, bu boyutları zaten açar) aynen
+// döner. Küçültülemezse de özgün dosya döner; "çok büyük" uyarısını olağan akış verir.
+const LARGE_PHOTO_EDGE=4096;
+async function shrinkLargePhoto(file){
+ if(!file||!/jpe?g/i.test((file.type||'')+(file.name||''))||file.size>UploadFormat.PHOTO_LIMITS.maxBytes||typeof createImageBitmap!=='function'||!globalThis.document)return file;
+ let busy=null,bitmap=null;
+ try{
+  const bytes=new Uint8Array(await file.arrayBuffer()),info=UploadFormat.inspect(bytes,UploadFormat.PHOTO_LIMITS);
+  if(info.type!=='jpeg'||(file.size<=UploadFormat.MAX_BYTES&&(info.width||0)*(info.height||0)<=UploadFormat.MAX_PIXELS)||globalThis.PackagePhoto?.cameraPhoto(bytes.subarray(0,262144)))return file;
+  busy=globalThis.HijyenLabPhotoBusy;busy?.begin?.();const wait=processingStep(1,'Görsel hazırlanıyor.');if(wait)await wait;
+  bitmap=await createImageBitmap(file);const scale=Math.min(1,LARGE_PHOTO_EDGE/Math.max(bitmap.width,bitmap.height)),c=document.createElement('canvas');
+  c.width=Math.max(1,Math.round(bitmap.width*scale));c.height=Math.max(1,Math.round(bitmap.height*scale));
+  const g=c.getContext('2d');g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';g.drawImage(bitmap,0,0,c.width,c.height);bitmap.close?.();bitmap=null;
+  let blob=null;for(const quality of [.92,.8,.65]){blob=await new Promise(resolve=>c.toBlob(resolve,'image/jpeg',quality));if(!blob||blob.size<UploadFormat.MAX_BYTES-64)break;}
+  c.width=c.height=1;if(!blob||blob.type!=='image/jpeg'||blob.size>=UploadFormat.MAX_BYTES-64)return file;
+  return new File([blob],file.name,{type:'image/jpeg'});
+ }catch{return file;}finally{bitmap?.close?.();if(busy)busy.end?.();}
+}
+let frontPick=0;
+async function pickFrontFile(file,...mode){
+ const pick=++frontPick,ready=await shrinkLargePhoto(file);if(pick!==frontPick)return;
+ if(ready!==file)document.dispatchEvent(new CustomEvent('hijyenlab:front-file',{detail:ready})); // taslak küçültülmüş dosyayı saklar
+ return routeUploadedFile(ready,...mode);
+}
 // Ağır adımlar arasında ana iş parçacığı bırakılır ve ilerleme şeridine gerçek adım yazılır (photo-progress.js yoksa hiçbir şey yapmaz).
 const IMAGE_STEPS=4;
 // photo-progress.js yoksa (testler, eski gömme) null döner: hiçbir bekleme eklenmez, akışın zamanlaması aynen kalır.
 function processingStep(n,label){const P=globalThis.HijyenLabPhotoBusy;if(!P?.step)return null;P.step('image',n,IMAGE_STEPS,label);return P.yield();}
 function restoreProcessingResult(record){if(!record){state.processingResult=null;return;}const token=processingSession.begin(record.source);processingContext={token,pending:null,produced:true};processingSession.decoded(token,record.frame);processingContext.pending={...record};delete processingContext.pending.source;delete processingContext.pending.operation;delete processingContext.pending.approval;delete processingContext.pending.designRevision;state.processingResult=processingSession.commit(token,processingContext.pending);syncProcessingDesign();state.nativeContentReviewRequired=!!record.contentReviewRequired;state.extractionApprovalRequired=!!state.extractionApproximate||state.nativeContentReviewRequired||record.method==='native-logo';}
-function recordManualRegionResult(result){const old=processingSession.getState(),identity=old.source;if(!identity?.sha256||!regionSource){state.processingResult=null;return;}const token=processingSession.begin(identity);processingContext={token,pending:null,produced:true};recordDecodedFrame(regionSource,selectedPdfLogoFile?'pdf-rendered-page':'browser-decoded');const quad=result.quad.map(p=>({x:p.x*regionSource.width,y:p.y*regionSource.height})),box=[Math.min(...quad.map(p=>p.x)),Math.min(...quad.map(p=>p.y)),Math.max(...quad.map(p=>p.x)),Math.max(...quad.map(p=>p.y))];stageProcessingResult('manual-perspective-region','v18',box,{maskBasis:result.localPanelPreserved?'Original rectified selected-region pixels; local colored field retained without alpha deletion.':'Rectified-region local coordinates; then alpha crop and six-pixel padding.',transforms:['browser-decode','user-selected-quad','homography-rectification',...(result.localPanelPreserved?['preserve-source-local-panel']:['local-background-mask','alpha-crop-plus-padding']),'aspect-safe-fit'],limitations:['User-selected region, not automatic semantic validation.'],extra:{sourceQuad:quad}});finalizeProcessingResult();}
+function recordManualRegionResult(result){const old=processingSession.getState(),identity=old.source;if(!identity?.sha256||!regionSource){state.processingResult=null;return;}const token=processingSession.begin(identity);processingContext={token,pending:null,produced:true};recordDecodedFrame(regionSource,'browser-decoded');const quad=result.quad.map(p=>({x:p.x*regionSource.width,y:p.y*regionSource.height})),box=[Math.min(...quad.map(p=>p.x)),Math.min(...quad.map(p=>p.y)),Math.max(...quad.map(p=>p.x)),Math.max(...quad.map(p=>p.y))];stageProcessingResult('manual-perspective-region','v18',box,{maskBasis:result.localPanelPreserved?'Original rectified selected-region pixels; local colored field retained without alpha deletion.':'Rectified-region local coordinates; then alpha crop and six-pixel padding.',transforms:['browser-decode','user-selected-quad','homography-rectification',...(result.localPanelPreserved?['preserve-source-local-panel']:['local-background-mask','alpha-crop-plus-padding']),'aspect-safe-fit'],limitations:['User-selected region, not automatic semantic validation.'],extra:{sourceQuad:quad}});finalizeProcessingResult();}
 function makeQuoteSnapshot(){const declared=typeof isDeclaredQuote==='function'&&isDeclaredQuote(),unprinted=typeof isUnprinted==='function'&&isUnprinted();syncProcessingDesign();const live=processingSession.getState();const snapshot=JSON.parse(JSON.stringify({quoteSource:declared?'customer-declared':unprinted?'unprinted':(typeof isReferencePreview==='function'&&isReferencePreview())?'source-reference':state.logoDesign?'locally-created-logo-artwork':state.textDesign?'text-created-artwork':'uploaded-artwork',textDesign:state.textDesign||null,logoDesign:state.logoDesign||null,reference:(typeof isReferencePreview==='function'&&isReferencePreview())?{sourceSHA256:processingSession.getState().source?.sha256,ground:state.photoQuoteBg,groundLabel:referenceGroundLabel(),label:referencePreviewLabel(),artworkApplied:false,operationId:processingSession.getState().operationId,extractionRevision:processingSession.getState().result?.extractionRevision}:null,declaration:declared?state.declaration:null,designApproval:declared||(typeof isReferencePreview==='function'&&isReferencePreview())?false:null,artworkAdaptation:state.processingResult?.flatPrintProposal?.method==='source-flat-flexo-proposal-v1'?{method:state.processingResult.flatPrintProposal.method,sourceSHA256:state.processingResult.flatPrintProposal.sourceSHA256,outputPixelSHA256:state.processingResult.flatPrintProposal.outputPixelSHA256,proposedPalette:state.processingResult.flatPrintProposal.actualProposedPalette,originalInkAdaptation:typeof inkAdaptationSummary==='function'?inkAdaptationSummary():null,...(state.processingResult.flatPrintProposal.adaptationMethod?{adaptationMethod:state.processingResult.flatPrintProposal.adaptationMethod,algorithmRevision:state.processingResult.flatPrintProposal.algorithmRevision||null,localFieldColor:state.processingResult.flatPrintProposal.localFieldColor||null,groundRgb:state.bg}:{}),physicalInksConfirmed:false}:null,ruleVersion:productRules().revision,groundPantone:!unprinted&&!declared&&typeof pantoneGroundInk==='function'?pantoneGroundInk():null,printMode:unprinted?'unprinted':'printed',product:globalThis.selectedProductId||'BM12',design:unprinted||declared?null:designFingerprint(),sourceSHA256:live.source?.sha256,designRevision:live.designRevision,rear:unprinted||declared?null:(typeof rearQuoteSnapshot==='function'?rearQuoteSnapshot():null),filmFinish:typeof currentFilmFinish==='function'?currentFilmFinish():'',fragrance:typeof fragranceSnapshot==='function'?fragranceSnapshot():null,lead:leadValues(),quantity:$('qty').value,inkCount:unprinted?'0':$('inks').value,inkSelection:unprinted?null:(state.inkSelection||null),cliche:unprinted?'none':'new',rules:productRules(),price:latest?{...latest}:null}));return freezeCommercial(snapshot);}
-$('upload').onchange=e=>{const file=e.target.files[0];e.target.value='';return routeUploadedFile(file);};
-$('photoUpload').onchange=e=>{const file=e.target.files[0];e.target.value='';return routeUploadedFile(file,'photo');};
+$('upload').onchange=e=>{const file=e.target.files[0];e.target.value='';return pickFrontFile(file);};
+$('photoUpload').onchange=e=>{const file=e.target.files[0];e.target.value='';return pickFrontFile(file,'photo');};
 
-function recordPdfPageFrame(img,pageNumber){const source=processingSession.getState().source;if(!source?.sha256)return;const token=processingSession.begin({...source,pageNumber});processingContext={token,pending:null,produced:false};recordDecodedFrame(img,'pdf-rendered-page');state.designProcessing=false;state.extractionApprovalRequired=true;}
 
 function cancelRegionEditing(){const snapshot=processingSession.getState(),fingerprint=designFingerprint(),wasApproved=processingSession.isApproved(fingerprint);cancelCurrentProcessing('region-cancel');if(snapshot.result){restoreProcessingResult(snapshot.result);if(wasApproved&&fingerprint===designFingerprint()&&approveCurrentDesign())state.extractionApprovalRequired=false;}refresh();}
 
 function markProcessingOutput(){if(processingContext&&processingSession.isCurrent(processingContext.token))processingContext.produced=true;}
 function recordExplicitArtwork(quad){const frame=frameOfContext();if(!frame)return;markProcessingOutput();const points=quad.map(p=>({x:p.x*frame.width,y:p.y*frame.height})),box=[Math.min(...points.map(p=>p.x)),Math.min(...points.map(p=>p.y)),Math.max(...points.map(p=>p.x)),Math.max(...points.map(p=>p.y))];stageProcessingResult('explicit-artwork-region','v25',box,{transforms:['browser-decode','user-selected-quad','homography-rectification','full-artwork-render'],limitations:['Explicit full artwork, not a semantically isolated logo.'],extra:{sourceQuad:points}});finalizeProcessingResult();}
 
-function sameProcessingSource(a,b){if(a===b)return true;const x=a&&sourceIdentityCache.get(a),y=b&&sourceIdentityCache.get(b);return !!x?.sha256&&x.sha256===y?.sha256;}
 
 // Bound to this source and exact design; no stale vector after edits or replacement.
 (function(){

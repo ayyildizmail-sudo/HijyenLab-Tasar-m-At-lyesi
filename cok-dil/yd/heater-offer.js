@@ -15,7 +15,7 @@
       '60–70 ambalajlı ıslak havlu alır, yaklaşık 70–80°C’de sıcak tutar',
       '23 litre · 200 W · 220–230 V, 50/60 Hz',
       'Dış ölçü yaklaşık 45,2 × 28,5 × 35 cm (genişlik × derinlik × yükseklik)',
-      'Cam kapak, iki çıkarılabilir paslanmaz tel sepet'
+      'Silikon contalı kapak, iki çıkarılabilir paslanmaz tel sepet'
     ]),
     delivery: 'Teslim: havlu siparişinizle birlikte, tamamı aynı sevkiyatta gönderilir.',
     note: 'Görseldeki paketler temsilidir. Isıtıcı fiyatı ABD doları (USD) üzerindendir; TL karşılığı sipariş günü TCMB döviz satış kuruyla hesaplanır.'

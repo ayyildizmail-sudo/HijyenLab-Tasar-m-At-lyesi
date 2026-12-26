@@ -2,7 +2,7 @@
   'use strict';
   const PALLET_CARTONS = 36, CUSTOM_FRAGRANCE_CARTONS = 72, MAX_CARTONS = 2000;
   const WHATSAPP = '905425699869', PHONE_LABEL = '+90 542 569 98 69', EMAIL = 'info@hijyenlab.com';
-  const REGIONS = 'AD AE AF AG AL AM AO AR AT AU AZ BA BB BD BE BF BG BH BI BJ BN BO BR BS BT BW BY BZ CA CD CF CG CH CI CL CM CN CO CR CU CV CY CZ DE DJ DK DM DO DZ EC EE EG ER ES ET FI FJ FR GA GB GD GE GH GM GN GQ GR GT GW GY HK HN HR HT HU ID IE IL IN IQ IR IS IT JM JO JP KE KG KH KM KN KR KW KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MG MK ML MM MN MO MR MT MU MV MW MX MY MZ NA NE NG NI NL NO NP NZ OM PA PE PG PH PK PL PS PT PY QA RO RS RU RW SA SB SC SD SE SG SI SK SL SM SN SO SR SS ST SV SY SZ TD TG TH TJ TL TM TN TO TR TT TW TZ UA UG US UY UZ VA VC VE VN VU WS XK YE ZA ZM ZW'.split(' ');
+  const REGIONS = 'AD AE AF AG AI AL AM AO AR AT AU AW AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT BW BY BZ CA CD CF CG CH CI CK CL CM CN CO CR CU CV CW CY CZ DE DJ DK DM DO DZ EC EE EG ER ES ET FI FJ FM FO FR GA GB GD GE GF GG GH GI GL GM GN GP GQ GR GT GU GW GY HK HN HR HT HU ID IE IL IM IN IQ IR IS IT JE JM JO JP KE KG KH KI KM KN KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MF MG MH MK ML MM MN MO MQ MR MT MU MV MW MX MY MZ NA NC NE NG NI NL NO NP NR NZ OM PA PE PF PG PH PK PL PR PS PT PW PY QA RE RO RS RU RW SA SB SC SD SE SG SI SK SL SM SN SO SR SS ST SV SX SY SZ TC TD TG TH TJ TL TM TN TO TR TT TV TW TZ UA UG US UY UZ VA VC VE VG VI VN VU WS XK YE YT ZA ZM ZW'.split(' ');
   const pure = { PALLET_CARTONS, CUSTOM_FRAGRANCE_CARTONS, MAX_CARTONS, REGIONS,
     customCartons(productId) { const pallets = root.Fragrance?.customPallets?.(productId) ?? (productId === 'OSHIBORI' ? 1 : 2); return pallets * PALLET_CARTONS; },
     cartonError(cartons, customFragrance, productId) {
@@ -33,7 +33,7 @@
   function unprinted() { return root.selectedPrintMode === 'unprinted'; }
   function productLabel() { const p = product(); return p ? t(p.label) : productId(); }
   function fragranceInfo() { try { return typeof root.fragranceSnapshot === 'function' ? root.fragranceSnapshot() : null; } catch { return null; } }
-  function deliveryText() { return unprinted() ? t('Baskısız ürün: palet bazında, 5 günde hazır. Nakliye süresi teklifinizde bildirilir.') : t('Üretim süresi 25 gün. Nakliye süresi teklifinizde bildirilir.'); }
+  function deliveryText() { return unprinted() && customFragrance() ? t('Teslim tarihi sipariş aşamasında teyit edilir.') : unprinted() ? t('Baskısız ürün: palet bazında, 5 günde hazır. Nakliye süresi teklifinizde bildirilir.') : t('Üretim süresi 25 gün. Nakliye süresi teklifinizde bildirilir.'); }
   function mail(subject, text) { return el('a', { href: root.HijyenLabContactHelp?.emailLink?.(subject) || 'mailto:' + EMAIL, textContent: text || EMAIL }); }
   function fillMinimum(node, withSize) {
     const size = withSize ? cartonSize() : null;
@@ -55,7 +55,7 @@
     if ($('foreignMinimum')) fillMinimum($('foreignMinimum'), true);
   }
 
-  let panel = null, sent = false, capabilities = null, tried = false, pendingDraft = null;
+  let panel = null, sent = false, sending = false, thanked = false, capabilities = null, tried = false, pendingDraft = null;
   function errorLine(id) { return el('p', { id: id + 'Error', className: 'foreignError', hidden: true }); }
   function field(id, label, input, hint) { input.id = id; const l = el('label', { className: 'foreignField', htmlFor: id }, el('span', { textContent: label })); l.append(input); if (hint) l.append(el('small', { textContent: hint })); return l; }
   function pallet() {
@@ -74,7 +74,7 @@
     const cartonsWarn = el('p', { id: 'fqCartonsWarn', className: 'foreignWarn' }); cartonsWarn.setAttribute('aria-live', 'polite');
     const country = el('select', { required: true, autocomplete: 'country' });
     country.append(el('option', { value: '', textContent: t('Ülke seçin') }));
-    for (const c of pure.countries(I.locale)) country.append(el('option', { value: c.code, textContent: c.name }));
+    for (const c of pure.countries(I.locale)) { const o = el('option', { value: c.code, textContent: c.name }); o.setAttribute('data-no-i18n', ''); country.append(o); }
     const company = el('input', { type: 'text', maxLength: 120, autocomplete: 'organization', required: true });
     const name = el('input', { type: 'text', maxLength: 120, autocomplete: 'name', required: true });
     const email = el('input', { type: 'email', maxLength: 254, autocomplete: 'email', required: true });
@@ -101,6 +101,7 @@
       field('fqPhone', t('Telefon / WhatsApp (isteğe bağlı)'), phone), errorLine('fqPhone'),
       el('p', { className: 'hint', textContent: t('Fiyat teklifinizi kısa sürede iletiyoruz. Bu form sipariş değildir; ödeme alınmaz.') }),
       heaterHost,
+      el('p', { id: 'fqLogoNote', className: 'hint', textContent: t('Logo dosyanız bu formla gönderilmez; teklif için sizden ayrıca isteyeceğiz.') }),
       consentLabel, errorLine('fqConsent'), privacy, statusLine, send, whatsapp);
     pricing.querySelector('h1')?.after(panel);
     const controls = { cartons, country, company, name, email, phone, consent, send, whatsapp, statusLine };
@@ -112,13 +113,26 @@
   }
   function cartonsValue() { const v = Number(panel.controls.cartons.value); return Number.isFinite(v) ? Math.round(v) : NaN; }
   function quoteCodeField() { let code = null; try { code = root.HijyenLabReorder?.code?.(); } catch { code = null; } return typeof code === 'string' && /^HL-[A-HJ-NP-Z2-9]{6}$/.test(code) ? { quoteCode: code } : {}; }
+  function finishLabel() { try { return typeof currentFilmFinish === 'function' ? root.FilmFinish.label(currentFilmFinish()) : ''; } catch { return ''; } }
   function customFragrance() { const f = fragranceInfo(); return f && f.id === 'other' ? String(f.customName || '').trim() : ''; }
+  const sentRequests = new Set();
+  function requestKey() {
+    const c = panel.controls, ground = root.effectiveBackground?.() || '';
+    return JSON.stringify([productId(), unprinted(), cartonsValue(), customFragrance() || fragranceInfo()?.id || '', inkLine(), unprinted() ? '' : ground, finishLabel(), root.HijyenLabHeaterOffer?.requestedQuantity(productId()) || 0, c.country.value, contact()]);
+  }
+  function syncSent() {
+    sent = sentRequests.has(requestKey());
+    if (sent && !thanked) say(t('Teşekkürler. Talebiniz alındı; fiyat teklifinizi kısa sürede iletiyoruz.'));
+    else if (!sent && thanked) say('');
+    thanked = sent;
+  }
   function sync() {
     if (!panel) return;
     const c = panel.controls, size = cartonSize(), n = cartonsValue(), custom = customFragrance();
     const customMin = pure.customCartons(productId());
     if (custom && document.activeElement !== c.cartons && n < customMin) c.cartons.value = String(customMin);
     $('fqProduct').textContent = productLabel() + ' · ' + (unprinted() ? t('Baskısız') : t('Logolu / Baskılı'));
+    $('fqLogoNote').hidden = unprinted();
     $('fqDelivery').textContent = deliveryText();
     fillMinimum($('fqMinimum'), true);
     const f = fragranceInfo();
@@ -130,9 +144,10 @@
     const warn = $('fqCartonsWarn');
     if (Number.isSafeInteger(count) && count >= 1 && count < PALLET_CARTONS) fillMinimum(warn, false);
     else { delete warn.dataset.minimum; const text = cartonProblem || tried && !typed ? t(cartonProblem || pure.cartonError(NaN)) : ''; if (warn.textContent !== text) warn.textContent = text; }
+    if (sentRequests.size) syncSent();
     mark();
     c.whatsapp.href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(message());
-    c.send.disabled = sent;
+    c.send.disabled = sent || sending;
     const heater = $('heaterOffer');
     if (heater && heater.parentElement !== $('fqHeater')) $('fqHeater').append(heater);
     if (heater) heater.hidden = !root.HijyenLabHeaterOffer?.applies(productId());
@@ -188,6 +203,7 @@
     if (Number.isSafeInteger(n) && n > 0) lines.push(t('Koli sayısı:') + ' ' + fmt(n) + (size ? ' (' + fmt(n * size) + ' ' + t('adet') + ')' : ''));
     const inks = inkLine(); if (inks) lines.push(inks);
     if (custom) lines.push(t('Özel koku:') + ' ' + custom); else if (f?.label) lines.push(t('Koku:') + ' ' + t(f.label));
+    if (finishLabel()) lines.push(t('Ambalaj kaplaması:') + ' ' + t(finishLabel()));
     if (heater) lines.push(t('Islak havlu ısıtıcısı BM41 (RTD-23A):') + ' ' + fmt(heater) + ' ' + t('adet'));
     if (c?.country.value) lines.push(t('Ülke:') + ' ' + countryName(c.country.value));
     if (c?.company.value.trim()) lines.push(t('Firma:') + ' ' + c.company.value.trim());
@@ -212,13 +228,20 @@
     line.replaceChildren(text);
     if (reach) line.append(' ', el('a', { href: root.HijyenLabContactHelp?.emailLink?.('Fiyat teklifi isteği', message()) || 'mailto:' + EMAIL, textContent: EMAIL }), ' · ', el('a', { href: panel.controls.whatsapp.href, target: '_blank', rel: 'noopener', textContent: 'WhatsApp' }));
   }
-  async function leadEnabled() {
-    if (capabilities) return capabilities.leadEnabled === true;
-    try { const r = await root.fetch('/api/lead-capabilities', { credentials: 'same-origin', cache: 'no-store' }); capabilities = r.ok ? await r.json() : {}; } catch { capabilities = {}; }
-    return capabilities.leadEnabled === true && capabilities.leadConsentVersion === 'lead-v1';
+  async function request(path, options) {
+    const controller = new AbortController(), timer = setTimeout(() => controller.abort(), 30000);
+    try { return await root.fetch(path, { credentials: 'same-origin', cache: 'no-store', signal: controller.signal, ...options }); } finally { clearTimeout(timer); }
   }
+  async function leadEnabled() {
+    if (capabilities) return true;
+    let value;
+    try { const r = await request('/api/lead-capabilities'); if (!r.ok) return null; value = await r.json(); } catch { return null; }
+    if (value?.leadEnabled !== true || value.leadConsentVersion !== 'lead-v1') return false;
+    capabilities = value; return true;
+  }
+  const unconfirmed = new Map();
   async function submit() {
-    if (sent) return;
+    if (sent || sending) return;
     const c = panel.controls, n = cartonsValue(), custom = customFragrance(), info = contact();
     tried = true;
     const problem = problems();
@@ -226,22 +249,26 @@
     let base = null; try { base = root.getHijyenLabLeadRequestContext?.('contact_request') || null; } catch { base = null; }
     const size = cartonSize();
     if (!base || !size) { say(t('Talep hazırlanamadı. Lütfen bize yazın:'), true); return; }
-    if (!(await leadEnabled())) { say(t('Talep formu şu anda kullanılamıyor. Lütfen bize yazın:'), true); return; }
     const standard = !custom && base.fragrance ? base.fragrance : null;
     const kind = !custom && standard && (base.printMode === 'unprinted' || base.design) ? 'complete' : 'contact_request';
-    const payload = { requestId: root.crypto.randomUUID(), kind, printMode: base.printMode, consent: { accepted: true, version: 'lead-v1' }, productId: base.productId, quantity: n * size, fragrance: custom ? null : standard, contact: info, design: base.printMode === 'unprinted' ? null : base.design, heaterQuantity: base.heaterQuantity || null, ...quoteCodeField(), market: { lang: I.lang, country: c.country.value, cartons: n, customFragrance: custom } };
-    c.send.disabled = true; say(t('Talebiniz gönderiliyor…'));
+    const payload = { kind, printMode: base.printMode, consent: { accepted: true, version: 'lead-v1' }, productId: base.productId, quantity: n * size, fragrance: custom ? null : standard, contact: info, design: base.printMode === 'unprinted' ? null : base.design, heaterQuantity: base.heaterQuantity || null, ...quoteCodeField(), market: { lang: I.lang, country: c.country.value, cartons: n, customFragrance: custom } };
+    const key = requestKey(), content = JSON.stringify(payload);
+    if (!unconfirmed.has(content)) unconfirmed.set(content, root.crypto.randomUUID());
+    sending = true; c.send.disabled = true; say(t('Talebiniz gönderiliyor…'));
     try {
-      const response = await root.fetch('/api/leads', { method: 'POST', credentials: 'same-origin', cache: 'no-store', headers: { 'content-type': 'application/json' }, body: JSON.stringify(payload) });
+      const enabled = await leadEnabled();
+      if (enabled === false) { say(t('Talep formu şu anda kullanılamıyor. Lütfen bize yazın:'), true); return; }
+      if (enabled === null) throw Error('connection');
+      const response = await request('/api/leads', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ requestId: unconfirmed.get(content), ...payload }) });
       if (!response.ok) throw Object.assign(Error('http'), { status: response.status });
-      sent = true;
+      unconfirmed.delete(content); sentRequests.add(key); tried = false; thanked = false;
+      if (requestKey() !== key) say('');
       root.HijyenLabAtolyeEvents?.send('hl_atolye_teklif', { hl_adim: 'talep' });
       root.HijyenLabStepHistory?.markSent();
-      say(t('Teşekkürler. Talebiniz alındı; fiyat teklifinizi kısa sürede iletiyoruz.'));
     } catch (error) {
       if (error && error.status === 422) say(t('Bu ifade içerik kurallarımıza uygun değil. Lütfen metni düzenleyin; diğer seçimleriniz korunur.'));
       else say(t(error && error.status === 429 ? 'Şu anda çok sayıda talep geliyor; talebiniz kaydedilemedi. Lütfen bize yazın:' : 'Talebiniz gönderilemedi. Lütfen yeniden deneyin veya bize yazın:'), true);
-    } finally { sync(); }
+    } finally { sending = false; sync(); }
   }
 
   function sample() {

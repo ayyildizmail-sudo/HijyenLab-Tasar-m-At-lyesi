@@ -9,6 +9,7 @@
     if (/Görsel boyutları bu cihaz/.test(raw)) return { short: 'Görsel boyutu uygun değil. Daha küçük bir görsel seçin.', raw };
     if (/Bu dosyanın görsel içeriği tanınamadı|Bu dosya çözülemedi|Görsel okunamadı|Görsel dönüştürülemedi|JPEG (başlığı geçersiz|dosyası eksik|boyutu eksik)|WebP dosyası eksik|HEIF\/AVIF başlığı geçersiz|Bu BMP çeşidi desteklenmiyor/.test(raw)) return { short: 'Bu dosya açılamadı. PNG, JPG, SVG veya PDF olarak yeniden seçin.', raw };
     if (/Bu görselden temiz logo ayrılamadı|Bu fotoğraftaki marka ayrıntılarının tamamını/.test(raw)) return { short: 'Logo net ayrılamadı. Daha net bir görsel veya logo dosyası seçin.', raw };
+    if (/^Bu PDF şifreli/.test(raw)) return { short: 'Bu PDF şifreli. Şifresiz bir kopyasını yükleyin.', raw };
     if (/^SVG |Geçerli bir SVG seçin/.test(raw)) return { short: 'Bu SVG dosyası açılamadı. PNG, JPG veya PDF olarak yükleyin.', raw };
     if (/Dosya türü desteklenmiyor|Yalnızca PNG, JPG veya SVG yükleyin/.test(raw)) return { short: 'Bu dosya türü açılamıyor. PNG, JPG, SVG veya PDF seçin.', raw };
     if (/en fazla 12 sayfalık PDF/.test(raw)) return { short: 'PDF en fazla 12 sayfa olabilir. İlgili sayfayı ayrı PDF olarak yükleyin.', raw };

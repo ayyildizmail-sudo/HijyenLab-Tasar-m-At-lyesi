@@ -13,7 +13,7 @@
     try { context = root.getHijyenLabSummaryHelpContext?.(); } catch { return null; }
     if (!context || typeof context.product !== 'string' || !context.product.trim() || typeof context.fragrance !== 'string' || !context.fragrance.trim() || !Number.isSafeInteger(context.quantity) || context.quantity <= 0 || context.quantity > 1000000) return null;
     const line = v => typeof v === 'string' ? v.replace(/[\r\n\t]+/g, ' ').trim().slice(0, 120) : '';
-    return { printMode: ['printed', 'unprinted'].includes(context.printMode) ? context.printMode : null, product: context.product.trim().slice(0, 140), quantity: context.quantity, fragrance: context.fragrance.trim().slice(0, 140), business: line(context.business).slice(0, 80), contact: line(context.contact).slice(0, 80), phone: /^[+\d\s().-]{7,24}$/.test(line(context.phone)) ? line(context.phone) : '', place: line(context.placeLine), price: [line(context.goodsLine), line(context.plateLine), line(context.shippingLine), line(context.totalLine)].filter(Boolean) };
+    return { printMode: ['printed', 'unprinted'].includes(context.printMode) ? context.printMode : null, product: context.product.trim().slice(0, 140), quantity: context.quantity, fragrance: context.fragrance.trim().slice(0, 140), business: line(context.business).slice(0, 80), contact: line(context.contact).slice(0, 80), phone: /^[+\d\s().-]{7,24}$/.test(line(context.phone)) ? line(context.phone) : '', finish: line(context.finishLine), place: line(context.placeLine), price: [line(context.goodsLine), line(context.plateLine), line(context.shippingLine), line(context.totalLine)].filter(Boolean) };
   }
   function reorderLine() {
     let code = null; try { code = root.HijyenLabReorder?.code?.(); } catch { code = null; }
@@ -35,7 +35,7 @@
   function summaryDraftText() {
     const context = summaryContext();
     if (!context) return null;
-    return (context.printMode === 'unprinted' ? 'Merhaba, baskısız ürün teklifini görüşmek istiyorum.\nBaskısız; klişe uygulanmaz.' : 'Merhaba, bu tasarımı görüşmek istiyorum.') + (context.business ? '\nİşletme: ' + context.business : '') + (context.contact ? '\nYetkili: ' + context.contact : '') + (context.phone ? '\nTelefon: ' + context.phone : '') + '\nÜrün: ' + context.product + '\nAdet: ' + (Number.isFinite(Number(context.quantity)) ? Number(context.quantity).toLocaleString('tr-TR') : context.quantity) + '\nKoku: ' + context.fragrance + (context.place ? '\n' + context.place : '') + (context.price.length ? '\n' + context.price.join('\n') + '\nBu ön teklif 15 gün geçerlidir.' : '') + (context.printMode === 'unprinted' ? '\nTahmini teslim: yaklaşık 5 gün' : '') + reorderLine() + heaterLine() + sourceLine();
+    return (context.printMode === 'unprinted' ? 'Merhaba, baskısız ürün teklifini görüşmek istiyorum.\nBaskısız; klişe uygulanmaz.' : 'Merhaba, bu tasarımı görüşmek istiyorum.') + (context.business ? '\nİşletme: ' + context.business : '') + (context.contact ? '\nYetkili: ' + context.contact : '') + (context.phone ? '\nTelefon: ' + context.phone : '') + '\nÜrün: ' + context.product + '\nAdet: ' + (Number.isFinite(Number(context.quantity)) ? Number(context.quantity).toLocaleString('tr-TR') : context.quantity) + '\nKoku: ' + context.fragrance + (context.finish ? '\n' + context.finish : '') + (context.place ? '\n' + context.place : '') + (context.price.length ? '\n' + context.price.join('\n') + '\nBu ön teklif 15 gün geçerlidir.' : '') + (context.printMode === 'unprinted' ? (context.fragrance === 'Diğer' ? '\nTeslim tarihi sipariş aşamasında teyit edilir.' : '\nTahmini teslim: yaklaşık 5 gün') : '') + reorderLine() + heaterLine() + sourceLine();
   }
   // Telefonda doğrudan HijyenLab sohbeti: wa.me/905425699869?text=… (teklif kodu ve varsa kaynak kodu mesajda).
   function summaryDirectLink() { const text = summaryDraftText(); return text ? messageLink(text) : null; }
@@ -280,10 +280,31 @@
     if (root.ResizeObserver) new root.ResizeObserver(measure).observe(bar);
     updateViewport();
   }
-  const api = Object.freeze({ CONTACT, links, messageLink, emailLink, buildMessage, differentProductMessage, openDifferentProductDraft, summaryDraftText, summaryDirectLink, sourceTag, openSummaryDraft, setSummaryHandler, openInstitutionDraft, openDeclaredQuoteDraft, mount });
+  // Telefon yazılışı: noktalı, eğik çizgili, Arap/Fars rakamlı ya da rehberden yapıştırılan numara düz biçime çevrilir.
+  // Harf gibi başka bir işaret varsa yazı aynen kalır; formun kendi kuralı uyarır.
+  function plainPhone(value) {
+    const raw = String(value ?? '');
+    const plain = raw.replace(/[\u0660-\u0669\u06f0-\u06f9]/g, d => String(d.charCodeAt(0) & 15)).normalize('NFKC')
+      .replace(/[\u200b-\u200f\u202a-\u202e\u2060-\u2069\ufeff]/g, '').replace(/[\u2010-\u2015\u2212]/g, '-')
+      .replace(/[./\\\u00b7\u2022]/g, ' ').replace(/\s+/g, ' ').trim();
+    return /^\+?[0-9 ()-]+$/.test(plain) ? plain : raw;
+  }
+  // Yalnız müşterinin iletişim alanları; ambalajın arkasına basılan telefon (rearPhone) yazıldığı gibi kalır.
+  const PHONE_FIELDS = ['contactPhone', 'requestPhone', 'samplePhone', 'fqPhone', 'heaterProductPhone'];
+  function mountPhoneFields(doc) {
+    doc.addEventListener('change', e => {
+      const input = e.target;
+      if (!input || !PHONE_FIELDS.includes(input.id)) return;
+      const plain = plainPhone(input.value);
+      if (plain === input.value) return;
+      input.value = plain; input.dispatchEvent(new root.Event('input', { bubbles: true }));
+    }, true);
+  }
+  const api = Object.freeze({ plainPhone, CONTACT, links, messageLink, emailLink, buildMessage, differentProductMessage, openDifferentProductDraft, summaryDraftText, summaryDirectLink, sourceTag, openSummaryDraft, setSummaryHandler, openInstitutionDraft, openDeclaredQuoteDraft, mount });
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else {
     root.HijyenLabContactHelp = api;
+    mountPhoneFields(root.document);
     if (root.document.readyState === 'loading') root.document.addEventListener('DOMContentLoaded', () => mount(root.document), { once: true });
     else mount(root.document);
   }

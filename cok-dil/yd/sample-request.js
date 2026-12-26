@@ -10,7 +10,7 @@
 
   function validate(input, abroad) {
     const name = clean(input.name, 80), phone = clean(input.phone, 25), address = clean(input.address, 300);
-    if (name.length < 3 || !/\s/.test(name)) return { field: 'sampleName', message: 'Adınızı ve soyadınızı yazın.' };
+    if (abroad ? !/\p{L}/u.test(name) : name.length < 3 || !/\s/.test(name)) return { field: 'sampleName', message: abroad ? 'Adınızı yazın.' : 'Adınızı ve soyadınızı yazın.' };
     if (!abroad && clean(input.company, 120).length < 2) return { field: 'sampleCompany', message: 'İşletme adını yazın.' };
     const digits = phone.replace(/\D/g, '');
     if (!/^\+?[0-9 ()-]+$/.test(phone) || digits.length < 7 || digits.length > 15) return { field: 'samplePhone', message: 'Geçerli bir telefon numarası yazın.' };
@@ -60,9 +60,9 @@
     if (abroad) {
       field('sampleEmail', 'E-posta', 'input', { type: 'email', autocomplete: 'email', maxlength: '254' });
       const country = field('sampleCountry', 'Ülke', 'select', { autocomplete: 'country' });
-      const option = (value, text) => { const o = doc.createElement('option'); o.value = value; o.textContent = text; country.append(o); };
+      const option = (value, text) => { const o = doc.createElement('option'); o.value = value; o.textContent = text; country.append(o); return o; };
       option('', 'Ülke seçin');
-      for (const c of root.HijyenLabForeignMarket?.countries(root.HLI18n.locale) || []) option(c.name, c.name);
+      for (const c of root.HijyenLabForeignMarket?.countries(root.HLI18n.locale) || []) option(c.name, c.name).setAttribute('data-no-i18n', ''); // ad zaten sayfanın dilinde (ör. Curaçao)
     }
     field('sampleAddress', 'Adres', 'textarea', { autocomplete: 'street-address', rows: '3', maxlength: '300' });
     const group = (id, legend, items, name) => {

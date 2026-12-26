@@ -24,10 +24,22 @@
     if (!label) return null;
     return { v: 1, c: o.c, p: o.p, l: label, f: fragrance, q: o.q, m: o.m };
   }
+  // Bağlantıdaki ad ekrana ve mesaja yazılmaz: ürün adı kodundan, koku yalnız kendi listemizden gelir
+  // ("Flambeau": baskısız havluların sabit kokusunun kısa adı, fragrance-ui.js).
+  // Böylece değiştirilmiş bir bağlantı sayfamızda başka bir yazı gösteremez.
+  function listed(order) {
+    if (!order) return null;
+    /* eslint-disable @typescript-eslint/no-require-imports */
+    const node = typeof module !== 'undefined' && module.exports;
+    const catalog = node ? require('./product-catalog.js') : root.ProductCatalog, scents = node ? require('./fragrance.js') : root.Fragrance;
+    /* eslint-enable @typescript-eslint/no-require-imports */
+    const label = clean(catalog?.get?.(order.p)?.label, 140) || order.p, known = [...(scents?.CHOICES || []), { label: 'Flambeau' }].find(c => order.f === c.label || (c.id === 'other' && order.f.startsWith(c.label + ':')));
+    return { ...order, l: label, f: known ? known.label : '' };
+  }
   function encode(order) { const n = normalize(order); return n ? b64(JSON.stringify(n)) : null; }
   function decode(token) { try { return normalize(JSON.parse(unb64(String(token)))); } catch { return null; } }
   function linkFor(order, base) { const t = encode(order); return t ? base.split('#')[0] + '#tekrar=' + t : null; }
-  function fromHash(hash) { const m = /^#tekrar=([A-Za-z0-9_-]{10,800})$/.exec(hash || ''); return m ? decode(m[1]) : null; }
+  function fromHash(hash) { const m = /^#tekrar=([A-Za-z0-9_-]{10,800})$/.exec(hash || ''); return m ? listed(decode(m[1])) : null; }
 
   // cartons: yurt dışında miktar koli olarak sorulur.
   function message(order, quantity, cartons) {
@@ -54,16 +66,26 @@
     const all = s.getAll(); all.onsuccess = () => { for (const rec of all.result || []) if (!fresh(rec, now)) s.delete(rec.code); }; return all;
   });
 
-  let current = null, currentKey = '';
+  let current = null, currentKey = '', currentTotal = null;
   function code() { return current ? current.c : null; }
-  // Aynı teklif bilgisi için aynı kodu verir; bilgi değişince yeni kod üretir. Teklif görseli, mesaj ve tekrar sipariş aynı kodu kullanır.
+  // Ekrandaki tasarımın kimliği: ön yüz, ek logolar, arka yüz. Koda ve bağlantıya yazılmaz, yalnız "değişti mi" diye bakılır.
+  function designKey(printed) {
+    if (!printed) return '';
+    let front = '', rear = null;
+    try { front = root.designFingerprint?.() || ''; } catch { front = ''; }
+    try { rear = root.rearQuoteSnapshot?.() || null; } catch { rear = null; }
+    return [front, rear && { ...rear, revision: 0 }];
+  }
+  // Aynı teklif bilgisi için aynı kodu verir; ürün, adet, koku, tasarım ya da fiyat (o.t) değişince yeni kod üretir. Teklif görseli, mesaj ve tekrar sipariş aynı kodu kullanır.
   function ensure(o) {
     if (!o || !PRODUCTS.includes(o.p)) return null;
-    const key = JSON.stringify([o.p, o.l, o.f, o.q, o.m]);
+    // Toplamı yalnız teklif görseli bildirir; bildirmeyen çağrı (özet paneli, mesaj) son toplamı değiştirmez.
+    const total = o.t === undefined ? currentTotal : o.t;
+    const key = JSON.stringify([o.p, o.l, o.f, o.q, o.m, total, designKey(o.m !== 'unprinted')]);
     if (key !== currentKey || !current) {
       const next = normalize({ v: 1, c: newCode(), p: o.p, l: o.l, f: o.f, q: o.q, m: o.m || 'printed' });
       if (!next) return null;
-      current = next; currentKey = key;
+      current = next; currentKey = key; currentTotal = total;
     }
     return current.c;
   }
@@ -113,8 +135,9 @@
     return Number.isSafeInteger(m) && m > 0 ? m : 1;
   }
 
-  // Tekrar siparişte teslim: baskılı yaklaşık 20 gün (klişe hazır), baskısız 5 gün; Oshibori'de Türkiye içinde sipariş aşamasında teyit edilir.
+  // Tekrar siparişte teslim: baskılı yaklaşık 20 gün (klişe hazır), baskısız 5 gün (özel kokuda siparişte teyit); Oshibori'de Türkiye içinde sipariş aşamasında teyit edilir.
   function deliveryLine(order, now, abroad) {
+    if (order.m === 'unprinted' && order.f === 'Diğer') return 'Teslim tarihi sipariş aşamasında teyit edilir.';
     if (order.m === 'unprinted') return abroad ? 'Baskısız ürün: palet bazında, 5 günde hazır. Nakliye süresi teklifinizde bildirilir.' : 'Tahmini teslim: yaklaşık 5 gün.';
     if (abroad) return 'Tekrar sipariş: 20 gün üretim + nakliye.';
     if (order.p === 'OSHIBORI') return 'Teslim tarihi sipariş aşamasında teyit edilir.';
@@ -131,7 +154,7 @@
     const I = root.HLI18n, market = root.HijyenLabForeignMarket, t = s => I ? I.t(s) : s, num = n => I ? I.number(n) : n.toLocaleString('tr-TR');
     let size = null; try { size = I?.abroad && market ? root.ProductCatalog.rules(order.p).unitsPerBox : null; } catch { size = null; }
     const facts = doc.createElement('p'); facts.setAttribute('data-no-i18n', '');
-    facts.textContent = (order.m === 'unprinted' ? t('Baskısız') + ' · ' : '') + t(order.l) + ' · ' + t('Koku:') + ' ' + t(order.f || 'Belirtilmedi') + ' · ' + t('Önceki adet:') + ' ' + num(order.q);
+    facts.textContent = (order.m === 'unprinted' ? t('Baskısız') + ' · ' : '') + t(order.l) + (order.f ? ' · ' + t('Koku:') + ' ' + t(order.f) : '') + ' · ' + t('Önceki adet:') + ' ' + num(order.q);
     const delivery = doc.createElement('p'); delivery.id = 'reorderDelivery'; delivery.textContent = deliveryLine(order, new Date(), !!I?.abroad);
     const label = doc.createElement('label'); label.textContent = size ? 'Koli sayısı' : 'Yeni adet';
     const qty = doc.createElement('input'); qty.id = 'reorderQty'; qty.type = 'number'; qty.min = '1'; qty.max = '1000000'; qty.step = '1'; qty.value = String(order.q); qty.inputMode = 'numeric';

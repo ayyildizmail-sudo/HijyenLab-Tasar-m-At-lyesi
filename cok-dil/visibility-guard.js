@@ -5,6 +5,7 @@
   'use strict';
   const MIN_VISIBLE_PIXELS = 60;      // opaque logo pixels that differ clearly from the ground
   const MIN_VISIBLE_SHARE = 0.03;     // share of opaque pixels that must differ from the ground
+  const MIN_THIN_SHARE = 0.001;       // thin line art: share of all pixels that still counts as a drawing
   const DIFF = 60;                    // RGB distance treated as "clearly different"
   const SMALL_SIDE = 160;             // longest side of the uploaded source, in pixels
   const CANDIDATES = [['#17263b', 'Lacivert'], ['#242424', 'Koyu gri'], ['#ffffff', 'Beyaz'], ['#f3eee3', 'Açık krem']];
@@ -31,9 +32,10 @@
     let mean = null;
     if (opaque) { let all = [0, 0, 0], n = 0; for (let i = 0; i < data.length; i += 4) if (data[i + 3] >= 128) { const c = ink || [data[i], data[i + 1], data[i + 2]]; all[0] += c[0]; all[1] += c[1]; all[2] += c[2]; n++; } mean = all.map(v => Math.round(v / n)); }
     // A flat, fully opaque block (for example a blank white image) has no logo in it at all.
-    let flat = false;
-    if (mean && opaque > 0.9 * (data.length / 4)) { let varied = 0; for (let i = 0; i < data.length; i += 4) if (data[i + 3] >= 128 && dist([data[i], data[i + 1], data[i + 2]], mean) > DIFF) varied++; flat = varied / opaque < MIN_VISIBLE_SHARE; }
-    return { opaque, visible, share, invisible: invisible || flat, empty: opaque < enough || flat, mean };
+    // Thin line art covers little of its picture but is a real logo: it passes with a note instead of a refusal.
+    let flat = false, thin = false;
+    if (mean && opaque > 0.9 * (data.length / 4)) { let varied = 0; for (let i = 0; i < data.length; i += 4) if (data[i + 3] >= 128 && dist([data[i], data[i + 1], data[i + 2]], mean) > DIFF) varied++; flat = varied / opaque < MIN_VISIBLE_SHARE; thin = flat && varied >= Math.max(MIN_VISIBLE_PIXELS, data.length / 4 * MIN_THIN_SHARE) && visible >= enough; }
+    return { opaque, visible, share, thin, invisible: !thin && (invisible || flat), empty: opaque < enough || (flat && !thin), mean };
   }
   // Best contrasting shared package ground for the logo's average colour.
   function suggestGround(mean, current) {
@@ -56,11 +58,11 @@
     if (root.selectedPrintMode === 'unprinted') return null;
     return s;
   }
-  function decode(url) {
+  function decode(url, side = 512) {
     return new Promise((resolve) => {
       const img = new root.Image();
       img.onload = () => {
-        const scale = Math.min(1, 512 / Math.max(img.naturalWidth, img.naturalHeight));
+        const scale = Math.min(1, side / Math.max(img.naturalWidth, img.naturalHeight));
         const c = doc.createElement('canvas'); c.width = Math.max(1, Math.round(img.naturalWidth * scale)); c.height = Math.max(1, Math.round(img.naturalHeight * scale));
         const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(img, 0, 0, c.width, c.height);
         resolve({ data: x.getImageData(0, 0, c.width, c.height).data });
@@ -102,7 +104,7 @@
     const b = ensureBanner();
     b.replaceChildren();
     markNoLogo(!!(v && v.invisible && v.empty));
-    if (!v || (!v.invisible && !v.small)) { b.hidden = true; b.className = ''; return; }
+    if (!v || (!v.invisible && !v.small && !v.thin)) { b.hidden = true; b.className = ''; return; }
     const p = doc.createElement('p');
     if (v.invisible) {
       b.className = 'visibilityBlock';
@@ -123,6 +125,10 @@
         fix.addEventListener('click', () => setGround(v.suggest[0]));
         b.append(fix);
       }
+    } else if (!v.small) {
+      b.className = 'visibilityNote';
+      p.textContent = 'Logonuzda çok ince çizgiler var, baskıda kaybolabilir. Devam ederseniz tasarımı ekibimiz kontrol eder.';
+      b.append(p);
     } else {
       b.className = 'visibilityNote';
       p.textContent = 'Yüklediğiniz görsel çok küçük (' + v.small.w + ' × ' + v.small.h + ' piksel). Baskıda bulanık çıkabilir; mümkünse logonuzun daha büyük bir dosyasını yükleyin. Devam ederseniz tasarımı ekibimiz kontrol eder.';
@@ -146,7 +152,14 @@
     const [px, size] = await Promise.all([decode(s.logo), sourceSize()]);
     if (run !== running) return;
     if (!px) { verdict = null; show(null); return; }
-    const m = measure(px.data, s.bg, s.recolorApplied ? s.color : null);
+    let m = measure(px.data, s.bg, s.recolorApplied ? s.color : null);
+    // Küçültünce ince çizgiler silinir: "logo yok" demeden önce görsele büyük boyda bir kez daha bakılır.
+    if (m.empty) {
+      const large = await decode(s.logo, 2400);
+      if (run !== running) return;
+      const again = large && measure(large.data, s.bg, s.recolorApplied ? s.color : null);
+      if (again && !again.empty && !again.invisible && again.visible >= large.data.length / 4 * MIN_THIN_SHARE) m = { ...again, thin: true };
+    }
     verdict = { ...m, small: size && isSmall(size.w, size.h) ? size : null, suggest: m.invisible ? suggestGround(m.mean, s.bg) : null };
     show(verdict);
   }

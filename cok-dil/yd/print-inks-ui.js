@@ -104,7 +104,7 @@ function currentFlexoProductionPolicy(){
  const content=nativeArtwork?frontArtworkInkEstimate?.contentEvidence?.content||'unknown':'unknown';
  const policy=FlexoPolicy.evaluate({substrate:'white-opp',sourceRole:'original-artwork',inkEvidence:'rgb-estimate',artwork:{content}});
  const adaptationRequired=content==='continuous-gradient';
- return {...policy,content,adaptationRequired,visualPreviewOnly:adaptationRequired,notice:adaptationRequired?'Bu görselin baskı önizlemesi için renk uyarlaması gerekiyor. Sürekli degrade bu üretimde desteklenmiyor; tram yalnız üreticinin bu işe özel doğruladığı sınırlı uygulamalarda değerlendirilebilir.':''};
+ return {...policy,content,adaptationRequired,visualPreviewOnly:adaptationRequired,notice:adaptationRequired?'Logonuzda renk geçişi var, bu baskıda düz renk kullanılıyor. Düz renkli logonuzu yükleyin ya da WhatsApp’tan bize yazın, birlikte uyarlayalım.':''};
 }
 function referenceInkDeclarationKey(){return JSON.stringify([processingSession.getState().source?.sha256,designFingerprint(),state.photoQuoteBg,typeof rearQuoteSnapshot==='function'?rearQuoteSnapshot():null]);}
 function referenceDeclaredInkCount(){const d=state.referenceInkDeclaration;return d&&d.key===referenceInkDeclarationKey()&&Number.isInteger(d.count)&&d.count>=1&&d.count<=3?d.count:null;}
@@ -172,21 +172,24 @@ function pendingFlatPhotoNotice(){
  const count=palette?CombinedInks.estimate({front:{status:'estimated',colors:palette.colors,inkIdentity:palette.inkIdentity},background:typeof inkGroundColor==='function'?inkGroundColor():state.bg}).count:null;
  return Number.isInteger(count)?`Logo önizlemesi ${count} baskı rengiyle hazır; tasarımınızı onaylayarak devam edin.`:'';
 }
-function deferUncertainPrintNotice(policy){return policy?.blocked===true&&policy.count===null&&state.extractionApprovalRequired===true&&!!state.logo&&!state.removed&&!state.designBlocked&&!state.designProcessing&&!state.extractionSourceLimited;}
+function deferUncertainPrintNotice(policy){return policy?.blocked===true&&!policy.production?.adaptationRequired&&policy.count===null&&state.extractionApprovalRequired===true&&!!state.logo&&!state.removed&&!state.designBlocked&&!state.designProcessing&&!state.extractionSourceLimited;}
 function syncPrintPolicyNotice(){
  if(typeof document==='undefined'||typeof document.querySelector!=='function'||typeof PrintPolicy==='undefined')return;
- const policy=currentPrintPolicy(),previewNotice=policy.count===null?pendingFlatPhotoNotice():'';let panel=document.querySelector('#printPolicyNotice');
+ const policy=currentPrintPolicy(),gradient=policy.blocked&&!!policy.production?.adaptationRequired,previewNotice=policy.count===null&&!gradient?pendingFlatPhotoNotice():'';let panel=document.querySelector('#printPolicyNotice');
+ document.body?.classList?.toggle('hlGradientLogo',gradient);
  if(!panel&&policy.blocked){
   panel=document.createElement('section');panel.id='printPolicyNotice';panel.className='notice';panel.setAttribute('role','status');
   const message=document.createElement('p');message.dataset.policyMessage='';
   const whatsapp=document.createElement('button');whatsapp.type='button';whatsapp.id='printInksWhatsApp';whatsapp.className='primary';whatsapp.textContent='WhatsApp’tan görüşelim';whatsapp.onclick=()=>document.querySelector('#contactWhatsApp')?.click();
-  const telephone=document.createElement('button');telephone.type='button';telephone.className='outline';telephone.textContent=globalThis.HLI18n?.abroad?'E-posta gönder':'Telefonla ara';telephone.onclick=()=>document.querySelector('#contactTelephone, #contactEmail')?.click();
-  panel.append(message,whatsapp,telephone);document.querySelector('#status')?.before(panel);
+  const telephone=document.createElement('button');telephone.type='button';telephone.id='printInksCall';telephone.className='outline';telephone.textContent=globalThis.HLI18n?.abroad?'E-posta gönder':'Telefonla ara';telephone.onclick=()=>document.querySelector('#contactTelephone, #contactEmail')?.click();
+  const change=document.createElement('button');change.type='button';change.id='printInksChange';change.className='primary';change.textContent='Görseli değiştir';change.onclick=()=>document.querySelector('#unifiedUpload')?.click();
+  panel.append(message,change,whatsapp,telephone);document.querySelector('#status')?.before(panel);
  }
- if(panel){panel.hidden=!policy.blocked||deferUncertainPrintNotice(policy);if(policy.blocked){panel.querySelector('[data-policy-message]').textContent=previewNotice||policy.reason;for(const button of panel.querySelectorAll('button'))button.hidden=!!previewNotice;
+ if(panel){panel.hidden=!policy.blocked||deferUncertainPrintNotice(policy);if(policy.blocked){panel.querySelector('[data-policy-message]').textContent=previewNotice||policy.reason;for(const button of panel.querySelectorAll('button')){button.hidden=!!previewNotice||(gradient?button.id==='printInksCall':button.id==='printInksChange');if(button.id==='printInksWhatsApp'){button.className=gradient?'outline':'primary';button.textContent=gradient?'WhatsApp’tan yazın':'WhatsApp’tan görüşelim';}}
+  const approval=document.querySelector('#extractionApproval'),front=gradient&&approval&&!approval.closest('#design[hidden]')?approval:null;
   const candidates=[document.querySelector('#rearToPrice'),document.querySelector('#review'),document.querySelector('.simplePrimary'),document.querySelector('#next')];
   const target=candidates.find(node=>node&&!node.hidden&&!node.closest('[hidden]')&&node.getClientRects?.().length);
-  if(target)target.before(panel);
+  if(front||target)(front||target).before(panel);
  }}
  if(policy.blocked){if(typeof latest!=='undefined')latest=null;invalidateQuote();if($('review'))$('review').disabled=true;}
 }
@@ -283,7 +286,7 @@ function syncPrintInks(){
  const image=!state.removed&&logoImg?(globalThis.MultiLogo?MultiLogo.primaryFront():prepareLogo()):state.photoLayout?photoImg:null;
  if(image){const canvas=document.createElement('canvas'),scale=Math.min(1,1200/Math.max(image.width,image.height));canvas.width=w=Math.max(1,Math.round(image.width*scale));canvas.height=h=Math.max(1,Math.round(image.height*scale));const c=canvas.getContext('2d',{willReadFrequently:true});c.drawImage(image,0,0,w,h);pixels=c.getImageData(0,0,w,h).data;}
  const photoDerived=photographicInkSource();
- const nativeEstimate=PrintInks.estimate(pixels,w,h,{acceptedArtwork:!!image&&!state.photoLayout,photoDerived});
+ const nativeEstimate=PrintInks.estimate(pixels,w,h,{acceptedArtwork:!!image&&!state.photoLayout,photoDerived,nativeArtwork:!!image&&!state.photoLayout&&!state.extractionApproximate&&!photoDerived});
  const nativeMonochromeSafe=!nativeEstimate.uncertain&&nativeEstimate.count<=1;
  frontMonochrome=nativeMonochromeSafe&&!!image&&!state.photoLayout&&(!state.extractionApproximate||state.technicalFrameProposed||state.screenCropApplied)&&cleanNeutralArtwork(pixels,w,h)&&!(state.recolor&&state.recolorApplied);
  frontArtworkInkEstimate=!(state.recolor&&state.recolorApplied)&&!frontMonochrome?nativeEstimate:PrintInks.estimate(pixels,w,h,{acceptedArtwork:!!image&&!state.photoLayout,photoDerived,recolor:state.recolor&&state.recolorApplied?state.color:frontMonochrome?neutralArtworkInk(pixels):null});

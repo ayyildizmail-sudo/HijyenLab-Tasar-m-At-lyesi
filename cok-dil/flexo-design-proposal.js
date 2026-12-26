@@ -140,11 +140,33 @@ function proposePixels(data,width,height){
  // Separate pale lettering far from any ink is never treated as a halo.
  const nextToInk=(g,h)=>{const pts=g.bins.flatMap(b=>b.samples);if(!pts.length)return false;let near=0;for(const p of pts){const x=p%width,y=Math.floor(p/width);let hit=false;for(let dy=-2;dy<=2&&!hit;dy++)for(let dx=-2;dx<=2&&!hit;dx++){const xx=x+dx,yy=y+dy;if(xx<0||yy<0||xx>=width||yy>=height)continue;const q=yy*width+xx;if(data[q*4+3]>=250&&distance(color(q),h.color)<40)hit=true;}if(hit)near++;}return near>=pts.length*.8;};
  const edgeBlend=g=>g.cores===0&&biggestBin(g)<Math.max(48,total*.01)&&groups.some(h=>h.cores>=Math.max(8,total*.0005)&&toWhite(g.color,h.color)<=16&&nextToInk(g,h));
- const stable=groups.map((g,k)=>({g,k})).filter(({g})=>!edgeBlend(g)&&(g.cores>=Math.max(8,total*.0005)||g.bins.some(b=>(b.count>=6&&b.max.every((v,k)=>v-b.min[k]<=2))||coherentTinyBin(b))));
+ // İki ya da üç renkli logoda aynı ara ton birden çok rengin kenarında oluşur; bu yüzden her piksel kendi yanındaki
+ // renklere göre ölçülür: en çok 2 piksel uzağındaki çekirdekli bir rengin beyazla ya da yine yanındaki ikinci bir
+ // çekirdekli renkle karışımıysa kenar yumuşatmasıdır, ayrı baskı rengi değildir; yakın olduğu renge katılır.
+ const coredInks=groups.map((h,k)=>k).filter(k=>groups[k].cores>=Math.max(8,total*.0005));
+ const between=(c,a,b)=>{const v=b.map((m,k)=>m-a[k]),den=v.reduce((m,x)=>m+x*x,0);if(!den)return distance(c,a);const t=Math.max(0,Math.min(1,v.reduce((m,x,k)=>m+x*(c[k]-a[k]),0)/den));return distance(c,a.map((m,k)=>m+t*v[k]));};
+ const onInkLine=c=>coredInks.some((i,at)=>toWhite(c,groups[i].color)<=16||coredInks.slice(at+1).some(j=>between(c,groups[i].color,groups[j].color)<=16));
+ const edgeInk=p=>{
+  const c=color(p),x=p%width,y=Math.floor(p/width),beside=coredInks.filter(k=>{for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++){const xx=x+dx,yy=y+dy;if(xx<0||yy<0||xx>=width||yy>=height)continue;const q=yy*width+xx;if(data[q*4+3]>=250&&distance(color(q),groups[k].color)<40)return true;}return false;});
+  let best=-1,off=16;
+  for(const k of beside){const away=toWhite(c,groups[k].color);if(away<=off&&(best<0||away<off)){best=k;off=away;}}
+  for(const i of beside)for(const j of beside)if(i<j){const away=between(c,groups[i].color,groups[j].color);if(away<=off&&(best<0||away<off)){best=distance(c,groups[i].color)<=distance(c,groups[j].color)?i:j;off=away;}}
+  return best;
+ };
+ const halo=new Set(),haloInk=new Map();
+ // Neredeyse tamamı tek ve aynı tonda olan ince çizgi (ör. siyah yazının gri çerçevesi) gerçek renktir, kenar tonu değildir.
+ const evenTone=g=>g.bins.some(b=>b.count>=g.count*.8&&b.max.every((v,k)=>v===b.min[k]));
+ groups.forEach((g,k)=>{if(!evenTone(g)&&g.cores<=g.count*.01&&biggestBin(g)<Math.max(48,total*.03)&&onInkLine(g.color))halo.add(k);});
+ if(halo.size){
+  const near=new Map();
+  for(let p=0;p<n;p++){if(substrate[p]||!data[p*4+3])continue;const k=bins.get(binAt[p]).group;if(!halo.has(k))continue;const ink=edgeInk(p);if(ink>=0){haloInk.set(p,ink);near.set(k,(near.get(k)||0)+1);}}
+  for(const k of [...halo])if((near.get(k)||0)<groups[k].count*.8)halo.delete(k);
+ }
+ const stable=groups.map((g,k)=>({g,k})).filter(({g,k})=>!edgeBlend(g)&&!halo.has(k)&&(g.cores>=Math.max(8,total*.0005)||g.bins.some(b=>(b.count>=6&&b.max.every((v,k)=>v-b.min[k]<=2))||coherentTinyBin(b))));
  if(!stable.length||stable.length>36)return decline('source-core-complexity-needs-review');
  const nearest=(c,list)=>list.reduce((best,j)=>distance(c,groups[j].color)<distance(c,groups[best].color)?j:best,list[0]);
  const stableIds=stable.map(v=>v.k),redirect=groups.map((g,k)=>stableIds.includes(k)?k:nearest(g.color,stableIds));
- const labels=new Int16Array(n).fill(-1);for(let p=0;p<n;p++)if(!substrate[p]&&data[p*4+3])labels[p]=redirect[bins.get(binAt[p]).group];
+ const labels=new Int16Array(n).fill(-1);for(let p=0;p<n;p++)if(!substrate[p]&&data[p*4+3]){const k=bins.get(binAt[p]).group;labels[p]=halo.has(k)&&haloInk.has(p)?redirect[haloInk.get(p)]:redirect[k];}
  const edges=new Map(),whiteEdges=new Map();
  for(let p=0;p<n;p++){const label=labels[p];if(label<0)continue;const x=p%width,y=Math.floor(p/width);if([x>0?p-1:-1,x<width-1?p+1:-1,y>0?p-width:-1,y<height-1?p+width:-1].some(q=>q>=0&&substrate[q]))whiteEdges.set(label,(whiteEdges.get(label)||0)+1);}
  function adjacent(a,b,p,q){

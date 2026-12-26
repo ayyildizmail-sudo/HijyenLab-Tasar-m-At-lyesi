@@ -11,8 +11,13 @@ function productQuoteRulesValid(snapshot){
  const catalog=typeof module!=='undefined'&&module.exports?require('./product-catalog.js'):root.ProductCatalog;
  return !!catalog?.validRules?.(snapshot.rules)&&snapshot.rules.product==='OSHIBORI'&&snapshot.ruleVersion===snapshot.rules.revision&&snapshot.price?.ruleRevision===snapshot.ruleVersion&&JSON.stringify(snapshot.price.rules)===JSON.stringify(snapshot.rules);
 }
+function customScent(snapshot){
+ if(snapshot.product!=='OSHIBORI'||snapshot.fragrance?.id!=='other')return false;
+ const scents=typeof module!=='undefined'&&module.exports?require('./fragrance.js'):root.Fragrance;
+ return !!scents?.customName(snapshot.fragrance.customName)&&Number(snapshot.quantity)>=scents.customMinimum(snapshot.product);
+}
 function unprintedQuote(snapshot){
- if(!snapshot||snapshot.printMode!=='unprinted'||snapshot.design!==null||snapshot.rear!==null||String(snapshot.inkCount)!=='0'||snapshot.cliche!=='none'||(snapshot.product==='OSHIBORI'?!['flambau','green_tea','bodrum_mandarin','lemon'].includes(snapshot.fragrance?.id):snapshot.fragrance?.id!==(snapshot.product==='BM21'?'green_tea':'flambau')))return false;
+ if(!snapshot||snapshot.printMode!=='unprinted'||snapshot.design!==null||snapshot.rear!==null||String(snapshot.inkCount)!=='0'||snapshot.cliche!=='none'||(snapshot.product==='OSHIBORI'?!['flambau','green_tea','bodrum_mandarin','lemon'].includes(snapshot.fragrance?.id)&&!customScent(snapshot):snapshot.fragrance?.id!==(snapshot.product==='BM21'?'green_tea':'flambau')))return false;
  const units={BM12:400,BM11:400,BM13:400,BM15:500,BM545:625,BM21:1000,OSHIBORI:250}[snapshot.product],quantity=Number(snapshot.quantity);
  return !!units&&Number.isSafeInteger(quantity)&&quantity>=units&&quantity<=1000000&&quantity%units===0;
 }

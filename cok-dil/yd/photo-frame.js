@@ -14,6 +14,7 @@
     return { x0, y0, x1: x0 + w, y1: y0 + h };
   }
   const rotateRect = r => ({ x0: 1 - r.y1, y0: r.x0, x1: 1 - r.y0, y1: r.x1 });
+  const turnShift = (turns, width, height) => [[0, 0], [width, 0], [width, height], [0, height]][turns % 4];
   function fromPoints(a, b) {
     if (Math.abs(a.x - b.x) < MIN || Math.abs(a.y - b.y) < MIN) return null;
     return { x0: clamp(Math.min(a.x, b.x), 0, 1), y0: clamp(Math.min(a.y, b.y), 0, 1), x1: clamp(Math.max(a.x, b.x), 0, 1), y1: clamp(Math.max(a.y, b.y), 0, 1) };
@@ -26,6 +27,6 @@
     const sx = Math.round(r.x0 * width), sy = Math.round(r.y0 * height);
     return { sx, sy, sw: Math.max(1, Math.round((r.x1 - r.x0) * width)), sh: Math.max(1, Math.round((r.y1 - r.y0) * height)) };
   }
-  const api = Object.freeze({ MIN, DEFAULT_RECT, moveCorner, moveRect, rotateRect, fromPoints, keyStep, pixelBox });
+  const api = Object.freeze({ MIN, DEFAULT_RECT, moveCorner, moveRect, rotateRect, turnShift, fromPoints, keyStep, pixelBox });
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.PhotoFrame = api;
 })(typeof window !== 'undefined' ? window : globalThis);

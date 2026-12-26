@@ -26,7 +26,8 @@
     if (!anchor || doc.getElementById('deliveryPlace')) return !!anchor;
     const box = doc.createElement('div'); box.id = 'deliveryPlace'; box.setAttribute('role', 'group'); box.setAttribute('aria-label', 'Teslim yeri');
     const label = doc.createElement('span'); label.textContent = 'Teslim yeri:';
-    box.append(label, button('Türkiye', false), button('Yurt dışı', true));
+    // Türkiye dışından açılan sayfada seçim yoktur, yalnız açıklama görünür.
+    if (!I.marketAbroad) box.append(label, button('Türkiye', false), button('Yurt dışı', true));
     if (I.abroad) { const note = doc.createElement('small'); note.textContent = 'Yurt dışı teslimde fiyat yerine palet bazında teklif isteği alınır.'; box.append(note); }
     anchor.before(box);
     return true;

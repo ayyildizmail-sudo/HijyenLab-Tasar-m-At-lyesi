@@ -23,7 +23,7 @@
     + '<p class="subtitle">Tüm harfler ve parçalar duruyor mu kontrol edin. Bu bir önizlemedir; baskı dosyası ekibimizce ayrıca hazırlanır.</p>'
     + '<p id="photoFrameWarning" class="actionHelp" role="status" hidden></p>'
     + '<div class="transparentGrid photoFrameResultImage"><img id="photoFrameExtracted" alt="Fotoğraftan ayrılan logo"></div>'
-    + '<div class="photoFrameActions"><button id="photoFrameAdjust" class="outline" type="button">Çerçeveyi düzelt</button>'
+    + '<div class="photoFrameActions photoFrameResultActions"><button id="photoFrameTurn" class="outline" type="button">↻ Döndür</button><button id="photoFrameAdjust" class="outline" type="button">Çerçeveyi düzelt</button>'
     + '<button id="photoFrameApply" class="primary" type="button">Evet</button></div>'
     + '<a id="photoFrameDesigner2" class="photoFrameDesigner" target="_blank" rel="noopener">Fotoğraf net değil — tasarımcımız hazırlasın</a></div>'
     + '<div id="photoFrameTeam" hidden><h1>Logonuzu tasarımcımız hazırlasın</h1>'
@@ -36,10 +36,10 @@
   design.parentNode.insertBefore(panel, design);
   const $ = id => doc.getElementById(id), canvas = $('photoFrameCanvas'), ctx = canvas.getContext('2d'), stage = $('photoFrameStage'), box = $('photoFrameBox');
   const handles = Array.from(panel.querySelectorAll('.photoFrameHandle'));
-  let source = null, pack = null, rect = null, drag = null, result = null, busy = false, operation = 0, photoFile = null, applying = false;
+  let source = null, pack = null, rect = null, drag = null, result = null, busy = false, operation = 0, photoFile = null, applying = false, packStale = false;
   const owned = new WeakSet();   // çerçeve ekranına alınan fotoğraflar
 
-  const { DEFAULT_RECT, moveCorner, moveRect, rotateRect } = F;
+  const { DEFAULT_RECT, moveCorner, moveRect, rotateRect, turnShift } = F;
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
   function paint() {
@@ -110,12 +110,23 @@
     stage.style.width = Math.round(source.width * s) + 'px'; stage.style.height = Math.round(source.height * s) + 'px';
   }
   if (root.addEventListener) root.addEventListener('resize', () => { if (!panel.hidden) fit(); });
+  function turned(from) {
+    const c = doc.createElement('canvas'); c.width = from.height; c.height = from.width;
+    const g = c.getContext('2d'); g.translate(c.width, 0); g.rotate(Math.PI / 2); g.drawImage(from, 0, 0);
+    return c;
+  }
   $('photoFrameRotate').addEventListener('click', () => {
     if (!source || busy) return;
-    const c = doc.createElement('canvas'); c.width = source.height; c.height = source.width;
-    const g = c.getContext('2d'); g.translate(c.width, 0); g.rotate(Math.PI / 2); g.drawImage(source, 0, 0);
-    source = c; rect = rotateRect(rect || DEFAULT_RECT); pack = findPackage(); layout(); changed();
+    source = turned(source); rect = rotateRect(rect || DEFAULT_RECT); pack = findPackage(); layout(); changed();
     track('dondur');
+  });
+  $('photoFrameTurn').addEventListener('click', () => {
+    if (!result || !source || busy) return;
+    const cut = turned(result.cut), p = result.pattern;
+    result = { ...result, cut, file: null, pattern: p && { ...p, turns: ((p.turns || 0) + 1) % 4, sourceWidth: cut.width, sourceHeight: cut.height } };
+    source = turned(source); rect = rotateRect(rect); packStale = true;
+    $('photoFrameExtracted').src = cut.toDataURL('image/png');
+    track('sonucu-dondur');
   });
 
   const straightened = q => !!q && !!(q.skew?.applied || q.perspective?.applied || q.cylinder?.applied || q.frame?.turned || q.lines);
@@ -139,6 +150,7 @@
     g.drawImage(layer, b[0], b[1], b[2] - b[0], b[3] - b[1], pad, pad, b[2] - b[0], b[3] - b[1]);
     return cut;
   }
+  const logoFile = blob => new File([blob], 'fotograftan-ayrilan-logo.png', { type: 'image/png' });
   function designerLinks() {
     const help = root.HijyenLabContactHelp;
     for (const id of ['photoFrameDesigner', 'photoFrameDesigner2', 'photoFrameWhatsapp']) {
@@ -189,7 +201,7 @@
       if (!blob) { view('team'); return; }
       const pb = cutBox(r), pad = Math.max(8, Math.round(0.04 * Math.max(pb[2] - pb[0], pb[3] - pb[1])));
       const pattern = r.pattern ? { ...r.pattern, origin: [r.pattern.origin[0] - pb[0] + pad, r.pattern.origin[1] - pb[1] + pad], sourceWidth: cut.width, sourceHeight: cut.height } : null;
-      result = { file: new File([blob], 'fotograftan-ayrilan-logo.png', { type: 'image/png' }), inks: r.inks, ground: r.ground, box: sel.box, quality: r.quality, pattern, packageGround: (!boxed && r.ground) || (sel.inPack && pack.colored ? pack.color : null) };
+      result = { cut, file: logoFile(blob), inks: r.inks, ground: r.ground, box: sel.box, quality: r.quality, pattern, packageGround: (!boxed && r.ground) || (sel.inPack && pack.colored ? pack.color : null) };
       const warning = !K ? '' : K.missingInk(sel.image.data, sel.image.width, sel.image.height, r.data, r.width, r.height, straightened(r.quality))
         ? 'Logonuzdaki bazı yazılar eksik kalmış olabilir. Eksik varsa “Çerçeveyi düzelt” ile çerçeveyi yalnız logonuzun etrafına getirin.'
         : !sel.inPack && K.boxedGround(r.data, r.width, r.height, r.box, r.inks) ? 'Paketin rengi logo sanılmış olabilir. Yalnız logonuzu istiyorsanız “Çerçeveyi düzelt” ile çerçeveyi daraltın.' : '';
@@ -199,7 +211,7 @@
     } catch { if (op === operation) view('team'); }
     finally { if (op === operation) { busy = false; $('photoFrameContinue').disabled = false; $('photoFrameMessage').textContent = ''; } }
   });
-  const backToFrame = () => { if (busy) return; operation++; result = null; view('frame'); fit(); paint(); };
+  const backToFrame = () => { if (busy) return; operation++; result = null; if (packStale) { pack = findPackage(); packStale = false; } view('frame'); layout(); paint(); };
   $('photoFrameAdjust').addEventListener('click', backToFrame);
   $('photoFrameRetry').addEventListener('click', backToFrame);
 
@@ -207,6 +219,12 @@
     if (!result || busy) return;
     const chosen = result; busy = true; $('photoFrameApply').disabled = true;
     try {
+      if (!chosen.file) {   // döndürüldü
+        const op = operation, blob = await new Promise(res => chosen.cut.toBlob(res, 'image/png'));
+        if (op !== operation) return;
+        if (!blob) { view('team'); return; }
+        chosen.file = logoFile(blob);
+      }
       close();
       applying = true;
       try { await routeUploadedFile(chosen.file, 'logo'); } finally { applying = false; }
@@ -241,7 +259,7 @@
       const k = Math.min(1, 2400 / Math.max(bitmap.width, bitmap.height)), c = doc.createElement('canvas');
       c.width = Math.round(bitmap.width * k); c.height = Math.round(bitmap.height * k); c.getContext('2d').drawImage(bitmap, 0, 0, c.width, c.height);
       if (bitmap.close) bitmap.close();
-      source = c; pack = findPackage(); rect = { ...(options.rect || pack?.rect || DEFAULT_RECT) }; result = null; busy = false; drag = null;
+      source = c; pack = findPackage(); packStale = false; rect = { ...(options.rect || pack?.rect || DEFAULT_RECT) }; result = null; busy = false; drag = null;
       layout(); designerLinks();
       hideOthers();
       panel.hidden = false; doc.body.classList.add('photoFrameOpen'); view('frame');
@@ -307,8 +325,9 @@
     const img = view.img, plan = view.plan, crop = img.sourceCrop || { x: 0, y: 0, scale: img.width / pat.sourceWidth }, k = crop.scale;
     if (!(k > 0) || (!img.sourceCrop && Math.abs(img.height / pat.sourceHeight - k) > 0.02 * k) || !plan.anchorBounds || !(plan.scale > 0)) return false;
     const an = plan.anchorBounds, ax = ((an.left + an.right) / 2 + crop.x) / k, ay = ((an.top + an.bottom) / 2 + crop.y) / k, s = plan.scale * k;
-    const r = (view.rotation || 0) * Math.PI / 180, cs = Math.cos(r) * s, sn = Math.sin(r) * s;
-    const e = view.x - (cs * ax - sn * ay), f = view.y - (sn * ax + cs * ay), W = ctx.canvas.width, H = ctx.canvas.height;
+    const r0 = (view.rotation || 0) * Math.PI / 180, c0 = Math.cos(r0) * s, s0 = Math.sin(r0) * s;
+    const [tx, ty] = turnShift(pat.turns || 0, pat.sourceWidth, pat.sourceHeight), r = r0 + (pat.turns || 0) * Math.PI / 2, cs = Math.cos(r) * s, sn = Math.sin(r) * s;
+    const e = view.x - (c0 * (ax - tx) - s0 * (ay - ty)), f = view.y - (s0 * (ax - tx) + c0 * (ay - ty)), W = ctx.canvas.width, H = ctx.canvas.height;
     const inv = (X, Y) => { const dx = X - e, dy = Y - f, d = cs * cs + sn * sn; return [(cs * dx + sn * dy) / d, (-sn * dx + cs * dy) / d]; };
     const a = pat.a, b = pat.b, o = pat.origin, det = a[0] * b[1] - a[1] * b[0]; if (Math.abs(det) < 1e-6) return false;
     const coef = q => [((q[0] - o[0]) * b[1] - (q[1] - o[1]) * b[0]) / det, (a[0] * (q[1] - o[1]) - a[1] * (q[0] - o[0])) / det];
