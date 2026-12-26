@@ -18,7 +18,7 @@ Aynı müşteriler üst üste kullanılmaz. Yeni görselden önce buraya bakıl�
 
 **Ara verildi:** D Resort (kullanıcı sık kullanıldığını söyledi, 25 Aralık 2026).
 
-**Kullanılmaz:** Marriott (kullanıcı istemiyor, 25 Aralık 2026).
+**Seyrek kullanılır:** Marriott ve grubundaki oteller (ör. London Edition). Kullanıcı 26 Aralık 2026'da açıkladı: yasak değil, yalnız çok sık paylaşılmasın.
 
 **İzin:** Hürrem Sultan Hamamı, BOTAŞ ve Akbank için kullanıcı 25 Aralık 2026'da onayladı. Gerçek 20×25 paketlerin izni 23 Aralık 2026'da alındı. Four Seasons için izin soruldu, kullanıcı 25 Aralık 2026'da onayladı.
 
