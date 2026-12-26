@@ -49,7 +49,7 @@ Liste dışında aynı dönemde yapılanlar (ürün sahibi isteği): WhatsApp d�
 
 ### 0.3 Yayına kadar kalan işler (tek liste)
 
-1. Web yöneticisi: Cloudflare hesabı, hijyenlab.com DNS'inin taşınması, kurulum (`paket/BENI_OKU.txt`).
+1. Web yöneticisi: kendi sunucuya (cPanel, PHP) kurulum: `sunucu/BENI_OKU.txt`. Paket: `node scripts/paket-php.mjs <klasör>`. Cloudflare paketi (`paket/`) yalnız yedektir.
 2. Panelin yönetici e-postası ve istenirse bildirim adresi.
 3. Canlı adreste panel güvenlik testi (`node kur.mjs --canli`). Canlıda henüz çalıştırılmadı.
 4. Gerçek iPhone ve Android telefonda, sitenin içinden elle deneme (`docs/CANLI_KONTROL_LISTESI.md`, B).
@@ -190,6 +190,7 @@ Bunlar yapılmadı. Bu ortamda yapılamazlar ya da ürün sahibinin kararını g
 | Yol | İçerik |
 |---|---|
 | `frontend/` | Uygulamanın kendisi (düz JavaScript). Görsel işleme dosyaları: `product-photo.js`, `sign-lettering.js`, `print-inks.js`, `flexo-design-proposal.js`. Uygulamada yapay zekâ modeli yoktur (yazı tanıma modeli 19 Aralık 2026’da kaldırıldı). |
+| `sunucu/` | Kendi sunucunun PHP bölümü: talebi önce dosyaya yazar, sonra satış paneline gönderir; kur, ülke ve `.htaccess`. |
 | `app/`, `server/`, `worker/`, `db/`, `drizzle/` | Cloudflare sunucu tarafı, API uçları ve veritabanı şeması. |
 | `tests/` | `*.test.cjs` ve `*.test.mjs` testleri, `fixtures/` (sentetik/onaylı girdiler). |
 | `scripts/` | Test kapısı, kural eşitleme, dosya sürümleme, derleme yardımcıları. |

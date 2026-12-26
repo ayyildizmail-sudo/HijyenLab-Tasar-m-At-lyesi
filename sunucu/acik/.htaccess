@@ -1,0 +1,43 @@
+# HijyenLab Tasarım Atölyesi · yalnız Atölye'nin kendi klasöründe durur (sitenin ana klasörüne KOPYALANMAZ).
+Options -Indexes
+DirectoryIndex index.html
+AddType text/javascript .js .mjs
+AddType application/wasm .wasm
+AddType image/webp .webp
+AddType font/woff2 .woff2
+
+<FilesMatch "^(\.|_|yol\.php$|package\.json$)">
+  Require all denied
+</FilesMatch>
+
+RewriteEngine On
+# Güvenli bağlantı (bilgisayarda deneme ve sertifika yenileme hariç)
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+RewriteCond %{HTTP_HOST} !^(127\.0\.0\.1|localhost)(:\d+)?$
+RewriteCond %{REQUEST_URI} !^/\.well-known/
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+RewriteRule ^api/ api.php [L]
+RewriteRule ^(index\.html)?$ giris.php [L]
+
+# Sürüm etiketli dosyalar uzun süre saklanır; diğerleri her açılışta sorulur.
+SetEnvIf Request_URI "/(hl-[^/]*|app\.js|i18n/[^/]*)$" HL_UZUN
+<FilesMatch "\.(?!php$)[a-z0-9]+$">
+  Header set Cache-Control "public, max-age=0, must-revalidate" env=!HL_UZUN
+  Header set Cache-Control "public, max-age=31536000, immutable" env=HL_UZUN
+</FilesMatch>
+
+# Bu klasör arama motorlarına kapalıdır; sayfa yalnız hijyenlab.com içinde gösterilebilir.
+Header always set X-Robots-Tag "noindex"
+Header always set X-Content-Type-Options "nosniff"
+Header always set Strict-Transport-Security "max-age=31536000"
+Header always unset X-Frame-Options
+Header unset X-Frame-Options
+<FilesMatch "^(index\.html|giris\.php)$">
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'self' https://www.hijyenlab.com https://hijyenlab.com"
+</FilesMatch>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript application/json image/svg+xml application/wasm
+</IfModule>

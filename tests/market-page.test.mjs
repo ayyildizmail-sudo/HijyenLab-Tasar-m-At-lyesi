@@ -35,7 +35,11 @@ test('yalnız ana sayfa etkilenir', () => {
   assert.match(fs.readFileSync('vite.config.ts', 'utf8'), /run_worker_first: \["\/", "\/index\.html"\]/);
 });
 test('işaretli Türkçe sayfa fiyatsız akıştadır; adresle geri alınamaz', () => {
-  const run = (search, meta) => { const document = { querySelector: s => meta && s.includes('hl-market') ? {} : null, documentElement: { dataset: {}, classList: { add() {} } } }; const c = { document, location: { search }, navigator: { language: 'tr-TR' }, Intl, URLSearchParams }; c.window = c; vm.runInNewContext(fs.readFileSync('frontend/i18n/i18n.js', 'utf8'), c); return c.HLI18n; };
+  const run = (search, meta, zone) => { const Intl = { DateTimeFormat: () => ({ resolvedOptions: () => ({ timeZone: zone }) }) }, document = { querySelector: s => meta && s.includes('hl-market') ? { content: meta === true ? 'abroad' : meta } : null, documentElement: { dataset: {}, classList: { add() {} } } }; const c = { document, location: { search }, navigator: { language: 'tr-TR' }, Intl, URLSearchParams }; c.window = c; vm.runInNewContext(fs.readFileSync('frontend/i18n/i18n.js', 'utf8'), c); return c.HLI18n; };
   for (const s of ['?lang=tr', '?lang=tr&teslim=turkiye', '']) { const I = run(s, true); assert.equal(I.lang, 'tr'); assert.equal(I.abroad, true, s); assert.equal(I.marketAbroad, true); }
   assert.equal(run('?lang=tr', false).abroad, false);
+  // Kendi sunucuda ülke bilinmiyorsa tarayıcının saat dilimi: Türkiye, UTC ya da okunamayan saat diliminde fiyat görünür.
+  for (const z of ['Europe/Istanbul', 'Asia/Istanbul', 'Turkey', 'UTC', 'Etc/UTC', 'Etc/GMT-3', '', undefined]) assert.equal(run('?lang=tr', 'saat-dilimi', z).marketAbroad, false, String(z));
+  for (const z of ['Europe/Berlin', 'America/New_York', 'Asia/Dubai', 'America/Argentina/Buenos_Aires', 'Australia/Sydney']) assert.equal(run('?lang=tr', 'saat-dilimi', z).marketAbroad, true, z);
+  assert.equal(run('?lang=tr', false, 'Europe/Berlin').marketAbroad, false, 'işaret yoksa saat dilimine bakılmaz');
 });

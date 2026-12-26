@@ -49,3 +49,7 @@ yarn-error.log*
 /public/
 node_modules
 wrangler.migrations.json
+
+# Kendi sunucunun gerçek ayarı ve bekleyen talepler
+/sunucu/kapali/ayar.php
+/sunucu/kapali/veri/
