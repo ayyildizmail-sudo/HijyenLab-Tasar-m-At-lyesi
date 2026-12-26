@@ -32,6 +32,8 @@ assert.match(js,/HijyenLabHeaterOffer\?\.setRequested\(quantity\)/);
 // Yükleme sırası: ürün listesi, ısıtıcı teklifi ve iletişim yardımcısından sonra.
 const at=n=>html.indexOf(n);for(const before of ['product-ui.js','heater-offer.js','contact-help.js','foreign-market.js'])assert.ok(at(before)>0&&at(before)<at('heater-product.js'),before);
 assert.ok(at('heater-product.css')>0);assert.match(css,/body\.heaterProductOpen main > :not\(header\):not\(#heaterProduct\)/);
+// Uzun çeviriler (ör. Rusça) dar telefonda düğmenin dışına taşmaz: yazı ikinci satıra geçer.
+assert.match(css,/#heaterProductWhatsapp \{ white-space: normal; \}/);
 // Yurt dışında görünen metinlerin 10 dilde çevirisi var.
 const langs=['en','de','fr','es','ru','ro','ar','el','bg','it'];
 for(const key of ['← Islak havlu ve mendil ürünleri','%10 İNDİRİM','Havluyla birlikte','Islak havlu ısıtıcısı BM41','Islak havlu ısıtıcısı BM41 (RTD-23A)','60–70 ambalajlı ıslak havlu alır, yaklaşık 70–80°C’de sıcak tutar','Islak havlu ısıtıcısı BM41 (RTD-23A):','Görseldeki paketler temsilidir.','Kaç adet?','En çok 20 adet','Isıtıcı adedi','Azalt','Artır','Firma','Ülke','E-posta','Bilgileriniz','Fiyat ve kargo ülkenize göre ekibimizce bildirilir.','E-posta ile teklif iste','WhatsApp ile teklif iste','Isıtıcı teklif talebi','Havluyla birlikte alırsanız ısıtıcıda %10 indirim','Havluyla birlikte 324 $ + KDV (%10 indirim) · Kargo: adet başına 350 TL + KDV','Merhaba, ıslak havlu ısıtıcısı için teklif almak istiyorum.','Ürün:','Adet:','Firma:','Ülke:','E-posta:'])

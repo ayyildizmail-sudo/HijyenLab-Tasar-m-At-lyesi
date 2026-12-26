@@ -33,3 +33,5 @@ body.heaterProductOpen main > :not(header):not(#heaterProduct):not(#status):not(
 #heaterProduct button.full { font-size: 17px; padding: 14px; }
 #heaterProduct .heaterUpsell { background: #f3f5fc; }
 @media (max-width: 420px) { #heaterProduct .priceRow { flex-direction: column; gap: 4px; } #heaterProduct .priceRow b { text-align: left; } }
+/* Uzun çeviriler dar telefonda düğmenin dışına taşmasın: sığmayan yazı ikinci satıra geçer. */
+#heaterProductWhatsapp { white-space: normal; }
