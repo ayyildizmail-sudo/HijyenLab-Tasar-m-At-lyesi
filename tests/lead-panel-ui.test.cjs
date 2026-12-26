@@ -124,6 +124,15 @@ test('rate-limited lead shows a clear busy message and a WhatsApp continue link 
  status=503;f.get('requestCancel').onclick();f.get('requestComplete').onclick();assert.equal(f.get('requestWhatsApp').hidden,true);f.get('requestConsent').checked=true;await f.get('requestSend').onclick();assert.equal(f.get('requestWhatsApp').hidden,false);assert.match(messages[1],/Adet: 625/);assert.match(f.get('requestStatus').textContent,/doğrulanamadı/);assert.equal(f.get('requestSend').disabled,false);
  status=200;await f.get('requestSend').onclick();assert.equal(f.get('requestWhatsApp').hidden,true);assert.match(f.get('requestStatus').textContent,/kaydedildi/);
 });
+// Logo dosyası formla gitmez: baskılı talep kaydedilince müşteri logosunu WhatsApp'tan göndermeye çağrılır.
+test('saved printed lead asks for the logo by WhatsApp; no such note without artwork of the customer',async()=>{
+ const design={background:'#ffffff',frontInkColors:[],frontText:'',frontFont:'sans-serif',rearText:'',rearInkColor:'',qrEnabled:false,qrUrl:''},printed={...partial(),kind:'complete',printMode:'printed',productId:'BM12',quantity:10000,fragrance:'lemon',design,contact:{...partial().contact,companyName:'Test işletme'}};
+ const run=async(context,extra={})=>{const f=fixture(),messages=[];const {api}=load('visitor-requests.js',{getHijyenLabLeadRequestContext:()=>context,HijyenLabReorder:{code:()=>'HL-ABC234'},HijyenLabContactHelp:{messageLink:m=>{messages.push(m);return 'https://wa.me/1?text=x';}},fetch:async(path,opts)=>ok({accepted:true,requestId:JSON.parse(opts.body).requestId}),...extra});api.mount(f.doc,{leadEnabled:true});f.get('requestComplete').onclick();f.get('requestConsent').checked=true;await f.get('requestSend').onclick();assert.match(f.get('requestStatus').textContent,/kaydedildi/);return {f,messages,api};};
+ const {f,messages,api}=await run(printed);assert(f.get('requestStatus').textContent.endsWith('. '+api.LOGO_MESSAGE));assert.equal(f.get('requestWhatsApp').hidden,false);assert.equal(f.get('requestWhatsApp').textContent,'Logomu WhatsApp’tan gönder');
+ assert.match(messages[0],/Logo dosyamı bu mesaja ekliyorum/);assert.match(messages[0],/Teklif kodu: HL-ABC234/);assert(!messages[0].includes('Test kişi'),'mesaja ad eklenmez');
+ f.get('requestCompany').oninput();assert.equal(f.get('requestWhatsApp').hidden,true,'bilgi değişince eski talebin düğmesi kalkar');
+ for(const [context,extra] of [[{...printed,printMode:'unprinted',design:null,productId:'BM545',quantity:625,fragrance:'flambau'}],[printed,{state:{textDesign:{style:'simple'}}}],[printed,{state:{logoDesign:{name:'X'}}}]]){const r=await run(context,extra);assert.equal(r.f.get('requestWhatsApp').hidden,true);assert(!r.f.get('requestStatus').textContent.includes('Logo dosyanız'));}
+});
 // Denetim Y2: yabancı dilde "Bana ulaşın" düğmesi yok (yurt dışı müşteri yalnız yurt dışı teklif formunu kullanır);
 // Türkçede (ya da çok dil katmanı yokken) düğme eskisi gibi var.
 test('contact-me button is hidden in a foreign market (also Turkish ?teslim=yurtdisi) and kept for Türkiye delivery',()=>{
