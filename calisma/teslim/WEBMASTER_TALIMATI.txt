@@ -270,6 +270,13 @@ Header always set Referrer-Policy "strict-origin-when-cross-origin"
 
   2.7 ÖNBELLEK: WP Fastest Cache → "Tüm önbelleği sil" ve "Mobil önbelleği sil". Cloudflare'de bir şey
       temizlemeye gerek yok (WordPress gri bulutta).
+      Sonra kopyaları önceden hazırlatın (yoksa 319 sayfanın her birinde ilk ziyaretçi, çoğu zaman da Google,
+      yaklaşık 4 sn bekler):
+      a) WP Fastest Cache → Ayarlar → "Preload" açık; ana sayfa ve Sayfalar (Pages) işaretli; dakikada 4 sayfa.
+         Kaydedin. (Seçenek adları eklenti sürümüne göre biraz farklı olabilir.)
+      b) Yaklaşık 80 dakikada bütün sayfalar hazır olur. Sunucu zorlanırsa sayıyı 2'ye indirin.
+      c) Kaydettikten sonra .htaccess'te bozuk "A10368000" satırı geri gelmiş mi bakın (1.11-c), varsa silin.
+      d) Ertesi gün, daha önce açmadığınız üç sayfayı açın; yavaşsa bize yazın.
 
   2.8 TEST: YAYIN_GUNU_TEST_LISTESI.txt (11 dil, telefon ve bilgisayar). Form denemesinde formu en az 3 saniye
       sonra gönderin (daha hızlı gönderim "[ŞÜPHELİ]" konusuyla gelir; bu koruma, hata değil). Başarılı gönderimde formun altında
