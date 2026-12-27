@@ -90,6 +90,9 @@ düğmesine BASMAYIN: düğme kurulumu yapar ve siteyi aynı anda yayına alır,
       - Eklentiler: "MCP Adapter" (adres /wp-json/mcp/mcp-adapter-default-server) ve "Elementor MCP Composer"
         → Devre dışı bırak.
       - Elementor → Ayarlar → AI özelliği → Kapalı.
+      Bu madde yalnız eklentiler içindir. Arama ve yapay zekâ botlarını (Googlebot, bingbot, OAI-SearchBot,
+      ChatGPT-User, PerplexityBot, Claude-SearchBot, Claude-User) robots.txt'te, güvenlik eklentisinde ya da
+      sunucu duvarında ENGELLEMEYİN.
   1.4 WP Fastest Cache: "Combine JS" ve "Render Blocking JS" KAPALI (ilk hafta yalnız HTML önbelleği ve
       sıkıştırma açık).
       REKLAM BAĞLANTILARI YAVAŞ (27.12 ölçümü, canlı site): düz adreste sunucunun ilk cevabı yaklaşık 0,6 sn,
