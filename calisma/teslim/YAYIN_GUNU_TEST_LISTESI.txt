@@ -62,7 +62,8 @@ C. SİTE GENELİ (bir kez)
   - /olmayan-xyz/ ve /de/olmayan-xyz/ → 404 (ana sayfaya gitmiyor).
   - YONLENDIRME_LISTESI.txt'teki her eski adres → doğru yeni sayfa (301).
   - /test-anasayfa/ → 404.
-  - /robots.txt tek "User-agent: *" grubu ve Sitemap satırı; /llms.txt açılıyor;
+  - /robots.txt tek "User-agent: *" grubu ve Sitemap satırı; /llms.txt açılıyor, ilk satırı "HijyenLab" ile
+    başlayan bizim dosyamız; Türkçe (ı, ş, ğ), Arapça ve Rusça harfler düzgün (Yoast'ın kendi llms.txt'i KAPALI);
     /sitemap_index.xml 11 dilin sayfalarını (yaklaşık 319 adres; /el/, /bg/, /it/ dahil) içeriyor.
   - Kurulum "Sonuç" kutusunda ⚠️ ya da ❌ satırı kalmamış.
   - Rich Results Test (search.google.com/test/rich-results): ana sayfa, bir ürün sayfası, bir blog yazısı.

@@ -206,6 +206,10 @@ Header always set X-Content-Type-Options "nosniff"
 Header always set X-Frame-Options "SAMEORIGIN"
 Header always set Referrer-Policy "strict-origin-when-cross-origin"
 </IfModule>
+# llms.txt: Türkçe, Arapça ve Rusça harfler düzgün görünsün
+<Files "llms.txt">
+ForceType "text/plain; charset=utf-8"
+</Files>
 # END HijyenLab sunucu
 
       c) Bozuk satır: .htaccess'te "A10368000" geçen satırı arayın. Bugün resimlerde şu bozuk başlık çıkıyor:
@@ -227,6 +231,8 @@ Header always set Referrer-Policy "strict-origin-when-cross-origin"
                                                        referrer-policy: strict-origin-when-cross-origin
            curl -sIL http://hijyenlab.com/ | grep -ci "^location"   → 1 (tek adım)
          Bir resim adresinde "max-age=A10368000" artık görünmemeli.
+         Kurulumdan (2.3) sonra: curl -sI https://www.hijyenlab.com/llms.txt → 200, content-type: text/plain; charset=utf-8
+         Yoast SEO → Ayarlar → Site özellikleri → "llms.txt" KAPALI olsun (bizim dosyamızın yerine geçmesin).
          Site açılmazsa ya da yönlendirme döngüsü olursa: .htaccess-yedek dosyasını geri koyun ve bize yazın.
       Not: Bu blok önce deneme sitesine eklenir (1.10). Deneme sitesinin adresi farklı olduğu için yönlendirme
       orada çalışmaz; başlıklar çalışır. Yönlendirmeyi canlı sitede, bu adımda deneyin.
