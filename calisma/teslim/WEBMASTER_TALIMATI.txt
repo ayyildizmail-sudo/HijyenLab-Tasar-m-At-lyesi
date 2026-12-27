@@ -130,6 +130,10 @@ düğmesine BASMAYIN: düğme kurulumu yapar ve siteyi aynı anda yayına alır,
          Google Ads'te iki yeni dönüşüm açın:
            "Atölye talebi"    → GTM tetikleyicisi hl_atolye_talep
            "Numune talebi"    → GTM tetikleyicisi hl_atolye_numune
+         ÇİFT SAYIMI ÖNLEYİN: çerez izninden önceki tıklama, izin verilince GA4 için bir kez daha gönderilir ve
+         hl_sonradan = 1 bilgisini taşır. GTM → Değişkenler → Yeni → "Veri katmanı değişkeni", adı
+         eventModel.hl_sonradan. Yukarıdaki bütün hl_* Ads tetikleyicilerini "Bazı özel etkinlikler" yapıp şu
+         koşulu ekleyin: eventModel.hl_sonradan → eşit değil → 1. (YOL 2'de bu tekrar gönderim yoktur.)
          hl_numune, hl_atolye ve hl_baskisiz'ı dönüşüm YAPMAYIN: bunlar yalnız düğmeye basıldığını gösterir,
          talep gönderildiğini göstermez; aynı kişi iki kez sayılır.
       c) GTM'deki eski GA4 etkinlik etiketleri ("Telefon Buton Tıklama", "Telefon Tıklama Form", "WhatsApp Button"
@@ -271,6 +275,8 @@ Header always set Referrer-Policy "strict-origin-when-cross-origin"
   2.6 GTM: 1.8'de hazırlanan değişiklikleri Önizleme ile deneyin (WhatsApp, form, telefon, atölye talebi
       tıklamalarında Ads dönüşümleri tetiklenmeli), sonra Gönder → Yayınla. Eski gtag bloğunu şimdi kaldırın
       (google-site-verification satırı kalsın). GA4 → DebugView'da hl_* olayları doğru "dil" değeriyle görünmeli.
+      Bir de şunu deneyin: gizli pencere → önce WhatsApp'a basın → sonra "Kabul et". Önizlemede WhatsApp
+      dönüşümü TEK kez tetiklenmeli.
 
   2.7 ÖNBELLEK: WP Fastest Cache → "Tüm önbelleği sil" ve "Mobil önbelleği sil". Cloudflare'de bir şey
       temizlemeye gerek yok (WordPress gri bulutta).
@@ -299,6 +305,14 @@ Header always set Referrer-Policy "strict-origin-when-cross-origin"
         b) URL denetimi: /, /en/, /de/, /ru/, /rulo-islak-havlu/ → sayfa Bing'e açık (dizine eklenebilir) görünmeli.
         İçe aktarma olmazsa Bing'in verdiği doğrulama kodunu (msvalidate.01) Yoast SEO → Ayarlar → Site bağlantıları
         → Bing kutusuna yapıştırın.
+      - YANDEX (webmaster.yandex.com, ücretsiz; Rusya'da en çok kullanılan arama motoru). HijyenLab'ın kendi Yandex
+        hesabıyla açın; hesap HijyenLab'da kalır:
+        a) Site ekle → https://www.hijyenlab.com
+        b) Doğrulama → "Meta etiketi": yandex-verification kodunu Yoast SEO → Ayarlar → Site bağlantıları → Yandex
+           kutusuna yapıştırın, önbelleği silin, Yandex'te "Kontrol et"e basın.
+        c) İndeksleme → Site haritası dosyaları: https://www.hijyenlab.com/sitemap_index.xml ekleyin.
+        d) Sunucu yanıtı denetimi: https://www.hijyenlab.com/ru/ → 200 görünmeli (yönlendirme ya da hata değil).
+        e) Site bölgesini Rusya olarak DEĞİŞTİRMEYİN; bu ayar 11 dilin hepsini etkiler.
 
   2.10 BING VE YANDEX'E TOPLU HABER (IndexNow, ≈ 15 dk)
       Yalnız 2.8'deki test bitip sitenin yayında kalacağı kesinleşince yapın. "Hepsini kur"dan önce KURMAYIN:
