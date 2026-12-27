@@ -12,6 +12,7 @@ Bu dal yalnızca **deneme** içindir; canlı site değildir.
 ## Çok dil önizlemesi (`cok-dil/`)
 
 - Adres: `.../cok-dil/?lang=en` (tr, en, de, fr, es, ru, ro, ar, el, bg, it).
-- Kaynak: `ozellik/cerceve-secimi` dalı, commit `13a9b5a4e`, klasör `frontend/` (26.12.2026: onaylı denetim düzeltmeleri).
+- Kaynak: `ozellik/cerceve-secimi` dalı, commit `71adfabe1`, klasör `frontend/` (27.12.2026: ısıtıcı TL olarak toplamda, telefonda kaydırma düzeltmesi).
 - Yayın derlemesindeki gibi paketlendi (`scripts/bundle-frontend.mjs`): açılışta 8 JS dosyası (yabancı dilde + sözlük), CSS sayfaya gömülü. Özgün dosyalar da klasörde durur.
+- **Örnek kur:** sunucu olmadığı için `cok-dil/onizleme-kur.js` sabit 51,5492 TL verir; Oshibori ve ısıtıcı TL fiyatları gerçek değildir. Bu dosya yalnız önizlemededir.
 - Statik sayfa: yabancı dildeki "Teklif isteğimi gönder" sunucu olmadığı için kaydedilmez; WhatsApp bağlantısı çalışır.

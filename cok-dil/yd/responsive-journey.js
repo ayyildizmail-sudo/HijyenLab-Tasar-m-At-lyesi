@@ -112,12 +112,15 @@
       root.setTimeout(() => { if (rearEditor.open && visible(rearEditor)) reveal(rearEditor); }, 0);
     });
     if (root.MutationObserver) new root.MutationObserver(sync).observe(main, { subtree: true, childList: true, attributes: true, attributeFilter: ['hidden'] });
-    let fieldFrame = false;
-    function keepFieldVisible() {
-      if (fieldFrame) return;
+    let fieldFrame = false, userScrolled = false;
+    for (const type of ['touchmove', 'wheel']) doc.addEventListener(type, () => { userScrolled = true; }, { capture: true, passive: true });
+    function keepFieldVisible(event) {
+      if (event?.type === 'focusin') userScrolled = false;
+      if (fieldFrame || userScrolled) return;
       fieldFrame = true;
       frame(() => {
         fieldFrame = false;
+        if (userScrolled) return;
         const field = doc.activeElement;
         if (!editing(field) || !visible(field) || !field.getBoundingClientRect || doc.hidden || doc.querySelector('dialog[open]')) return;
         const viewport = root.visualViewport;
