@@ -1,6 +1,6 @@
 # HijyenLab
 
-> HijyenLab (İKA Kurumsal Tedarik Hizmetleri Ltd. Şti.), logolu ıslak havlu, ıslak mendil ve oshibori üreticisidir. Oteller, restoranlar, kafeler, kurumlar ve şirketler için logolu, tek tek paketli ürünler üretir; ürünler sıcak ya da soğuk servis edilebilir. Site 11 dildedir: tr, en, de, fr, es, ru, ro, ar, el, bg, it.
+> HijyenLab (İKA Kurumsal Tedarik Hizmetleri Ltd. Şti.), logolu ıslak havlu, ıslak mendil ve oshibori üreticisidir. Oteller, restoranlar, kafeler, kurumlar ve şirketler için logolu, tek tek paketli ürünler üretir. Rulo ve katlı ıslak havlu ile oshibori sıcak ya da soğuk servis edilir. Islak mendil oda sıcaklığında ya da soğuk kullanılır. Kolonyalı ürünler ısıtılmaz. Site 11 dildedir: tr, en, de, fr, es, ru, ro, ar, el, bg, it.
 
 ## Ürünler
 - Rulo ıslak havlu (rulo ıslak mendil olarak da bilinir): 25×25, 25×30 (en çok tercih edilen), 30×30, 30×35 cm; 60 gr/m² dokumasız (nonwoven) kumaş.
