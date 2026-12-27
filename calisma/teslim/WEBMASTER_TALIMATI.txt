@@ -91,8 +91,17 @@ düğmesine BASMAYIN: düğme kurulumu yapar ve siteyi aynı anda yayına alır,
         → Devre dışı bırak.
       - Elementor → Ayarlar → AI özelliği → Kapalı.
   1.4 WP Fastest Cache: "Combine JS" ve "Render Blocking JS" KAPALI (ilk hafta yalnız HTML önbelleği ve
-      sıkıştırma açık). Reklam parametreleri: ?gclid=deneme ve ?utm_source=deneme ile açılan sayfa normal açılmalı;
-      önbellek bunlar için ayrı kopya tutuyorsa ya da eski sayfa gösteriyorsa bize yazın.
+      sıkıştırma açık).
+      REKLAM BAĞLANTILARI YAVAŞ (27.12 ölçümü, canlı site): düz adreste sunucunun ilk cevabı yaklaşık 0,6 sn,
+      ?gclid= ya da ?utm_source= ile 3,8–5,7 sn. Bu istekler hazır kopyadan verilmiyor. Düzeltmek için:
+      a) Eklenti sürümü 1.5.7 ya da üstü olsun; eskiyse güncelleyin. public_html/.htaccess'in kopyasını alın.
+      b) WP Fastest Cache → Ayarlar → hiçbir şeyi değiştirmeden kaydedin (kurallar yeniden yazılır). .htaccess'te
+         "WpFastestCache" bölümünde utm_, gclid ve srsltid sözcükleri görünmeli.
+      c) "Tüm önbelleği sil" → ana sayfayı bir kez açın → ölçün:
+           curl -s -o /dev/null -w "%{time_starttransfer}\n" "https://www.hijyenlab.com/?gclid=deneme"
+           curl -s -o /dev/null -w "%{time_starttransfer}\n" "https://www.hijyenlab.com/?utm_source=deneme"
+         İkisi de 1 saniyenin ALTINDA olmalı; değilse bize yazın. Sayfa da normal açılmalı.
+      d) Kaydetmek bozuk "A10368000" satırını geri getirebilir: 1.11-c'ye bakın, varsa silin.
   1.5 WPML → Ayarlar → Çeviri modu: "Yalnız seçtiklerimi çevir" (otomatik çeviri KAPALI). Açık kalırsa WPML
       kurulumdan sonra kendi çevirilerini başlatır, sayfalar çakışır.
   1.6 Elementor → Ayarlar → Gelişmiş → Google Fonts → Kapalı (yazı tipleri sitenin kendisinden gelir).
