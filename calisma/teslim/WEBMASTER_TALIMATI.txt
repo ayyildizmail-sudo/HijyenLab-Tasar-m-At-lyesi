@@ -345,12 +345,16 @@ Sorunda: Araçlar → HijyenLab Kurulum → "Sonuç" kutusunun ekran görüntüs
   3.2 Google Ads → Dönüşümler: "kayıt yok" ya da "etkin değil" uyarısı olmamalı.
   3.3 Paylaşım önizlemelerini yenileyin: Facebook Paylaşım Hata Ayıklayıcı (developers.facebook.com/tools/debug)
       ve LinkedIn Post Inspector (linkedin.com/post-inspector): 11 ana sayfa → "Yeniden kazı / Inspect".
-  3.4 HIZ ÖLÇÜMÜ (≈ 15 dk): https://pagespeed.web.dev → "Mobil" sekmesi. Dört sayfa, her biri 3 kez; ortadaki sonucu
+  3.4 HIZ ÖLÇÜMÜ (≈ 30 dk): https://pagespeed.web.dev → "Mobil" sekmesi. Sekiz sayfa, her biri 3 kez; ortadaki sonucu
       yazın:
         https://www.hijyenlab.com/
         https://www.hijyenlab.com/en/
         https://www.hijyenlab.com/rulo-islak-havlu/
         https://www.hijyenlab.com/blog/ifra-nedir-islak-havlu-kokulari/
+        https://www.hijyenlab.com/ru/
+        https://www.hijyenlab.com/ar/
+        https://www.hijyenlab.com/oshibori/
+        https://www.hijyenlab.com/?utm_source=chatgpt.com   (etiketli bağlantı; yavaşsa 1.4'e bakın)
       Bakılacak iki değer (üstteki "gerçek kullanıcı" bölümü ilk haftalarda boş ya da eski siteye ait olabilir;
       alttaki ölçüm sonucuna bakın):
                                           İyi              Bize yazın
