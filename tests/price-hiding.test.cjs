@@ -25,7 +25,10 @@ test('yabancı/yurt dışı modda TL metni sayfadan çıkarılır', () => {
   for (const sel of ['[data-commercial-prices]', '[data-commercial-vat]', '#pricing details.priceNotes', '#pricing h2 > small']) assert.ok(fm.includes(sel), sel);
   assert.match(fm, /MutationObserver\(scrub\)/);
   assert.match(read('frontend/heater-offer.js'), /\.\.\.\(foreign \? \[\] : \[price\]\)/);
-  assert.match(read('frontend/heater-product.js'), /foreign \? null : el\('p', \{ class: 'heaterUnit' \}/);
+  assert.match(read('frontend/heater-product.js'), /foreign \? null : unitOut,/);
+  // Isıtıcı sayfasında fiyat yazıları yalnız Türkiye dalında doldurulur; yurt dışında kur da istenmez.
+  assert.match(read('frontend/heater-product.js'), /if \(!foreign\) \{\s*const fx = rate\(\), p = priceTexts\(quantity, fx\)/);
+  assert.match(read('frontend/heater-product.js'), /async function loadRate\(\) \{ if \(foreign \|\|/);
 });
 test('Türkiye fiyatında iç piyasa notu: toplamın altında ve teklif görselinde', () => {
   assert.ok(read('frontend/index.html').includes('<div id="breakdown"></div><p id="domesticNote">Türkiye içi teslim fiyatıdır · TL</p>'));
