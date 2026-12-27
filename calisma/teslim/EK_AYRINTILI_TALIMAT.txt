@@ -241,9 +241,14 @@ YENİ BÖLÜM SIRASI (menünün altından itibaren, yukarıdan aşağıya):
       tema/eklentideki ikinci Google Fonts çağrısını kaldırın; Blinker'ın tek kaynaktan gelmesi yeterli.
    d. Üst menüdeki telefon simgesi "callto:00905425699869" bağlantısı kullanıyor ve adı yok.
       Bağlantıyı "tel:+905425699869" yapın ve simgeye "Telefonla arayın" başlığı (aria-label) verin.
-   e. robots.txt'de iki ayrı "User-agent: *" grubu var. Tek grupta birleştirin:
+   e. robots.txt'de iki ayrı "User-agent: *" grubu var. Dosya tam olarak şu olsun:
         User-agent: *
         Disallow: /wp-content/uploads/wpo/wpo-plugins-tables-list.json
+
+        User-agent: Yandex
+        Disallow: /wp-content/uploads/wpo/wpo-plugins-tables-list.json
+        Clean-param: urun&numune
+
         Sitemap: https://www.hijyenlab.com/sitemap_index.xml
    f. Şirket bilgisi (Google için, schema.org): başlık kodunda (hijyenlab-baslik-kodu.html) her dilde kendi
       açıklamasıyla zaten var. Ayrıca şema kodu EKLEMEYİN (iki kayıt çelişir). Kontrol: Google'ın "Zengin Sonuç

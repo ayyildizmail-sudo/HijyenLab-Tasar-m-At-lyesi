@@ -86,8 +86,9 @@ C. SİTE GENELİ (bir kez)
     Ürün sayfasında "offers eksik / geçersiz öğe" çıkması beklenir (fiyat sitede yazılmıyor); düzeltmeyin.
     Ana sayfanın kaynağında (sağ tık → Kaynağı görüntüle) "legalName" geçiyor ve Rich Results Test'te "Kuruluş"
     (Organization) yalnız BİR kez çıkıyor. İki kez çıkıyorsa bize yazın.
-  - https://atolye.hijyenlab.com/admin → Cloudflare Access giriş ekranı;
-    atölye paketinin klasöründe "node kur.mjs --canli" → "SONUÇ: GEÇTİ".
+  - cPanel → Terminal: php ~/atolye-sitesi/atolye-kapali/kontrol.php → "SONUÇ: GEÇTİ"; aynı komut sonunda
+    --canli ile → "CANLI KONTROL TAMAM".
+  - Türkçe ana sayfadaki atölyeden bir deneme talebi gönderin → satış panelinde (panel.hijyenlab.com) görünüyor.
   - Dışarıdan info@hijyenlab.com'a bir e-posta atın → geliyor.
   - PageSpeed (pagespeed.web.dev, telefon): TR, EN, AR ana sayfa; önbellek dolduktan sonra.
   - Search Console: site haritası gönderildi; 11 ana sayfa için "URL denetimi → Dizine eklenmesini iste".

@@ -1,7 +1,7 @@
 HijyenLab · Site yenileme · WEBMASTER TALİMATI
 ==============================================
 SÜRE (gerçekçi):
-  - Atölye ve Cloudflare: 2–3 gün (çoğu DNS bekleme). Siteden ÖNCE başlar: aşağıdaki 0. bölüm.
+  - Tasarım Atölyesi: yaklaşık 2 saat. Siteden ÖNCE kurulur: aşağıdaki 0. bölüm.
   - Sitenin kendisi: yaklaşık 1 iş günü (deneme sitesinde prova, kurulum, 11 dilin menüsü, GTM, testler).
   Önerilen takvim: yayından 2 gün önce 0. bölüm · 1 gün önce 1. bölüm · yayın günü 2. bölüm · ertesi gün 3. bölüm.
   Yayın tarihini ve saatini, yayın günü nöbetçisini (WhatsApp, atölye paneli ve info@ e-postasını izleyecek kişi)
@@ -41,41 +41,48 @@ Yayın saati: düşük trafik saati (sabah erken). Kurulum 15–25 dk sürer; bu
 görünür.
 
 
-0. YAYINDAN 2 GÜN ÖNCE · CLOUDFLARE VE TASARIM ATÖLYESİ (ŞART)
---------------------------------------------------------------
+0. YAYINDAN 2 GÜN ÖNCE · TASARIM ATÖLYESİ (ŞART, ≈ 2 saat)
+-----------------------------------------------------------
+Site, atölye ve satış paneli HijyenLab'ın KENDİ sunucusunda (cPanel) çalışır. Alan adı, DNS ve e-posta kayıtları
+yerinde kalır; ad sunucusu DEĞİŞMEZ, Cloudflare gerekmez.
 Türkçe ana sayfadaki atölye kutusu https://atolye.hijyenlab.com/?lang=tr adresini açar (fiyatlı Türkçe atölye).
 10 yabancı dil https://atolye.hijyenlab.com/yd/?lang=<dil> adresini açar (fiyatsız; Türkiye fiyatı içermez).
 Paketteki sayfalarda bu adresler hazırdır; değiştirmeyin. Bu adresler açılmadan 2. bölümdeki "Hepsini kur"
 düğmesine BASMAYIN: düğme kurulumu yapar ve siteyi aynı anda yayına alır, arada gizli bir adım yoktur.
 
-  0.1 HijyenLab_Atolye_Kurulum.zip paketini açın, içindeki BENI_OKU.txt dosyasını ADIM 1'den ADIM 6'ya kadar izleyin.
-      Alan adının Cloudflare'e alınması, panel girişi ve atölyenin yayını orada adım adım yazılıdır; GitHub'a
-      girmeniz gerekmez. Paket elinizde yoksa HijyenLab'dan isteyin.
-  0.2 BENI_OKU ADIM 1'e başlamadan BÜTÜN DNS kayıtlarının ekran görüntüsünü alın; kayıt listesi ve e-posta denemesi
-      oradadır. Yayından 2 gün önce başlayın.
-  0.3 GRİ BULUT: WordPress ve e-posta kayıtlarının hepsi Cloudflare'de "DNS only" (gri bulut) kalmalı, turuncu DEĞİL.
-      Yalnız atölye Cloudflare'de çalışır. Sebep: proxy açılırsa e-posta durabilir, form koruması herkesi aynı IP
-      sanar (form kodu Cloudflare'in gerçek ziyaretçi IP başlığını okumuyor). Bu kod güncellenene kadar WordPress
-      kayıtları gri bulut kalır.
-  0.4 Cloudflare ayarları: SSL/TLS → "Full (strict)". Scrape Shield → "Email Address Obfuscation" KAPALI.
-      Speed → "Rocket Loader" KAPALI.
+  0.1 HijyenLab_Atolye_Kurulum.zip paketini açın, içindeki BENI_OKU.txt dosyasını ADIM 1'den ADIM 6'ya kadar izleyin:
+      alt alan adı, dosyalar, PHP 8.1 ya da üstü, ayar dosyası, zamanlanmış görev, kontrol. Veritabanı ve Node.js
+      gerekmez. Paket elinizde yoksa HijyenLab'dan isteyin. Talimatı alan adını Cloudflare'e taşımanızı ya da
+      "node kur.mjs" çalıştırmanızı istiyorsa o ESKİ pakettir; kullanmayın, yenisini isteyin.
+  0.2 KLASÖR YERİ: atölyenin web klasörü public_html'in DIŞINDA olmalı (BENI_OKU: atolye-sitesi/atolye). İçine
+      konursa 1.11'deki kurallar atölyeye de geçer. Atölyenin .htaccess dosyasını ana sitenin klasörüne
+      KOPYALAMAYIN: bütün siteyi Google'dan çıkarır.
+  0.3 DNS: hijyenlab.com'un DNS'i cPanel'den yönetiliyorsa atolye kaydı alt alan adıyla birlikte kendiliğinden açılır.
+      Başka yerdeyse yalnız BİR kayıt ekleyin: atolye → A → sunucunun IP adresi. Başka kayda dokunmayın.
+      Sonra cPanel → SSL/TLS Status → atolye.hijyenlab.com için sertifika çıktığını görün.
+  0.4 SATIŞ PANELİ ANAHTARI: ayar.php'deki atolye_anahtari en az 32 karakter olmalı; satış panelinin .env dosyasındaki
+      ATOLYE_ANAHTARI ile AYNI değer yazılır. Boşken atölyenin talep formu kapalı kalır. Panel daha kurulmadıysa
+      anahtarı şimdi üretin ve panelde de onu kullanın: cPanel → Terminal → openssl rand -hex 32
+      Panel kurulana kadar atölyeden gelen talepler sunucuda bekler, panel açılınca kendiliğinden gider. Bu yüzden
+      paneli en geç yayın günü kurun; yoksa HijyenLab gelen talepleri göremez.
   0.5 İsteğe bağlı ama önerilir: DMARC kaydı: _dmarc TXT "v=DMARC1; p=none". Önce DNS'te _dmarc kaydı var mı bakın.
       VARSA YENİSİNİ EKLEMEYİN, olanı değiştirmeyin: iki DMARC kaydı olursa ikisi de geçersiz sayılır.
       (Satış paneli talimatı da bu kaydı ister; aynı kayıttır, toplam BİR tane olmalı.)
   0.6 Formdan giden e-postalar için WP Mail SMTP bağlı olmalı (Ayarlar → WP Mail SMTP → test e-postası).
-  0.7 atolye alt adresinin DNS kaydını elle açmayın; atölye kurulumu kendisi açar.
-  0.8 Kabul: https://atolye.hijyenlab.com/?lang=tr ve https://atolye.hijyenlab.com/yd/?lang=en açılıyor;
-      /admin giriş istemeden açılmıyor; atölye paketinin klasöründe "node kur.mjs --canli" → "CANLI KONTROL TAMAM"
-      ve "SONUÇ: GEÇTİ".
-  0.9 Atölye arama sonuçlarında ayrıca çıkmasın: Cloudflare → hijyenlab.com → Rules → Transform Rules →
-      "Modify Response Header" → yeni kural:
-        Koşul: Hostname equals atolye.hijyenlab.com
-        İşlem: Set static · başlık adı X-Robots-Tag · değer noindex
-      Kaydedin. Kontrol: curl -sI "https://atolye.hijyenlab.com/?lang=tr" | grep -i x-robots → "x-robots-tag: noindex".
-      (Atölye koduna dokunulmaz. Bu kural yalnız atölye alt adresine uygulanır; www.hijyenlab.com etkilenmez.)
+  0.7 SUNUCU AYARLARI: X-Frame-Options sunucu GENELİNE eklenmesin (eklenirse atölye kutusu boş kalır; 1.11'deki blok
+      yalnız public_html içindir, o doğru). LiteSpeed Cache gibi bir sunucu önbelleği varsa atolye.hijyenlab.com için
+      kapalı olsun. Güvenlik duvarı WhatsApp, facebookexternalhit, LinkedInBot ve Twitterbot'u engellemesin.
+  0.8 Kabul (cPanel → Terminal; Terminal yoksa SSH ile):
+        php ~/atolye-sitesi/atolye-kapali/kontrol.php          → "SONUÇ: GEÇTİ"
+        php ~/atolye-sitesi/atolye-kapali/kontrol.php --canli  → "CANLI KONTROL TAMAM"
+      Panel daha kurulmadıysa birinci komutta YALNIZ "satış paneli ve anahtar" satırı HATA verebilir; panel kurulunca
+      komutu yeniden çalıştırın. Başka HATA satırı varsa ilerlemeyin.
+      Sonra telefonda da açın: https://atolye.hijyenlab.com/?lang=tr ve https://atolye.hijyenlab.com/yd/?lang=en
+  0.9 Atölye arama sonuçlarında ayrıca çıkmasın: ayar atölye paketinde hazırdır, bir şey yapmayın. Kontrol:
+      curl -sI "https://atolye.hijyenlab.com/?lang=tr" | grep -i x-robots → "x-robots-tag: noindex".
   Not: Atölye yalnız www.hijyenlab.com ve hijyenlab.com içinde açılır; deneme sitesinde kutu boş görünür, bu
   normaldir (deneme adresini bize yazarsanız geçici izin eklenir). Önbellek/güvenlik eklentileri iframe'i
-  engellememeli. Cloudflare'e geçiş geri alınmaz (ad sunucusunu geri çevirmek yine 1–2 gün); kalıcı sayın.
+  engellememeli.
 
 
 1. YAYINDAN 1 GÜN ÖNCE · HAZIRLIK (canlı sitede, yaklaşık 3 saat)
@@ -292,8 +299,7 @@ ForceType "text/plain; charset=utf-8"
       Bir de şunu deneyin: gizli pencere → önce WhatsApp'a basın → sonra "Kabul et". Önizlemede WhatsApp
       dönüşümü TEK kez tetiklenmeli.
 
-  2.7 ÖNBELLEK: WP Fastest Cache → "Tüm önbelleği sil" ve "Mobil önbelleği sil". Cloudflare'de bir şey
-      temizlemeye gerek yok (WordPress gri bulutta).
+  2.7 ÖNBELLEK: WP Fastest Cache → "Tüm önbelleği sil" ve "Mobil önbelleği sil".
       Sonra kopyaları önceden hazırlatın (yoksa 319 sayfanın her birinde ilk ziyaretçi, çoğu zaman da Google,
       yaklaşık 4 sn bekler):
       a) WP Fastest Cache → Ayarlar → "Preload" açık; ana sayfa ve Sayfalar (Pages) işaretli; dakikada 4 sayfa.
@@ -364,7 +370,7 @@ Sorunda: Araçlar → HijyenLab Kurulum → "Sonuç" kutusunun ekran görüntüs
   3.1 GA4 → Yönetici → Etkinlikler: 1.9'daki "Önemli etkinlik" listesinin işaretli olduğunu ve hl_numune, hl_atolye,
       hl_baskisiz, hl_atolye_whatsapp'ın işaretli OLMADIĞINI kontrol edin.
       hl_atolye_talep atölyeden gelen gerçek taleptir. hl_atolye_numune: atölyedeki numune formu gönderildi.
-      hl_atolye_whatsapp: atölyeden WhatsApp'a geçildi (icerik: teklif ya da yardim; yontem: mesaj ya da sistem).
+      hl_atolye_whatsapp: atölyeden WhatsApp'a geçildi (icerik: teklif ya da yardim; yontem: mesaj, sistem ya da eposta).
       hl_atolye_whatsapp Google Ads'e eklenmez (teklif talebi hl_atolye_talep ile zaten sayılır).
       hl_atolye_logo, hl_atolye_urun, hl_atolye_teklif, hl_atolye_paylas, hl_atolye_isitici (ısıtıcı eklendi)
       kendiliğinden gelir; işaretlemeyin.
@@ -418,8 +424,8 @@ Sorunda: Araçlar → HijyenLab Kurulum → "Sonuç" kutusunun ekran görüntüs
       kalabilir. GA4 yalnız çereze izin verenleri sayar, gerçek sayı daha yüksektir. Form ve WhatsApp mesajlarının
       sonundaki (#ChatGPT), (#Perplexity) gibi işaretler de aynı bilgiyi verir; silmeyin. (#G) Google reklamı,
       (#Google), (#Bing), (#Yandex) ise reklamsız arama demektir.
-  4.5 Atölye: Cloudflare → Workers → Metrikler (hata oranı); sorun olursa atölye paketindeki
-      BENI_OKU.txt → "GERİ DÖNÜŞ" bölümü.
+  4.5 Atölye: haftada bir "php ~/atolye-sitesi/atolye-kapali/kontrol.php" → "SONUÇ: GEÇTİ". Sorun olursa atölye
+      paketindeki BENI_OKU.txt → "GERİ DÖNÜŞ" bölümü.
   4.6 Search Console'da ürün sayfaları için "geçersiz öğe" (Ürün; "offers" eksik) görünebilir. Fiyat sitede
       yazılmadığı için BEKLENEN bir durumdur; düzeltmeye çalışmayın.
 
@@ -443,9 +449,10 @@ Sorunda: Araçlar → HijyenLab Kurulum → "Sonuç" kutusunun ekran görüntüs
         - GTM: Sürümler → 1.1'de not edilen sürüm → Yayınla. Eski gtag bloğunu geri koyun.
         - Önbellek: WP Fastest Cache → Tüm önbelleği sil + Mobil önbelleği sil.
         - Yönlendirmeler (Redirection) ve WPML/Elementor/önbellek ayar değişiklikleri kalabilir; zararsızdır.
-        - Cloudflare ve atölye geri alınmaz (kalıcı altyapı).
-  5.3 2. SEVİYE: 2.1'deki yedekten tam geri yükleme. Atölye talepleri ayrı veritabanında (Cloudflare D1) durur,
-      bundan etkilenmez.
+        - Atölyeye ve satış paneline dokunmayın; ayrı klasörlerde çalışırlar, bundan etkilenmezler.
+  5.3 2. SEVİYE: 2.1'deki yedekten tam geri yükleme. Atölye ve satış paneli bu yedeğe girmez. Yedeği yalnız
+      public_html'e ve WordPress veritabanına geri yükleyin; hesabın tamamını (cPanel tam yedek) geri yüklerseniz
+      panel ve bekleyen atölye talepleri de eski hâline döner.
 
 
 İSTEĞE BAĞLI (acelesi yok)

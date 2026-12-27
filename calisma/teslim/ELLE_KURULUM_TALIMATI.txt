@@ -2,7 +2,7 @@ HijyenLab · Site yenileme · ELLE KURULUM (YEDEK YÖNTEM)
 =======================================================
 YALNIZCA "HijyenLab Kurulum" eklentisi bir sebeple kullanılamazsa bu dosyayı izleyin (35–50 saat sürer).
 Normal yol: paketin kökündeki WEBMASTER_TALIMATI.txt (eklentiyle ≈ 1 iş günü).
-WEBMASTER_TALIMATI.txt'teki 0. ve 1. bölüm (Cloudflare gri bulut, yönlendirmeler, GTM, WPML, önbellek, yapay zekâ
+WEBMASTER_TALIMATI.txt'teki 0. ve 1. bölüm (Tasarım Atölyesi, yönlendirmeler, GTM, WPML, önbellek, yapay zekâ
 eklentilerini kapatma) ve 5. bölüm (geri dönüş) bu yolda da AYNEN geçerlidir.
 Aşağıdaki klasör adları bu klasörün (yedek-elle-kurulum/) içindekilerdir. arsiv/ klasöründen hiçbir şey yapıştırmayın.
 
@@ -108,9 +108,14 @@ AŞAMA 5 · TEMA VE SİTE AYARLARI (≈ 3 saat; Türkçe ana sayfa yayına girdi
       gerekmez. Temanın/Elementor'un Google Fonts çağrısını kapatın (Elementor → Ayarlar → Gelişmiş → Google
       Fonts "Kapalı"), Blinker iki kez yüklenmesin.
   5.7 Üst menüdeki telefon simgesi: "callto:00905425699869" yerine "tel:+905425699869", aria-label "Telefonla arayın".
-  5.8 robots.txt tek grup olsun:
+  5.8 robots.txt tam olarak şu olsun:
         User-agent: *
         Disallow: /wp-content/uploads/wpo/wpo-plugins-tables-list.json
+
+        User-agent: Yandex
+        Disallow: /wp-content/uploads/wpo/wpo-plugins-tables-list.json
+        Clean-param: urun&numune
+
         Sitemap: https://www.hijyenlab.com/sitemap_index.xml
   5.9 Logo: The7 → Header → Logo (Retina dahil) → 5-site-dosyalari/hijyenlab-logo-kobalt.svg (yedek: .png).
       Alt bilgideki beyaz logo aynı kalır.
@@ -147,14 +152,14 @@ AŞAMA 6 · SON KONTROL (≈ 2 saat) VE 4 HAFTA SONRA
   ("adim" parametresi: teklif_gorseli ya da talep), hl_atolye_paylas (tasarım/teklif indirme ve paylaşma; "yontem":
   png, pdf, sistem, whatsapp, eposta, baglanti; "icerik": tasarim ya da teklif), hl_atolye_isitici (ısıtıcı eklendi),
   hl_atolye_numune (atölyedeki numune formu gönderildi), hl_atolye_whatsapp (atölyeden WhatsApp'a geçiş; "icerik":
-  teklif ya da yardim; "yontem": mesaj ya da sistem) ve gerçek talep için hl_atolye_talep.
+  teklif ya da yardim; "yontem": mesaj, sistem ya da eposta) ve gerçek talep için hl_atolye_talep.
   GA4 → Yönetici → Etkinlikler'de "Önemli etkinlik" olarak yalnız şunları, yayından önce işaretleyin: hl_form,
   hl_atolye_talep, hl_atolye_numune, hl_whatsapp, hl_yazili_teklif, hl_tekrar_siparis, hl_telefon, hl_eposta.
   hl_numune, hl_atolye, hl_baskisiz ve hl_atolye_whatsapp'ı işaretlemeyin (WEBMASTER_TALIMATI.txt 1.9).
 
 
 EK A · TASARIM ATÖLYESİ (atolye.hijyenlab.com)
-  Eski bilgiler kaldırıldı. Atölye şirketin kendi Cloudflare hesabında çalışır ve siteden ÖNCE kurulur:
+  Eski bilgiler kaldırıldı. Atölye HijyenLab'ın kendi sunucusunda çalışır ve siteden ÖNCE kurulur:
   WEBMASTER_TALIMATI.txt 0. bölüm ve HijyenLab_Atolye_Kurulum.zip içindeki BENI_OKU.txt. Atölye hiçbir yapay zekâ servisine bağlı değildir;
   ek bir anahtar gerekmez.
 
