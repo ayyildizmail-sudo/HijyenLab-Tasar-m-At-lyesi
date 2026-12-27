@@ -688,7 +688,8 @@ def _talepten_oku(t) -> dict:
             "teslim_yeri": f"{ilce}, {sehir}" if ilce else sehir, "koku": n["koku"], "ozel_koku": n["ozel_koku"],
             "urun1": urun if urun in TEKLIF_URUNLERI else "", "adet1": adet if adet.isdigit() else "",
             "zemin1": zemin, "zemin_hex1": n["zemin_hex"] if zemin not in ("beyaz", "?") else "",
-            "baskisiz1": "1" if n["baskisiz"] else ""}
+            "baskisiz1": "1" if n["baskisiz"] else "", "isitici_adet": n["isitici_adet"] or "",
+            "isitici_tutar": tg.TH.tl(n["isitici_tutar"]) if n["isitici_tutar"] else ""}
 
 
 ADET_ANLASILMADI = "Adedi anlayamadım, rakamla yazın (ör. 20000)."
@@ -749,6 +750,19 @@ def _form_secenekleri(f) -> list[tg.Secenek]:
     return secenekler
 
 
+def _form_isitici(f) -> dict:
+    """Formdaki ısıtıcı adedi ve TL tutarı. Adet boş ya da 0 ise ısıtıcı eklenmez; tutar boşsa dolar fiyatı yazılır."""
+    adet, tutar = f.get("isitici_adet", "").strip(), f.get("isitici_tutar", "").strip()
+    if not adet or adet == "0":
+        return {}
+    if not re.fullmatch(r"[0-9]{1,3}", adet):
+        raise tg.TeklifHatasi("Isıtıcı adedini rakamla yazın (ör. 1).")
+    tl = kurallar.tl_oku(tutar)
+    if tutar and tl is None:
+        raise tg.TeklifHatasi("Isıtıcı tutarını anlayamadım, TL olarak yazın (ör. 17.052).")
+    return {"isitici_adet": int(adet), "isitici_tutar": tl}
+
+
 def _mail_resimleri(mail_id: int) -> list[str]:
     with vt.baglanti() as con:
         r = con.execute("SELECT ek_yollari FROM mail WHERE id=?", (mail_id,)).fetchone()
@@ -804,8 +818,9 @@ def teklif_yeni():
         uzanti = Path(dosya.filename or "").suffix.lower() if dosya and dosya.filename else ""
         secilen = f.get("hazir_logo", type=int)
         logo = None
-        secenekler, logosuz = [], False
+        secenekler, logosuz, isitici = [], False, {}
         try:
+            isitici = _form_isitici(f)
             secenekler = _form_secenekleri(f)
             logosuz = bool(secenekler) and all(s.baskisiz for s in secenekler)
         except tg.TeklifHatasi as h:
@@ -833,7 +848,7 @@ def teklif_yeni():
                     f.get("firma", ""), f.get("eposta", ""), f.get("teslim_yeri", ""), secenekler, logo,
                     kisi=f.get("kisi", ""), koku=f"{ozel_koku} (özel koku)" if ozel_koku else f.get("koku", ""),
                     gelen_mail_id=mail_id, musteri_id=talep["musteri_id"] if talep else None,
-                    atolye_id=talep["id"] if talep else None)
+                    atolye_id=talep["id"] if talep else None, **isitici)
             except tg.TeklifHatasi as h:
                 flash(f"Teklif hazırlanamadı: {h}")
             else:
@@ -867,6 +882,7 @@ def teklif_goster(tid):
                                 (tid,)).fetchall()
         talep = con.execute("SELECT * FROM atolye_talep WHERE id=?", (t["atolye_id"],)).fetchone() if t["atolye_id"] else None
     return render_template("teklif.html", t=t, satirlar=json.loads(t["satirlar"]), taslaklar=taslaklar,
+                           isitici=json.loads(t["isitici"] or "null"),
                            fark=islemler.atolye_tutar_farki(t, talep) if talep else None,
                            durumlar=TEKLIF_DURUM, tl=islemler.th.tl, takip_gun=AYAR.teklif_takip_gun)
 
@@ -897,6 +913,10 @@ def teklif_islem(tid, islem):
             yeni = islemler.teklif_yenile(tid)
             flash("Teklif bugünkü fiyatlarla yenilendi. Görseli ve fiyatı kontrol edin; uygunsa mail taslağını oluşturun. "
                   "Siz onaylamadan gitmez.")
+            with vt.baglanti() as con:
+                if con.execute("SELECT isitici FROM teklif WHERE id=?", (yeni,)).fetchone()["isitici"]:
+                    flash("Isıtıcının TL tutarı eski kurla olduğu için dolar fiyatı yazıldı, toplama girmedi. "
+                          "TL yazmak isterseniz 'Yeni teklif' ile hazırlayın.")
             return redirect(url_for("teklif_goster", tid=yeni))
         elif islem in ("kabul", "ret", "gonderildi"):
             islemler.teklif_durumu(tid, islem)

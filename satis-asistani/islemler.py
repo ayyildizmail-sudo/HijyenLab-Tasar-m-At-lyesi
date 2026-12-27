@@ -918,10 +918,12 @@ def _tr_tarih(gun: str) -> str:
 
 def teklif_olustur(firma: str, eposta_adresi: str, teslim_yeri: str, secenekler: list["tg.Secenek"],
                    logo_yolu: str | Path | None, kisi: str = "", koku: str = "", musteri_id: int | None = None,
-                   gelen_mail_id: int | None = None, atolye_id: int | None = None) -> int:
+                   gelen_mail_id: int | None = None, atolye_id: int | None = None,
+                   isitici_adet: int | None = None, isitici_tutar: float | None = None) -> int:
     """Teklif görselini üretir ve kaydeder. Mail göndermez. Dönüş: teklif id.
     Hata olursa tg.TeklifHatasi (kullanıcıya gösterilecek açıklama) fırlatır."""
     eposta_adresi = (eposta_adresi or "").strip().lower()
+    isitici = tg.isitici_hazirla(isitici_adet, isitici_tutar, [s.urun for s in secenekler])
     with vt.baglanti() as con:
         for _ in range(5):   # aynı anda iki teklif aynı numarayı almasın: numara önce ayrılır
             no = vt.yeni_teklif_no(con)
@@ -937,7 +939,8 @@ def teklif_olustur(firma: str, eposta_adresi: str, teslim_yeri: str, secenekler:
         dizin = TEKLIF_KLASORU / no
         try:
             sonuc = tg.olustur(no, firma, teslim_yeri, secenekler, Path(logo_yolu) if logo_yolu else None, dizin,
-                               alt_baslik=" · ".join(x for x in (kisi.strip(), teslim_yeri.strip()) if x), koku=koku)
+                               alt_baslik=" · ".join(x for x in (kisi.strip(), teslim_yeri.strip()) if x), koku=koku,
+                               isitici=isitici)
         except Exception:
             con.execute("DELETE FROM teklif WHERE id=?", (tid,))
             con.commit()
@@ -949,13 +952,13 @@ def teklif_olustur(firma: str, eposta_adresi: str, teslim_yeri: str, secenekler:
                                                            ilce=teslim_yeri, kaynak="teklif")
         con.execute(
             "UPDATE teklif SET musteri_id=?, gelen_mail_id=?, firma=?, kisi=?, eposta=?, teslim_yeri=?, koku=?, "
-            "secenekler=?, satirlar=?, genel_toplam=?, gorsel=?, tarih=?, gecerlilik=?, logo_yolu=?, atolye_id=?, "
+            "secenekler=?, satirlar=?, genel_toplam=?, gorsel=?, tarih=?, gecerlilik=?, logo_yolu=?, atolye_id=?, isitici=?, "
             "durum='hazirlandi' WHERE id=?",
             (musteri_id, gelen_mail_id, firma.strip(), kisi.strip(), eposta_adresi, teslim_yeri.strip(),
              koku.strip(), json.dumps([s.__dict__ for s in secenekler], ensure_ascii=False),
              json.dumps(sonuc["satirlar"], ensure_ascii=False), sonuc["genel_toplam"], str(sonuc["jpg"]),
              bugun.isoformat(), tg.gecerlilik_tarihi(bugun).isoformat(), str(logo_yolu) if logo_yolu else None,
-             atolye_id, tid),
+             atolye_id, json.dumps(isitici) if isitici else None, tid),
         )
         if musteri_id:
             con.execute("UPDATE musteri SET durum='ilgileniyor', son_temas=? WHERE id=? "
@@ -971,6 +974,7 @@ def teklif_yenile(teklif_id: int) -> int:
         raise tg.TeklifHatasi("Teklif bulunamadı.")
     alanlar = tg.Secenek.__dataclass_fields__
     secenekler = [tg.Secenek(**{k: v for k, v in s.items() if k in alanlar}) for s in json.loads(t["secenekler"])]
+    isitici = json.loads(t["isitici"] or "null") or {}      # eski kurla hesaplanan TL yenilenmez: dolar fiyatı yazılır
     logo = None
     if not all(s.baskisiz for s in secenekler):
         adaylar = [t["logo_yolu"], *sorted((TEKLIF_KLASORU / t["teklif_no"]).glob("logo[0-9].png"))]
@@ -979,7 +983,7 @@ def teklif_yenile(teklif_id: int) -> int:
             raise tg.TeklifHatasi("Eski teklifin logo dosyası bulunamadı; 'Yeni teklif' ile logoyu yükleyerek hazırlayın.")
     return teklif_olustur(t["firma"], t["eposta"] or "", t["teslim_yeri"] or "", secenekler, logo, kisi=t["kisi"] or "",
                           koku=kr.koku_yazimi(t["koku"]), musteri_id=t["musteri_id"], gelen_mail_id=t["gelen_mail_id"],
-                          atolye_id=t["atolye_id"])
+                          atolye_id=t["atolye_id"], isitici_adet=isitici.get("adet"))
 
 
 def _hepsi_baskisiz(t) -> bool:
@@ -993,7 +997,7 @@ def atolye_tutar_farki(t, talep) -> dict | None:
     satirlar = json.loads(t["satirlar"])
     if n["tutar"] is None or not satirlar:
         return None
-    toplam = [s["toplam"] - (0 if n["klise_dahil"] else s["klise"]) for s in satirlar]
+    toplam = [s["toplam"] - s.get("isitici", 0) - (0 if n["klise_dahil"] else s["klise"]) for s in satirlar]
     en_yakin = min(toplam, key=lambda x: abs(x - n["tutar"]))
     return {"gorulen": n["tutar_metni"], "bizim": en_yakin, "fark": round(en_yakin - n["tutar"], 2),
             "klise_dahil": n["klise_dahil"]}

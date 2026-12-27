@@ -118,6 +118,34 @@ def logo_hazirla(kaynak: Path, hedef: Path, renk: str = "orijinal") -> Path:
     return hedef
 
 
+# --- Isıtıcı dolap ------------------------------------------------------------------
+
+EN_FAZLA_ISITICI = 100
+
+
+def isitici_hazirla(adet: int | None, tutar: float | None, urun_kodlari: list[str]) -> dict | None:
+    """Teklife eklenen ısıtıcı dolap. tutar: TL, KDV hariç, kargo dahil; toplama girer. tutar yoksa dolar fiyatı
+    yazılır ve toplama girmez (panel kur bilmez). Havluyla birlikte indirimli fiyat geçerlidir."""
+    if not adet:
+        return None
+    if not 1 <= adet <= EN_FAZLA_ISITICI:
+        raise TeklifHatasi(f"Isıtıcı adedi 1 ile {EN_FAZLA_ISITICI} arasında olmalı.")
+    u = fiyatlar()["ek_urunler"]["ISITICI_RTD23A"]
+    indirimli = any(k != "BM21" for k in urun_kodlari)
+    kargo = u["kargo_tl"] * adet
+    if tutar is not None and tutar <= kargo:
+        raise TeklifHatasi("Isıtıcı tutarı çok düşük: toplam TL tutarını yazın (KDV hariç, kargo dahil).")
+    return {"adet": adet, "tutar": tutar, "usd": u["havluyla_fiyat"] if indirimli else u["fiyat"], "kargo": kargo,
+            "indirimli": indirimli}
+
+
+def _isitici_satiri(i: dict) -> tuple[str, str]:
+    ad = f"Isıtıcı ({i['adet']} adet" + (", %10 indirimli" if i["indirimli"] else "")
+    if i["tutar"] is None:
+        return ad + ")", f"{TH.tl(i['usd'] * i['adet'])} $ + {TH.tl(i['kargo'])} TL kargo"
+    return ad + ", kargo dahil)", f"{TH.tl(i['tutar'])} TL"
+
+
 # --- Hesap ----------------------------------------------------------------
 
 def _renk_metni(renkler: list[str], zemin: str) -> str:
@@ -313,11 +341,15 @@ def _sayfa(v: dict, x: list[dict], olcek: float) -> tuple[_Tuval, bool]:
     """Sayfayı çizer. olcek: ürün görsellerinin küçültme katsayısı. Dönüş: (tuval, sığdı mı)."""
     c = _Tuval()
     sol, gen = 34, SAYFA_G - 68
+    isi = v.get("isitici")
+    isi_satir = [_isitici_satiri(isi)] if isi else []
+    isi_tl = (isi["tutar"] or 0) if isi else 0
+    isi_haric = bool(isi) and isi["tutar"] is None
     # Üst bant
-    bas_h = 110 + 40 * 1.21 + 6 + 2 * 21 * 1.45 + 24
+    blok_y = 40 if isi and len(x) == 3 else 110      # üç seçenek + ısıtıcı satırı sayfaya sığsın
+    bas_h = blok_y + 40 * 1.21 + 6 + 2 * 21 * 1.45 + 24
     c.kutu(0, 0, SAYFA_G, bas_h, dolgu=R_ZEMIN)
     c.kutu(0, bas_h, SAYFA_G, 5, dolgu=R_CIZGI)
-    blok_y = 110
     logo = Image.open(HL_LOGO).convert("RGBA")
     blok_h = 40 * 1.21 + 6 + 2 * 21 * 1.45
     c.resim(logo, sol, blok_y + (blok_h - 70) / 2, 70 * logo.width / logo.height)
@@ -374,7 +406,7 @@ def _sayfa(v: dict, x: list[dict], olcek: float) -> tuple[_Tuval, bool]:
             _cipler(c, ciplar, y + 4 + 28 * 1.21 + 12, sol, gen)
         ekle(ust_blok_h, ust_blok)
 
-        tablo = _tablo(h, v["teslim_yeri"], x[0]["renk_sayisi"], s.cmyk)
+        tablo = _tablo(h, v["teslim_yeri"], x[0]["renk_sayisi"], s.cmyk) + isi_satir
         sat_h = 30 * 1.21 + 26 + 1
 
         def tablo_ciz(y):
@@ -394,9 +426,9 @@ def _sayfa(v: dict, x: list[dict], olcek: float) -> tuple[_Tuval, bool]:
             sol_blok = 28 * 1.21 + 4 + 2 * 22 * 1.21
             yy = y + (top_h - sol_blok) / 2
             c.yazi(sol + 12 + 28, yy, "Genel toplam", 28, 700, R_KOYU)
-            c.yazi(sol + 12 + 28, yy + 28 * 1.21 + 4, "KDV dahil değildir", 22, renk=R_IKINCIL)
+            c.yazi(sol + 12 + 28, yy + 28 * 1.21 + 4, "KDV ve ısıtıcı dahil değildir" if isi_haric else "KDV dahil değildir", 22, renk=R_IKINCIL)
             c.yazi(sol + 12 + 28, yy + 28 * 1.21 + 4 + 22 * 1.21, "Teklif 15 gün geçerlidir", 22, renk=R_IKINCIL)
-            c.yazi(sol + gen - 28, y + (top_h - 60 * 1.21) / 2, f"{TH.tl(h.toplam)} TL", 60, 700, R_KOYU, hiza="sag")
+            c.yazi(sol + gen - 28, y + (top_h - 60 * 1.21) / 2, f"{TH.tl(h.toplam + isi_tl)} TL", 60, 700, R_KOYU, hiza="sag")
         ekle(top_h, toplam)
     else:
         ad_satir, ad_b = _ad_sigdir(v["musteri"], gen)
@@ -418,7 +450,7 @@ def _sayfa(v: dict, x: list[dict], olcek: float) -> tuple[_Tuval, bool]:
             im_g = min(400, 330 * olcek * urun_im.width / urun_im.height)
             im_h = im_g * urun_im.height / urun_im.width
             satirlar = [(f"{TH.tl(h.adet)} adet / {h.koli} koli × {TH.tl(h.birim)} TL", f"{TH.tl(h.urun_bedeli)} TL")]
-            satirlar += _tablo(h, v["teslim_yeri"], y_["renk_sayisi"], s.cmyk)[3:]
+            satirlar += _tablo(h, v["teslim_yeri"], y_["renk_sayisi"], s.cmyk)[3:] + isi_satir
             etiket = s.etiket or f"SEÇENEK {i} · {s.zemin.upper()} ZEMİN"
             p = f"{h.urun} · {y_['renk_metni']}"
             kart_h = 6 + im_h - 18 + (20 * 1.21 + 6) + 6 + 26 * 1.21 + 4 + len(satirlar) * 20 * 1.5 + 6 + 2 + 6 + 40 * 1.21 + 14 + 4
@@ -440,8 +472,8 @@ def _sayfa(v: dict, x: list[dict], olcek: float) -> tuple[_Tuval, bool]:
                 yy += 6
                 c.kutu(sol + 24, yy, gen - 48, 2, dolgu=R_KENAR)
                 yy += 2 + 6
-                c.yazi(sol + 24, yy + 40 * 1.21 - 20 * 1.21 - 4, "Toplam (KDV hariç)", 20, 700, R_KOYU)
-                c.yazi(sol + gen - 24, yy, f"{TH.tl(h.toplam)} TL", 40, 700, R_KOYU, hiza="sag")
+                c.yazi(sol + 24, yy + 40 * 1.21 - 20 * 1.21 - 4, "Toplam (KDV ve ısıtıcı hariç)" if isi_haric else "Toplam (KDV hariç)", 20, 700, R_KOYU)
+                c.yazi(sol + gen - 24, yy, f"{TH.tl(h.toplam + isi_tl)} TL", 40, 700, R_KOYU, hiza="sag")
             ekle(kart_h, kart)
 
         def not_ortada(y):
@@ -475,6 +507,8 @@ def jpg_ciz(v: dict, x: list[dict], jpg_yolu: Path) -> Path:
         if sigdi or olcek <= 0.3:
             break
         olcek -= 0.03
+    if not sigdi:       # yarım görsel müşteriye gitmesin
+        raise TeklifHatasi("Teklif tek sayfaya sığmadı. Seçenek sayısını azaltın ya da firma adını kısaltın.")
     c.im.save(jpg_yolu, quality=92)
     return jpg_yolu
 
@@ -486,7 +520,7 @@ def gecerlilik_tarihi(tarih: date, gun: int | None = None) -> date:
 
 
 def olustur(teklif_no: str, musteri: str, teslim_yeri: str, secenekler: list[Secenek], logo: Path | None,
-            dizin: Path, alt_baslik: str = "", koku: str = "", tarih: date | None = None) -> dict:
+            dizin: Path, alt_baslik: str = "", koku: str = "", tarih: date | None = None, isitici: dict | None = None) -> dict:
     """Teklif görselini üretir. Dönüş: {'jpg': Path, 'satirlar': [...], 'genel_toplam': float}"""
     if not 1 <= len(secenekler) <= 3:
         raise TeklifHatasi("Teklifte 1 ile 3 arasında seçenek olmalı.")
@@ -523,11 +557,12 @@ def olustur(teklif_no: str, musteri: str, teslim_yeri: str, secenekler: list[Sec
                       "renk_metni": "Baskısız" if s.baskisiz else "Çok renkli baskı" if s.cmyk else
                       _renk_metni(s.renkler, s.zemin)})
     v = {"teklif_no": teklif_no, "tarih": tarih.strftime("%d.%m.%Y"), "musteri": musteri.strip(),
-         "alt_baslik": alt_baslik.strip(), "teslim_yeri": teslim_yeri.strip(), "koku": koku.strip()}
+         "alt_baslik": alt_baslik.strip(), "teslim_yeri": teslim_yeri.strip(), "koku": koku.strip(), "isitici": isitici}
+    isi_tl = (isitici["tutar"] or 0) if isitici else 0
     guvenli_ad = "".join(c if c.isalnum() else "_" for c in musteri.strip())[:40].strip("_") or "Teklif"
     jpg = jpg_ciz(v, hazir, dizin / f"{guvenli_ad}_Fiyat_Teklifi_{teklif_no}.jpg")
     satirlar = [{"urun": y["h"].urun + (" (baskısız)" if y["s"].baskisiz else ""), "kod": y["s"].urun, "renk_sayisi": y["renk_sayisi"], "zemin": y["s"].zemin, "adet": y["h"].adet,
                  "koli": y["h"].koli, "birim": y["h"].birim, "urun_bedeli": y["h"].urun_bedeli,
-                 "kargo": y["h"].kargo, "klise": y["h"].klise, "toplam": y["h"].toplam, "notlar": y["h"].notlar}
+                 "kargo": y["h"].kargo, "klise": y["h"].klise, "isitici": isi_tl, "toplam": y["h"].toplam + isi_tl, "notlar": y["h"].notlar}
                 for y in hazir]
     return {"jpg": jpg, "satirlar": satirlar, "genel_toplam": max(s["toplam"] for s in satirlar)}

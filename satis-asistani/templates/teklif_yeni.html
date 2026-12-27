@@ -61,6 +61,15 @@
     </div>
   </div>
   {% endfor %}
+  {% set isi = fiyat.ek_urunler.ISITICI_RTD23A %}
+  <div class="kart">
+    <h3>Isıtıcı dolap <span class="soluk">(isteğe bağlı; teklife ayrı satır olarak eklenir)</span></h3>
+    <div class="izgara">
+      <label>Adet (boşsa eklenmez)<br><input name="isitici_adet" value="{{ on.isitici_adet or '' }}" inputmode="numeric" maxlength="3" style="width:100%"></label>
+      <label>Toplam tutar, TL (KDV hariç, kargo dahil)<br><input name="isitici_tutar" value="{{ on.isitici_tutar or '' }}" placeholder="ör. 17.052" style="width:100%"></label>
+    </div>
+    <p class="soluk">Adet başına {{ isi.fiyat }} $; havluyla birlikte %10 indirimli {{ isi.havluyla_fiyat }} $. Kargo adet başına {{ isi.kargo_tl }} TL. Tutarı boş bırakırsanız teklife dolar fiyatı yazılır ve toplama girmez.</p>
+  </div>
   <p><button>Teklif görselini hazırla</button> <span class="soluk">Mail gönderilmez; önce görseli görürsünüz.</span></p>
 </form>
 <script>

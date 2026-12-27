@@ -180,7 +180,8 @@ EK_SUTUNLAR = {
     "taslak": {"orijinal_metin": "TEXT", "profil_surumu": "TEXT", "bulgular": "TEXT", "hesaplanan_teklif": "TEXT",
                "ekler": "TEXT", "teklif_id": "INTEGER",
                "mesaj_id": "TEXT", "gonderme_baslangic": "REAL"},   # gönderim yarım kalırsa ne gittiği bilinsin
-    "teklif": {"logo_yolu": "TEXT", "atolye_id": "INTEGER", "onceki_durum": "TEXT"},
+    "teklif": {"logo_yolu": "TEXT", "atolye_id": "INTEGER", "onceki_durum": "TEXT",
+               "isitici": "TEXT"},                 # teklife eklenen ısıtıcı dolap (JSON: adet, tutar, usd, kargo)
     "atolye_talep": {"musteri_id": "INTEGER", "taslak_id": "INTEGER", "islem_notu": "TEXT",
                      "talep_no": "TEXT"},
 }

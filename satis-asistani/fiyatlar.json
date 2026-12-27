@@ -86,6 +86,8 @@
     "ISITICI_RTD23A": {
       "ad": "Islak havlu ısıtıcı dolap (RTD-23A)",
       "fiyat": 360,
+      "havluyla_fiyat": 324,
+      "havluyla_not": "aynı teklifte havluyla %10 indirim; ıslak mendil (BM21) havlu sayılmaz",
       "para_birimi": "USD",
       "kdv_dahil_degil": true,
       "kargo_tl": 350,

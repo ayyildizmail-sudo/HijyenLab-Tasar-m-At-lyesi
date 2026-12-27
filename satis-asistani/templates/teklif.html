@@ -19,6 +19,9 @@
         {% for n in s.notlar %}<tr><td colspan="8" class="soluk">Not: {{ n }}</td></tr>{% endfor %}
         {% endfor %}
       </table></div>
+      {% if isitici %}<div class="bilgi"><b>Isıtıcı dolap:</b> {{ isitici.adet }} adet ·
+        {% if isitici.tutar is not none %}{{ tl(isitici.tutar) }} TL (KDV hariç, kargo dahil). Yukarıdaki toplama dahildir. <span class="soluk">Adet başına {{ isitici.usd }} $ için kur: {{ tl(((isitici.tutar - isitici.kargo) / isitici.adet / isitici.usd)|round(2)) }} TL</span>
+        {% else %}{{ tl(isitici.usd * isitici.adet) }} $ + {{ tl(isitici.kargo) }} TL kargo (KDV hariç). Toplama dahil değildir.{% endif %}</div>{% endif %}
       {% if fark %}<div class="{{ 'uyari' if fark.fark|abs >= 1 else 'bilgi' }}"><b>Müşterinin gördüğü tutar:</b> {{ fark.gorulen }}
         {% if fark.fark|abs >= 1 %}<br><b>Bu teklif farklı:</b> {{ tl(fark.bizim) }} TL{% if not fark.klise_dahil %} (klişe hariç){% endif %}, müşterinin gördüğünden {{ tl(fark.fark|abs) }} TL {{ 'fazla' if fark.fark > 0 else 'az' }}. Göndermeden önce adet, zemin ve renkleri kontrol edin.
         {% else %}<br>Bu teklifle aynı.{% endif %}</div>{% endif %}

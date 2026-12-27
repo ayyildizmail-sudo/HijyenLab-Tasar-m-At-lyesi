@@ -51,6 +51,8 @@ Teklif isteyen mailde resim eki (logo) varsa asistan onu kaydeder; teklif formun
 
 Teklif dosyaları `teklifler/` klasöründe durur. Görsel Pillow ile doğrudan çizilir; tarayıcı (Chrome) gerekmez. Yazı tipi (Inter, SIL OFL lisanslı) `fontlar/` klasöründe pakette gelir. Oshibori fiyatı dolar bazlı olduğu için otomatik hesaplanmaz.
 
+**Isıtıcı dolap:** Teklif formunun altında adet ve TL tutar (KDV hariç, kargo dahil) yazılırsa teklife ayrı satır olarak eklenir ve toplama girer. Atölye'den ısıtıcılı talep gelirse ikisi de kendiliğinden dolar; değiştirebilir ya da adedi silip kaldırabilirsiniz. Fiyat 360 $, havluyla birlikte %10 indirimle 324 $; kargo adet başına 350 TL. Tutar boşsa dolar fiyatı yazılır ve toplama girmez.
+
 ## Rapor
 
 **Rapor** sayfası son 7 gün, 30 gün veya tüm zamanlar için hunisi gösterir: tanıtım gönderildi → telefonla ulaşıldı → cevap geldi → teklif hazırlandı → gönderildi → kabul. Cevap oranı, teklif→kabul oranı, cevap bekleyen ve kabul edilen teklif tutarı ve sektöre göre tablo da burada. Hangi sektörün daha çok cevap verdiğine bakıp müşteri bulmayı ona göre yönlendirin.

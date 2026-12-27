@@ -572,6 +572,12 @@ def imza_en() -> str:
 YURT_DISI_KOKU_KOLI_OSHIBORI, YURT_DISI_KOKU_KOLI = 36, 72
 
 
+def tl_oku(yazi: str) -> float | None:
+    """'17.052,00 TL' / '17052' -> 17052.0; tutar olarak okunamıyorsa None."""
+    m = re.fullmatch(r"(\d{1,3}(?:\.\d{3})+|\d+)(?:,(\d{1,2}))?\s*(?:TL)?", (yazi or "").strip(), re.I)
+    return float(m[1].replace(".", "") + "." + (m[2] or "0")) if m else None
+
+
 def atolye_notu(notlar: str) -> dict:
     """Atölye'nin "Başlık: değer" satırları -> sözlük. Yalnız satır başındaki başlıklar okunur; olmayan alan boştur."""
     satirlar = {}
@@ -582,7 +588,8 @@ def atolye_notu(notlar: str) -> dict:
     d = {"baskisiz": satirlar.get("Baskı", "").lower().startswith("baskısız"), "koku": koku_yazimi(satirlar.get("Koku", "")),
          "ozel_koku": satirlar.get("Özel koku", ""), "zemin": "", "zemin_hex": "", "zemin_pantone": "",
          "renk_sayisi": None, "tutar": None, "tutar_metni": satirlar.get("Müşterinin gördüğü tutar", ""),
-         "klise_dahil": True, "dil": atolye_dili(notlar), "yurt_disi": yurt_disi_mi(notlar)}
+         "klise_dahil": True, "dil": atolye_dili(notlar), "yurt_disi": yurt_disi_mi(notlar),
+         "isitici_adet": None, "isitici_tutar": None}
     m = re.match(r"(Beyaz|Renkli)(?:\s*\((.+)\))?", satirlar.get("Zemin", ""))
     if m:
         d["zemin"] = m.group(1).lower()
@@ -598,6 +605,9 @@ def atolye_notu(notlar: str) -> dict:
     if m:
         d["tutar"] = float(m.group(1).replace(".", "") + "." + (m.group(2) or "0"))
         d["klise_dahil"] = "klişe hariç" not in d["tutar_metni"]
+    m = re.match(r"(\d{1,3}) adet(?: · ([\d.,]+ TL))?", satirlar.get("Isıtıcı", ""))   # tutar kargo dahil, havlu tutarına ek
+    if m and int(m[1]):
+        d["isitici_adet"], d["isitici_tutar"] = int(m[1]), tl_oku(m[2] or "")
     return d
 
 
