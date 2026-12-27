@@ -71,6 +71,7 @@ else
       "$UYG/.env.example" > "$UYG/.env"
   chmod 600 "$UYG/.env"
   say ".env: oluşturuldu (izin 600; MAIL_SIFRESI, PANEL_SIFRESI, DIS_YEDEK_ADRESI ve YEDEK_SIFRESI boş — Hakan Bey dolduracak)"
+  say "ATOLYE_ANAHTARI boş: Atölye'nin ayar.php dosyasındaki değerin aynısını siz yazın, sonra Restart (BENI_OKU, 4. adım)"
 fi
 
 # 3b) .env'de veritabanı/yedek yolu değiştirildiyse onlar da web kökünde olmamalı

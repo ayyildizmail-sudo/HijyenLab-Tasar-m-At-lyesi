@@ -10,7 +10,8 @@ Veritabanı (SQLite), Node, PHP, root GEREKMEZ.
 .env ve veritabanı korunur. Bu sürümde yapay zekâ yok; .env'de ANTHROPIC_API_KEY satırı varsa silin.
 
 ÜÇ PAKETİN SIRASI: 1. Tasarım Atölyesi (kurulumu kendi paketindeki notta)  2. Yeni site
-3. Bu paket (satış paneli)  4. Atölye ile panelin bağlanması (Atölye paketinin son adımı; anahtarı Hakan Bey girer).
+3. Bu paket (satış paneli). Paneli EN GEÇ SİTENİN YAYIN GÜNÜ kurun (daha önce de olur): o zamana kadar
+Atölye'den gelen talepler sunucuda bekler, Hakan Bey göremez.
 
 1) Alt alan adı
    a) cPanel > Domains: panel.hijyenlab.com oluşturun.
@@ -42,6 +43,14 @@ Veritabanı (SQLite), Node, PHP, root GEREKMEZ.
    saatlik cron'u ekler, uygulamayı yeniden başlatır. 2-3 dakika sürer.
    (Terminal yoksa: KURULUM.md'deki elle kurulum adımları.)
 
+   ATÖLYE ANAHTARI (kur.sh bittikten sonra; bunu SİZ yazarsınız, Hakan Bey değil):
+   Atölye'yi kurarken ayar.php dosyasındaki atolye_anahtari satırına yazdığınız değerin AYNISINI
+   hijyenlab-satis-asistani/satis-asistani/.env dosyasındaki ATOLYE_ANAHTARI= satırına yazın.
+   Daha üretmediyseniz Terminal'de: openssl rand -hex 32     (çıkan değeri iki dosyaya da yazın)
+   Sonra Setup Python App > Restart. İki değer aynı değilse ya da biri boşsa talepler panele ulaşmaz.
+   Kontrol: php ~/atolye-sitesi/atolye-kapali/kontrol.php  ("satış paneli ve anahtar" satırı HATA vermemeli)
+   Anahtarı mail ya da mesajla kimseye göndermeyin.
+
 5) DNS: yalnız DMARC eksik (24.12.2026'da kontrol edildi; SPF ve DKIM zaten var)
    Nereye: cPanel > Zone Editor.
    Tür: TXT   Ad: _dmarc   Değer: v=DMARC1; p=none     (yalnız izleme; mail engellemez)
@@ -60,7 +69,8 @@ Veritabanı (SQLite), Node, PHP, root GEREKMEZ.
    c) Tanıtım mailleri için ayrı bir satis@hijyenlab.com kutusu açmayı düşünüyoruz (info@'nun itibarı korunsun diye).
       Uygun görürseniz açın ve bize haber verin; şifresini Hakan Bey girecek, panel ayarını biz yapacağız.
 
-Bu kadar. Şifreleri (mail şifresi, panel şifresi, yedek şifresi) Hakan Bey kendisi girecek;
+Bu kadar. Şifreleri (mail şifresi, panel şifresi, yedek şifresi) Hakan Bey kendisi girecek
+(Atölye anahtarı bunlardan değildir, onu siz yazarsınız: 4. adım);
 size ve bize iletilmiyor. Panel şifresi en az 16 karakter olmalı, kısaysa panel açılmaz.
 
 Yeni sitede kullanılabilecek dosyalar (yeni site paketinin talimatı farklıysa o geçerlidir):

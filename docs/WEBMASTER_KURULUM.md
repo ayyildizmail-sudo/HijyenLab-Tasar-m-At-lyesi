@@ -7,7 +7,7 @@ hijyenlab.com hostingimize (cPanel) bir web uygulaması kurmamız gerekiyor. Her
 (Sitede/sosyal medyada yayınlanacak video: tanitim/video/HijyenLab_tanitim.mp4, dikey 1080x1920, 40 sn; kapak görseli: tanitim/video/HijyenLab_tanitim_kapak.jpg. Yeni site paketinin talimatı farklıysa o geçerlidir.)
 (Not: tanitim/ klasöründeki .js.txt dosyaları yalnız katalog PDF'lerini ve videoyu yeniden üretmek içindir; Gmail .js içeren ZIP'leri engellediği için uzantıları böyle. Kurulumda bir şey yapmanız gerekmez.)
 
-Üç paket birlikte geliyor. Sıra: 1. Tasarım Atölyesi (kurulumu kendi paketindeki notta), 2. Yeni site, 3. Bu paket, 4. Atölye ile panelin bağlanması (Atölye paketinin son adımı; anahtarı Hakan Bey girer).
+Üç paket birlikte geliyor. Sıra: 1. Tasarım Atölyesi (kurulumu kendi paketindeki notta), 2. Yeni site, 3. Bu paket. Paneli EN GEÇ SİTENİN YAYIN GÜNÜ kurun (daha önce de olur): o zamana kadar Atölye'den gelen talepler sunucuda bekler, Hakan Bey göremez.
 
 == 1) UYGULAMA NEDİR? ==
 
@@ -58,6 +58,12 @@ Klasör yapısı (ZIP açılınca):
      PANEL_HTTPS=1
      CIKIS_URL_KOK=https://panel.hijyenlab.com/cik
      (CIKIS_URL_KOK zorunludur: https ile başlamazsa uygulama canlı tanıtım maili göndermez.)
+   Atölye bağlantısı (bu satırı SİZ yazarsınız):
+     ATOLYE_ANAHTARI=   (Atölye'nin ayar.php dosyasındaki atolye_anahtari ile AYNI değer, en az 32 karakter)
+     Daha üretmediyseniz Terminal'de  openssl rand -hex 32  yazın, çıkan değeri iki dosyaya da koyun. Biri boşsa ya da
+     iki değer farklıysa talepler panele ulaşmaz. Anahtarı mail ya da mesajla kimseye göndermeyin.
+     Kaydedince Setup Python App'te "Restart" yapın, sonra kontrol edin: php ~/atolye-sitesi/atolye-kapali/kontrol.php
+     ("satış paneli ve anahtar" satırı HATA vermemeli).
    Şu iki satırı BOŞ bırakın, Hakan Bey kendisi dolduracak (şifreleri bize ve size iletmiyor):
      MAIL_SIFRESI=   (info@hijyenlab.com'un mail şifresi)
      PANEL_SIFRESI=   (panel giriş şifresi, EN AZ 16 karakter; kısaysa panel açılmaz)
