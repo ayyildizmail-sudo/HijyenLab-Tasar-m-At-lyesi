@@ -76,7 +76,7 @@ RU  Adres:     /ru/podogrevatel-vlazhnyh-polotenec/
     Açıklama:  Подогреватель BM41 с термостатом держит упакованные влажные полотенца и oshibori при 70–80°C. 60–70 упаковок, две корзины из нержавейки, УФ-лампа.
 
 RO  Adres:     /ro/incalzitor-servetele-umede/
-    Başlık:    Încălzitor de șervețele umede BM41 | HijyenLab
+    Başlık:    Încălzitor de prosoape și șervețele umede BM41 | HijyenLab
     Açıklama:  Încălzitorul BM41 menține șervețelele umede ambalate și oshibori la 70–80°C, cu termostat. Capacitate de 60–70 de pachete, două coșuri inox, lampă UV.
 
 AR  Adres:     /ar/hot-towel-warmer/
@@ -92,7 +92,7 @@ BG  Adres:     /bg/nagrevatel-za-mokri-karpi/
     Açıklama:  BM41 поддържа опаковани мокри кърпи и oshibori топли при около 70–80°C с термостат. Капацитет 60–70 пакетчета, два коша от неръждаема стомана, UV лампа.
 
 IT  Adres:     /it/scalda-salviette-calde/
-    Başlık:    Riscaldatore BM41 per salviette calde | HijyenLab
+    Başlık:    Scaldasalviette BM41 per oshibori e salviette calde
     Açıklama:  Il riscaldatore BM41 mantiene salviette confezionate e oshibori a circa 70–80°C con termostato. 60–70 confezioni, due cestelli inox, lampada UV.
 
 ======================================================================
