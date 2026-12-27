@@ -347,6 +347,15 @@ ForceType "text/plain; charset=utf-8"
          Yanıt 200 ya da 202 = tamam. 403 = anahtar dosyası bulunamadı (c adımına dönün). 400 ya da 422 = dosyadaki
          anahtar yanlış yazılmış. Başarılı olunca aynı listeyi yeniden GÖNDERMEYİN.
 
+  2.11 GOOGLE HARİTALAR'DAKİ ADRES (≈ 5 dk)
+      Google Haritalar'da HijyenLab'ın kaydı var ama adresi yanlış. Yeni kayıt AÇMAYIN, var olanı düzeltin.
+      Doğru adres: Esentepe Mah. Talatpaşa Cad. No:5/6, 34394 Şişli / İstanbul
+      a) Google Haritalar'da "HijyenLab" arayın → "Düzenleme önerin" → "Adı veya diğer ayrıntıları değiştirin" → adresi
+         yazın, haritadaki işareti binanın üstüne getirin, gönderin. Bunun için kaydın sahibi olmak gerekmez.
+         HijyenLab'ın Google hesabına giriş yetkiniz varsa aynı düzeltmeyi "Profili düzenle"den yapın.
+      b) Ad, telefon ve site adresi doğruysa onlara DOKUNMAYIN; "kapandı" ya da "taşındı" seçmeyin.
+      c) Bir hafta sonra bakın; adres değişmediyse bir kez daha önerin.
+
 Sorunda: Araçlar → HijyenLab Kurulum → "Sonuç" kutusunun ekran görüntüsünü bize gönderin.
 
 
@@ -440,7 +449,7 @@ Sorunda: Araçlar → HijyenLab Kurulum → "Sonuç" kutusunun ekran görüntüs
 
 
 İSTEĞE BAĞLI (acelesi yok)
-  - LinkedIn şirket sayfası ve Google İşletme Profili açılınca: adreslerini bize iletin; alt bilgiye, iletişim
+  - LinkedIn şirket sayfası açılınca onun ve Google Haritalar kaydının (2.11) adresini bize iletin; alt bilgiye, iletişim
     bölümüne ve başlık kodundaki şirket bilgisine (sameAs) ekleyelim.
   - Eklenti kurulumdan sonra etkin kalmalı (başlık kodu ve küçük düzeltmeler ondan gelir). Silmeyin.
 
