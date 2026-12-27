@@ -1,7 +1,7 @@
 HijyenLab · Yönlendirme listesi (eski adres → yeni adres)
 =========================================================
-Ne zaman: yayından 1 gün önce (WEBMASTER_TALIMATI 1.2). 404 eklentisi ANCAK bunlar bittikten sonra, yayın günü
-kapatılır (2.4). Sıra önemlidir: önce yönlendirmeler, sonra "All 404 Redirect to Homepage" kapanır.
+B ve B2'deki adresleri kurulum eklentisi kendisi yönlendirir. A ve C yayından sonraki İLK HAFTA yapılır; site
+haritasında bu adreslerden başkası olmadığı için yayını bekletmez.
 Araç: "Redirection" eklentisi (Eklentiler → Yeni ekle → Redirection → kur, etkinleştir). Her kural "301".
 
 A. ESKİ ADRESLERİ TOPLAYIN (≈ 30 dk)
@@ -14,9 +14,9 @@ A. ESKİ ADRESLERİ TOPLAYIN (≈ 30 dk)
 B. CANLI SİTE HARİTASINDAKİ 8 ADRES (12.12.2026'da okundu; 16.12.2026'da yeniden kontrol edildi)
   16.12.2026: sitemap_index.xml yalnız page-sitemap.xml'i gösteriyor; içinde yine bu 8 adres var, post-sitemap.xml
   boş. sitemap.xml ve wp-sitemap.xml ana sayfaya gidiyor (site haritası değil). Hedefi eksik adres yok.
-  Site haritası eski sitenin bütün adreslerini göstermez: A'daki dışa aktarımlar yine şarttır.
+  Site haritası eski sitenin bütün adreslerini göstermeyebilir; A bu yüzden var.
   Bunlar her dilin eski ana sayfa adresidir. Kurulumdan sonra her biri o dilin ana sayfasına gitmeli.
-  Yayın günü deneyin; 301 ile doğru yere gitmiyorsa Redirection'a kural ekleyin.
+  Kurulum eklentisi yönlendirir. Yayın günü deneyin; doğru yere gitmiyorsa Redirection'a kural ekleyin.
     /                                              → /            (aynı kalır)
     /en/hijyenlab-wet-roll-towel-hot-towel/        → /en/
     /de/hijyenlab-wet-roll-towel-hot-towel/        → /de/
@@ -46,8 +46,6 @@ C. A'DAN ÇIKAN ADRESLER İÇİN KURAL
     eski iletişim sayfası                    → /#iletisim
     eski hakkımızda / sertifika sayfası      → /#sertifikalar
     karşılığı olmayan eski sayfa             → kural YAZMAYIN (404 vermesi doğrudur; ana sayfaya yönlendirmeyin)
-  Not: yeni sayfa adresleri kurulumdan sonra açılır. Kuralları bir gün önce yazmak sorun değildir; o adresler
-  yayına kadar ana siteyi etkilemez.
 
 D. DİĞER
   - Sayfalar → "test-anasayfa" (/test-anasayfa/) → Taslağa alın. Yayında 404 vermeli.

@@ -210,7 +210,7 @@ def gorsel_bilgi(sayfalar):
 
 import datetime
 _bugun = datetime.date.today()
-SURUM = '1.2.' + _bugun.strftime('%Y%m%d')
+SURUM = '1.3.' + _bugun.strftime('%Y%m%d')
 PAKET = _bugun.strftime('%d.%m.%Y')
 
 # zip: eklenti kodu + veri
@@ -221,9 +221,9 @@ with zipfile.ZipFile(OUT, 'w', zipfile.ZIP_DEFLATED) as z:
         if os.path.basename(f) == 'hijyenlab-kurulum.php':
             # 21.12.2026 (denetim 5 madde 25): her pakette sürüm tarihle artar, yönetim sayfasında paket tarihi görünür
             kod = open(f, encoding='utf-8').read()
-            assert kod.count("'1.2.0'") == 1 and kod.count('Version:           1.2.0') == 1 and kod.count("define('HLK_PAKET', '')") == 1
-            kod = (kod.replace('Version:           1.2.0', 'Version:           ' + SURUM)
-                      .replace("define('HLK_SURUM', '1.2.0')", f"define('HLK_SURUM', '{SURUM}')")
+            assert kod.count("'1.3.0'") == 1 and kod.count('Version:           1.3.0') == 1 and kod.count("define('HLK_PAKET', '')") == 1
+            kod = (kod.replace('Version:           1.3.0', 'Version:           ' + SURUM)
+                      .replace("define('HLK_SURUM', '1.3.0')", f"define('HLK_SURUM', '{SURUM}')")
                       .replace("define('HLK_PAKET', '')", f"define('HLK_PAKET', '{PAKET}')"))
             z.writestr('hijyenlab-kurulum/' + os.path.relpath(f, KAYNAK), kod)
         else:

@@ -1,38 +1,31 @@
-HijyenLab · Site yenileme · WEBMASTER TALİMATI
-==============================================
-SÜRE (gerçekçi):
-  - Tasarım Atölyesi: yaklaşık 2 saat. Siteden ÖNCE kurulur: aşağıdaki 0. bölüm.
-  - Sitenin kendisi: yaklaşık 1 iş günü (deneme sitesinde prova, kurulum, 11 dilin menüsü, GTM, testler).
-  Önerilen takvim: yayından 2 gün önce 0. bölüm · 1 gün önce 1. bölüm · yayın günü 2. bölüm · ertesi gün 3. bölüm.
-  Yayın tarihini ve saatini, yayın günü nöbetçisini (WhatsApp, atölye paneli ve info@ e-postasını izleyecek kişi)
-  HijyenLab ile birlikte belirleyin. Yayını hafta içi (cuma hariç) yapın.
+HijyenLab · YENİ SİTE · AYRINTILI BAŞVURU
+=========================================
+BU DOSYAYI BAŞTAN SONA OKUMANIZ GEREKMEZ. Yapılacak işin tamamı BURADAN_BASLAYIN.pdf dosyasındadır; orada
+"ayrıntı: 2.5" gibi bir numara görürseniz ya da bir şey takılırsa bu dosyada o numaraya bakın.
 
-Bu site paketinde üç dosya var: hijyenlab-kurulum.zip (WordPress eklentisi, yaklaşık 62 MB), bu talimat ve
-indexnow-adresler.json (yalnız 2.10'da kullanılır).
-Yardımcı listeler bu dosyanın SONUNDA, ek olarak durur (ayrı dosya yoktur):
+  Bölümler: 0 Sunucu (atölye + satış paneli) · 1 Hazırlık · 2 Yayın günü · 3 Ertesi gün · 4 İzleme · 5 Geri dönüş
+  Ekler (dosyanın sonunda; yalnız gerekirse):
   EK A · MENU_LISTESI           EK B · YONLENDIRME_LISTESI      EK C · YAYIN_GUNU_TEST_LISTESI
   EK D · YAYIN_PROVASI (deneme sitesinde 15 dakikalık kontrol)
-Tasarım Atölyesi ayrı bir pakettir: HijyenLab_Atolye_Kurulum.zip. Onu HijyenLab ayrıca gönderir; kurulumu o
-paketin içindeki BENI_OKU.txt anlatır (aşağıda 0. bölüm).
-Satış paneli de ayrı bir pakettir ve adı buna benzer. KARIŞTIRMAYIN:
-  HijyenLab_Webmaster_Paketi.zip = yeni site (bu paket)     HijyenLab_Webmaster.zip = satış paneli (kendi talimatı var)
-Metinde "MENU_LISTESI.txt" gibi bir ad geçerse, o adın ekine bakın. Elinizde bu paketten önce gelmiş başka
-talimat ya da liste varsa KULLANMAYIN. Geçerli olanlar: site için bu dosya, atölye için BENI_OKU.txt,
-satış paneli için kendi paketindeki talimat.
+Metinde "MENU_LISTESI.txt" gibi bir ad geçerse o adın ekine bakın. Elinizde bu paketten önce gelmiş başka paket,
+talimat ya da liste varsa KULLANMAYIN; hepsinin yerine bu paket geçer.
 
 Eklenti şunları kendisi yapar:
   - 11 dilde (tr en de fr es ru ro ar el bg it) 6 ürün sayfası, blog sayfası ve 21 blog yazısı
   - 11 dilin ana sayfası (eskisi yedeklenir)
   - Doğru adresler, Yoast başlık / açıklama / paylaşım görseli, WPML dil bağlantıları, görseller ve yazı tipleri
     (/wp-content/uploads/hijyenlab-site/, hijyenlab-yeni-sayfalar/, hijyenlab-blog/)
-  - Görseller Ortam Kütüphanesi'ne başlık ve alt metinle kaydedilir (eklenti sürüm 1.2.0; telefon için
+  - Görseller Ortam Kütüphanesi'ne başlık ve alt metinle kaydedilir (eklenti sürüm 1.3.0; telefon için
     küçük kopyalar kaydedilmez). Görsel dosya adları her dilde o dilin kelimeleriyle hazırdır; adları
     DEĞİŞTİRMEYİN, sayfalar bu adlarla bağlıdır. "Her şeyi geri al" bu kayıtları kaldırır, dosyalara dokunmaz.
   - Görsel site haritası: Yoast'un sayfa site haritasına her sayfanın görselleri alt metniyle eklenir
   - Çerez izni + Google Analytics (başlık kodu; WPCode gerekmez), yabancı ana sayfalardaki canonical hatası
   - Yeni diller (Yunanca, Bulgarca, İtalyanca) WPML'de etkinleşir
-  - Joinchat ve eski çerez eklentisi kapanır (onay kutularıyla); eski "KARGO ÜCRETSİZ" yazısı silinir;
+  - 11 dilin üst menüsü (Ürünler + 6 alt sayfa, Blog, bölüm bağlantıları, "Fiyat alın" düğmesi) ve site simgesi
+  - Eski adreslerin yönlendirmesi: 7 eski dil ana sayfası ve ısıtıcının 5 eski adresi
+  - Joinchat, eski çerez eklentisi, "All 404 Redirect to Homepage" ve MCP eklentileri kapanır (onay kutularıyla); eski "KARGO ÜCRETSİZ" yazısı silinir;
     hreflang x-default İngilizce sayfaya bağlanır
+  - Elementor'da Google yazı tipleri, WP Fastest Cache'te "JS birleştir" ve "Render Blocking JS" kapanır
   - robots.txt, llms.txt, telefonda yakınlaştırma, tel: bağlantısı, form → e-posta kodu
   - Önbellek temizliği; en sonda her sayfayı açıp kontrol eder ve sonucu yazar
 
@@ -41,8 +34,9 @@ Yayın saati: düşük trafik saati (sabah erken). Kurulum 15–25 dk sürer; bu
 görünür.
 
 
-0. YAYINDAN 2 GÜN ÖNCE · TASARIM ATÖLYESİ (ŞART, ≈ 2 saat)
+0. SUNUCU · TASARIM ATÖLYESİ VE SATIŞ PANELİ (≈ 1 saat)   
 -----------------------------------------------------------
+BURADAN_BASLAYIN.pdf 1. bölümdeki tek komut (bash ~/hijyenlab-kur.sh) aşağıdakilerin çoğunu yapar.
 Site, atölye ve satış paneli HijyenLab'ın KENDİ sunucusunda (cPanel) çalışır. Alan adı, DNS ve e-posta kayıtları
 yerinde kalır; ad sunucusu DEĞİŞMEZ, Cloudflare gerekmez.
 Türkçe ana sayfadaki atölye kutusu https://atolye.hijyenlab.com/?lang=tr adresini açar (fiyatlı Türkçe atölye).
@@ -50,19 +44,22 @@ Türkçe ana sayfadaki atölye kutusu https://atolye.hijyenlab.com/?lang=tr adre
 Paketteki sayfalarda bu adresler hazırdır; değiştirmeyin. Bu adresler açılmadan 2. bölümdeki "Hepsini kur"
 düğmesine BASMAYIN: düğme kurulumu yapar ve siteyi aynı anda yayına alır, arada gizli bir adım yoktur.
 
-  0.1 HijyenLab_Atolye_Kurulum.zip paketini açın, içindeki BENI_OKU.txt dosyasını ADIM 1'den ADIM 6'ya kadar izleyin:
-      alt alan adı, dosyalar, PHP 8.1 ya da üstü, ayar dosyası, zamanlanmış görev, kontrol. Veritabanı ve Node.js
-      gerekmez. Paket elinizde yoksa HijyenLab'dan isteyin. Talimatı alan adını Cloudflare'e taşımanızı ya da
-      "node kur.mjs" çalıştırmanızı istiyorsa o ESKİ pakettir; kullanmayın, yenisini isteyin.
+  0.1 1-SUNUCU.zip ev dizinine (public_html'in DIŞINA) açılır; atolye-sitesi/, hijyenlab-satis-asistani/ ve
+      hijyenlab-kur.sh oluşur. Komut şunları yapar: PHP'yi bulur, Python paketlerini kurar, ayar dosyalarını
+      hazırlar, ortak anahtarı sunucuda üretip iki tarafa yazar, iki zamanlanmış görevi ekler, kontrolleri çalıştırır
+      ve HIJYENLAB_RAPOR.txt yazar. Yeniden çalıştırmak zararsızdır. Klasörlerin içindeki BENI_OKU.txt ve KURULUM.md
+      aynı işin elle yapılışıdır; komut çalıştıysa okumanız gerekmez.
+      ANAHTARI ELLE ÜRETMEYİN: o dosyalardaki "openssl rand" ve ATOLYE_ANAHTARI adımlarını atlayın, komut yaptı.
+      Terminal yoksa: cPanel → Cron Jobs → bir kez çalışacak geçici bir satır ekleyin: bash ~/hijyenlab-kur.sh
+      Birkaç dakika sonra ev dizinindeki HIJYENLAB_RAPOR.txt dosyasına bakın ve o geçici satırı silin.
   0.2 KLASÖR YERİ: atölyenin web klasörü public_html'in DIŞINDA olmalı (BENI_OKU: atolye-sitesi/atolye). İçine
       konursa 1.11'deki kurallar atölyeye de geçer. Atölyenin .htaccess dosyasını ana sitenin klasörüne
       KOPYALAMAYIN: bütün siteyi Google'dan çıkarır.
   0.3 DNS: hijyenlab.com'un DNS'i cPanel'den yönetiliyorsa atolye kaydı alt alan adıyla birlikte kendiliğinden açılır.
       Başka yerdeyse yalnız BİR kayıt ekleyin: atolye → A → sunucunun IP adresi. Başka kayda dokunmayın.
       Sonra cPanel → SSL/TLS Status → atolye.hijyenlab.com için sertifika çıktığını görün.
-  0.4 SATIŞ PANELİ ANAHTARI: ayar.php'deki atolye_anahtari en az 32 karakter olmalı; satış panelinin .env dosyasındaki
-      ATOLYE_ANAHTARI ile AYNI değer yazılır. Boşken atölyenin talep formu kapalı kalır. Panel daha kurulmadıysa
-      anahtarı şimdi üretin ve panelde de onu kullanın: cPanel → Terminal → openssl rand -hex 32
+  0.4 ORTAK ANAHTAR: atolye-kapali/ayar.php'deki atolye_anahtari ile satis-asistani/.env'deki ATOLYE_ANAHTARI AYNI
+      olmalıdır; komut bunu kendisi yapar. Anahtarı mail ya da mesajla kimseye göndermeyin.
       Panel kurulana kadar atölyeden gelen talepler sunucuda bekler, panel açılınca kendiliğinden gider. Bu yüzden
       paneli en geç yayın günü kurun; yoksa HijyenLab gelen talepleri göremez.
   0.5 İsteğe bağlı ama önerilir: DMARC kaydı: _dmarc TXT "v=DMARC1; p=none". Önce DNS'te _dmarc kaydı var mı bakın.
@@ -72,7 +69,7 @@ düğmesine BASMAYIN: düğme kurulumu yapar ve siteyi aynı anda yayına alır,
   0.7 SUNUCU AYARLARI: X-Frame-Options sunucu GENELİNE eklenmesin (eklenirse atölye kutusu boş kalır; 1.11'deki blok
       yalnız public_html içindir, o doğru). LiteSpeed Cache gibi bir sunucu önbelleği varsa atolye.hijyenlab.com için
       kapalı olsun. Güvenlik duvarı WhatsApp, facebookexternalhit, LinkedInBot ve Twitterbot'u engellemesin.
-  0.8 Kabul (cPanel → Terminal; Terminal yoksa SSH ile):
+  0.8 Kabul (tek komut bunları kendisi çalıştırır; elle bakmak isterseniz cPanel → Terminal):
         php ~/atolye-sitesi/atolye-kapali/kontrol.php          → "SONUÇ: GEÇTİ"
         php ~/atolye-sitesi/atolye-kapali/kontrol.php --canli  → "CANLI KONTROL TAMAM"
       Panel daha kurulmadıysa birinci komutta YALNIZ "satış paneli ve anahtar" satırı HATA verebilir; panel kurulunca
@@ -85,24 +82,25 @@ düğmesine BASMAYIN: düğme kurulumu yapar ve siteyi aynı anda yayına alır,
   engellememeli.
 
 
-1. YAYINDAN 1 GÜN ÖNCE · HAZIRLIK (canlı sitede, yaklaşık 3 saat)
+1. YAYINDAN ÖNCE · HAZIRLIK                                      
 -----------------------------------------------------------------
   1.1 Not alın (geri dönüş için): her dilin menüsünün ekran görüntüsü; GTM'deki yayında olan sürüm numarası;
       The7 logo ayarı.
       Bugünkü hız: https://pagespeed.web.dev → https://www.hijyenlab.com/ → "Mobil" sonucunun ekran görüntüsü
       (3.4'te yeni siteyle karşılaştırılır).
-  1.2 Yönlendirmeler: YONLENDIRME_LISTESI.txt'teki adımlar. Search Console ve GA4'ten eski adresleri dışa aktarın,
-      "Redirection" eklentisiyle 301 kurun. 404 eklentisini henüz KAPATMAYIN (yayın günü, 2.4).
+  1.2 Yönlendirmeler: bilinen eski adresleri eklenti yönlendirir (EK B, B ve B2). Yayın öncesi iş yoktur.
+      Yayından sonraki ilk hafta EK B'nin A bölümü: Search Console'dan eski adresleri dışa aktarın, listede olmayan
+      bir adres ziyaret alıyorsa "Redirection" eklentisiyle 301 kuralı ekleyin.
       Sayfalar → "test-anasayfa" → Taslağa alın.
   1.3 Yapay zekâ bağlantıları kapalı olsun (site hiçbir yapay zekâ servisine bağlı çalışmaz):
       - Eklentiler: "MCP Adapter" (adres /wp-json/mcp/mcp-adapter-default-server) ve "Elementor MCP Composer"
-        → Devre dışı bırak.
+        → kurulum düğmesi kapatır (2.3-b).
       - Elementor → Ayarlar → AI özelliği → Kapalı.
       Bu madde yalnız eklentiler içindir. Arama ve yapay zekâ botlarını (Googlebot, bingbot, OAI-SearchBot,
       ChatGPT-User, PerplexityBot, Claude-SearchBot, Claude-User) robots.txt'te, güvenlik eklentisinde ya da
       sunucu duvarında ENGELLEMEYİN.
-  1.4 WP Fastest Cache: "Combine JS" ve "Render Blocking JS" KAPALI (ilk hafta yalnız HTML önbelleği ve
-      sıkıştırma açık).
+  1.4 WP Fastest Cache: "Combine JS" ve "Render Blocking JS"i kurulum düğmesi kapatır; yeniden AÇMAYIN (ilk hafta
+      yalnız HTML önbelleği ve sıkıştırma açık).
       REKLAM BAĞLANTILARI YAVAŞ (27.12 ölçümü, canlı site): düz adreste sunucunun ilk cevabı yaklaşık 0,6 sn,
       ?gclid= ya da ?utm_source= ile 3,8–5,7 sn. Bu istekler hazır kopyadan verilmiyor. Düzeltmek için:
       a) Eklenti sürümü 1.5.7 ya da üstü olsun; eskiyse güncelleyin. public_html/.htaccess'in kopyasını alın.
@@ -115,7 +113,7 @@ düğmesine BASMAYIN: düğme kurulumu yapar ve siteyi aynı anda yayına alır,
       d) Kaydetmek bozuk "A10368000" satırını geri getirebilir: 1.11-c'ye bakın, varsa silin.
   1.5 WPML → Ayarlar → Çeviri modu: "Yalnız seçtiklerimi çevir" (otomatik çeviri KAPALI). Açık kalırsa WPML
       kurulumdan sonra kendi çevirilerini başlatır, sayfalar çakışır.
-  1.6 Elementor → Ayarlar → Gelişmiş → Google Fonts → Kapalı (yazı tipleri sitenin kendisinden gelir).
+  1.6 Elementor Google yazı tipleri: kurulum düğmesi kapatır, işiniz yok (yazı tipleri sitenin kendisinden gelir).
   1.7 The7 alt bilgi: "© 2022" yılını güncelleyin. WPML → Dize çevirisi: alt bilgi ve üst menü metinleri için
       el, bg, it dillerini doldurun (yoksa Yunanca sayfada Türkçe alt bilgi çıkar).
   1.8 Google Etiket Yöneticisi (GTM-N2ZGRNSZ) — HAZIRLAYIN AMA YAYIMLAMAYIN (yayın günü, 2.6):
@@ -245,12 +243,12 @@ ForceType "text/plain; charset=utf-8"
       orada çalışmaz; başlıklar çalışır. Yönlendirmeyi canlı sitede, bu adımda deneyin.
 
 
-2. YAYIN GÜNÜ (yaklaşık 4–5 saat, düşük trafik saatinde başlayın)
+2. YAYIN GÜNÜ (düşük trafik saatinde başlayın)                   
 -----------------------------------------------------------------
   2.1 YEDEK (≈ 20 dk): sitenin ve veritabanının tam yedeği (UpdraftPlus ya da barındırma paneli).
 
   2.2 EKLENTİYİ YÜKLEYİN (≈ 5 dk)
-      Eklentiler → Yeni ekle → Eklenti yükle → hijyenlab-kurulum.zip → Şimdi kur → Etkinleştir.
+      Eklentiler → Yeni ekle → Eklenti yükle → 2-SITE-EKLENTISI.zip (açmadan) → Şimdi kur → Etkinleştir.
       Dosya yaklaşık 62 MB'tır; yüklemesi bağlantıya göre 1–5 dakika sürer (sunucunun yükleme sınırı en az 64 MB olmalı). "Dosya çok büyük" hatası çıkarsa: zip'i bilgisayarda açın, hijyenlab-kurulum
       klasörünü FTP ile /wp-content/plugins/ içine yükleyin, sonra Eklentiler sayfasında "Etkinleştir".
       YENİ PAKET GELDİĞİNDE (eklenti zaten kuruluysa): aynı yolla yükleyin. WordPress "Bu eklenti zaten kurulu" derse
@@ -259,17 +257,17 @@ ForceType "text/plain; charset=utf-8"
 
   2.3 DÜĞMEYE BASIN (≈ 15–25 dk, bekleme)
       Araçlar → HijyenLab Kurulum.
-      a) "Ön kontrol" listesinde ❌ VE ⚠️ satırlarının hepsini önce düzeltin (ör. "JS birleştir" ⚠️ ise 1.4).
+      a) "Ön kontrol" listesinde ❌ varsa önce düzeltin; ⚠️ satırlarını okuyun (çoğunu düğme kendisi çözer).
          Her satır ne yapılacağını söyler.
-      b) Düğmenin üstündeki kutulara bakın: işaretli eklentiler (çerez eklentisi, Joinchat) kapatılır.
+      b) Düğmenin üstündeki kutulara bakın: işaretli eklentiler (çerez eklentisi, Joinchat, 404 eklentisi, MCP) kapatılır.
          Çerez eklentisi YouTube / Facebook pikseli gibi başka kodları da yönetiyorsa işaretini kaldırın.
          Sonra "Hepsini kur". Sekmeyi kapatmayın; bitince "Bitti" özeti çıkar.
          Yarıda kesilirse yeniden basın: yarım kalan sayfalar taslak olarak bekler ve tamamlanır.
       c) Sonuçta ⚠️ ya da ❌ varsa yazanı yapın, sonra o dilin düğmesine yeniden basın. İkinci kez basmak hiçbir
          şeyi çoğaltmaz, yalnız günceller; elle düzenlediğiniz sayfalara dokunmaz.
 
-  2.4 404 EKLENTİSİ (yönlendirmeler 1.2'de kurulduysa): Eklentiler → "All 404 Redirect to Homepage" →
-      Devre dışı bırak. Deneme: hijyenlab.com/olmayan-bir-adres-xyz/ → hata sayfası (ana sayfaya gitmemeli).
+  2.4 404 EKLENTİSİ: "All 404 Redirect to Homepage"ı kurulum düğmesi kapatır.
+      Deneme: hijyenlab.com/olmayan-bir-adres-xyz/ → hata sayfası (ana sayfaya gitmemeli).
       /el/ adresini açın: Yunanca ana sayfa açılmalı. Eskiden bu adres el.png görseline gidiyordu; "Hazırlık"
       görselin kısa adını (slug) kendisi değiştirir, dosyasına dokunmaz. Hâlâ görsele gidiyorsa önce gizli
       pencerede deneyin (tarayıcı eski yönlendirmeyi hatırlar); sürerse WPML → Diller'de Yunancanın etkin olduğuna bakın.
@@ -278,15 +276,13 @@ ForceType "text/plain; charset=utf-8"
       - Logo: The7 → Theme Options → Header → Logo (Retina dahil).
         Dosya sunucuda hazır: /wp-content/uploads/hijyenlab-site/hijyenlab-logo-kobalt.svg (yedek: .png).
         Alt bilgideki beyaz logo aynı kalır.
-      - Site simgesi (favicon): Görünüm → Özelleştir → Site Kimliği → Site simgesi → Ortam Kütüphanesi'nden
-        hijyenlab-site-simgesi-512.png (kare, mavi H). Yatay logoyu buraya KOYMAYIN; kareye sığmaz, kesilir.
-        Sonra The7 → Theme Options'taki eski favicon alanlarını boşaltın (iki simge birden yazılmasın).
-        Kontrol: hijyenlab.com/favicon.ico → mavi H görünmeli, WordPress'in "W" simgesi değil.
-      - Menü (11 dil, ≈ 1,5–2 saat): Görünüm → Menüler (WPML'de her dil ayrı). "Ürünler" üst öğesi, altında 6 ürün
-        sayfası, ayrı "Blog" öğesi. Adlar ve adresler: MENU_LISTESI.txt.
-        "Fiyat alın" düğmesini menüye ELLE EKLEMEYİN; eklenti her dilde kendisi ekler.
-        "Ürünler" üst öğesinin bağlantısı "#" OLMASIN; listede yazan çapa adresi olsun (ör. /#urunler, /en/#products).
-        Türkçe menüde "Sertifikalar" → "Belgeler" (adres aynı: /#sertifikalar).
+      - Site simgesi (favicon): düğme kare mavi H'yi kendisi ayarlar. The7 → Theme Options'taki eski favicon
+        alanlarını boşaltın (iki simge birden yazılmasın). Kontrol: hijyenlab.com/favicon.ico → mavi H.
+      - Menü (11 dil): eklentiden kendiliğinden gelir; Görünüm → Menüler'e bir şey EKLEMEYİN, oradaki eski menüleri
+        SİLMEYİN. Bakın: her dilde "Ürünler" (altında 6 sayfa), "Blog", bölüm bağlantıları ve "Fiyat alın" görünmeli.
+        Kurulum sonucunda bir dil için "üst menüde Ürünler ve Blog görünmüyor" ⚠️ çıkarsa yalnız o dilin menüsünü
+        Görünüm → Menüler'de elle kurun: adlar ve adresler EK A'da (dil başına 5–10 dakika). Elle kurulan menüde
+        "Ürünler" sayfaları varsa eklenti o dilde kendi menüsünü göstermez, çift menü çıkmaz.
       - Yüzen menü (YALNIZ MASAÜSTÜ): The7 → Theme Options → Header → "Floating navigation" (sürüme göre
         "Sticky header" / "Show floating navigation on scroll") AÇIK; görünüm "Sticky" (kaydırınca menü üstte
         kalır), arka plan beyaz, logo ve menü öğeleri normal menüyle aynı. Telefon ve tablette The7'nin mobil
@@ -424,8 +420,8 @@ Sorunda: Araçlar → HijyenLab Kurulum → "Sonuç" kutusunun ekran görüntüs
       kalabilir. GA4 yalnız çereze izin verenleri sayar, gerçek sayı daha yüksektir. Form ve WhatsApp mesajlarının
       sonundaki (#ChatGPT), (#Perplexity) gibi işaretler de aynı bilgiyi verir; silmeyin. (#G) Google reklamı,
       (#Google), (#Bing), (#Yandex) ise reklamsız arama demektir.
-  4.5 Atölye: haftada bir "php ~/atolye-sitesi/atolye-kapali/kontrol.php" → "SONUÇ: GEÇTİ". Sorun olursa atölye
-      paketindeki BENI_OKU.txt → "GERİ DÖNÜŞ" bölümü.
+  4.5 Atölye: haftada bir "php ~/atolye-sitesi/atolye-kapali/kontrol.php" → "SONUÇ: GEÇTİ". Sorun olursa
+      atolye-sitesi/BENI_OKU.txt → "GERİ DÖNÜŞ" bölümü.
   4.6 Search Console'da ürün sayfaları için "geçersiz öğe" (Ürün; "offers" eksik) görünebilir. Fiyat sitede
       yazılmadığı için BEKLENEN bir durumdur; düzeltmeye çalışmayın.
 
@@ -439,12 +435,11 @@ Sorunda: Araçlar → HijyenLab Kurulum → "Sonuç" kutusunun ekran görüntüs
       - e-posta gelmiyor.
       Tek dilde küçük bir sorun geri dönüş sebebi değildir; o dil düzeltilir.
   5.2 1. SEVİYE (birkaç dakika): Araçlar → HijyenLab Kurulum → "Her şeyi geri al". Kurulan sayfalar çöp kutusuna
-      gider; ana sayfalar, kapatılan eklentiler, WPCode kodu, site sloganı, Yoast ayarları, canonical değerleri,
+      gider; ana sayfalar, eski menü, site simgesi, kapatılan eklentiler, WPCode kodu, site sloganı, Yoast ayarları, canonical değerleri,
       WPML dilleri ve hreflang ayarı, robots.txt ve llms.txt eski hâline döner.
       BU DÜĞMENİN GERİ ALMADIKLARI (elle yapın):
-        - 404 eklentisi: "All 404 Redirect to Homepage" eklentisini yeniden etkinleştirin.
         - Slider Revolution ve WPForms Lite: 2.8'de kapattıysanız yeniden etkinleştirin (eski sayfalar kullanıyor).
-        - Menüler: eklenen öğeleri silin (1.1'deki ekran görüntülerine göre), yoksa çöpteki sayfalara bağlantı kalır.
+        - Menüler: eski menü kendiliğinden geri gelir. Yalnız elle eklediğiniz menü öğesi varsa onu silin.
         - Logo: 1.1'deki eski logo ayarına dönün.
         - GTM: Sürümler → 1.1'de not edilen sürüm → Yayınla. Eski gtag bloğunu geri koyun.
         - Önbellek: WP Fastest Cache → Tüm önbelleği sil + Mobil önbelleği sil.

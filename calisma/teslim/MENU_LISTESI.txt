@@ -1,4 +1,6 @@
 HijyenLab · Menü listesi (11 dil)
+BU LİSTEYE NORMALDE GEREK YOK: menüleri 11 dilde kurulum eklentisi kendisi getirir. Yalnız kurulum sonucunda bir dil
+için "üst menüde Ürünler ve Blog görünmüyor" uyarısı çıkarsa o dilin menüsünü buradan elle kurun.
 Nereye: Görünüm → Menüler (WPML: her dilin menüsü ayrı). Talimat adım 2.5.
 "Ürünler" üst öğesinin adresi dile göre değişir: her dil kendi kelimesi: tr #urunler, en #products, de #produkte, fr #produits, es #productos, it #prodotti, ro #produse, ru #produktsiya, bg #produkti, el #proionta, ar #muntajat.
 Düzen: "Ürünler" üst öğesinin altında 6 ürün sayfası (bu sırayla) → ayrı "Blog" öğesi → sağ üstte "Fiyat alın" düğmesi.

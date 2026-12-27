@@ -1,0 +1,552 @@
+{
+ "tr": {
+  "urunler": [
+   "Ürünler",
+   "/#urunler"
+  ],
+  "alt": [
+   [
+    "Rulo ıslak havlu",
+    "/rulo-islak-havlu/"
+   ],
+   [
+    "Katlı ıslak havlu",
+    "/katli-islak-havlu/"
+   ],
+   [
+    "Logolu ıslak mendil",
+    "/logolu-islak-mendil/"
+   ],
+   [
+    "Oshibori",
+    "/oshibori/"
+   ],
+   [
+    "Islak havlu ısıtıcısı",
+    "/islak-havlu-isiticisi/"
+   ],
+   [
+    "Sıcak ve soğuk havlu servisi",
+    "/sicak-soguk-havlu-servisi/"
+   ]
+  ],
+  "diger": [
+   [
+    "Blog",
+    "/blog/"
+   ],
+   [
+    "Referanslar",
+    "/#referanslar"
+   ],
+   [
+    "Belgeler",
+    "/#sertifikalar"
+   ],
+   [
+    "İletişim",
+    "/#iletisim"
+   ]
+  ]
+ },
+ "en": {
+  "urunler": [
+   "Products",
+   "/en/#products"
+  ],
+  "alt": [
+   [
+    "Rolled wet towels",
+    "/en/roll-wet-towels/"
+   ],
+   [
+    "Folded wet towels",
+    "/en/folded-wet-towels/"
+   ],
+   [
+    "Custom-printed wet wipes",
+    "/en/custom-printed-wet-wipes/"
+   ],
+   [
+    "Oshibori",
+    "/en/oshibori-towels/"
+   ],
+   [
+    "Hot towel warmer",
+    "/en/hot-towel-warmer/"
+   ],
+   [
+    "Hot and cold towel service",
+    "/en/hot-cold-towel-service/"
+   ]
+  ],
+  "diger": [
+   [
+    "Blog",
+    "/en/blog/"
+   ],
+   [
+    "References",
+    "/en/#references"
+   ],
+   [
+    "Certificates",
+    "/en/#certificates"
+   ],
+   [
+    "Contact",
+    "/en/#contact"
+   ]
+  ]
+ },
+ "de": {
+  "urunler": [
+   "Produkte",
+   "/de/#produkte"
+  ],
+  "alt": [
+   [
+    "Gerollte Feuchttücher",
+    "/de/gerollte-feuchttuecher/"
+   ],
+   [
+    "Gefaltete Feuchttücher",
+    "/de/gefaltete-feuchttuecher/"
+   ],
+   [
+    "Erfrischungstücher mit Logo",
+    "/de/erfrischungstuecher-mit-logo/"
+   ],
+   [
+    "Oshibori",
+    "/de/oshibori-tuecher/"
+   ],
+   [
+    "Heißtuchwärmer",
+    "/de/heisstuchwaermer/"
+   ],
+   [
+    "Heiße und kalte Tücher",
+    "/de/heisse-und-kalte-tuecher/"
+   ]
+  ],
+  "diger": [
+   [
+    "Blog",
+    "/de/blog/"
+   ],
+   [
+    "Referenzen",
+    "/de/#referenzen"
+   ],
+   [
+    "Zertifikate",
+    "/de/#zertifikate"
+   ],
+   [
+    "Kontakt",
+    "/de/#kontakt"
+   ]
+  ]
+ },
+ "fr": {
+  "urunler": [
+   "Produits",
+   "/fr/#produits"
+  ],
+  "alt": [
+   [
+    "Serviettes humides roulées",
+    "/fr/serviettes-humides-rouleau/"
+   ],
+   [
+    "Serviettes humides pliées",
+    "/fr/serviettes-humides-pliees/"
+   ],
+   [
+    "Lingettes humides",
+    "/fr/lingettes-personnalisees/"
+   ],
+   [
+    "Oshibori",
+    "/fr/serviettes-oshibori/"
+   ],
+   [
+    "Réchauffeur de serviettes chaudes",
+    "/fr/rechauffeur-serviettes-chaudes/"
+   ],
+   [
+    "Serviettes chaudes et froides",
+    "/fr/serviettes-chaudes-et-froides/"
+   ]
+  ],
+  "diger": [
+   [
+    "Blog",
+    "/fr/blog/"
+   ],
+   [
+    "Références",
+    "/fr/#references"
+   ],
+   [
+    "Certificats",
+    "/fr/#certificats"
+   ],
+   [
+    "Contact",
+    "/fr/#contact"
+   ]
+  ]
+ },
+ "es": {
+  "urunler": [
+   "Productos",
+   "/es/#productos"
+  ],
+  "alt": [
+   [
+    "Toallas húmedas enrolladas",
+    "/es/toallas-humedas-rollo/"
+   ],
+   [
+    "Toallas húmedas plegadas",
+    "/es/toallas-humedas-plegadas/"
+   ],
+   [
+    "Toallitas húmedas con logotipo",
+    "/es/toallitas-humedas-personalizadas/"
+   ],
+   [
+    "Oshibori",
+    "/es/oshibori/"
+   ],
+   [
+    "Calentador de toallas",
+    "/es/calentador-toallas-humedas/"
+   ],
+   [
+    "Toallas calientes y frías",
+    "/es/servicio-toallas-calientes-frias/"
+   ]
+  ],
+  "diger": [
+   [
+    "Blog",
+    "/es/blog/"
+   ],
+   [
+    "Referencias",
+    "/es/#referencias"
+   ],
+   [
+    "Certificados",
+    "/es/#certificados"
+   ],
+   [
+    "Contacto",
+    "/es/#contacto"
+   ]
+  ]
+ },
+ "ru": {
+  "urunler": [
+   "Продукция",
+   "/ru/#produktsiya"
+  ],
+  "alt": [
+   [
+    "Свёрнутые влажные полотенца",
+    "/ru/rulonnye-vlazhnye-polotenca/"
+   ],
+   [
+    "Сложенные влажные полотенца",
+    "/ru/slozhennye-vlazhnye-polotenca/"
+   ],
+   [
+    "Влажные салфетки с логотипом",
+    "/ru/vlazhnye-salfetki-s-logotipom/"
+   ],
+   [
+    "Oshibori",
+    "/ru/oshibori/"
+   ],
+   [
+    "Подогреватель полотенец",
+    "/ru/podogrevatel-vlazhnyh-polotenec/"
+   ],
+   [
+    "Горячие и холодные полотенца",
+    "/ru/podacha-goryachih-i-holodnyh-polotenec/"
+   ]
+  ],
+  "diger": [
+   [
+    "Блог",
+    "/ru/blog/"
+   ],
+   [
+    "Наши клиенты",
+    "/ru/#referentsii"
+   ],
+   [
+    "Сертификаты",
+    "/ru/#sertifikaty"
+   ],
+   [
+    "Контакты",
+    "/ru/#kontakty"
+   ]
+  ]
+ },
+ "ro": {
+  "urunler": [
+   "Produse",
+   "/ro/#produse"
+  ],
+  "alt": [
+   [
+    "Șervețele umede rulate",
+    "/ro/servetele-umede-rulou/"
+   ],
+   [
+    "Șervețele umede pliate",
+    "/ro/servetele-umede-pliate/"
+   ],
+   [
+    "Șervețele umede în plic",
+    "/ro/servetele-umede-personalizate/"
+   ],
+   [
+    "Oshibori",
+    "/ro/oshibori/"
+   ],
+   [
+    "Încălzitor de șervețele",
+    "/ro/incalzitor-servetele-umede/"
+   ],
+   [
+    "Șervețele calde și reci",
+    "/ro/servire-servetele-calde-si-reci/"
+   ]
+  ],
+  "diger": [
+   [
+    "Blog",
+    "/ro/blog/"
+   ],
+   [
+    "Referințe",
+    "/ro/#referinte"
+   ],
+   [
+    "Certificări",
+    "/ro/#certificate"
+   ],
+   [
+    "Contact",
+    "/ro/#contact"
+   ]
+  ]
+ },
+ "ar": {
+  "urunler": [
+   "المنتجات",
+   "/ar/#muntajat"
+  ],
+  "alt": [
+   [
+    "مناشف مبللة ملفوفة",
+    "/ar/roll-wet-towels/"
+   ],
+   [
+    "مناشف مبللة مطوية",
+    "/ar/folded-wet-towels/"
+   ],
+   [
+    "مناديل مبللة بشعاركم",
+    "/ar/custom-wet-wipes/"
+   ],
+   [
+    "أوشيبوري",
+    "/ar/oshibori/"
+   ],
+   [
+    "جهاز تسخين المناشف",
+    "/ar/hot-towel-warmer/"
+   ],
+   [
+    "المناشف الساخنة والباردة",
+    "/ar/hot-cold-towel-service/"
+   ]
+  ],
+  "diger": [
+   [
+    "المدونة",
+    "/ar/blog/"
+   ],
+   [
+    "عملاؤنا",
+    "/ar/#marajie"
+   ],
+   [
+    "الشهادات",
+    "/ar/#shahadat"
+   ],
+   [
+    "اتصل بنا",
+    "/ar/#ittisal"
+   ]
+  ]
+ },
+ "el": {
+  "urunler": [
+   "Προϊόντα",
+   "/el/#proionta"
+  ],
+  "alt": [
+   [
+    "Τυλιγμένες υγρές πετσέτες",
+    "/el/ygres-petsetes-rolo/"
+   ],
+   [
+    "Διπλωμένες υγρές πετσέτες",
+    "/el/diplomenes-ygres-petsetes/"
+   ],
+   [
+    "Υγρά μαντηλάκια με λογότυπο",
+    "/el/ygra-mantilakia-me-logotypo/"
+   ],
+   [
+    "Oshibori",
+    "/el/oshibori/"
+   ],
+   [
+    "Θερμαντήρας πετσετών",
+    "/el/thermantiras-ygron-petseton/"
+   ],
+   [
+    "Ζεστή και κρύα πετσέτα",
+    "/el/zesti-kai-krya-petseta/"
+   ]
+  ],
+  "diger": [
+   [
+    "Blog",
+    "/el/blog/"
+   ],
+   [
+    "Αναφορές",
+    "/el/#anafores"
+   ],
+   [
+    "Πιστοποιητικά",
+    "/el/#pistopoiitika"
+   ],
+   [
+    "Επικοινωνία",
+    "/el/#epikoinonia"
+   ]
+  ]
+ },
+ "bg": {
+  "urunler": [
+   "Продукти",
+   "/bg/#produkti"
+  ],
+  "alt": [
+   [
+    "Навити мокри кърпи",
+    "/bg/naviti-mokri-karpi/"
+   ],
+   [
+    "Сгънати мокри кърпи",
+    "/bg/sganati-mokri-karpi/"
+   ],
+   [
+    "Мокри кърпички с лого",
+    "/bg/mokri-karpichki-s-logo/"
+   ],
+   [
+    "Oshibori",
+    "/bg/oshibori/"
+   ],
+   [
+    "Нагревател за кърпи",
+    "/bg/nagrevatel-za-mokri-karpi/"
+   ],
+   [
+    "Топли и студени кърпи",
+    "/bg/topli-i-studeni-karpi/"
+   ]
+  ],
+  "diger": [
+   [
+    "Блог",
+    "/bg/blog/"
+   ],
+   [
+    "Референции",
+    "/bg/#referentsii"
+   ],
+   [
+    "Сертификати",
+    "/bg/#sertifikati"
+   ],
+   [
+    "Контакти",
+    "/bg/#kontakti"
+   ]
+  ]
+ },
+ "it": {
+  "urunler": [
+   "Prodotti",
+   "/it/#prodotti"
+  ],
+  "alt": [
+   [
+    "Salviette arrotolate",
+    "/it/salviette-rinfrescanti-in-rotolo/"
+   ],
+   [
+    "Salviette piegate",
+    "/it/salviette-rinfrescanti-piegate/"
+   ],
+   [
+    "Salviettine personalizzate",
+    "/it/salviettine-umidificate-personalizzate/"
+   ],
+   [
+    "Oshibori",
+    "/it/oshibori/"
+   ],
+   [
+    "Riscaldatore per salviette",
+    "/it/scalda-salviette-calde/"
+   ],
+   [
+    "Salviette calde e fredde",
+    "/it/salviette-calde-e-fredde/"
+   ]
+  ],
+  "diger": [
+   [
+    "Blog",
+    "/it/blog/"
+   ],
+   [
+    "Referenze",
+    "/it/#referenze"
+   ],
+   [
+    "Certificazioni",
+    "/it/#certificazioni"
+   ],
+   [
+    "Contatti",
+    "/it/#contatti"
+   ]
+  ]
+ }
+}

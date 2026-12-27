@@ -4,6 +4,7 @@
 # Yardımcı listeler (menü, yönlendirme, test, prova) talimatın sonuna EK olarak eklenir.
 # 25.12.2026: atölye kurulumu ayrı pakettedir (HijyenLab_Atolye_Kurulum.zip, atölye oturumu üretir); eski EK E çıkarıldı.
 # arsiv/, yedek-elle-kurulum/ ve geçersiz belgeler artık pakete girmez (dosyalar teslim/ içinde durur).
+# 27.12.2026: webmaster'a giden son paket araclar/yayin_paketi.py ile üretilir; bu dosya onun site parçasını hazırlar.
 # Zip'ler git'e konmaz (.gitignore). Sıra: derleme betikleri → son_duzeltmeler.py → eklenti_paketle.py → paketle.py
 import os, re, zipfile
 from indexnow_listesi import json_metni
@@ -27,9 +28,8 @@ for _, _, f in EKLER:
 # Eklenti zip boyutu talimatta doğru yazsın: ölç, kaynaktaki "yaklaşık N MB" ifadelerini güncelle.
 mb = max(1, round(os.path.getsize(EKLENTI) / 1e6))
 t = open(TALIMAT, encoding='utf-8').read()
-t2 = re.sub(r'(hijyenlab-kurulum\.zip \(WordPress eklentisi, yaklaşık )\d+( MB\))', rf'\g<1>{mb}\2', t)
-t2 = re.sub(r"(Dosya yaklaşık )\d+( MB'tır)", rf'\g<1>{mb}\2', t2)
-assert t2.count(f'yaklaşık {mb} MB') >= 2, 'talimatta zip boyutu satırları bulunamadı'
+t2 = re.sub(r"(Dosya yaklaşık )\d+( MB'tır)", rf'\g<1>{mb}\2', t)
+assert t2.count(f'yaklaşık {mb} MB') >= 1, 'talimatta zip boyutu satırı bulunamadı'
 assert mb < 64, 'eklenti zip 64 MB sınırını aşıyor; talimattaki yükleme sınırını da güncelleyin'
 if t2 != t:
     open(TALIMAT, 'w', encoding='utf-8').write(t2)
