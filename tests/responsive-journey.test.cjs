@@ -100,5 +100,14 @@ for (const fn of listeners.input) fn({}); flush(); assert.equal(corrections.leng
 browser.visualViewport = { height: 300, offsetTop: 0, scale: 1 };
 modeListeners.resize(); flush(); assert.equal(fieldTop + 48, 236, 'viewport resize corrects only clipping');
 browser.visualViewport.scale = 2; fieldTop = 400; modeListeners.resize(); flush(); assert.equal(corrections.length, 2, 'pinch zoom is never overridden');
-doc.activeElement = null; modeListeners.resize(); flush(); assert.equal(corrections.length, 2, 'blur stops correction');
+// Müşteri kendi kaydırınca tarayıcı çubuğunun 'resize' olayı sayfayı kutuya geri çekmez; yeni kutuya dokununca düzeltme yine çalışır.
+browser.visualViewport.scale = 1; fieldTop = -300;
+for (const type of ['touchmove', 'wheel']) {
+  listeners.focusin[0]({ type: 'focusin' }); flush(); const before = corrections.length; fieldTop = -300;
+  for (const fn of listeners[type] || []) fn({ type }); modeListeners.resize(); flush(); assert.equal(corrections.length, before, type + ': no pull back after the customer scrolls');
+  modeListeners.resize(); for (const fn of listeners[type] || []) fn({ type }); flush(); assert.equal(corrections.length, before, type + ': scroll before the frame also wins');
+  listeners.focusin[0]({ type: 'focusin' }); flush(); assert.equal(corrections.length, before + 1, type + ': newly focused field is revealed again');
+}
+const settled = corrections.length;
+doc.activeElement = null; modeListeners.resize(); flush(); assert.equal(corrections.length, settled, 'blur stops correction');
 console.log('PASS mobile editor: created-text/logo compact context, focused-field clipping correction, accessory reserve, no typing/zoom/blur scroll.');

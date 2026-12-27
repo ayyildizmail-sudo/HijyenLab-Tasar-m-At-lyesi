@@ -124,12 +124,16 @@
     });
     // Observers only maintain concise copy and disclosure. Navigation is explicitly requested at panel entry.
     if (root.MutationObserver) new root.MutationObserver(sync).observe(main, { subtree: true, childList: true, attributes: true, attributeFilter: ['hidden'] });
-    let fieldFrame = false;
-    function keepFieldVisible() {
-      if (fieldFrame) return;
+    let fieldFrame = false, userScrolled = false;
+    // Müşteri sayfayı kendi kaydırınca kutuya geri çekilmez: Safari çubuğu küçülünce de 'resize' gelir ve sayfa zıplardı.
+    for (const type of ['touchmove', 'wheel']) doc.addEventListener(type, () => { userScrolled = true; }, { capture: true, passive: true });
+    function keepFieldVisible(event) {
+      if (event?.type === 'focusin') userScrolled = false;
+      if (fieldFrame || userScrolled) return;
       fieldFrame = true;
       frame(() => {
         fieldFrame = false;
+        if (userScrolled) return;
         const field = doc.activeElement;
         if (!editing(field) || !visible(field) || !field.getBoundingClientRect || doc.hidden || doc.querySelector('dialog[open]')) return;
         const viewport = root.visualViewport;
