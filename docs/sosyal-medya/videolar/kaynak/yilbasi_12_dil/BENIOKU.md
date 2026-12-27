@@ -6,3 +6,4 @@
 - `muz.py` müziği yazar: Auld Lang Syne (anonim halk ezgisi), FluidR3 çalgı kütüphanesi, `fluidsynth` ve `mido` gerekir. Önce `mkdir m`. Son hâli `muzik.flac`.
 - `fx.py s` + `r2.js` Story görselini üretir. `pt.py`/`pt.js` paketleri, `ht.py`, `wt.py`, `vt.py` yazıları hazırlar. Kiril, Yunan, Arap ve Çin yazıları için Sofia Sans Semi Condensed, Cairo, Noto Sans SC (fontsource, 800) `f/` klasörüne indirilir.
 - Renkler: bordo #7f1d2e, şampanya #cdaa6d, çam yeşili #1f4b3f, fildişi #f3ead9; gök gece laciverti.
+- **Yayındaki sürüm `film3.py`**: `film2.py` ile aynı, ilk 1,1 saniyede önce sonucu gösterir (halka + havai fişek), sonra girdapla başa döner. Kapak: `kapak.py`.

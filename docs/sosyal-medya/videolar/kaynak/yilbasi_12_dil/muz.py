@@ -116,7 +116,9 @@ def par(d=.5):
     for _ in range(26):
         f=R.choice([2093,2349,2637,3136,3520,4186]);i=int(R.uniform(0,d)*SR);t=T(.5);o[i:i+len(t)]+=(np.sin(2*np.pi*f*t)*np.exp(-t*14)*R.uniform(.02,.07))
     return o
-for i in range(5):kat(i*.42+.03,tik(.55,2400 if i%2 else 2000))
+for i in range(5):
+    if i>1:kat(i*.42+.03,tik(.55,2400 if i%2 else 2000))
+kat(0,pat(1.4),.62);kat(.02,par(.6),.9);kat(.62,vin(.45),.5)
 for k in range(1,12):
     v=2.5+1.18*(k-1);pn=.6*np.sin(np.radians(30*k));kat(v-.02,vin(),.30,pn);kat(v,tik(.5),1,pn);kat(v+.42,pat(.6),.20,pn);kat(v+.36,par(),.8,0);kat(v+.52,pat(.5)[:int(SR*1.2)]*np.linspace(1,0,int(SR*1.2)),.09,-pn)
 for z in(15.9,17.08,18.26):kat(z,tik(.9,1700));kat(z,par(.3),.8)
