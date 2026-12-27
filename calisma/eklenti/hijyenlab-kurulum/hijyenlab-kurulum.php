@@ -112,6 +112,20 @@ add_action('wp_head', function () { // Yoast yoksa
         'primaryImageOfPage' => hlk_kare_kaydi($u), 'thumbnailUrl' => $u), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) . "</script>\n";
 }, 3);
 
+// 27.12.2026: sayfada kendi kırıntı yolu kaydımız varsa Yoast'unki çıkarılır (aynı bilgi iki kez ve farklı yazılmasın)
+add_filter('wpseo_schema_graph', function ($g) {
+    if (!is_array($g) || !is_singular('page')) return $g;
+    $id = get_queried_object_id();
+    if (!metadata_exists('post', $id, '_hlk_grup') || strpos((string) get_post_field('post_content', $id, 'raw'), 'BreadcrumbList') === false) return $g;
+    $yeni = array();
+    foreach ($g as $p) {
+        if (in_array('BreadcrumbList', isset($p['@type']) ? (array) $p['@type'] : array(), true)) continue;
+        unset($p['breadcrumb']);
+        $yeni[] = $p;
+    }
+    return $yeni;
+}, 101);
+
 // Tek başlık kodu (WPCode yerine): çerez izni, Google Analytics, şirket bilgisi
 add_action('wp_head', function () {
     if (!hlk_ayar('baslik_kodu')) return;
