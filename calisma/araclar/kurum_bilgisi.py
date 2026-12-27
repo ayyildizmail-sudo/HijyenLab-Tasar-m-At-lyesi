@@ -17,6 +17,7 @@ def kurum():
         assert [x['@type'] for x in d[L]] == ['Organization', 'WebSite'] and d[L][0]['@id'].endswith('/#kurum'), L
         assert d[L][1]['description'] and d[L][1]['alternateName'] and 'stanbul' not in d[L][1]['description'], L
         assert len(d[L][0]['hasOfferCatalog']['itemListElement']) == 5, L
+        assert all(x['url'].startswith('https://www.hijyenlab.com/' + ('' if L == 'tr' else L + '/')) for x in d[L][0]['hasOfferCatalog']['itemListElement']), L
     return d
 
 

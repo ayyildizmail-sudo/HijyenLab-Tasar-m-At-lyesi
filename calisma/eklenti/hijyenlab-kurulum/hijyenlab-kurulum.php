@@ -51,6 +51,8 @@ function hlk_kurum() {
 add_action('wp_head', function () {
     $k = hlk_kurum();
     if (!$k) return;
+    // Ürün listesi yalnız ana sayfada; ürün sayfalarının kendi ürün kaydı var
+    if (!is_front_page()) unset($k[0]['hasOfferCatalog']);
     $cikti = array($k[0]);
     // Site adı kaydı yalnız ana sayfada; Yoast etkinse onu zaten Yoast yazar
     if (!defined('WPSEO_VERSION') && is_front_page() && isset($k[1])) $cikti[] = $k[1];
