@@ -30,7 +30,7 @@ Get a quote   →   /en/#hl-atolye-uygulama   (eklenti ekler; eklenti yoksa men�
 
 == DE · Deutsch ==
 Produkte   (üst öğe; bağlantı: /de/#produkte — "#" YAZMAYIN; telefonda ve klavyeyle alt menü açılmalı)
-   └ Gerollte Feuchttücher   →   /de/feuchte-rolltuecher/
+   └ Gerollte Feuchttücher   →   /de/gerollte-feuchttuecher/
    └ Gefaltete Feuchttücher   →   /de/gefaltete-feuchttuecher/
    └ Erfrischungstücher mit Logo   →   /de/erfrischungstuecher-mit-logo/
    └ Oshibori   →   /de/oshibori-tuecher/

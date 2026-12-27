@@ -153,7 +153,7 @@ EN  Adres:     /en/roll-wet-towels/
     Başlık:    Custom Rolled Wet Towels · Refresher Towels 25×30 cm
     Açıklama:  Custom-printed rolled wet towels for hotels, restaurants and cafés. 25×25 to 30×35 cm, 60 g/m² tear-resistant fabric, four fragrances. Free samples.
 
-DE  Adres:     /de/feuchte-rolltuecher/
+DE  Adres:     /de/gerollte-feuchttuecher/
     Başlık:    Gerollte Feuchttücher mit Logo · 25×30 cm | HijyenLab
     Açıklama:  Gerollte Feuchttücher mit Ihrem Logo für Hotels, Restaurants und Cafés. 25×25 bis 30×35 cm, reißfester Vliesstoff 60 g/m², vier Düfte. Muster gratis.
 
