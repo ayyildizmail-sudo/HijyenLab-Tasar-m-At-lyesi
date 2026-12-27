@@ -204,7 +204,9 @@ add_action('wp_loaded', function () {
 });
 
 function hlk_robots_metni() {
-    return "User-agent: *\nDisallow: /wp-content/uploads/wpo/wpo-plugins-tables-list.json\n\nSitemap: " . home_url('/sitemap_index.xml') . "\n";
+    // 27.12.2026: Yandex kendi grubunu görünce * grubunu okumaz, o yüzden Disallow tekrarlanır. Clean-param: ?urun= ve ?numune= aynı ana sayfadır.
+    $yasak = "Disallow: /wp-content/uploads/wpo/wpo-plugins-tables-list.json\n";
+    return "User-agent: *\n" . $yasak . "\nUser-agent: Yandex\n" . $yasak . "Clean-param: urun&numune\n\nSitemap: " . home_url('/sitemap_index.xml') . "\n";
 }
 
 // llms.txt (kök dizine kopyalanamadıysa buradan verilir)
