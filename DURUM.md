@@ -135,12 +135,12 @@ CI makinesine geliştirme ortamıyla aynı yazı tipleri (sans-serif = Inter) ve
 ## 3a. Kalıcı ürün sahibi kararları
 
 - **Yapay zekâ yok (7 Aralık 2026):** Yayındaki site hiçbir işi yapay zekâ ya da görüntü tanıma servisine yaptırmaz. Tüm görsel işleme kendi kodumuzla, müşterinin tarayıcısında yapılır. Yalnız panelde, anahtar girilirse açılan Google Vision logo araması (`/api/logo-source-search`) tamamen kaldırıldı. `tests/no-external-ai.test.mjs` testi, koda bir yapay zekâ servisi adresi ya da anahtarı girerse kırılır.
-- **Isıtıcı dolap bilgisi:** 7 × 12 ıslak mendil (BM21) dışındaki bütün fiyat tekliflerinin altında, isteğe bağlı ısıtıcı dolap RTD-23A kutusu gösterilir. Kutu hem teklif ekranında hem indirilen teklif JPG'sinde yer alır. Toplam tutara dahil edilmez, müşteriye seçim olarak sunulmaz, her teklifte otomatik çıkar. Baskısız teklifler de buna dahildir.
+- **Isıtıcı dolap bilgisi:** 7 × 12 ıslak mendil (BM21) dışındaki bütün fiyat tekliflerinin altında, isteğe bağlı ısıtıcı dolap RTD-23A kutusu gösterilir. Kutu hem teklif ekranında hem indirilen teklif JPG'sinde yer alır. 27.12.2026'dan beri: seçilen ısıtıcı güncel TCMB döviz satış kuruyla TL'ye çevrilir, tam liraya yukarı yuvarlanır ve kargosuyla toplama girer; kur alınamazsa dolar fiyatı toplam dışında yazılır. Baskısız teklifler de buna dahildir.
   - Bilgilerin tek kaynağı `frontend/heater-offer.js`.
-  - `tests/heater-offer.test.cjs` testi şu durumlarda kırılır: kutu bir üründe kaybolursa, 7 × 12'de görünürse ya da toplam tutara girerse.
+  - `tests/heater-offer.test.cjs` testi şu durumlarda kırılır: kutu bir üründe kaybolursa, 7 × 12'de görünürse ya da ekran, görsel ve mesajdaki toplam birbirinden ayrılırsa.
   - Garanti, UV veya sterilizasyon iddiası yazılmaz.
   - Teslim satırı: "havlu siparişinizle birlikte, tamamı aynı sevkiyatta gönderilir".
-  - "Isıtıcıyı da teklife ekle" düğmesiyle müşteri adet seçer (1–20). Talep WhatsApp mesajına ve teklif görseline eklenir, toplam tutara girmez. Talep, açık izinli talep kaydında `leads.heater_quantity` sütununa yazılır ve yönetim panelinde "Isıtıcı dolap talebi" satırında görünür (göç: `drizzle/0005_lead_heater_request.sql`; yalnız sütun ekler, mevcut kayıtlara ve durum geçmişine dokunmaz). 26–27 Kasım'da yerel D1 üzerinde denendi.
+  - "Isıtıcıyı da teklife ekle" düğmesiyle müşteri adet seçer (1–20). Talep WhatsApp mesajına ve teklif görseline eklenir, toplam tutara girer. Satış paneline tutarı ayrı gider (`quoteTotal.heaterKurus`). Talep, açık izinli talep kaydında `leads.heater_quantity` sütununa yazılır ve yönetim panelinde "Isıtıcı dolap talebi" satırında görünür (göç: `drizzle/0005_lead_heater_request.sql`; yalnız sütun ekler, mevcut kayıtlara ve durum geçmişine dokunmaz). 26–27 Kasım'da yerel D1 üzerinde denendi.
 
 ## 4. Müşteri verisi ve gizlilik
 
