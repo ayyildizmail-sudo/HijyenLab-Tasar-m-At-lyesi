@@ -72,6 +72,11 @@ add_filter('wpseo_schema_graph', function ($g) {
     array_walk_recursive($yeni, function (&$v, $a) use ($eski) {
         if ($a === '@id' && is_string($v) && isset($eski[$v])) $v = $eski[$v];
     });
+    // 27.12.2026: site adı kaydı her dilde kendi tanıtımını ve şirket bağını taşısın (Yoast'ta slogan tek dilde, sahip boş)
+    if (isset($k[1])) foreach ($yeni as $i => $p) {
+        if (!in_array('WebSite', isset($p['@type']) ? (array) $p['@type'] : array(), true)) continue;
+        foreach (array('name', 'alternateName', 'description', 'publisher') as $a) if (!empty($k[1][$a])) $yeni[$i][$a] = $k[1][$a];
+    }
     return $yeni;
 }, 99);
 

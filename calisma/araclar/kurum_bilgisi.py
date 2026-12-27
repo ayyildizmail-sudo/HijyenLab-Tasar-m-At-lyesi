@@ -15,6 +15,7 @@ def kurum():
     d = json.loads(subprocess.run(['node', '-e', js], capture_output=True, text=True, check=True).stdout)
     for L in DILLER:
         assert [x['@type'] for x in d[L]] == ['Organization', 'WebSite'] and d[L][0]['@id'].endswith('/#kurum'), L
+        assert d[L][1]['description'] and d[L][1]['alternateName'] and 'stanbul' not in d[L][1]['description'], L
         assert len(d[L][0]['hasOfferCatalog']['itemListElement']) == 5, L
     return d
 
