@@ -28,6 +28,7 @@ test('5.000 rastgele talepte PHP ile eski sunucu aynı kararı verir', async () 
   const values = [...texts, null, true, false, 0, 1, 2, 3, 6, 7, 12, 13, 20, 21, 36, 71, 72, 400, 401, 5000, 5200, 5200.5, 9999, 10000, 20000, 28800, 1000000, 1000001, -1, 1e300, [], {}, ['#ffffff'], [1], 'printed', 'unprinted', 'complete', 'contact_request', 'BM12', 'BM21', 'BM545', 'OSHIBORI', 'flambau', 'green_tea', 'lemon'];
   const declared = { source: 'declared', ground: 'colored', inkCount: 2 };
   const bases = [() => lead(), () => abroad(), () => lead({ design: declared }), () => lead({ printMode: 'unprinted', design: null, fragrance: 'flambau' }), () => lead({ printMode: 'unprinted', design: null, productId: 'OSHIBORI', quantity: 10000 }),
+    () => lead({ quoteTotal: { totalKurus: 1968050, plateIncluded: true, heaterKurus: 1705200 } }), () => lead({ heaterQuantity: null, quoteTotal: { totalKurus: 1968050, plateIncluded: true, heaterKurus: 1705200 } }),
     () => lead({ customFragrance: 'Vanilya', fragrance: null, quantity: 20000 }), () => lead({ kind: 'contact_request', design: null, quantity: null, fragrance: null, productId: null, heaterQuantity: null }),
     () => abroad({ kind: 'contact_request', fragrance: null, market: { lang: 'fr', country: 'FR', cartons: 72, customFragrance: ' Oud ' } }), () => lead({ design: design({ frontTextStyle: 'classic', groundPantone: '286 C', originalInkCount: 9 }) })];
   const cases = [];

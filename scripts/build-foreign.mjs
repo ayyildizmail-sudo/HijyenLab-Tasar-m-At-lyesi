@@ -66,7 +66,7 @@ await edit('product-catalog.js', s => s
 // Aynı tutarlar bu dosyalarda da sayı olarak durur (kuruş, sent, dolar).
 await edit('app.js', s => s.replace(/((?:white|colored)UnitKurus|platePerInkKurus|freightPerBoxKurus):\d+/g, '$1:0'));
 await edit('oshibori-spec.js', s => s.replace(/minorUnits: ?\d+/g, 'minorUnits:0'));
-await edit('heater-offer.js', s => s.replace(/((?:list|towel)Usd): \d+/g, '$1: 0'));
+await edit('heater-offer.js', s => s.replace(/((?:list|towel)Usd|freightKurus): \d+/g, '$1: 0'));
 
 await edit('heater-product.js', s => s
   .replace(/const UNIT_USD = \d+;/, 'const UNIT_USD = 0;')

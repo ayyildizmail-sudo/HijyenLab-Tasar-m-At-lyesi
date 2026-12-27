@@ -19,12 +19,13 @@ export async function sign(key, time, nonce, body) {
 // Satış panelinin fiyat listesindeki (fiyatlar.json → kokular) yazım: teklif formunda koku kendiliğinden seçilir.
 export const PANEL_FRAGRANCES = { flambau: 'Flambeau', green_tea: 'Yeşil Çay', bodrum_mandarin: 'Bodrum Mandalinası', lemon: 'Limon' };
 
+const tl = kurus => (kurus / 100).toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' TL';
 // Müşteri ekranındaki fiyatın dayanağı: tutar, zemin, baskı rengi sayısı. Yurt dışında tutar yoktur (fiyat gösterilmez).
 function quoteNotes(lead) {
   const total = quoteTotal(lead), d = lead.printMode === 'unprinted' ? null : lead.design, ground = d?.source === 'declared' ? d.ground : d?.quoteGround;
   const tone = d?.groundPantone ? ' (Pantone ' + d.groundPantone + ')' : /^#[0-9a-f]{6}$/i.test(d?.background || '') && d.background.toLowerCase() !== '#ffffff' ? ' (' + d.background + ')' : '';
   return [
-    total ? 'Müşterinin gördüğü tutar: ' + (total.totalKurus / 100).toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' TL (KDV' + (total.plateIncluded ? '' : ' ve klişe') + ' hariç)' : '',
+    total ? 'Müşterinin gördüğü tutar: ' + tl(total.totalKurus) + ' (KDV' + (total.plateIncluded ? '' : ' ve klişe') + ' hariç)' : '',
     ground ? 'Zemin: ' + (ground === 'white' ? 'Beyaz' : 'Renkli' + tone) : '',
     d?.finish ? 'Ambalaj kaplaması: ' + (d.finish === 'gloss' ? 'Parlak selefon' : 'Mat selefon') : '',
     Number.isInteger(d?.inkCount) ? 'Baskı rengi sayısı: ' + d.inkCount + (ground === 'colored' ? ' (renkli zemin dahil)' : '') : '',
@@ -36,13 +37,13 @@ const oneLine = value => typeof value === 'string' ? value.replace(/[\s\u0085]+/
 
 export function panelLead(lead, id) {
   const c = Object.fromEntries(Object.entries(lead.contact).map(([k, v]) => [k, oneLine(v)]));
-  const market = lead.market || null, fragrance = oneLine(lead.customFragrance || market?.customFragrance);
+  const heaterKurus = quoteTotal(lead)?.heaterKurus, market = lead.market || null, fragrance = oneLine(lead.customFragrance || market?.customFragrance);
   const notes = [
     'Baskı: ' + (lead.printMode === 'unprinted' ? 'Baskısız' : 'Logolu / baskılı'),
     fragrance ? 'Özel koku: ' + fragrance : lead.fragrance ? 'Koku: ' + (PANEL_FRAGRANCES[lead.fragrance] || lead.fragrance) : '',
     ...quoteNotes(lead),
     market ? 'Yurt dışı · dil ' + market.lang : '',
-    lead.heaterQuantity ? 'Isıtıcı: ' + lead.heaterQuantity + ' adet' : '',
+    lead.heaterQuantity ? 'Isıtıcı: ' + lead.heaterQuantity + ' adet' + (heaterKurus ? ' · ' + tl(heaterKurus) + ' (KDV hariç, kargosu dahil; görülen tutara ek)' : '') : '',
     'Atölye talep no: ' + id,
   ];
   return {

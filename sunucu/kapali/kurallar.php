@@ -122,7 +122,10 @@ function hl_teklif_kodu($v) { return is_string($v) && preg_match('/^HL-[A-HJ-NP-
 // Müşterinin ekranındaki tutar (kuruş). Yalnız Türkiye tam talebinde; geçersizse yok sayılır, talebi reddettirmez.
 function hl_tutar($v) {
     $q = hl_var($v, 'quoteTotal') ? $v->quoteTotal : null;
-    return $v->kind === 'complete' && !hl_var($v, 'market') && hl_tam($q, ['totalKurus', 'plateIncluded']) && hl_arasi($q->totalKurus, 1, 100000000000) && is_bool($q->plateIncluded) ? $q : null;
+    // heaterKurus: ısıtıcının TL tutarı (kargosuyla); totalKurus'a dahil değildir.
+    $isi = is_object($q) && hl_var($q, 'heaterKurus');
+    if ($isi && !(hl_var($v, 'heaterQuantity') && $v->heaterQuantity && hl_arasi($q->heaterKurus, 1, 100000000000))) return null;
+    return $v->kind === 'complete' && !hl_var($v, 'market') && hl_tam($q, array_merge(['totalKurus', 'plateIncluded'], $isi ? ['heaterKurus'] : [])) && hl_arasi($q->totalKurus, 1, 100000000000) && is_bool($q->plateIncluded) ? $q : null;
 }
 
 // ---- İçerik kuralı (frontend/content-safety.js) ----
@@ -170,13 +173,14 @@ const HL_KOKULAR = ['flambau' => 'Flambeau', 'green_tea' => 'Yeşil Çay', 'bodr
 // Müşterinin yazdığı alan tek satırda kalır: içindeki satır sonu panel notuna sahte satır ekleyemez.
 function hl_tek_satir($v) { return is_string($v) ? hl_kirp(preg_replace('/[' . HL_BOSLUK . '\x{85}]+/u', ' ', $v)) : ''; }
 
+function hl_tl($kurus) { return number_format($kurus / 100, 2, ',', '.') . ' TL'; }
 function hl_panel_talebi($v, $id, $tekrar = '') {
     $c = $v->contact; $yd = hl_var($v, 'market') ? $v->market : null; $baskisiz = $v->printMode === 'unprinted'; $d = $baskisiz ? null : $v->design;
     $koku = hl_var($v, 'customFragrance') && $v->customFragrance !== '' ? $v->customFragrance : ($yd ? $yd->customFragrance : '');
     $koku = hl_tek_satir($koku); $tutar = hl_tutar($v);
     $n = [$tekrar === '' ? '' : 'Tekrar: ' . $tekrar, 'Baskı: ' . ($baskisiz ? 'Baskısız' : 'Logolu / baskılı')];
     $n[] = $koku !== '' ? 'Özel koku: ' . $koku : ($v->fragrance ? 'Koku: ' . HL_KOKULAR[$v->fragrance] : '');
-    if ($tutar) $n[] = 'Müşterinin gördüğü tutar: ' . number_format($tutar->totalKurus / 100, 2, ',', '.') . ' TL (KDV' . ($tutar->plateIncluded ? '' : ' ve klişe') . ' hariç)';
+    if ($tutar) $n[] = 'Müşterinin gördüğü tutar: ' . hl_tl($tutar->totalKurus) . ' (KDV' . ($tutar->plateIncluded ? '' : ' ve klişe') . ' hariç)';
     if ($d) {
         $zemin = hl_beyan_mi($d) ? $d->ground : (hl_var($d, 'quoteGround') ? $d->quoteGround : ''); $fon = hl_var($d, 'background') ? $d->background : '';
         $ton = hl_var($d, 'groundPantone') ? ' (Pantone ' . $d->groundPantone . ')' : ($fon !== '' && strtolower($fon) !== '#ffffff' ? ' (' . $fon . ')' : '');
@@ -185,7 +189,7 @@ function hl_panel_talebi($v, $id, $tekrar = '') {
         if (hl_var($d, 'inkCount')) $n[] = 'Baskı rengi sayısı: ' . $d->inkCount . ($zemin === 'colored' ? ' (renkli zemin dahil)' : '');
     }
     if ($yd) $n[] = 'Yurt dışı · dil ' . $yd->lang;
-    if (hl_var($v, 'heaterQuantity') && $v->heaterQuantity) $n[] = 'Isıtıcı: ' . $v->heaterQuantity . ' adet';
+    if (hl_var($v, 'heaterQuantity') && $v->heaterQuantity) $n[] = 'Isıtıcı: ' . $v->heaterQuantity . ' adet' . ($tutar && hl_var($tutar, 'heaterKurus') ? ' · ' . hl_tl($tutar->heaterKurus) . ' (KDV hariç, kargosu dahil; görülen tutara ek)' : '');
     $n[] = 'Atölye talep no: ' . $id;
     // Uzun olabilen yazılar en sonda: panel notu 4000 karakterde keser.
     if ($d && !hl_beyan_mi($d)) {

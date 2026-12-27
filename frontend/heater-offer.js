@@ -1,5 +1,6 @@
 /* Optional towel warmer offer shown under every quote except the 7 × 12 wet wipe (BM21).
- * It is never part of the quote total. Facts come from the approved sales-assistant price list
+ * Kullanıcı kararı 27 Aralık 2026: seçilen ısıtıcı güncel TCMB döviz satış kuruyla TL'ye çevrilir, tam liraya yukarı
+ * yuvarlanır ve kargosuyla birlikte teklif toplamına girer. Kur alınamazsa dolar fiyatıyla, toplam dışında yazılır. Facts come from the approved sales-assistant price list
  * (ek_urunler.ISITICI_RTD23A) and its product notes; no warranty, UV or sterilisation claims.
  * 11 Aralık 2026 site sahibi kararı: liste 360 $ + KDV; aynı teklifte havluyla %10 indirim → 324 $ + KDV.
  * İndirim yalnız ısıtıcıya; kargo adet başına 350 TL + KDV değişmez. Bu kutu her zaman havlu teklifinin altındadır. */
@@ -13,10 +14,13 @@
     image: 'assets/isitici-rtd23a.jpg',
     listUsd: 360,
     towelUsd: 324,
+    freightKurus: 35000,
     listPrice: '360 $',
     priceLine: 'Havluyla birlikte 324 $ + KDV (%10 indirim) · Kargo: adet başına 350 TL + KDV',
     foreignNote: 'Havluyla birlikte alırsanız ısıtıcıda %10 indirim',
     excluded: 'Yukarıdaki toplam tutara dahil değildir.',
+    included: 'Toplam tutara dahildir.',
+    choose: 'İşaretlerseniz teklifinize ve toplam tutara eklenir.',
     specs: Object.freeze([
       '60–70 ambalajlı ıslak havlu alır, yaklaşık 70–80°C’de sıcak tutar',
       '23 litre · 200 W · 220–230 V, 50/60 Hz',
@@ -24,20 +28,46 @@
       'Silikon contalı kapak, iki çıkarılabilir paslanmaz tel sepet'
     ]),
     delivery: 'Teslim: havlu siparişinizle birlikte, tamamı aynı sevkiyatta gönderilir.',
-    note: 'Görseldeki paketler temsilidir. Isıtıcı fiyatı ABD doları (USD) üzerindendir; TL karşılığı sipariş günü TCMB döviz satış kuruyla hesaplanır.'
+    note: 'Görseldeki paketler temsilidir. Isıtıcı fiyatı ABD doları (USD) üzerindendir; TL karşılığı güncel TCMB döviz satış kuruyla hesaplanır, tam liraya yukarı yuvarlanır.'
   });
   const EXCLUDED_PRODUCTS = Object.freeze(['BM21']);
   const MAX_QUANTITY = 20;
   let requested = 0;
-  function setRequested(n) { const v = Number.isSafeInteger(n) ? Math.max(0, Math.min(MAX_QUANTITY, n)) : 0; const changed = v !== requested; requested = v; return changed; }
+  function setRequested(n) { const v = Number.isSafeInteger(n) ? Math.max(0, Math.min(MAX_QUANTITY, n)) : 0; const changed = v !== requested; requested = v; if (changed && v) loadRate().then(() => { const pricing = root.document?.getElementById('pricing'); if (pricing && !pricing.hidden) root.calculate?.(); }); return changed; }
   function requestedQuantity(productId) { return applies(productId) ? requested : 0; }
+  const money = kurus => (kurus / 100).toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' TL';
+  const rateText = rate => rate.toLocaleString('tr-TR', { minimumFractionDigits: 4, maximumFractionDigits: 6 }) + ' TL';
+  // Birim TL: dolar × kur, tam liraya yukarı yuvarlanır (16.701,94 → 16.702). toFixed: 0,1+0,2 türü taşmalar bir lira eklemesin.
+  function unitKurus(rate) { return Math.ceil(Number((OFFER.towelUsd * rate).toFixed(6))) * 100; }
+  let fx = null, loading = null;
+  function currentRate() { const now = root.OshiboriFX?.get?.(); if (now) fx = now; return fx; }
+  // Seçilen ısıtıcının TL tutarı; seçim yoksa, yurt dışında ya da kur yoksa null.
+  function cost(productId) {
+    const quantity = requestedQuantity(productId), snapshot = quantity && root.HLI18n?.abroad !== true ? currentRate() : null;
+    if (!snapshot) return null;
+    const unit = unitKurus(snapshot.rate), goods = unit * quantity, freight = OFFER.freightKurus * quantity;
+    return { quantity, unit, goods, freight, totalKurus: goods + freight, rate: snapshot.rate, rateDate: snapshot.rateDate };
+  }
+  // Fiyat listesine ve teklif görseline giren satırlar: [ad, açıklama, tutar].
+  function rows(productId) {
+    const n = requestedQuantity(productId), c = cost(productId);
+    if (!n || root.HLI18n?.abroad === true) return [];
+    if (!c) return [['Islak havlu ısıtıcısı', n + ' adet · güncel kur alınamadı, toplama dahil değildir', OFFER.towelUsd * n + ' $ + KDV']];
+    return [['Islak havlu ısıtıcısı', n + ' × ' + money(c.unit) + ' · %10 indirimli', money(c.goods)], ['Isıtıcı kargosu', n + ' × ' + money(OFFER.freightKurus), money(c.freight)]];
+  }
+  // Kur yalnız ısıtıcı seçilince istenir.
+  function loadRate() {
+    if (root.HLI18n?.abroad === true || currentRate() || typeof root.OshiboriFX?.request !== 'function') return Promise.resolve();
+    loading ||= root.OshiboriFX.request().then(currentRate, () => null).finally(() => { loading = null; });
+    return loading;
+  }
   // Line added to the customer's WhatsApp message; empty when nothing was requested.
-  function requestLine(productId) { const n = requestedQuantity(productId); return n ? '\nEk ürün talebi: Islak havlu ısıtıcısı ' + OFFER.name + ' × ' + n + ' adet (havluyla birlikte 324 $ + KDV / adet, %10 indirimli; liste fiyatı 360 $ + KDV; kargo adet başına 350 TL + KDV; teklif toplamına dahil değil; TL karşılığı sipariş günü TCMB döviz satış kuruyla; havlularla aynı sevkiyatta)' : ''; }
+  function requestLine(productId) { const n = requestedQuantity(productId), c = cost(productId); return c ? '\nEk ürün talebi: Islak havlu ısıtıcısı ' + OFFER.name + ' × ' + n + ' adet: ' + money(c.goods) + ' + kargo ' + money(c.freight) + ' (KDV hariç, %10 indirimli; teklif toplamına dahil; ' + OFFER.towelUsd + ' $ × TCMB döviz satış ' + rateText(c.rate) + ', ' + c.rateDate + '; havlularla aynı sevkiyatta)' : n ? '\nEk ürün talebi: Islak havlu ısıtıcısı ' + OFFER.name + ' × ' + n + ' adet (havluyla birlikte 324 $ + KDV / adet, %10 indirimli; liste fiyatı 360 $ + KDV; kargo adet başına 350 TL + KDV; teklif toplamına dahil değil; TL karşılığı sipariş günü TCMB döviz satış kuruyla; havlularla aynı sevkiyatta)' : ''; }
   function applies(productId) { return typeof productId === 'string' && productId.length > 0 && !EXCLUDED_PRODUCTS.includes(productId); }
 
   const QUOTE_HEIGHT = 520;
   // Draws the offer box on the quote canvas; returns the height used.
-  function drawQuote(c, image, x, y, width) {
+  function drawQuote(c, image, x, y, width, price = null) {
     const h = QUOTE_HEIGHT - 40;
     c.save();
     c.fillStyle = '#f4f8fc'; c.fillRect(x - 10, y, width + 20, h);
@@ -50,7 +80,7 @@
     c.textAlign = 'left'; c.fillStyle = '#071e49'; c.font = 'bold 27px Blinker, Arial, sans-serif'; c.fillText(OFFER.title, tx, y + 50, tw);
     c.fillStyle = '#647796'; c.font = '23px Blinker, Arial, sans-serif'; c.fillText(OFFER.listPrice, tx, y + 92); const lw = c.measureText(OFFER.listPrice).width; c.fillRect(tx, y + 84, lw, 2);
     c.fillStyle = '#075dc9'; c.font = 'bold 23px Blinker, Arial, sans-serif'; c.fillText(OFFER.priceLine, tx + lw + 12, y + 92, tw - lw - 12);
-    c.fillStyle = '#9a3412'; c.font = 'bold 21px Blinker, Arial, sans-serif'; c.fillText(OFFER.excluded, tx, y + 126, tw);
+    c.fillStyle = price ? '#127a46' : '#9a3412'; c.font = 'bold 21px Blinker, Arial, sans-serif'; c.fillText(price ? OFFER.included + ' TCMB döviz satış: ' + rateText(price.rate) + ' (' + price.rateDate + ')' : OFFER.excluded, tx, y + 126, tw);
     c.fillStyle = '#334a66'; c.font = '21px Blinker, Arial, sans-serif';
     let ly = y + 172; for (const line of OFFER.specs) { c.fillText('• ' + line, tx, ly, tw); ly += 36; }
     c.fillStyle = '#334a66'; c.fillText('• ' + OFFER.delivery, tx, ly, tw); ly += 36;
@@ -62,7 +92,7 @@
       if (line && c.measureText(next).width > tw) { c.fillText(line, tx, ny, tw); ny += 24; line = word; } else line = next;
     }
     if (line) c.fillText(line, tx, ny, tw);
-    if (requested) { c.fillStyle = '#127a46'; c.font = 'bold 22px Blinker, Arial, sans-serif'; c.fillText('✓ Müşteri talebi: ' + requested + ' adet ısıtıcı (toplama dahil değil)', tx, ny + 38, tw); }
+    if (requested) { c.fillStyle = '#127a46'; c.font = 'bold 22px Blinker, Arial, sans-serif'; c.fillText('✓ Müşteri talebi: ' + requested + ' adet ısıtıcı (toplama ' + (price ? 'dahil' : 'dahil değil') + ')', tx, ny + 38, tw); }
     c.restore();
     return QUOTE_HEIGHT;
   }
@@ -77,7 +107,7 @@
     const h = doc.createElement('h2'); h.textContent = OFFER.title;
     const price = doc.createElement('p'); price.className = 'heaterPrice'; const was = doc.createElement('s'); was.textContent = OFFER.listPrice; price.append(was, ' ', OFFER.priceLine);
     const foreignNote = doc.createElement('p'); foreignNote.className = 'heaterForeignNote'; foreignNote.textContent = OFFER.foreignNote;
-    const ex = doc.createElement('p'); ex.className = 'heaterExcluded'; ex.textContent = OFFER.excluded;
+    const ex = doc.createElement('p'); ex.className = 'heaterExcluded'; ex.textContent = root.HLI18n?.abroad === true ? OFFER.excluded : OFFER.choose;
     const ul = doc.createElement('ul'); for (const line of OFFER.specs) { const li = doc.createElement('li'); li.textContent = line; ul.append(li); }
     const deliv = doc.createElement('li'); deliv.textContent = OFFER.delivery; ul.append(deliv);
     const note = doc.createElement('small'); note.textContent = OFFER.note;
@@ -103,12 +133,14 @@
     if (foreign) note.textContent = 'Görseldeki paketler temsilidir.';
     body.append(h, ...(foreign ? [] : [price]), foreignNote, ex, ul, note); moreBody.append(photo, body);
     box.append(row, picked, said);
-    const refresh = changed => {
-      add.checked = requested > 0; picked.hidden = requested === 0;
+    let turn = 0;
+    const refresh = async changed => {
+      const mine = ++turn; add.checked = requested > 0; picked.hidden = requested === 0;
+      if (changed && requested && !foreign && !currentRate()) { said.textContent = 'Güncel dolar kuru alınıyor…'; await loadRate(); if (mine !== turn) return; }
       // Yurt dışında toplam ve teklif görseli yok: talep, teklif isteğine eklenir; fiyat teklifte bildirilir.
-      const saidKey = foreign ? '{n} adet ısıtıcı talebiniz teklif isteğinize eklendi. Fiyatı teklifte bildirilir.' : '{n} adet ısıtıcı talebiniz WhatsApp mesajınıza ve teklif görseline eklendi. Toplam tutara dahil değildir.';
+      const saidKey = foreign ? '{n} adet ısıtıcı talebiniz teklif isteğinize eklendi. Fiyatı teklifte bildirilir.' : cost(root.selectedProductId) ? '{n} adet ısıtıcı teklifinize ve toplam tutara eklendi.' : '{n} adet ısıtıcı teklifinize eklendi. Güncel dolar kuru alınamadığı için toplam tutara dahil değildir.';
       said.textContent = requested ? (root.HLI18n ? root.HLI18n.t(saidKey, { n: Number(requested) }) : saidKey.replace('{n}', requested)) : '';
-      if (changed && typeof root.renderQuoteSafely === 'function' && !doc.getElementById('summary')?.hidden) root.renderQuoteSafely();
+      if (changed && typeof root.renderQuoteSafely === 'function' && !doc.getElementById('summary')?.hidden) { root.calculate?.(); root.renderQuoteSafely(); }
     };
     add.addEventListener('change', () => {
       if (!add.checked) { refresh(setRequested(0)); return; }
@@ -134,7 +166,7 @@
     sync();
   }
 
-  const api = { OFFER, EXCLUDED_PRODUCTS, QUOTE_HEIGHT, MAX_QUANTITY, applies, drawQuote, mount, setRequested, requestedQuantity, requestLine };
+  const api = { OFFER, EXCLUDED_PRODUCTS, QUOTE_HEIGHT, MAX_QUANTITY, applies, drawQuote, mount, setRequested, requestedQuantity, requestLine, unitKurus, cost, rows, loadRate };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else {
     root.HijyenLabHeaterOffer = api;
