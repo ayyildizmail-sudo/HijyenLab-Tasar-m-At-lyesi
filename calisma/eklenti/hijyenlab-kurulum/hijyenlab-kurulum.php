@@ -140,6 +140,14 @@ add_action('wp_head', function () {
     if (isset($on[$d])) foreach ($on[$d] as $y) echo '<link rel="preload" as="font" type="font/woff2" href="/wp-content/uploads/hijyenlab-site/' . $y . '.woff2" crossorigin>' . "\n";
 }, 1);
 
+// 27.12.2026: paylaşım kartının ölçüsü ve türü de yazılır (ilk paylaşımda görsel boş çıkmasın). Yalnız bizim 1200×630 JPEG kartlarımız.
+function hlk_kart_mi($u) { return is_string($u) && (bool) preg_match('~/hijyenlab-[a-z-]+/[^?]*paylasim[^/?]*\.jpg(\?|$)~', $u); }
+foreach (array('width' => 1200, 'height' => 630, 'type' => 'image/jpeg') as $hlk_ad => $hlk_deger) {
+    add_filter('wpseo_opengraph_image_' . $hlk_ad, function ($v) use ($hlk_deger) {
+        return is_singular('page') && hlk_kart_mi(get_post_meta(get_queried_object_id(), '_yoast_wpseo_opengraph-image', true)) ? $hlk_deger : $v;
+    });
+}
+
 // 09.12.2026: Yoast SEO etkin değilse sayfa başlığı, açıklama ve paylaşım kartı eklentiden yazılır (elle giriş gerekmez)
 function hlk_seo_yedek() {
     if (defined('WPSEO_VERSION') || !is_singular('page')) return null;
@@ -152,7 +160,7 @@ add_action('wp_head', function () {
     if (!$v) return;
     echo '<meta name="description" content="' . esc_attr($v['d']) . "\">\n";
     echo '<meta property="og:type" content="website"><meta property="og:title" content="' . esc_attr($v['t']) . '"><meta property="og:description" content="' . esc_attr($v['d']) . '"><meta property="og:url" content="' . esc_url(get_permalink()) . "\">\n";
-    if (!empty($v['i'])) echo '<meta property="og:image" content="' . esc_url($v['i']) . '"><meta name="twitter:card" content="summary_large_image">' . "\n";
+    if (!empty($v['i'])) echo '<meta property="og:image" content="' . esc_url($v['i']) . '">' . (hlk_kart_mi($v['i']) ? '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/jpeg">' : '') . '<meta name="twitter:card" content="summary_large_image">' . "\n";
 }, 2);
 
 // Tema düzeltmeleri: yakınlaştırma serbest, telefon bağlantısı, yükleme ekranı ve "yukarı çık" düğmesi gizli
