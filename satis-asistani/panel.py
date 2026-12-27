@@ -202,7 +202,7 @@ def atolye_talep():
 @giris_gerekli
 def atolye_talepleri():
     with vt.baglanti() as con:
-        talepler = con.execute("SELECT a.*, x.durum taslak_durum, m.telefonla_gorusuldu FROM atolye_talep a "
+        talepler = con.execute("SELECT a.*, x.durum taslak_durum, m.telefonla_gorusuldu, m.nereden FROM atolye_talep a "
                                "LEFT JOIN taslak x ON x.id=a.taslak_id LEFT JOIN musteri m ON m.id=a.musteri_id "
                                "ORDER BY a.bakildi, a.id DESC LIMIT 200").fetchall()
     talepler = [dict(t) | {"yurt_disi": kurallar.yurt_disi_bilgisi(t) if kurallar.yurt_disi_mi(t["notlar"]) else None}
@@ -224,7 +224,7 @@ def atolye_bakildi(tid):
 
 @app.context_processor
 def ortak():
-    return {"csrf": session.get("csrf", ""), "deneme": AYAR.deneme_modu, "is_": IS}
+    return {"csrf": session.get("csrf", ""), "deneme": AYAR.deneme_modu, "is_": IS, "neredenler": vt.NEREDEN}
 
 
 @app.route("/giris", methods=["GET", "POST"])
@@ -403,7 +403,7 @@ def gelen():
     sart = {"cikis": " AND g.cikis_incele=1", "islenemedi": " AND g.kategori='islenemedi' AND g.insan_baksin=1", "bak": " AND " + BAKILACAK}.get(filtre, "")
     with vt.baglanti() as con:
         liste = con.execute(
-            "SELECT g.*, m.ad musteri_ad, (SELECT MAX(x.id) FROM taslak x WHERE x.gelen_mail_id=g.id AND x.durum IN "
+            "SELECT g.*, m.ad musteri_ad, m.nereden, (SELECT MAX(x.id) FROM taslak x WHERE x.gelen_mail_id=g.id AND x.durum IN "
             f"{vt.LISTEDE}) taslak_id, EXISTS(SELECT 1 FROM kara_liste k WHERE k.eposta=g.kimden) listeden_cikti "
             "FROM mail g LEFT JOIN musteri m ON m.id=g.musteri_id "
             "WHERE g.yon='gelen'" + sart + " ORDER BY g.id DESC LIMIT 200"
@@ -474,9 +474,25 @@ def musteri_ekle():
     f = request.form
     with vt.baglanti() as con:
         ok = vt.musteri_ekle(con, ad=f.get("ad", "").strip(), tur=_tur_kodu(f.get("tur", "")), ilce=f.get("ilce"),
-                             telefon=f.get("telefon"), eposta=f.get("eposta"), web=f.get("web"), kaynak="elle")
+                             telefon=f.get("telefon"), eposta=f.get("eposta"), web=f.get("web"), kaynak="elle",
+                             nereden=f.get("nereden") if f.get("nereden") in vt.NEREDEN else None)
     flash("Eklendi." if ok else "Eklenmedi (bu e-posta zaten kayıtlı olabilir).")
     return redirect(url_for("musteriler"))
+
+
+@app.post("/musteri/<int:mid>/nereden")
+@giris_gerekli
+def musteri_nereden(mid):
+    kod, sayfa = request.form.get("nereden", ""), request.form.get("sayfa", "")
+    if (kod and kod not in vt.NEREDEN) or sayfa not in ("musteriler", "gelen", "atolye_talepleri"):
+        abort(400)
+    with vt.baglanti() as con:
+        r = con.execute("SELECT ad FROM musteri WHERE id=?", (mid,)).fetchone()
+        con.execute("UPDATE musteri SET nereden=? WHERE id=?", (kod or None, mid))
+    if not r:
+        abort(404)
+    flash(f"{r['ad']}: {vt.NEREDEN.get(kod, 'seçim kaldırıldı')}.")
+    return redirect(url_for(sayfa, **{k: v for k, v in request.args.items() if k in ("f", "durum")}))
 
 
 @app.post("/musteri/csv")

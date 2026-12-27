@@ -1,0 +1,5 @@
+{# "Bizi nereden buldu?" kutusu: seçince kaydeder #}
+{% macro kutu(mid, secili, sayfa, neredenler, csrf, filtre={}) %}
+<form method="post" action="{{ url_for('musteri_nereden', mid=mid, **filtre) }}" style="margin-top:6px"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="sayfa" value="{{ sayfa }}">
+<select name="nereden" aria-label="Bizi nereden buldu?" onchange="this.form.submit()"><option value="">Nereden buldu?</option>{% for k, ad in neredenler.items() %}<option value="{{ k }}"{% if k == secili %} selected{% endif %}>{{ ad }}</option>{% endfor %}</select><noscript><button class="ikincil">Kaydet</button></noscript></form>
+{% endmacro %}

@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "_nereden.html" import kutu %}
 {% block icerik %}
 <h2>Gelen mailler</h2>
 <p><a class="etiket" href="{{ url_for('gelen') }}" {% if not filtre %}style="background:#1f5f96;color:#fff"{% endif %}>Tümü</a>
@@ -8,7 +9,7 @@
 <div class="kart tablo"><table>
 <tr><th>Tarih</th><th>Kimden</th><th>Konu</th><th>Kategori</th><th>Önem</th><th>Özet</th></tr>
 {% for g in liste %}
-<tr><td class="soluk">{{ g.tarih[:16] }}</td><td>{{ g.musteri_ad or g.kimden or 'adres yok' }}</td><td>{{ g.konu }}{% if g.ekler %}<br><span class="soluk">📎 {{ g.ekler }}</span>{% endif %}</td>
+<tr><td class="soluk">{{ g.tarih[:16] }}</td><td>{{ g.musteri_ad or g.kimden or 'adres yok' }}{% if g.musteri_id and g.kategori in ('tanitima_olumlu_cevap', 'teklif_talebi', 'siparis', 'soru') %}{{ kutu(g.musteri_id, g.nereden, 'gelen', neredenler, csrf, {'f': filtre} if filtre else {}) }}{% endif %}</td><td>{{ g.konu }}{% if g.ekler %}<br><span class="soluk">📎 {{ g.ekler }}</span>{% endif %}</td>
 <td><span class="etiket">{{ 'okunamadı' if g.kategori == 'islenemedi' else g.kategori }}</span>{% if g.insan_baksin %}<br><span class="etiket rozet-sari">siz bakın</span>{% endif %}</td>
 <td>{{ g.onem or "" }}</td>
 <td>{{ g.ozet }}{% if g.teklif_karti %}<details><summary>Teklif dosyası</summary><pre class="kart-metin">{{ g.teklif_karti }}</pre></details>{% endif %}

@@ -171,7 +171,8 @@ EK_SUTUNLAR = {
     "musteri": {"eposta_kaynak": "TEXT", "marka": "TEXT", "puan": "INTEGER NOT NULL DEFAULT 0",
                 "mevcut_musteri": "INTEGER NOT NULL DEFAULT 0", "cikis_token": "TEXT",
                 "onceki_durum": "TEXT",            # listeden çıkarma geri alınırsa dönülecek durum
-                "telefonla_gorusuldu": "INTEGER NOT NULL DEFAULT 0"},
+                "telefonla_gorusuldu": "INTEGER NOT NULL DEFAULT 0",
+                "nereden": "TEXT"},                # müşteri bizi nereden buldu (NEREDEN kodu)
     "mail": {"referanslar": "TEXT", "ekler": "TEXT", "guven": "REAL",
              "insan_baksin": "INTEGER NOT NULL DEFAULT 0", "teklif_karti": "TEXT", "ek_yollari": "TEXT",
              "cikis_incele": "INTEGER NOT NULL DEFAULT 0",
@@ -357,7 +358,18 @@ def is_kilidi(ad: str, sure_sn: int = 15 * 60):
 # --- Müşteriler -----------------------------------------------------------
 
 ALANLAR = ("ad", "tur", "sehir", "ilce", "adres", "telefon", "eposta", "eposta_kaynak", "web", "marka",
-           "kaynak", "kaynak_id", "puan", "mevcut_musteri", "not_")
+           "kaynak", "kaynak_id", "puan", "mevcut_musteri", "not_", "nereden")
+
+# Müşteri bizi nereden buldu: panelde seçilir, web sitesi formunda kaynak işareti varsa kendiliğinden dolar
+NEREDEN = {"google": "Google araması", "google_reklam": "Google reklamı", "diger_arama": "Bing / Yandex",
+           "instagram": "Instagram", "facebook": "Facebook", "yapay_zeka": "Yapay zekâ (ChatGPT vb.)",
+           "tavsiye": "Tavsiye", "tanitim": "Bizim mailimiz / aramamız", "diger": "Diğer"}
+
+
+def nereden_doldur(con, musteri_id: int | None, kod: str) -> None:
+    """Yalnız boşsa yazar: sizin seçiminiz ve ilk kaynak değişmez."""
+    if musteri_id and kod in NEREDEN:
+        con.execute("UPDATE musteri SET nereden=? WHERE id=? AND COALESCE(nereden,'')=''", (kod, musteri_id))
 
 
 # --- Mükerrer kayıt -------------------------------------------------------------
@@ -409,7 +421,7 @@ def mukerrer_bul(con, ad: str = "", ilce: str = "", telefon: str = "", web: str 
 def _eksikleri_doldur(con, mid: int, alan: dict) -> None:
     """Mükerrer gelen kayıttaki bilgiyle mevcut kaydın boş alanlarını tamamlar (dolu alana dokunmaz)."""
     r = con.execute("SELECT * FROM musteri WHERE id=?", (mid,)).fetchone()
-    for k in ("telefon", "web", "adres", "ilce", "sehir", "tur", "marka"):
+    for k in ("telefon", "web", "adres", "ilce", "sehir", "tur", "marka", "nereden"):
         if alan.get(k) and not r[k]:
             con.execute(f"UPDATE musteri SET {k}=? WHERE id=?", (alan[k], mid))
     if alan.get("eposta") and not r["eposta"]:
@@ -756,4 +768,21 @@ def rapor(con, gun: int | None = 7) -> dict:
         "FROM musteri m LEFT JOIN taslak t ON t.musteri_id=m.id LEFT JOIN mail g ON g.musteri_id=m.id AND g.yon='gelen' "
         "LEFT JOIN teklif k ON k.musteri_id=m.id WHERE m.mevcut_musteri=0 GROUP BY 1 ORDER BY yazilan DESC, cevap DESC, isletme DESC",
         {"s": sinir})]
-    return {"huni": huni, "ek": ek, "sektor": [s for s in sektor if s["yazilan"] or s["cevap"] or s["teklif"]]}
+    # Talep: bu dönemde mail, form ya da Atölye ile yazan müşteri; telefonla arayıp elle eklenen de kaynağı seçilince sayılır
+    talep = con.execute(
+        "SELECT COALESCE(m.nereden,'') k, COUNT(*) n FROM musteri m WHERE m.mevcut_musteri=0 AND ("
+        "EXISTS(SELECT 1 FROM mail g WHERE g.musteri_id=m.id AND g.yon='gelen' AND g.tarih>=:s AND g.kategori IN "
+        "('tanitima_olumlu_cevap','teklif_talebi','siparis','soru')) "
+        "OR EXISTS(SELECT 1 FROM atolye_talep a WHERE a.musteri_id=m.id AND a.zaman>=:s) "
+        "OR (m.kaynak='elle' AND COALESCE(m.nereden,'')!='' AND m.olusturma>=:s)) GROUP BY 1", {"s": sinir}).fetchall()
+    teklif = con.execute(
+        "SELECT COALESCE(m.nereden,'') k, SUM(t.olusturma>=:s) n, "
+        "SUM(t.durum='kabul' AND COALESCE(t.gonderim,t.olusturma)>=:s) kabul "
+        "FROM teklif t LEFT JOIN musteri m ON m.id=t.musteri_id "
+        "WHERE t.durum!='olusturuluyor' AND COALESCE(m.mevcut_musteri,0)=0 GROUP BY 1", {"s": sinir}).fetchall()
+    say_talep, say_teklif = {r["k"]: r["n"] for r in talep}, {r["k"]: r for r in teklif}
+    nereden = [{"ad": ad, "talep": say_talep.get(k, 0), "teklif": say_teklif[k]["n"] if k in say_teklif else 0,
+                "kabul": say_teklif[k]["kabul"] if k in say_teklif else 0}
+               for k, ad in (NEREDEN | {"": "Henüz seçilmedi"}).items()]
+    nereden = [n for n in nereden if n["talep"] or n["teklif"] or n["kabul"]]
+    return {"huni": huni, "ek": ek, "nereden": nereden, "sektor": [s for s in sektor if s["yazilan"] or s["cevap"] or s["teklif"]]}

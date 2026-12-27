@@ -365,6 +365,8 @@ def gelen_maili_isle(con, m: dict) -> str:
     ozet = (CIKIS_INCELE_NOTU + s.ozet) if olasi_cikis and not otomatik_cikis else s.ozet
     if m.get("kaynak") == "site_formu":
         ozet = ("ŞÜPHELİ işaretli: spam olabilir · " if m.get("supheli") else "") + "Web sitesi formu · " + ozet
+        if m.get("nereden"):
+            ozet += f" · Nereden buldu: {vt.NEREDEN[m['nereden']]}"
         if not adres:
             insan_baksin = True
             ozet += " · Mail adresi yazmamış: telefonla arayın" + (f" ({s.telefon})" if s.telefon else "")
@@ -378,6 +380,7 @@ def gelen_maili_isle(con, m: dict) -> str:
         _hepsini_kara_listeye(con, m, musteri, "listeden çıkmak istedi (kural)")
         return "listeden_cikma"
 
+    vt.nereden_doldur(con, musteri_id, m.get("nereden", ""))
     if musteri_id:
         yeni_durum = {
             kr.Kategori.tanitima_olumlu_cevap: "ilgileniyor",
@@ -393,7 +396,8 @@ def gelen_maili_isle(con, m: dict) -> str:
         con.execute("UPDATE teklif SET durum='cevap_geldi' WHERE musteri_id=? AND durum='gonderildi'", (musteri_id,))
     elif adres and s.kategori in (kr.Kategori.teklif_talebi, kr.Kategori.siparis, kr.Kategori.soru):
         musteri_id = vt.musteri_ekle(con, ad=s.firma_adi or m.get("kimden_ad") or adres,
-                                     eposta=adres, telefon=s.telefon, kaynak="gelen_mail")
+                                     eposta=adres, telefon=s.telefon, kaynak="gelen_mail",
+                                     nereden=m.get("nereden"))
         if musteri_id:
             con.execute("UPDATE musteri SET durum='ilgileniyor', son_temas=? WHERE id=?", (vt.simdi(), musteri_id))
             con.execute("UPDATE mail SET musteri_id=? WHERE id=?", (musteri_id, mail_id))
@@ -421,15 +425,29 @@ def _site_formu_mu(m: dict) -> bool:
     return m["kimden"].endswith(bizim_alan) and _FORM_KONUSU.match((m.get("konu") or "").strip()) is not None
 
 
+# Site, reklamdan / aramadan / yapay zekâdan gelenin mesajının sonuna kısa işaret koyar: (#IG-OSH12), (#Google), (#ChatGPT)
+_KAYNAK_ISARETI = re.compile(r"[ \t]*\(#([A-Za-z0-9]{1,20})(?:-[A-Z0-9]{1,12})?\)\s*\Z")
+_ISARET_KODU = {"google": "google", "g": "google_reklam", "bing": "diger_arama", "yandex": "diger_arama",
+                "ig": "instagram", "fb": "facebook"} | dict.fromkeys(
+    ("chatgpt", "perplexity", "gemini", "copilot", "claude", "deepseek", "grok", "metaai", "mistral"), "yapay_zeka")
+
+
+def _kaynak_isareti(metin: str) -> tuple[str, str]:
+    """(işaretsiz metin, kaynak kodu). İşaret yoksa kod boştur; tanınmayan işaret 'diger' olur."""
+    i = _KAYNAK_ISARETI.search(metin)
+    return (metin[:i.start()].rstrip(), _ISARET_KODU.get(i[1].lower(), "diger")) if i else (metin, "")
+
+
 def _site_formu_ac(m: dict) -> dict:
     """Form mailini müşteriden gelmiş gibi çevirir: gönderen = formda yazılan adres, metin = müşterinin mesajı."""
     metin, _, alt = m["metin"].replace("\r\n", "\n").partition("\n---\nDil:")
+    metin, nereden = _kaynak_isareti(metin)
     dil = alt.split("\n", 1)[0].strip().lower()[:2] or "tr"
     yazan = (m.get("yanit_adresi") or "").strip().lower()
     if yazan == AYAR.mail_adresi.lower():
         yazan = ""
     return m | {"kimden": yazan, "yanit_adresi": "", "kimden_ad": "", "yeni_metin": eposta.alintiyi_kirp(metin),
-                "otomatik": False, "geri_donen": False, "kaynak": "site_formu", "form_dili": dil,
+                "otomatik": False, "geri_donen": False, "kaynak": "site_formu", "form_dili": dil, "nereden": nereden,
                 "supheli": m["konu"].strip().upper().startswith("[ŞÜPHELİ]")}
 
 

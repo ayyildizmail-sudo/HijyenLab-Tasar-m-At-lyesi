@@ -55,6 +55,8 @@ Teklif dosyaları `teklifler/` klasöründe durur. Görsel Pillow ile doğrudan 
 
 **Rapor** sayfası son 7 gün, 30 gün veya tüm zamanlar için hunisi gösterir: tanıtım gönderildi → telefonla ulaşıldı → cevap geldi → teklif hazırlandı → gönderildi → kabul. Cevap oranı, teklif→kabul oranı, cevap bekleyen ve kabul edilen teklif tutarı ve sektöre göre tablo da burada. Hangi sektörün daha çok cevap verdiğine bakıp müşteri bulmayı ona göre yönlendirin.
 
+**Bizi nereden buldular?** tablosu Google, Instagram, tavsiye gibi her kaynaktan kaç talep, teklif ve sipariş geldiğini gösterir. Kaynağı Gelen mailler, Atölye ya da Müşteriler sayfasındaki "Nereden buldu?" kutusundan seçersiniz; seçince kaydolur. Yeni sitenin formundan gelen mesajda kaynak işareti (ör. `(#Google)`, `(#IG-OSH12)`) varsa kutu kendiliğinden dolar. Sizin seçiminizi panel değiştirmez.
+
 Müşteri bulmada **Toptancı** ve **Reklam/promosyon ajansı** da seçilebilir. Bunlara giden tanıtım maili ürünü kendi müşterilerine sunabilecekleri şekilde anlatır ("bir müşterinizin logosunu gönderin").
 
 ## Mükerrer kayıt ve yedek

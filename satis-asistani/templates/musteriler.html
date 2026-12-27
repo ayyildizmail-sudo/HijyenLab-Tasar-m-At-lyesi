@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "_nereden.html" import kutu %}
 {% block icerik %}
 <h2>Müşteriler {% if durum %}<span class="etiket">{{ durum }}</span> <a class="soluk" href="{{ url_for('musteriler') }}">(tümü)</a>{% endif %}</h2>
 <div class="izgara">
@@ -7,7 +8,8 @@
   <p><input name="ad" placeholder="İşletme adı" required></p>
   <p><select name="tur"><option value="">Sektör seçin</option>{% for kod, ad in turler.items() %}<option value="{{ kod }}">{{ ad }}</option>{% endfor %}</select> <input name="ilce" placeholder="İlçe"></p>
   <p><input name="eposta" placeholder="E-posta"> <input name="telefon" placeholder="Telefon"></p>
-  <p><input name="web" placeholder="Web sitesi"></p><button>Ekle</button></form></div>
+  <p><input name="web" placeholder="Web sitesi"></p>
+  <p><select name="nereden" aria-label="Bizi nereden buldu?"><option value="">Nereden buldu?</option>{% for k, ad in neredenler.items() %}<option value="{{ k }}">{{ ad }}</option>{% endfor %}</select></p><button>Ekle</button></form></div>
 <div class="kart"><h3>Listeden yükle (CSV)</h3>
 <p class="soluk">Sütunlar: ad, tur, sehir, ilce, telefon, eposta, web</p>
 <form method="post" action="{{ url_for('musteri_csv') }}" enctype="multipart/form-data"><input type="hidden" name="csrf" value="{{ csrf }}">
@@ -26,7 +28,7 @@
 {% for m in liste %}
 <tr><td>{{ m.puan }}</td><td>{{ m.ad }}{% if m.marka %} <span class="etiket">zincir</span>{% endif %}{% if m.mevcut_musteri %} <span class="etiket">müşterimiz</span>{% endif %}{% if m.web %}<br><a class="soluk" href="{{ m.web if m.web.startswith('http') else 'https://' ~ m.web }}" target="_blank" rel="noopener">{{ m.web[:40] }}</a>{% endif %}</td>
 <td>{{ turler.get(m.tur, m.tur or "") }}</td><td>{{ m.ilce or "" }}</td><td>{{ m.eposta or "" }}{% if m.eposta_kaynak %}<br><span class="soluk">{{ m.eposta_kaynak }}</span>{% endif %}</td><td>{{ m.telefon or "" }}</td>
-<td><span class="etiket">{{ m.durum }}</span></td><td class="soluk">{{ (m.son_temas or "")[:16] }}</td></tr>
+<td><span class="etiket">{{ m.durum }}</span>{{ kutu(m.id, m.nereden, 'musteriler', neredenler, csrf, {'durum': durum} if durum else {}) }}</td><td class="soluk">{{ (m.son_temas or "")[:16] }}</td></tr>
 {% else %}<tr><td colspan="8" class="soluk">Henüz müşteri yok. Özet sayfasından "Müşteri bul" ile başlayın.</td></tr>{% endfor %}
 </table></div>
 {% endblock %}

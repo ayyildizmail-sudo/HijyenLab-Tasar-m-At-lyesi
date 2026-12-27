@@ -31,6 +31,11 @@
     <div>Kabul edilen: <b>{{ tl(r.ek.kabul_tutari) }} TL</b></div>
     <p class="soluk">Çok seçenekli tekliflerde en yüksek seçenek sayılır.</p></div>
 </div>
+<div class="kart tablo"><h3 style="margin-top:0">Bizi nereden buldular?</h3>
+<table><tr><th>Kaynak</th><th>Talep</th><th>Teklif</th><th>Sipariş</th></tr>
+{% for n in r.nereden %}<tr><td>{{ n.ad }}</td><td>{{ n.talep }}</td><td>{{ n.teklif }}</td><td>{{ n.kabul }}</td></tr>
+{% else %}<tr><td colspan="4" class="soluk">Bu dönemde hareket yok.</td></tr>{% endfor %}
+</table><p class="soluk">Talep: yazan ya da sizin elle ekleyip kaynağını seçtiğiniz müşteri. Sipariş: kabul edilen teklif. Eski müşterileriniz sayılmaz. "Henüz seçilmedi" olanları Gelen mailler, Atölye ya da Müşteriler sayfasından seçebilirsiniz.</p></div>
 <div class="kart tablo"><h3 style="margin-top:0">Sektöre göre</h3>
 <table><tr><th>Sektör</th><th>Tanıtım</th><th>Cevap</th><th>Teklif</th><th>Kabul</th></tr>
 {% for s in r.sektor %}<tr><td>{{ turler.get(s.tur, s.tur) }}</td><td>{{ s.yazilan }}</td><td>{{ s.cevap }}</td><td>{{ s.teklif }}</td><td>{{ s.kabul }}</td></tr>

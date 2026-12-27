@@ -1,10 +1,11 @@
 {% extends "base.html" %}
+{% from "_nereden.html" import kutu %}
 {% block icerik %}
 <h2>Atölye'den gelen talepler</h2>
 <div class="kart"><p class="soluk">Müşteri listeye eklenir, mail adresi varsa cevap taslağı hazırlanır. Siz onaylamadan hiçbir mail gitmez. Mail adresi yoksa müşteriyi telefonla arayın. Talepler 1 yıl sonra bu listeden kendiliğinden silinir. Hiç yazışmadığınız müşterinin kaydı da silinir; telefonda anlaştıysanız "Telefonla görüştüm"e basın, kayıt kalır.</p></div>
 <div class="kart tablo"><table><tr><th>Tarih</th><th>Firma / Ad</th><th>İletişim</th><th>Şehir</th><th>Ürün / Adet</th><th>Not</th><th>Durum</th><th></th></tr>
 {% for t in talepler %}<tr{% if t.bakildi %} class="soluk"{% endif %}>
-  <td>{{ t.zaman[:16] }}</td><td>{{ t.firma }}<br>{{ t.ad }}</td><td>{{ t.eposta }}<br>{{ t.telefon }}</td>
+  <td>{{ t.zaman[:16] }}</td><td>{{ t.firma }}<br>{{ t.ad }}{% if t.musteri_id %}{{ kutu(t.musteri_id, t.nereden, 'atolye_talepleri', neredenler, csrf) }}{% endif %}</td><td>{{ t.eposta }}<br>{{ t.telefon }}</td>
   <td>{% if t.yurt_disi %}{{ t.yurt_disi.ulke }}{% else %}{{ t.sehir }}{% endif %}</td><td>{{ t.urun }} {{ t.adet }}{% if t.yurt_disi and t.yurt_disi.adet %} = {{ tl(t.yurt_disi.adet) }} adet{% endif %}{% if t.tasarim_no %}<br><span class="soluk">Tasarım: {{ t.tasarim_no }}</span>{% endif %}</td>
   <td style="white-space:pre-line">{{ t.notlar }}</td>
   <td>{{ t.islem_notu or 'Otomatik işlenemedi, siz bakın.' }}{% set d = t.taslak_durum %}
