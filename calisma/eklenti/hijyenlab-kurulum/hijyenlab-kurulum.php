@@ -632,6 +632,7 @@ function hlk_yedek_meta($id, $anahtar, $degerler) {
 
 // Ortam Kütüphanesi (1.2.0): kopyalanan görseller başlık ve alt metinle kaydedilir;
 // yönetim panelinde isimli görünür. Telefon için küçük kopyalar (-480 vb.) kaydedilmez.
+// Resim altı yazısı (post_excerpt) boş bırakılır; yoksa yazıya eklenen fotoğrafın altında kendiliğinden çıkar.
 // Bilgiler veri/gorsel-bilgi.json dosyasından gelir. Tekrar çalıştırmak güvenlidir.
 function hlk_ortam_kaydet() {
     $bilgi = json_decode((string) @file_get_contents(HLK_VERI . 'gorsel-bilgi.json'), true);
@@ -651,13 +652,13 @@ function hlk_ortam_kaydet() {
         if (isset($kayitli[$yol])) {
             $id = $kayitli[$yol];
             if (!get_post_meta($id, '_hlk_gorsel', true)) continue; // başkasının kaydına dokunulmaz
-            wp_update_post(wp_slash(array('ID' => $id, 'post_title' => $baslik, 'post_excerpt' => $alt)));
+            wp_update_post(wp_slash(array('ID' => $id, 'post_title' => $baslik, 'post_excerpt' => '')));
             update_post_meta($id, '_wp_attachment_image_alt', wp_slash($alt));
             $guncel++;
             continue;
         }
         $tip = wp_check_filetype($dosya);
-        $id = wp_insert_attachment(wp_slash(array('post_title' => $baslik, 'post_excerpt' => $alt, 'post_content' => '', 'post_status' => 'inherit',
+        $id = wp_insert_attachment(wp_slash(array('post_title' => $baslik, 'post_excerpt' => '', 'post_content' => '', 'post_status' => 'inherit',
             'post_mime_type' => $tip['type'] ? $tip['type'] : 'image/webp', 'guid' => trailingslashit($up['baseurl']) . $yol)), false, 0, true);
         if (is_wp_error($id) || !$id) continue;
         update_post_meta($id, '_wp_attached_file', $yol);

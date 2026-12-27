@@ -170,7 +170,7 @@ def insan_adi(ad):
 
 def gorsel_bilgi(sayfalar):
     """{'hijyenlab-site/ad.webp': {'t': başlık, 'a': alt metin}}: sayfalardaki <img> alt metinlerinden.
-    Dil önekli görsel o dilin sayfasındaki metni, öneksiz görsel Türkçe metni alır. Telefon için küçük
+    Dil önekli görsel o dilin sayfasındaki metni, öneksiz görsel Türkçe metni alır; metni yoksa 'a' boştur. Telefon için küçük
     kopyalar (-480/-600/-800) kaydedilmez."""
     altlar = {}
     for s in sayfalar:
@@ -193,7 +193,16 @@ def gorsel_bilgi(sayfalar):
             v = altlar.get((k, ad), {})
             alt = v.get(dil) or v.get('tr') or ''
             baslik = alt or insan_adi(ad)
-            out[f'{k}/{ad}'] = {'t': baslik[:180], 'a': alt or baslik[:180]}
+            out[f'{k}/{ad}'] = {'t': baslik[:180], 'a': alt[:180]}
+    # 27.12.2026: açıklaması olmayan görsel, aynı fotoğrafın başka boyundan alır; o da yoksa boş kalır (dosya adı yalnız başlıkta)
+    kok_adi = lambda y: re.sub(r'(?:-ilk-ekran|-1200x1200|-\d{3,4})?\.\w+$', '', y)
+    dolu = {}
+    for y, b in out.items():
+        if b['a']:
+            dolu.setdefault(kok_adi(y), b['a'])
+    for y, b in out.items():
+        if not b['a'] and kok_adi(y) in dolu:
+            b['a'] = b['t'] = dolu[kok_adi(y)]
     out['hijyenlab-site/hijyenlab-logo-kobalt.png'] = {'t': 'HijyenLab logosu', 'a': 'HijyenLab logosu'}
     out['hijyenlab-site/hijyenlab-site-simgesi-512.png'] = {'t': 'HijyenLab site simgesi', 'a': 'HijyenLab site simgesi'}
     return out
