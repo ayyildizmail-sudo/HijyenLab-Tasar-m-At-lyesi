@@ -1,10 +1,12 @@
 # Webmaster için TEK paket: calisma/teslim/HijyenLab_Webmaster_Paketi.zip
-# 16.12.2026 (madde 26): pakette YALNIZ iki dosya var: hijyenlab-kurulum.zip ve WEBMASTER_TALIMATI.txt.
+# 16.12.2026 (madde 26): pakette hijyenlab-kurulum.zip ve WEBMASTER_TALIMATI.txt var.
+# 27.12.2026: üçüncü dosya indexnow-adresler.json (talimat 2.10); adresler her seferinde sayfalardan okunur.
 # Yardımcı listeler (menü, yönlendirme, test, prova) talimatın sonuna EK olarak eklenir.
 # 25.12.2026: atölye kurulumu ayrı pakettedir (HijyenLab_Atolye_Kurulum.zip, atölye oturumu üretir); eski EK E çıkarıldı.
 # arsiv/, yedek-elle-kurulum/ ve geçersiz belgeler artık pakete girmez (dosyalar teslim/ içinde durur).
 # Zip'ler git'e konmaz (.gitignore). Sıra: derleme betikleri → son_duzeltmeler.py → eklenti_paketle.py → paketle.py
 import os, re, zipfile
+from indexnow_listesi import json_metni
 
 K = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 T = K + '/teslim'
@@ -44,8 +46,9 @@ for yasak in ('yedek-elle-kurulum/', 'arsiv/'):
 with zipfile.ZipFile(OUT, 'w', zipfile.ZIP_DEFLATED) as z:
     z.writestr('WEBMASTER_TALIMATI.txt', tek)
     z.write(EKLENTI, 'hijyenlab-kurulum.zip')
+    z.writestr('indexnow-adresler.json', json_metni())
 with zipfile.ZipFile(OUT) as z:
     adlar = z.namelist()
-assert adlar == ['WEBMASTER_TALIMATI.txt', 'hijyenlab-kurulum.zip'], adlar
+assert adlar == ['WEBMASTER_TALIMATI.txt', 'hijyenlab-kurulum.zip', 'indexnow-adresler.json'], adlar
 print(OUT, len(adlar), 'dosya', round(os.path.getsize(OUT) / 1e6, 1), 'MB · eklenti', round(os.path.getsize(EKLENTI) / 1e6, 1), 'MB',
       '· talimat', tek.count('\n'), 'satır')

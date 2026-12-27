@@ -7,7 +7,8 @@ SÜRE (gerçekçi):
   Yayın tarihini ve saatini, yayın günü nöbetçisini (WhatsApp, atölye paneli ve info@ e-postasını izleyecek kişi)
   HijyenLab ile birlikte belirleyin. Yayını hafta içi (cuma hariç) yapın.
 
-Bu site paketinde yalnız iki dosya var: hijyenlab-kurulum.zip (WordPress eklentisi, yaklaşık 63 MB) ve bu talimat.
+Bu site paketinde üç dosya var: hijyenlab-kurulum.zip (WordPress eklentisi, yaklaşık 63 MB), bu talimat ve
+indexnow-adresler.json (yalnız 2.10'da kullanılır).
 Yardımcı listeler bu dosyanın SONUNDA, ek olarak durur (ayrı dosya yoktur):
   EK A · MENU_LISTESI           EK B · YONLENDIRME_LISTESI      EK C · YAYIN_GUNU_TEST_LISTESI
   EK D · YAYIN_PROVASI (deneme sitesinde 15 dakikalık kontrol)
@@ -292,7 +293,28 @@ Header always set Referrer-Policy "strict-origin-when-cross-origin"
       - Kontrol: tarayıcıda /page-sitemap.xml açın; ürün sayfalarının altında "Görseller" sayısı 0 olmamalı.
         Medya → Kütüphane'de "kokulu ıslak havlu" araması isimli görselleri göstermeli.
       - URL denetimi → "Dizine eklenmesini iste": 11 ana sayfa ve birkaç ürün sayfası.
-      - Bing Web Yöneticisi Araçları'na Search Console'dan içe aktarın.
+      - BING (bing.com/webmasters, HijyenLab'ın hesabıyla): Siteler → "Search Console'dan içe aktar" → hijyenlab.com.
+        Sonra kontrol edin:
+        a) Site haritaları'nda https://www.hijyenlab.com/sitemap_index.xml var mı? Yoksa elle ekleyin.
+        b) URL denetimi: /, /en/, /de/, /ru/, /rulo-islak-havlu/ → sayfa Bing'e açık (dizine eklenebilir) görünmeli.
+        İçe aktarma olmazsa Bing'in verdiği doğrulama kodunu (msvalidate.01) Yoast SEO → Ayarlar → Site bağlantıları
+        → Bing kutusuna yapıştırın.
+
+  2.10 BING VE YANDEX'E TOPLU HABER (IndexNow, ≈ 15 dk)
+      Yalnız 2.8'deki test bitip sitenin yayında kalacağı kesinleşince yapın. "Hepsini kur"dan önce KURMAYIN:
+      kurulumu yavaşlatır, yarım sayfaları bildirebilir. Google bu sisteme katılmaz; onun için 2.9 yeterlidir.
+      a) Yoast SEO Premium varsa: Yoast → Ayarlar → Site özellikleri → IndexNow açık olsun; b, c ve d'yi atlayın.
+         Yoksa: Eklentiler → Yeni ekle → "IndexNow" (yayıncı: Microsoft Bing) → kur, etkinleştir.
+      b) Ayarlar → IndexNow → "Let's Get Started!". "Automate URL submission" AÇIK olsun: sonradan eklenen ya da
+         değişen sayfaları eklenti kendisi bildirir. Aynı ekrandaki "API Key" penceresinden 32 karakterlik
+         anahtarı kopyalayın.
+      c) Tarayıcıda https://www.hijyenlab.com/<anahtar>.txt açın: yalnız anahtar yazmalı. Ana sayfa ya da hata
+         sayfası geliyorsa durun; önce 2.4'ü ve önbelleği kontrol edin.
+      d) Paketteki indexnow-adresler.json dosyasını Not Defteri'yle açın, İKİ yerdeki ANAHTAR kelimesinin yerine
+         anahtarı yazıp kaydedin. Dosyanın bulunduğu klasörde komut satırını (Windows: cmd) açın ve BİR KEZ çalıştırın:
+         curl -i -X POST "https://api.indexnow.org/indexnow" -H "Content-Type: application/json; charset=utf-8" --data-binary "@indexnow-adresler.json"
+         Yanıt 200 ya da 202 = tamam. 403 = anahtar dosyası bulunamadı (c adımına dönün). 400 ya da 422 = dosyadaki
+         anahtar yanlış yazılmış. Başarılı olunca aynı listeyi yeniden GÖNDERMEYİN.
 
 Sorunda: Araçlar → HijyenLab Kurulum → "Sonuç" kutusunun ekran görüntüsünü bize gönderin.
 
