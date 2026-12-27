@@ -6,8 +6,8 @@ Nereye: WordPress sayfa adresi (kalıcı bağlantı) + Yoast SEO başlığı ve 
     Başlık:    Blog · Feuchttücher, Oshibori & heiße Tücher | HijyenLab
     Açıklama:  Wissenswertes über gerollte Feuchttücher, Oshibori, heiße Tücher, Größen, Düfte und Bestellungen mit Logo. Der HijyenLab-Blog.
 
-01  Adres:     /de/blog/was-ist-ein-feuchtes-rolltuch/
-    Dosya:     01-was-ist-ein-feuchtes-rolltuch.html
+01  Adres:     /de/blog/was-ist-ein-gerolltes-feuchttuch/
+    Dosya:     01-was-ist-ein-gerolltes-feuchttuch.html
     Başlık:    Gerolltes Feuchttuch: Was ist das? Unterschiede | HijyenLab
     Açıklama:  Was ist ein gerolltes Feuchttuch und was unterscheidet es vom Erfrischungstuch? Größen, heiß und kalt servieren, Logodruck und Düfte.
 
