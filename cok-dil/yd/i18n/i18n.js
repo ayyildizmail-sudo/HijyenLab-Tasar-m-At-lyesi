@@ -129,7 +129,12 @@
   const picked = pick(root.location ? root.location.search : '', nav);
   const lang = ydBuild && picked === 'tr' ? 'en' : picked;
   // Türkiye dışından açılan sayfa: sunucu <meta name="hl-market" content="abroad"> ekler (server/market-page.mjs); Türkçede de fiyat gösterilmez.
-  const marketAbroad = !!(root.document && root.document.querySelector && root.document.querySelector('meta[name="hl-market"][content="abroad"]'));
+  // Sunucu ülkeyi bilmiyorsa (sunucu/acik/giris.php) content="saat-dilimi" yazar: tarayıcının saat dilimine bakılır. Saat dilimi okunamazsa ya da UTC ise fiyat görünür.
+  const marketTag = root.document && root.document.querySelector ? root.document.querySelector('meta[name="hl-market"]') : null;
+  function zoneAbroad(zone) { return typeof zone === 'string' && /^[A-Z][A-Za-z]+\//.test(zone) && !/^(Etc\/|(Europe|Asia)\/Istanbul$)/.test(zone); }
+  function browserZone() { try { return Intl.DateTimeFormat().resolvedOptions().timeZone; } catch { return ''; } }
+  const market = marketTag ? marketTag.content : '';
+  const marketAbroad = market === 'abroad' || (market === 'saat-dilimi' && zoneAbroad(browserZone()));
   // Yurt dışı teslim: yabancı dil ya da Türkçede ?teslim=yurtdisi. Fiyat yerine palet/koli teklif isteği (fiyatsız) gösterilir.
   function abroadOf(search, code) { if (code !== 'tr') return true; try { return new URLSearchParams(search || '').get('teslim') === 'yurtdisi'; } catch { return false; } }
   const engine = create(lang);
@@ -137,7 +142,7 @@
   const abroad = marketAbroad || abroadOf(root.location ? root.location.search : '', lang);
   const locale = LOCALES[lang];
   const api = {
-    LANGS, LOCALES, pick, abroadOf, create, turkishLetters, lang, locale, foreign, abroad, marketAbroad, dir: lang === 'ar' ? 'rtl' : 'ltr',
+    LANGS, LOCALES, pick, abroadOf, zoneAbroad, create, turkishLetters, lang, locale, foreign, abroad, marketAbroad, dir: lang === 'ar' ? 'rtl' : 'ltr',
     t: engine.t, translate: engine.translate, message: engine.message, register: engine.register, missing: engine.missing,
     number(value, options) { return new Intl.NumberFormat(locale, options).format(value); },
   };

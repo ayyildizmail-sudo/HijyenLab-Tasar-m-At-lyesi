@@ -41,6 +41,9 @@
     var back = backTarget(root.location && root.location.search);
     var a = doc.createElement('a'); a.href = back || target(root.HLI18n && root.HLI18n.lang); a.textContent = back ? '← Geri dön' : '← HijyenLab’a dön';
     d.appendChild(a); doc.body.insertBefore(d, doc.body.firstChild);
+    // Şirket başlığındaki "www.hijyenlab.com" yazısı da seçili dilin sayfasını açar.
+    var site = doc.querySelector('.companyInformation a[href^="https://www.hijyenlab.com"]');
+    if (site) site.href = target(root.HLI18n && root.HLI18n.lang);
   }
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', kur); else kur();
 })(typeof window !== 'undefined' ? window : globalThis);

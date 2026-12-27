@@ -118,7 +118,7 @@
   plus.onclick = () => { quantity = clampQuantity(quantity + 1); sync(); };
   qty.onchange = () => { quantity = clampQuantity(qty.value); sync(); };
   for (const input of Object.values(contactInputs)) input.oninput = sync;
-  for (const link of section.querySelectorAll('a.heaterRequest')) link.addEventListener('click', () => events()?.send('hl_atolye_teklif', { hl_adim: 'talep' }));
+  for (const link of section.querySelectorAll('a.heaterRequest')) link.addEventListener('click', () => events()?.send('hl_atolye_whatsapp', { hl_icerik: 'teklif', hl_yontem: link.href.startsWith('mailto:') ? 'eposta' : 'mesaj' }));
 
   function loadImage(src) { return new Promise((resolve, reject) => { const img = new Image(); img.onload = () => resolve(img); img.onerror = reject; img.src = src; }); }
   async function downloadQuote() {

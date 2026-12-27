@@ -9,7 +9,7 @@
   const SHARE_METHODS = Object.freeze(['png', 'pdf', 'sistem', 'whatsapp', 'eposta', 'baglanti']);
   const SHARE_CONTENT = Object.freeze(['tasarim', 'teklif']);
   const WHATSAPP_CONTENT = Object.freeze(['teklif', 'yardim']);
-  const WHATSAPP_METHODS = Object.freeze(['mesaj', 'sistem']);
+  const WHATSAPP_METHODS = Object.freeze(['mesaj', 'sistem', 'eposta']);
   function originOf(value) { try { return new URL(String(value)).origin; } catch { return null; } }
   function targetOrigin(referrer, ancestorOrigins) {
     const parent = ancestorOrigins && ancestorOrigins.length ? String(ancestorOrigins[0]) : null;

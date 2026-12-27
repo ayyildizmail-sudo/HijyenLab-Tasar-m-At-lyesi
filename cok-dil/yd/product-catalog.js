@@ -7,7 +7,7 @@ function make(id,label,type,towelDimensions,oppDimensions,frontAsset,backAsset,w
 const fx=typeof module!=='undefined'&&module.exports?require('./oshibori-fx.js'):root.OshiboriFX;
 function oshiboriRules(rate=fx?.get()){
  const ready=!!fx?.valid(rate),unit=ready?0:null;
- return freeze({revision:'OSHIBORI-2026-11-01-r1',product:'OSHIBORI',source:'yd',currency:'TRY',sourceUnitPrice:{currency:'USD',minorUnits:100},fxSnapshot:ready?{...rate}:null,fxPending:!ready,minimum:{white:3000,colored:3000},unitsPerBox:250,whiteUnitKurus:unit,coloredUnitKurus:unit,coloredSurchargeKurus:0,platePerInkKurus:0,freightPerBoxKurus:0,vatPercent:20,vat:.2,maxQuantity:1000000});
+ return freeze({revision:'OSHIBORI-2026-11-01-r1',product:'OSHIBORI',source:'yd',currency:'TRY',sourceUnitPrice:{currency:'USD',minorUnits:0},fxSnapshot:ready?{...rate}:null,fxPending:!ready,minimum:{white:3000,colored:3000},unitsPerBox:250,whiteUnitKurus:unit,coloredUnitKurus:unit,coloredSurchargeKurus:0,platePerInkKurus:0,freightPerBoxKurus:0,vatPercent:20,vat:.2,maxQuantity:1000000});
 }
 const oshibori=freeze({id:'OSHIBORI',manufacturerCode:null,label:'Oshibori · 22,5 × 24,5 cm Pamuk Havlu',type:'oshibori',towelDimensions:[22.5,24.5],oppDimensions:[16,17],frontAsset:'assets/bm12-blank.png',backAsset:'assets/bm12-back-blank.png',material:'%100 pamuk',weightGramsPerTowel:15,productionCity:'Denizli',get priceRules(){return oshiboriRules();}});
 const items=freeze([

@@ -15,7 +15,8 @@
   function newCode(random = n => root.crypto.getRandomValues(new Uint8Array(n))) {
     return 'HL-' + [...random(6)].map(b => ALPHABET[b % ALPHABET.length]).join('');
   }
-  function b64(text) { return root.btoa(unescape(encodeURIComponent((globalThis.HLI18n?globalThis.HLI18n.message:String)(text)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
+  // Bağlantı her dilde Türkçe adları taşır (listed() onları tanır); çeviri yalnız ekranda ve mesajda yapılır.
+  function b64(text) { return root.btoa(unescape(encodeURIComponent(text))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
   function unb64(text) { return decodeURIComponent(escape(root.atob(text.replace(/-/g, '+').replace(/_/g, '/')))); }
 
   function normalize(o) {

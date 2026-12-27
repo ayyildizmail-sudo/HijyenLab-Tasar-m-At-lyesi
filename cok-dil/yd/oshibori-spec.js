@@ -36,7 +36,7 @@
     },
     unitPrice: {
       currency: 'USD',
-      minorUnits: 100,
+      minorUnits:0,
       minorUnitsPerMajor: 100,
       appliesTo: ['printed', 'unprinted'],
       appliesToAllFragrances: true,
@@ -48,8 +48,8 @@
       enabled: false,
       pending: ['live-tcmb-rate'],
       exchangeRate: null,
-      plateCharge: {currency:'TRY',minorUnits:100000,per:'ink'},
-      freightCharge: {currency:'TRY',minorUnits:20000,per:'carton',bodrumFree:true}
+      plateCharge: {currency:'TRY',minorUnits:0,per:'ink'},
+      freightCharge: {currency:'TRY',minorUnits:0,per:'carton',bodrumFree:true}
     }
   });
   if (typeof module !== 'undefined' && module.exports) module.exports = specification;
