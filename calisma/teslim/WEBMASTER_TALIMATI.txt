@@ -167,6 +167,14 @@ düğmesine BASMAYIN: düğme kurulumu yapar ve siteyi aynı anda yayına alır,
       - The7 görünümünü karşılaştırın: canlı ve deneme ana sayfası, bir ürün sayfası, bir blog yazısı (telefon ve
         bilgisayar). Sayfa başlığı iki kez çıkmamalı, yükleme ekranı ve tema "yukarı çık" düğmesi görünmemeli.
       - "Ürünler" menüsünü klavyeyle (Tab ve Enter) ve telefonda deneyin: alt menü açılmalı, 6 sayfa tıklanmalı.
+      - ESKİ EKLENTİLERİN YÜKÜ: Joinchat'i kurulum düğmesi kapatır (2.3-b). Şu ikisini siz deneyin; başka sayfada
+        kullanılmıyorsa Eklentiler → Devre dışı bırak (SİLMEYİN):
+          Slider Revolution: yeni ana sayfalar kullanmıyor.
+          WPForms Lite: yeni form ayrı çalışır; kapanınca Google reCAPTCHA da kalkar.
+        The7 → Theme Options → yazı tiplerinde Google yazı tipi seçili kalmasın.
+        Kontrol: bir ürün sayfasını gizli pencerede açın → F12 → Network → "Disable cache" işaretli → yenileyin. Süzgece
+        sırayla yazın: revslider, wpforms, recaptcha, joinchat, fonts.googleapis, fonts.gstatic. Hiçbiri çıkmamalı;
+        çıkanın ekran görüntüsünü bize gönderin. Sonra iletişim formunu ve bütün sayfaları yeniden kontrol edin.
       - Yedekten geri yüklemeyi bir kez deneyin.
       - Sonra EK D'deki (YAYIN_PROVASI) 15 dakikalık listeyi deneme sitesinde baştan sona işaretleyin.
       Atölye kutusu deneme sitesinde boş görünür; bu normaldir.
@@ -291,6 +299,9 @@ Header always set Referrer-Policy "strict-origin-when-cross-origin"
   2.8 TEST: YAYIN_GUNU_TEST_LISTESI.txt (11 dil, telefon ve bilgisayar). Form denemesinde formu en az 3 saniye
       sonra gönderin (daha hızlı gönderim "[ŞÜPHELİ]" konusuyla gelir; bu koruma, hata değil). Başarılı gönderimde formun altında
       "Talebiniz bize ulaştı" yazısı çıkmalı; "gönderilemedi" çıkarsa WP Mail SMTP ayarını kontrol edin.
+      ESKİ EKLENTİLER: yeni form ve WhatsApp düğmesi çalıştıktan SONRA, 1.10'da sorunsuz kapattıklarınızı (Slider
+      Revolution, WPForms Lite) burada da devre dışı bırakın, silmeyin. Önbelleği yeniden silin (2.7), bir ürün
+      sayfasında 1.10'daki F12 kontrolünü tekrarlayın ve formu bir kez daha deneyin.
 
   2.9 SEARCH CONSOLE
       - Ayarlar → Okuma: "Arama motorlarının bu siteyi dizine eklemesini engelle" kutusu BOŞ.
@@ -411,6 +422,7 @@ Sorunda: Araçlar → HijyenLab Kurulum → "Sonuç" kutusunun ekran görüntüs
       WPML dilleri ve hreflang ayarı, robots.txt ve llms.txt eski hâline döner.
       BU DÜĞMENİN GERİ ALMADIKLARI (elle yapın):
         - 404 eklentisi: "All 404 Redirect to Homepage" eklentisini yeniden etkinleştirin.
+        - Slider Revolution ve WPForms Lite: 2.8'de kapattıysanız yeniden etkinleştirin (eski sayfalar kullanıyor).
         - Menüler: eklenen öğeleri silin (1.1'deki ekran görüntülerine göre), yoksa çöpteki sayfalara bağlantı kalır.
         - Logo: 1.1'deki eski logo ayarına dönün.
         - GTM: Sürümler → 1.1'de not edilen sürüm → Yayınla. Eski gtag bloğunu geri koyun.
@@ -422,8 +434,6 @@ Sorunda: Araçlar → HijyenLab Kurulum → "Sonuç" kutusunun ekran görüntüs
 
 
 İSTEĞE BAĞLI (acelesi yok)
-  - Slider Revolution: yeni ana sayfalar kullanmıyor. Başka sayfada kullanılmıyorsa devre dışı bırakın.
-  - Yandex Web Yöneticisi'ne site haritası.
   - LinkedIn şirket sayfası ve Google İşletme Profili açılınca: adreslerini bize iletin; alt bilgiye, iletişim
     bölümüne ve başlık kodundaki şirket bilgisine (sameAs) ekleyelim.
   - Eklenti kurulumdan sonra etkin kalmalı (başlık kodu ve küçük düzeltmeler ondan gelir). Silmeyin.
