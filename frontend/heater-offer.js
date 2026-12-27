@@ -38,7 +38,7 @@
   const money = kurus => (kurus / 100).toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' TL';
   const rateText = rate => rate.toLocaleString('tr-TR', { minimumFractionDigits: 4, maximumFractionDigits: 6 }) + ' TL';
   // Birim TL: dolar × kur, tam liraya yukarı yuvarlanır (16.701,94 → 16.702). toFixed: 0,1+0,2 türü taşmalar bir lira eklemesin.
-  function unitKurus(rate) { return Math.ceil(Number((OFFER.towelUsd * rate).toFixed(6))) * 100; }
+  function unitKurus(rate, usd = OFFER.towelUsd) { return Math.ceil(Number((usd * rate).toFixed(6))) * 100; }
   let fx = null, loading = null;
   function currentRate() { const now = root.OshiboriFX?.get?.(); if (now) fx = now; return fx; }
   // Seçilen ısıtıcının TL tutarı; seçim yoksa, yurt dışında ya da kur yoksa null.
@@ -166,7 +166,7 @@
     sync();
   }
 
-  const api = { OFFER, EXCLUDED_PRODUCTS, QUOTE_HEIGHT, MAX_QUANTITY, applies, drawQuote, mount, setRequested, requestedQuantity, requestLine, unitKurus, cost, rows, loadRate };
+  const api = { OFFER, EXCLUDED_PRODUCTS, QUOTE_HEIGHT, MAX_QUANTITY, applies, drawQuote, mount, setRequested, requestedQuantity, requestLine, unitKurus, cost, rows, currentRate, loadRate };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else {
     root.HijyenLabHeaterOffer = api;

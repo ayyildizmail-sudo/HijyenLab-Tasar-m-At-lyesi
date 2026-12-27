@@ -15,14 +15,19 @@ const tr=H.turkishMessage(2,{company:'A\nB',name:'',phone:'0555'});
 assert.match(tr,/Adet: 2/);assert.match(tr,/720 \$ \+ KDV/);assert.match(tr,/324 \$ \+ KDV \(%10 indirim\)/);assert.match(tr,/Kargo: 700 TL \+ KDV/);assert.match(tr,/İşletme: A B/);assert.doesNotMatch(tr,/İlgili kişi/);
 const fr=H.foreignMessage(4,{company:'Co',country:'',email:'a@b.c'});
 assert.doesNotMatch(fr,/USD|\$|TL|KDV/);assert.match(fr,/Adet: 4/);assert.match(fr,/E-posta: a@b.c/);assert.doesNotMatch(fr,/Ülke/);
+// 27 Aralık 2026: havlu teklifiyle aynı kural; güncel kur, tam liraya yukarı yuvarlama, kargolu TL toplam.
+const fx={rate:51.5492,rateDate:'2026-12-25',unitKurus:O.unitKurus},p=H.priceTexts(2,fx);
+assert.deepEqual([p.unit,p.towel,p.goods,p.freight,p.total],['18.558 TL','16.702 TL','37.116 TL + KDV','700 TL + KDV','37.816 TL + KDV']);assert.match(p.note,/360 \$ × TCMB döviz satış 51,5492 TL \(2026-12-25\)/);
+const live=H.turkishMessage(2,{},fx);assert.match(live,/Ön fiyat: 37\.116 TL \+ KDV \(2 × 18\.558 TL\)/);assert.match(live,/Toplam: 37\.816 TL \+ KDV/);
+assert.equal(H.priceTexts(1).total,'360 $ + 350 TL + KDV');assert.match(H.priceTexts(1).note,/güncel kur alınamadı/);assert.doesNotMatch(js,/sipariş günü TCMB/);
 // Ana site: BM41 komutu geçerli, ısıtıcı ekranını açar; ürün olayı BM41 taşıyabilir.
 assert.equal(E.siteCommand({type:'hl_site',komut:'urun',urun:'bm41'}),'BM41');
 assert.equal(E.payload('hl_atolye_urun',{hl_urun:'BM41'},'tr').params.hl_urun,'BM41');
 assert.match(fs.readFileSync('frontend/atolye-events.js','utf8'),/if \(id === 'BM41'\) \{ if \(!root\.HijyenLabHeaterProduct\) throw Error\('hazır değil'\); return root\.HijyenLabHeaterProduct\.open\(\); \}/);
 // Sunucuya istek yok, depolama yok; yurt dışında fiyat öğesi oluşturulmaz.
 assert.doesNotMatch(js,/fetch\(|XMLHttpRequest|localStorage|sessionStorage|sendBeacon/);
-assert.match(js,/foreign \? null : el\('p', \{ class: 'heaterUnit' \}, '360 \$ \+ KDV \/ adet'\)/);
-assert.match(js,/foreign \? el\('strong', \{\}, 'Havluyla birlikte alırsanız ısıtıcıda %10 indirim'\) : el\('span', \{ class: 'heaterDealText' \}, el\('small', \{\}, 'Havluyla birlikte'\), el\('strong', \{\}, '324 \$ \+ KDV \/ adet'\)\)/);
+assert.match(js,/foreign \? null : unitOut/);assert.match(js,/if \(foreign \|\| rate\(\)/,'yurt dışında kur istenmez');
+assert.match(js,/foreign \? el\('strong', \{\}, 'Havluyla birlikte alırsanız ısıtıcıda %10 indirim'\) : el\('span', \{ class: 'heaterDealText' \}, el\('small', \{\}, 'Havluyla birlikte'\), towelOut\)/);
 // İndirim etiketi; "Logo gerekmez" yazısı kaldırıldı (11 Aralık 2026 kullanıcı isteği).
 assert.match(js,/el\('span', \{ class: 'heaterBadge' \}, '%10 İNDİRİM'\)/);assert.doesNotMatch(js,/'Logo gerekmez'|logo gerekmez'/);
 assert.match(js,/if \(!foreign\) \{\s*parts\.push\(el\('article', \{ class: 'heaterPriceCard' \}/);
