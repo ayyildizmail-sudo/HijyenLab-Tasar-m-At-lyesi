@@ -1,0 +1,4 @@
+from g_const import C,H
+o=H.replace('width:1080px;overflow:hidden','width:1923px;background:none!important')+'''<style>body{background:none}#g{background:none!important}.k{position:relative!important;width:1923px;height:870px}.k img{width:100%;height:100%}.k div{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;white-space:nowrap;font:800 690px/1 BG;font-stretch:80%;letter-spacing:-.01em}.y{position:relative!important;width:1080px;height:200px;text-align:center;font:800 84px/1.02 BG;font-stretch:80%;letter-spacing:-.015em;white-space:nowrap}</style><div id=g>'''
+o+='<div class=k id=h2027><img src=q1.png><div style="color:#f3e2bd">2027</div></div><div class=k id=hlogo><img src=q0.png><div style="color:#7f1d2e;font-size:262px;line-height:.98">Your logo<br>Logonuz</div></div><div class=y id=yb2>12 languages. One brand: yours.<br>12 dil. Tek marka: sizinki.</div></div>'
+open('ht.html','w').write(o)
