@@ -472,8 +472,8 @@ function hlk_yazi_tarihle($h, $s) {
     if ($h === '') return $h;
     $ilk = hlk_yazi_gunu($s);
     $son = !empty($s['guncelleme']) && $s['guncelleme'] > $ilk ? $s['guncelleme'] : $ilk;
-    $h = preg_replace('#"datePublished": "[^"]*"#', '"datePublished": "' . $ilk . '"', $h, 1);
-    $h = preg_replace('#"dateModified": "[^"]*"#', '"dateModified": "' . $son . '"', $h, 1);
+    $h = preg_replace('#"datePublished": "[^"]*"#', '"datePublished": "' . $ilk . 'T09:00:00+03:00"', $h, 1);
+    $h = preg_replace('#"dateModified": "[^"]*"#', '"dateModified": "' . $son . 'T09:00:00+03:00"', $h, 1);
     return preg_replace_callback('#<time datetime="[^"]*">[^<]*</time>(</bdi>)?#', function ($m) use ($ilk, $son, $s) {
         $bdi = !empty($m[1]);
         $r = '<time datetime="' . $ilk . '">' . hlk_tarih_yaz($ilk, $s['dil']) . '</time>' . ($bdi ? '</bdi>' : '');

@@ -200,7 +200,7 @@ def blog_yazar(t, L):
                    lambda m: m.group(1) + ' · <span class="hl-yazar">' + ad + '</span> · <time datetime="' + TARIH + '">' + gun + '</time>' + m.group(2), t, count=1)
     t = re.sub(r'<span class="hl-yazar">[^<]*</span>', '<span class="hl-yazar">' + ad + '</span>', t)
     if '"datePublished"' not in t:
-        t = t.replace('"@type": "BlogPosting", ', '"@type": "BlogPosting", "datePublished": "' + TARIH + '", "dateModified": "' + TARIH + '", ', 1)
+        t = t.replace('"@type": "BlogPosting", ', '"@type": "BlogPosting", "datePublished": "' + TARIH + 'T09:00:00+03:00", "dateModified": "' + TARIH + 'T09:00:00+03:00", ', 1)
     if '.hl-yazar{' not in t:
         t = t.replace('</style>', '.hl-yazi .ust .hl-yazar{all:unset;font-weight:600}\n</style>', 1)
     return t

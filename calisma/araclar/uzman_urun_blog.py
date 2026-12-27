@@ -266,10 +266,10 @@ def urun_sema(t, L, urun, bilgi):
         dugum['image'] = img.group(1) if img.group(1).startswith('http') else SITE + img.group(1)
     if urun == 'sicak-soguk':
         dugum.update({'serviceType': bilgi['ad'], 'brand': {'@type': 'Brand', 'name': 'HijyenLab'},
-                      'provider': {'@id': SITE + '/#kurum'}, 'url': url, 'inLanguage': L})
+                      'provider': {'@id': SITE + '/#kurum'}, 'url': url})
     else:
         dugum.update({'brand': {'@type': 'Brand', 'name': 'HijyenLab'}, 'manufacturer': {'@id': SITE + '/#kurum'},
-                      'url': url, 'inLanguage': L})
+                      'url': url})
     m = re.search(r'(<script type="application/ld\+json">)(.*?)(</script>)', t, re.S)
     if m:
         try:
