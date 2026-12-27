@@ -41,7 +41,23 @@ A. HER DİLDE (11 dil × 2 ekran)
  11. GA4 DebugView: hl_dil_secimi, hl_whatsapp, hl_eposta olayları doğru "dil" değeriyle geliyor.
      GTM Önizleme: WhatsApp, form ve telefon tıklamasında Ads dönüşümü tetikleniyor.
      Yalnız "Ücretsiz numune" düğmesine basınca hiçbir Ads dönüşümü tetiklenmiyor.
- 12. Paylaşım kartı: Facebook Paylaşım Hata Ayıklayıcı'da o dilin görseli ve başlığı görünüyor.
+ 12. Paylaşım kartı (≈ 15 dk, bir kez). Şu 10 adres:
+       https://www.hijyenlab.com/
+       https://www.hijyenlab.com/rulo-islak-havlu/
+       https://www.hijyenlab.com/en/
+       https://www.hijyenlab.com/en/roll-wet-towels/
+       https://www.hijyenlab.com/de/
+       https://www.hijyenlab.com/de/gerollte-feuchttuecher/
+       https://www.hijyenlab.com/ru/
+       https://www.hijyenlab.com/ru/rulonnye-vlazhnye-polotenca/
+       https://www.hijyenlab.com/ar/
+       https://www.hijyenlab.com/ar/roll-wet-towels/
+     a) Önce Facebook Paylaşım Hata Ayıklayıcı (developers.facebook.com/tools/debug) → "Yeniden kazı" ve LinkedIn
+        Post Inspector (linkedin.com/post-inspector) → "Inspect": eski sitenin bilgisi silinir.
+     b) Sonra telefonda WhatsApp'tan 10 adresi kendinize gönderin (göndermeden önce kartın çıkmasını bekleyin).
+     Her yerde: büyük görsel, o dilin yazısı ve başlığı; sayfa kaynağında og:url sayfanın KENDİ adresi (eski sitede
+     yabancı ana sayfalar Türkçe ana sayfayı gösteriyordu). WhatsApp eski kartı bir süre hatırlayabilir; adresin
+     sonuna ?v=2 ekleyip deneyin, orada doğruysa sorun yoktur.
  13. Google kare fotoğrafı: o dilin rulo havlu sayfasının kaynağında "primaryImageOfPage" ve "-1200x1200.webp" geçiyor,
      bu fotoğrafın adresi tarayıcıda açılıyor (TR: tr-logolu-rulo-islak-havlu-rulo-mendil-1200x1200.webp).
 
