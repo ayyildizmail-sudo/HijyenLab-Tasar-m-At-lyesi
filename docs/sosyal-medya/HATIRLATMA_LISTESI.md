@@ -4,8 +4,8 @@ Sosyal medya oturumu günceller, Claude Duet buradan okuyup kullanıcıya **payl
 
 | Gün | Hatırlat | Paylaşım | Ne | Durum |
 |---|---|---|---|---|
-| 29 Ara Salı | 16:30 | 17:00 Instagram, 17:05 X | Gündüzden geceye (Divan) | Hazır |
-| 29 Ara Salı | 19:30 | 20:00 Instagram, 20:05 X | Çam ağacı videosu | Yeni sürüm bekleniyor, eskisi paylaşılmaz |
+| 29 Ara Salı | 17:15 | 17:30 Instagram, 17:35 X | Gündüzden geceye (Divan) | Hazır |
+| 29 Ara Salı | 19:30 | 20:00 Instagram, 20:05 X | Çam ağacı videosu | Yeni sürüm geldi: videolar/11_Yilbasi_Agaci_2027_yeni_9x16.mp4 (X için yeni_X_4x5). Eskisi paylaşılmaz |
 | 30 Ara Çarşamba | 12:00 | 12:30 Instagram | Manca videosu | Metin yenilenecek |
 | 31 Ara Perşembe | 10:00 | 10:30 X | Yalnız yazı | Hazır |
 | 31 Ara Perşembe | 12:00 | 12:30 Instagram | Yeni gönderi hazırlanıyor | Kullanıcı onayı bekleniyor |
