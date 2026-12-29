@@ -2,9 +2,11 @@
 
 ## Instagram (ortak gönderi: @kanatcinizam ortak olarak eklenir)
 
+Dosya: `Kanatci_Nizam_Ates_Kusu_Reels.mp4`
+
 Logoya iyi bak.
 
-Tek kıvılcım yetti: logo kanatlandı, mangal harlandı, tabela yandı.
+Tek kıvılcım yetti: logo kanatlandı, mangal harlandı, tabela aydınlandı.
 
 Kanat elle yenir. Ellerin bize emanet.
 
@@ -19,6 +21,8 @@ Acılı mı, acısız mı? Yoruma yaz.
 #kanatçınizam #kanat #mangal #darıca #ıslakhavlu #hijyenlab #restoran #logobaskı
 
 ## X
+
+Dosya: `Kanatci_Nizam_Ates_Kusu_X.mp4`
 
 Logoya iyi bak.
 
