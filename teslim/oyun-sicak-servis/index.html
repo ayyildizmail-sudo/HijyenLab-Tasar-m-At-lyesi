@@ -101,12 +101,17 @@ const masa=[0,1,2,3].map(i=>{
 const pk=URUN.map((u,i)=>{const b=el('pk',`<b>${u.kisa}</b>`,'button'),[x,y]=YER.paket[i];Object.assign(b.style,{left:yz(x-.155),top:yz(y-.065),width:'31%',height:'17%',zIndex:5});b.setAttribute('aria-label',u.ad+' al');b.onclick=()=>al(i);return b});
 const tut=el('ur tut','<img alt=""><span class="buh"><u></u><u></u><u></u></span><span class="isi"></span>'),tI=tut.querySelector('.isi'),tG=tut.querySelector('img');
 /* ses */
-let ac,tampon={},sesli=true;
-const sesYukle=()=>{if(ac)return ac.resume();try{ac=new(window.AudioContext||webkitAudioContext)();for(const a of['al','servis','kotu','bitis'])fetch(`ses/${a}.mp3`).then(r=>r.arrayBuffer()).then(b=>ac.decodeAudioData(b,d=>tampon[a]=d)).catch(()=>{})}catch(e){}};
-const cal=(a,v=.6,h=1)=>{if(!sesli||!ac||!tampon[a])return;const s=ac.createBufferSource(),g=ac.createGain();s.buffer=tampon[a];s.playbackRate.value=h;g.gain.value=v;s.connect(g).connect(ac.destination);s.start()};
-$('ses').onclick=()=>{sesli=!sesli;$('ses').textContent=sesli?'Ses açık':'Ses kapalı';$('ses').setAttribute('aria-pressed',sesli)};
+let ac,ana,mz,mg,tampon={},sesli=true,sIsterim=false;
+const ham=Object.fromEntries(['al','servis','kotu','bitis','muzik'].map(a=>[a,fetch(`ses/${a}.mp3`).then(r=>r.arrayBuffer()).catch(()=>null)]));
+const sesYukle=()=>{if(ac)return ac.resume();try{ac=new(window.AudioContext||webkitAudioContext)();ana=ac.createGain();ana.gain.value=sesli?1:0;ana.connect(ac.destination);
+  for(const a in ham)ham[a].then(b=>b&&ac.decodeAudioData(b,d=>{tampon[a]=d;if(a=='muzik'&&sIsterim)muzik()}))}catch(e){}};
+const cal=(a,v=.6,h=1)=>{if(!ac||!tampon[a])return;const s=ac.createBufferSource(),g=ac.createGain();s.buffer=tampon[a];s.playbackRate.value=h;g.gain.value=v;s.connect(g).connect(ana);s.start()};
+/* muzik: Wakka Wakka, Bryan Teoh (kamu mali). 8.31-62.07 sn arasi 28 olcu doner */
+const muzik=()=>{sIsterim=true;if(!ac||!tampon.muzik)return;sus(.05);mz=ac.createBufferSource();mg=ac.createGain();mz.buffer=tampon.muzik;mz.loop=true;mz.loopStart=8.31;mz.loopEnd=62.07;mg.gain.value=.72;mz.connect(mg).connect(ana);mz.start()};
+const sus=(s=.6)=>{if(!mz)return;const z=mz,g=mg,n=ac.currentTime;g.gain.setValueAtTime(g.gain.value,n);g.gain.linearRampToValueAtTime(0,n+s);z.stop(n+s+.05);mz=null};
+$('ses').onclick=()=>{sesli=!sesli;if(ana)ana.gain.value=sesli?1:0;$('ses').textContent=sesli?'Ses açık':'Ses kapalı';$('ses').setAttribute('aria-pressed',sesli)};
 /* oyun */
-let oyna=false,kalan,mutlu,seri,enSeri,el_=null,basladi,gelis,son=0,gecen;
+let hizli=false,oyna=false,kalan,mutlu,seri,enSeri,el_=null,basladi,gelis,son=0,gecen;
 const ipucu=t=>$('ipucu').textContent=t;
 const yuz=(o,r)=>{const a=o.g+r;o.m.querySelectorAll('img').forEach(x=>x.classList.toggle('on',x.dataset.a==a))};
 const yazi=(x,y,t,k)=>{const e=el('puan'+(k?' kotu':''));e.textContent=t;e.style.left=yz(Math.min(.8,Math.max(.2,x)));e.style.top=yz(y);setTimeout(()=>e.remove(),1000)};
@@ -131,16 +136,16 @@ function servis(o){if(!oyna||o.d!='bekle')return;const[x,y]=YER.tepe[o.i];
 }
 function kare(t){if(!oyna)return;const d=Math.min(.05,(t-son)/1000||0);son=t;
   if(basladi){kalan-=d;gecen+=d}
-  const s=Math.ceil(kalan);$('sure').textContent=Math.max(0,s);$('sure').classList.toggle('az',s<=10);
+  const s=Math.ceil(kalan);$('sure').textContent=Math.max(0,s);$('sure').classList.toggle('az',s<=10);if(s<=10&&!hizli){hizli=true;if(mz)mz.playbackRate.linearRampToValueAtTime(1.06,ac.currentTime+.4)}
   if(el_){el_.t+=d;const c=isi();tI.textContent=Math.round(c)+'°C';tI.style.background=c>=62?'#e0420f':c>=50?'#d98a00':'#2a6fd6';tut.classList.toggle('soguk',c<50);if(c<50&&!el_.u){el_.u=1;ipucu('Havlu soğudu, tezgâhtan yenisini al')}}
   for(const o of masa)if(o.d=='bekle'&&basladi){o.sab-=d;const r=o.sab/o.top;o.b.style.setProperty('--s',Math.max(0,r));o.b.style.setProperty('--r',r>.5?'#2fb36d':r>.28?'#f0a400':'#e0420f');yuz(o,r<.3?'k':'i');if(o.sab<=0){seri=0;cal('kotu',.5);yazi(YER.tepe[o.i][0],YER.tepe[o.i][1]+.005,'Çok bekledi',1);kalk(o,'k',500)}}
     else if(o.d=='bekle')o.b.style.setProperty('--s',1);
   gelis-=d;const dolu=masa.filter(o=>o.d!='bos').length,sinir=!basladi?1:gecen<6?2:gecen<18?3:4;
   if(gelis<=0&&dolu<sinir){const b=masa.filter(o=>o.d=='bos');otur(b[rnd(b.length)]);gelis=Math.max(.45,1.1-gecen*.015)}
   if(kalan<=0)return bitir();requestAnimationFrame(kare)}
-function basla(){sesYukle();for(const o of masa){o.d='bos';o.m.classList.remove('var','sev');o.b.classList.remove('var')}birak();kalan=SURE;mutlu=seri=enSeri=gecen=0;basladi=false;gelis=.2;$('mut').textContent=0;$('bas').hidden=$('son').hidden=true;ipucu('Misafirin istediği havluya dokun');oyna=true;son=performance.now();requestAnimationFrame(kare)}
+function basla(){sesYukle();hizli=false;muzik();for(const o of masa){o.d='bos';o.m.classList.remove('var','sev');o.b.classList.remove('var')}birak();kalan=SURE;mutlu=seri=enSeri=gecen=0;basladi=false;gelis=.2;$('mut').textContent=0;$('bas').hidden=$('son').hidden=true;ipucu('Misafirin istediği havluya dokun');oyna=true;son=performance.now();requestAnimationFrame(kare)}
 let rek=0;try{rek=+localStorage.getItem('ss_rekor')||0}catch(e){}
-function bitir(){oyna=false;birak();cal('bitis',.5);masa.forEach(o=>o.b.classList.remove('var'));ipucu('');const yeni=mutlu>rek&&rek>0;rek=Math.max(rek,mutlu);try{localStorage.setItem('ss_rekor',rek)}catch(e){}
+function bitir(){oyna=false;birak();sIsterim=false;sus(.5);cal('bitis',.5);masa.forEach(o=>o.b.classList.remove('var'));ipucu('');const yeni=mutlu>rek&&rek>0;rek=Math.max(rek,mutlu);try{localStorage.setItem('ss_rekor',rek)}catch(e){}
   $('sbas').textContent=mutlu?`${mutlu} misafiri mutlu ettin!`:'Misafirler sıcak havlu bekliyor';$('salt').textContent=yeni?'Yeni rekorun!':`Üst üste en çok: ${enSeri}. Rekorun: ${rek}`;setTimeout(()=>{$('son').hidden=false;$('son').scrollTop=0;paket()},700)}
 /* paketine adini yaz */
 const RK=[['#ffffff','#0b2286','Beyaz'],['#1638c4','#fff','Mavi'],['#c3121f','#fff','Kırmızı'],['#0f6b45','#fff','Yeşil'],['#2a2a2e','#e9c46a','Siyah']];let rk=0;
@@ -151,7 +156,7 @@ function paket(){const a=$('ad').value.trim(),y=$('adyaz');$('on').style.setProp
 $('rk').onclick=e=>{const b=e.target.closest('button');if(b){rk=+b.dataset.i;paket()}};$('ad').oninput=paket;
 $('git').onclick=$('tek').onclick=basla;
 addEventListener('keydown',e=>{if(oyna&&'123'.includes(e.key))al(e.key-1)});
-document.addEventListener('visibilitychange',()=>{son=performance.now()});
+document.addEventListener('visibilitychange',()=>{son=performance.now();if(ac)document.hidden?ac.suspend():ac.resume()});
 /* acilista masalar dolu dursun */
 masa.forEach((o,i)=>{o.g=i%2;yuz(o,i==2?'k':'m');o.m.classList.add('var')});
 const h=self.claude?.hot;h?.snapshot?.(()=>({ad:$('ad').value,rk}));h?.ready?.(d=>{if(d?.ad){$('ad').value=d.ad;rk=d.rk|0}});
