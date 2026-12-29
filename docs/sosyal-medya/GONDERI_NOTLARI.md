@@ -11,3 +11,7 @@ Kullanıcı 29 Aralık 2026'da iletti. Kaynaktaki rakamlar doğrulanmadı, öner
 ## X metinleri (29 Aralık geri bildirimi)
 
 - Karidesli yılbaşı metni ("burası Türkiye") ve tombalalı metin beğenilmedi. Zorlama espri yerine ürünü açık anlatan metin yazılır.
+
+## Kullanılmayacak konular
+
+- Tombala, piyango, zar, kart gibi kumar ya da şans oyunu çağrıştıran konular (kullanıcı, 29 Aralık 2026). Öteki daldaki `HijyenLab_Yilbasi_Tombala.mp4` paylaşılmaz.
