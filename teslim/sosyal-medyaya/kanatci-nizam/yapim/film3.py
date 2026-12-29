@@ -1,7 +1,7 @@
 # film2.py "liste|a:b" CIKTI [W]  : 8.2 sn sonrasi (kare = genel zaman*24)
 import sys,json,glob; sys.path.insert(0,'/tmp/claude-0/s/063606834060/scratchpad/kn'); from kus import *
 cv2.setNumThreads(1); FPS=24; F=[int(x) for x in sys.argv[1].split(',') if x] if ':' not in sys.argv[1] else list(range(*[int(x) for x in sys.argv[1].split(':')])); CI=sys.argv[2]; W=int(sys.argv[3]) if len(sys.argv)>3 else 1080; H=W*16//9; O=W/540
-TT,TM,TE,TU,TB,TS_=8.35,10.95,13.60,16.30,22.45,25.05     # tepsi, mangal, el, urun, bina, son
+TT,TM,TE,TU,TB,TS_=8.35,10.95,13.60,16.30,22.45,24.75     # tepsi, mangal, el, urun, bina, son
 def gur(n,h,w,sd): r=np.random.default_rng(sd); f=np.zeros((h,w),'f4'); [f.__iadd__(cv2.resize(r.normal(0,1,(k*h//w+1,k)).astype('f4'),(w,h),interpolation=cv2.INTER_CUBIC)/k**.8) for k in n]; f-=f.min(); return f/f.max()
 NW=cv2.resize(gur((6,12,24,48,96,190),1920,1080,7),(W,H)); DUM=gur((3,6,12,24,48),2400,900,9); DUM=np.vstack([DUM[:1200],DUM[:1200][::-1]]); N1=gur((4,9,18),960,540,31); N2=gur((4,9,18),960,540,32); IN=gur((60,130,260,500),1920,1080,5)
 fo=lambda p:cv2.cvtColor(cv2.imread(K+p),cv2.COLOR_BGR2RGB).astype('f4')/255
@@ -56,22 +56,50 @@ def el(t):
     a=al('el',lambda:fo('k/el.png')); o=cam(a,.52+.020*t,.545+.012*t,1.12+.045*t,1.2-.8*t); o=np.clip(o,0,1)**1.02*np.array([1.09,1.07,.80],'f4'); fl=1+.07*np.sin(t*9)+.05*np.sin(t*23); hl=np.exp(-((Xn-.35)**2+(Yn-.25)**2)/.55)[...,None]; o=np.clip(o*(.84+.34*hl*fl),0,1); d=duman(t+6,150,1.,.50,1.5)*np.clip(1-abs(Xn-.15)*.9,0,1)*np.clip(.9-Yn,0,1); o=isla(grade(o,1.05),d*.34); return korlar(o,t+9,170,47,.6,.42)
 def beyaz(o):
     k=np.clip((o.min(2)-.33)/.25,0,1)[...,None]*.72; g=(o@np.array([.33,.5,.17],'f4'))[...,None]; return o*(1-k)+np.minimum(g*1.05,1)*np.array([1.,.985,.965],'f4')*k
+def kirmizi(a,cx,cy,r):   # baskidaki kirmizi kus maskesi
+    h,w=a.shape[:2]; y,x=np.mgrid[:h,:w]; ic=np.clip((r-np.sqrt((x/w-cx)**2+((y/h-cy)*h/w)**2*1.6))/.006,0,1); v=np.clip((a[...,0]-a[...,1]-.10)/.16,0,1)*ic; return cv2.GaussianBlur(v.astype('f4'),(0,0),w*.0006)
+def ref_hazir(m,C,gen):    # maske + logoya gore olculu noktalar
+    h,w=m.shape; ys,xs=np.where(m>.5); r=np.random.default_rng(3); q=r.integers(0,len(xs),170000); X=(xs[q]+r.random(170000))/w-.5; Y=(1-(ys[q]+r.random(170000))/h)*h/w; return m,C,gen,np.c_[(X-C[0])/gen,(Y-C[1])/gen,np.zeros(170000)]
+def ref_koy(ref,C,gen):
+    m,C0,g0,_=ref; h,w=m.shape; s_=gen/g0*W/w; x0=(C0[0]+.5)*w; y0=h-C0[1]*w; x1=(C[0]+.5)*W; y1=H-C[1]*W; return cv2.warpAffine(m,np.array([[s_,0,x1-s_*x0],[0,s_,y1-s_*y0]],'f4'),(W,H),flags=cv2.INTER_AREA if s_<1 else cv2.INTER_CUBIC)
+def konus(o,t,ref,C,gen,ti,td,yol,L0,kar=.55,sd=5):
+    # kus havada durur, td'de dalar, ti'de logoya konar. yol(t)->(x,y) dalis oncesi yer
+    global KU,ISI
+    if KU is None: KU=Kus(170000,1); ISI=KU.isi()
+    n=170000; r=np.random.default_rng(sd); st=r.random(n); r0=r.random(n)*6.28; HD=ref[3]*np.array([gen,gen,1])+np.array([C[0],C[1],0])
+    def poz(t):
+        u=np.clip((t-td)/(ti-td),0,1); e=u**2.3; f=2*np.pi*1.45*t+.4; d=yum(t,td-.15,td+.12); om=(.42+.80*np.sin(f))*(1-d)+1.12*d; x0,y0=yol(min(t,td+.2)); y0=y0+.05*yum(t,td-.32,td)
+        X=x0*(1-e)+C[0]*e+.10*np.sin(np.pi*e)*(1-u); Y=y0*(1-e)+C[1]*e; L=L0*(1-e)+gen*1.5*e; P=KU.konum(om,(.25-.4*np.sin(f-.6))*(1-d)-.15*d,1.35*(1-d)+.55*d,X,Y,L,t,.05*(1-d),.15*np.sin(f-1.7),.1)
+        m=np.clip((t-(ti-.20)-st*.10)/.16,0,1); m=(m*m*(3-2*m))[:,None]; return P*(1-m)+HD*m
+    bas_=yum(t,0,.30); once=float(1-yum(t,ti-.02,ti+.10)); o=o*(1-kar*bas_*once); im=np.zeros((H,W,3),'f4'); s_=t-ti
+    if s_<1.25:
+        P=poz(t); V=P-poz(t-1/FPS); bo=float(np.ptp(P[:,0])); par=(.060 if s_<0 else .012)*min(1,(bo/L0*1.05))**1.55*(1 if s_<0 else np.exp(-s_/.42)*float(1-yum(s_,.8,1.25))); im+=sac(P,V,(renk(np.clip(ISI*(.95+.1*np.sin(t*13+r0))+(.12 if s_>-.12 else 0),0,1))*par*1.55*(270/170)*O**2).astype('f4'),W,H,adim=7)
+        q=r.integers(0,n,16000); a=r.random(16000)*.75; E=[]         # iz: kusun gecip gittigi yerde kalan korlar
+        for k in range(6):
+            w=(a>=k*.125)&(a<(k+1)*.125); tt=t-(k+.5)*.125
+            if tt>ti: continue
+            Q=poz(tt)[q[w]]; aa=a[w]; Q[:,:2]+=r.normal(0,.045,(len(aa),2))*aa[:,None]; Q[:,1]+=.05*aa; E.append(np.c_[Q,aa])
+        if E: E=np.concatenate(E); im+=sac(E[:,:3],np.tile([[.001,.004,0]],(len(E),1)),renk(.90*(1-E[:,3]/.75)**.6)*(1.15*(1-E[:,3]/.75)*r.random(len(E))**2*O**2)[:,None],W,H,adim=4)
+    if 0<=s_<1.3:           # konus: halka hâlinde savrulan kivilcim, yerde yayilir
+        m=9000; an=r.random(m)*6.283; hz=(.25+1.15*r.random(m)**2.2); k=3.2; yl=lambda s:gen*.18+hz*(1-np.exp(-k*s))/k; z=lambda s:.10*r1*np.maximum(0,s*3.2-s*s*4.5); r1=r.random(m); po=lambda s:np.c_[C[0]+np.cos(an)*yl(s),C[1]+np.sin(an)*yl(s)*.66+z(s),np.zeros(m)]
+        om_=.35+.95*r.random(m); g=np.clip(1-s_/om_,0,1); P=po(s_); im+=sac(P,P-po(max(0,s_-1/FPS)),renk(.35+.62*g)*(g*(.35+r.random(m)**3*4.5)*1.25*O**2)[:,None],W,H,adim=9)
+    is_=cv2.resize(cv2.GaussianBlur(cv2.resize(im,(W//8,H//8),interpolation=cv2.INTER_AREA),(0,0),W/8*.09),(W,H)); o=np.clip(o*(1+np.clip(is_*np.array([7,3.,1.1],'f4'),0,1.1)*(1-.80*np.clip((o.min(2,keepdims=True)-.22)/.2,0,1))),0,1)
+    if s_>=0: d2=((Xn*.5-C[0])**2+((1-Yn)*.889-C[1])**2*1.9)[...,None]; o=np.clip(o+o*np.exp(-d2/.10)*(1-.6*np.clip((o.min(2,keepdims=True)-.22)/.2,0,1))*np.exp(-s_/.16)*np.array([1.,.72,.45],'f4'),0,1); o=1-(1-o)*(1-np.clip(np.exp(-d2/.0060)*np.exp(-s_/.055)*np.array([1.,.72,.36],'f4'),0,1)*.85)
+    o=1-(1-o)*(1-bas(parla(np.maximum(im,0),W)))
+    if 0<=s_<1.1:      # logodaki kus kor hâlinde yanar, sonra baskinin kirmizisina soner
+        a=np.clip(ref_koy(ref,C,gen),0,1)*float(yum(s_,-.06,.05))*float(1-yum(s_,.5,1.1)); dr=cv2.dilate(a,np.ones((3,3),'u1')); hal=cv2.GaussianBlur(dr,(0,0),7*O); w_=float(yum(s_,.05,.7)); hr=np.array([1.,.50,.10],'f4')*(1-w_)+np.array([.86,.16,.09],'f4')*w_; o=o*(1-np.clip(hal*.55,0,1)[...,None]*np.array([.05,.42,.75],'f4')*(1-w_*.6)); o=o*(1-a[...,None])+hr*a[...,None]
+    if s_>=0: o=np.clip(cam(o.astype('f4'),.5+C[0]*.045*np.exp(-s_/.15),.5+(.889-C[1])/1.778*.045*np.exp(-s_/.15),1+.045*np.exp(-s_/.15)),0,1)
+    return o
+UI,UD,GE=1.34,.72,13/24      # urun sahnesi: konus ani, dalis baslangici, cizilen kareye gecikme
 def urun(t):
-    f=int(np.clip(round(t*24),0,93)); a=cv2.cvtColor(cv2.imread(K+f'uk/{f:04d}.png'),cv2.COLOR_BGR2RGB).astype('f4')/255; o=cv2.resize(a,(W,H),interpolation=cv2.INTER_CUBIC if a.shape[1]<W else cv2.INTER_AREA); o=np.clip(o,0,1); u_=max(0,t-3.875); o=np.clip(cam(o,.5,.5,1+.030*(np.sqrt(u_*u_+.36)-.6)),0,1) if u_>0 else o; v=al('v',lambda:{int(k):q for p in glob.glob(K+'uk/v_*.json') for k,q in json.load(open(p)).items()}); v=v[max(k for k in v if k<=f)]; o=beyaz(o)
-    cv=lambda q:np.array([q[0]-.5,q[1]*H/W]); C,L_,R_,G1,G2=[cv(q) for q in v[:5]]; bx=(R_-L_)/2
-    if t<2.2:
-        n=60000; r=np.random.default_rng(3)
-        z_=np.load(K+'k/horoz.npz'); pt=np.concatenate([z_[f'v{i}'][:,[0,2]] for i in range(int(z_['n']))]); pt=pt[r.integers(0,len(pt),n)]; pt[:,1]-=(pt[:,1].max()+pt[:,1].min())/2; ol=1.10*(R_[0]-L_[0])/2*.0139/.013; HD=np.c_[C[0]+pt[:,0]*ol*1.0,C[1]+pt[:,1]*ol*.70,np.zeros(n)]
-        global KU,ISI
-        if KU is None: KU=Kus(170000,1); ISI=KU.isi()
-        q=r.integers(0,170000,n); fz=2*np.pi*1.15*t; om=.42+.82*np.sin(fz+1.2); B=KU.konum(om,.2,1.4,0,C[1]+.62,.62,t,.0,.1*np.sin(fz),.1)[q]
-        gec_=r.random(n)*.42; ruloya=r.random(n)<.42; RU=np.c_[G1[0]+(G2[0]-G1[0])*r.random(n),G1[1]+r.normal(0,.014,n),np.zeros(n)]
-        def yer(t):
-            e=np.clip((t-.10-gec_)/.62,0,1); e=e*e*(3-2*e); k=np.sin(np.pi*e); an=e*5+r0; P=B*(1-e[:,None])+HD*e[:,None]; P[:,0]+=k*.07*np.cos(an); P[:,1]+=k*.03*np.sin(an)
-            g=np.where(ruloya,np.clip((t-.98-gec_*.35)/.36,0,1),0); g=g*g*(3-2*g); P=P*(1-g[:,None])+RU*g[:,None]; P[:,1]+=np.sin(np.pi*g)*.05*(1+.5*np.sin(r0)); return P
-        r0=r.random(n)*6.28; P=yer(t); V=P-yer(t-1/FPS); so=np.where(ruloya,1-np.clip((t-1.45-gec_*.6)/.45,0,1),1-np.clip((t-.95-gec_)/.45,0,1)); gir=np.clip(t/.12,0,1)*0+1
-        im=sac(P,V,renk(.80+.15*np.sin(r0+t*20))*(.085*so*gir*(.5+r.random(n)))[:,None]*O**2,W,H,adim=6); is_=cv2.resize(cv2.GaussianBlur(cv2.resize(im,(W//8,H//8),interpolation=cv2.INTER_AREA),(0,0),W/8*.09),(W,H)); o=np.clip(o*(1+is_*np.array([9,4,1.5],'f4')),0,1.2); o=np.clip(o,0,1); o=1-(1-o)*(1-bas(parla(np.maximum(im,0),W)))
-    if t>1.9: g=np.clip((t-1.9)/1.2,0,1); d=duman(t,170,.8,.46,1.5)*np.clip(1-abs(Xn-.02)*1.05,0,1)*np.clip(1-abs(Yn+.02)*1.0,0,1); o=isla(o,d*.42*g,(1,.95,.92))
+    a_=UI+.02; h0=a_-GE; tr=t-GE if t>=a_ else (lambda u:h0*(3*u*u-2*u**3)+a_*.35*(u**3-2*u*u+u)+a_*1.*(u**3-u*u))(max(0,t)/a_); fr=float(np.clip(tr*24,0,93)); f=int(fr); fr-=f; fr=0 if fr<.02 else (fr if fr<.98 else 1)
+    oku=lambda f:cv2.cvtColor(cv2.imread(K+f'uk/{f:04d}.png'),cv2.COLOR_BGR2RGB).astype('f4')/255; a=oku(f); a=a*(1-fr)+oku(min(f+1,93))*fr if fr>0 else a; o=np.clip(cv2.resize(a,(W,H),interpolation=cv2.INTER_CUBIC if a.shape[1]<W else cv2.INTER_AREA),0,1); u_=max(0,tr-3.875); o=np.clip(cam(o,.5,.5,1+.030*(np.sqrt(u_*u_+.36)-.6)),0,1) if u_>0 else o; o=beyaz(o)
+    v=al('v',lambda:{int(k):q for p in glob.glob(K+'uk/v_*.json') for k,q in json.load(open(p)).items()}); g=lambda f:np.array(v[max(k for k in v if k<=f)])[:5,:2]; q=g(f)*(1-fr)+g(min(f+1,93))*fr; C=np.array([q[0,0]-.5,q[0,1]*H/W]); gen=(q[2,0]-q[1,0])*.52
+    def hz():
+        z=g(30); c=np.array([z[0,0]-.5,z[0,1]*H/W]); return ref_hazir(kirmizi(beyaz(oku(30)),z[0,0],1-z[0,1],(z[2,0]-z[1,0])*.42),c,(z[2,0]-z[1,0])*.52)
+    ref=al('uref',hz)
+    if t<UI+1.3: o=konus(o,t,ref,C,gen,UI,UD,lambda s_:(.02*np.sin(s_*4),C[1]+.50),.74)
+    if tr>1.9: g=np.clip((tr-1.9)/1.2,0,1); d=duman(tr,170,.8,.46,1.5)*np.clip(1-abs(Xn-.02)*1.05,0,1)*np.clip(1-abs(Yn+.02)*1.0,0,1); o=isla(o,d*.42*g,(1,.95,.92))
     return korlar(o,t+20,130,51,.55,.40)
 def bmask():
     a=al('bina',bina0); y,x=np.mgrid[:1920,:1080].astype('f4'); v=a.min(2); g=a.max(2)
@@ -83,8 +111,15 @@ def bina(t,xk):    # xk: kusun ekrandaki yeri (-.5 .5), tabela kustan sonra yana
     ak=lin*np.array([.105,.125,.215],'f4'); vit=np.clip((y-1290)/60,0,1)*np.clip((1760-y)/90,0,1); ak=ak*(1-vit[...,None])+lin*np.array([.62,.40,.20],'f4')*vit[...,None]
     yan=np.clip((x/1080-.5-xk)/.10,0,1); yan=yan*(1-.45*(np.sin(t*60)>.6)*(yan<1)); E=(hr*yan)[...,None]*np.array([1.5,1.38,1.22],'f4')+(sr*yan)[...,None]*np.array([1.5,.26,.05],'f4')+(lg*yan)[...,None]*np.array([.9,.85,.8],'f4'); kk=cv2.resize(E,(135,240),interpolation=cv2.INTER_AREA); b1=cv2.resize(cv2.GaussianBlur(kk,(0,0),2.2),(1080,1920)); b2=cv2.resize(cv2.GaussianBlur(kk,(0,0),11),(1080,1920)); ak=ak*(1-np.clip(hr+sr,0,1)[...,None]*yan[...,None]*.9)+E+b1*.30+b2*.45+ak*b2*7
     return ton(cam(ak.astype('f4'),.5,.514-.002*t,1.035-.012*t)*1.35)
+SI,SD=1.25,.74
+def son_h():      # kapanis plakasi: dolu logo ve kusun olmadigi bos hâli
+    a=beyaz(fo('uk/son.png')); h,w=a.shape[:2]; m=kirmizi(a,.5,.47,.085); ys,xs=np.where(m>.5); cx,cy=(xs.min()+xs.max())/2/w,(ys.min()+ys.max())/2/h; m=kirmizi(a,cx,cy,(xs.max()-xs.min())/w*.75); gn=(xs.max()-xs.min())/w
+    ge=max(3,int(w*.007)); k=cv2.dilate((m>.12).astype('u1'),np.ones((ge,ge),'u1')); b=cv2.inpaint((a*255).astype('u1'),k,ge,cv2.INPAINT_TELEA).astype('f4')/255; mm=cv2.GaussianBlur(k.astype('f4'),(0,0),1.5)[...,None]; b=b*(1-mm)+cv2.GaussianBlur(b,(0,0),w*.004)*mm; return a,b,(cx,cy,gn),ref_hazir(m,np.array([cx-.5,(1-cy)*h/w]),gn)
 def son(t):
-    a=al("son",lambda:beyaz(fo("uk/son.png"))); o=np.clip(cam(a,.5,.5,1.10-.012*t),0,1); o=o*(1-.42*np.clip(-(Yn+.10)/.6,0,1)[...,None])*(1-.45*np.clip((Yn-.32)/.5,0,1)[...,None]); return korlar(o,t+31,190,57,.7,.36)
+    a,b,(cx,cy,gn),ref=al("son",son_h); k=float(yum(t,SI,SI+.35)); z=1.10-.012*t; o=np.clip(cam(b*(1-k)+a*k if k<1 else a,.5,.5,z),0,1); o=o*(1-.42*np.clip(-(Yn+.10)/.6,0,1)[...,None])*(1-.45*np.clip((Yn-.32)/.5,0,1)[...,None])
+    C=((cx-.5)*z,(.5+(.5-cy)*z)*1.778)
+    if t<SI+1.3: o=konus(o,t,ref,C,gn*z,SI,SD,lambda s_:(-1.0+.98*yum(s_,.0,.72),C[1]+.42+.10*np.sin(s_*4)),.66,.45,6)
+    return korlar(o,t+31,190,57,.7,.36)
 def kare(f):
     T=f/FPS; o=None
     if T<TT+.75:
