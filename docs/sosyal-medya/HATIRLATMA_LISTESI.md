@@ -4,10 +4,11 @@ Sosyal medya oturumu günceller, Claude Duet buradan okuyup kullanıcıya **payl
 
 | Gün | Hatırlat | Paylaşım | Ne | Durum |
 |---|---|---|---|---|
+| 29 Ara Salı | 16:30 | 17:00 Instagram, 17:05 X | Gündüzden geceye (Divan) | Hazır |
 | 29 Ara Salı | 19:30 | 20:00 Instagram, 20:05 X | Çam ağacı videosu | Yeni sürüm bekleniyor, eskisi paylaşılmaz |
 | 30 Ara Çarşamba | 12:00 | 12:30 Instagram | Manca videosu | Metin yenilenecek |
 | 31 Ara Perşembe | 10:00 | 10:30 X | Yalnız yazı | Hazır |
-| 31 Ara Perşembe | 12:00 | 12:30 Instagram | Gündüzden geceye (Divan) | Kullanıcı onayı bekleniyor |
+| 31 Ara Perşembe | 12:00 | 12:30 Instagram | Yeni gönderi hazırlanıyor | Kullanıcı onayı bekleniyor |
 | 31 Ara Perşembe | 19:30 | 20:00 Instagram, 20:05 X | 12 dilli yılbaşı videosu | Hazır, ses seçimi bekleniyor |
 | 31 Ara Perşembe | 23:25 | 23:55 Story | Yılbaşı Story'si | Hazır |
 | 2 Oca Cumartesi | 12:00 | 12:30 Instagram | Hacı Cevat lokum | Müşteri cevabı bekleniyor, gelmeden paylaşılmaz |
