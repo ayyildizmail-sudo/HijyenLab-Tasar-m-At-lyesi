@@ -1,0 +1,5 @@
+const {chromium}=require('playwright'),fs=require('fs');const b=p=>fs.readFileSync(p).toString('base64');
+let css='';for(const [l,u] of [['latin',''],['latin-ext','unicode-range:U+0100-02FF,U+1E00-1EFF;']])css+='@font-face{font-family:B;font-weight:700;src:url(data:font/woff2;base64,'+b('../seo/onizleme/cok-dil/assets/fonts/blinker-700-'+l+'.woff2')+') format("woff2");'+u+'}';
+const h=(t,y,px,c='#fff')=>'<h1 style="top:'+y+'px;font-size:'+px+'px;color:'+c+'">'+t+'</h1>';
+const A={logo:h('Logoya iyi bak.',1330,136),aci:h('Acılı mı?',1290,170),acisiz:h('Acısız mı?',1290,170)};
+(async()=>{const br=await chromium.launch();const g=await br.newPage({viewport:{width:1080,height:1920}});for(const k in A){await g.setContent('<style>'+css+'*{margin:0}h1{position:absolute;left:0;width:1080px;text-align:center;font:700 100px/1.1 B;letter-spacing:-.01em}</style>'+A[k]);await g.evaluate(()=>document.fonts.ready);await g.waitForTimeout(120);await g.screenshot({path:'yz2/'+k+'.png',omitBackground:true})}await br.close()})()
