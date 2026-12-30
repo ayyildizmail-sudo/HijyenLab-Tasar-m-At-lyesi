@@ -1,17 +1,13 @@
 # muzik: "Jingle Bells", ABD Deniz Piyadeleri Bandosu (whitehouse.gov kaydi, kamu mali); efektler Mixkit (kaynak satiri gerekmez)
 import numpy as np,subprocess,soundfile as sf,json,scipy.signal as sg
-R=48000; SURE=20.25; n=int(SURE*R); F='/dev/shm/fx/'
+R=48000; SURE=20.25; n=int(SURE*R); F='fx/'
 def oku(p,ss=0,t=None):
     a=['ffmpeg','-nostdin','-v','error','-ss',str(ss)]+(['-t',str(t)] if t else [])+['-i',p,'-ac','2','-ar',str(R),'-f','f32le','-']; return np.frombuffer(subprocess.run(a,capture_output=True).stdout,'f4').reshape(-1,2).copy()
-m=oku('/dev/shm/nm/j1.mp3'); D0=.82
-A=57.32-D0; EK=73.39; SON=95.90      # nakarat .82'de baslar; 73.39 olcu basinda son olcuye gecilir
-vur=18.90; y1=EK-A                     # gecis ani (video)
-B=SON-(vur-y1)                         # son vurus 18.90'da
-print('gecis',round(y1,2),'son bolum basi',round(B,2))
-def al(t0,t1): return m[int(t0*R):int(t1*R)]
-x=.05; s=np.zeros((n,2)); a=al(A,EK+x); w=np.ones(len(a)); L=int(2*x*R); w[-L:]=np.cos(np.linspace(0,np.pi/2,L)); s[:len(a)]+=a*w[:,None]
-b=al(B-x,103.2)[:n-int((y1-x)*R)]; w=np.ones(len(b)); w[:L]=np.sin(np.linspace(0,np.pi/2,L)); i=int((y1-x)*R); s[i:i+len(b)]+=b*w[:,None]
-s[:int(.02*R)]*=np.linspace(0,1,int(.02*R))[:,None]; k=int(.45*R); s[-k:]*=np.linspace(1,0,k)[:,None]**1.3
+# sarkinin son 20 saniyesi kesintisiz; son vurus 18.90'da, hiz yalniz %1.2 (vuruslar goruntuye otursun)
+import sys; HZ=1.012; SON=95.90; vur=18.90; A=SON-vur*HZ
+q0=subprocess.run(['ffmpeg','-nostdin','-v','error','-ss',f'{A:.3f}','-i','j1.mp3','-af',f'atempo={HZ}','-ac','2','-ar',str(R),'-f','f32le','-'],capture_output=True).stdout
+m=np.frombuffer(q0,'f4').reshape(-1,2).copy(); s=np.zeros((n,2)); L=min(n,len(m)); s[:L]=m[:L]
+s[:int(.015*R)]*=np.linspace(0,1,int(.015*R))[:,None]; k=int(.30*R); s[-k:]*=np.linspace(1,0,k)[:,None]
 s*=.5/np.sqrt((s**2).mean())*.25
 def koy(f,t,db,ss=0,sure=None,hiz=1.):
     e=oku(F+f,ss,sure); 
