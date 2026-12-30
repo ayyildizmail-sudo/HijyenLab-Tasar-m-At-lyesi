@@ -1,5 +1,7 @@
 # Kanatçı Nizam ortak videosu: paylaşım metinleri
 
+**Paylaşım (kullanıcı onayladı):** 30 Aralık 2026 Çarşamba, 20.00 Instagram Reels (ortak: @kanatcinizam), 20.05 X. Kapak: `Kanatci_Nizam_Reels_Kapak.jpg`
+
 ## Instagram (ortak gönderi: @kanatcinizam ortak olarak eklenir)
 
 Dosya: `Kanatci_Nizam_Ates_Kusu_Reels.mp4`
