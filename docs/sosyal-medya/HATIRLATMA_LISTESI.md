@@ -6,9 +6,10 @@ Sosyal medya oturumu günceller, Claude Duet buradan okuyup kullanıcıya **payl
 |---|---|---|---|---|
 | 29 Ara Salı | 17:15 | 17:30 Instagram, 17:35 X | Gündüzden geceye (Divan) | Hazır |
 | 29 Ara Salı | 19:30 | 20:00 Instagram, 20:05 X | Çam ağacı videosu | Yeni sürüm geldi: videolar/11_Yilbasi_Agaci_2027_yeni_9x16.mp4 (X için yeni_X_4x5). Eskisi paylaşılmaz |
-| 30 Ara Çarşamba | 12:00 | 12:30 Instagram | Manca videosu | Metin yenilenecek |
+| 30 Ara Çarşamba | 12:00 | 12:30 Instagram, 12:35 X | Manca videosu (müzikli) | Hazır |
+| 30 Ara Çarşamba | 19:30 | 20:00 Instagram, 20:05 X | Kanatçı Nizam ateş kuşu, ortak gönderi (videolar/23_...) | Metin kullanıcıya gösterilecek |
 | 31 Ara Perşembe | 10:00 | 10:30 X | Yalnız yazı | Hazır |
-| 31 Ara Perşembe | 12:00 | 12:30 Instagram | Yeni gönderi hazırlanıyor | Kullanıcı onayı bekleniyor |
+| 31 Ara Perşembe | 12:00 | 12:30 Instagram | Profil yılbaşı videosu (videolar/24_...) | Kullanıcı onayı bekleniyor |
 | 31 Ara Perşembe | 19:30 | 20:00 Instagram, 20:05 X | 12 dilli yılbaşı videosu | Hazır, ses seçimi bekleniyor |
 | 31 Ara Perşembe | 23:25 | 23:55 Story | Yılbaşı Story'si | Hazır |
 | 2 Oca Cumartesi | 12:00 | 12:30 Instagram | Hacı Cevat lokum | Müşteri cevabı bekleniyor, gelmeden paylaşılmaz |
