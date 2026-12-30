@@ -1,0 +1,5 @@
+import cv2,numpy as np
+o=lambda f:cv2.imread(f,-1).astype('f4')/255
+b=o('k_alt.png')[...,:3]; f=o('kap2/0023.png'); f[640:682,466:500,3]=0; z=f[682:704,476:500]; z[...,3]*=1-(z[...,1]>.60*z[...,2]); pm=np.zeros(f.shape[:2],'f4'); cv2.fillPoly(pm,[np.int32([(468,686),(476,688),(485,694),(492,702),(496,710),(478,712),(468,700)])],1); pm=cv2.GaussianBlur(pm,(0,0),.9)[...,None]; rk=np.r_[f[712,478,:3],1.]; f[...]=f*(1-pm)+rk*pm; f[440:565,310:470,3]=0; c=f[...,:3]**1.28; l=c.mean(2,keepdims=True); f[...,:3]=np.clip(l+(c-l)*1.12,0,1); g=cv2.resize(cv2.GaussianBlur(o('kap2/0023_g.png'),(0,0),1.2),(1080,1920),interpolation=cv2.INTER_CUBIC).clip(0,1)[...,3:]
+b=b*(1-.50*g*np.float32([.92,.97,1.])); b=b*(1-f[...,3:])+f[...,:3]*f[...,3:]; t=o('k_yz.png'); b=b*(1-t[...,3:])+t[...,:3]*t[...,3:]
+b=(b.clip(0,1)*255+.5).astype('u1'); cv2.imwrite('KAPAK.jpg',b,[1,95]); k=np.full((1920,560,3),40,'u1'); k[60:540,40:400]=cv2.resize(b[240:1680],(360,480),interpolation=cv2.INTER_AREA); cv2.imwrite('kbak.jpg',np.hstack([b,k]))
