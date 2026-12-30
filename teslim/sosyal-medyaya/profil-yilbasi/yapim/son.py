@@ -33,7 +33,7 @@ def kare(f):
     if os.path.exists(fn):
         sp=oku(fn); sp[...,:3]*=sp[...,3:]; g_=fn[:-4]+'_g.png'
         if os.path.exists(g_):
-            ga=(.72+.28*gc)*cv2.resize(cv2.GaussianBlur(cv2.imread(g_,-1).astype('f4')/255,(0,0),.8),(G,H),interpolation=cv2.INTER_CUBIC).clip(0,1)[...,3:]; sp=np.dstack([sp[...,:3],sp[...,3:]+ga*(1-sp[...,3:])])
+            ga=(.72+.28*gc)*yum(t,.62,.85)*(1-yum(t,18.68,18.86))*cv2.resize(cv2.GaussianBlur(cv2.imread(g_,-1).astype('f4')/255,(0,0),.8),(G,H),interpolation=cv2.INTER_CUBIC).clip(0,1)[...,3:]; sp=np.dstack([sp[...,:3],sp[...,3:]+ga*(1-sp[...,3:])])
     # celenk
     ce=None
     if 3.60<t<T_SON+1.1:
@@ -66,7 +66,7 @@ if TEK:
     for f in TEK: cv2.imwrite(f'{cik}_{f:04d}.png',kare(f))
 else:
     from multiprocessing import Pool
-    p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgr24','-s',f'{G}x{H}','-r','24','-i','-','-c:v','libx264','-crf','15' if G>900 else '20','-preset','slow' if G>900 else 'fast','-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-movflags','+faststart',cik],stdin=subprocess.PIPE)
+    p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgr24','-s',f'{G}x{H}','-r','24','-i','-','-vf','scale=out_color_matrix=bt709:out_range=tv','-c:v','libx264','-crf','15' if G>900 else '20','-preset','slow' if G>900 else 'fast','-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-movflags','+faststart',cik],stdin=subprocess.PIPE)
     cv2.setNumThreads(1)
     with Pool(3) as P:
         for k in P.imap(kare,range(int(SURE*24)),chunksize=4): p.stdin.write(k.tobytes())
