@@ -22,10 +22,10 @@ cd=bpy.data.cameras.new('c'); co=bpy.data.objects.new('c',cd); C.link(co); s.cam
 s.render.image_settings.file_format='PNG'; s.render.image_settings.color_mode='RGBA'
 if DAL:
     u=int(KRL[3]); gece(u); celenk(yay,210); isik(yay2,84,1.,1. if u else .04); r1.color_ramp.elements[0].color=(.010,.045,.016,1); r1.color_ramp.elements[1].color=(.030,.105,.034,1); r1.color_ramp.elements[2].color=(.060,.165,.050,1)
-    s.render.resolution_x=1400; cd.lens*=1080/1400; s.render.use_border=True; s.render.use_crop_to_border=False; s.render.border_min_x,s.render.border_max_x,s.render.border_min_y,s.render.border_max_y=0,1,.70,1; s.render.filepath=CK; bpy.ops.render.render(write_still=True); sys.exit()
+    s.render.resolution_x=1800; cd.lens*=1080/1800; s.render.use_border=True; s.render.use_crop_to_border=False; s.render.border_min_x,s.render.border_max_x,s.render.border_min_y,s.render.border_max_y=0,1,.70,1; s.render.filepath=CK; bpy.ops.render.render(write_still=True); sys.exit()
 # ---- paketler: ad,x,y,W,genlik,donus,gelis ani, 2.yer
-L_=[('divan',480,640,345,.045,.10,5.70,(150,560)),('mehmet',868,560,320,-.05,-.14,6.10,(930,600)),('cotto',212,845,320,-.05,.16,6.50,(140,1330)),('garson',848,900,330,.055,-.08,6.90,None),('vom',530,1030,345,-.045,.08,7.30,None),('sahan',858,1245,320,.05,-.12,7.70,(930,1370)),('ajlan',205,1215,320,.04,.12,8.10,None)]
-T_AC,T_BUY,T_SON,T_DON=9.30,12.30,16.60,18.90
+L_=[('divan',480,640,345,.045,.10,5.68,(150,560)),('mehmet',868,560,320,-.05,-.14,6.19,(930,600)),('cotto',212,845,320,-.05,.16,6.69,(140,1330)),('garson',848,900,330,.055,-.08,7.20,None),('vom',530,1030,345,-.045,.08,7.45,None),('sahan',858,1245,320,.05,-.12,7.70,(930,1370)),('ajlan',205,1215,320,.04,.12,8.21,None)]
+T_AC,T_BUY,T_SON,T_DON=8.82,12.62,16.72,18.90
 PKT=[]
 for i,(ad,x,y_,W,sa,do,t0,y2) in enumerate(L_): K=as_(ad,x,y_,W,ustu(x),sa,do,-.080+.034*max(0,min(1,(y_-540)/650))); PKT.append((K,K.location.copy(),sa,do,t0,y2 and Vector(((y2[0]-x)*k,0,-(y2[1]-y_)*k)),i))
 SI=as_('sira',540,920,690,ustu(540),0,-.05,-.14); [setattr(c,'scale',(.62,)*3) for c in SI.children if c.name.startswith('fy')]; SI0=SI.location.copy()
@@ -35,7 +35,7 @@ HL=paket('hl',P(0,0,0),-math.pi/2,430*k,.02); hh=[c for c in HL.children if c.na
 for c in HL.children: c.location.z-=zH      # govde merkezinden donsun
 HL.rotation_mode='YXZ'
 #   t, px, py, y, olcek, yalpa, donus, egim
-HY=[(.60,160,506,-.03,.10,-.2,.0,0),(.85,300,415,-.05,.55,-.75,.5,-.1),(1.20,560,520,-.08,1.12,-.30,2.2,-.1),(1.75,560,640,-.08,1.0,.14,6.40,-.1),(2.25,540,610,-.08,1.0,-.08,6.22,-.1),(2.65,470,650,-.08,1.0,.16,6.35,-.1),(3.15,60,330,-.08,.95,-.55,6.6,-.1),(3.55,-420,210,-.08,.93,-.2,6.4,-.1),(3.75,-420,215,-.08,.93,.10,6.15,-.1),(4.40,250,330,-.08,.95,.20,6.0,-.1),(5.05,1010,300,-.08,.95,.10,6.0,-.1),(5.45,1450,190,-.08,.93,-.1,6.1,-.1),(17.35,1450,300,-.08,.93,-.1,6.1,-.1),(17.85,860,760,-.08,1.0,.35,6.6,-.1),(18.30,470,740,-.08,.98,-.05,7.6,-.1),(18.62,290,430,-.07,.75,-.55,9.6,-.1),(18.90,160,506,-.03,.10,-.2,12.566,0)]
+HY=[(.60,160,506,-.03,.10,-.2,.0,0),(.85,300,415,-.05,.55,-.75,.5,-.1),(1.20,560,520,-.08,1.12,-.30,2.2,-.1),(1.75,560,640,-.08,1.0,.14,6.40,-.1),(2.25,540,610,-.08,1.0,-.08,6.22,-.1),(2.65,470,650,-.08,1.0,.16,6.35,-.1),(3.15,60,330,-.08,.95,-.55,6.6,-.1),(3.45,-420,210,-.08,.93,-.2,6.4,-.1),(3.55,-420,215,-.08,.93,.10,6.15,-.1),(4.40,250,330,-.08,.95,.20,6.0,-.1),(5.05,1010,300,-.08,.95,.10,6.0,-.1),(5.45,1450,190,-.08,.93,-.1,6.1,-.1),(17.35,1450,300,-.08,.93,-.1,6.1,-.1),(17.85,860,760,-.08,1.0,.35,6.6,-.1),(18.30,470,740,-.08,.98,-.05,7.6,-.1),(18.62,290,430,-.07,.75,-.55,9.6,-.1),(18.90,160,506,-.03,.10,-.2,12.566,0)]
 KRo=[obj('kr',KRM) for _ in range(54)]; q=np.random.default_rng(6); Kr=q.random((54,9))
 def yayl(u,w=11.,c=5.2): return 0 if u<0 else 1-math.exp(-c*u)*(math.cos(w*u)+c/w*math.sin(w*u))
 def sall(u,w,c): return math.exp(-c*u)*math.sin(w*u) if u>0 else 0
@@ -56,13 +56,28 @@ def kare(t):
         if o.hide_render: continue
         a=r[1]*6.283 if not b_ else -.9+r[1]*3.2; v=(260+620*r[2]); f=(1-math.exp(-2.6*u))/2.6; o.location=P(165+math.cos(a)*v*f*1.5,506-math.sin(a)*v*f*1.5+330*u*u,-.03-.10*r[3]*f); z=(9+14*r[4])*k*min(1,u*8)*(1-yum(u,1.2,1.9) if b_ else 1-yum(u,.5,1.1)); o.scale=(max(z,1e-5),)*3; o.rotation_euler=(r[5]*6+u*3*(r[6]-.5)*4,r[7]*6+u*4*(r[8]-.5)*3,r[3]*6+u*3)
 FR=[int(x) for x in KRL.split(',')] if ':' not in KRL else list(range(*[int(x) for x in KRL.split(':')]))
+s.render.use_persistent_data=True
+for o in KRo: o.visible_shadow=False
 os.makedirs(CK,exist_ok=True)
 AN=[p[0] for p in PKT]+[SI,HL]+[e[0] for e in TP]+KRo
 for f in sorted({g for f in FR for g in(f-1,f,f+1)}):
     kare(f/24)
     for o in AN: o.keyframe_insert('location',frame=f); o.keyframe_insert('rotation_euler',frame=f); (o.keyframe_insert('scale',frame=f) if o is HL or o in KRo[:0] else None)
 s.render.use_motion_blur=True; s.render.motion_blur_shutter=.42; s.render.fps=24
+from bpy_extras.object_utils import world_to_camera_view as W2C
+def sinir():
+    q=[]
+    for o in s.objects:
+        if o.type=='MESH' and not o.hide_render and o.name!='duvar' and not o.is_shadow_catcher:
+            for c_ in o.bound_box:
+                w_=o.matrix_world@Vector(c_); v_=W2C(s,co,w_); q.append((v_.x,v_.y))
+    q=np.array(q); return q
+s.render.use_border=True; s.render.use_crop_to_border=False; cy.use_light_tree=False; GO=[o for o in s.objects if o.type=='MESH' and o is not du]
 for f in FR:
     fn=f'{CK}/{f:04d}.png'
     if os.path.exists(fn): continue
-    s.frame_set(f); kare(f/24); s.render.filepath=fn; bpy.ops.render.render(write_still=True)
+    s.frame_set(f); kare(f/24); s.render.filepath=fn; bpy.context.view_layer.update(); b_=sinir(); b_=b_ if len(b_) else np.array([[.4,.4],[.45,.45]]); b_=np.clip(b_,-.25,1.4) ; r_=s.render; r_.border_min_x=min(.9,max(0,b_[:,0].min()-.03)); r_.border_max_x=max(.1,min(1,b_[:,0].max()+.03)); r_.border_min_y=min(.9,max(0,b_[:,1].min()-.02)); r_.border_max_y=max(.1,min(1,b_[:,1].max()+.04)); du.hide_render=True; r_.resolution_percentage=int(YU); bpy.ops.render.render(write_still=True)
+    if len(b_)>2:
+        for o in GO: o.visible_camera=False
+        du.hide_render=False; r_.resolution_percentage=25; r_.border_min_x,r_.border_max_x,r_.border_min_y,r_.border_max_y=0,1,0,1; r_.filepath=fn[:-4]+'_g.png'; bpy.ops.render.render(write_still=True)
+        for o in GO: o.visible_camera=True
