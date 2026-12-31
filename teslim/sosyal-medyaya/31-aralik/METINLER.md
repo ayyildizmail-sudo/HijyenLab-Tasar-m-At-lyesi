@@ -91,3 +91,6 @@ https://wa.me/905425699869
 Dosya: 2355_Hikaye_Mutlu_Yillar.jpg. Bağlantı çıkartması: sol alt.
 
 Müzik: 16.30 videosunda Mixkit 1113 (kaynak satırı gerekmez).
+
+## 23.55 hikâyesi (yeni sürüm)
+Dosya: `2355_Hikaye_Mutlu_Yillar_Yeni.jpg` (eski lacivert `2355_Hikaye_Mutlu_Yillar.jpg` kullanılmayacak). Kutlama hikâyesi; bağlantı çıkartması sol alttaki boş kırmızı alana.
