@@ -23,3 +23,8 @@ for k in range(12): yap(f'p{k}',K+f'kp{k}.png',k%4,RN[k%4] if k else 0,1.12)
 yap('logonuz',K+'v/hlogo.png',0,1); yap('y27',K+'v/h2027.png',1,0)
 for r in range(4): yap(f'b{r}',K+'q0.png',0,r)
 import glob; S=[cv2.resize(cv2.imread(f'd/p{k}_renk.png'),(480,217)) for k in range(12)]; cv2.imwrite('/dev/shm/tmp/p.jpg',np.vstack([np.hstack(S[i:i+4]) for i in(0,4,8)]))
+# hikaye paketi: fildisi, gercek HijyenLab logosu (kobalt)
+r=cv2.imread('d/logonuz_renk.png').astype('f4'); b=cv2.imread('d/b1_renk.png').astype('f4'); lg=cv2.imread(K+'logo-w.png',-1).astype('f4')/255; W_=int(w*.40); lg=cv2.resize(lg,(W_,int(lg.shape[0]*W_/lg.shape[1])),interpolation=cv2.INTER_AREA if lg.shape[1]>W_ else cv2.INTER_CUBIC); a=lg[...,3:].clip(0,1); hh=lg.shape[0]; x0=(w-W_)//2; y0=int(h*.49-hh/2); b[y0:y0+hh,x0:x0+W_]=b[y0:y0+hh,x0:x0+W_]*(1-a)+hx('#1638c4')*a
+cv2.imwrite('d/hlab_renk.png',b.clip(0,255))
+import shutil; [shutil.copy(f'd/b1_{e}.png',f'd/hlab_{e}.png') for e in('yaldiz','kabart','alfa')]
+print('logo',cv2.imread(K+'logo-w.png',-1).shape)
