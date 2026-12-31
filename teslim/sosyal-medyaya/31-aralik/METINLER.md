@@ -56,8 +56,8 @@ https://wa.me/905425699869
 #ıslakhavlu #yılbaşı
 ```
 
-## 20.00 Instagram
-Dosya: 2000_Instagram_12_Dil.mp4, kapak: 2000_Instagram_12_Dil_Kapak.jpg
+## 20.00 Instagram (yeni kırmızı ve altın sürüm)
+Dosya: 2000_Instagram_12_Dil_Yeni.mp4, kapak: 2000_Instagram_12_Dil_Yeni_Kapak.jpg. Müzik videonun içinde.
 ```
 Midnight speaks 12 languages. 🎆
 Gece yarısı 12 dil konuşuyor.
@@ -65,22 +65,23 @@ Gece yarısı 12 dil konuşuyor.
 Which one is yours? Tell us in the comments!
 Sizinki hangisi? Yorumlara yazın!
 
-Bonne année · Buon anno · Feliz ano novo · La mulți ani · С Новым годом · Καλή χρονιά · سنة سعيدة · 新年快乐
+Mutlu yıllar · Happy New Year · Frohes neues Jahr · С Новым годом · Feliz año nuevo · 新年快乐 · Buon anno · Bonne année · سنة سعيدة · La mulți ani · Καλή χρονιά · Feliz ano novo
 
-HijyenLab · Custom wet towels for hotels and restaurants
-Logolu ıslak havlu · WhatsApp: +90 542 569 98 69
+HijyenLab · Your logo on every wet towel
+Islak havlunuzda sizin logonuz
+WhatsApp: +90 542 569 98 69
 
 #hijyenlab #ıslakhavlu #happynewyear #felizañonuevo #frohesneuesjahr
 ```
 
 ## 20.05 X
-Dosya: 2005_X_12_Dil_Yeni.mp4
+Dosya: 2005_X_12_Dil_Yeni_Bordo.mp4
 ```
 Midnight speaks 12 languages. 🎆
 Gece yarısı 12 dil konuşuyor.
 
-12 languages. One brand: yours.
-12 dil. Tek marka: sizinki.
+Your logo on every wet towel.
+Islak havlunuzda sizin logonuz.
 
 https://wa.me/905425699869
 
@@ -88,7 +89,7 @@ https://wa.me/905425699869
 ```
 
 ## 23.55 Instagram hikâye
-Dosya: 2355_Hikaye_Mutlu_Yillar.jpg. Bağlantı çıkartması: sol alt.
+ESKİ: 2355_Hikaye_Mutlu_Yillar.jpg kullanılmayacak, yenisi aşağıda.
 
 Müzik: 16.30 videosunda Mixkit 1113 (kaynak satırı gerekmez).
 
