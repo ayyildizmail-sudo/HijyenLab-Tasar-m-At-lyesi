@@ -70,7 +70,7 @@ Logolu ıslak havlu · WhatsApp: +90 542 569 98 69
 ```
 
 ## 20.05 X
-Dosya: 2005_X_12_Dil.mp4
+Dosya: 2005_X_12_Dil_Yeni.mp4
 ```
 Midnight speaks 12 languages. 🎆
 Gece yarısı 12 dil konuşuyor.
