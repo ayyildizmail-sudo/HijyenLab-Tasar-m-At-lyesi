@@ -5,7 +5,11 @@ Paylaşıldı: 10.30 X yazısı, 12.30 profil videosu.
 PAYLAŞILMAYACAK: "Ellerin Yılı" videosu (16.30 Instagram ve 16.35 X). Kullanıcı beğenmedi.
 Kalan: 20.00 Instagram, 20.05 X, 23.55 hikâye. 09.30 hikâyesinin paylaşıldığı ayrıca söylenmedi.
 
-## 09.30 Instagram hikâye
+## Gündüz hikâyesi (YENİ)
+Dosya: Hikaye_Yilin_Son_Sofrasi.jpg. Bağlantı çıkartması: sol alt.
+Eski 0930_Hikaye_Son_Gun.jpg kullanıcı tarafından beğenilmedi, PAYLAŞILMAYACAK.
+
+## İPTAL: 09.30 Instagram hikâye
 Dosya: 0930_Hikaye_Son_Gun.jpg. Bağlantı çıkartması: sol alt.
 
 ## 10.30 X (yalnız yazı)
