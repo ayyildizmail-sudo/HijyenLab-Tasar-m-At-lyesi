@@ -5,3 +5,5 @@
 3. Yeni işe başlamadan önce öteki dala bakılır, hazır iş varsa o kullanılır.
 4. Öteki daldaki dosyalar değiştirilmez ve silinmez.
 5. Her oturum kendi işini yapar ve kaydeder. Kullanıcıya hatırlatmayı asistan olarak Claude Duet yapar, `HATIRLATMA_LISTESI.md` dosyasını okur. Saat ya da iş değişince sosyal medya oturumu listeyi hemen günceller.
+6. Her gönderi `.claude/skills/gonderi/SKILL.md` düzeniyle hazırlanır, kullanıcıya gösterilmeden önce `.claude/agents/yabanci-goz.md` incelemesinden geçer (kullanıcı, 31 Aralık 2026). İkisi öteki dalın kopyasıdır, asılları orada güncellenir.
+7. Depo herkese açık: istatistik, ekran görüntüsü ve müşteri mesajı konmaz.
