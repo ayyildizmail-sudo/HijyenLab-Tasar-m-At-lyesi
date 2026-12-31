@@ -10,7 +10,7 @@ Kullanıcı 31 Aralık 2026'da onayladı. Fikir @VibeMarketer_ kartlarından uya
 2. **Seçtir.** En iyi iki fikri açılış cümlesi ve biçimiyle göster, kullanıcının seçimini bekle.
 3. **Hazırla.**
    - Önce bilgi listesi: her rakam ve özellik onaylı kaynaktan. Kaynağı yoksa [DOĞRULA] yaz ve kullanıcıya sor.
-   - Metni yalnız o listeden yaz. İlk satır müşterinin kazancını söyler. Sesli okununca doğal gelmeyen cümleyi değiştir. X metni ayrı yazılır.
+   - Metin düzenini ve son kontrolü `YAZI_REHBERI.md` dosyasından seç. Metni yalnız o listeden yaz. İlk satır müşterinin kazancını söyler. Sesli okununca doğal gelmeyen cümleyi değiştir. X metni ayrı yazılır.
    - Görselden önce tek cümle: "Gören 2 saniyede ne anlayacak?" Beğenilmiş işlerden örnek al; nedenini al, sözünü ve tasarımını kopyalama. Örnek kareyi telefon boyutunda kontrol et.
 4. **Yabancı göz.** `yabanci-goz` yardımcısına yalnız dosya yollarını ver. ZAYIF ya da ORTA çıkarsa düzelt, yeni bir yabancı göze baktır. En çok iki tur; hâlâ zayıfsa kullanıcıya açıkça söyle.
 5. **Onay.** Kullanıcıya göster. Yayımlamak kullanıcının işidir.
