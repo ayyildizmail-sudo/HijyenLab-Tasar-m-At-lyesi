@@ -4,7 +4,7 @@ cv2.setNumThreads(1); sm=lambda x:float(np.clip(x,0,1)**2*(3-2*np.clip(x,0,1)))
 def zip_(x,c=1.7): x=float(np.clip(x,0,1)); return 1+(c+1)*(x-1)**3+c*(x-1)**2
 T1,AD=2.5,1.18; BOM,KUR,DON,SON=19.44,22.98,24.75,25.93; VUR=[None]+[T1+AD*(i-1) for i in range(1,12)]
 XM=os.environ.get('X4'); PY=1435 if XM else 1505; BD=45 if XM else 0   # X4=1: 1080x1350, y 205-1555
-O={n:cv2.imread(f'/dev/shm/s12/yz/{n}.png',-1).astype('f4')/255 for n in ['a','m','s','c']+[f'l{i}' for i in range(12)]}
+O={n:cv2.imread(f'/dev/shm/s12/yz/{n}.png',-1).astype('f4')/255 for n in ['a','m','s','c','n']+[f'l{i}' for i in range(12)]}
 lg=cv2.imread('/dev/shm/d12/logo-w.png',-1).astype('f4')/255; lg=cv2.resize(lg,(330,int(lg.shape[0]*330/lg.shape[1])),interpolation=cv2.INTER_AREA); lg[...,:3]=np.float32([0xc4,0x38,0x16])/255; O['g']=lg
 YY,XX=np.mgrid[:1920,:1080].astype('f4'); VG=(1-.30*np.clip(np.hypot((XX-540)/900,(YY-960)/1350)-.45,0,1)**1.4)[...,None]; G=np.random.default_rng(1).normal(0,.006,(1984,1144,1)).astype('f4')
 def koy(o,n,cy,op,sc=1.,dy=0):
@@ -17,6 +17,7 @@ def isle(g,t):
     L=l.max(2); br=cv2.resize(l*np.clip((l.min(2)-.62)/.3,0,1)[...,None],(270,480),interpolation=cv2.INTER_AREA); gl=sum(cv2.GaussianBlur(br,(0,0),a)*w for a,w in((2.5,.35),(9,.35))); l=(l+cv2.resize(gl,(1080,1920))*np.float32([.45,.75,1.]))*VG
     m=l.mean(2,keepdims=True); l=(m+(l-m)*1.05).clip(0,None); o=np.where(l<.5,l,.5+.42*(1-np.exp(-(l-.5)/.42))).clip(0,1)**(1/2.2); o=o-.055*np.sin(2*math.pi*o)*.9   # hafif karsitlik
     koy(o,'a',330+BD,1-sm((t-.86)/.16))
+    koy(o,'n',PY,1-sm((t-2.3)/.18))   # urun adi: ilk 2,4 sn
     for i in range(1,12):
         z=VUR[i]; b=z+AD if i<11 else 15.55; u=(t-z-.22)/.22; koy(o,f'l{i}',PY,sm(u*1.6)*(1-sm((t-b+.02)/.12)),.7+.3*zip_(u))
     u=(t-BOM-.12)/.35; koy(o,'m',325+BD,sm(u*1.8)*(1-sm((t-KUR+.3)/.2)),.6+.4*zip_(u)); u=(t-DON-.15)/.4; koy(o,'s',330+BD,sm(u),1.,24*(1-sm(u)))
