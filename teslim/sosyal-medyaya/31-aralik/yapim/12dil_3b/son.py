@@ -24,11 +24,13 @@ def isle(g,t):
     u=(t-SON-.05)/.4; koy(o,'g',650,sm(u),.8+.2*zip_(u)); koy(o,'c',752,sm(u-.3))
     r=np.random.default_rng(int(t*30+.5)); a,b=r.integers(0,64,2); o=o+G[a:a+1920,b:b+1080]
     return (o.clip(0,1)*255+.5).astype('u1')
+sys.path.insert(0,'/dev/shm/s12'); from renk import boya
+def oku(i): return boya(cv2.imread(f'/dev/shm/s12/k/{i:04d}.png'),cv2.imread(f'/dev/shm/s12/mk/{i:04d}.png',0),'bordo')
 if __name__=='__main__':
     if sys.argv[1]!='film': cv2.imwrite(sys.argv[3],isle(cv2.imread(sys.argv[1]),float(sys.argv[2]))[(205 if XM else 0):(1555 if XM else 1920)],[1,95]); sys.exit()
     a,b,ad=int(sys.argv[2]),int(sys.argv[3]),sys.argv[4]; f=subprocess.Popen(['ffmpeg','-y','-v','error','-f','rawvideo','-pix_fmt','bgr24','-s','1080x1350' if XM else '1080x1920','-r','30','-i','-','-c:v','libx264','-preset','veryfast','-threads','1','-qp','8','-pix_fmt','yuv420p',ad],stdin=subprocess.PIPE)
     for i in range(a,b):
-        g=cv2.imread(f'/dev/shm/s12/k/{i:04d}.png')
-        if 30<=i<36: u=sm((i-29)/7); g=cv2.addWeighted(cv2.imread('/dev/shm/s12/k/0029.png'),1-u,g,u,0)
+        g=oku(i)
+        if 30<=i<36: u=sm((i-29)/7); g=cv2.addWeighted(oku(29),1-u,g,u,0)
         f.stdin.write(isle(g,i/30)[(205 if XM else 0):(1555 if XM else 1920)].tobytes())
     f.stdin.close(); f.wait()
