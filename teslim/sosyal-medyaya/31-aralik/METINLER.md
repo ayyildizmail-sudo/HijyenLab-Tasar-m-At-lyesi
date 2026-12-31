@@ -1,5 +1,9 @@
 # 31 Aralık 2026 Perşembe paylaşımları
 
+## Güncel durum (31 Aralık, saat 10.00)
+Kullanıcı planlanan saatlerden önce paylaştı. Tekrar paylaşılmaz: 10.30 X yazısı, 12.30 profil videosu, 16.30 Ellerin Yılı videosu.
+Kalan: 16.35 X, 20.00 Instagram, 20.05 X, 23.55 hikâye. 09.30 hikâyesinin paylaşıldığı ayrıca söylenmedi.
+
 ## 09.30 Instagram hikâye
 Dosya: 0930_Hikaye_Son_Gun.jpg. Bağlantı çıkartması: sol alt.
 
