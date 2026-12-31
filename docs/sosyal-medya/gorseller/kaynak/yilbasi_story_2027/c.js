@@ -1,0 +1,2 @@
+const{chromium}=require('playwright');(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:1080,height:1920}});await p.goto('file://'+__dirname+'/k.html');await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(300);
+console.log(await p.evaluate(()=>[...document.querySelectorAll('p')].map(e=>{const r=document.createRange();r.selectNodeContents(e);return r.getBoundingClientRect().right})),await p.evaluate(()=>document.fonts.check('800 62px BG')));await p.screenshot({path:'Kapak.png'});await b.close()})()
