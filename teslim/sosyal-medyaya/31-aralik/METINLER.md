@@ -1,8 +1,9 @@
 # 31 Aralık 2026 Perşembe paylaşımları
 
 ## Güncel durum (31 Aralık, saat 10.00)
-Kullanıcı planlanan saatlerden önce paylaştı. Tekrar paylaşılmaz: 10.30 X yazısı, 12.30 profil videosu, 16.30 Ellerin Yılı videosu.
-Kalan: 16.35 X, 20.00 Instagram, 20.05 X, 23.55 hikâye. 09.30 hikâyesinin paylaşıldığı ayrıca söylenmedi.
+Paylaşıldı: 10.30 X yazısı, 12.30 profil videosu.
+PAYLAŞILMAYACAK: "Ellerin Yılı" videosu (16.30 Instagram ve 16.35 X). Kullanıcı beğenmedi.
+Kalan: 20.00 Instagram, 20.05 X, 23.55 hikâye. 09.30 hikâyesinin paylaşıldığı ayrıca söylenmedi.
 
 ## 09.30 Instagram hikâye
 Dosya: 0930_Hikaye_Son_Gun.jpg. Bağlantı çıkartması: sol alt.
@@ -21,7 +22,7 @@ Yılın son yemeğini logolu bir ıslak havluyla bitirin. Misafiriniz yeni yıla
 ## 12.30 Instagram
 Dosyalar ve metin: ../profil-yilbasi/
 
-## 16.30 Instagram
+## İPTAL: 16.30 Instagram
 Dosya: 1630_Instagram_Ellerin_Yili.mp4, kapak: 1630_Instagram_Kapak.jpg
 ```
 Bu yıl elleriniz çok çalıştı.
@@ -38,7 +39,7 @@ Mutlu yıllar!
 #yılbaşı #mutluyıllar #2027 #ıslakhavlu #logoluıslakhavlu #restoran #otel #kafe #hijyenlab
 ```
 
-## 16.35 X
+## İPTAL: 16.35 X
 Dosya: 1635_X_Ellerin_Yili.mp4
 ```
 Bu yıl elleriniz çok çalıştı. Ağacı süsledi, sofrayı kurdu, tabakları doldurdu.
