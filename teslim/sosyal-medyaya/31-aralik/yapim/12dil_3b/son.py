@@ -5,7 +5,7 @@ def zip_(x,c=1.7): x=float(np.clip(x,0,1)); return 1+(c+1)*(x-1)**3+c*(x-1)**2
 T1,AD=2.5,1.18; BOM,KUR,DON,SON=19.44,22.98,24.75,25.93; VUR=[None]+[T1+AD*(i-1) for i in range(1,12)]
 XM=os.environ.get('X4'); PY=1435 if XM else 1505; BD=45 if XM else 0   # X4=1: 1080x1350, y 205-1555
 O={n:cv2.imread(f'/dev/shm/s12/yz/{n}.png',-1).astype('f4')/255 for n in ['a','m','s','c','n']+[f'l{i}' for i in range(12)]}
-lg=cv2.imread('/dev/shm/d12/logo-w.png',-1).astype('f4')/255; lg=cv2.resize(lg,(330,int(lg.shape[0]*330/lg.shape[1])),interpolation=cv2.INTER_AREA); lg[...,:3]=np.float32([0xc4,0x38,0x16])/255; O['g']=lg
+lg=cv2.imread('/dev/shm/d12/logo-w.png',-1).astype('f4')/255; lg=cv2.resize(lg,(330,int(lg.shape[0]*330/lg.shape[1])),interpolation=cv2.INTER_AREA); lg[...,:3]=1.; O['g']=lg
 YY,XX=np.mgrid[:1920,:1080].astype('f4'); VG=(1-.30*np.clip(np.hypot((XX-540)/900,(YY-960)/1350)-.45,0,1)**1.4)[...,None]; G=np.random.default_rng(1).normal(0,.006,(1984,1144,1)).astype('f4')
 def koy(o,n,cy,op,sc=1.,dy=0):
     if op<=.003: return
@@ -28,9 +28,11 @@ sys.path.insert(0,'/dev/shm/s12'); from renk import boya
 def oku(i): return boya(cv2.imread(f'/dev/shm/s12/k/{i:04d}.png'),cv2.imread(f'/dev/shm/s12/mk/{i:04d}.png',0),'bordo')
 if __name__=='__main__':
     if sys.argv[1]!='film': cv2.imwrite(sys.argv[3],isle(cv2.imread(sys.argv[1]),float(sys.argv[2]))[(205 if XM else 0):(1555 if XM else 1920)],[1,95]); sys.exit()
-    a,b,ad=int(sys.argv[2]),int(sys.argv[3]),sys.argv[4]; f=subprocess.Popen(['ffmpeg','-y','-v','error','-f','rawvideo','-pix_fmt','bgr24','-s','1080x1350' if XM else '1080x1920','-r','30','-i','-','-c:v','libx264','-preset','veryfast','-threads','1','-qp','8','-pix_fmt','yuv420p',ad],stdin=subprocess.PIPE)
+    a,b,ad=int(sys.argv[2]),int(sys.argv[3]),sys.argv[4]   # ad: parca harfi; ig-AD.mp4 ve x-AD.mp4 birlikte
+    ac=lambda n,b_:subprocess.Popen(['ffmpeg','-y','-v','error','-f','rawvideo','-pix_fmt','bgr24','-s',b_,'-r','30','-i','-','-c:v','libx264','-preset','veryfast','-threads','1','-qp','8','-pix_fmt','yuv420p',f'{n}-{ad}.mp4'],stdin=subprocess.PIPE)
+    f1,f2=ac('ig','1080x1920'),ac('x','1080x1350')
     for i in range(a,b):
         g=oku(i)
         if 30<=i<36: u=sm((i-29)/7); g=cv2.addWeighted(oku(29),1-u,g,u,0)
-        f.stdin.write(isle(g,i/30)[(205 if XM else 0):(1555 if XM else 1920)].tobytes())
-    f.stdin.close(); f.wait()
+        PY,BD=1505,0; f1.stdin.write(isle(g,i/30).tobytes()); PY,BD=1435,45; f2.stdin.write(isle(g,i/30)[205:1555].tobytes())
+    for f in(f1,f2): f.stdin.close(); f.wait()
