@@ -1,9 +1,9 @@
 # 31 Aralık 2026 Perşembe paylaşımları
 
 ## Güncel durum (31 Aralık, saat 10.00)
-Paylaşıldı: 10.30 X yazısı, 12.30 profil videosu.
+Paylaşıldı: 10.30 X yazısı, 12.30 profil videosu, gündüz hikâyesi (Yılın son sofrası).
 PAYLAŞILMAYACAK: "Ellerin Yılı" videosu (16.30 Instagram ve 16.35 X). Kullanıcı beğenmedi.
-Kalan: 20.00 Instagram, 20.05 X, 23.55 hikâye. 09.30 hikâyesinin paylaşıldığı ayrıca söylenmedi.
+Kalan: 20.00 Instagram, 20.05 X, 23.55 hikâye.
 
 ## Gündüz hikâyesi (YENİ)
 Dosya: Hikaye_Yilin_Son_Sofrasi.jpg. Bağlantı çıkartması: sol alt.
