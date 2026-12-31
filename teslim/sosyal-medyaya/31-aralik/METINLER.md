@@ -62,14 +62,16 @@ Dosya: 2000_Instagram_12_Dil_Yeni.mp4, kapak: 2000_Instagram_12_Dil_Yeni_Kapak.j
 Midnight speaks 12 languages. 🎆
 Gece yarısı 12 dil konuşuyor.
 
-Which one is yours? Tell us in the comments!
-Sizinki hangisi? Yorumlara yazın!
+Your logo on every wet towel: for hotels, restaurants, spas and salons.
+Islak havlunuzda sizin logonuz: otel, restoran, spa ve kuaförler için.
+
+Which language is yours? Tell us in the comments!
+Sizin diliniz hangisi? Yorumlara yazın!
 
 Mutlu yıllar · Happy New Year · Frohes neues Jahr · С Новым годом · Feliz año nuevo · 新年快乐 · Buon anno · Bonne année · سنة سعيدة · La mulți ani · Καλή χρονιά · Feliz ano novo
 
-HijyenLab · Your logo on every wet towel
-Islak havlunuzda sizin logonuz
-WhatsApp: +90 542 569 98 69
+Logonuzu WhatsApp'tan gönderin: +90 542 569 98 69
+HijyenLab · www.hijyenlab.com
 
 #hijyenlab #ıslakhavlu #happynewyear #felizañonuevo #frohesneuesjahr
 ```
