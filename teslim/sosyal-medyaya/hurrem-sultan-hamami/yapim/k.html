@@ -1,0 +1,29 @@
+<!doctype html><meta charset=utf-8><style>
+@font-face{font-family:M;src:url(dl/Marcellus-Regular.ttf)}
+@font-face{font-family:C;src:url(dl/Cg.ttf);font-weight:300 700}
+*{margin:0;box-sizing:border-box}body{background:#111;color:#f6ead6;font-family:M}
+.k{position:relative;overflow:hidden}.k img.f{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.t{position:absolute;left:0;right:0;text-align:center}
+.kk{font-size:50px;letter-spacing:.02em;color:#f0c987}.ad{font-size:112px;line-height:1.05;text-shadow:0 4px 30px rgba(0,0,0,.55)}
+.j{color:#f0c987;font-size:38px}</style><body><script>
+const q=new URLSearchParams(location.search),n=q.get('n');let h='';
+const F=(im,pos,sc,ic,x,y,r)=>{const E=[[x,y,r,r*1.02]];
+const g=(c,c0)=>E.map(([a,b,p,s],i)=>`radial-gradient(ellipse ${p}px ${s}px at ${a}px ${b}px,${c} 76%,${c0} 100%)`).join(',');const o=`style="object-position:${pos};`;
+return `<img class=f src="${im}" ${o}filter:brightness(.36) saturate(.85) sepia(.22)"><img class=f src="${im}" ${o}filter:${ic||'brightness(1.04) contrast(1.05)'};-webkit-mask-image:${g('#000','transparent')}"><div style="position:absolute;inset:0;mix-blend-mode:multiply;background:#ffe9cc"></div><div style="position:absolute;inset:0;background:${g('rgba(255,190,110,.10)','transparent')}"></div>`};
+const Y=(top,a,b,s=112)=>`<div class="t kk" style="top:${top}px">${a}</div><div class="t ad" style="top:${top+66}px;font-size:${s}px">${b}</div>`;
+const W=1080,H=n=='afis'?1350:1920;
+const alt=g=>`<div style="position:absolute;inset:0;background:${g}"></div>`;
+const S={
+1:()=>F('ref/tabela_t.png','50% 50%',1,'',560,960,470)+alt('linear-gradient(#17110c 12%,rgba(23,17,12,0) 30%,transparent 76%,#17110c 92%)')+`<div class="t ad" style="top:1420px;font-size:100px">1556’da başlayan<br>bir hikâye</div>`,
+2:()=>F('ref/kubbe.png','44% 50%',1,'',575,700,490)+Y(1330,'Yaptıran','Hürrem Sultan'),
+3:()=>F('ref/revak.png','66% 50%',1,'',600,660,490)+Y(1330,'Mimarı','Mimar Sinan'),
+4:()=>F('ref/kapi_t.png','50% 50%',1,'',600,700,480)+Y(1330,'Başrolde','Işık'),
+5:()=>F('ref/tas_t.png','56% 50%',1,'',575,1010,520)+Y(300,'&nbsp;','Su',140),
+6:()=>F('ref/kurna_t.png','34% 50%',1,'',560,1120,480)+Y(300,'&nbsp;','Mermer',140),
+7:()=>`<img class=f src="k/f1.png">`+alt('linear-gradient(rgba(15,10,6,.55),transparent 45%)')+`<div class="t ad" style="top:330px;font-size:92px">Bu bölümde<br>bir konuk var</div>`,
+8:()=>`<img class=f src="k/f2.png">`+alt('linear-gradient(rgba(15,10,6,.5),transparent 42%)'),
+9:()=>`<img class=f src="k/f3.png">`+alt('linear-gradient(rgba(15,10,6,.72),rgba(15,10,6,.25) 42%,transparent 50%,transparent 64%,rgba(15,10,6,.82) 74%)')+`<div class="t kk" style="top:280px">Konuk oyuncu</div><div class="t ad" style="top:345px;font-size:150px">ıslak havlu</div><div class=t style="top:1400px"><div class=j style="font-size:46px">Islak havlusu</div><img src="ref/hl_beyaz.png" style="height:130px;margin-top:8px"></div>`,
+afis:()=>`<img class=f src="k/hero.png">`+alt('linear-gradient(rgba(18,11,6,.74),rgba(18,11,6,.42) 28%,transparent 48%,transparent 74%,rgba(18,11,6,.80) 92%)')+`<div class="t ad" style="top:70px;font-size:74px">1556’da başlayan hikâyenin<br><span style="font-size:58px;color:#f0c987">yeni konuğu:</span><br><span style="font-size:136px;line-height:1">ıslak havlu</span></div>`
++`<div class=t style="top:1160px;display:flex;justify-content:center;gap:64px;font-size:46px;line-height:1.25"><div><div class=j>Yaptıran</div>Hürrem Sultan</div><div><div class=j>Mimarı</div>Mimar Sinan</div><div><div class=j>Islak havlusu</div><img src="ref/hl_beyaz.png" style="height:74px;margin-top:2px"></div></div>`};
+document.body.innerHTML=`<div class=k style="width:${W}px;height:${H}px">${S[n]()}</div>`;
+</script>

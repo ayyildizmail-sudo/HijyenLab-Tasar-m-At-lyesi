@@ -8,6 +8,10 @@ Kullanıcı bu dosyayı 1 Ocak 2027'de istedi: sosyal medya ile ilgili yapılan 
 - Depo herkese açık: istatistik, müşteri mesajı, fiyat pazarlığı ve kişisel bilgi yazılmaz.
 - Yollar bu dalın (`claude/elegant-rubin-18ol1h`) ana klasörüne göredir.
 
+## 2 Ocak 2027: Ayasofya Hürrem Sultan Hamamı ortak gönderisi
+
+Kullanıcı istedi, müşteriyle ortak paylaşılacak. Görsel ve metinler hazır: `teslim/sosyal-medyaya/hurrem-sultan-hamami/` (`HSH_afis.png`, `METINLER.md`). Video sahne kareleri kullanıcıya gösterildi. **Hepsi onay bekliyor, onaysız paylaşılmaz.** Paket tasarımı sizin dalınızdaki `g_hurrem.png` dosyasından.
+
 ## 1 Ocak 2027, 17.30: Kanal açıldı
 
 ### Öneriler
