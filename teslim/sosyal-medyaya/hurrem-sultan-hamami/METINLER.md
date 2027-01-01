@@ -1,15 +1,17 @@
 # Ayasofya Hürrem Sultan Hamamı ile ortak gönderi
 
-Durum: görsel ve video sahne kareleri kullanıcı onayı bekliyor. Onaysız paylaşılmaz.
+Durum: görsel, video (Instagram ve X boyutu) ve kapak hazır, kullanıcının son onayı bekleniyor. Onaysız paylaşılmaz.
+Ürün: 25×30 rulo ıslak havlu (gerçek paket fotoğrafından).
+Müzik: Inspiring Turkish Music, JawadAliKhan, Pixabay lisansı, kaynak satırı gerekmiyor.
 Ortak yazar (collab): @ayasofyahurremsultanhamami
 
 ## Fikir
 Dizi jeneriği. Tek bir ışık hamamı gezer: 1556 yazısı, kubbeler, revak, kapı, tas, kurna. Sonunda konuk oyuncunun üstüne düşer: hamama özel ıslak havlu.
 
 ## Instagram metni
-Misafiriniz hamamdan çıkar, adınız elinde kalır.
+Misafirinize adınızı taşıyan bir ıslak havlu verin.
 
-Ayasofya Hürrem Sultan Hamamı için hazırladığımız ıslak havlunun üstünde yalnız onların adı var. Sizin oteliniz, spanız ya da restoranınız için de logonuzla hazırlarız.
+Ayasofya Hürrem Sultan Hamamı için hazırladığımız ıslak havlunun üstünde yalnız onların adı var. Otel, restoran, spa, güzellik merkezi, kuaför ya da berber: sizin logonuzla da hazırlarız.
 
 Logonuzu WhatsApp'tan gönderin: 0542 569 98 69
 

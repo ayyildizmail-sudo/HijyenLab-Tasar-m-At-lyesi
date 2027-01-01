@@ -46,27 +46,30 @@ def uc(ad,f):
     im=cv2.imread(p); 
     if im.shape[1]!=W: im=cv2.resize(im,(W,H),interpolation=cv2.INTER_LANCZOS4); im=cv2.addWeighted(im,1.3,cv2.GaussianBlur(im,(0,0),1.8),-.3,0)
     return im.astype('f4')/255
-S9=cv2.imread('s9/0000.png').astype('f4')/255
+S9=cv2.imread('s8son/0110.png').astype('f4')/255
+KOYU=lambda f:.50+.50*e((f-14)/22)
 def sahne3(t):
     if t<K[7]: return uc('s7',int(round((t-K[6])*FPS)))
-    if t<K[8]: im=uc('s8',7+int(round((t-K[7])*FPS)))
+    if t<K[8]: fn=11+int(round((t-K[7])*FPS)); im=uc('s8',min(fn,107))*KOYU(fn)
     if t>K[8]-.45:
-        z=1+.05*(t-K[8]+.45)/6.2; M=np.float32([[1/z,0,540*(1-1/z)],[0,1/z,1050*(1-1/z)]]); s=cv2.warpAffine(S9,M,(W,H),flags=cv2.INTER_CUBIC|cv2.WARP_INVERSE_MAP,borderMode=cv2.BORDER_REFLECT)
+        uu=(t-K[8]+.45)/6.2; z=1+.055*uu*uu*(3-2*uu); M=np.float32([[1/z,0,540*(1-1/z)],[0,1/z,1050*(1-1/z)]]); s=cv2.warpAffine(S9,M,(W,H),flags=cv2.INTER_CUBIC|cv2.WARP_INVERSE_MAP,borderMode=cv2.BORDER_REFLECT)
         w=e((t-K[8]+.45)/.45); im=s if w>=1 else im*(1-w)+s*w
     return im
 F=lambda b:ImageFont.truetype('dl/Marcellus-Regular.ttf',b)
 KREM,ALTIN=(250,238,218),(244,206,140)
+XB=os.environ.get('X')=='1'
 def yazi(L):   # L: (metin,y_orta,boy,renk) ; golgeli katman
     k=Image.new('RGBA',(W,H),(0,0,0,0)); g=Image.new('L',(W,H),0); d,dg=ImageDraw.Draw(k),ImageDraw.Draw(g)
+    L=[(m,y+(45 if y<700 else -52)*XB,b,c) for m,y,b,c in L]
     for m,y,b,c in L: d.text((540,y),m,font=F(b),fill=c+(255,),anchor='mm'); dg.text((540,y+4),m,font=F(b),fill=255,anchor='mm')
     gg=np.asarray(g.filter(ImageFilter.GaussianBlur(16)),'f4')/255*1.15+np.asarray(g.filter(ImageFilter.GaussianBlur(5)),'f4')/255*.4; a=np.asarray(k,'f4')/255
     return a[...,2::-1],a[...,3:4],np.clip(gg,0,.85)[...,None]
-lg=Image.open('ref/hl_beyaz.png').convert('RGBA'); lg=lg.resize((int(1400*122/534),122),3); lk=Image.new('RGBA',(W,H),(255,255,255,0)); lk.paste(lg,((W-lg.width)//2,1420)); la=np.asarray(lk,'f4')[...,3:4]/255
+lg=Image.open('ref/hl_beyaz.png').convert('RGBA'); lg=lg.resize((int(1400*122/534),122),3); lk=Image.new('RGBA',(W,H),(255,255,255,0)); lk.paste(lg,((W-lg.width)//2,1420-52*XB)); la=np.asarray(lk,'f4')[...,3:4]/255
 T=[(.25,2.95,yazi([("1556’da başlayan",1470,104,KREM),("bir hikâye",1580,104,KREM)])),
 (3.55,6.2,yazi([('Yaptıran',1350,58,ALTIN),('Hürrem Sultan',1450,122,KREM)])),(6.8,9.4,yazi([('Mimarı',1350,58,ALTIN),('Mimar Sinan',1450,122,KREM)])),
 (9.8,11.2,yazi([('Başrolde',1350,58,ALTIN),('Işık',1460,140,KREM)])),(11.45,12.8,yazi([('Başrolde',310,58,ALTIN),('Su',420,140,KREM)])),(13.05,14.6,yazi([('Başrolde',310,58,ALTIN),('Mermer',420,140,KREM)])),
 (15.1,17.6,yazi([('Bu bölümde',400,100,KREM),('bir konuk var',515,100,KREM)])),
-(20.1,99,yazi([('Konuk oyuncu',300,58,ALTIN),('ıslak havlu',425,156,KREM)])),(24.0,99,yazi([('Islak havlusu',1384,50,ALTIN)])),(25.7,99,yazi([('Sizin logonuzla da hazırlarız',1592,58,KREM)]))]
+(20.1,99,yazi([('Konuk oyuncu',300,58,ALTIN),('Islak havlu',425,156,KREM)])),(24.0,99,yazi([('Islak havlusu',1384,50,ALTIN)])),(25.7,99,yazi([('Sizin logonuzla da hazırlarız',1588,68,KREM)]))]
 UST=np.clip(1-yy/(.44*H),0,1)[...,None]; UST=UST*UST*(3-2*UST); ALT=np.clip((yy-.665*H)/(.07*H),0,1)[...,None]
 RNG=np.random.default_rng(1); GREN=[cv2.GaussianBlur(RNG.normal(0,1,(H+64,W+64)).astype('f4'),(0,0),.8)*1.9 for _ in range(4)]
 def kare(n):
@@ -74,7 +77,7 @@ def kare(n):
     if t<K[6]-.3: im=sahne_foto(t)
     elif t<K[6]+.2: w=e((t-K[6]+.3)/.5); im=sahne_foto(min(t,K[6]-.01))*(1-w)+uc('s7',max(0,int(round((t-K[6])*FPS))))*w
     else: im=sahne3(t)
-    if t>K[7]-.25 and t<K[7]+.0: w=e((t-K[7]+.25)/.25); im=im*(1-w)+uc('s8',int(round(7+(t-K[7])*FPS)))*w
+    if abs(t-K[7])<.3: im=im*(.10+.90*e(abs(t-K[7])/.3))
     g=.55*e((t-15)/.6)*(1-e((t-17.5)/.4))+.70*e((t-19.8)/.8); im=im*(1-g*UST**.7) if g>0 else im
     g=.86*e((t-23.4)/.9); im=im*(1-g*ALT)+np.float32([.02,.03,.04])*g*ALT if g>0 else im
     for a,b,(r,al,gl) in T:
@@ -91,6 +94,6 @@ if __name__=='__main__':
     if len(sys.argv)>3 and sys.argv[2]!='aralik':
         fs=[kare(int(float(x)*FPS)) for x in sys.argv[2:]]; w=360; cv2.imwrite(c,np.vstack([np.hstack([cv2.resize(f,(w,640),interpolation=cv2.INTER_AREA) for f in (fs+[fs[-1]*0]*6)[i:i+6]]) for i in range(0,len(fs),6)]))
     else:
-        a,b=int(sys.argv[3]),int(sys.argv[4]); p=subprocess.Popen(f'ffmpeg -v error -y -f rawvideo -pix_fmt bgr24 -s {W}x{H} -r {FPS} -i - -c:v libx264 -crf 12 -preset veryfast -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -vf scale=out_color_matrix=bt709:out_range=tv {c}'.split(),stdin=subprocess.PIPE)
+        a,b=int(sys.argv[3]),int(sys.argv[4]); p=subprocess.Popen(f'ffmpeg -v error -y -f rawvideo -pix_fmt bgr24 -s {W}x{H} -r {FPS} -i - -c:v libx264 -crf 12 -preset veryfast -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -vf {"crop=1080:1350:0:270," if XB else ""}scale=out_color_matrix=bt709:out_range=tv {c}'.split(),stdin=subprocess.PIPE)
         for n in range(a,b): p.stdin.write(kare(n).tobytes())
         p.stdin.close(); p.wait()
