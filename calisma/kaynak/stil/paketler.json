@@ -54,7 +54,8 @@
    "123-sertifika-telefon.css",
    "125-numune-vurgu.css",
    "126-onay-odak.css",
-   "127-dar-ekran.css"
+   "127-dar-ekran.css",
+   "099-dokunma.css"
   ],
   "ana-bg": [
    "001-d7-mobil.css",
@@ -110,7 +111,8 @@
    "123-sertifika-telefon.css",
    "125-numune-vurgu.css",
    "126-onay-odak.css",
-   "127-dar-ekran.css"
+   "127-dar-ekran.css",
+   "099-dokunma.css"
   ],
   "ana-de": [
    "001-d7-mobil.css",
@@ -166,7 +168,8 @@
    "123-sertifika-telefon.css",
    "125-numune-vurgu.css",
    "126-onay-odak.css",
-   "127-dar-ekran.css"
+   "127-dar-ekran.css",
+   "099-dokunma.css"
   ],
   "ana-el": [
    "001-d7-mobil.css",
@@ -222,7 +225,8 @@
    "123-sertifika-telefon.css",
    "125-numune-vurgu.css",
    "126-onay-odak.css",
-   "127-dar-ekran.css"
+   "127-dar-ekran.css",
+   "099-dokunma.css"
   ],
   "ana-en": [
    "001-d7-mobil.css",
@@ -278,7 +282,8 @@
    "123-sertifika-telefon.css",
    "125-numune-vurgu.css",
    "126-onay-odak.css",
-   "127-dar-ekran.css"
+   "127-dar-ekran.css",
+   "099-dokunma.css"
   ],
   "ana-es": [
    "001-d7-mobil.css",
@@ -334,7 +339,8 @@
    "123-sertifika-telefon.css",
    "125-numune-vurgu.css",
    "126-onay-odak.css",
-   "127-dar-ekran.css"
+   "127-dar-ekran.css",
+   "099-dokunma.css"
   ],
   "ana-fr": [
    "001-d7-mobil.css",
@@ -390,7 +396,8 @@
    "123-sertifika-telefon.css",
    "125-numune-vurgu.css",
    "126-onay-odak.css",
-   "127-dar-ekran.css"
+   "127-dar-ekran.css",
+   "099-dokunma.css"
   ],
   "ana-it": [
    "001-d7-mobil.css",
@@ -446,7 +453,8 @@
    "123-sertifika-telefon.css",
    "125-numune-vurgu.css",
    "126-onay-odak.css",
-   "127-dar-ekran.css"
+   "127-dar-ekran.css",
+   "099-dokunma.css"
   ],
   "ana-ro": [
    "001-d7-mobil.css",
@@ -502,7 +510,8 @@
    "123-sertifika-telefon.css",
    "125-numune-vurgu.css",
    "126-onay-odak.css",
-   "127-dar-ekran.css"
+   "127-dar-ekran.css",
+   "099-dokunma.css"
   ],
   "ana-ru": [
    "001-d7-mobil.css",
@@ -558,7 +567,8 @@
    "123-sertifika-telefon.css",
    "125-numune-vurgu.css",
    "126-onay-odak.css",
-   "127-dar-ekran.css"
+   "127-dar-ekran.css",
+   "099-dokunma.css"
   ],
   "ana-tr": [
    "001-d7-mobil.css",
@@ -614,7 +624,8 @@
    "123-sertifika-telefon.css",
    "125-numune-vurgu.css",
    "126-onay-odak.css",
-   "127-dar-ekran.css"
+   "127-dar-ekran.css",
+   "099-dokunma.css"
   ],
   "urun-01": [
    "006-atla-css.css",

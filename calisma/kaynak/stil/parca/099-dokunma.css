@@ -1,0 +1,5 @@
+/* Alt alta duran bağlantıların görünmeyen dokunma alanları üst üste binmesin: yazının tamamı kendi bağlantısını açar. Görünüş değişmez. */
+html body :is(.hl-at .hl-yardim,.hl-at .hl-ayri,.hl-ilb .hl-tekrar) a{position:relative}
+html body :is(.hl-at .hl-yardim,.hl-ilb .hl-tekrar) a{z-index:2;padding-bottom:0;margin-bottom:0}
+html body :is(.hl-at .hl-yardim,.hl-ilb .hl-tekrar) a+a{z-index:1;padding:0 0 6px;margin:0 0 -6px}
+html body .hl-at .hl-ayri a{padding-top:6px;margin-top:-6px}
