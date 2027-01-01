@@ -14,5 +14,6 @@ Sosyal medya oturumu günceller, Claude Duet buradan okuyup kullanıcıya **payl
 | 31 Ara Perşembe | 23:25 | 23:55 Story | gorseller/story/31_Mutlu_Yillar_2027_story.jpg | Hazır |
 | 1 Oca Cuma | 19:30 | 20:00 Instagram, 20:05 X | Yılın ilk gönderisi | Fikir seçimi bekleniyor (1: Room 2027, 2: Wipe off 2026), hazır olmadan paylaşılmaz |
 | 2 Oca Cumartesi | 12:00 | 12:30 Instagram | Hacı Cevat lokum | Müşteri cevabı bekleniyor, gelmeden paylaşılmaz |
+| 2 Oca Cumartesi | 12:00 | 12:30 Instagram | Yedek: "Siparişiniz nasıl gelir?" | Kullanıcının kararı bekleniyor, görseller yenilenecek |
 
 Durumu "bekleniyor" olan iş onaylanmadan paylaşılmaz, yalnız beklediği hatırlatılır.
