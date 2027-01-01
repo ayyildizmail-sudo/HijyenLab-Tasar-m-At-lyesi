@@ -8,6 +8,13 @@ Kullanıcının kararı, 31 Aralık 2026: "çalışma nerede yapılırsa yapıls
 | **Öteki oturumlar** | Ürettiği sosyal medya işini kendi dalına kaydeder ve sosyal medya oturumuna haber verir |
 | **Claude Duet** | Asistan. `HATIRLATMA_LISTESI.md` ve `takvim/index.html` dosyalarını okur, kullanıcıya hatırlatır |
 
+## Fikirler (kullanıcı, 1 Ocak 2027)
+
+1. Sosyal medya fikri olan oturum, üretmeye başlamadan önce sosyal medya oturumuna yazar: açılış cümlesi, görselde ne olacağı, hangi gün için düşünüldüğü.
+2. Sosyal medya oturumu fikri `FIKIR_HAVUZU.md` dosyasına işler, takvimle çakışmasına bakar ve kullanıcıya sorar.
+3. Kullanıcı seçince iş takvime ve `HATIRLATMA_LISTESI.md` dosyasına girer, sosyal medya oturumu Claude Duet'e haber verir.
+4. Kullanıcıya hatırlatmayı yalnız Claude Duet yapar.
+
 ## İş bitince gönderilecek haber
 
 1. Dal ve dosya yolları (video, kapak, X sürümü)
