@@ -1,6 +1,6 @@
-# 1 Ocak 2027, 20:00: Room 2027 (onay bekliyor)
+# 1 Ocak 2027, 20:00: Room 2027 (kullanıcı onayladı, 1 Ocak 2027)
 
-Görsel: `onay_bekleyen/01Oca_Oda_2027.png` (Instagram ve X aynı)
+Görsel: `gorseller/27_Oda_2027.png` (Instagram ve X aynı)
 
 ## Instagram
 ```
