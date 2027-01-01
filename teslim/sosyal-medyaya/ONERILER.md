@@ -5,6 +5,13 @@ Buradaki hiçbir şey kullanıcının paylaşım onayı yerine geçmez. Yollar d
 
 ---
 
+## 01.01.2027 · Sipariş kargosu: karar verildi
+
+Kullanıcının kararı: Türkiye içi havlu ve mendil siparişlerinde kargo bizden. Türkçe ana sayfaya ve dört ürün sayfasına yazıldı. 5 Ocak gönderisindeki "kargo bizden" sözü doğru, değişmesine gerek yok.
+Yurt dışı siparişlerde ve ısıtıcıda bu söz kullanılmasın.
+
+---
+
 ## 01.01.2027 17:17 · Site tarafında bugüne kadar hazırlanan, sosyal medyada işe yarayabilecek her şey
 
 **Kullanıcının sözü (1 Ocak 2027):** "Sosyal medya yönetiminin sizin yaptıklarınızı ve yazdıklarını görmesi için tamamını depoya yazın sosyal medya ile ilgili olanların"

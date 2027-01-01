@@ -494,3 +494,9 @@ Kullanıcı onayladı; çevirilerde bu farklar bilerek korunur:
 - Form PHP: sayaç yalnız gönderilen e-postada artar; gönderim hatasında ya da günlük sınırda WordPress'te kırmızı uyarı + 6 saatte en çok bir kısa e-posta (müşteri bilgisi yok).
 - Eklenti: sayfası eksik dilin ana sayfası değişmez; yeni menü o dilin yeni ana sayfası kurulunca görünür.
 - Durdur/başlat düğmeleri KALDIRILDI ve bir daha önerilmez (18.12 notları geçersiz).
+
+## 01.01.2027 · Madde madde düzeltmeler (kullanıcı onayıyla)
+- Madde 1: WhatsApp bağlantılarının dokunma alanları ayrıldı (099-dokunma.css, 11 dil).
+- Madde 2: Webmaster talimatı 1.4: ?urun= ve ?numune= adresleri de hazır kopyadan açılır (WPFC_CACHE_QUERYSTRING_PARAMS).
+- Madde 3: Telefonda kapatılan atölye yenilemede açılmaz; geri tuşu gelinen sayfaya döner (11 dil).
+- Madde 4: TÜRKİYE İÇİ HAVLU VE MENDİL SİPARİŞLERİNDE KARGO BİZDEN (kullanıcı kararı). Türkçe ana sayfa SSS ve 4 ürün sayfasında yazıyor. Eski "ücretsiz kargo yalnız numunede" kararı geçersiz; paylaşım (og) açıklamasına eklenmedi. Yurt dışında değişiklik yok.
