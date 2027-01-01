@@ -352,9 +352,13 @@ function arka(){for(var e=k;e&&e!==document.body;e=e.parentElement){[].forEach.c
 function on(){kapali.forEach(function(c){c.inert=false;});kapali=[];k.removeAttribute('role');k.removeAttribute('aria-modal');k.removeAttribute('aria-label');}
 function ac(){if(acik||f.hidden||!f.getAttribute('src'))return;if(!tel()&&!k.classList.contains('hl-tam-k'))return;acik=true;son=document.activeElement;k.classList.add('hl-tam-k');h.classList.add('hl-tam-acik');arka();if(!(history.state&&history.state.hlTam)){try{history.pushState({hlTam:1},'');}catch(e){}}try{d.focus({preventScroll:true});}catch(e){}}
 function kapat(){if(!acik)return;acik=false;h.classList.remove('hl-tam-acik');on();k.scrollIntoView({block:'start'});try{(b&&b.isConnected?b:son).focus({preventScroll:true});}catch(e){}}
-d.addEventListener('click',function(){kapat();if(history.state&&history.state.hlTam){try{history.replaceState(null,'');}catch(e){}}});
-window.addEventListener('popstate',function(){if(acik&&!(history.state&&history.state.hlTam))kapat();});
-document.addEventListener('keydown',function(e){if(e.key==='Escape')kapat();});
+/* kapanınca adresteki #hl-atolye-uygulama silinir: sayfa yenilenince atölye yeniden açılmaz */
+function sil(){try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}}
+/* açarken eklenen geçmiş adımı geri alınır: telefonun geri tuşu ilk basışta gelinen sayfaya döner. Adım geri alınamazsa pencere yine kapanır */
+function cik(){if(!acik)return;if(history.state&&history.state.hlTam){history.back();setTimeout(function(){if(acik){kapat();sil();}},500);}else{kapat();sil();}}
+d.addEventListener('click',cik);
+window.addEventListener('popstate',function(){if(acik&&!(history.state&&history.state.hlTam)){kapat();sil();setTimeout(function(){if(!acik)k.scrollIntoView({block:'start'});},60);}});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')cik();});
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href$="#hl-atolye-uygulama"],.hl-at .hl-baslat');if(a)setTimeout(ac,60);});
 window.addEventListener('hashchange',function(){if(location.hash==='#hl-atolye-uygulama')setTimeout(ac,60);});
 if(s&&'MutationObserver' in window)new MutationObserver(function(){if(!s.hidden){kapat();if(b)b.hidden=true;}else if(b)b.hidden=false;}).observe(s,{attributes:true,attributeFilter:['hidden']});
