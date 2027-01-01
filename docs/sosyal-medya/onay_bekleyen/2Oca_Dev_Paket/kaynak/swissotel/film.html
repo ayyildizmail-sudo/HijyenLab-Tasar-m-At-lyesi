@@ -1,0 +1,47 @@
+<!DOCTYPE html><meta charset=utf-8><style>
+@font-face{font-family:B;src:url(InterDisplay-Black.otf)}@font-face{font-family:S;src:url(InterDisplay-SemiBold.otf)}
+*{margin:0;box-sizing:border-box}body{width:1080px;overflow:hidden;font-family:S;background:#000}
+#v{position:absolute;left:0;top:0;width:1080px;height:1920px}
+#sah{position:absolute;inset:0;transform-origin:600px 900px}#z{position:absolute;left:0;top:0}
+#ins{position:absolute;left:156px;top:1250px;width:470px;height:260px;mask-image:linear-gradient(90deg,transparent 8px,#000 40px,#000 430px,transparent 462px),linear-gradient(transparent 8px,#000 40px,#000 215px,transparent 250px);mask-composite:intersect}
+canvas{position:absolute;left:0;top:0}
+.tx{position:absolute;left:0;right:0;top:1560px;text-align:center;color:#fff;font-size:62px;line-height:1.2;letter-spacing:-.01em;text-shadow:0 2px 14px #0008}
+#son{position:absolute;inset:0;background:radial-gradient(circle at 32% 24%,#f9c95c,#f0b02e 72%);color:#0b2286}
+#si,#si>*{position:absolute}.ort{left:0;right:0;text-align:center}
+.wa{left:215px;width:650px;height:112px;border-radius:56px;background:#25D366;color:#fff;font-size:50px;display:flex;align-items:center;justify-content:center;gap:18px}
+</style><body><div id=v><div id=sah><img id=z src=zemin.jpg><canvas id=c width=1080 height=1920></canvas></div>
+<img id=lg src=logo-kobalt.png style='position:absolute;left:64px;top:240px;width:200px'><div class=tx id=a1>Wet towels for Swissôtel.<br>Swissôtel’e ıslak havlu teslimatı.</div><div class=tx id=a2>Our towels are big. Not this big.<br>Havlumuz büyük. Bu kadar değil.</div>
+<div id=son><div id=si style="inset:0;transform-origin:540px 946px"><img src=logo-kobalt.png style="left:455px;top:256px;width:170px"><img id=th src=towel.png style="left:300px;top:346px;width:480px;height:588px;filter:drop-shadow(0 26px 26px #7a4a0055)"><img id=tp src=paket.png style="left:377px;top:952px;width:326px;filter:drop-shadow(0 22px 20px #0b228655)">
+<div class=ort id=t1 style="top:1142px;font-size:70px;line-height:1.2;letter-spacing:-.01em">Real size: 25×30 cm.<br>Gerçek boyut: 25×30 cm.</div><div class=ort id=t2 style="top:1334px;font-size:45px;line-height:1.3">With your logo, for hotels, restaurants, spas.<br>Logonuzla; otel, restoran ve spalara.</div><div class=wa id=tw style="top:1482px"><svg width=58 height=58 viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.600 15L2 22l5.200-1.400A10 10 0 1 0 12 2zm0 18.200c-1.600 0-3-.4-4.300-1.200l-.3-.2-3 .8.8-3-.2-.3A8.200 8.200 0 1 1 12 20.200zm4.500-6.100c-.25-.1-1.460-.7-1.700-.8-.2-.1-.4-.1-.55.1l-.8 1c-.14.160-.3.180-.5.060a6.700 6.700 0 0 1-3.300-2.900c-.25-.4.25-.4.7-1.300.1-.16 0-.3 0-.42l-.77-1.850c-.2-.5-.4-.4-.56-.4h-.48c-.16 0-.42.060-.65.300-.22.250-.85.830-.85 2s.870 2.330 1 2.500c.12.160 1.700 2.600 4.130 3.650 1.540.660 2.140.720 2.900.600.470-.07 1.460-.600 1.670-1.170.2-.580.2-1.070.14-1.170z"/></svg>+90 542 569 98 69</div></div></div></div><script>
+const g0=i=>document.getElementById(i),X=new URLSearchParams(location.search).get('h')=='1350',O=X?190:0;if(X)document.getElementById('v').style.top='-375px';
+document.body.style.height=(X?1350:1920)+'px';if(X){g0('lg').style.top='424px';g0('lg').style.width='190px';g0('lg').style.filter='brightness(0) invert(1) drop-shadow(0 1px 8px #0007)';g0('si').style.transform='translateY(104px) scale(.82)';for(const e of document.querySelectorAll('.tx')){e.style.top='1556px';e.style.fontSize='58px'}}
+const g=i=>document.getElementById(i),c=g('c').getContext('2d'),L=s=>{const i=new Image;i.src=s;return i},hv=L('towel.png'),pk=L('paket.png'),ro=L('rulo.png');
+const cl=x=>x<0?0:x>1?1:x,eo=x=>1-(1-cl(x))**3,io=x=>{x=cl(x);return x<.5?4*x**3:1-4*(1-x)**3},bk=x=>{x=cl(x);return 1+2.1*(x-1)**3+1.1*(x-1)**2};
+const SON=8;let fr=[];window.hazir=(async()=>{await document.fonts.load('10px B');await document.fonts.load('10px S');await Promise.all([...document.images].filter(i=>i.src).concat(hv,pk,ro,fr).map(i=>i.decode()))})();
+const INS=+new URLSearchParams(location.search).get('n');
+window.git=async t=>{const s=t<SON+.3,e=t>=SON-.17;g('sah').style.display=s?'block':'none';g('son').style.display=e?'block':'none';
+ if(s){const sh=t>2?Math.exp(-(t-2)*6)*Math.sin((t-2)*60)*9:0;g('sah').style.transform=`translate(${Math.sin(t*1.1)*3}px,${sh+Math.cos(t*.9)*2}px) scale(${1.012+.10*io(t/7)})`;
+ c.clearRect(0,0,1080,1920);
+ const CX=640,Y0=X?600:420,yS=1050,u=cl(t/2),yy=t<2?Y0+(yS-Y0)*(u*u):yS+(t<4?-Math.abs(Math.sin((t-2)*7))*26*Math.exp(-(t-2)*3.4):0);
+ const rot=(t<2?Math.sin(t*3.1+.6)*.028*(1-u*.4):Math.sin(t*3.1+.6)*.017*Math.exp(-(t-2)*1.2)+Math.sin(t*1.7)*.003),W=620,H=W*pk.height/pk.width;
+ // havlu
+ const o0=2.5,q=io((t-o0)/1.75),TW=570,top=yS+70,mx=285,len=mx*q;
+ if(t>o0-.02){const x0=CX-TW/2,sc=hv.width/TW;const rH=158*(1-.25*q);
+  const g0=eo((t-o0)/.45),rw=540+(TW+26-540)*g0,ry=top+len;
+  c.save();c.shadowColor='rgba(16,24,36,.55)';c.shadowBlur=46;c.shadowOffsetX=3000+34;c.shadowOffsetY=40;c.fillStyle='#000';c.beginPath();if(len>30)c.rect(x0-3000,top+40,TW,len-40);c.roundRect(CX-rw/2-3000,ry-rH/2,rw,rH,60);c.fill('nonzero');c.restore();
+  for(let y=0;y<len;y+=3){const k=y/mx,am=(1-Math.exp(-k*3))*(3+9*Math.exp(-((t-4.2)**2)*.5)),dx=Math.sin(y/95-t*3.2)*am,sy=8+y*sc;c.drawImage(hv,34,sy,hv.width-68,3*sc+1,x0+dx,top+y,TW,3.6);
+   const b=Math.cos(y/95-t*3.2)*.06*Math.min(1,k*3);c.fillStyle=b>0?`rgba(60,40,20,${b})`:`rgba(255,250,235,${-b*1.5})`;c.fillRect(x0+dx+3,top+y,TW-6,3)}
+  if(len>2){const f=c.createLinearGradient(x0,0,x0+TW,0);f.addColorStop(0,'rgba(255,236,196,.16)');f.addColorStop(.3,'rgba(255,250,235,.06)');f.addColorStop(.62,'rgba(255,240,205,.10)');f.addColorStop(1,'rgba(80,56,30,.20)');c.fillStyle=f;c.fillRect(x0+10,top,TW-20,len)}
+  c.save();c.translate(CX+Math.sin(len/95-t*3.2)*4*q,ry);c.rotate(Math.sin(t*2)*.004);c.drawImage(ro,-rw/2,-rH/2,rw,rH);const f=c.createLinearGradient(0,-rH/2,0,rH/2);f.addColorStop(0,'rgba(90,60,25,0)');f.addColorStop(.55,'rgba(90,60,25,.05)');f.addColorStop(1,'rgba(60,38,14,.34)');c.globalCompositeOperation='source-atop';c.fillStyle=f;c.beginPath();c.roundRect(-rw/2+12,-rH/2+6,rw-24,rH-12,50);c.fill();c.restore()}
+ // gölge, halat, paket
+ const px=CX+Math.sin(rot)*-300;
+ c.save();c.filter='blur(15px) brightness(0)';c.globalAlpha=.34*cl((yy-640)/330);c.translate(px+26,yy+44);c.rotate(rot);c.drawImage(pk,-W/2,-H/2,W,H);c.restore();
+ for(const sgn of[-1,1]){const ax=px+sgn*262*Math.cos(rot),ay=yy-H*.37+sgn*262*Math.sin(rot);c.lineCap='round';c.strokeStyle='#23262d';c.lineWidth=7;c.beginPath();c.moveTo(CX+sgn*236,-60);c.lineTo(ax,ay);c.stroke();c.strokeStyle='#8d929c';c.lineWidth=2;c.beginPath();c.moveTo(CX-2+sgn*236,-60);c.lineTo(ax-2,ay);c.stroke()}
+ c.save();c.translate(px,yy);c.rotate(rot);c.filter='saturate(.94)';c.drawImage(pk,-W/2,-H/2,W,H);c.filter='none';
+ for(const sgn of[-1,1]){c.fillStyle='#23262d';c.beginPath();c.roundRect(sgn*262-15,-H*.43,30,40,7);c.fill();c.fillStyle='#8d929c';c.fillRect(sgn*262-9,-H*.43+6,18,4)}c.restore();
+ const A=(i,a,b)=>{const p=Math.min(a<0?1:eo((t-a)/.4),1-cl((t-b)/.2));g(i).style.opacity=p;g(i).style.transform=`translateY(${(1-p)*20}px)`};A('a1',-1,3.6);A('a2',4.0,7.9)}
+ if(e){const u=t-SON;g('son').style.clipPath=`inset(${(1-io((u+.17)/.42))*100}% 0 0 0)`;
+ const k=bk((u+.02)/.6);g('th').style.transform=`translateY(${(1-k)*500}px)`;const k2=bk((u-.25)/.55);g('tp').style.transform=`translateY(${(1-k2)*700}px) rotate(${(1-k2)*-12}deg)`;
+ g('t1').style.opacity=eo((u-.6)/.4);g('t2').style.opacity=eo((u-1.1)/.4);g('tw').style.opacity=cl((u-1.5)/.15);g('tw').style.transform=`scale(${.8+.2*bk((u-1.5)/.5)})`}
+};
+</script>
