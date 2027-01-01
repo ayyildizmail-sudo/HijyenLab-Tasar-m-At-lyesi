@@ -499,4 +499,4 @@ Kullanıcı onayladı; çevirilerde bu farklar bilerek korunur:
 - Madde 1: WhatsApp bağlantılarının dokunma alanları ayrıldı (099-dokunma.css, 11 dil).
 - Madde 2: Webmaster talimatı 1.4: ?urun= ve ?numune= adresleri de hazır kopyadan açılır (WPFC_CACHE_QUERYSTRING_PARAMS).
 - Madde 3: Telefonda kapatılan atölye yenilemede açılmaz; geri tuşu gelinen sayfaya döner (11 dil).
-- Madde 4: TÜRKİYE İÇİ HAVLU VE MENDİL SİPARİŞLERİNDE KARGO BİZDEN (kullanıcı kararı). Türkçe ana sayfa SSS ve 4 ürün sayfasında yazıyor. Eski "ücretsiz kargo yalnız numunede" kararı geçersiz; paylaşım (og) açıklamasına eklenmedi. Yurt dışında değişiklik yok.
+- Madde 4: KARGO YALNIZ NUMUNEDE BİZDEN (kullanıcı kararı, son söz). Siparişte kargo müşteriye ait, ayrıntısı fiyat teklifinde yazar. Siteye kısa süre "siparişte kargo bizden" yazılmıştı, geri alındı; Atölye ve panel hesabı değişmez.

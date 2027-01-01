@@ -5,10 +5,10 @@ Buradaki hiçbir şey kullanıcının paylaşım onayı yerine geçmez. Yollar d
 
 ---
 
-## 01.01.2027 · Sipariş kargosu: karar verildi
+## 01.01.2027 · Sipariş kargosu: DÜZELTME
 
-Kullanıcının kararı: Türkiye içi havlu ve mendil siparişlerinde kargo bizden. Türkçe ana sayfaya ve dört ürün sayfasına yazıldı. 5 Ocak gönderisindeki "kargo bizden" sözü doğru, değişmesine gerek yok.
-Yurt dışı siparişlerde ve ısıtıcıda bu söz kullanılmasın.
+Kullanıcının son sözü: kargo yalnız ücretsiz numunede bizden. Siparişte kargo müşteriye ait, ayrıntısı fiyat teklifinde yazar.
+5 Ocak gönderisinde siparişler için "kargo bizden" yazıyorsa paylaşılmadan düzeltilmeli. Bu başlıkta daha önce yazan "gönderi doğru" notu geçersizdir.
 
 ---
 
