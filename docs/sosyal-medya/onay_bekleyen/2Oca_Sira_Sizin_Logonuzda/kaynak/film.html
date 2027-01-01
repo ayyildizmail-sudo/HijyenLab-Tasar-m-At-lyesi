@@ -15,18 +15,18 @@
 const Q=new URLSearchParams(location.search),H=+Q.get('h')||1920,K=H==1920?1:.83,B=60/130;
 document.body.style.height=H+'px';
 const C=[
-{b:0,n:8,bg:'#0b4a98',wc:'#4d7db8',ink:'#fff',w:'HILTON',p:'p/hilton.png',t:['Wet towels with your logo.','Logonuzla ıslak havlu.']},
-{b:8,n:6,bg:'#8f6c30',wc:'#b3975f',ink:'#fff',w:'RIXOS',p:'p/rixos.png',t:['Served hot or cold.','Sıcak ya da soğuk.']},
-{b:14,n:6,bg:'#1c2a57',wc:'#55608a',ink:'#fff',w:'HYATT',p:'p/hyatt.png',t:['Four scents.','Dört koku.']},
-{b:20,n:6,bg:'#f1e3c8',wc:'#dcb9a0',ink:'#0b2286',w:'NOVIKOV',p:'p/novikov.png',t:['Free design within 2 hours.','En geç 2 saatte ücretsiz tasarım.']},
-{b:26,n:8,bg:'#0d4b53',wc:'',ink:'#fff',w:'',p:'p/novikov.png',hav:1,t:['Small pack, big towel.','Küçük paket, büyük havlu.']},
+{b:0,n:8,bg:'#0b4a98',wc:'#4d7db8',ink:'#fff',w:'HILTON',p:'t/hilton.png',t:['Wet towels with your logo.','Logonuza özel ıslak havlu.']},
+{b:8,n:6,bg:'#8f6c30',wc:'#b3975f',ink:'#fff',w:'RIXOS',p:'t/rixos.png',t:['Free design within 2 hours.','En geç 2 saatte ücretsiz tasarım.']},
+{b:14,n:6,bg:'#1c2a57',wc:'#55608a',ink:'#fff',w:'HYATT',p:'t/hyatt.png',t:['Four scents.','Dört koku.'],k:['Lemon · Mandarin · Green tea · Floral','Limon · Mandalina · Yeşil çay · Çiçek']},
+{b:20,n:6,bg:'#f1e3c8',wc:'#dcb9a0',ink:'#0b2286',w:'NOVIKOV',p:'t/novikov.png',t:['Served hot or cold.','Sıcak ya da soğuk.']},
+{b:26,n:8,bg:'#0d4b53',wc:'',ink:'#fff',w:'',p:'t/novikov.png',hav:1,t:['Small pack, big towel: 25×30 cm.','Küçük paket, büyük havlu: 25×30 cm.']},
 {b:34,n:13,bg:'#1638c4',wc:'#4b66d8',ink:'#fff',w:'YOUR LOGO',p:'bos.png',son:1,t:['Your logo is next.','Sırada sizin logonuz var.']}];
 document.body.innerHTML=C.map((c,i)=>`<div class=sc id=s${i} style="background:${c.bg};color:${c.ink}"><div class=in>
-${c.w?`<div class=w style="color:${c.wc}">${c.w}</div>`:''}<div class=g style="background:linear-gradient(${c.bg}00,${c.bg}d0 170px,${c.bg}d0 560px)"></div>
+${c.w?`<div class=w style="color:${c.wc}">${c.w}</div>`:''}<div class=g style="background:linear-gradient(${c.bg}00,${c.bg}f0 150px,${c.bg}f0 560px)"></div>
 <img class=lg src=logo-kobalt.png style="${c.ink=='#fff'?'filter:brightness(0) invert(1)':''}">
 ${c.hav?`<div class=tw><img src=towel.png></div><img class=ro src=rulo.png>`:''}
 <div class=p><img src=${c.p}>${c.son?'<div class=yl><span>YOUR LOGO</span></div>':''}</div>
-<div class=t style="font-size:74px"><div>${c.t[0]}</div><div>${c.t[1]}</div></div>
+<div class=t style="font-size:74px"><div>${c.t[0]}</div><div>${c.t[1]}</div>${c.k?`<div style="font-size:46px;line-height:1.35;padding-top:22px">${c.k[0]}<br>${c.k[1]}</div>`:''}</div>
 ${c.son?`<div class=wa><svg width=58 height=58 viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3-.4-4.300-1.200l-.3-.2-3 .8.8-3-.2-.3A8.200 8.200 0 1 1 12 20.200zm4.500-6.100c-.25-.1-1.460-.7-1.700-.8-.2-.1-.4-.1-.55.1l-.8 1c-.14.160-.3.180-.5.060a6.700 6.700 0 0 1-3.300-2.900c-.25-.4.25-.4.7-1.300.1-.16 0-.3 0-.42l-.77-1.850c-.2-.5-.4-.4-.56-.4h-.48c-.16 0-.42.060-.65.300-.22.250-.85.830-.85 2s.870 2.330 1 2.500c.12.160 1.700 2.600 4.130 3.650 1.540.660 2.140.720 2.900.600.470-.07 1.460-.600 1.670-1.170.2-.580.2-1.070.14-1.170z"/></svg>+90 542 569 98 69</div>`:''}</div></div>`).join('');
 const cl=x=>x<0?0:x>1?1:x,eo=x=>1-(1-cl(x))**4,io=x=>{x=cl(x);return x<.5?8*x**4:1-8*(1-x)**4},bk=x=>{x=cl(x);return 1+2.1*(x-1)**3+1.1*(x-1)**2};
 const $=(i,q)=>document.querySelector('#s'+i+' '+q);
