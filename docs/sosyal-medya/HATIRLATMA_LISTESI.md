@@ -15,5 +15,6 @@ Sosyal medya oturumu günceller, Claude Duet buradan okuyup kullanıcıya **payl
 | 1 Oca Cuma | 19:30 | 20:00 Instagram, 20:05 X | Yılın ilk gönderisi | Fikir seçimi bekleniyor (1: Room 2027, 2: Wipe off 2026), hazır olmadan paylaşılmaz |
 | 2 Oca Cumartesi | 12:00 | 12:30 Instagram | Hacı Cevat lokum | Müşteri cevabı bekleniyor, gelmeden paylaşılmaz |
 | 2 Oca Cumartesi | 12:00 | 12:30 Instagram | Yedek: "Siparişiniz nasıl gelir?" | Kullanıcının kararı bekleniyor, görseller yenilenecek |
+| 2 Oca Cumartesi | 20:00 | Paylaşım değil | 31 Aralık gönderilerinin istatistik ekran görüntüleri ve gelen WhatsApp mesajı sayısı sosyal medya oturumuna gönderilecek | Hatırlat, bir kez |
 
 Durumu "bekleniyor" olan iş onaylanmadan paylaşılmaz, yalnız beklediği hatırlatılır.
