@@ -18,7 +18,7 @@ def h1(dosya):
     t = open(dosya, encoding='utf-8').read()
     m = re.search(r'<h1[^>]*>(.*?)</h1>', t, re.S)
     assert m, dosya
-    return html.unescape(re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', m.group(1)))).strip()
+    return html.unescape(re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', m.group(1)))).strip().replace('\u00ad', '')
 
 
 def bol(adres):
