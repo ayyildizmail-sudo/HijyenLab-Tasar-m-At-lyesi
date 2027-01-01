@@ -19,10 +19,18 @@
   const group = n => n.toLocaleString('tr-TR');
   function totals(quantity) { const n = clampQuantity(quantity); return { quantity: n, usd: n * UNIT_USD, freightTl: n * FREIGHT_TL }; }
   const clean = v => typeof v === 'string' ? v.replace(/[\r\n\t]+/g, ' ').trim().slice(0, 120) : '';
-  function turkishMessage(quantity, contact) {
-    const t = totals(quantity), c = contact || {};
+  function priceTexts(quantity, fx) {
+    const t = totals(quantity), vat = ' + KDV', freight = group(t.freightTl) + ' TL' + vat;
+    if (!fx) return { unit: UNIT_USD + ' $', towel: TOWEL_USD + ' $', goods: group(t.usd) + ' $' + vat, freight, total: group(t.usd) + ' $ + ' + freight,
+      note: 'Isıtıcı fiyatı ABD doları (USD) üzerindendir; güncel kur alınamadı. TL karşılığı güncel TCMB döviz satış kuruyla hesaplanır.' };
+    const unit = fx.unitKurus(fx.rate, UNIT_USD) / 100, towel = fx.unitKurus(fx.rate, TOWEL_USD) / 100;
+    return { unit: group(unit) + ' TL', towel: group(towel) + ' TL', goods: group(unit * t.quantity) + ' TL' + vat, freight, total: group(unit * t.quantity + t.freightTl) + ' TL' + vat,
+      note: 'Isıtıcı fiyatı: ' + UNIT_USD + ' $ × TCMB döviz satış ' + fx.rate.toLocaleString('tr-TR', { minimumFractionDigits: 4, maximumFractionDigits: 6 }) + ' TL (' + fx.rateDate + '), tam liraya yukarı yuvarlanır.' };
+  }
+  function turkishMessage(quantity, contact, fx) {
+    const t = totals(quantity), c = contact || {}, p = priceTexts(quantity, fx);
     const lines = ['Merhaba, ıslak havlu ısıtıcısı için teklif almak istiyorum.', 'Ürün: ' + NAME, 'Adet: ' + t.quantity,
-      'Ön fiyat: ' + group(t.usd) + ' $ + KDV (' + t.quantity + ' × ' + UNIT_USD + ' $)', 'Havluyla birlikte alırsam: adet başına ' + TOWEL_USD + ' $ + KDV (%10 indirim)', 'Kargo: ' + group(t.freightTl) + ' TL + KDV (' + t.quantity + ' × ' + FREIGHT_TL + ' TL)'];
+      'Ön fiyat: ' + p.goods + ' (' + t.quantity + ' × ' + p.unit + ')', 'Kargo: ' + p.freight + ' (' + t.quantity + ' × ' + FREIGHT_TL + ' TL)', 'Toplam: ' + p.total, 'Havluyla birlikte alırsam: adet başına ' + p.towel + ' + KDV (%10 indirim)', p.note];
     for (const [label, value] of [['İşletme', c.company], ['İlgili kişi', c.name], ['Telefon', c.phone]]) { const v = clean(value); if (v) lines.push(label + ': ' + v); }
     return lines.join('\n');
   }
@@ -32,7 +40,7 @@
     for (const [label, value] of [['Firma', c.company], ['Ülke', c.country], ['E-posta', c.email]]) { const v = clean(value); if (v) lines.push(label + ': ' + v); }
     return lines.join('\n');
   }
-  const api = { ID, MODEL, NAME, MAX_QUANTITY, UNIT_USD, TOWEL_USD, FREIGHT_TL, SPECS, clampQuantity, idFromQuery, totals, turkishMessage, foreignMessage };
+  const api = { ID, MODEL, NAME, MAX_QUANTITY, UNIT_USD, TOWEL_USD, FREIGHT_TL, SPECS, clampQuantity, idFromQuery, totals, priceTexts, turkishMessage, foreignMessage };
   if (typeof module !== 'undefined' && module.exports) { module.exports = api; return; }
 
   const doc = root.document;
@@ -42,7 +50,10 @@
   const msg = s => (i18n ? i18n.message(s) : s);
   const el = (tag, props = {}, ...children) => { const n = doc.createElement(tag); for (const [k, v] of Object.entries(props)) { if (k === 'class') n.className = v; else if (k in n) n[k] = v; else n.setAttribute(k, v); } n.append(...children.filter(c => c !== null && c !== undefined)); return n; };
   const events = () => root.HijyenLabAtolyeEvents;
-  let quantity = 1, isOpen = false;
+  let quantity = 1, isOpen = false, loading = false;
+  const offer = () => root.HijyenLabHeaterOffer;
+  function rate() { const s = offer()?.currentRate(); return s ? { rate: s.rate, rateDate: s.rateDate, unitKurus: offer().unitKurus } : null; }
+  async function loadRate() { if (foreign || rate() || !offer()) return; loading = true; sync(); try { await offer().loadRate(); } finally { loading = false; sync(); } }
 
   const qty = el('input', { id: 'heaterProductQty', type: 'number', min: '1', max: String(MAX_QUANTITY), step: '1', value: '1', inputMode: 'numeric' });
   qty.setAttribute('aria-label', 'Isıtıcı adedi');
@@ -53,18 +64,19 @@
   const section = el('section', { id: 'heaterProduct', hidden: true });
   section.setAttribute('aria-labelledby', 'heaterProductTitle');
   const back = el('button', { type: 'button', class: 'back heaterBack', id: 'heaterProductBack' }, '← Islak havlu ve mendil ürünleri');
+  const unitOut = el('p', { class: 'heaterUnit' }), towelOut = el('strong', {});
   const product = el('article', { class: 'heaterProductCard' },
     el('div', { class: 'heaterPhoto' }, el('img', { loading: 'lazy', src: 'assets/isitici-rtd23a.jpg', alt: 'Islak havlu ısıtıcısı BM41 (RTD-23A), içinde ambalajlı ıslak havlular', width: 900, height: 602 }), el('span', { class: 'heaterBadge' }, '%10 İNDİRİM')),
     el('h1', { id: 'heaterProductTitle' }, NAME),
-    foreign ? null : el('p', { class: 'heaterUnit' }, '— $ + KDV / adet'),
-    el('div', { class: 'heaterDeal' }, el('span', { class: 'heaterDealTag' }, '%10 İNDİRİM'), foreign ? el('strong', {}, 'Havluyla birlikte alırsanız ısıtıcıda %10 indirim') : el('span', { class: 'heaterDealText' }, el('small', {}, 'Havluyla birlikte'), el('strong', {}, '— $ + KDV / adet'))),
+    foreign ? null : unitOut,
+    el('div', { class: 'heaterDeal' }, el('span', { class: 'heaterDealTag' }, '%10 İNDİRİM'), foreign ? el('strong', {}, 'Havluyla birlikte alırsanız ısıtıcıda %10 indirim') : el('span', { class: 'heaterDealText' }, el('small', {}, 'Havluyla birlikte'), towelOut)),
     el('ul', {}, ...SPECS.map(s => el('li', {}, s))),
     el('small', {}, 'Görseldeki paketler temsilidir.'));
   const qtyCard = el('article', { class: 'heaterQtyCard' }, el('h2', {}, 'Kaç adet?'), el('div', { class: 'heaterQty' }, minus, qty, plus, el('span', { class: 'hint' }, 'En çok 20 adet')));
   const parts = [back, product, qtyCard];
 
   const usdOut = el('b', { id: 'heaterProductUsd' }), freightOut = el('b', { id: 'heaterProductFreight' }), totalOut = el('b', { id: 'heaterProductTotal' });
-  const unitLabel = el('span', {}), freightLabel = el('span', {});
+  const unitLabel = el('span', {}), freightLabel = el('span', {}), priceNote = el('p', { class: 'hint', id: 'heaterProductNote' }), upsellNote = el('p', { class: 'hint' });
   let contactInputs;
   const action = el('a', { id: 'heaterProductRequest', class: 'primary full heaterRequest', target: '_blank', rel: 'noopener' });
   if (!foreign) {
@@ -72,7 +84,7 @@
       el('div', { class: 'priceRow' }, unitLabel, usdOut),
       el('div', { class: 'priceRow' }, freightLabel, freightOut),
       el('div', { class: 'priceRow total' }, el('span', {}, 'Toplam'), totalOut),
-      el('p', { class: 'hint' }, 'Havluyla birlikte alırsanız ısıtıcı adet başına — $ + KDV (%10 indirim). Isıtıcı fiyatı ABD doları (USD) üzerindendir; TL karşılığı sipariş günü TCMB döviz satış kuruyla hesaplanır. Bu ön teklif 15 gün geçerlidir.')));
+      priceNote));
     const [company, companyInput] = field('heaterProductCompany', 'İşletme adı', 'text', 'organization');
     const [name, nameInput] = field('heaterProductName', 'İlgili kişi', 'text', 'name');
     const [phone, phoneInput] = field('heaterProductPhone', 'Telefon', 'tel', 'tel');
@@ -83,7 +95,7 @@
     parts.push(el('article', { class: 'heaterContactCard' }, el('h2', {}, 'Teklif için bilgileriniz'), el('p', { class: 'hint' }, 'İsteğe bağlı. Yalnız WhatsApp mesajınıza ve teklif görseline eklenir; hiçbir yere kaydedilmez.'), el('div', { class: 'heaterFields' }, company, name, phone), action, download));
     const design = el('button', { type: 'button', id: 'heaterProductDesign', class: 'outline full' }, 'Islak havlu tasarla →');
     design.onclick = () => designTowels();
-    parts.push(el('article', { class: 'heaterUpsell' }, el('h2', {}, 'Islak havlunuzu da tasarlamak ister misiniz?'), el('p', { class: 'hint' }, 'Havluyla birlikte ısıtıcı — $ + KDV olur (%10 indirim). Logonuzu yükleyin; seçtiğiniz ısıtıcı adedi havlu teklifinize eklenir ve havlularla aynı sevkiyatta gönderilir.'), design));
+    parts.push(el('article', { class: 'heaterUpsell' }, el('h2', {}, 'Islak havlunuzu da tasarlamak ister misiniz?'), upsellNote, design));
   } else {
     const [company, companyInput] = field('heaterProductCompany', 'Firma', 'text', 'organization');
     const [country, countryInput] = field('heaterProductCountry', 'Ülke', 'text', 'country-name');
@@ -102,11 +114,14 @@
     minus.disabled = quantity <= 1; plus.disabled = quantity >= MAX_QUANTITY;
     const help = root.HijyenLabContactHelp;
     if (!foreign) {
-      const t = totals(quantity);
-      unitLabel.textContent = 'Isıtıcı · ' + t.quantity + ' × — $'; usdOut.textContent = group(t.usd) + ' $ + KDV';
-      freightLabel.textContent = 'Kargo · ' + t.quantity + ' × — TL'; freightOut.textContent = group(t.freightTl) + ' TL + KDV';
-      totalOut.textContent = group(t.usd) + ' $ + ' + group(t.freightTl) + ' TL + KDV';
-      if (help) action.href = help.messageLink(turkishMessage(quantity, contact()), { translated: true });
+      const fx = rate(), p = priceTexts(quantity, fx), show = value => loading ? '…' : value;
+      unitOut.textContent = show(p.unit + ' + KDV / adet'); towelOut.textContent = show(p.towel + ' + KDV / adet');
+      unitLabel.textContent = 'Isıtıcı · ' + quantity + ' × ' + show(p.unit); usdOut.textContent = show(p.goods);
+      freightLabel.textContent = 'Kargo · ' + quantity + ' × ' + FREIGHT_TL + ' TL'; freightOut.textContent = p.freight;
+      totalOut.textContent = show(p.total);
+      priceNote.textContent = loading ? 'Güncel dolar kuru alınıyor…' : 'Havluyla birlikte alırsanız ısıtıcı adet başına ' + p.towel + ' + KDV (%10 indirim). ' + p.note + ' Bu ön teklif 15 gün geçerlidir.';
+      upsellNote.textContent = 'Havluyla birlikte ısıtıcıda %10 indirim var. Logonuzu yükleyin; seçtiğiniz ısıtıcı adedi havlu teklifinize eklenir ve havlularla aynı sevkiyatta gönderilir.';
+      if (help) action.href = help.messageLink(turkishMessage(quantity, contact(), fx), { translated: true });
     } else {
       const text = msg(foreignMessage(quantity, contact()));
       action.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(tr('Isıtıcı teklif talebi') + ' · BM41 (RTD-23A)') + '&body=' + encodeURIComponent(text);
@@ -122,8 +137,8 @@
 
   function loadImage(src) { return new Promise((resolve, reject) => { const img = new Image(); img.onload = () => resolve(img); img.onerror = reject; img.src = src; }); }
   async function downloadQuote() {
-    const [brand, photo] = await Promise.all([loadImage('assets/hijyenlab-logo.png'), loadImage('assets/isitici-rtd23a.jpg')]);
-    const t = totals(quantity), c = contact();
+    const [brand, photo] = await Promise.all([loadImage('assets/hijyenlab-logo.png'), loadImage('assets/isitici-rtd23a.jpg'), loadRate()]);
+    const n = quantity, p = priceTexts(n, rate()), c = contact();
     const canvas = doc.createElement('canvas'); canvas.width = 1400; canvas.height = 1240;
     const g = canvas.getContext('2d'), font = (w, s) => w + ' ' + s + 'px Blinker, Arial, sans-serif';
     g.fillStyle = '#fff'; g.fillRect(0, 0, 1400, 1240); g.fillStyle = '#1638c4'; g.fillRect(0, 0, 1400, 28);
@@ -134,11 +149,11 @@
     let y = 380; g.fillStyle = '#0b2286'; g.font = font('bold', 32); g.fillText(NAME, 670, y, 660);
     g.fillStyle = '#334a66'; g.font = font('', 23); y += 50; for (const s of SPECS) { g.fillText('• ' + s, 670, y, 660); y += 40; }
     y = 800; const row = (label, value, bold) => { g.font = font(bold ? 'bold' : '', bold ? 32 : 28); g.fillStyle = '#0b2286'; g.fillText(label, 70, y); g.textAlign = 'right'; g.fillText(value, 1330, y); g.textAlign = 'left'; g.fillStyle = '#e8eef5'; g.fillRect(70, y + 22, 1260, 2); y += 70; };
-    row('Isıtıcı · ' + t.quantity + ' × — $', group(t.usd) + ' $ + KDV');
-    row('Kargo · ' + t.quantity + ' × — TL', group(t.freightTl) + ' TL + KDV');
-    row('Toplam', group(t.usd) + ' $ + ' + group(t.freightTl) + ' TL + KDV', true);
-    g.fillStyle = '#127a46'; g.font = font('bold', 24); g.fillText('Havluyla birlikte alırsanız ısıtıcı adet başına — $ + KDV (%10 indirim).', 70, y); y += 40;
-    g.fillStyle = '#5f6b76'; g.font = font('', 22); g.fillText('Isıtıcı fiyatı ABD doları (USD) üzerindendir; TL karşılığı sipariş günü TCMB döviz satış kuruyla hesaplanır.', 70, y, 1260); y += 34; g.fillText('Sipariş ve ödeme bu ekranda alınmaz.', 70, y, 1260); y += 50;
+    row('Isıtıcı · ' + n + ' × ' + p.unit, p.goods);
+    row('Kargo · ' + n + ' × ' + FREIGHT_TL + ' TL', p.freight);
+    row('Toplam', p.total, true);
+    g.fillStyle = '#127a46'; g.font = font('bold', 24); g.fillText('Havluyla birlikte alırsanız ısıtıcı adet başına ' + p.towel + ' + KDV (%10 indirim).', 70, y); y += 40;
+    g.fillStyle = '#5f6b76'; g.font = font('', 22); g.fillText(p.note, 70, y, 1260); y += 34; g.fillText('Sipariş ve ödeme bu ekranda alınmaz.', 70, y, 1260); y += 50;
     const who = [['İşletme', c.company], ['İlgili kişi', c.name], ['Telefon', c.phone]].filter(([, v]) => clean(v)).map(([k, v]) => k + ': ' + clean(v));
     g.fillStyle = '#0b2286'; g.font = font('', 24); for (const line of who) { g.fillText(line, 70, y); y += 36; }
     g.fillStyle = '#5f6b76'; g.font = font('', 22); g.fillText('HijyenLab · ' + EMAIL + ' · ' + (root.HijyenLabContactHelp?.CONTACT.display || ''), 70, 1200);
@@ -150,7 +165,7 @@
   function open() {
     if (!isOpen) { isOpen = true; section.hidden = false; doc.body.classList.add('heaterProductOpen'); events()?.send('hl_atolye_urun', { hl_urun: ID }); }
     if (select) select.value = ID;
-    sync(); root.scrollTo?.(0, 0);
+    sync(); loadRate(); root.scrollTo?.(0, 0);
     return Promise.resolve(true);
   }
   function close() {
