@@ -1,0 +1,2 @@
+const {chromium}=require('playwright'),fs=require('fs');(async()=>{const b=await chromium.launch();await Promise.all([1920,1350].map(async h=>{fs.mkdirSync('../f'+h,{recursive:true});const p=await b.newPage({viewport:{width:1080,height:h}});p.on('pageerror',e=>console.log(e.message));await p.goto('file://'+process.cwd()+'/film.html?n=1&h='+h);await p.evaluate(()=>hazir);
+for(let i=0;i<138;i++){await p.evaluate(async t=>{await git(t)},7.97+i/30);await p.screenshot({path:`../f${h}/${String(231+i).padStart(4,'0')}.jpg`,type:'jpeg',quality:95})}}));await b.close()})()
