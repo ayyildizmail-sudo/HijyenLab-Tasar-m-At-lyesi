@@ -1,0 +1,50 @@
+<!DOCTYPE html><meta charset=utf-8><style>
+@font-face{font-family:B;src:url(InterDisplay-Black.otf)}@font-face{font-family:S;src:url(InterDisplay-SemiBold.otf)}
+*{margin:0;box-sizing:border-box}body{width:1080px;overflow:hidden;background:#000;font-family:S}
+.sc{position:absolute;inset:0;overflow:hidden}.in{position:absolute;width:1080px;height:1920px;left:0;top:0;transform-origin:540px 890px}
+.w{position:absolute;left:540px;top:1000px;font:400 300px/1 B;white-space:nowrap}
+.g{position:absolute;left:-800px;right:-800px;top:1120px;height:1500px}
+.p{position:absolute;left:90px;top:676px;width:900px;filter:drop-shadow(0 34px 30px rgba(8,16,60,.34))}.p img{width:100%;display:block}
+.t{position:absolute;left:0;right:0;top:1300px;text-align:center;line-height:1.2;letter-spacing:-.01em}
+.lg{position:absolute;left:455px;top:256px;width:170px}
+.yl{position:absolute;inset:0;display:grid;place-items:center;font:400 108px/1 B;color:#1638c4;letter-spacing:-.02em}
+.tw{position:absolute;left:157px;top:392px;width:766px;height:940px}.tw img{width:766px;height:940px;display:block}
+.ro{position:absolute;left:147px;width:786px;height:190px;filter:drop-shadow(0 18px 16px rgba(0,20,30,.45))}
+.wa{position:absolute;left:215px;top:1516px;width:650px;height:112px;border-radius:56px;background:#25D366;color:#fff;font-size:50px;display:flex;align-items:center;justify-content:center;gap:18px}
+</style><body><script>
+const Q=new URLSearchParams(location.search),H=+Q.get('h')||1920,K=H==1920?1:.83,B=60/130;
+document.body.style.height=H+'px';
+const C=[
+{b:0,n:8,bg:'#0b4a98',wc:'#4d7db8',ink:'#fff',w:'HILTON',p:'p/hilton.png',t:['Wet towels with your logo.','Logonuzla ıslak havlu.']},
+{b:8,n:6,bg:'#8f6c30',wc:'#b3975f',ink:'#fff',w:'RIXOS',p:'p/rixos.png',t:['Served hot or cold.','Sıcak ya da soğuk.']},
+{b:14,n:6,bg:'#1c2a57',wc:'#55608a',ink:'#fff',w:'HYATT',p:'p/hyatt.png',t:['Four scents.','Dört koku.']},
+{b:20,n:6,bg:'#f1e3c8',wc:'#dcb9a0',ink:'#0b2286',w:'NOVIKOV',p:'p/novikov.png',t:['Free design within 2 hours.','En geç 2 saatte ücretsiz tasarım.']},
+{b:26,n:8,bg:'#0d4b53',wc:'',ink:'#fff',w:'',p:'p/novikov.png',hav:1,t:['Small pack, big towel.','Küçük paket, büyük havlu.']},
+{b:34,n:13,bg:'#1638c4',wc:'#4b66d8',ink:'#fff',w:'YOUR LOGO',p:'bos.png',son:1,t:['Your logo is next.','Sırada sizin logonuz var.']}];
+document.body.innerHTML=C.map((c,i)=>`<div class=sc id=s${i} style="background:${c.bg};color:${c.ink}"><div class=in>
+${c.w?`<div class=w style="color:${c.wc}">${c.w}</div>`:''}<div class=g style="background:linear-gradient(${c.bg}00,${c.bg}d0 170px,${c.bg}d0 560px)"></div>
+<img class=lg src=logo-kobalt.png style="${c.ink=='#fff'?'filter:brightness(0) invert(1)':''}">
+${c.hav?`<div class=tw><img src=towel.png></div><img class=ro src=rulo.png>`:''}
+<div class=p><img src=${c.p}>${c.son?'<div class=yl><span>YOUR LOGO</span></div>':''}</div>
+<div class=t style="font-size:74px"><div>${c.t[0]}</div><div>${c.t[1]}</div></div>
+${c.son?`<div class=wa><svg width=58 height=58 viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3-.4-4.300-1.200l-.3-.2-3 .8.8-3-.2-.3A8.200 8.200 0 1 1 12 20.200zm4.500-6.100c-.25-.1-1.460-.7-1.700-.8-.2-.1-.4-.1-.55.1l-.8 1c-.14.160-.3.180-.5.060a6.700 6.700 0 0 1-3.300-2.900c-.25-.4.25-.4.7-1.300.1-.16 0-.3 0-.42l-.77-1.850c-.2-.5-.4-.4-.56-.4h-.48c-.16 0-.42.060-.65.300-.22.250-.85.830-.85 2s.870 2.330 1 2.500c.12.160 1.700 2.600 4.130 3.650 1.540.660 2.140.720 2.900.600.470-.07 1.460-.600 1.670-1.170.2-.580.2-1.070.14-1.170z"/></svg>+90 542 569 98 69</div>`:''}</div></div>`).join('');
+const cl=x=>x<0?0:x>1?1:x,eo=x=>1-(1-cl(x))**4,io=x=>{x=cl(x);return x<.5?8*x**4:1-8*(1-x)**4},bk=x=>{x=cl(x);return 1+2.1*(x-1)**3+1.1*(x-1)**2};
+const $=(i,q)=>document.querySelector('#s'+i+' '+q);
+window.hazir=document.fonts.load('10px B').then(()=>document.fonts.load('10px S')).then(()=>document.fonts.ready).then(()=>Promise.all([...document.images].map(i=>i.decode()))).then(()=>{C.forEach((c,i)=>{
+ document.querySelector('#s'+i+' .in').style.transform=`translateY(${H/2-890-(H==1920?70:0)}px) scale(${K})`;
+ const w=$(i,'.w');if(w){const k=Math.min(1310/w.offsetWidth,1.18*900/300);c.k=k}
+ const t=$(i,'.t');for(const d of t.children){d.style.width='max-content';d.style.margin='0 auto'}const m=Math.max(...[...t.children].map(d=>d.offsetWidth));if(m>940)t.style.fontSize=74*940/m+'px'})});
+window.git=t=>C.forEach((c,i)=>{const t0=c.b*B,t1=(c.b+c.n)*B,u=t-t0,el=document.getElementById('s'+i),son=i==C.length-1;
+ const in_=i?io((u+.16)/.42):1;const v=in_>0&&(son||t<t1+.3);el.style.display=v?'block':'none';if(!v)return;
+ el.style.clipPath=`inset(${(1-in_)*100}% 0 0 0)`;
+ const w=$(i,'.w');if(w)w.style.transform=`translate(-50%,-50%) translate(${26-u*7}px,${(1-(i?eo((u+.1)/.8):1))*240}px) rotate(-90deg) scale(${c.k})`;
+ const nb=(((t/B)%2)/2),vur=Math.exp(-nb*7)*.014*(i||t>B?1:0);
+ const p=$(i,'.p');let g=i?bk((u+.06)/.62):1,x=(1-g)*1150,y=-9*Math.sin(u*1.5),r=i?(1-g)*9:-1.5*Math.exp(-u*2),s=1+.012*u/3+vur;
+ if(c.hav){const a=io((u-.05)/.55);x=0;r=0;s=(1+(.577-1)*a);y=-376*a+ io((u-.9)/1.15)*752; 
+  const q=io((u-.9)/1.15);$(i,'.tw').style.clipPath=`inset(0 0 ${(1-q)*100}% 0)`;const ro=$(i,'.ro');ro.style.top=392+940*q-60+'px';ro.style.opacity=cl((u-.55)/.2)*(1-cl((u-2.0)/.25));ro.style.transform=`scaleY(${1-.35*q})`;}
+ p.style.transform=`translate(${x}px,${y}px) rotate(${r}deg) scale(${s})`;
+ [...$(i,'.t').children].forEach((d,j)=>{const a=(i==0)?1:eo((u-.18-j*.12-(c.hav?0:0))/.5);d.style.opacity=a;d.style.transform=`translateY(${(1-a)*40}px)`});
+ if(c.hav)$(i,'.t').style.top='1440px';
+ if(son){const a=bk((u-1.15)/.5);const e=$(i,'.wa');e.style.opacity=cl((u-1.15)/.15);e.style.transform=`scale(${.8+.2*a+vur*1.5})`;const l=$(i,'.yl span');const f=Math.floor(Math.max(0,u-.1)/(4*B))%2;l.textContent=f?'LOGONUZ':'YOUR LOGO'}
+});
+</script>
