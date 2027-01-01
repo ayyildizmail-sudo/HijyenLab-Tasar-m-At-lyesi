@@ -8,3 +8,4 @@
 6. Her gönderi `.claude/skills/gonderi/SKILL.md` düzeniyle hazırlanır, kullanıcıya gösterilmeden önce `.claude/agents/yabanci-goz.md` incelemesinden geçer (kullanıcı, 31 Aralık 2026). İkisi öteki dalın kopyasıdır, asılları orada güncellenir.
 7. Depo herkese açık: istatistik, ekran görüntüsü ve müşteri mesajı konmaz.
 8. Sosyal medya fikri kimden gelirse gelsin sosyal medya oturumunda, `FIKIR_HAVUZU.md` dosyasında toplanır. Hatırlatılacak olanı sosyal medya oturumu Claude Duet'e gönderir (kullanıcı, 1 Ocak 2027).
+9. HijyenLab logosu kobalt #1638c4, koyu zeminde beyaz. #0b2286 yalnız başlık, yazı ve koyu zemin rengi (öteki dalın kaydına göre kullanıcı kararı, 27 Aralık 2026).
