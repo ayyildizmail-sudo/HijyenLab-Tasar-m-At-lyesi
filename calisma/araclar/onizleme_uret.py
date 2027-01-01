@@ -145,6 +145,15 @@ MENU_CSS = ('<style id="hl-onz-menu">.u-urun div{right:auto;left:0;min-width:250
             '.u-mob div a.u-alt{padding-left:24px;font-size:15px}[dir=rtl] .u-mob div a.u-alt{padding-left:10px;padding-right:24px}</style>')
 
 
+# 01.01.2027 madde 7: önizlemede açık kalan Ürünler ve dil menüsü kendiliğinden kapanır (canlıda menü temanındır, bu kod oraya gitmez)
+MENU_KAPAN = ('<script id="hl-onz-kapan">(function(){var m=[].slice.call(document.querySelectorAll(".u-ust details.u-dil"));'
+              'function k(x){m.forEach(function(d){if(d!==x&&d.open)d.open=false;});}'
+              'document.addEventListener("click",function(e){k(e.target.closest&&e.target.closest("details.u-dil"));});'
+              'document.addEventListener("keydown",function(e){if(e.key!=="Escape")return;var a=document.activeElement,d=a&&a.closest&&a.closest("details.u-dil[open]");k();if(d)d.querySelector("summary").focus();});'
+              'var y=0;m.forEach(function(d){d.addEventListener("toggle",function(){if(d.open){y=scrollY;k(d);}});});'
+              'addEventListener("scroll",function(){if(Math.abs(scrollY-y)>40)k();},{passive:true});})();</script>')
+
+
 def urun_menusu(b, L):
     """Üst menüde ilk öğeyi (Ürünler) açılır menüye çevirir, ardından Blog ekler; telefon menüsüne de ekler. Tekrar çalıştırmak güvenli."""
     if 'u-urun' in b or L not in MENU or not MENU[L]['urun']:
@@ -243,6 +252,7 @@ def kabuk(L):
         b = bas + b[h:]
     b = yazi_tipi_basi(b, L)
     b = menu_fiyat(b, L)
+    b = re.sub(r'<script id="hl-onz-kapan">.*?</script>', '', b, flags=re.S).replace('</header>', MENU_KAPAN + '</header>', 1)
     d = b.find('<!doctype')
     h = b.find('</header>')
     e = b.find('</style>', h) + len('</style>')

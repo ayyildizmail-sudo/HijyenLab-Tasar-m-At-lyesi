@@ -502,3 +502,4 @@ Kullanıcı onayladı; çevirilerde bu farklar bilerek korunur:
 - Madde 4: KARGO YALNIZ NUMUNEDE BİZDEN (kullanıcı kararı, son söz). Siparişte kargo müşteriye ait, ayrıntısı fiyat teklifinde yazar. Siteye kısa süre "siparişte kargo bizden" yazılmıştı, geri alındı; Atölye ve panel hesabı değişmez.
 - Madde 5: Türkçe ana sayfa SSS'ye "Siparişte kargo ücreti müşteriye aittir, tutarı teklifinizde yazar." eklendi.
 - Madde 6: Almanca, Rusça, Bulgarca, Yunanca, Fransızca ve İtalyanca tablo ve başlıklarda uzun kelimeler doğru heceden, tireyle bölünür (&shy;). Eklentinin okuduğu başlıklardan gizli tire silinir.
+- Madde 7: Açık kalan Ürünler menüsü yalnız ÖNİZLEME menüsündeydi (canlıda menü temanın); önizlemede dış tıklama, kaydırma, Esc ve öteki menüyle kapanır.
