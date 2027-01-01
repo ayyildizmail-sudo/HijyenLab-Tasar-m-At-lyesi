@@ -18,9 +18,15 @@ A. HER DİLDE (11 dil × 2 ekran)
      - Telefonda "Sayfaya devam et" düğmesi çalışıyor.
   5. Atölyeden deneme talebi (yalnız TR, EN, AR, EL'de) → yönetim panelinde dil etiketiyle görünüyor;
      GA4 DebugView'da hl_atolye_talep var.
-  6. Form (yalnız TR, EN, AR'de): alanları doldurun, EN AZ 3 SANİYE bekleyin, gönderin → WhatsApp dolu mesajla
-     açılıyor; 1 dakika içinde info@hijyenlab.com'a e-posta geliyor (konu: "Web sitesi formu (EN): ...").
-     TR formda bir de "E-posta ile gönder" düğmesini deneyin: WhatsApp açılmaz, "Talebiniz bize ulaştı" yazar, e-posta gelir.
+  6. Form: alanları doldurun, EN AZ 3 SANİYE bekleyin, gönderin. Her denemede 1 dakika içinde info@hijyenlab.com'a
+     e-posta gelmeli (konu: "Web sitesi formu (EN): ...").
+     TR: "WhatsApp ile gönder" → WhatsApp dolu mesajla açılır. "E-posta ile gönder" → WhatsApp açılmaz, formun altında
+     "Talebiniz bize ulaştı" yazar.
+     Diğer 10 dil: ilk düğme (EN'de "Send") → WhatsApp AÇILMAZ, formun altında teşekkür yazısı çıkar. İkinci düğme
+     (EN'de "Send via WhatsApp") → WhatsApp dolu mesajla açılır.
+     E-posta alanına "deneme@firma" yazın: form gitmemeli, geçerli adres uyarısı çıkmalı.
+     "Baskısız fiyat alın" ve numunedeki "veya e-postayla isteyin" bağlantılarına basın: formdaki mesaj kutusu, konusu
+     yazılı olarak açılmalı.
      Telefon alanına "abc" yazın: form gitmemeli, "Lütfen geçerli bir telefon numarası yazın." uyarısı çıkmalı.
      Not: 10 dakika içinde aynı bilgisayardan 6. gönderim reddedilir. Aynı mesaj 1 dakika içinde WhatsApp düğmesiyle
      yeniden gönderilirse ikinci e-posta gelmez. İkisi de koruma, hata değil.

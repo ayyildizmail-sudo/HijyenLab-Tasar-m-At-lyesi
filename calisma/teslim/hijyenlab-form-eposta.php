@@ -60,7 +60,10 @@ function hijyenlab_form_talep(WP_REST_Request $r) {
     if ($say >= 5) return new WP_REST_Response(array('ok' => false, 'hata' => 'cok'), 429);
     $gun_key = ($supheli ? 'hl_form_sup_' : 'hl_form_gun_') . wp_date('Ymd');
     $gun = (int) get_transient($gun_key);
-    if ($gun >= ($supheli ? 20 : 150)) return new WP_REST_Response(array('ok' => false, 'hata' => 'cok'), 429);
+    if ($gun >= ($supheli ? 20 : 150)) {
+        if (!$supheli) hijyenlab_form_uyar('sinir');
+        return new WP_REST_Response(array('ok' => false, 'hata' => 'cok'), 429);
+    }
 
     // E-posta düz metindir; etiket ayıklanmaz (yoksa "<5000" yazan müşterinin mesajının devamı silinirdi). Yalnız kontrol karakterleri çıkar.
     $mesaj = wp_check_invalid_utf8((string) $r->get_param('m'), true);
@@ -69,8 +72,6 @@ function hijyenlab_form_talep(WP_REST_Request $r) {
     if (mb_strlen($mesaj) < 10) {
         return new WP_REST_Response(array('ok' => false), 400);
     }
-    set_transient($key, $say + 1, 10 * MINUTE_IN_SECONDS);
-    set_transient($gun_key, $gun + 1, DAY_IN_SECONDS);
 
     $dil   = preg_replace('/[^a-z\-]/i', '', (string) $r->get_param('dil'));
     $sayfa = esc_url_raw(home_url((string) $r->get_param('s')));
@@ -90,6 +91,47 @@ function hijyenlab_form_talep(WP_REST_Request $r) {
 
     $konu = ($supheli ? '[ŞÜPHELİ] ' : '') . 'Web sitesi formu' . ($dil && $dil !== 'tr' ? ' (' . strtoupper($dil) . ')' : '') . ': yeni talep';
     $ok   = wp_mail($alici, $konu, $govde, $basliklar);
+    // Sayaç yalnız gönderilen e-postada artar: gönderim hatası müşterinin hakkını tüketmez.
+    if ($ok) {
+        set_transient($key, $say + 1, 10 * MINUTE_IN_SECONDS);
+        set_transient($gun_key, $gun + 1, DAY_IN_SECONDS);
+        delete_option('hijyenlab_form_uyari');
+    } else {
+        hijyenlab_form_uyar('hata');
+    }
 
     return new WP_REST_Response(array('ok' => (bool) $ok), $ok ? 200 : 500);
 }
+
+/*
+ * Form çalışmazsa firmanın haberi olsun (müşteri bilgisi yazılmaz; yalnız sayı ve saat):
+ *   - WordPress yönetiminin üstünde kırmızı uyarı çıkar; ilk başarılı gönderimde kendiliğinden kalkar.
+ *   - 6 saatte en fazla bir kez, SMTP eklentisine bağlı olmayan kısa bir uyarı e-postası denenir.
+ */
+function hijyenlab_form_uyar($neden) {
+    $u = get_option('hijyenlab_form_uyari');
+    if (!is_array($u) || $u['neden'] !== $neden) $u = array('neden' => $neden, 'sayi' => 0);
+    $u['sayi']++;
+    $u['zaman'] = time();
+    update_option('hijyenlab_form_uyari', $u, false);
+    if (get_transient('hl_form_uyari_eposta')) return;
+    set_transient('hl_form_uyari_eposta', 1, 6 * HOUR_IN_SECONDS);
+    if (function_exists('mail')) {
+        @mail('info@hijyenlab.com', '=?UTF-8?B?' . base64_encode('UYARI: Web sitesi formu çalışmıyor') . '?=',
+            hijyenlab_form_uyari_metni($u) . "\n\n" . home_url('/'),
+            "From: info@hijyenlab.com\r\nMIME-Version: 1.0\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: 8bit");
+    }
+}
+
+function hijyenlab_form_uyari_metni($u) {
+    $z = wp_date('d.m.Y H:i', $u['zaman']);
+    return $u['neden'] === 'sinir'
+        ? "Web sitesi formu bugünkü 150 mesaj sınırına ulaştı; {$u['sayi']} mesaj kabul edilmedi (son: $z). Gelen kutusunda istenmeyen mesajlar varsa webmaster'a haber verin."
+        : "Web sitesi formundan gelen {$u['sayi']} mesaj info@hijyenlab.com adresine gönderilemedi (son deneme: $z). WP Mail SMTP ayarını kontrol edin ve formdan bir deneme gönderin.";
+}
+
+add_action('admin_notices', function () {
+    $u = get_option('hijyenlab_form_uyari');
+    if (!is_array($u) || empty($u['sayi']) || !current_user_can('edit_pages')) return;
+    echo '<div class="notice notice-error"><p><b>HijyenLab form uyarısı:</b> ' . esc_html(hijyenlab_form_uyari_metni($u)) . '</p></div>';
+});

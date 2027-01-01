@@ -263,7 +263,7 @@ function hlk_fiyat_metni($d) {
     return isset($m[$d]) ? $m[$d] : $m['en'];
 }
 add_filter('wp_nav_menu_items', function ($items, $args) {
-    if (is_admin() || !hlk_ayar('menu_fiyat')) return $items;
+    if (is_admin() || !hlk_ayar('menu_fiyat') || !hlk_menu_hazir(hlk_dil())) return $items;
     $yer = (is_object($args) && !empty($args->theme_location)) ? (string) $args->theme_location : '';
     if (!in_array($yer, array('primary', 'split_right', 'mobile', 'side', 'popup', 'fullscreen'), true)) return $items;
     if (strpos($items, '#hl-atolye-uygulama') !== false) return $items;
@@ -288,12 +288,18 @@ function hlk_menu($d) {
     if ($m === null) $m = json_decode((string) @file_get_contents(HLK_DIR . 'menu.json'), true);
     return is_array($m) && isset($m[$d]['urunler'], $m[$d]['alt'], $m[$d]['diger']) ? $m[$d] : null;
 }
+// Yeni menü ve "Fiyat alın" düğmesi, o dilin yeni ana sayfası kurulunca görünür (kurulum sürerken olmayan sayfalara bağlanmasın).
+function hlk_menu_hazir($d) {
+    static $h = array();
+    if (!isset($h[$d])) { $id = hlk_ana_sayfa_id($d); $h[$d] = $id && get_post_meta($id, '_hlk_ana', true); }
+    return $h[$d];
+}
 function hlk_menu_yeri($args) {
     return is_object($args) && !empty($args->theme_location) && in_array((string) $args->theme_location, array('primary', 'mobile'), true);
 }
 // Yeni dillerde (el, bg, it) çevrilmiş menü yoksa tema menüyü hiç basmaz: en az bir öğesi olan başka bir menü çerçeve olarak kullanılır.
 add_filter('wp_nav_menu_args', function ($a) {
-    if (is_admin() || !hlk_ayar('menu_urunler') || !hlk_menu_yeri((object) $a) || !hlk_menu(hlk_dil())) return $a;
+    if (is_admin() || !hlk_ayar('menu_urunler') || !hlk_menu_yeri((object) $a) || !hlk_menu(hlk_dil()) || !hlk_menu_hazir(hlk_dil())) return $a;
     $yer = get_nav_menu_locations();
     $id = !empty($yer[$a['theme_location']]) ? (int) $yer[$a['theme_location']] : 0;
     if ($id && ($m = wp_get_nav_menu_object($id)) && $m->count > 0) return $a;
@@ -306,7 +312,7 @@ add_filter('wp_nav_menu_args', function ($a) {
     return $a;
 }, 99);
 add_filter('wp_nav_menu_objects', function ($ogeler, $args) {
-    if (is_admin() || !hlk_ayar('menu_urunler') || !hlk_menu_yeri($args) || !$ogeler || !($m = hlk_menu(hlk_dil()))) return $ogeler;
+    if (is_admin() || !hlk_ayar('menu_urunler') || !hlk_menu_yeri($args) || !$ogeler || !($m = hlk_menu(hlk_dil())) || !hlk_menu_hazir(hlk_dil())) return $ogeler;
     foreach ($ogeler as $o) if (strpos((string) $o->url, $m['alt'][0][1]) !== false) return $ogeler; // menü elle kurulmuş
     $kok = rtrim((string) get_option('home'), '/');
     $simdi = trailingslashit((string) wp_parse_url(isset($_SERVER['REQUEST_URI']) ? $_SERVER['REQUEST_URI'] : '/', PHP_URL_PATH));
@@ -792,7 +798,7 @@ function hlk_hazirlik($kapat = array()) {
     // sürekli ayarlar
     foreach (array('baslik_kodu', 'site_duzeltmeleri', 'form', 'impressum', 'xdefault_en', 'menu_fiyat', 'menu_urunler') as $k) hlk_ayar_yaz($k, true);
     $s[] = array('tamam', 'Başlık kodu (çerez izni + Google Analytics + şirket bilgisi), telefonda yakınlaştırma, tel: bağlantısı, Impressum bağlantısı, form → e-posta, hreflang x-default → İngilizce ve menüde petrol mavisi "Fiyat alın" düğmesi açıldı.');
-    $s[] = array('tamam', '11 dilin menüsü hazır: Ürünler (6 alt sayfa), Blog ve bölüm bağlantıları eklentiden gelir; Görünüm → Menüler\'e bir şey eklemeyin.');
+    $s[] = array('tamam', '11 dilin menüsü hazır: her dilde yeni ana sayfa kurulunca Ürünler (6 alt sayfa), Blog ve bölüm bağlantıları eklentiden gelir; Görünüm → Menüler\'e bir şey eklemeyin.');
     // WPCode'daki eski başlık kodu: çift olmasın
     global $wpdb;
     $eski = $wpdb->get_col("SELECT ID FROM {$wpdb->posts} WHERE post_type='wpcode' AND post_status='publish' AND (post_content LIKE '%TEK BAŞLIK KODU%' OR post_content LIKE '%hijyenlab_form_talep%')");
@@ -1062,6 +1068,17 @@ function hlk_ana_meta_anahtarlari() {
         '_yoast_wpseo_meta-robots-noindex', '_hlk_kare');
 }
 
+// Bir dilde henüz yayında olmayan ürün ve blog sayfaları. Aynı adreste elle açılmış, yayında bir sayfa varsa eksik sayılmaz.
+function hlk_eksik_sayfalar($dil) {
+    $r = array();
+    foreach (hlk_sayfa_listesi($dil) as $x) {
+        $id = hlk_bul($x['grup'], $dil);
+        if (!$id) $id = hlk_cakisma($x['slug'], $x['ebeveyn'] !== '' ? hlk_bul($x['ebeveyn'], $dil) : 0, $dil);
+        if (!$id || get_post_status($id) !== 'publish') $r[] = $x['adres'];
+    }
+    return $r;
+}
+
 // Adım 3: bir dilin ana sayfası (eskisi yedeklenir; "Geri al" ile döner)
 function hlk_ana_kur($dil) {
     $x = null;
@@ -1073,6 +1090,9 @@ function hlk_ana_kur($dil) {
     if (!hlk_wpml() && $dil !== 'tr') return array(array('hata', 'WPML yok: yalnızca Türkçe kurulabilir.'));
     $html = hlk_html($x);
     if ($html === '') return array(array('hata', strtoupper($dil) . ': ana sayfa dosyası okunamadı.'));
+    // 01.01.2027: bu dilin ürün ya da blog sayfası eksikse ana sayfa DEĞİŞTİRİLMEZ (yeni ana sayfa olmayan sayfalara bağlanmasın)
+    $eksik = hlk_eksik_sayfalar($dil);
+    if ($eksik) return array(array('hata', strtoupper($dil) . ' ana sayfası DEĞİŞTİRİLMEDİ, eskisi duruyor: ' . count($eksik) . ' sayfa henüz yayında değil (' . implode(', ', array_slice($eksik, 0, 3)) . (count($eksik) > 3 ? ' …' : '') . '). Önce bu dilin "Sayfaları kur", sonra "Ana sayfayı değiştir" düğmesine basın.'));
     hlk_kses_kapat();
     $id = hlk_ana_sayfa_id($dil);
     if (!$id) {
@@ -1495,7 +1515,7 @@ function hlk_sayfa() {
     foreach (hlk_durum() as $d) echo '<li>' . $ikon[$d[0]] . ' ' . esc_html($d[1]) . '</li>';
     echo '</ul>';
     echo '<h2>Tek düğme</h2>' . hlk_kapat_kutulari() . '<p><button id="hlk-hepsi" class="button button-primary button-hero">Hepsini kur (yaklaşık 15–25 dakika)</button></p>';
-    echo '<p style="max-width:900px;color:#555">Sırası: 1) Hazırlık → 2) her dilde ürün sayfaları ve blog → 3) her dilde ana sayfa → 4) her sayfanın açılıp açılmadığının kontrolü. Sekmeyi kapatmayın; bitince aşağıda özet çıkar. '
+    echo '<p style="max-width:900px;color:#555">Sırası: 1) Hazırlık → 2) her dilde ürün sayfaları ve blog → 3) her dilde ana sayfa (sayfaları eksik kalan dilde ana sayfa değiştirilmez, eskisi durur) → 4) her sayfanın açılıp açılmadığının kontrolü. Sekmeyi kapatmayın; bitince aşağıda özet çıkar. '
         . 'Yarıda kalırsa düğmeye yeniden basın; kurulmuş olanlar yalnızca güncellenir, yarım kalanlar (taslak) tamamlanır.</p>';
     echo '<h2>Dil dil</h2><p><button class="button hlk-tek" data-adim="hazirlik">1. Hazırlık (bütün site; yukarıdaki kutulara bakar)</button></p><div id="hlk-tablo">' . hlk_durum_tablosu() . '</div>';
     echo '<h2>Sonuç</h2><div id="hlk-ozet" style="max-width:900px;font-size:14px;margin-bottom:8px"></div><div id="hlk-log" role="log" aria-live="polite" style="max-width:900px;max-height:520px;overflow:auto;background:#fff;border:1px solid #ccd0d4;padding:10px;font:13px/1.6 monospace;white-space:pre-wrap">Henüz bir şey yapılmadı.</div>';
@@ -1524,7 +1544,7 @@ function koptu(){ say.hata++; yaz('❌ Bağlantı koptu: sunucudan yanıt gelmed
 function durdu(){ ozet.innerHTML='<b>Durdu.</b> ❌ Hazırlık hata verdi. Yeni sayfalar kurulmadı, ana sayfalar değiştirilmedi. Aşağıdaki ❌ satırlarını okuyun, sorunu giderip "Hepsini kur" düğmesine yeniden basın.'; mesgul=false; }
 async function yurut(is){ if(!basla())return; try{ if(await is()==='dur'){ durdu(); return; } }catch(e){ koptu(); return; } bitti(); }
 function basla(){ if(mesgul)return false; mesgul=true; say={tamam:0,uyari:0,hata:0,bilgi:0}; ozet.textContent='Çalışıyor… sekmeyi kapatmayın.'; return true; }
-document.getElementById('hlk-hepsi').onclick=function(){ yurut(async function(){ await calis('hazirlik'); if(say.hata) return 'dur'; for(var i=0;i<D.length;i++) await calis('sayfalar',D[i]); for(i=0;i<D.length;i++) await calis('ana',D[i]); for(i=0;i<D.length;i++) await calis('kontrol',D[i]); }); };
+document.getElementById('hlk-hepsi').onclick=function(){ yurut(async function(){ await calis('hazirlik'); if(say.hata) return 'dur'; var atla={},i,h; for(i=0;i<D.length;i++){ h=say.hata; await calis('sayfalar',D[i]); if(say.hata>h) atla[D[i]]=1; } for(i=0;i<D.length;i++){ if(atla[D[i]]) yaz('⚠️ '+D[i].toUpperCase()+' ana sayfası DEĞİŞTİRİLMEDİ, eskisi duruyor: bu dilin sayfalarında hata var. Önce "Sayfaları kur", sonra "Ana sayfayı değiştir".'),say.uyari++; else await calis('ana',D[i]); } for(i=0;i<D.length;i++) await calis('kontrol',D[i]); }); };
 function bagla(){ document.querySelectorAll('.hlk-tek').forEach(function(b){ b.onclick=function(){ if(b.dataset.adim==='ana' && !confirm(b.dataset.dil.toUpperCase()+' ana sayfası yeni tasarımla değiştirilsin mi? (Eskisi yedeklenir.)'))return; yurut(function(){ return calis(b.dataset.adim,b.dataset.dil); }); }; }); }
 bagla();
 document.getElementById('hlk-geri').onclick=function(){ if(!confirm('Eklentinin kurduğu bütün sayfalar çöp kutusuna taşınsın; ana sayfalar, kapatılan eklentiler ve Hazırlığın değiştirdiği ayarlar eski hâline dönsün mü?'))return; yurut(function(){ return calis('geri_al'); }); };

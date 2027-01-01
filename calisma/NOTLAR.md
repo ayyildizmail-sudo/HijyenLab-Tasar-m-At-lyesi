@@ -485,3 +485,12 @@ Kullanıcı onayladı; çevirilerde bu farklar bilerek korunur:
 - Atölye: hl_atolye_hazir gelince iframe.focus({preventScroll:true}) (ana sayfalar).
 - Kayma ölçümü (cls.js, 17 sayfa, 390/1280): en kötü 0,324 → 0,021; çoğu 0,000–0,005.
 - 18.12.2026 · KALICI (kullanıcı teyidi): Türkçe dışındaki dillerde iletişim e-posta ile. Telefon yalnızca alt bilgide; ilk ekranda WhatsApp + e-posta, alt şeritte WhatsApp + e-posta; üst menüye telefon düğmesi EKLENMEZ. Denetim 5 madde 3 bu nedenle kapatıldı.
+
+## 01.01.2027 · Son denetim düzeltmeleri (kullanıcı: "Başla, denetim listesinde kalanları düzelt")
+- Sıcak paket: "garson doğrudan misafire sunar" sözü 11 dilde kalktı; maşayla alınır, kısa süre bekletilir, sıcaklığı kontrol edilir, tepsiyle sunulur. 36 ürün PDF'i aynı sözlerle yenilendi.
+- "Yoğun saatlerde de yeter", "yıllarca sorunsuz çalışır", "renk sayısı fiyatı etkiler" ve "toplam yalnızca adetle artar" yazılmaz; ilk logolu siparişte bir kez klişe ücreti vardır.
+- Renkli zemin tablosu: ıslak mendil 10.000, oshibori 3.000. Uçakta servis: yemekten önce ve inişten önce. DE ısıtıcı indirimi Feuchttücher ile.
+- `araclar/form_dugme.py`: mendil yazılarının düğmesi ?urun=BM21; "Baskısız fiyat alın" ve numune e-posta bağlantısı formu hazır mesajla açar; uzantısız e-posta kabul edilmez.
+- Form PHP: sayaç yalnız gönderilen e-postada artar; gönderim hatasında ya da günlük sınırda WordPress'te kırmızı uyarı + 6 saatte en çok bir kısa e-posta (müşteri bilgisi yok).
+- Eklenti: sayfası eksik dilin ana sayfası değişmez; yeni menü o dilin yeni ana sayfası kurulunca görünür.
+- Durdur/başlat düğmeleri KALDIRILDI ve bir daha önerilmez (18.12 notları geçersiz).

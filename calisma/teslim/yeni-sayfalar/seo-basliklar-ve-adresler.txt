@@ -60,7 +60,7 @@ EN  Adres:     /en/hot-towel-warmer/
     Açıklama:  BM41 hot towel warmer keeps packed wet towels and oshibori at about 70–80°C by thermostat. Holds 60–70 packs, two stainless steel baskets, UV lamp.
 
 DE  Adres:     /de/heisstuchwaermer/
-    Başlık:    Heißtuchwärmer BM41 · Wärmer für Erfrischungstücher
+    Başlık:    Heißtuchwärmer BM41 · Wärmer für Feuchttücher
     Açıklama:  Der Heißtuchwärmer BM41 hält verpackte Feuchttücher und Oshibori per Thermostat bei ca. 70–80 °C. 60–70 Päckchen, zwei Edelstahlkörbe, UV-Lampe.
 
 FR  Adres:     /fr/rechauffeur-serviettes-chaudes/
@@ -108,7 +108,7 @@ EN  Adres:     /en/hot-cold-towel-service/
 
 DE  Adres:     /de/heisse-und-kalte-tuecher/
     Başlık:    Heiße und kalte Tücher für Restaurants und Hotels
-    Açıklama:  Ein Tuch, zwei Arten zu empfangen: im Winter heiß bei 70–80 °C, im Sommer kalt bei +4 °C. Mit gerollten und gefalteten Feuchttüchern und Oshibori mit Logo.
+    Açıklama:  Ein Tuch, zwei Servierarten: im Winter heiß bei 70–80 °C, im Sommer kalt bei +4 °C. Mit gerollten und gefalteten Feuchttüchern und Oshibori mit Logo.
 
 FR  Adres:     /fr/serviettes-chaudes-et-froides/
     Başlık:    Serviettes chaudes et froides : restaurants et hôtels

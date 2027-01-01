@@ -11,12 +11,12 @@
 - Koku seçenekleri: Flambeau çiçeği, Limon, Bodrum Mandalinası, Yeşil Çay.
 
 ## En az sipariş
-- Türkiye: logolu rulo 5.200 adet (25×25 cm'de 5.000), katlı 5.000, ıslak mendil 10.000, oshibori 3.000; renkli zeminde rulo ve katlı 10.000; baskısız ürünlerde 1 koli. Markaya özel koku 20.000 (oshibori 10.000) adetten itibaren. Numune kargosu ücretsiz.
+- Türkiye: logolu rulo 5.200 adet (25×25 cm'de 5.000), katlı 5.000, ıslak mendil 10.000, oshibori 3.000; renkli zeminde oshibori 3.000, diğer ürünler 10.000; baskısız ürünlerde 1 koli. Markaya özel koku 20.000 (oshibori 10.000) adetten itibaren. Numune kargosu ücretsiz.
 - Yurt dışı: en az 1 palet (36 koli; ürünler karışık olabilir): rulo 14.400 (25×25 cm'de 18.000), katlı 22.500, ıslak mendil 36.000, oshibori 9.000 adet. Numune ücretsiz, kargo ücreti müşteriye ait; uluslararası kargo süresi üretim süresine dahil değildir.
 
 ## Sipariş ve fiyat
 - Türkçe sitede fiyat, Tasarım Atölyesi'nde (https://atolye.hijyenlab.com/) ürün ve adet seçilip logo yüklenerek alınır. Logo WhatsApp'tan (+90 542 569 98 69) ya da e-postayla (info@hijyenlab.com) da gönderilebilir. Üyelik gerekmez, teklif bağlayıcı değildir.
-- Logolu ambalaj tasarımı ve fiyat teklifi en geç 2 saatte ücretsiz hazırlanır; onaylanana kadar değişiklik ücretsizdir.
+- Türkiye'de fiyat Tasarım Atölyesi'nde anında görünür, logolu ambalaj tasarımı en geç 2 saatte ücretsiz hazırlanır. Yurt dışında tasarım ve fiyat teklifi en geç 2 saatte gönderilir. Tasarım onaylanana kadar değişiklik ücretsizdir.
 - Üretim süresi: tasarım onayından sonra yaklaşık 25 gün, tekrar siparişte yaklaşık 20 gün.
 - Ücretsiz numune: kargoyla gönderilir.
 - Kurumsal fatura (e-fatura) kesilir.
@@ -113,7 +113,7 @@ Pages:
 HijyenLab ist ein Hersteller von Erfrischungstüchern, Feuchttüchern und Oshibori mit Logo. Mindestbestellmenge für den Export: 1 Palette (36 Kartons, verschiedene Produkte kombinierbar). Verpackungsentwurf und Angebot innerhalb von 2 Stunden, kostenlos.
 - [Erfrischungstücher mit Logo – Hersteller](https://www.hijyenlab.com/de/)
 - [Oshibori-Tücher mit Logo · 100 % Baumwolle](https://www.hijyenlab.com/de/oshibori-tuecher/)
-- [Heißtuchwärmer BM41 · Wärmer für Erfrischungstücher](https://www.hijyenlab.com/de/heisstuchwaermer/)
+- [Heißtuchwärmer BM41 · Wärmer für Feuchttücher](https://www.hijyenlab.com/de/heisstuchwaermer/)
 - [Heiße und kalte Tücher für Restaurants und Hotels](https://www.hijyenlab.com/de/heisse-und-kalte-tuecher/)
 - [Gerollte Feuchttücher mit Logo · 25×30 cm](https://www.hijyenlab.com/de/gerollte-feuchttuecher/)
 - [Gefaltete Feuchttücher mit Logo 20×25 cm](https://www.hijyenlab.com/de/gefaltete-feuchttuecher/)
