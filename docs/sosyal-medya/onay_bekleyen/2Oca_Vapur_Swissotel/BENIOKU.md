@@ -1,6 +1,6 @@
 # 2 Ocak 2027, 10:30 · "Vapur. Vapur. Islak havlu." (Swissôtel)
 
-12,3 saniye, Reels 9:16 ve X 4:5. Durum: kullanıcı onayı bekliyor. Vinçli "Dev paket" videosunun yerine yapıldı (o sürüm beğenilmedi).
+12,3 saniye, Reels 9:16 ve X 4:5. Durum: kullanıcı beğenmedi (gerçekçi değil, fazla basit), paylaşılmaz. Vinçli "Dev paket" videosunun yerine yapıldı (o sürüm beğenilmedi).
 
 - Galata ve vapurlar: Mixkit 4004, Stock Video Free License (ticari kullanım serbest). Vapur ve firma adları silindi.
 - Mixkit'te "Restricted License" yazan klipler yalnız kişisel kullanım içindir, şirket paylaşımında kullanılmaz. Her klibin sayfasından bakılır.

@@ -13,7 +13,7 @@ Sosyal medya oturumu günceller, Claude Duet buradan okuyup kullanıcıya **payl
 | 31 Ara Perşembe | 19:30 | 20:00 Instagram, 20:05 X | 12 dilli yılbaşı videosu | Paylaşıldı (erken, 18:45 civarı), hatırlatma gerekmez |
 | 31 Ara Perşembe | 23:25 | 23:55 Story | gorseller/story/31_Mutlu_Yillar_2027_story.jpg | Hazır |
 | 1 Oca Cuma | 19:30 | 20:00 Instagram, 20:05 X | Yılın ilk gönderisi: Room 2027 (gorseller/27_Oda_2027.png) | Paylaşıldı |
-| 2 Oca Cumartesi | 10:00 | 10:30 Instagram Reels, 10:35 X, 10:45 Story | "Vapur. Vapur. Islak havlu." Swissôtel videosu (onay_bekleyen/2Oca_Vapur_Swissotel) | Kullanıcının son onayı bekleniyor |
+| 2 Oca Cumartesi | 10:00 | 10:30 | Boş | Paylaşım yok. Vapur videosu beğenilmedi, yerine üç boyutlu film hazırlanıyor; hatırlatma gerekmez |
 | 2 Oca Cumartesi | 12:00 | 12:30 Instagram | Hacı Cevat lokum | Müşteri cevabı bekleniyor, gelmeden paylaşılmaz |
 | 2 Oca Cumartesi | 12:00 | 12:30 Instagram | Yedek: "Siparişiniz nasıl gelir?" | Kullanıcının kararı bekleniyor, görseller yenilenecek |
 | 2 Oca Cumartesi | 19:30 | 20:00 Instagram Reels, 20:05 X, 20:15 Story | "Sırada sizin logonuz var." otel videosu (onay_bekleyen/2Oca_Sira_Sizin_Logonuzda) | Kullanıcının son onayı bekleniyor |
