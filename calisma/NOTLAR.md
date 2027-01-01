@@ -500,3 +500,4 @@ Kullanıcı onayladı; çevirilerde bu farklar bilerek korunur:
 - Madde 2: Webmaster talimatı 1.4: ?urun= ve ?numune= adresleri de hazır kopyadan açılır (WPFC_CACHE_QUERYSTRING_PARAMS).
 - Madde 3: Telefonda kapatılan atölye yenilemede açılmaz; geri tuşu gelinen sayfaya döner (11 dil).
 - Madde 4: KARGO YALNIZ NUMUNEDE BİZDEN (kullanıcı kararı, son söz). Siparişte kargo müşteriye ait, ayrıntısı fiyat teklifinde yazar. Siteye kısa süre "siparişte kargo bizden" yazılmıştı, geri alındı; Atölye ve panel hesabı değişmez.
+- Madde 5: Türkçe ana sayfa SSS'ye "Siparişte kargo ücreti müşteriye aittir, tutarı teklifinizde yazar." eklendi.
