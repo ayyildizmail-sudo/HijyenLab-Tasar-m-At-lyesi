@@ -511,3 +511,4 @@ Kullanıcı onayladı; çevirilerde bu farklar bilerek korunur:
 - Madde 13: Ana sayfada toptan satış cevabına "spa" eklendi (11 dil, şema dahil).
 - Madde 14: MİKRODALGA (kullanıcı kararı): paketler kapalıyken ve TOPLUCA konur, tek tek değil. Ürün sayfalarındaki cevaba eklendi (11 dil).
 - Madde 15: Türkçe yat ve uçak yazısına baskısız oshibori 1 koli (250 adet), yaklaşık 5 gün bilgisi eklendi; yabancı dillerde yok (orada en az 1 palet).
+- Madde 16: AMBALAJ GÖRSELİ GECE VE HAFTA SONU DA EN GEÇ 2 SAATTE (kullanıcı teyidi). Sitede değişiklik yok; bir daha sorulmaz.
