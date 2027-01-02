@@ -534,3 +534,4 @@ Kullanıcı onayladı; çevirilerde bu farklar bilerek korunur:
 - Madde 35: 10 yabancı dilde ana sayfa "Fiyat nasıl alırım?" cevabı Tasarım Atölyesi + "en geç 2 saatte" içeriyor (sayfa + şema).
 - Madde 36: "Klişe ücreti her siparişte alınır mı?" cevabı 11 dilde: ücret yalnız ilk logolu siparişte bir kez (ana sayfa TR, ürün sayfaları, blog 06).
 - Madde 37: 10 yabancı dilde ürün ve blog sayfalarının alt şeridindeki E-posta düğmesi hazır konu (ürün – fiyat teklifi; blogda genel) ve WhatsApp cümlesiyle açılır.
+- Madde 38: blog tablolarında text-align:start; Arapça (sağdan sola) tablolar sağa yaslanır, öbür diller aynı.

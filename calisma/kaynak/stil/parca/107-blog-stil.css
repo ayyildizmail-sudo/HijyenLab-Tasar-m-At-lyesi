@@ -19,7 +19,7 @@
 .hl-blog .ikili img{width:100%;height:auto;aspect-ratio:1;object-fit:contain}.hl-blog .ikili div{text-align:center;font-size:14px;color:var(--gri)}
 .hl-blog .tablo{overflow-x:auto;margin:16px 0}
 .hl-blog table{width:100%;border-collapse:collapse;font-size:16px;border:0}
-.hl-blog th,.hl-blog td{text-align:left;padding:10px 12px;border:0;border-bottom:1px solid #e6ebf5;background:none}
+.hl-blog th,.hl-blog td{text-align:start;padding:10px 12px;border:0;border-bottom:1px solid #e6ebf5;background:none}
 .hl-blog th{color:var(--lac)}
 .hl-blog .cta{background:var(--lac);color:#fff;border-radius:22px;padding:22px 24px;margin:24px 0 0}
 .hl-blog .cta b{display:block;font-size:21px}

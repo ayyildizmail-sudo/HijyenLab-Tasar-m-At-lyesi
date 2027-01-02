@@ -17,7 +17,7 @@
 .hl-blog figcaption{font-size:14.5px;color:var(--gri);margin-top:8px}
 .hl-blog .tablo{overflow-x:auto;margin:16px 0}
 .hl-blog table{width:100%;border-collapse:collapse;font-size:16px;border:0}
-.hl-blog th,.hl-blog td{text-align:left;padding:10px 12px;border:0;border-bottom:1px solid #e6ebf5;background:none}
+.hl-blog th,.hl-blog td{text-align:start;padding:10px 12px;border:0;border-bottom:1px solid #e6ebf5;background:none}
 .hl-blog th{color:var(--lac)}
 .hl-blog .cta{background:var(--lac);color:#fff;border-radius:22px;padding:22px 24px;margin:24px 0 0}
 .hl-blog .cta b{display:block;font-size:21px}
