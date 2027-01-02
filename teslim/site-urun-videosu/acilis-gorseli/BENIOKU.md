@@ -8,7 +8,7 @@ Henüz onaylanmadı, siteye eklenmedi. Kararı kullanıcı verir.
 
 ## Hareketli deneme (`hareketli/`)
 
-Onay bekliyor, siteye eklenmedi.
+Kullanıcı: fikir fena değil ama beğenilmedi (yapay, kopuk, boş, yerleşimi zayıf, havlu kalın ve plastik gibi). Yerine `../tek-hikaye/`.
 
 - `havlu_acilis.mp4`: 920x844, 6,3 sn, sessiz, yazısız, yaklaşık 0,75 MB. Rulo açılır, ikiye katlı havlu yana açılır, açık havluda durur. Bölüm ekrana gelince yüklenir ve bir kez oynar.
 - `ilk_kare.webp`, `son_kare.webp`: yüklenene kadar ve hareket kapalıysa görünen kareler. `paket_ve_rulo.webp`: soldaki sabit kısım.
