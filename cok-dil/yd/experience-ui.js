@@ -48,7 +48,9 @@
     change.onclick = () => doc.getElementById('unifiedUpload')?.click();
     const ask = doc.createElement('button'); ask.type = 'button'; ask.id = 'uploadRecoveryHelp'; ask.className = 'outline'; ask.textContent = 'Yardım iste';
     ask.onclick = () => doc.getElementById('contactWhatsApp')?.click();
-    actions.append(change, ask);
+    const price = doc.createElement('button'); price.type = 'button'; price.id = 'uploadRecoveryPrice'; price.className = 'primary'; price.textContent = 'Fiyatı gör →'; price.hidden = true;
+    price.onclick = () => { help.hidden = true; root.HijyenLabLogoFiles?.continueWithPrice?.(); };
+    actions.append(price, change, ask);
     const details = doc.createElement('details'); const summary = doc.createElement('summary'); summary.textContent = 'Hata ayrıntısı';
     const original = doc.createElement('p'); original.id = 'uploadRecoveryOriginal'; details.append(summary, original);
     help.append(errorText, actions, details); progress.after(help);
@@ -56,7 +58,9 @@
     renderStatus = error => {
       help.hidden = !error;
       if (error) {
-        errorText.textContent = error.short; original.textContent = error.raw; details.open = false;
+        const held = root.HijyenLabLogoFiles?.held?.(error.raw) === true;
+        errorText.textContent = held ? 'Dosyanız eklendi. Bu dosya ekranda gösterilemiyor; logonuzu pakete ekibimiz yerleştirir. Fiyat alıp talebinizi gönderebilirsiniz.' : error.short;
+        price.hidden = !held; details.hidden = held; original.textContent = error.raw; details.open = false;
         if (error.raw !== previousUploadError) root.HijyenLabResponsiveJourney?.reveal('uploadRecovery');
       }
       previousUploadError = error?.raw || '';

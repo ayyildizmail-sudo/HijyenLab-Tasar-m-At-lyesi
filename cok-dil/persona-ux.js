@@ -11,7 +11,8 @@
   function productFacts(product, mode) {
     if (product.id === 'OSHIBORI') return [
       'Oshibori · Açılmış havlu: ' + product.towelDimensions.map(number).join(' × ') + ' cm. Bu ölçü ambalaj ölçüsü değildir.',
-      product.material + ' · Havlu başına ' + number(product.weightGramsPerTowel) + ' g · ' + product.productionCity + ' üretimi · ' + number(product.priceRules.unitsPerBox) + ' adet / koli.',
+      product.material + ' · Havlu başına ' + number(product.weightGramsPerTowel) + ' g · ' + (root.HLI18n && root.HLI18n.lang !== 'tr' ? '' : product.productionCity + ' üretimi · ') + // üretim yeri yalnız Türkçede yazar
+         number(product.priceRules.unitsPerBox) + ' adet / koli.',
       'Yeşil çay ilk öneridir; dört kokunun tamamı seçilebilir. ' + (mode === 'unprinted' ? 'Beyaz, baskısız ambalaj · Baskı kalıbı (klişe) uygulanmaz.' : 'Ambalaj önizlemesi baskıya hazır dosya değildir.')
     ];
     return [

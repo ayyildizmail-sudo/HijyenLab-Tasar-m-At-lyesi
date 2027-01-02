@@ -111,18 +111,19 @@
     for (const c of [cartons, country, company, name, email, phone, consent]) { c.addEventListener('input', refresh); c.addEventListener('change', refresh); }
     send.addEventListener('click', submit);
   }
+  function logoFiles() { return unprinted() ? [] : root.HijyenLabLogoFiles?.files?.() || []; }
   function cartonsValue() { const v = Number(panel.controls.cartons.value); return Number.isFinite(v) ? Math.round(v) : NaN; }
   function quoteCodeField() { let code = null; try { code = root.HijyenLabReorder?.code?.(); } catch { code = null; } return typeof code === 'string' && /^HL-[A-HJ-NP-Z2-9]{6}$/.test(code) ? { quoteCode: code } : {}; }
   function finishLabel() { try { return typeof currentFilmFinish === 'function' ? root.FilmFinish.label(currentFilmFinish()) : ''; } catch { return ''; } }
   function customFragrance() { const f = fragranceInfo(); return f && f.id === 'other' ? String(f.customName || '').trim() : ''; }
-  const sentRequests = new Set();
+  const sentRequests = new Set(), logoLost = new Set();
   function requestKey() {
     const c = panel.controls, ground = root.effectiveBackground?.() || '';
     return JSON.stringify([productId(), unprinted(), cartonsValue(), customFragrance() || fragranceInfo()?.id || '', inkLine(), unprinted() ? '' : ground, finishLabel(), root.HijyenLabHeaterOffer?.requestedQuantity(productId()) || 0, c.country.value, contact()]);
   }
   function syncSent() {
     sent = sentRequests.has(requestKey());
-    if (sent && !thanked) say(t('Teşekkürler. Talebiniz alındı; fiyat teklifinizi kısa sürede iletiyoruz.'));
+    if (sent && !thanked) { if (logoLost.has(requestKey())) say(t('Talebiniz alındı, ama logo dosyanız bize ulaşmadı. Lütfen dosyayı buradan gönderin:'), true); else say(t('Teşekkürler. Talebiniz alındı; fiyat teklifinizi kısa sürede iletiyoruz.')); }
     else if (!sent && thanked) say('');
     thanked = sent;
   }
@@ -132,7 +133,7 @@
     const customMin = pure.customCartons(productId());
     if (custom && document.activeElement !== c.cartons && n < customMin) c.cartons.value = String(customMin);
     $('fqProduct').textContent = productLabel() + ' · ' + (unprinted() ? t('Baskısız') : t('Logolu / Baskılı'));
-    $('fqLogoNote').hidden = unprinted();
+    $('fqLogoNote').hidden = unprinted() || logoFiles().length > 0;
     $('fqDelivery').textContent = deliveryText();
     fillMinimum($('fqMinimum'), true);
     const f = fragranceInfo();
@@ -237,7 +238,7 @@
     let value;
     try { const r = await request('/api/lead-capabilities'); if (!r.ok) return null; value = await r.json(); } catch { return null; }
     if (value?.leadEnabled !== true || value.leadConsentVersion !== 'lead-v1') return false;
-    capabilities = value; return true;
+    capabilities = value; root.HijyenLabLogoFiles?.setEnabled(value.logoFiles === true); return true;
   }
   const unconfirmed = new Map();
   async function submit() {
@@ -261,6 +262,11 @@
       if (enabled === null) throw Error('connection');
       const response = await request('/api/leads', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ requestId: unconfirmed.get(content), ...payload }) });
       if (!response.ok) throw Object.assign(Error('http'), { status: response.status });
+      const requestId = unconfirmed.get(content), files = logoFiles();
+      if (files.length) {
+        say(t('Talebiniz kaydedildi. Logo dosyanız gönderiliyor…'));
+        if (!await root.HijyenLabLogoFiles.send(requestId, files).catch(() => false) || files.missing) logoLost.add(key);
+      }
       unconfirmed.delete(content); sentRequests.add(key); tried = false; thanked = false;
       if (requestKey() !== key) say('');
       root.HijyenLabAtolyeEvents?.send('hl_atolye_teklif', { hl_adim: 'talep' });

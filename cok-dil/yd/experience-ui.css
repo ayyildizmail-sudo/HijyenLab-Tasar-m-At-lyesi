@@ -9,6 +9,7 @@
 #uploadRecoveryText { margin: 0 0 12px; font-size: 16px; line-height: 1.5; }
 .uploadRecoveryActions { display: flex; flex-wrap: wrap; gap: 10px; }
 #uploadRecovery button { min-height: 44px; white-space: normal; padding: 10px 14px; font-size: 15px; }
+#uploadRecovery .primary { background: var(--cta, #007c91) !important; color: #fff !important; border: 0 !important; }
 #uploadRecovery details { margin-top: 12px; font-size: 13px; line-height: 1.5; }
 #uploadRecovery summary { cursor: pointer; min-height: 28px; }
 #summaryDiscussion { margin: 18px 0; }
