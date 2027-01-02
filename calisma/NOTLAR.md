@@ -505,3 +505,4 @@ Kullanıcı onayladı; çevirilerde bu farklar bilerek korunur:
 - Madde 7: Açık kalan Ürünler menüsü yalnız ÖNİZLEME menüsündeydi (canlıda menü temanın); önizlemede dış tıklama, kaydırma, Esc ve öteki menüyle kapanır.
 - Madde 8: Oshibori yazısında (ar bg el es ro ru) "deniz ürünleri" sözünden katalog bağlantısı kalktı. Yunanca menüde Αναφορές yerine Πελάτες (menu.json, ek talimat, önizleme).
 - Madde 9: Eklentinin eski adres yönlendirmesi reklam bilgisini (gclid, gbraid, wbraid, gad_*, srsltid, fbclid, msclkid, yclid, utm_*) yeni adrese taşır; başka parametre taşınmaz.
+- Madde 10: Webmaster talimatına ilk 5 dakika kontrolü (2.6-b), deneme sitesinin silinmesi (1.10), atölye/panel yedeği (4.7) ve eski eklentilerin 1 ay sonra silinmesi (4.8) eklendi.

@@ -192,6 +192,8 @@ düğmesine BASMAYIN: düğme kurulumu yapar ve siteyi aynı anda yayına alır,
       - Yedekten geri yüklemeyi bir kez deneyin.
       - Sonra EK D'deki (YAYIN_PROVASI) 15 dakikalık listeyi deneme sitesinde baştan sona işaretleyin.
       Atölye kutusu deneme sitesinde boş görünür; bu normaldir.
+      - SONRA SİLİN: yayın kesinleşince (en geç 1 hafta sonra) deneme sitesinin klasörünü, veritabanını ve alt alan
+        adını silin. Silmeden önce klasörün ve veritabanının DENEME sitesine ait olduğundan emin olun.
 
   1.11 SUNUCU AYARLARI (.htaccess, yaklaşık 30 dk). Bugün http://hijyenlab.com önce https://hijyenlab.com'a,
       sonra https://www.hijyenlab.com'a gidiyor (2 adım). Hedef: her istek TEK 301 ile https://www.hijyenlab.com/.
@@ -257,6 +259,7 @@ ForceType "text/plain; charset=utf-8"
   2.1 YEDEK (≈ 20 dk): public_html klasörünün ve WordPress veritabanının tam yedeği (UpdraftPlus ya da barındırma
       paneli). Yedeği bilgisayarınıza İNDİRİN; yalnız sunucuda kalan yedek yeterli değildir. Arşivi açıp içinde
       .htaccess, wp-config.php ve veritabanı dosyasının olduğunu görün. Arşivi public_html içinde bırakmayın.
+      Atölye ve satış paneli bu yedeğe girmez, bkz. 4.7.
 
   2.2 EKLENTİYİ YÜKLEYİN (≈ 5 dk)
       Eklentiler → Yeni ekle → Eklenti yükle → 2-SITE-EKLENTISI.zip (açmadan) → Şimdi kur → Etkinleştir.
@@ -308,6 +311,10 @@ ForceType "text/plain; charset=utf-8"
       Bir de şunu deneyin: gizli pencere → önce WhatsApp'a basın → sonra "Kabul et". Önizlemede WhatsApp
       dönüşümü TEK kez tetiklenmeli.
 
+  2.6-b İLK 5 DAKİKA (2.7'den önce, gizli pencerede ve telefonda): Türkçe ve İngilizce ana sayfa ile bir ürün sayfası düzgün
+      açılıyor mu, form e-postası geliyor mu, WhatsApp düğmesi açılıyor mu, atölye kutusu geliyor mu? Biri
+      çalışmıyorsa 5.1'deki karar kuralına bakın; hepsi tamamsa devam edin.
+
   2.7 ÖNBELLEK: WP Fastest Cache → "Tüm önbelleği sil" ve "Mobil önbelleği sil".
       Sonra kopyaları önceden hazırlatın (yoksa 319 sayfanın her birinde ilk ziyaretçi, çoğu zaman da Google,
       yaklaşık 4 sn bekler):
@@ -321,7 +328,7 @@ ForceType "text/plain; charset=utf-8"
       sonra gönderin (daha hızlı gönderim "[ŞÜPHELİ]" konusuyla gelir; bu koruma, hata değil). Başarılı gönderimde formun altında
       "Talebiniz bize ulaştı" yazısı çıkmalı; "gönderilemedi" çıkarsa WP Mail SMTP ayarını kontrol edin.
       ESKİ EKLENTİLER: yeni form ve WhatsApp düğmesi çalıştıktan SONRA, 1.10'da sorunsuz kapattıklarınızı (Slider
-      Revolution, WPForms Lite) burada da devre dışı bırakın, silmeyin. Önbelleği yeniden silin (2.7), bir ürün
+      Revolution, WPForms Lite) burada da devre dışı bırakın, şimdi silmeyin (bkz. 4.8). Önbelleği yeniden silin (2.7), bir ürün
       sayfasında 1.10'daki F12 kontrolünü tekrarlayın ve formu bir kez daha deneyin.
       FORM UYARISI: form e-postası gönderilemezse WordPress yönetiminin üstünde kırmızı "HijyenLab form uyarısı"
       çıkar; form yeniden çalışınca kendiliğinden kalkar. Uyarı varsa WP Mail SMTP ayarını düzeltin.
@@ -439,6 +446,11 @@ Sorunda: Araçlar → HijyenLab Kurulum → "Sonuç" kutusunun ekran görüntüs
       atolye-sitesi/BENI_OKU.txt → "GERİ DÖNÜŞ" bölümü.
   4.6 Search Console'da ürün sayfaları için "geçersiz öğe" (Ürün; "offers" eksik) görünebilir. Fiyat sitede
       yazılmadığı için BEKLENEN bir durumdur; düzeltmeye çalışmayın.
+  4.7 ATÖLYE VE PANEL YEDEĞİ (ayda bir, ≈ 5 dk): ev dizinindeki atolye-sitesi klasörünü ve
+      hijyenlab-satis-asistani/satis-asistani/yedekler içindeki en yeni ZIP'i bilgisayarınıza indirin (panel bu ZIP'i
+      her gün kendisi alır). İçlerinde müşteri bilgisi ve anahtar vardır: kimseye göndermeyin, public_html'e koymayın.
+  4.8 ESKİ EKLENTİLER: yayından 1 ay sonra her şey yolundaysa Slider Revolution ve WPForms Lite'ı silin. Önce 2.1'deki
+      gibi yeni bir yedek alın; silinince "Her şeyi geri al" ile dönülen eski sayfalar eksik görünür.
 
 
 5. GERİ DÖNÜŞ
