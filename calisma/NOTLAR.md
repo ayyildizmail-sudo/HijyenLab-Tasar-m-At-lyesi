@@ -527,3 +527,4 @@ Kullanıcı onayladı; çevirilerde bu farklar bilerek korunur:
 - Madde 28: 10 yabancı dilde numune kargosu cümlesi "müşteri öder" → "siz yalnız kargoyu ödersiniz" (kural aynı; yalnız numune). Ürün PDFlerinde eski cümle varsa PDF yenilenirken düzeltilecek.
 - Madde 29: teklif listesi yazısında (blog 11) "Logom yoksa" cevabı 11 dilde: logosu olmayana baskısız ürün, kötü dosyaya ekip desteği.
 - Madde 30: yabancı dillerde "İhracatta en az sipariş" → "En az sipariş" (9 dil); ES/RU/RO etkinlik yazısında küçük düğün cevabı diğer dillerle aynı.
+- Madde 31: Atölye AI/EPS logo dosyasını almıyor. Kullanıcı: yazı değil KOD düzeltilecek; Tasarım Atölyesi oturumuna iletildi. Site yazısı (blog 05, 11) aynı kaldı. YAPILACAK: yeni atölye sürümü gelince pakete konacak.

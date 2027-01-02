@@ -5,6 +5,13 @@ Buradaki hiçbir şey kullanıcının paylaşım onayı yerine geçmez. Yollar d
 
 ---
 
+## 02.01.2027 · Logo dosyası: AI ve EPS
+
+Tasarım Atölyesi şu anda AI ve EPS dosyası almıyor; PDF, SVG, PNG ve JPG alıyor. Kullanıcı bunun kodda düzeltilmesini istedi, iş Tasarım Atölyesi oturumunda.
+Düzeltme bitene kadar gönderilerde "AI ya da EPS dosyanızı Atölye'ye yükleyin" yazılmasın. Bitince buraya yazacağım.
+
+---
+
 ## 01.01.2027 · Sipariş kargosu: DÜZELTME
 
 Kullanıcının son sözü: kargo yalnız ücretsiz numunede bizden. Siparişte kargo müşteriye ait, ayrıntısı fiyat teklifinde yazar.
