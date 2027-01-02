@@ -515,3 +515,4 @@ Kullanıcı onayladı; çevirilerde bu farklar bilerek korunur:
 - Madde 17: Eski adres, reklam ve QR adresi kontrolü webmaster talimatında yayından ÖNCEYE alındı (1.2, 2.4, EK B); kurallar deneme sitesinde denenir, canlıya kurulumdan hemen sonra aktarılır.
 - Madde 18: The7 alt bilgisindeki "HijyenLab © 2022" yazısını eklenti 11 dilde adres, telefon, e-posta ve güncel yılla değiştirir (hlk_alt_yazi); webmaster elle bir şey girmez.
 - Madde 19: 10 yabancı ana sayfanın ilk ekranında ve "oshibori nedir" yazısında numune kargosunu müşterinin ödediği baştan yazılır; Türkçe değişmedi.
+- Madde 20: Yabancı ürün sayfalarında "uluslararası nakliye dahil değil" → "nakliye SÜRESİ dahil değil" (en fr es it ru ro el).
