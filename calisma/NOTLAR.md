@@ -531,3 +531,4 @@ Kullanıcı onayladı; çevirilerde bu farklar bilerek korunur:
 - Madde 32: atölyede yüklenen logo taleple birlikte gelmiyor; kullanıcı düzeltmeyi onayladı, iş Tasarım Atölyesi + satış paneli oturumlarında. YAPILACAK: saklama bilgisi gelince site gizlilik metni kullanıcıya sorulacak; paket iki yeni sürümü bekliyor.
 - Madde 33: atölyede "Fabrikamız Bodrum’da…" → "Bodrum içine teslimat ücretsizdir."; kullanıcı onayladı, Tasarım Atölyesi oturumuna iletildi.
 - Madde 34: blog listesi tanıtımları 11 dilde: raf ömrü "2 yıl", aylık ihtiyaç tabloları "yazıda".
+- Madde 35: 10 yabancı dilde ana sayfa "Fiyat nasıl alırım?" cevabı Tasarım Atölyesi + "en geç 2 saatte" içeriyor (sayfa + şema).
