@@ -22,20 +22,20 @@ def yazi(satir,y,boy,ara,renk=(255,255,255)):
     for s,fn,b,dy in satir:
         d.text((W/2,y),s,font=fnt(fn,b),fill=255,anchor='ma');y+=dy
     return im
-K=[('Your guests see your logo','InterDisplay-Bold',68,80),('before the menu.','InterDisplay-Bold',68,118),
-   ('Misafiriniz menüden önce','InterDisplay-Bold',68,80),('logonuzu görsün.','InterDisplay-Bold',68,80)]
+SB='InterDisplay-SemiBold';BO='InterDisplay-Bold'
+K=[('Send us your logo.',BO,80,98),('Free design in 2 hours at most.',SB,50,104),('Logonuzu gönderin.',BO,80,98),('En geç 2 saatte ücretsiz tasarım.',SB,50,60)]
 A=[('Wet towels with your logo.','InterDisplay-Bold',68,92),('Logonuza özel ıslak havlu.','InterDisplay-Bold',68,90)]
-A2=[('A guest just sat down.','InterDisplay-Bold',68,92),('Misafiriniz az önce oturdu.','InterDisplay-Bold',68,90)]
-U=[('Send your logo on WhatsApp','InterDisplay-SemiBold',0,0),("Logonuzu WhatsApp'tan gönderin",'InterDisplay-SemiBold',0,0)]
+A2=[('Your guests see your logo',BO,58,66),('before the menu.',BO,58,82),('Misafiriniz menüden önce',BO,58,66),('logonuzu görsün.',BO,58,60)]
+U=[('WhatsApp',SB,44,0),('+90 542 569 98 69',BO,54,0)]
 def kat(im): 
     g=np.asarray(im.filter(ImageFilter.GaussianBlur(16))).astype(np.float32)/255;return np.asarray(im).astype(np.float32)/255,g
 TK,TA=kat(yazi(K,262,0,0)),kat(yazi(A,1425,0,0))
-TA2=kat(yazi(A2,1425,0,0))
+TA2=kat(yazi(A2,1335,0,0))
 iu=Image.new('L',(W,H),0);du=ImageDraw.Draw(iu)
-for n,(t_,f_,b_,_) in enumerate(U): du.text((372,1487+n*56),t_,font=fnt(f_,40),fill=255,anchor='lm')
+for n,(t_,f_,b_,_) in enumerate(U): du.text((430,1485+n*60),t_,font=fnt(f_,b_),fill=255,anchor='lm')
 TU=kat(iu)
 lg=Image.open('/tmp/claude-0/s/730220905889/scratchpad/sabah/logo-kobalt.png').convert('RGBA');lg=lg.crop(lg.getbbox());lw=250;lg=lg.resize((lw,round(lg.height*lw/lg.width)),Image.LANCZOS)
-li=Image.new('L',(W,H),0);li.paste(lg.getchannel('A'),(92,1460));TL=kat(li)
+li=Image.new('L',(W,H),0);li.paste(lg.getchannel('A'),(150,1460));TL=kat(li)
 yy=np.linspace(0,1,H,dtype=np.float32)[:,None]*H
 def bas(x,T,a,golge=.45):
     if a<=0:return x
@@ -77,7 +77,7 @@ def kare(i):
         t=Image.new('L',(W,H),0);t.paste(st.resize((gw,gh),Image.BICUBIC),((W-gw)//2-20,tab-gh))
         t=np.asarray(t).astype(np.float32)/255
         gb=np.asarray(Image.fromarray((t*255).astype('uint8')).resize((270,480)).filter(ImageFilter.GaussianBlur(22)).resize((W,H),Image.BICUBIC)).astype(np.float32)/255
-        t=np.clip(t*.55+(t-gb)*3.2,0,1)*1.9*(1-.92*ma)*ease(j/30)
+        t=np.clip(t*.55+(t-gb)*3.2,0,1)*1.45*(1-.92*ma)*ease(j/30)
         t*=1-.55*ease((720-0-yy)/260)   # yazinin arkasinda azalir
         x=1-(1-x)*(1-np.clip(t,0,.6)[...,None]*np.array([1,.985,.96],np.float32))
         a=ease((j-46)/14)
