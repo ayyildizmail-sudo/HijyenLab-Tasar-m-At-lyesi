@@ -542,3 +542,4 @@ Kullanıcı onayladı; çevirilerde bu farklar bilerek korunur:
 - Madde 43: form e-postası konusuna işletme adı (yoksa kişi adı) eklenir: "Web sitesi formu (EN): yeni talep · İşletme". "…: yeni talep" başını satış paneli tanır, değiştirilmez.
 - Madde 44: etkinlik yazısı (19) "ne kadar önce sipariş" cevabı, 11 dil: vakti az olan müşteri doğrudan bizimle iletişime geçsin. Kullanıcı kararı: acelesi olana 5 günlük baskısız seçenek YAZILMAZ, doğrudan iletişime yönlendirilir.
 - Madde 45: oshibori sayfası teknik tablosunda malzeme satırına "adet başına 15 g" eklendi (11 dil).
+- Madde 46: logo dosyası yazısından (05) CMYK cümlesi çıktı; "renk ayarını değiştirmeyin, elinizdeki hâliyle gönderin, baskıya biz hazırlarız" (11 dil).
