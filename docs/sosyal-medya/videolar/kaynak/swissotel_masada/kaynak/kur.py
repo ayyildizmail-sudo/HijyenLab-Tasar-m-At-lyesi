@@ -16,7 +16,13 @@ G=kazanc()
 def ton(a):
     L=a.mean(2,keepdims=True);sat=a.max(2,keepdims=True)-a.min(2,keepdims=True)
     w=np.clip((.20-sat)/.10,0,1)*np.clip((L-.35)/.3,0,1);x=a*(1+w*(G-1));c=np.clip(x,0,1)
-    return np.clip(x+.07*w*np.sin(c*np.pi)-.03*np.sin(c*2*np.pi),0,1),w[...,0]
+    x=np.clip(x+.07*w*np.sin(c*np.pi)-.03*np.sin(c*2*np.pi),0,1)
+    # paket ve rulo temiz beyaz: kahverengi/gri ton alinir, aydinlik acilir, kivrim kontrasti kalir
+    L=x.mean(2,keepdims=True);sat=x.max(2,keepdims=True)-x.min(2,keepdims=True)
+    q=np.clip((.17-sat)/.07,0,1)*np.clip((L-.34)/.16,0,1)
+    Y=np.where(L<.89,.958-(.89-L)*1.17,.958+(L-.89)*.35)
+    x=x*(1-q)+q*(Y*np.array([.994,1,1.008],np.float32)+(x-L)*.12)
+    return np.clip(x,0,1),w[...,0]
 def yazi(satir,y,boy,ara,renk=(255,255,255)):
     im=Image.new('L',(W,H),0);d=ImageDraw.Draw(im)
     for s,fn,b,dy in satir:

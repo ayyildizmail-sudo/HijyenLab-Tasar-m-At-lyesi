@@ -21,3 +21,4 @@ Kullanıcı 29 Aralık 2026'da iletti. Kaynaktaki rakamlar doğrulanmadı, öner
 - Üç boyutlu paket gerçek pakete göre yapılır: uzun ve ince gövde, düz uç mühürleri, kabartma çizgiler, zikzak kenar. Yastık gibi şişkin paket yanlıştır.
 - Önce tek kare gösterilir, film ancak kare beğenilirse yapılır.
 - Rulo havlu yeniden çizilmez. Depodaki gerçek fotoğraf kullanılır: öteki dalda `teslim/rulo-havlu-bilgi-gorseli/kaynak/rulo_kapali.png`. Ürün gereken her işte önce iki daldaki hazır örneklere bakılır.
+- Paket ve rulo aynı temiz beyazda olur; gri ya da kahverengiye kaçmaz (Swissôtel filmi, kullanıcı, 2 Ocak 2027).
