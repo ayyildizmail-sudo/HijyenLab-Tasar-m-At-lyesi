@@ -530,3 +530,4 @@ Kullanıcı onayladı; çevirilerde bu farklar bilerek korunur:
 - Madde 31: Atölye AI/EPS logo dosyasını almıyor. Kullanıcı: yazı değil KOD düzeltilecek; Tasarım Atölyesi oturumuna iletildi. Site yazısı (blog 05, 11) aynı kaldı. YAPILACAK: yeni atölye sürümü gelince pakete konacak.
 - Madde 32: atölyede yüklenen logo taleple birlikte gelmiyor; kullanıcı düzeltmeyi onayladı, iş Tasarım Atölyesi + satış paneli oturumlarında. YAPILACAK: saklama bilgisi gelince site gizlilik metni kullanıcıya sorulacak; paket iki yeni sürümü bekliyor.
 - Madde 33: atölyede "Fabrikamız Bodrum’da…" → "Bodrum içine teslimat ücretsizdir."; kullanıcı onayladı, Tasarım Atölyesi oturumuna iletildi.
+- Madde 34: blog listesi tanıtımları 11 dilde: raf ömrü "2 yıl", aylık ihtiyaç tabloları "yazıda".
