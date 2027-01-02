@@ -516,3 +516,5 @@ Kullanıcı onayladı; çevirilerde bu farklar bilerek korunur:
 - Madde 18: The7 alt bilgisindeki "HijyenLab © 2022" yazısını eklenti 11 dilde adres, telefon, e-posta ve güncel yılla değiştirir (hlk_alt_yazi); webmaster elle bir şey girmez.
 - Madde 19: 10 yabancı ana sayfanın ilk ekranında ve "oshibori nedir" yazısında numune kargosunu müşterinin ödediği baştan yazılır; Türkçe değişmedi.
 - Madde 20: Yabancı ürün sayfalarında "uluslararası nakliye dahil değil" → "nakliye SÜRESİ dahil değil" (en fr es it ru ro el).
+- Madde 21: "Kolonyalı ürünler ısıtılmaz" uyarısı 03, 10 ve 16 numaralı yazılara eklendi (11 dil).
+- YAPILACAK (bütün maddeler bitince): PDF üretiminde "uluslararası nakliye SÜRESİ dahil değil" (en fr es it ru ro el) düzelsin.
