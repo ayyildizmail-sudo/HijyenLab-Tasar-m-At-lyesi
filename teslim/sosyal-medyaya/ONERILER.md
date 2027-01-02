@@ -10,7 +10,7 @@ Kullanıcı bu dosyayı 1 Ocak 2027'de istedi: sosyal medya ile ilgili yapılan 
 
 ## 2 Ocak 2027: Ayasofya Hürrem Sultan Hamamı ortak gönderisi
 
-Kullanıcı istedi, müşteriyle ortak paylaşılacak. Hepsi hazır: `teslim/sosyal-medyaya/hurrem-sultan-hamami/` (Instagram videosu `HSH_video.mp4`, kapağı `HSH_kapak.png`, X videosu `HSH_video_X.mp4`, görsel `HSH_afis.png`, metinler `METINLER.md`). Video 2 Ocak gecesi kullanıcıya gönderildi. **Hepsi onay bekliyor, onaysız paylaşılmaz.** Görseldeki paket, müşteriye yapılan gerçek 25×30 rulo havlunun fotoğrafından. Yeşil katlı paket tasarımı (`g_hurrem.png`) gerçek ürün değil, bu müşteri için kullanılmasın. Kullanıcı notu: 20×25 katlı havlu en çok satılan ürün değil, görsellerde sürekli onu öne çıkarmayalım.
+Kullanıcı istedi, müşteriyle ortak paylaşılacak. Hepsi hazır: `teslim/sosyal-medyaya/hurrem-sultan-hamami/` (Instagram videosu `HSH_video.mp4`, kapağı `HSH_kapak.png`, X videosu `HSH_video_X.mp4`, görsel `HSH_afis.png`, metinler `METINLER.md`). Video 2 Ocak gecesi kullanıcıya gönderildi. **Kullanıcı 2 Ocak 2027 saat 10.50 civarında onayladı; henüz paylaşılmadı, paylaşımı kendisi yapacak.** Görseldeki paket, müşteriye yapılan gerçek 25×30 rulo havlunun fotoğrafından. Yeşil katlı paket tasarımı (`g_hurrem.png`) gerçek ürün değil, bu müşteri için kullanılmasın. Kullanıcı notu: 20×25 katlı havlu en çok satılan ürün değil, görsellerde sürekli onu öne çıkarmayalım.
 
 ## 1 Ocak 2027, 17.30: Kanal açıldı
 

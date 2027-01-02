@@ -1,6 +1,6 @@
 # Ayasofya Hürrem Sultan Hamamı ile ortak gönderi
 
-Durum: görsel, video (Instagram ve X boyutu) ve kapak hazır, kullanıcının son onayı bekleniyor. Onaysız paylaşılmaz.
+Durum: görsel, video (Instagram ve X boyutu) ve kapak hazır, kullanıcı 2 Ocak 2027 saat 10.50 civarında onayladı. Paylaşımı kullanıcı kendisi yapar.
 Ürün: 25×30 rulo ıslak havlu (gerçek paket fotoğrafından).
 Müzik: Inspiring Turkish Music, JawadAliKhan, Pixabay lisansı, kaynak satırı gerekmiyor.
 Ortak yazar (collab): @ayasofyahurremsultanhamami
