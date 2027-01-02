@@ -101,6 +101,15 @@ test('replace race keeps newer source identity and pixels instead of older compl
 test('source preparation failure stays explicit and unknown, never silently priced as zero',async()=>{
  const h=setup();h.ctx.RearLogo.prepare=async()=>{throw Error('SOURCE_REGION_REQUIRED');};assert.equal(await h.ctx.MultiLogo.add('front',file('photo.png')),false);assert.match(h.ctx.MultiLogo.issue('front'),/yerleştirilemedi/);assert.equal(h.ctx.designIssue(),true);assert.equal(h.ctx.MultiLogo.palettes()[0].status,'unknown');assert.equal(h.ctx.MultiLogo.snapshot('front')[0].name,'photo.png');
 });
+test('a file the screen cannot open is kept for the request: shown in the list, price unknown, never blocks',async()=>{
+ const h=setup(),original=file('logo.eps');h.ctx.RearLogo.contrastWarning=p=>{assert.ok(p);return '';};
+ h.ctx.HijyenLabLogoFiles={toImage:async()=>null,holds:()=>true};assert.equal(await h.ctx.MultiLogo.add('front',original),true);
+ const M=h.ctx.MultiLogo,item=M.list('front')[0];assert.equal(item.status,'held');assert.equal(item.file,original);assert.equal(M.issue('front'),'');assert.equal(M.palettes()[0].status,'unknown');assert.equal(M.snapshot('front').length,0,'drafts cannot store it');
+ const row=h.$('frontMultiLogos').children[4].children[0];assert.match(row.children.map(n=>n.textContent).join(' '),/logo\.eps.*Dosyanız eklendi/);assert.equal(h.ctx.prepareLogo(),h.primary);
+ removeExtra(h,'front');assert.equal(M.has('front'),false);
+ h.ctx.HijyenLabLogoFiles.holds=()=>false;assert.equal(await M.add('front',original),false);assert.match(M.issue('front'),/yerleştirilemedi/);
+ h.ctx.HijyenLabLogoFiles={toImage:async()=>file('pdf.png'),holds:()=>false};const pdf=new File(['%PDF'],'logo.pdf');assert.equal(await M.add('front',pdf,{id:M.list('front')[0].id}),true);assert.equal(M.list('front')[0].status,'ready');assert.equal(M.list('front')[0].file,pdf);
+});
 test('white-carrier supplemental restriction blocks colored ground without altering shared background',async()=>{
  const h=setup();h.ctx.RearLogo.prepare=async()=>prepared(artwork(),'uniform-light-carrier-source-pixels');await h.ctx.MultiLogo.add('rear',file());h.ctx.state.bg='#800d2e';assert.match(h.ctx.MultiLogo.issue('rear'),/beyaz/);assert.equal(h.ctx.rearQuoteReady(),false);assert.equal(h.ctx.state.bg,'#800d2e');
 });

@@ -98,7 +98,7 @@ function acceptedRearInkPalette(prepared){
 function rearInkBaseInput(){
  const prepared=typeof rearSponsorPrepared!=='undefined'?rearSponsorPrepared:null;
  const sponsor=prepared?{status:'estimated',inkSamples:prepared.inkSamples||[],method:prepared.method,recolor:rearSponsorRecolor||null,palette:acceptedRearInkPalette(prepared)}:{status:'none'};
- if(typeof rearSponsorFailure!=='undefined'&&(rearSponsorFailure||rearSponsorReview||rearSponsorPending))sponsor.status='unknown';
+ if(typeof rearSponsorFailure!=='undefined'&&(rearSponsorFailure||rearSponsorReview||rearSponsorPending||typeof rearSponsorSource!=='undefined'&&rearSponsorSource?.held))sponsor.status='unknown';
  return {front:{status:frontInkStatus,colors:frontArtworkInkEstimate?.colors||[],monochrome:false,inkIdentity:frontArtworkInkEstimate?.inkIdentity},frontTextColor:state.text&&!state.textPending?state.textColor:null,background:inkGroundColor(),additional:globalThis.MultiLogo?.palettes()||[],rear:{textColor:null,qr:false,sponsor}};
 }
 function baseRearInkEstimate(){return typeof CombinedInks==='undefined'?{status:'unknown',count:null}:CombinedInks.estimate(rearInkBaseInput());}

@@ -29,19 +29,32 @@
   const api = { MAX_BYTES, FILE_FAILURE, choose, upload, send };
   if (typeof module !== 'undefined' && module.exports) { module.exports = api; return; }
 
-  const doc = root.document; let enabled = false, picked = null, rearPicked = null;
-  /* global state, lastUploadedFile, rearSponsorSource, isUnprinted */
+  const doc = root.document; let enabled = false, picked = null;
+  /* global state, lastUploadedFile, rearSponsorSource, isUnprinted, singlePagePdfLogo */
   api.setEnabled = value => { enabled = value === true; };
   api.files = function () {
     if (!enabled || (typeof isUnprinted === 'function' && isUnprinted())) return [];
     const own = typeof state !== 'undefined' && state && (state.logoDesign || state.textDesign);
     const front = own ? null : picked || (typeof lastUploadedFile !== 'undefined' ? lastUploadedFile : null);
-    const rear = rearPicked || (typeof rearSponsorSource !== 'undefined' ? rearSponsorSource?.file : null), extra = side => (root.MultiLogo?.snapshot?.(side) || []).map(a => a.file);
-    const wanted = [front, rear, ...extra('front'), ...extra('rear')].filter(Boolean), out = choose(wanted);
+    const rear = typeof rearSponsorSource !== 'undefined' ? rearSponsorSource?.file : null, extra = side => (root.MultiLogo?.list?.(side) || []).map(a => a.file);
+    const places = new Map([['Arka yüz ek logo - ', extra('rear')], ['Ek logo - ', extra('front')], ['Arka yüz - ', [rear]], ['', [front]]].flatMap(([place, files]) => files.map(f => [f, place])));
+    const wanted = [front, rear, ...extra('front'), ...extra('rear')].filter(Boolean);
+    // Ekip dosyanın yerini adından görür.
+    const out = choose(wanted).map(f => places.get(f) ? new File([f], places.get(f) + f.name, { type: f.type }) : f);
     out.missing = wanted.length > out.length; // sığmayan dosya varsa WhatsApp yolu açık kalır
     return out;
   };
   // Açılamayan dosya: gönderilebiliyorsa müşteri takılmaz.
+  api.holds = (file, error) => enabled && sendable(file) && error?.name !== 'PasswordException';
+  // Arka yüz ve ek logo yalnız PNG, JPG, WebP ve SVG işler: ötekiler burada PNG olur; olamıyorsa null.
+  api.toImage = async function (file, info) {
+    if (['png', 'jpeg', 'webp', 'svg'].includes(info.type)) return file;
+    if (info.type === 'pdf') return singlePagePdfLogo(file);
+    const bitmap = await root.createImageBitmap(new Blob([file], { type: info.mime })).catch(() => null); if (!bitmap) return null;
+    const canvas = doc.createElement('canvas'), scale = Math.min(1, 4096 / Math.max(bitmap.width, bitmap.height)); canvas.width = Math.max(1, Math.round(bitmap.width * scale)); canvas.height = Math.max(1, Math.round(bitmap.height * scale));
+    canvas.getContext('2d').drawImage(bitmap, 0, 0, canvas.width, canvas.height); bitmap.close();
+    const blob = await new Promise(done => canvas.toBlob(done, 'image/png')); return blob && new File([blob], file.name + '.png', { type: 'image/png' });
+  };
   api.held = raw => FILE_FAILURE.test(String(raw || '')) && enabled && sendable(picked);
   api.continueWithPrice = function () {
     const keep = picked, reset = doc.getElementById('reset');
@@ -55,17 +68,15 @@
   doc.addEventListener('change', e => {
     const file = e.target.files?.[0]; if (!file) return;
     if (['unifiedUpload', 'photoUpload', 'upload'].includes(e.target.id)) picked = file;
-    else if (e.target.id === 'rearSponsorUpload') rearPicked = file;
   }, true);
   doc.addEventListener('click', e => {
-    if (e.target.closest?.('#reset')) picked = rearPicked = null;
+    if (e.target.closest?.('#reset')) picked = null;
     else if (e.target.closest?.('#remove')) picked = null;
-    else if (e.target.closest?.('#removeRearSponsor')) rearPicked = null;
   }, true);
   // Her dosya seçilebilir. iPhone ve iPad'de liste kalır: fotoğrafı JPG'ye ancak böyle kendisi çevirir.
   const apple = /iP(?:hone|ad|od)/.test(root.navigator.userAgent) || (/Mac/.test(root.navigator.platform) && root.navigator.maxTouchPoints > 1);
-  const EXTRA = ',application/postscript,application/illustrator,image/vnd.adobe.photoshop,image/tiff,.ai,.eps,.ps,.psd,.tif,.tiff,.cdr,.indd,.zip';
-  function open() { const input = doc.getElementById('unifiedUpload'); if (!input || !enabled) return; if (apple) { if (!input.accept.includes('.eps')) input.accept += EXTRA; } else input.removeAttribute('accept'); }
+  const EXTRA = ',application/pdf,application/postscript,application/illustrator,image/vnd.adobe.photoshop,image/tiff,.ai,.eps,.ps,.psd,.tif,.tiff,.cdr,.indd,.zip';
+  function open() { if (enabled) for (const input of doc.querySelectorAll('#unifiedUpload,#rearSponsorUpload,.multiLogoPanel input[type=file]')) if (apple) { if (!input.accept.includes('.eps')) input.accept += EXTRA; } else input.removeAttribute('accept'); }
   const set = api.setEnabled; api.setEnabled = value => { set(value); open(); };
   root.HijyenLabLogoFiles = api;
 })(typeof window !== 'undefined' ? window : globalThis);

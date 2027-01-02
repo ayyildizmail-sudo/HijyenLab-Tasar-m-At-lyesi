@@ -19,6 +19,9 @@ const frontBefore=JSON.stringify(ctx.state);await $('rearSponsorUpload').onchang
 // Unsupported input is not silently copied; clearing/replacing an old sponsor revokes it.
 ctx.RearLogo.prepare=async()=>{throw Error('flat unsupported')};ctx.RearPhoto={prepare:async()=>{throw Error('Bu fotoğraf ayrıştırılamadı.')}};await $('rearSponsorUpload').onchange(event);assert.equal(ctx.rearQuoteSnapshot().sponsorHash,null);assert($('rearEditorError').textContent.includes('ayrıştırılamadı'));assert.equal($('rearToPrice').disabled,true);assert.equal(ctx.rearQuoteReady(),false);assert(ctx.rearValidationError().includes('ayrıştırılamadı'));$('removeRearSponsor').onclick();assert.equal(ctx.rearValidationError(),'');
 
+// A file the screen cannot open stays for the request: no failure, no artwork, the customer continues.
+ctx.HijyenLabLogoFiles={toImage:async()=>null,holds:()=>true};await $('rearSponsorUpload').onchange(event);assert.equal(ctx.rearValidationError(),'');assert.equal(ctx.rearQuoteReady(),true);assert.equal(ctx.rearEmptyForSkip(),false);assert.equal(ctx.rearQuoteSnapshot().sponsorHash,null);assert.equal($('rearSponsorName').textContent,'logo.png');assert($('rearSponsorWarning').textContent.startsWith('Dosyanız eklendi.'));$('removeRearSponsor').onclick();assert.equal(ctx.rearEmptyForSkip(),true);delete ctx.HijyenLabLogoFiles;
+
 // V37: first and fallback errors retained, original stays visible, retry uses the same File.
 let calls=0;ctx.RearLogo.prepare=async()=>{calls++;throw Error('Düz logo: kenar belirsiz');};ctx.RearPhoto.prepare=async()=>{throw Error('Bölge seçimi belirsiz');};
 await $('rearSponsorUpload').onchange(event);

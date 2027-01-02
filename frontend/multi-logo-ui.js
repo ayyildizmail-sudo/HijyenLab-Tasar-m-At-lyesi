@@ -6,12 +6,13 @@ function list(side){return model.list(side);}
 function has(side){return list(side).length>0;}
 function pending(){return ['front','rear'].some(s=>list(s).some(a=>a.status==='pending'));}
 function fingerprint(side){return model.fingerprint(side);}
-function issue(side){if(isUnprinted())return '';const items=list(side);if(items.length&&(side==='front'?(!state.logo||state.removed||!!state.photoLayout):!rearSponsorImage))return 'Ek logolarınız korunuyor. Bu yüzdeki ana logoyu hazırlayın veya ek logoları kaldırın.';if(items.some(a=>a.status==='pending'))return 'Ek logo işleniyor; lütfen bekleyin.';if(items.some(a=>a.status!=='ready'))return 'Ek logo yerleştirilemedi. İlgili logoyu değiştirin veya kaldırın.';if(state.bg.toLowerCase()!=='#ffffff'&&items.some(a=>a.whiteOnly))return 'Açık zeminli ek logo yalnız beyaz ambalajda kullanılabilir. Renkli zemin için şeffaf özgün logo ekleyin.';return '';}
+function issue(side){if(isUnprinted())return '';const items=list(side);if(items.length&&(side==='front'?(!state.logo||state.removed||!!state.photoLayout):!rearSponsorImage))return 'Ek logolarınız korunuyor. Bu yüzdeki ana logoyu hazırlayın veya ek logoları kaldırın.';if(items.some(a=>a.status==='pending'))return 'Ek logo işleniyor; lütfen bekleyin.';if(items.some(a=>!['ready','held'].includes(a.status)))return 'Ek logo yerleştirilemedi. İlgili logoyu değiştirin veya kaldırın.';if(state.bg.toLowerCase()!=='#ffffff'&&items.some(a=>a.whiteOnly))return 'Açık zeminli ek logo yalnız beyaz ambalajda kullanılabilir. Renkli zemin için şeffaf özgün logo ekleyin.';return '';}
 function eligible(side){return !isUnprinted()&&(side==='front'?!!(state.logo&&!state.removed&&!state.photoLayout&&!state.designProcessing&&!state.designBlocked):!!(rearSponsorImage&&!rearSponsorPending&&!rearSponsorReview&&!rearSponsorFailure));}
 function sync(){for(const side of ['front','rear']){const p=panels[side];if(!p)continue;p.panel.hidden=isUnprinted()||(!eligible(side)&&!has(side));p.add.disabled=!eligible(side)||list(side).length>=3;p.hint.hidden=!has(side);p.error.textContent=issue(side);p.error.hidden=!p.error.textContent;const key=JSON.stringify([fingerprint(side),state.bg]);if(p.key===key)continue;p.key=key;p.rows.replaceChildren();for(const [i,item] of list(side).entries()){
  const row=document.createElement('div');row.className='multiLogoItem';row.dataset.logoId=item.id;
  if(item.preview){const img=document.createElement('img');img.src=item.preview;img.alt=item.name+' ek logo önizlemesi';row.append(img);}
- const name=document.createElement('span');name.textContent=item.name+(item.status==='pending'?' · İşleniyor':item.status==='failed'?' · '+item.error:(RearLogo.contrastWarning(item.prepared,state.bg)?' · Seçili zeminde zor görünebilir':''));row.append(name);
+ const name=document.createElement('span');name.textContent=item.name+(item.status==='pending'?' · İşleniyor':item.status==='failed'?' · '+item.error:(item.status==='ready'&&RearLogo.contrastWarning(item.prepared,state.bg)?' · Seçili zeminde zor görünebilir':''));row.append(name);
+ if(item.status==='held'){const note=document.createElement('p');note.className='hint';note.textContent='Dosyanız eklendi. Bu dosya ekranda gösterilemiyor; logonuzu pakete ekibimiz yerleştirir. Fiyat alıp talebinizi gönderebilirsiniz.';row.append(note);}
  function button(text,label,handler,disabled=false){const b=document.createElement('button');b.type='button';b.className='outline';b.textContent=text;b.setAttribute('aria-label',label);b.disabled=disabled;b.onclick=handler;row.append(b);}
  button('←',item.name+' önceki sıraya',()=>{remember();model.move(side,item.id,-1);changed(side);},i===0);
  button('→',item.name+' sonraki sıraya',()=>{remember();model.move(side,item.id,1);changed(side);},i===list(side).length-1);
@@ -27,13 +28,21 @@ function changed(side){cache[side]=null;invalidateQuote();latest=null;if(typeof 
 async function add(side,file,options={}){
  if(!options.restore&&!eligible(side))throw Error('Önce bu yüzdeki ana logoyu hazırlayın.');
  if(!options.restore)remember();const token=model.begin(side,file,options);changed(side);
+
+ let data,image,bytes;
  try{
+  try{
   if(file.size<=0||file.size>UploadFormat.MAX_BYTES)throw Error('Ek logo en fazla 8 MB olmalı.');
-  const bytes=await file.arrayBuffer();if(!model.current(token))return false;
-  const info=UploadFormat.inspect(new Uint8Array(bytes));if(!['png','jpeg','webp','svg'].includes(info.type))throw Error('Ek logoyu şeffaf PNG, SVG veya düz açık zeminli JPG/WebP olarak ekleyin.');
-  let data;if(info.type==='svg')data=svgSafe(await file.text()).data;else data=await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=()=>reject(Error('Dosya okunamadı.'));r.readAsDataURL(file);});
+  bytes=await file.arrayBuffer();if(!model.current(token))return false;
+  const info=UploadFormat.inspect(new Uint8Array(bytes)),shown=root.HijyenLabLogoFiles?await root.HijyenLabLogoFiles.toImage(file,info):file;if(!model.current(token))return false;if(!shown||shown===file&&!['png','jpeg','webp','svg'].includes(info.type))throw Error('Ek logoyu şeffaf PNG, SVG veya düz açık zeminli JPG/WebP olarak ekleyin.');
+  if(info.type==='svg')data=svgSafe(await file.text()).data;else data=await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=()=>reject(Error('Dosya okunamadı.'));r.readAsDataURL(shown);});
   if(!model.current(token))return false;
-  const image=await loadImage(data);if(!model.current(token))return false;
+  image=await loadImage(data);if(!model.current(token))return false;
+  }catch(error){
+   if(!model.current(token))return false;if(!root.HijyenLabLogoFiles?.holds(file,error))throw error;
+   // Ekranda açılamayan dosya taleple gider; rengi bilinmediği için klişe bedeli tahmin edilmez.
+   model.finish(token,{status:'held'});changed(side);return true;
+  }
   // Never fall back to photographic masking or bypass source-context guards.
   const prepared=await RearLogo.prepare(image,{background:state.bg});if(!model.current(token))return false;
   const identity=await sourceIdentity(file,bytes);if(!model.current(token))return false;
@@ -45,7 +54,7 @@ async function add(side,file,options={}){
 }
 function reset(side){model.reset(side);cache[side]=null;}
 function palettes(){return ['front','rear'].flatMap(s=>list(s).map(a=>a.status==='ready'?a.palette:{status:'unknown',colors:[]}));}
-function snapshot(side){return list(side).map(a=>({id:a.id,file:a.file,name:a.name,opticalScale:a.opticalScale}));}
+function snapshot(side){return list(side).filter(a=>a.status!=='held').map(a=>({id:a.id,file:a.file,name:a.name,opticalScale:a.opticalScale}));}
 function compose(side,primary){const assets=list(side).filter(a=>a.status==='ready');if(!primary||!assets.length)return primary;
  const profile=side==='front'?currentPrintArea():RearLayout.resolveProfile(ProductGeometry.get(root.selectedProductId||'BM12').rear).safe.upper;
  const width=side==='front'?profile.right-profile.left:profile.width,height=side==='front'?profile.bottom-profile.top:profile.height*.8;

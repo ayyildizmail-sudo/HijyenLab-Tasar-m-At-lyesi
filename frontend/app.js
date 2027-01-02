@@ -270,16 +270,20 @@ function pdfArtworkBox(data,w,h){
  return {x,y,width:Math.max(1,Math.min(w,r+1+pad)-x),height:Math.max(1,Math.min(h,b+1+pad)-y)};
 }
 // Seçilen PDF sayfası, müşterinin yüklediği PNG logo gibi işlenir (ayrı ekran ve ayrı akış yoktur).
-async function pdfPageLogo(page,name){
- const v=page.getViewport({scale:1}),draw=async(scale,box)=>{const viewport=page.getViewport({scale,offsetX:-box.x*scale,offsetY:-box.y*scale}),c=document.createElement('canvas');c.width=Math.max(1,Math.round(box.width*scale));c.height=Math.max(1,Math.round(box.height*scale));UploadFormat.dimensions(c.width,c.height);const render=page.render({canvasContext:c.getContext('2d',{willReadFrequently:true}),viewport});pdfRenderTasks.add(render);try{await render.promise;}finally{pdfRenderTasks.delete(render);}return c;};
+async function pdfPageLogo(page,name,transparent=false){
+ const v=page.getViewport({scale:1}),draw=async(scale,box,clear=false)=>{const viewport=page.getViewport({scale,offsetX:-box.x*scale,offsetY:-box.y*scale}),c=document.createElement('canvas');c.width=Math.max(1,Math.round(box.width*scale));c.height=Math.max(1,Math.round(box.height*scale));UploadFormat.dimensions(c.width,c.height);const render=page.render({canvasContext:c.getContext('2d',{willReadFrequently:true}),viewport,...(clear?{background:'rgba(0,0,0,0)'}:{})});pdfRenderTasks.add(render);try{await render.promise;}finally{pdfRenderTasks.delete(render);}return c;};
  const whole={x:0,y:0,width:v.width,height:v.height},first=Math.min(2,1600/Math.max(v.width,v.height)),look=await draw(first,whole),found=pdfArtworkBox(look.getContext('2d').getImageData(0,0,look.width,look.height).data,look.width,look.height);
- const box=found?{x:found.x/first,y:found.y/first,width:found.width/first,height:found.height/first}:whole,c=await draw(Math.min(8,1600/Math.max(box.width,box.height)),box),blob=await new Promise(resolve=>c.toBlob(resolve,'image/png'));
+ const box=found?{x:found.x/first,y:found.y/first,width:found.width/first,height:found.height/first}:whole,c=await draw(Math.min(8,1600/Math.max(box.width,box.height)),box,transparent),blob=await new Promise(resolve=>c.toBlob(resolve,'image/png'));
  if(!blob)throw Error('PDF sayfası açılamadı. Başka bir sayfa veya dosya seçin.');return new File([blob],name+'.png',{type:'image/png'});
 }
+async function pdfTask(file){
+ const pdfjs=await import('./vendor/pdf.min.mjs');pdfjs.GlobalWorkerOptions.workerSrc=new URL('./vendor/pdf.worker.min.mjs',location.href).href;
+ return pdfjs.getDocument({data:new Uint8Array(await file.arrayBuffer()),cMapUrl:new URL('./vendor/cmaps/',location.href).href,cMapPacked:true,standardFontDataUrl:new URL('./vendor/standard_fonts/',location.href).href,wasmUrl:new URL('./vendor/wasm/',location.href).href,isEvalSupported:false,enableXfa:false,useSystemFonts:true});
+}
+// Arka yüz ve ek logo: tek sayfalık PDF zeminsiz logo olur; çok sayfalı PDF'te null (sayfayı ekip seçer).
+async function singlePagePdfLogo(file){const task=await pdfTask(file);try{const pdf=await task.promise;return pdf.numPages===1?await pdfPageLogo(await pdf.getPage(1),file.name.replace(/\.(?:pdf|ai)$/i,''),true):null;}finally{await task.destroy();}}
 async function openPdfFile(file,ticket){
- status('PDF sayfaları cihazınızda hazırlanıyor…');const pdfjs=await import('./vendor/pdf.min.mjs');if(ticket!==loading)return;
- pdfjs.GlobalWorkerOptions.workerSrc=new URL('./vendor/pdf.worker.min.mjs',location.href).href;const bytes=new Uint8Array(await file.arrayBuffer());if(ticket!==loading)return;
- const task=pdfjs.getDocument({data:bytes,cMapUrl:new URL('./vendor/cmaps/',location.href).href,cMapPacked:true,standardFontDataUrl:new URL('./vendor/standard_fonts/',location.href).href,wasmUrl:new URL('./vendor/wasm/',location.href).href,isEvalSupported:false,enableXfa:false,useSystemFonts:true});activePdfTask=task;
+ status('PDF sayfaları cihazınızda hazırlanıyor…');const task=await pdfTask(file);if(ticket!==loading){await task.destroy();return;}activePdfTask=task;
  const pdf=await task.promise;if(ticket!==loading){await pdf.destroy();return;}if(pdf.numPages>12){await pdf.destroy();throw Error('Tasarım Atölyesi en fazla 12 sayfalık PDF açar. İlgili sayfayı ayrı PDF olarak yükleyin.');}if(activePdf&&activePdf!==pdf)await activePdf.destroy();activePdf=pdf;
  // Tek sayfada seçim sorulmaz; bu yükleme kapanınca sayfa logo olarak yüklenir.
  if(pdf.numPages===1){const logo=await pdfPageLogo(await pdf.getPage(1),file.name.replace(/\.pdf$/i,''));if(ticket===loading)setTimeout(()=>{if(activePdf===pdf&&ticket===loading)routeUploadedFile(logo);},0);return;}

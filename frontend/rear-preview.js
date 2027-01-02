@@ -213,9 +213,9 @@ async function processRearSponsor(file,selection=null){
  try{
   if(file.size>UploadFormat.MAX_BYTES)throw Error('Logo en fazla 8 MB olmalı.');
   const bytes=await file.arrayBuffer();if(operation!==rearSponsorOperation)return;
-  const info=UploadFormat.inspect(new Uint8Array(bytes));
-  if(!['image/png','image/jpeg','image/webp','image/svg+xml'].includes(info.mime))throw Error('Sponsor logosunu PNG, JPG, WebP veya SVG olarak yükleyin.');
-  let data;if(info.mime==='image/svg+xml')data=svgSafe(await file.text()).data;else data=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(Error('Logo okunamadı.'));reader.readAsDataURL(file);});
+  const info=UploadFormat.inspect(new Uint8Array(bytes)),shown=globalThis.HijyenLabLogoFiles?await HijyenLabLogoFiles.toImage(file,info):file;if(operation!==rearSponsorOperation)return;
+  if(!shown||shown===file&&!['image/png','image/jpeg','image/webp','image/svg+xml'].includes(info.mime))throw Error('Sponsor logosunu PNG, JPG, WebP veya SVG olarak yükleyin.');
+  let data;if(info.mime==='image/svg+xml')data=svgSafe(await file.text()).data;else data=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(Error('Logo okunamadı.'));reader.readAsDataURL(shown);});
   if(operation!==rearSponsorOperation)return;rearSponsorSource.data=data;syncRearSource();
   stage='Görseli açma';const image=await loadImage(data);if(operation!==rearSponsorOperation)return;
   rearSponsorSource.image=image;let input=image;
@@ -238,6 +238,8 @@ async function processRearSponsor(file,selection=null){
   $('rearSponsorOriginal').src=data;$('rearSponsorExtracted').src=prepared.canvas.toDataURL('image/png');syncRearFields();rearChanged();
  }catch(error){
   if(operation!==rearSponsorOperation)return;
+  // Ekranda açılamayan dosya taleple gider; rengi bilinmediği için klişe bedeli tahmin edilmez.
+  if(['Dosya okuma','Görseli açma'].includes(stage)&&globalThis.HijyenLabLogoFiles?.holds(file,error)){rearSponsorPending=false;rearSponsorSource.held=true;rearSponsorWarning='Dosyanız eklendi. Bu dosya ekranda gösterilemiyor; logonuzu pakete ekibimiz yerleştirir. Fiyat alıp talebinizi gönderebilirsiniz.';syncRearFields();rearChanged();return;}
   rearSponsorPending=false;rearSponsorDiagnostics.push({stage,message:sponsorErrorText(error)});
   rearSponsorFailure='Bu denemede logo güvenle ayrıştırılamadı. Dosyanız aşağıda duruyor. Aynı görselle yeniden deneyebilir veya farklı bir görsel seçebilirsiniz.';
   if(rearRegionError(error)&&rearSponsorSource?.image){rearSponsorRegion={source:rearSponsorSource,box:selection?.box||null};rearSponsorFailure='Ekran öğeleri ile marka alanı karışabilir. Aşağıdaki özgün görselden tam marka alanını seçin.';}
