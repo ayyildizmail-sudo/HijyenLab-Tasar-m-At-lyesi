@@ -1774,5 +1774,8 @@
  "Logo yukarı kaydırıldı.": "Logo moved up.",
  "Logo aşağı kaydırıldı.": "Logo moved down.",
  "Logonuzdaki bazı yazılar eksik kalmış olabilir. Eksik varsa “Çerçeveyi düzelt” ile çerçeveyi yalnız logonuzun etrafına getirin.": "Some of the text in your logo may be missing. If so, use “Adjust the frame” to place the frame around your logo only.",
- "Paketin rengi logo sanılmış olabilir. Yalnız logonuzu istiyorsanız “Çerçeveyi düzelt” ile çerçeveyi daraltın.": "The colour of the pack may have been taken as part of the logo. If you want only your logo, use “Adjust the frame” to make the frame smaller."
+ "Paketin rengi logo sanılmış olabilir. Yalnız logonuzu istiyorsanız “Çerçeveyi düzelt” ile çerçeveyi daraltın.": "The colour of the pack may have been taken as part of the logo. If you want only your logo, use “Adjust the frame” to make the frame smaller.",
+ "Dosyanız eklendi. Bu dosya ekranda gösterilemiyor; logonuzu pakete ekibimiz yerleştirir. Fiyat alıp talebinizi gönderebilirsiniz.": "Your file has been added. It cannot be shown on screen; our team will place your logo on the pack. You can go ahead and request your quote.",
+ "Talebiniz kaydedildi. Logo dosyanız gönderiliyor…": "Your request has been saved. Sending your logo file…",
+ "Talebiniz alındı, ama logo dosyanız bize ulaşmadı. Lütfen dosyayı buradan gönderin:": "We have received your request, but your logo file did not reach us. Please send the file here:"
 }

@@ -23,8 +23,8 @@ function hl_panel_hazir() {
     return is_string($a['atolye_anahtari']) && strlen($a['atolye_anahtari']) >= 32 && preg_match('~^(https://[a-z0-9.-]+|http://127\.0\.0\.1:\d+)$~iD', $a['panel_adresi']) === 1;
 }
 function hl_klasor_hazir() {
-    foreach ([hl_ayar()['veri_klasoru'], hl_yol('talepler')] as $k) if (!is_dir($k) && !@mkdir($k, 0700, true) && !is_dir($k)) return false;
-    return is_writable(hl_yol('talepler'));
+    foreach ([hl_ayar()['veri_klasoru'], hl_yol('talepler'), hl_yol('dosyalar')] as $k) if (!is_dir($k) && !@mkdir($k, 0700, true) && !is_dir($k)) return false;
+    return is_writable(hl_yol('talepler')) && is_writable(hl_yol('dosyalar'));
 }
 function hl_acik_mi() { $g = hl_ayar()['saklama_gunu']; return hl_panel_hazir() && function_exists('curl_init') && is_int($g) && $g >= 1 && $g <= 365 && hl_klasor_hazir(); }
 function hl_json($v) { return json_encode($v, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_INVALID_UTF8_SUBSTITUTE); }
@@ -82,7 +82,7 @@ function hl_panele_yolla($govde) {
 }
 // Bekleyen talepleri sırayla gönderir. Gövde hiç değişmez; panel aynı talebi ikinci kez kaydetmez.
 // Panel aldıktan sonra buradaki kişisel bilgiler silinir, yalnız "gönderildi" işareti kalır.
-function hl_bekleyenleri_gonder($enCok = 20) {
+function hl_bekleyenleri_gonder($enCok = 20, $bekle = false) {
     if (!hl_panel_hazir() || !hl_klasor_hazir()) return ['gonderilen' => 0, 'bekleyen' => 0];
     return hl_kilitli('gonder', function () use ($enCok) {
         $son = time() + 40; $giden = 0; $kalan = 0; $enEski = time();
@@ -102,8 +102,9 @@ function hl_bekleyenleri_gonder($enCok = 20) {
         if ($kalan && time() - $enEski >= 3600) hl_uyari('bekleyen', 6 * 3600, 'Atölye · Talepler satış paneline ulaşmadı', [
             $kalan . ' teklif talebi bir saatten uzun süredir satış paneline gönderilemedi.', 'Talepler kaybolmadı; Atölye sunucusunda bekliyor ve kendiliğinden yeniden deneniyor.', '',
             'Öneri: satış panelinin açıldığını kontrol edin; açılmıyorsa web yöneticisine haber verin.']);
+        if ($son) hl_logolari_gonder($son);
         return ['gonderilen' => $giden, 'bekleyen' => $kalan];
-    }, false) ?: ['gonderilen' => 0, 'bekleyen' => -1];
+    }, $bekle) ?: ['gonderilen' => 0, 'bekleyen' => -1];
 }
 // Bekleyen talep en çok saklama süresi, "gönderildi" işareti 30 gün kalır; bağlantı adresi özeti 10 dakikada silinir.
 function hl_temizle() {
@@ -112,6 +113,11 @@ function hl_temizle() {
             if (substr($f, -7) === '.gecici') { if (time() - filemtime($f) > HL_GUN) @unlink($f); continue; }
             $t = hl_oku('talepler/' . basename($f)); if (!$t) continue;
             if (time() - (int) $t['geldi'] >= (isset($t['govde']) ? hl_ayar()['saklama_gunu'] : 30) * HL_GUN) @unlink($f);
+        }
+        // Logo dosyası talebinden uzun yaşamaz; yarım kalan yükleme bir günde silinir.
+        foreach (glob(hl_yol('dosyalar/*')) ?: [] as $f) {
+            $id = substr(basename($f), 0, 36);
+            if (!is_file(hl_yol('talepler/' . $id . '.json')) || (substr($f, -6) === '.yarim' && time() - filemtime($f) > HL_GUN)) @unlink($f);
         }
         hl_yaz('sayac.json', hl_sayac());
     });
@@ -122,6 +128,86 @@ function hl_sayac() {
     $s['talep'] = array_values(array_filter($s['talep'], function ($x) use ($t) { return $t - $x[0] < HL_GUN; }));
     $s['baglanti'] = array_values(array_filter($s['baglanti'], function ($x) use ($t) { return $t - $x[0] < 600; }));
     return $s;
+}
+
+// ---- Müşterinin logo dosyaları ----
+// Türü ne olursa olsun alınır ve açılmadan, aynen satış paneline iletilir; burada hiçbir dosya işlenmez ya da gösterilmez.
+// Talep kaydından sonra ayrı gelir: dosya ulaşmasa da talep kaybolmaz. 1 MB'lık parçalarla gelir, sunucunun yükleme sınırına takılmaz.
+const HL_LOGO_EN_COK = 5;
+const HL_LOGO_BOYUT = 20 * 1024 * 1024;
+const HL_LOGO_TOPLAM = 40 * 1024 * 1024;
+const HL_LOGO_DEPO = 1024 * 1024 * 1024;
+function hl_program_mi($ad, $bas) {
+    return preg_match('/\.(exe|dll|com|scr|msi|bat|cmd|ps1|vbs|js|jar|apk|sh|php\d?|phtml|phar|html?|hta|lnk)$/iD', $ad) === 1
+        || strncmp($bas, 'MZ', 2) === 0 || strncmp($bas, "\x7fELF", 4) === 0 || strncmp($bas, '#!', 2) === 0 || strncmp(ltrim($bas), '<?php', 5) === 0;
+}
+function hl_logo_al($p, $d) {
+    $hata = function ($kod, $ad) { return [$kod, ['error' => $ad]]; };
+    if (!hl_acik_mi()) return $hata(503, 'collection_disabled');
+    if (!hl_ayni_yerden()) return $hata(403, 'origin_not_allowed');
+    $al = function ($k) use ($p) { return isset($p[$k]) && is_string($p[$k]) ? $p[$k] : ''; };
+    $id = strtolower($al('requestId')); $sira = $al('sira'); $boyut = (int) $al('boyut'); $bas = (int) $al('bas'); $ozet = strtolower($al('ozet'));
+    $ad = trim(preg_replace('/[\x00-\x1f\x7f\/\\\\]+/u', ' ', $al('ad')) ?: ''); $ad = $ad === '' ? 'logo' : $ad;
+    if (!preg_match('/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/D', $id) || !preg_match('/^\d$/D', $sira) || $sira >= HL_LOGO_EN_COK || !preg_match('/^[0-9a-f]{64}$/D', $ozet)
+        || strlen($ad) > 480 || $boyut < 1 || $bas < 0 || $bas >= $boyut || !is_array($d) || !isset($d['error'], $d['tmp_name']) || $d['error'] !== UPLOAD_ERR_OK || !is_uploaded_file($d['tmp_name'])) return $hata(400, 'invalid_request');
+    if ($boyut > HL_LOGO_BOYUT) return $hata(413, 'file_too_large');
+    try {
+        $parca = (string) file_get_contents($d['tmp_name']);
+        if ($parca === '' || $bas + strlen($parca) > $boyut) return $hata(400, 'invalid_request');
+        return hl_kilitli('dosya', function () use ($id, $sira, $boyut, $bas, $ozet, $ad, $parca, $hata) {
+            // Yalnız az önce kaydedilmiş talebe dosya eklenir; talep numarasını yalnız gönderen bilir.
+            $t = hl_oku('talepler/' . $id . '.json');
+            if (!$t || time() - (int) $t['geldi'] > 3600) return $hata(409, 'request_not_found');
+            $kok = 'dosyalar/' . $id . '-' . $sira; $yarim = hl_yol($kok . '.yarim'); $k = hl_oku($kok . '.json');
+            if ($k) return hash_equals($k['ozet'], $ozet) ? [200, ['accepted' => true]] : $hata(409, 'idempotency_conflict');
+            if ($bas === 0) {
+                if (hl_program_mi($ad, $parca)) return $hata(415, 'file_type_blocked');
+                $bu = $boyut; $depo = $boyut;
+                foreach (glob(hl_yol('dosyalar/*')) ?: [] as $f) { if ($f === $yarim || substr($f, -5) === '.json') continue; $n = (int) @filesize($f); $depo += $n; if (strncmp(basename($f), $id, 36) === 0) $bu += $n; }
+                if ($bu > HL_LOGO_TOPLAM) return $hata(413, 'file_too_large');
+                if ($depo > HL_LOGO_DEPO) return $hata(507, 'storage_full');
+                @unlink($yarim);
+            }
+            clearstatcache(true, $yarim);
+            if ((is_file($yarim) ? filesize($yarim) : 0) !== $bas) return $hata(409, 'chunk_out_of_order');
+            if (@file_put_contents($yarim, $parca, FILE_APPEND) !== strlen($parca)) { @unlink($yarim); throw new RuntimeException('logo yazılamadı'); }
+            if ($bas + strlen($parca) < $boyut) return [200, ['accepted' => false]];
+            if (!hash_equals(hash_file('sha256', $yarim), $ozet)) { @unlink($yarim); return $hata(422, 'checksum_mismatch'); }
+            if (!@rename($yarim, hl_yol($kok . '.dosya'))) throw new RuntimeException('logo taşınamadı');
+            hl_yaz($kok . '.json', ['ad' => $ad, 'ozet' => $ozet, 'deneme' => 0, 'son' => 0]);
+            return [201, ['accepted' => true]];
+        });
+    } catch (Throwable $e) {
+        error_log('Atolye logo hatasi: ' . $e->getMessage());
+        return $hata(503, 'service_unavailable');
+    }
+}
+// Dönüş: [durum kodu, yanıt panelin kendisinden mi]. Aradaki sunucunun reddi (JSON değildir) kesin sayılmaz.
+function hl_logoyu_yolla($id, $sira, $k, $govde) {
+    $a = hl_ayar(); $zaman = (string) time(); $nonce = bin2hex(random_bytes(16)); $ad = rtrim(strtr(base64_encode($k['ad']), '+/', '-_'), '=');
+    $c = curl_init($a['panel_adresi'] . '/atolye/dosya');
+    curl_setopt_array($c, [CURLOPT_POST => true, CURLOPT_POSTFIELDS => $govde, CURLOPT_RETURNTRANSFER => true, CURLOPT_FOLLOWLOCATION => false, CURLOPT_CONNECTTIMEOUT => 5, CURLOPT_TIMEOUT => 60,
+        CURLOPT_HTTPHEADER => ['Content-Type: application/octet-stream', 'Expect:', 'X-Atolye-Zaman: ' . $zaman, 'X-Atolye-Nonce: ' . $nonce, 'X-Atolye-Talep: ' . $id, 'X-Atolye-Sira: ' . $sira,
+            'X-Atolye-Ad: ' . $ad, 'X-Atolye-Ozet: ' . $k['ozet'], 'X-Atolye-Imza: ' . hash_hmac('sha256', "$zaman.$nonce.$id.$sira.$ad.{$k['ozet']}", $a['atolye_anahtari'])]]);
+    $y = curl_exec($c);
+    return [(int) curl_getinfo($c, CURLINFO_HTTP_CODE), is_array(json_decode((string) $y, true))];
+}
+// Panel dosyayı alınca buradaki kopya silinir. Panelin kabul etmediği dosya burada kalır ve web yöneticisine haber verilir.
+function hl_logolari_gonder($son) {
+    foreach (glob(hl_yol('dosyalar/*.json')) ?: [] as $f) {
+        if (time() >= $son) return;
+        $kok = 'dosyalar/' . basename($f, '.json'); $k = hl_oku($kok . '.json'); $id = substr(basename($f), 0, 36); $t = hl_oku('talepler/' . $id . '.json');
+        if (!$k || !empty($k['red']) || !$t || empty($t['gitti']) || time() - (int) $k['son'] < HL_BEKLEME[min((int) $k['deneme'], count(HL_BEKLEME) - 1)]) continue;
+        $govde = @file_get_contents(hl_yol($kok . '.dosya')); if ($govde === false) continue;
+        list($kod, $panelden) = hl_logoyu_yolla($id, (int) substr($kok, -1) + 1, $k, $govde);
+        if ($kod >= 200 && $kod < 300) { @unlink(hl_yol($kok . '.dosya')); @unlink($f); continue; }
+        $k['deneme']++; $k['son'] = time(); $k['yanit'] = $kod; if ($panelden && in_array($kod, [400, 413, 415], true)) $k['red'] = true;
+        hl_yaz($kok . '.json', $k);
+        if (!empty($k['red']) || $k['deneme'] >= 5) hl_uyari('logo', 6 * 3600, 'Atölye · Logo dosyası satış paneline ulaşmadı', [
+            'Bir müşterinin logo dosyası satış paneline aktarılamadı. Teklif talebi panelde duruyor.', 'Talep numarası: ' . $id, 'Panelin yanıtı: ' . ($kod ?: 'bağlantı yok'), '',
+            'Dosya Atölye sunucusunda bekliyor: ' . $kok . '.dosya', 'Öneri: web yöneticisine haber verin.']);
+        if ($kod === 0) return;
+    }
 }
 
 // ---- Talep alma. Dönüş: [durum kodu, yanıt] ----

@@ -7,7 +7,7 @@ import path from 'node:path';
 import http from 'node:http';
 import net from 'node:net';
 import { spawn, spawnSync } from 'node:child_process';
-import { createHmac, randomUUID } from 'node:crypto';
+import { createHash, createHmac, randomUUID } from 'node:crypto';
 import { quoteCode, validateLead } from '../server/lead-service.mjs';
 import { panelLead } from '../server/lead-forward.mjs';
 import { guardTransmission } from '../lib/content-safety-server.mjs';
@@ -76,10 +76,10 @@ async function site(t, over = {}) {
   const dir = fs.mkdtempSync(path.join(tmp, 's-')), web = path.join(dir, 'acik'), kapali = path.join(dir, 'atolye-kapali');
   fs.cpSync('sunucu/acik', web, { recursive: true }); fs.cpSync('sunucu/kapali', kapali, { recursive: true });
   fs.writeFileSync(path.join(web, 'index.html'), '<!doctype html><html><head><title>x</title></head></html>');
-  const panel = { status: 200, got: [], rate: 200, rateHits: 0 };
+  const panel = { status: 200, logoStatus: 200, got: [], logos: [], rate: 200, rateHits: 0 };
   const srv = http.createServer((q, r) => {
     if (q.url === '/kur') { panel.rateHits++; r.writeHead(panel.rate); return r.end(rateXml('42.1234')); }
-    let b = ''; q.setEncoding('utf8'); q.on('data', c => { b += c; }); q.on('end', () => { panel.got.push({ url: q.url, h: q.headers, b }); r.writeHead(panel.status); r.end('{}'); });
+    const parts = []; q.on('data', c => parts.push(c)); q.on('end', () => { const raw = Buffer.concat(parts), logo = q.url === '/atolye/dosya'; (logo ? panel.logos : panel.got).push({ url: q.url, h: q.headers, b: raw.toString('utf8'), raw }); r.writeHead(logo ? panel.logoStatus : panel.status); r.end(logo && panel.logoHtml ? '<html>413</html>' : JSON.stringify({ tamam: true })); });
   });
   await new Promise(r => srv.listen(0, '127.0.0.1', r)); const pp = srv.address().port, wp = await port();
   const conf = { panel_adresi: 'http://127.0.0.1:' + pp, atolye_anahtari: KEY, kur_adresi: 'http://127.0.0.1:' + pp + '/kur', ...over };
@@ -100,7 +100,7 @@ async function site(t, over = {}) {
 }
 
 test('talep kaydedilir, panele imzalı gider, sonra kişisel bilgi sunucudan silinir', async t => {
-  const s = await site(t); assert.deepEqual((await s.call('/api/lead-capabilities')).json, { leadEnabled: true, imagesEnabled: false, emailEnabled: false, leadConsentVersion: 'lead-v1' });
+  const s = await site(t); assert.deepEqual((await s.call('/api/lead-capabilities')).json, { leadEnabled: true, imagesEnabled: false, logoFiles: true, emailEnabled: false, leadConsentVersion: 'lead-v1' });
   const v = lead(), r = await s.send(v); assert.equal(r.status, 201); assert.deepEqual(r.json, { accepted: true, requestId: v.requestId });
   assert.ok(await s.until(() => s.panel.got.length === 1 && !s.read(s.store()[0]).govde));
   const { url, h, b } = s.panel.got[0]; assert.equal(url, '/atolye/talep'); assert.match(h['x-atolye-nonce'], /^[A-Za-z0-9_-]{16,64}$/);
@@ -110,6 +110,48 @@ test('talep kaydedilir, panele imzalı gider, sonra kişisel bilgi sunucudan sil
   for (const p of ['Örnek Otel', 'Test Kişi', '0555', '5550000000', '127.0.1.']) assert.ok(!left.includes(p), p);
   assert.equal((await s.send(v)).status, 200, 'aynı talep yeniden gelirse kabul'); assert.equal((await s.send({ ...v, quantity: 20000 })).status, 409);
   await new Promise(r => setTimeout(r, 200)); assert.equal(s.panel.got.length, 1); assert.equal(s.store().length, 1);
+});
+
+// Müşterinin asıl dosyası: türüne bakılmaz, 1 MB'lık parçalarla gelir, panele bayt bayt aynı ve imzalı gider.
+const logoApi = async s => {
+  const { upload } = (await import('../frontend/logo-file.js')).default, origin = 'http://127.0.0.1:' + s.wp;
+  const fetcher = (p, o) => fetch(origin + p, { ...o, headers: { origin } }), dir = path.join(s.kapali, 'veri/dosyalar');
+  return { put: (id, bytes, name, slot = 0) => upload(id, new File([bytes], name), slot, { fetcher, crypto: globalThis.crypto, wait: async () => {} }), left: () => fs.readdirSync(dir), dir };
+};
+test('logo dosyası: her tür gelir, panele aynen ve imzalı gider, sonra buradan silinir', async t => {
+  const s = await site(t), l = await logoApi(s), v = lead(); await s.send(v);
+  const files = [['şık logo.EPS', Buffer.concat([Buffer.from('%!PS-Adobe-3.0\n'), Buffer.alloc(2.5 * 1024 * 1024, 171)])], ['eski.ai', Buffer.from('%!PS')], ['dosya', Buffer.from([0, 1, 2, 255])], ['tasarim.cdr', Buffer.from('RIFFxxxxCDR')]];
+  for (const [i, [name, bytes]] of files.entries()) assert.equal(await l.put(v.requestId, bytes, name, i), true, name);
+  assert.ok(await s.until(() => s.panel.logos.length === files.length && l.left().length === 0), JSON.stringify(l.left()));
+  for (const [name, bytes] of files) {
+    const g = s.panel.logos.find(x => Buffer.from(x.h['x-atolye-ad'], 'base64url').toString() === name); assert.ok(g, name); assert.ok(g.raw.equals(bytes), name);
+    const h = g.h, sum = createHash('sha256').update(bytes).digest('hex'); assert.equal(h['x-atolye-talep'], v.requestId); assert.equal(h['x-atolye-sira'], String(files.findIndex(x => x[0] === name) + 1)); assert.equal(h['x-atolye-ozet'], sum); assert.ok(!h['x-atolye-ad'].includes('='));
+    assert.equal(h['x-atolye-imza'], createHmac('sha256', KEY).update([h['x-atolye-zaman'], h['x-atolye-nonce'], v.requestId, h['x-atolye-sira'], h['x-atolye-ad'], sum].join('.')).digest('hex'));
+  }
+});
+test('logo dosyası: panel almazsa bekler, sonra gider; talep etkilenmez', async t => {
+  const s = await site(t), l = await logoApi(s), v = lead(); s.panel.logoStatus = 404; await s.send(v);
+  assert.equal(await l.put(v.requestId, Buffer.from('a'), 'a.psd'), true); assert.ok(await s.until(() => s.panel.logos.length === 1)); assert.equal(s.panel.got.length, 1);
+  const meta = path.join(l.dir, v.requestId + '-0.json'), back = () => { const k = JSON.parse(fs.readFileSync(meta)); fs.writeFileSync(meta, JSON.stringify({ ...k, son: k.son - 7200 })); };
+  assert.ok(await s.until(() => JSON.parse(fs.readFileSync(meta)).deneme === 1)); await s.cron(); assert.equal(s.panel.logos.length, 1, 'hemen yeniden denenmez'); assert.equal(l.left().length, 2, 'temizlik dosyayı silmez');
+  back(); s.panel.logoStatus = 200; await s.cron(); assert.equal(s.panel.logos.length, 2); assert.equal(l.left().length, 0); assert.notEqual(s.panel.logos[0].h['x-atolye-nonce'], s.panel.logos[1].h['x-atolye-nonce']);
+  // Panelin tanımadığı dosya yeniden yeniden yollanmaz ama kaybolmaz.
+  const w = lead(); await s.send(w); s.panel.logoStatus = 415; await l.put(w.requestId, Buffer.from('b'), 'b.zip'); assert.ok(await s.until(() => s.panel.logos.length === 3)); await new Promise(r => setTimeout(r, 200));
+  const m2 = path.join(l.dir, w.requestId + '-0.json'), k = JSON.parse(fs.readFileSync(m2)); assert.equal(k.red, true); fs.writeFileSync(m2, JSON.stringify({ ...k, son: 0 })); await s.cron(); assert.equal(s.panel.logos.length, 3); assert.equal(l.left().length, 2);
+  // Aradaki sunucunun 413 yanıtı kesin ret değildir: dosya sonra yeniden denenir.
+  const x = lead(); await s.send(x); s.panel.logoStatus = 413; s.panel.logoHtml = true; await l.put(x.requestId, Buffer.from('c'), 'c.ai'); const m3 = path.join(l.dir, x.requestId + '-0.json'); assert.ok(await s.until(() => JSON.parse(fs.readFileSync(m3)).deneme === 1)); assert.equal(JSON.parse(fs.readFileSync(m3)).red, undefined);
+  // Talep kaydı silinince dosyası da silinir.
+  for (const f of s.store()) fs.unlinkSync(f); await s.cron(); assert.equal(l.left().length, 0);
+});
+test('logo dosyası: talepsiz, başka site, program, çok büyük ve bozuk dosya alınmaz', async t => {
+  const s = await site(t), l = await logoApi(s), v = lead(); await s.send(v);
+  assert.equal(await l.put(randomUUID(), Buffer.from('a'), 'a.ai'), false);
+  for (const [n, b] of [['a.exe', 'x'], ['logo.png', 'MZ...'], ['logo.eps', '<?php echo 1;'], ['a.php', 'x'], ['a.html', 'x']]) assert.equal(await l.put(v.requestId, Buffer.from(b), n), false, n);
+  const raw = async (over, o = {}) => { const f = new FormData(); for (const [k, x] of Object.entries({ requestId: v.requestId, sira: '0', ad: 'a.ai', boyut: '1', bas: '0', ozet: createHash('sha256').update('a').digest('hex'), ...over })) f.append(k, x); f.append('parca', new Blob(['a']), 'p'); return (await fetch('http://127.0.0.1:' + s.wp + '/api/logo', { method: 'POST', body: f, headers: { origin: 'http://127.0.0.1:' + s.wp, ...o } })).status; };
+  assert.equal(await raw({}, { origin: 'https://baska.example' }), 403); assert.equal(await raw({ boyut: String(20 * 1024 * 1024 + 1) }), 413); assert.equal(await raw({ sira: '5' }), 400); assert.equal(await raw({ requestId: '../../etc' }), 400);
+  assert.equal(await raw({ ozet: '0'.repeat(64) }), 422); assert.equal(await raw({ bas: '1', boyut: '3' }), 409); assert.deepEqual(l.left(), []);
+  const big = Buffer.alloc(15 * 1024 * 1024); s.panel.logoStatus = 503; for (const [i, want] of [[0, true], [1, true], [2, false]]) { big[0] = i; assert.equal(await l.put(v.requestId, big, i + '.psd', i), want, 'toplam sınır ' + i); }
+  assert.equal(s.panel.got.length, 1);
 });
 
 test('panel kapalıyken talep kaybolmaz; panel açılınca aynı gövdeyle, yeni imzayla gider', async t => {

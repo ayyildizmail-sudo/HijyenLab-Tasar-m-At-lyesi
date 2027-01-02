@@ -1774,5 +1774,8 @@
  "Logo yukarı kaydırıldı.": "Логотип сдвинут вверх.",
  "Logo aşağı kaydırıldı.": "Логотип сдвинут вниз.",
  "Logonuzdaki bazı yazılar eksik kalmış olabilir. Eksik varsa “Çerçeveyi düzelt” ile çerçeveyi yalnız logonuzun etrafına getirin.": "Возможно, часть надписей логотипа потерялась. Если это так, нажмите «Поправить рамку» и расположите рамку только вокруг логотипа.",
- "Paketin rengi logo sanılmış olabilir. Yalnız logonuzu istiyorsanız “Çerçeveyi düzelt” ile çerçeveyi daraltın.": "Возможно, цвет упаковки был принят за часть логотипа. Если вам нужен только логотип, нажмите «Поправить рамку» и уменьшите рамку."
+ "Paketin rengi logo sanılmış olabilir. Yalnız logonuzu istiyorsanız “Çerçeveyi düzelt” ile çerçeveyi daraltın.": "Возможно, цвет упаковки был принят за часть логотипа. Если вам нужен только логотип, нажмите «Поправить рамку» и уменьшите рамку.",
+ "Dosyanız eklendi. Bu dosya ekranda gösterilemiyor; logonuzu pakete ekibimiz yerleştirir. Fiyat alıp talebinizi gönderebilirsiniz.": "Ваш файл добавлен. Его нельзя показать на экране; наши специалисты разместят логотип на упаковке. Вы можете отправить запрос на расчёт.",
+ "Talebiniz kaydedildi. Logo dosyanız gönderiliyor…": "Ваш запрос сохранён. Отправляем файл логотипа…",
+ "Talebiniz alındı, ama logo dosyanız bize ulaşmadı. Lütfen dosyayı buradan gönderin:": "Ваш запрос получен, но файл логотипа до нас не дошёл. Пожалуйста, отправьте его здесь:"
 }

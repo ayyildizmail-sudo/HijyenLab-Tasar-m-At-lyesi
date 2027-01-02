@@ -1774,5 +1774,8 @@
  "Logo yukarı kaydırıldı.": "Logo spostato in alto.",
  "Logo aşağı kaydırıldı.": "Logo spostato in basso.",
  "Logonuzdaki bazı yazılar eksik kalmış olabilir. Eksik varsa “Çerçeveyi düzelt” ile çerçeveyi yalnız logonuzun etrafına getirin.": "Potrebbe mancare parte del testo del vostro logo. In tal caso, usate «Correggete la cornice» per posizionare la cornice solo intorno al logo.",
- "Paketin rengi logo sanılmış olabilir. Yalnız logonuzu istiyorsanız “Çerçeveyi düzelt” ile çerçeveyi daraltın.": "Il colore della confezione potrebbe essere stato scambiato per una parte del logo. Se volete solo il vostro logo, riducete la cornice con «Correggete la cornice»."
+ "Paketin rengi logo sanılmış olabilir. Yalnız logonuzu istiyorsanız “Çerçeveyi düzelt” ile çerçeveyi daraltın.": "Il colore della confezione potrebbe essere stato scambiato per una parte del logo. Se volete solo il vostro logo, riducete la cornice con «Correggete la cornice».",
+ "Dosyanız eklendi. Bu dosya ekranda gösterilemiyor; logonuzu pakete ekibimiz yerleştirir. Fiyat alıp talebinizi gönderebilirsiniz.": "Il file è stato aggiunto. Non può essere mostrato sullo schermo; il nostro team inserirà il logo sulla confezione. Può già richiedere il preventivo.",
+ "Talebiniz kaydedildi. Logo dosyanız gönderiliyor…": "La richiesta è stata salvata. Invio del file del logo in corso…",
+ "Talebiniz alındı, ama logo dosyanız bize ulaşmadı. Lütfen dosyayı buradan gönderin:": "Abbiamo ricevuto la richiesta, ma non il file del logo. La preghiamo di inviarlo qui:"
 }

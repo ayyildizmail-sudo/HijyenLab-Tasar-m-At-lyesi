@@ -1774,5 +1774,8 @@
  "Logo yukarı kaydırıldı.": "Логото е преместено нагоре.",
  "Logo aşağı kaydırıldı.": "Логото е преместено надолу.",
  "Logonuzdaki bazı yazılar eksik kalmış olabilir. Eksik varsa “Çerçeveyi düzelt” ile çerçeveyi yalnız logonuzun etrafına getirin.": "Възможно е част от текста в логото Ви да липсва. Ако е така, използвайте „Коригирайте рамката“ и поставете рамката само около логото.",
- "Paketin rengi logo sanılmış olabilir. Yalnız logonuzu istiyorsanız “Çerçeveyi düzelt” ile çerçeveyi daraltın.": "Възможно е цветът на опаковката да е приет за част от логото. Ако искате само логото си, намалете рамката с „Коригирайте рамката“."
+ "Paketin rengi logo sanılmış olabilir. Yalnız logonuzu istiyorsanız “Çerçeveyi düzelt” ile çerçeveyi daraltın.": "Възможно е цветът на опаковката да е приет за част от логото. Ако искате само логото си, намалете рамката с „Коригирайте рамката“.",
+ "Dosyanız eklendi. Bu dosya ekranda gösterilemiyor; logonuzu pakete ekibimiz yerleştirir. Fiyat alıp talebinizi gönderebilirsiniz.": "Файлът Ви е добавен. Не може да се покаже на екрана; нашият екип ще постави логото Ви върху опаковката. Можете да поискате оферта.",
+ "Talebiniz kaydedildi. Logo dosyanız gönderiliyor…": "Заявката Ви е записана. Файлът с логото се изпраща…",
+ "Talebiniz alındı, ama logo dosyanız bize ulaşmadı. Lütfen dosyayı buradan gönderin:": "Получихме заявката Ви, но файлът с логото не пристигна. Моля, изпратете го оттук:"
 }

@@ -1774,5 +1774,8 @@
  "Logo yukarı kaydırıldı.": "Logoul a fost mutat în sus.",
  "Logo aşağı kaydırıldı.": "Logoul a fost mutat în jos.",
  "Logonuzdaki bazı yazılar eksik kalmış olabilir. Eksik varsa “Çerçeveyi düzelt” ile çerçeveyi yalnız logonuzun etrafına getirin.": "Este posibil ca o parte din textul logoului să lipsească. Dacă lipsește ceva, folosiți „Ajustați cadrul” și încadrați doar logoul.",
- "Paketin rengi logo sanılmış olabilir. Yalnız logonuzu istiyorsanız “Çerçeveyi düzelt” ile çerçeveyi daraltın.": "Este posibil ca ambalajul să fi fost considerat parte din logo din cauza culorii. Dacă doriți doar logoul, micșorați cadrul cu „Ajustați cadrul”."
+ "Paketin rengi logo sanılmış olabilir. Yalnız logonuzu istiyorsanız “Çerçeveyi düzelt” ile çerçeveyi daraltın.": "Este posibil ca ambalajul să fi fost considerat parte din logo din cauza culorii. Dacă doriți doar logoul, micșorați cadrul cu „Ajustați cadrul”.",
+ "Dosyanız eklendi. Bu dosya ekranda gösterilemiyor; logonuzu pakete ekibimiz yerleştirir. Fiyat alıp talebinizi gönderebilirsiniz.": "Fișierul a fost adăugat. Nu poate fi afișat pe ecran; echipa noastră va așeza logo-ul pe ambalaj. Puteți cere oferta.",
+ "Talebiniz kaydedildi. Logo dosyanız gönderiliyor…": "Cererea a fost salvată. Se trimite fișierul cu logo-ul…",
+ "Talebiniz alındı, ama logo dosyanız bize ulaşmadı. Lütfen dosyayı buradan gönderin:": "Am primit cererea, dar fișierul cu logo-ul nu a ajuns la noi. Vă rugăm să îl trimiteți aici:"
 }
