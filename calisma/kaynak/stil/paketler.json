@@ -55,7 +55,8 @@
    "125-numune-vurgu.css",
    "126-onay-odak.css",
    "127-dar-ekran.css",
-   "099-dokunma.css"
+   "099-dokunma.css",
+   "128-arapca-baslik.css"
   ],
   "ana-bg": [
    "001-d7-mobil.css",
@@ -649,7 +650,8 @@
    "120-yuksek-kontrast.css",
    "122-teknik-satir.css",
    "124-urun-soru-isareti.css",
-   "127-dar-ekran.css"
+   "127-dar-ekran.css",
+   "128-arapca-baslik.css"
   ],
   "urun-02": [
    "006-atla-css.css",
@@ -672,7 +674,8 @@
    "120-yuksek-kontrast.css",
    "122-teknik-satir.css",
    "124-urun-soru-isareti.css",
-   "127-dar-ekran.css"
+   "127-dar-ekran.css",
+   "128-arapca-baslik.css"
   ],
   "urun-03": [
    "006-atla-css.css",
@@ -695,7 +698,8 @@
    "120-yuksek-kontrast.css",
    "122-teknik-satir.css",
    "124-urun-soru-isareti.css",
-   "127-dar-ekran.css"
+   "127-dar-ekran.css",
+   "128-arapca-baslik.css"
   ],
   "urun-04": [
    "006-atla-css.css",
@@ -717,7 +721,8 @@
    "117-masaustu-menu.css",
    "120-yuksek-kontrast.css",
    "124-urun-soru-isareti.css",
-   "127-dar-ekran.css"
+   "127-dar-ekran.css",
+   "128-arapca-baslik.css"
   ],
   "urun-05": [
    "006-atla-css.css",
@@ -1013,7 +1018,8 @@
    "116-tablet-serit.css",
    "117-masaustu-menu.css",
    "120-yuksek-kontrast.css",
-   "127-dar-ekran.css"
+   "127-dar-ekran.css",
+   "128-arapca-baslik.css"
   ],
   "blog-07": [
    "002-kesit.css",
@@ -1032,7 +1038,8 @@
    "116-tablet-serit.css",
    "117-masaustu-menu.css",
    "120-yuksek-kontrast.css",
-   "127-dar-ekran.css"
+   "127-dar-ekran.css",
+   "128-arapca-baslik.css"
   ],
   "blog-08": [
    "111-blog-stil.css",
@@ -1050,7 +1057,8 @@
    "116-tablet-serit.css",
    "117-masaustu-menu.css",
    "120-yuksek-kontrast.css",
-   "127-dar-ekran.css"
+   "127-dar-ekran.css",
+   "128-arapca-baslik.css"
   ],
   "blog-09": [
    "110-blog-stil.css",
@@ -1068,7 +1076,8 @@
    "116-tablet-serit.css",
    "117-masaustu-menu.css",
    "120-yuksek-kontrast.css",
-   "127-dar-ekran.css"
+   "127-dar-ekran.css",
+   "128-arapca-baslik.css"
   ],
   "blog-10": [
    "002-kesit.css",
@@ -1087,7 +1096,8 @@
    "116-tablet-serit.css",
    "117-masaustu-menu.css",
    "120-yuksek-kontrast.css",
-   "127-dar-ekran.css"
+   "127-dar-ekran.css",
+   "128-arapca-baslik.css"
   ],
   "blog-11": [
    "002-kesit.css",
