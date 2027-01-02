@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Logonuz rulo pakette</title>
+<meta name="claude:search" content="Telefonda parmakla döndürülen üç boyutlu rulo ıslak havlu paketi. Ziyaretçi kendi logosunu yükler ya da işletme adını yazar, paket rengini seçer, paketi çevirip arkasına bakar. Kiremit rengi zeminde beyaz paket; ürün önizleme, paket tasarlama sayfası.">
+<style>
+@font-face{font-family:Blinker;src:url(fonts/Blinker-Regular.ttf);font-weight:400;font-display:swap}
+@font-face{font-family:Blinker;src:url(fonts/Blinker-SemiBold.ttf);font-weight:600;font-display:swap}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;color-scheme:dark;background:#8f3d28;color:#fff6ec;font:17px/1.45 Blinker,"Segoe UI",sans-serif;overflow-x:clip}
+main{min-height:100%;display:grid;grid-template-rows:auto minmax(300px,1fr) auto}
+header{padding:18px 20px 0;display:flex;justify-content:space-between;align-items:start;gap:16px}
+h1{margin:0;font-size:clamp(30px,7.4vw,46px);line-height:1.04;font-weight:600;text-wrap:balance}
+header img{width:92px;flex:none;margin-top:4px}
+#sahne{position:relative;touch-action:pan-y;cursor:grab;outline-offset:-4px}
+#sahne:active{cursor:grabbing}
+canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block}
+#bekle{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+#ipucu{position:absolute;left:0;right:0;bottom:8px;margin:0;text-align:center;font-size:15px;pointer-events:none;transition:opacity .5s}
+form{background:#2a1610;padding:18px 20px 22px;display:grid;gap:14px}
+.ic{width:100%;max-width:760px;margin-inline:auto;display:grid;gap:14px}
+.iki{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+button,.dosya,.wa,input[type=text]{font:600 17px/1.2 Blinker,"Segoe UI",sans-serif;min-height:50px;border-radius:12px;border:0;padding:0 16px;width:100%}
+button,.dosya{background:#4a2a1f;color:#fff6ec;cursor:pointer;display:grid;place-content:center;text-align:center}
+.dosya{background:#ffd9a8;color:#2a1610;position:relative}
+.dosya input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
+input[type=text]{background:#fff6ec;color:#2a1610;font-weight:400}
+input::placeholder{color:#7a5a4c}
+label span{display:block;margin-bottom:6px;font-size:15px}
+:focus-visible,.dosya:focus-within{outline:3px solid #ffd9a8;outline-offset:3px}
+fieldset{border:0;margin:0;padding:0}
+legend{padding:0;margin-bottom:8px;font-size:15px}
+.renk{display:flex;gap:10px;flex-wrap:wrap}
+.renk label{position:relative;width:46px;height:46px}
+.renk input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.renk i{display:block;width:100%;height:100%;border-radius:50%;border:2px solid #7a5a4c}
+.renk input:checked+i{box-shadow:0 0 0 3px #2a1610,0 0 0 6px #ffd9a8}
+.renk input:focus-visible+i{outline:3px solid #fff;outline-offset:7px}
+.wa{background:#1f8f4e;color:#fff;text-decoration:none;display:grid;place-content:center}
+#durum{margin:0;min-height:1.45em;font-size:15px;color:#ffd9a8}
+#olcu{margin:0;font-size:15px;color:#e3c9b8}
+@media(min-width:900px){main{grid-template:auto 1fr/minmax(0,1fr) 400px}header{grid-area:1/1;padding:30px 40px 0}#sahne{grid-area:2/1}form{grid-area:1/2/3/3;align-content:center;padding:32px}}
+</style>
+</head>
+<body>
+<main>
+<header><h1>Logonuzu rulo pakette görün</h1><img src="img/logo.png" alt="HijyenLab"></header>
+<div id="sahne" tabindex="0" role="img" aria-label="Üç boyutlu rulo ıslak havlu paketi. Ok tuşlarıyla döner.">
+<p id="bekle">Paket hazırlanıyor…</p>
+<p id="ipucu" hidden>Parmağınızla döndürün</p>
+</div>
+<form id="ayar"><div class="ic">
+<div class="iki"><div class="dosya"><span id="dosyaYazi">Logo yükle</span><input type="file" id="logo" accept="image/*" aria-label="Logo yükle"></div><button type="button" id="cevir">Arkasını çevir</button></div>
+<label><span>Logonuz yanınızda yoksa işletmenizin adını yazın</span><input type="text" id="ad" maxlength="28" placeholder="Örnek: Mavi Bahçe Otel" autocomplete="organization"></label>
+<fieldset><legend>Paket rengi</legend><div class="renk" id="renkler"></div></fieldset>
+<p id="durum" role="status">Şu an gerçek bir müşteri paketi görüyorsunuz: Ayasofya Hürrem Sultan Hamamı.</p>
+<a class="wa" id="wa" href="https://wa.me/905425699869" target="_blank" rel="noopener">WhatsApp'tan yazın: 0542 569 98 69</a>
+<p id="olcu">25×30 cm rulo ıslak havlu. Paket 17×6 cm. Logonuz yalnız bu sayfada, kendi telefonunuzda görünür; kimseye gönderilmez.</p>
+</div></form>
+</main>
+<script type="module" src="paket.js"></script>
+</body>
+</html>
