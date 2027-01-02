@@ -92,7 +92,7 @@ BG  Adres:     /bg/nagrevatel-za-mokri-karpi/
     Açıklama:  BM41 поддържа опаковани мокри кърпи и oshibori топли при около 70–80°C с термостат. Капацитет 60–70 пакетчета, два коша от неръждаема стомана, UV лампа.
 
 IT  Adres:     /it/scalda-salviette-calde/
-    Başlık:    Scaldasalviette BM41 per oshibori e salviette calde
+    Başlık:    Riscaldatore per salviette BM41 · Oshibori e salviette calde
     Açıklama:  Il riscaldatore BM41 mantiene salviette confezionate e oshibori a circa 70–80°C con termostato. 60–70 confezioni, due cestelli inox, lampada UV.
 
 ======================================================================
@@ -268,7 +268,7 @@ RO  Adres:     /ro/servetele-umede-personalizate/
     Açıklama:  Șervețele umede personalizate, în plic de buzunar de 7×12 cm. Pentru restaurante, comenzi la pachet și promoții; 50 g/m², patru parfumuri. Mostre gratuite.
 
 AR  Adres:     /ar/custom-wet-wipes/
-    Başlık:    مناديل معطرة مطبوعة بالشعار للمطاعم | HijyenLab
+    Başlık:    مناديل مبللة معطرة بالشعار للمطاعم | HijyenLab
     Açıklama:  مناديل مبللة مطبوعة بشعاركم في عبوة بحجم الجيب 7×12 سم. للمطاعم والطلبات الخارجية والترويج؛ 50 غرام/م²، أربعة عطور. عينات مجانية.
 
 EL  Adres:     /el/ygra-mantilakia-me-logotypo/
