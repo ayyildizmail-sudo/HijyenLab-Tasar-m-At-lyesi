@@ -5,7 +5,7 @@ sys.argv=['sahne.py','x.png',str(orn_),str(yz)]
 src=open('sahne_f.py').read();exec(src[:src.index("if __name__=='__main__'")])
 cy.adaptive_threshold=.06;cy.max_bounces=5;cy.diffuse_bounces=3;cy.glossy_bounces=3;cy.transparent_max_bounces=4;S.render.fps=24;S.render.use_persistent_data=True;S.render.use_motion_blur=(pl==1);S.render.motion_blur_shutter=.35
 kut=[o for o in D.objects if o.data and o.type=='MESH' and any(m and m.name.startswith('tas') for m in o.data.materials)]
-dest=min(kut,key=lambda o:abs(o.location.y-.84));tep=[o for o in kut if o is not dest][0];hav=D.objects['rulo']
+dest=min(kut,key=lambda o:abs(o.location.y-.84));tep=[o for o in kut if o is not dest][0];hav=D.objects['rulo'];arkah=D.objects['rulo_arka']
 def yum(t):t=max(0,min(1,t));return t*t*t*(t*(6*t-15)+10)
 def kam(f,loc,hed,fo,lens,fs):
   co.location=loc;co.rotation_euler=(Vector(hed)-Vector(loc)).to_track_quat('-Z','Y').to_euler();ca.lens=lens;ca.dof.focus_distance=(Vector(fo)-Vector(loc)).length;ca.dof.aperture_fstop=fs
@@ -13,7 +13,7 @@ def kam(f,loc,hed,fo,lens,fs):
 def ara(a,b,t):return [x+(y-x)*t for x,y in zip(a,b)]
 if pl==1:
   N=56
-  for o in(dest,hav,st):o.hide_render=True
+  for o in(dest,hav,arkah,st):o.hide_render=True
   # agir cekim dusus: 1 birim 10 cm, yercekimi 98; paket zipkin degil, oturur
   import numpy as np
   from mathutils import Matrix,Euler
@@ -32,7 +32,7 @@ if pl==1:
   for f in range(1,N+1,3):
     t=f/N;kam(f,ara((.55,-3.75,3.75),(.35,-3.45,3.45),t),ara((0,.10,.42),(0,.04,.22),yum(t*1.5)),(0,.0,.22),82,1.1)
 if pl==2:
-  N=76;hav.hide_render=True;st.hide_render=True
+  N=76;hav.hide_render=True;arkah.hide_render=True;st.hide_render=True
   W.node_tree.nodes['Background'].inputs[1].default_value=.11
   for o in D.objects:
     if o.type=='LIGHT' and o.data.type=='AREA':o.data.energy*=.38
@@ -56,8 +56,8 @@ if pl==3:
             if 'default_value' in fc.data_path:
               for k in fc.keyframe_points:k.interpolation='LINEAR'
   for f in range(1,N+1,3):
-    t=yum((f-2)/62);d=f/N*.06
-    kam(f,ara((1.25,-2.9,1.15),(.75-d,-4.3,1.95),t),ara((.30,-.35,.24),(0,.15,.45),t),ara((.42,-.5,.2),(0,.1,.3),t),ara((80,),(88,),t)[0],ara((1.2,),(.8,),t)[0])
+    t=yum((f-2)/62);d=0
+    kam(f,ara((-.35,-2.75,1.18),(.75-d,-4.3,1.95),t),ara((-.16,-.25,.20),(0,.15,.45),t),ara((-.10,-.42,.18),(0,.02,.32),t),ara((88,),(88,),t)[0],ara((1.5,),(1.7,),t)[0])
 os.makedirs(kl,exist_ok=True)
 for f in range(ba,min(so,N)+1,ad_):
   y=f'{kl}/p{pl}_{f:03d}.png'

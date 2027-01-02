@@ -1,6 +1,6 @@
 # Üç boyutlu otel masası filmi (Swissôtel)
 
-Durum: çizilmiş havlu reddedildi. Yeni karede depodaki gerçek havlu fotoğrafı var, kullanıcı onayı bekliyor. Film, kare onaylanınca yapılacak.
+Durum: gerçek havlulu örnek kare 2 Ocak 2027 tarihinde onaylandı ("Doğru"). Film hazırlanıyor; biten film ayrıca onaya sunulacak, onaysız paylaşılmaz.
 
 - Paket, gerçek paket fotoğraflarına göre modellendi. Fotoğraf değil, Blender ile yapılmış üç boyutlu görüntüdür; yapay zekâ kullanılmadı.
 - Havlu: öteki daldaki `teslim/rulo-havlu-bilgi-gorseli/kaynak/rulo_kapali.png` (gerçek fotoğraf), burada `kaynak/gercek_rulo.png`.
