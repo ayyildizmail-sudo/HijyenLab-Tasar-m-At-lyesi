@@ -252,6 +252,7 @@ def kabuk(L):
         b = bas + b[h:]
     b = yazi_tipi_basi(b, L)
     b = menu_fiyat(b, L)
+    b = b.replace('>Αναφορές<', '>Πελάτες<')
     b = re.sub(r'<script id="hl-onz-kapan">.*?</script>', '', b, flags=re.S).replace('</header>', MENU_KAPAN + '</header>', 1)
     d = b.find('<!doctype')
     h = b.find('</header>')
