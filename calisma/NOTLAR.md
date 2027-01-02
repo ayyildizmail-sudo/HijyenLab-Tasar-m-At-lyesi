@@ -537,3 +537,4 @@ Kullanıcı onayladı; çevirilerde bu farklar bilerek korunur:
 - Madde 38: blog tablolarında text-align:start; Arapça (sağdan sola) tablolar sağa yaslanır, öbür diller aynı.
 - Madde 39: Google başlıkları: IT ısıtıcı "Riscaldatore per salviette BM41…" (scaldasalviette banyo havlupanı sanılıyor), AR mendil "مناديل مبللة معطرة…".
 - Madde 40: TR ısıtıcı sayfasında fiyat Tasarım Atölyesi'ne yönlendirilir; IT ürün sayfalarında koku adı "Fiore di Flambeau".
+- Madde 41: yabancı ana sayfalarda alt şeritteki E-posta düğmesi de hazır konu ve mesajla açılır (Madde 37 ile aynı).
