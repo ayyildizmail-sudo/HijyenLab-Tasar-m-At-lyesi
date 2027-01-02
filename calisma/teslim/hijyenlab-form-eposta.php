@@ -90,6 +90,11 @@ function hijyenlab_form_talep(WP_REST_Request $r) {
     }
 
     $konu = ($supheli ? '[ŞÜPHELİ] ' : '') . 'Web sitesi formu' . ($dil && $dil !== 'tr' ? ' (' . strtoupper($dil) . ')' : '') . ': yeni talep';
+    // Gelen kutusunda kimin yazdığı görünsün: işletme adı, yoksa kişinin adı. "…: yeni talep" bölümünü satış paneli tanır, değiştirmeyin.
+    // Formda ilk satır selamdır, ikinci satır Türkçede "Ad soyad: …", öbür dillerde işletme adıdır.
+    if (preg_match('/^İşletme adı: (.+)$/mu', $mesaj, $ad) || preg_match('/\A[^\n]*\n[^:\n]{2,40}: (.+)$/mu', $mesaj, $ad)) {
+        $konu .= ' · ' . mb_substr(trim($ad[1]), 0, 60);
+    }
     $ok   = wp_mail($alici, $konu, $govde, $basliklar);
     // Sayaç yalnız gönderilen e-postada artar: gönderim hatası müşterinin hakkını tüketmez.
     if ($ok) {

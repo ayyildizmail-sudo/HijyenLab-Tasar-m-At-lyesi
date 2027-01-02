@@ -539,3 +539,4 @@ Kullanıcı onayladı; çevirilerde bu farklar bilerek korunur:
 - Madde 40: TR ısıtıcı sayfasında fiyat Tasarım Atölyesi'ne yönlendirilir; IT ürün sayfalarında koku adı "Fiore di Flambeau".
 - Madde 41: yabancı ana sayfalarda alt şeritteki E-posta düğmesi de hazır konu ve mesajla açılır (Madde 37 ile aynı).
 - Madde 42: ısıtıcı, oshibori ve sıcak-soğuk sayfalarının "İlgili sayfalar" listesine katlı ıslak havlu eklendi (11 dil, 33 sayfa).
+- Madde 43: form e-postası konusuna işletme adı (yoksa kişi adı) eklenir: "Web sitesi formu (EN): yeni talep · İşletme". "…: yeni talep" başını satış paneli tanır, değiştirilmez.
