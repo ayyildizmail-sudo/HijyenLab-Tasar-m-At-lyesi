@@ -543,3 +543,4 @@ Kullanıcı onayladı; çevirilerde bu farklar bilerek korunur:
 - Madde 44: etkinlik yazısı (19) "ne kadar önce sipariş" cevabı, 11 dil: vakti az olan müşteri doğrudan bizimle iletişime geçsin. Kullanıcı kararı: acelesi olana 5 günlük baskısız seçenek YAZILMAZ, doğrudan iletişime yönlendirilir.
 - Madde 45: oshibori sayfası teknik tablosunda malzeme satırına "adet başına 15 g" eklendi (11 dil).
 - Madde 46: logo dosyası yazısından (05) CMYK cümlesi çıktı; "renk ayarını değiştirmeyin, elinizdeki hâliyle gönderin, baskıya biz hazırlarız" (11 dil).
+- Madde 47: logo dosyası yazısı (05), 9 dil: dosya türü ne olursa olsun Atölye'ye yüklenir ya da WhatsApp'tan gönderilir. Yeni atölye sürümüyle birlikte yayınlanmalı.
