@@ -20,33 +20,24 @@ for n,on in(('on',1),('arka',0)):
   ns=t.nodes.new('ShaderNodeTexNoise');ns.inputs['Scale'].default_value=7;ns.inputs['Detail'].default_value=3;k2=t.nodes.new('ShaderNodeBump');k2.inputs['Distance'].default_value=.012;k2.inputs['Strength'].default_value=.25;t.links.new(ns.outputs[0],k2.inputs['Height']);t.links.new(k.outputs[0],k2.inputs['Normal']);t.links.new(k2.outputs[0],b.inputs['Normal'])
 sm=P.modifiers.new('sm','SMOOTH');sm.factor=.5;sm.iterations=2
 sb=P.modifiers.new('sb','SUBSURF');sb.levels=0;sb.render_levels=2
-# --- rulo havlu: gercek sarmal
-def rulo(loc,rz,R=.135,Lr=1.26,th=.021,sar=5):
-  nx=150;pts=[];n=sar*56;r0=.03
-  for i in range(n+1):
-    a=i/56*2*math.pi;r=r0+(R-r0)*i/n;pts.append((a,r))
-  vs=[];fs=[];us=[];random.seed(5);uz=sum(2*math.pi*r/56 for a,r in pts);acc=0;from mathutils import noise
-  for i,(a,r) in enumerate(pts):
+# --- rulo havlu: depodaki gercek havlu fotografi (rulo_kapali.png), silindir hacmine izdusum
+def rulo(loc,rz,Lr=1.27,yuk=24):
+  R=Lr*314/1315/2;e=math.radians(yuk);fw=Vector((0,-math.cos(e),math.sin(e)));up=Vector((0,math.sin(e),math.cos(e)));nx=60;nt=72;vs=[];us=[];fs=[]
+  for i in range(nt+1):
+    a=-math.pi/2+2*math.pi*i/nt;s_=math.sin(a);c_=math.cos(a)
     for j in range(nx+1):
-      x=-Lr/2+Lr*j/nx;kn=.007*noise.noise(Vector((a*.35,x*3,0)))+ .0025*noise.noise(Vector((a*1.1,x*7,3)))
-      x2=x+.018*noise.noise(Vector((a*.7,0,9)))*(1 if abs(x)>Lr*.3 else 0);rr=r+kn
-      vs.append((x2,rr*math.cos(a),rr*math.sin(a)*.94));us.append((x*1.35,acc*1.35))
-    acc+=2*math.pi*r/56
-  for i in range(n):
+      x=-Lr/2+Lr*j/nx;vs.append(tuple(Vector((x,0,0))+up*(s_*R)+fw*(c_*R)));us.append((j/nx,.5+s_*.5))
+  for i in range(nt):
     for j in range(nx):q=i*(nx+1)+j;fs.append((q,q+1,q+nx+2,q+nx+1))
-  me=D.meshes.new('rulo');me.from_pydata(vs,[],fs);ul=me.uv_layers.new(name='UVMap')
+  arka_=fs[len(fs)//2:];fs=fs[:len(fs)//2];me=D.meshes.new('rulo');me.from_pydata(vs,[],fs);ul=me.uv_layers.new(name='UVMap')
   for l in me.loops:ul.data[l.index].uv=us[l.vertex_index]
   me.polygons.foreach_set('use_smooth',[True]*len(me.polygons));o=D.objects.new('rulo',me);S.collection.objects.link(o)
-  s=o.modifiers.new('k','SOLIDIFY');s.thickness=th;s.offset=0;s.use_rim=True
-  m,t,b=mat('havlu');b.inputs['Base Color'].default_value=(.93,.93,.93,1);b.inputs['Roughness'].default_value=.85;b.inputs['Sheen Weight'].default_value=.35;b.inputs['Subsurface Weight'].default_value=.25;b.inputs['Subsurface Radius'].default_value=(.04,.035,.03)
-  h=img(t,'a/kabarcik.png','Non-Color');h.extension='REPEAT';k=t.nodes.new('ShaderNodeBump');k.inputs['Strength'].default_value=1;k.inputs['Distance'].default_value=.010;t.links.new(h.outputs[0],k.inputs['Height'])
-  v=t.nodes.new('ShaderNodeTexNoise');v.inputs['Scale'].default_value=130;v.inputs['Detail'].default_value=5;k2=t.nodes.new('ShaderNodeBump');k2.inputs['Strength'].default_value=.5;k2.inputs['Distance'].default_value=.006;t.links.new(v.outputs[0],k2.inputs['Height']);t.links.new(k.outputs[0],k2.inputs['Normal']);t.links.new(k2.outputs[0],b.inputs['Normal'])
-  me.materials.append(m)
-  m,t,b=mat('havlu_uc');b.inputs['Base Color'].default_value=(.95,.95,.95,1);b.inputs['Roughness'].default_value=.9;b.inputs['Sheen Weight'].default_value=.4;b.inputs['Subsurface Weight'].default_value=.6;b.inputs['Subsurface Radius'].default_value=(.06,.055,.05)
-  v=t.nodes.new('ShaderNodeTexNoise');v.inputs['Scale'].default_value=160;v.inputs['Detail'].default_value=6;tc=t.nodes.new('ShaderNodeTexCoord');t.links.new(tc.outputs['Object'],v.inputs['Vector']);k=t.nodes.new('ShaderNodeBump');k.inputs['Strength'].default_value=.35;k.inputs['Distance'].default_value=.004;t.links.new(v.outputs[0],k.inputs['Height']);t.links.new(k.outputs[0],b.inputs['Normal'])
-  me.materials.append(m);s.material_offset_rim=1
-  s2=o.modifiers.new('yum','BEVEL');s2.width=.006;s2.segments=2;s2.limit_method='ANGLE';s2.angle_limit=math.radians(50)
-  o.location=loc;o.rotation_euler=(.5,0,rz);return o
+  m,t,b=mat('havlu');c=img(t,'a/gercek_rulo.png');c.extension='EXTEND';g=t.nodes.new('ShaderNodeGamma');g.inputs[1].default_value=1.45;t.links.new(c.outputs[0],g.inputs[0]);mu=t.nodes.new('ShaderNodeMix');mu.data_type='RGBA';mu.blend_type='MULTIPLY';mu.clamp_result=False;mu.inputs['Factor'].default_value=1;mu.inputs[7].default_value=(1.24,1.24,1.24,1);t.links.new(g.outputs[0],mu.inputs[6]);t.links.new(mu.outputs[2],b.inputs['Base Color']);t.links.new(c.outputs[1],b.inputs['Alpha'])
+  b.inputs['Roughness'].default_value=1;b.inputs['Specular IOR Level'].default_value=.08
+  me.materials.append(m);o.location=loc;o.rotation_euler=(0,0,rz)
+  m2=D.meshes.new('rulo_arka');m2.from_pydata(vs,[],arka_);u2=m2.uv_layers.new(name='UVMap')
+  for l in m2.loops:u2.data[l.index].uv=us[l.vertex_index]
+  m2.materials.append(m);o2=D.objects.new('rulo_arka',m2);S.collection.objects.link(o2);o2.parent=o;o2.visible_camera=False;return o
 # --- masa
 bpy.ops.mesh.primitive_plane_add(size=16,location=(0,2,0));T=bpy.context.object;m,t,b=mat('mermer');T.data.materials.append(m);us=(1.7,1.7,1)
 ns=t.nodes.new('ShaderNodeTexNoise');ns.inputs['Scale'].default_value=9;ns.inputs['Detail'].default_value=8;cr=t.nodes.new('ShaderNodeMapRange');cr.inputs[3].default_value=.010;cr.inputs[4].default_value=.030;t.links.new(ns.outputs[0],cr.inputs[0]);t.links.new(cr.outputs[0],b.inputs['Base Color'])
@@ -79,7 +70,7 @@ P.rotation_euler=(eg,0,rz);P.location=(0,.50,.335)
 bpy.context.view_layer.update();ev=P.evaluated_get(bpy.context.evaluated_depsgraph_get());zz=min((ev.matrix_world@v.co).z for v in ev.data.vertices);P.location.z+=.062-zz;print('zmin',zz)
 kutu((.0,.84,.20),(.95,.22,.30),rz)
 kutu((.0,.06,.03),(1.86,1.42,.06),math.radians(0))
-rulo((.0,-.28,.06+.137),math.radians(-27))
+rulo((.0,-.27,.06+.104),math.radians(5))
 # buhar
 bpy.ops.mesh.primitive_plane_add(size=1,location=(.05,.95,1.0),rotation=(math.radians(82),0,0));st=bpy.context.object;st.scale=(1.7,1.7,1);st.name='buhar'
 m=D.materials.new('buhar');m.use_nodes=True;t=m.node_tree;t.nodes.clear();N=t.nodes.new;c=N('ShaderNodeTexCoord');mp=N('ShaderNodeMapping');mp.name='akis';mp.inputs['Scale'].default_value=(3.2,1.15,1);t.links.new(c.outputs['UV'],mp.inputs[0]);ns=N('ShaderNodeTexNoise');ns.noise_dimensions='4D';ns.name='duman';ns.inputs['Scale'].default_value=1.5;ns.inputs['Detail'].default_value=3;ns.inputs['Roughness'].default_value=.45;ns.inputs['Distortion'].default_value=1.9;t.links.new(mp.outputs[0],ns.inputs['Vector'])
@@ -94,7 +85,7 @@ def M(op,a,b=None):
 ex=M('POWER',M('SINE',M('MULTIPLY',sx.outputs[0],math.pi)),1.6);ey=M('MULTIPLY',M('POWER',M('SUBTRACT',1.,sx.outputs[1]),1.3),M('MINIMUM',M('MULTIPLY',sx.outputs[1],7.),1.));al=M('MULTIPLY',M('MULTIPLY',M('MULTIPLY',ra.outputs[0],ex),ey),.32)
 e=N('ShaderNodeEmission');e.inputs[0].default_value=(1,.93,.86,1);e.inputs[1].default_value=.55;tr=N('ShaderNodeBsdfTransparent');mx=N('ShaderNodeMixShader');t.links.new(al,mx.inputs[0]);t.links.new(tr.outputs[0],mx.inputs[1]);t.links.new(e.outputs[0],mx.inputs[2]);q=N('ShaderNodeOutputMaterial');t.links.new(mx.outputs[0],q.inputs[0]);st.data.materials.append(m);st.visible_shadow=False;st.visible_glossy=False
 ca=D.cameras.new('k');co=D.objects.new('k',ca);S.collection.objects.link(co);S.camera=co;ca.lens=88;ca.sensor_width=36;ca.sensor_fit='HORIZONTAL'
-co.location=(.75,-4.3,1.95);hed=Vector((0.0,.15,.45));co.rotation_euler=(hed-co.location).to_track_quat('-Z','Y').to_euler();ca.dof.use_dof=True;ca.dof.focus_distance=(Vector((0,.35,.45))-co.location).length;ca.dof.aperture_fstop=.8
+co.location=(.75,-4.3,1.95);hed=Vector((0.0,.15,.45));co.rotation_euler=(hed-co.location).to_track_quat('-Z','Y').to_euler();ca.dof.use_dof=True;ca.dof.focus_distance=(Vector((0,.02,.32))-co.location).length;ca.dof.aperture_fstop=1.7
 S.render.engine='CYCLES';cy=S.cycles;cy.device='CPU';cy.samples=orn;cy.use_adaptive_sampling=True;cy.adaptive_threshold=.03;cy.use_denoising=True;cy.denoiser='OPENIMAGEDENOISE';cy.max_bounces=8;cy.sample_clamp_indirect=6;cy.caustics_reflective=False;cy.caustics_refractive=False
 S.view_settings.view_transform='AgX';S.view_settings.look='AgX - Medium High Contrast';S.view_settings.exposure=.7
 S.render.resolution_x=1080;S.render.resolution_y=1920;S.render.resolution_percentage=olc;S.render.image_settings.file_format='PNG';S.render.filepath=bpy.path.abspath('//')+ad

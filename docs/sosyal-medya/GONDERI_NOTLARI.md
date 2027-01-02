@@ -20,3 +20,4 @@ Kullanıcı 29 Aralık 2026'da iletti. Kaynaktaki rakamlar doğrulanmadı, öner
 - "Dev paket" (vinç, otel cephesi) ve "Vapur. Vapur. Islak havlu." videoları beğenilmedi: kesilmiş paketin fotoğrafa yapıştırılması gerçekçi durmuyor. Yeni bir gerekçe olmadan geri getirilmez.
 - Üç boyutlu paket gerçek pakete göre yapılır: uzun ve ince gövde, düz uç mühürleri, kabartma çizgiler, zikzak kenar. Yastık gibi şişkin paket yanlıştır.
 - Önce tek kare gösterilir, film ancak kare beğenilirse yapılır.
+- Rulo havlu yeniden çizilmez. Depodaki gerçek fotoğraf kullanılır: öteki dalda `teslim/rulo-havlu-bilgi-gorseli/kaynak/rulo_kapali.png`. Ürün gereken her işte önce iki daldaki hazır örneklere bakılır.
