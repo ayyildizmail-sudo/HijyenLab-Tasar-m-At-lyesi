@@ -529,3 +529,4 @@ Kullanıcı onayladı; çevirilerde bu farklar bilerek korunur:
 - Madde 30: yabancı dillerde "İhracatta en az sipariş" → "En az sipariş" (9 dil); ES/RU/RO etkinlik yazısında küçük düğün cevabı diğer dillerle aynı.
 - Madde 31: Atölye AI/EPS logo dosyasını almıyor. Kullanıcı: yazı değil KOD düzeltilecek; Tasarım Atölyesi oturumuna iletildi. Site yazısı (blog 05, 11) aynı kaldı. YAPILACAK: yeni atölye sürümü gelince pakete konacak.
 - Madde 32: atölyede yüklenen logo taleple birlikte gelmiyor; kullanıcı düzeltmeyi onayladı, iş Tasarım Atölyesi + satış paneli oturumlarında. YAPILACAK: saklama bilgisi gelince site gizlilik metni kullanıcıya sorulacak; paket iki yeni sürümü bekliyor.
+- Madde 33: atölyede "Fabrikamız Bodrum’da…" → "Bodrum içine teslimat ücretsizdir."; kullanıcı onayladı, Tasarım Atölyesi oturumuna iletildi.
