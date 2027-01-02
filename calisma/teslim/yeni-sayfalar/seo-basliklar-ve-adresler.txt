@@ -18,7 +18,7 @@ DE  Adres:     /de/oshibori-tuecher/
 
 FR  Adres:     /fr/serviettes-oshibori/
     Başlık:    Serviettes oshibori personnalisées · 100 % coton | HijyenLab
-    Açıklama:  Oshibori 100 % coton avec votre logo, emballés un par un, pour hôtels et restaurants. Chauds au réchauffeur, froids au frigo. Échantillons gratuits.
+    Açıklama:  Oshibori 100 % coton avec votre logo, emballés un par un, pour hôtels et restaurants. Chauds au réchauffeur, froids au réfrigérateur. Échantillons gratuits.
 
 ES  Adres:     /es/oshibori/
     Başlık:    Oshibori con logotipo · Toalla caliente 100% algodón
