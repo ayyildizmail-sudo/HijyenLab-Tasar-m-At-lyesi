@@ -1,2 +1,2 @@
-/* Arapça harfler satırın altına ve üstüne taşar: çok satırlı büyük başlıklarda satırlar birbirine değmesin */
-html body :is([dir=rtl],[lang=ar]) :is(h1,h2):not(#hl-x1):not(#hl-x2):not(#hl-x3){line-height:1.3!important}
+/* Arapça harfler satırın altına ve üstüne taşar: çok satırlı büyük başlıklarda satırlar birbirine değmesin. Yön bilgisi ana sayfada <html>'de, öteki sayfalarda sayfa kutusundadır */
+html:is([dir=rtl],[lang^=ar]) body :is(h1,h2:not(#hl-nm-baslik)):not(#hl-x1):not(#hl-x2):not(#hl-x3),html body :is([dir=rtl],[lang=ar]) :is(h1,h2):not(#hl-x1):not(#hl-x2):not(#hl-x3){line-height:1.3!important}
