@@ -544,3 +544,4 @@ Kullanıcı onayladı; çevirilerde bu farklar bilerek korunur:
 - Madde 45: oshibori sayfası teknik tablosunda malzeme satırına "adet başına 15 g" eklendi (11 dil).
 - Madde 46: logo dosyası yazısından (05) CMYK cümlesi çıktı; "renk ayarını değiştirmeyin, elinizdeki hâliyle gönderin, baskıya biz hazırlarız" (11 dil).
 - Madde 47: logo dosyası yazısı (05), 9 dil: dosya türü ne olursa olsun Atölye'ye yüklenir ya da WhatsApp'tan gönderilir. Yeni atölye sürümüyle birlikte yayınlanmalı.
+- Madde 48: Arapça ana sayfada "ürünlerde alkol var mı?" sorusu listenin başında (kalın) ve açılıştaki güven yazısı kalın "Standart ürünlerimiz alkolsüzdür." ile başlar (kullanıcı: "biraz daha vurgulu").
