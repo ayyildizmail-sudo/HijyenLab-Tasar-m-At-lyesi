@@ -524,3 +524,4 @@ Kullanıcı onayladı; çevirilerde bu farklar bilerek korunur:
 - Madde 25: yabancı dillerde küçük dil hataları (kolonya "eller için", kart başlığı uyumu, EN "Production time", EL "μάρκα", ölçü listesinde 25×20 kaldırıldı, FR/ES/IT/RO/BG/AR tekil düzeltmeler).
 - Madde 26: 8 yabancı dilde ürün tablosu "Üretim ve teslimat" → "Üretim süresi"; ana sayfa sorusu 9 dilde "Üretim ne kadar sürer?" (nakliye süresi ayrıdır). TR ve RU tablo aynı.
 - Madde 27: uçak/yat yazısı başlığı 8 dilde "Markanız ambalajda"; sıcak/soğuk sayfasına 10 yabancı dilde "aynı paket ısıtıcıda sıcak, buzdolabında soğuk havlu olur" cümlesi.
+- Madde 28: 10 yabancı dilde numune kargosu cümlesi "müşteri öder" → "siz yalnız kargoyu ödersiniz" (kural aynı; yalnız numune). Ürün PDFlerinde eski cümle varsa PDF yenilenirken düzeltilecek.
