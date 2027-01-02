@@ -29,8 +29,9 @@ A2=[('Your guests see your logo',BO,58,66),('before the menu.',BO,58,82),('Misaf
 U=[('WhatsApp',SB,44,0),('+90 542 569 98 69',BO,54,0)]
 def kat(im): 
     g=np.asarray(im.filter(ImageFilter.GaussianBlur(16))).astype(np.float32)/255;return np.asarray(im).astype(np.float32)/255,g
-TK,TA=kat(yazi(K,262,0,0)),kat(yazi(A,1425,0,0))
-TA2=kat(yazi(A2,1335,0,0))
+X=bool(os.environ.get('X45'))
+TK,TA=kat(yazi(K,312 if X else 262,0,0)),kat(yazi(A,1190 if X else 1425,0,0))
+TA2=kat(yazi(A2,1285 if X else 1335,0,0))
 iu=Image.new('L',(W,H),0);du=ImageDraw.Draw(iu)
 for n,(t_,f_,b_,_) in enumerate(U): du.text((430,1485+n*60),t_,font=fnt(f_,b_),fill=255,anchor='lm')
 TU=kat(iu)
@@ -92,7 +93,11 @@ def tam(i):
         if s-0<=i<s+5:
             o=kare(s-1);a=ease((i-s+1)/6);x=o*(1-a)+x*a
     return Image.fromarray((np.clip(x,0,1)*255+.5).astype('uint8'))
-def yap(a): i,kl=a;tam(i).save(f'{kl}/{i:04d}.jpg',quality=96,subsampling=0);return i
+def kes(im,i):
+    if not X:return im
+    o=110 if i<N1 else 265
+    return im.crop((0,o,W,o+1350))
+def yap(a): i,kl=a;kes(tam(i),i).save(f'{kl}/{i:04d}.jpg',quality=96,subsampling=0);return i
 if __name__=='__main__':
     kl=sys.argv[1];os.makedirs(kl,exist_ok=True)
     l=[int(v) for v in sys.argv[2].split(',')] if len(sys.argv)>2 else range(TOP)

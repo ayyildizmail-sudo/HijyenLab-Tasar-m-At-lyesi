@@ -1,6 +1,6 @@
 # Üç boyutlu otel masası filmi (Swissôtel)
 
-Durum: gerçek havlulu örnek kare 2 Ocak 2027 tarihinde onaylandı ("Doğru"). Film bitti (`Swissotel_Masada_9x16.mp4`, 12 saniye), onay bekliyor. Onaysız paylaşılmaz.
+Durum: film 2 Ocak 2027 tarihinde onaylandı, 4 Ocak Pazartesi 20:00'de paylaşılacak. Dosyalar: `videolar/27_Swissotel_Masada_9x16.mp4`, `videolar/27_Swissotel_Masada_X_4x5.mp4`, `videolar/kapaklar/27_Swissotel_Masada_Kapak.jpg`.
 
 - Paket, gerçek paket fotoğraflarına göre modellendi. Fotoğraf değil, Blender ile yapılmış üç boyutlu görüntüdür; yapay zekâ kullanılmadı.
 - Havlu: öteki daldaki `teslim/rulo-havlu-bilgi-gorseli/kaynak/rulo_kapali.png` (gerçek fotoğraf), burada `kaynak/gercek_rulo.png`.
