@@ -176,7 +176,35 @@ function hlk_cikti_duzelt($h) {
         return $t;
     }, $h, 1);
     $h = preg_replace('#callto:(00|\+)?905425699869#i', 'tel:' . HLK_TEL, $h);
-    return $h;
+    return hlk_alt_yazi($h);
+}
+
+// 02.01.2027: The7 alt bilgisindeki yazı ("HijyenLab © 2022") yerine o dilde adres, telefon, e-posta ve güncel yıl
+function hlk_alt_yazi($h) {
+    $metin = array(
+        'tr' => array('Şişli / İstanbul', 'Tüm hakları saklıdır.'),
+        'en' => array('Şişli, Istanbul, Türkiye', 'All rights reserved.'),
+        'de' => array('Şişli, Istanbul, Türkei', 'Alle Rechte vorbehalten.'),
+        'fr' => array('Şişli, Istanbul, Turquie', 'Tous droits réservés.'),
+        'es' => array('Şişli, Estambul, Turquía', 'Todos los derechos reservados.'),
+        'it' => array('Şişli, Istanbul, Turchia', 'Tutti i diritti riservati.'),
+        'ru' => array('Şişli, Стамбул, Турция', 'Все права защищены.'),
+        'ro' => array('Şişli, Istanbul, Turcia', 'Toate drepturile rezervate.'),
+        'el' => array('Şişli, Ιστανμπούλ, Τουρκία', 'Με την επιφύλαξη παντός δικαιώματος.'),
+        'bg' => array('Şişli, Истанбул, Турция', 'Всички права запазени.'),
+        'ar' => array('شيشلي، إسطنبول، تركيا', 'جميع الحقوق محفوظة.'),
+    );
+    $d = hlk_dil();
+    $bas = strpos($h, 'id="bottom-bar"');
+    if ($bas === false || !isset($metin[$d])) return $h;
+    $tel = $d === 'tr' ? '0542 569 98 69' : '+90 542 569 98 69';
+    $yazi = '<p>Esentepe Mah. Talatpaşa Cad. No:5/6' . ($d === 'ar' ? '، ' : ', ') . '34394 ' . $metin[$d][0]
+        . '<br><a href="tel:' . HLK_TEL . '" dir="ltr" style="display:inline-block;white-space:nowrap">' . $tel . '</a> · <a href="mailto:info@hijyenlab.com">info@hijyenlab.com</a>'
+        . '<br>HijyenLab © ' . wp_date('Y') . ' · ' . $metin[$d][1] . '</p>';
+    $son = preg_replace_callback('#(<div class="bottom-text-block">).*?(</div>)#s', function ($m) use ($yazi) {
+        return $m[1] . $yazi . $m[2];
+    }, substr($h, $bas), 1);
+    return is_string($son) ? substr($h, 0, $bas) . $son : $h;
 }
 
 add_action('wp_head', function () {

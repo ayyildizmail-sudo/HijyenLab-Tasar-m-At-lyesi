@@ -41,7 +41,8 @@ A. HER DİLDE (11 dil × 2 ekran)
      - G-YTYTTW115Q tek kez yükleniyor (eski gtag bloğu kalmamış);
      - "KARGO ÜCRETSİZ" yazısı YOK.
   9. Görsellerde kırık yok; sayfa yana kaymıyor; The7 yükleme ekranı ve tema "yukarı çık" düğmesi yok; tek alt bilgi.
- 10. Bir ürün sayfası ve bir blog yazısı: The7 sayfa başlığı ikinci kez çıkmıyor; alt bilgi o dilde ve güncel yıl.
+ 10. Bir ürün sayfası ve bir blog yazısı: The7 sayfa başlığı ikinci kez çıkmıyor; en altta o dilde adres, telefon,
+     e-posta ve güncel yıl var ("© 2022" YOK).
      Blog yazısının üstündeki tarih yazının canlı sitede yayımlandığı gün. Deneme sitesinin tarihi görünüyorsa
      Araçlar → HijyenLab Kurulum'da bütün diller için "Kontrol"ü bir kez çalıştırın; tarih kendiliğinden düzelir.
  11. GA4 DebugView: hl_dil_secimi, hl_whatsapp, hl_eposta olayları doğru "dil" değeriyle geliyor.

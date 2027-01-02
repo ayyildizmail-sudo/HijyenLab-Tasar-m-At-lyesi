@@ -126,8 +126,8 @@ düğmesine BASMAYIN: düğme kurulumu yapar ve siteyi aynı anda yayına alır,
   1.5 WPML → Ayarlar → Çeviri modu: "Yalnız seçtiklerimi çevir" (otomatik çeviri KAPALI). Açık kalırsa WPML
       kurulumdan sonra kendi çevirilerini başlatır, sayfalar çakışır.
   1.6 Elementor Google yazı tipleri: kurulum düğmesi kapatır, işiniz yok (yazı tipleri sitenin kendisinden gelir).
-  1.7 The7 alt bilgi: "© 2022" yılını güncelleyin. WPML → Dize çevirisi: alt bilgi ve üst menü metinleri için
-      el, bg, it dillerini doldurun (yoksa Yunanca sayfada Türkçe alt bilgi çıkar).
+  1.7 The7 alt bilgi: adresi, telefonu, e-postayı ve güncel yılı 11 dilde eklenti yazar; The7'de bir şey değiştirmeyin.
+      Kurulumdan sonra bir ürün sayfasının en altına bakın; hâlâ "© 2022" yazıyorsa ekran görüntüsünü bize gönderin.
   1.8 Google Etiket Yöneticisi (GTM-N2ZGRNSZ) — HAZIRLAYIN AMA YAYIMLAMAYIN (yayın günü, 2.6):
       a) GA4 (G-YTYTTW115Q) TEK YERDEN yüklenmeli: yeni başlık kodu GA4'ü çerez iznine göre kendisi yükler.
          Sayfa başlığına elle eklenmiş eski gtag bloğunu (The7 özel başlık kodu ya da başlık eklentisi) yayın günü

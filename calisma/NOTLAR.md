@@ -513,3 +513,4 @@ Kullanıcı onayladı; çevirilerde bu farklar bilerek korunur:
 - Madde 15: Türkçe yat ve uçak yazısına baskısız oshibori 1 koli (250 adet), yaklaşık 5 gün bilgisi eklendi; yabancı dillerde yok (orada en az 1 palet).
 - Madde 16: AMBALAJ GÖRSELİ GECE VE HAFTA SONU DA EN GEÇ 2 SAATTE (kullanıcı teyidi). Sitede değişiklik yok; bir daha sorulmaz.
 - Madde 17: Eski adres, reklam ve QR adresi kontrolü webmaster talimatında yayından ÖNCEYE alındı (1.2, 2.4, EK B); kurallar deneme sitesinde denenir, canlıya kurulumdan hemen sonra aktarılır.
+- Madde 18: The7 alt bilgisindeki "HijyenLab © 2022" yazısını eklenti 11 dilde adres, telefon, e-posta ve güncel yılla değiştirir (hlk_alt_yazi); webmaster elle bir şey girmez.
