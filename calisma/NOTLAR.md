@@ -522,3 +522,4 @@ Kullanıcı onayladı; çevirilerde bu farklar bilerek korunur:
 - Madde 23: Sağ alttaki iletişim kutusuna klavyeyle (Tab) girilebiliyor; kutu kodda düğmeden sonra geliyor, görünüm aynı (319 sayfa).
 - Madde 24: Türkçe sayfalarda 11 küçük cümle düzeltmesi (ör. "Markanız havluda" → "Markanız ambalajda"; logo havluya değil ambalaja basılır).
 - Madde 25: yabancı dillerde küçük dil hataları (kolonya "eller için", kart başlığı uyumu, EN "Production time", EL "μάρκα", ölçü listesinde 25×20 kaldırıldı, FR/ES/IT/RO/BG/AR tekil düzeltmeler).
+- Madde 26: 8 yabancı dilde ürün tablosu "Üretim ve teslimat" → "Üretim süresi"; ana sayfa sorusu 9 dilde "Üretim ne kadar sürer?" (nakliye süresi ayrıdır). TR ve RU tablo aynı.
