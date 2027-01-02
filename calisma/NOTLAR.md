@@ -510,3 +510,4 @@ Kullanıcı onayladı; çevirilerde bu farklar bilerek korunur:
 - Madde 12: Menüdeki "Fiyat alın" ürün sayfalarında atölyeyi o ürünle açar (hlk_urun_kodu; sıra menu.json alt sayfa sırası: BM12, BM545, BM21, OSHIBORI, BM41). Önizlemede de aynı.
 - Madde 13: Ana sayfada toptan satış cevabına "spa" eklendi (11 dil, şema dahil).
 - Madde 14: MİKRODALGA (kullanıcı kararı): paketler kapalıyken ve TOPLUCA konur, tek tek değil. Ürün sayfalarındaki cevaba eklendi (11 dil).
+- Madde 15: Türkçe yat ve uçak yazısına baskısız oshibori 1 koli (250 adet), yaklaşık 5 gün bilgisi eklendi; yabancı dillerde yok (orada en az 1 palet).
