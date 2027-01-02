@@ -509,3 +509,4 @@ Kullanıcı onayladı; çevirilerde bu farklar bilerek korunur:
 - Madde 11: Arapça h1 ve h2 başlıklarda satır arası 1,3 (128-arapca-baslik.css, yalnız Arapça paketlerde); satırlar birbirine değmiyor.
 - Madde 12: Menüdeki "Fiyat alın" ürün sayfalarında atölyeyi o ürünle açar (hlk_urun_kodu; sıra menu.json alt sayfa sırası: BM12, BM545, BM21, OSHIBORI, BM41). Önizlemede de aynı.
 - Madde 13: Ana sayfada toptan satış cevabına "spa" eklendi (11 dil, şema dahil).
+- Madde 14: MİKRODALGA (kullanıcı kararı): paketler kapalıyken ve TOPLUCA konur, tek tek değil. Ürün sayfalarındaki cevaba eklendi (11 dil).
