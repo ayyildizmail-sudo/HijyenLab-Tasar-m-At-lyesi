@@ -520,3 +520,4 @@ Kullanıcı onayladı; çevirilerde bu farklar bilerek korunur:
 - YAPILACAK (bütün maddeler bitince): PDF üretiminde "uluslararası nakliye SÜRESİ dahil değil" (en fr es it ru ro el) düzelsin.
 - Madde 22: KULLANICI KARARI: "yüksek alkol ve parfüm cildi tahriş eder" ibaresi uygun değil, 11 dilde tamamen çıkarıldı (07 ve 09 numaralı yazılar). Bir daha yazılmaz.
 - Madde 23: Sağ alttaki iletişim kutusuna klavyeyle (Tab) girilebiliyor; kutu kodda düğmeden sonra geliyor, görünüm aynı (319 sayfa).
+- Madde 24: Türkçe sayfalarda 11 küçük cümle düzeltmesi (ör. "Markanız havluda" → "Markanız ambalajda"; logo havluya değil ambalaja basılır).
