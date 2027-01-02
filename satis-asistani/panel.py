@@ -3,7 +3,7 @@
 Güvenlik: şifreyle giriş (en az 16 karakter), kalıcı hatalı giriş engeli (IP başına ve toplam), 30 dk hareketsizlikte ve en geç 8 saatte
 oturum kapanır, HTTPS'e yönlendirme, arama motorlarına kapalı (robots.txt + noindex), güvenlik başlıkları.
 /cik (listeden çıkış) ve /robots.txt şifresizdir. /atolye/talep yalnız ATOLYE_ANAHTARI yazılıysa
-vardır ve yalnız o anahtarla imzalı istek kabul eder (atolye_kapisi.py)."""
+vardır ve yalnız o anahtarla imzalı istek kabul eder (atolye_kapisi.py); logo dosyaları için /atolye/dosya da öyle."""
 import json
 import os
 import re
@@ -17,6 +17,7 @@ from pathlib import Path
 from flask import Flask, abort, flash, redirect, render_template, request, send_file, session, url_for
 from itsdangerous import BadSignature, URLSafeTimedSerializer
 
+import atolye_dosya as ad_
 import atolye_kapisi
 import iletisim_metinleri as im
 import islemler
@@ -57,7 +58,7 @@ app.config.update(SESSION_COOKIE_HTTPONLY=True, SESSION_COOKIE_SAMESITE="Lax",
                   PERMANENT_SESSION_LIFETIME=OTURUM_EN_COK_SN)
 HTTPS = os.getenv("PANEL_HTTPS") == "1"
 HAREKETSIZ_SN = 30 * 60          # bu kadar işlem yapılmazsa oturum kapanır
-SIFRESIZ_SAYFALAR = ("giris", "cik", "robots", "static", "atolye_talep")
+SIFRESIZ_SAYFALAR = ("giris", "cik", "robots", "static", "atolye_talep", "atolye_dosya_al")
 VARSAYILAN_SIFRELER = {"", "degistirin"}
 EN_AZ_SIFRE = 16                 # bundan kısa PANEL_SIFRESI ile panel açılmaz
 CIHAZ_CEREZI = "tanidik"         # daha önce girilmiş tarayıcı: başkalarının denemeleri onu kilitlemez
@@ -165,7 +166,7 @@ def robots():
 
 @app.before_request
 def csrf_kontrol():
-    if request.endpoint == "atolye_talep":      # oturum/çerez yok; imzayla korunur
+    if request.endpoint in ("atolye_talep", "atolye_dosya_al"):      # oturum/çerez yok; imzayla korunur
         return None
     session.setdefault("csrf", secrets.token_hex(16))
     if request.method == "POST" and request.endpoint not in ("giris", "cik", "robots"):
@@ -198,6 +199,42 @@ def atolye_talep():
     return {"tamam": True, "no": tid}
 
 
+@app.post("/atolye/dosya")
+def atolye_dosya_al():
+    """Talebin logo dosyası (ham gövde, imzalı). Alınamazsa talep etkilenmez; Atölye koda göre yeniden dener."""
+    simdi = time.time()
+    try:
+        d = ad_.basliklari_denetle(AYAR.atolye_anahtari, request.headers, request.content_length, simdi)
+        veri = request.get_data(cache=False)
+        with vt.baglanti() as con:
+            if not vt.atolye_nonce_kullan(con, d["nonce"], simdi, atolye_kapisi.ZAMAN_PENCERESI_SN):
+                raise atolye_kapisi.Red(409, "istek tekrar")
+        kod, tid = ad_.kaydet(d, veri)
+    except atolye_kapisi.Red as r:
+        if r.kod == 404:
+            abort(404)
+        return {"tamam": False, "hata": str(r)}, r.kod
+    try:                    # dosya artık kayıtlı; taslak değiştirilemezse dosya yine talebin yanında durur
+        islemler.atolye_logosu_geldi(tid)
+    except Exception:
+        app.logger.exception("Atölye talebi %s: logo taslağa yazılamadı", tid)
+    return {"tamam": True}, kod
+
+
+@app.route("/atolye/dosya/<int:did>")
+@giris_gerekli
+def atolye_dosya_indir(did):
+    with vt.baglanti() as con:
+        r = con.execute("SELECT * FROM atolye_dosya WHERE id=?", (did,)).fetchone()
+    yol = ad_.KLASOR / r["dosya"] if r else None
+    if not yol or not yol.exists():
+        abort(404)
+    if request.args.get("goster") == "1" and yol.suffix in ad_.RESIMLER:
+        return send_file(yol)
+    # SVG/EPS/PDF tarayıcıda açılmaz, yalnız iner
+    return send_file(yol, as_attachment=True, download_name=ad_.indirme_adi(dict(r)), mimetype="application/octet-stream")
+
+
 @app.route("/atolye")
 @giris_gerekli
 def atolye_talepleri():
@@ -205,9 +242,10 @@ def atolye_talepleri():
         talepler = con.execute("SELECT a.*, x.durum taslak_durum, m.telefonla_gorusuldu, m.nereden FROM atolye_talep a "
                                "LEFT JOIN taslak x ON x.id=a.taslak_id LEFT JOIN musteri m ON m.id=a.musteri_id "
                                "ORDER BY a.bakildi, a.id DESC LIMIT 200").fetchall()
+        dosyalar, doluluk = ad_.listele(con), ad_.doluluk(con)
     talepler = [dict(t) | {"yurt_disi": kurallar.yurt_disi_bilgisi(t) if kurallar.yurt_disi_mi(t["notlar"]) else None}
-                for t in talepler]
-    return render_template("atolye.html", talepler=talepler, tl=islemler.th.tl)
+                | {"dosyalar": dosyalar.get(t["id"], [])} for t in talepler]
+    return render_template("atolye.html", talepler=talepler, doluluk=doluluk, tl=islemler.th.tl)
 
 
 @app.post("/atolye/<int:tid>/bakildi")
@@ -288,7 +326,7 @@ def ozet():
     dis = dis_yedek.son_durum()
     return render_template("ozet.html", durumlar=durumlar, bekleyen=bekleyen, bugun=bugun,
                            limit=AYAR.gunluk_tanitim_limiti, epostali=epostali, turler=musteri_bul.TURLER,
-                           yedekler=yedek.yedekleri_listele()[:5], cikis=cikis, islenemeyen=islenemeyen,
+                           yedekler=yedek.yedekleri_listele()[:5], logo_yedekleri=yedek.logo_yedekleri(), cikis=cikis, islenemeyen=islenemeyen,
                            deneme_kayit=deneme_kayit, eksikler=eksikler, dis=dis,
                            atolye_bekleyen=atolye_bekleyen, tanitim_sec=tanitim_sec, bakilacak=bakilacak,
                            gonderilemeyen=gonderilemeyen, belirsiz=belirsiz, denemede_kalan=denemede_kalan,
@@ -354,12 +392,14 @@ def taslaklar():
         cikislar = {t["id"]: islemler.cikis_bulgusu(con, t["kime"], t["musteri_id"]) for t in liste}
         notlar = {r["id"]: r["notlar"] for r in con.execute("SELECT id, notlar FROM atolye_talep WHERE id IN "
                   "(SELECT MAX(a.id) FROM atolye_talep a WHERE a.taslak_id IS NOT NULL GROUP BY a.taslak_id)")}
+        logolar = ad_.listele(con)
         belirsizler = con.execute("SELECT t.*, m.ad musteri_ad FROM taslak t LEFT JOIN musteri m ON m.id=t.musteri_id "
                                   "WHERE " + islemler.belirsiz_kosulu().replace("durum", "t.durum") + " ORDER BY t.id").fetchall()
         reddedilen = islemler.son_reddedilenler(con)
     liste = [dict(t) | {"bulgu_listesi": json.loads(t["bulgular"] or "[]"),
                         "ek_listesi": [Path(e).name for e in json.loads(t["ekler"] or "[]")]} for t in liste]
     for t in liste:
+        t["logolar"] = logolar.get(t["atolye_id"], [])
         t["yurt_disi"] = kurallar.yurt_disi_mi(notlar.get(t["atolye_id"]) or "")
         t["alici_var"] = bool(islemler._EPOSTA_KALIBI.fullmatch(t["kime"] or ""))
         t["denemeden"] = t["hata"] == vt.DENEME_NOTU
@@ -530,7 +570,7 @@ def yedek_al():
 @app.route("/yedek/<ad>")
 @giris_gerekli
 def yedek_indir(ad):
-    for y in yedek.yedekleri_listele():
+    for y in yedek.yedekleri_listele() + yedek.logo_yedekleri():
         if y.name == ad:
             return send_file(y, as_attachment=True, download_name=y.name)
     abort(404)
@@ -794,7 +834,7 @@ def teklif_yeni():
     on = {}
     mail_id = request.values.get("mail", type=int)
     hazir_logolar = _mail_resimleri(mail_id) if mail_id else []
-    talep = None
+    talep, talep_dosyalari, talep_resimleri = None, [], []
     if request.values.get("atolye", type=int):
         with vt.baglanti() as con:
             talep = con.execute("SELECT * FROM atolye_talep WHERE id=?", (request.values.get("atolye", type=int),)).fetchone()
@@ -805,6 +845,10 @@ def teklif_yeni():
             return redirect(url_for("atolye_talepleri"))
         if request.method == "GET":
             on = _talepten_oku(talep)
+        with vt.baglanti() as con:
+            talep_dosyalari = ad_.listele(con, talep["id"]).get(talep["id"], [])
+        talep_resimleri = [d for d in talep_dosyalari if d["resim"] and (ad_.KLASOR / d["dosya"]).exists()]
+        hazir_logolar = [str(ad_.KLASOR / d["dosya"]) for d in talep_resimleri]
     if request.method == "GET" and mail_id:
         with vt.baglanti() as con:
             g = con.execute("SELECT teklif_karti, kimden FROM mail WHERE id=?", (mail_id,)).fetchone()
@@ -864,7 +908,8 @@ def teklif_yeni():
                 return redirect(url_for("teklif_goster", tid=tid))
     urunler = {k: fiyatlar()["urunler"][k]["ad"] for k in TEKLIF_URUNLERI}
     return render_template("teklif_yeni.html", on=on, mail_id=mail_id, talep=talep, urunler=urunler,
-                           hazir_logolar=[Path(y).name for y in hazir_logolar],
+                           hazir_logolar=[d["ad"] for d in talep_resimleri] if talep else [Path(y).name for y in hazir_logolar],
+                           talep_dosyalari=talep_dosyalari, talep_resimleri=talep_resimleri,
                            zeminler=list(tg.ZEMIN_RGB), logo_renkleri=list(tg.LOGO_RENK), kokular=fiyatlar()["kokular"],
                            baski_renkleri=tg.BASKI_RENKLERI, fiyat=fiyatlar(),
                            not_=kurallar.atolye_notu(talep["notlar"] or "") if talep else None)

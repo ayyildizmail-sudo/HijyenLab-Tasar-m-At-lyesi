@@ -16,7 +16,7 @@ from pathlib import Path
 KOK = Path(__file__).resolve().parents[1]
 CIKTI = KOK / "kurulum"
 ON = "hijyenlab-satis-asistani/"
-YASAK = (".env", "satis.db", "/ekler/", "__pycache__", ".pyc", "/yedekler/")
+YASAK = (".env", "satis.db", "/ekler/", "__pycache__", ".pyc", "/yedekler/", "/atolye_dosyalari/")
 YASAK += ("HijyenLab_kucuk_paketten_buyuk_havlu.mp4",   # eski video: müşteri kararıyla pakette yok
           "/video/gorsel/")                             # video ara görselleri (araclar/video_gorselleri.py üretir)
 

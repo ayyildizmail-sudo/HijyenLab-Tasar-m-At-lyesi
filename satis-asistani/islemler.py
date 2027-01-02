@@ -593,7 +593,8 @@ def atolye_talebini_isle(talep_id: int) -> str:
         elif once:
             sonuc = "Bu müşteriye cevap taslağı zaten hazırlanmıştı; ikincisi yazılmadı."
         else:
-            konu, metin = kr.atolye_cevabi(t)
+            konu, metin = kr.atolye_cevabi(t, logo_geldi=con.execute(
+                "SELECT 1 FROM atolye_dosya WHERE talep_id=?", (talep_id,)).fetchone() is not None)
             taslak_id = _taslak_kaydet(con, "cevap", adres, konu, metin, mus)
             sonuc = "Cevap taslağı hazırlandı."      # taslağın o anki durumunu panel ayrıca gösterir
         n = kr.atolye_notu(t["notlar"] or "")
@@ -605,6 +606,26 @@ def atolye_talebini_isle(talep_id: int) -> str:
         con.execute("UPDATE atolye_talep SET musteri_id=?, taslak_id=?, islem_notu=? WHERE id=?",
                     (mid, taslak_id, sonuc, talep_id))
         return sonuc
+
+
+def atolye_logosu_geldi(talep_id: int) -> bool:
+    """Logo talepten sonra gelir: bekleyen cevap taslağındaki "logonuzu gönderin" cümlesi "aldık" olur.
+    Yalnız hiç dokunulmamış, hâlâ onay bekleyen taslak değişir; elle düzeltilen metne dokunulmaz."""
+    with vt.baglanti() as con:
+        con.execute("BEGIN IMMEDIATE")
+        t = con.execute("SELECT * FROM atolye_talep WHERE id=?", (talep_id,)).fetchone()
+        if not t or not t["taslak_id"]:
+            return False
+        eski = kr.atolye_cevabi(dict(t))
+        konu, metin = kr.atolye_cevabi(dict(t), logo_geldi=True)
+        x = con.execute("SELECT * FROM taslak WHERE id=? AND durum='onay_bekliyor'", (t["taslak_id"],)).fetchone()
+        if not x or (x["konu"], x["metin"]) != eski or metin == eski[1]:
+            return False
+        mus = con.execute("SELECT * FROM musteri WHERE id=?", (x["musteri_id"],)).fetchone() if x["musteri_id"] else None
+        bulgular = denetle(con, f"{konu}\n{metin}", dict(mus) if mus else None, x["kime"], tanitim=False, tur=x["tur"])
+        con.execute("UPDATE taslak SET metin=?, orijinal_metin=?, bulgular=? WHERE id=? AND durum='onay_bekliyor'",
+                    (metin, metin, json.dumps(bulgular, ensure_ascii=False), x["id"]))
+        return True
 
 
 # --- Gönderme ------------------------------------------------------------------

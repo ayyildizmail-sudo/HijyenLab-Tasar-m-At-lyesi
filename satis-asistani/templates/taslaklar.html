@@ -25,6 +25,7 @@
   </div>
 
   {% if t.durum == 'hata' and t.hata %}<div class="bulgu"><b>Gönderilemedi:</b> {{ t.hata }} Metniniz aşağıda duruyor. Kendiliğinden yeniden gönderilmez.</div>{% endif %}
+  {% if t.logolar %}<div class="bilgi">Müşterinin logosu taleple geldi: {% for d in t.logolar %}<a href="{{ url_for('atolye_dosya_indir', did=d.id) }}">{{ d.ad }}</a>{{ ", " if not loop.last }}{% endfor %}</div>{% endif %}
   {% if t.gelen_metin %}
   <details style="margin:8px 0"><summary>Gelen mail: {{ t.gelen_konu }}</summary>
     <p class="soluk">{{ t.gelen_ozet }}</p>

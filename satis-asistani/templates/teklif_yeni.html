@@ -3,7 +3,7 @@
 <h2>Yeni teklif</h2>
 {% if mail_id %}<div class="bilgi">Bilgiler gelen mailin teklif kartından dolduruldu. Kontrol edip eksikleri tamamlayın.</div>{% endif %}
 {% if talep %}<div class="bilgi">Bilgiler Atölye talebinden dolduruldu: <b>{{ talep.urun }} · {{ talep.adet }}</b>{% if talep.tasarim_no %} · Tasarım {{ talep.tasarim_no }}{% endif %}
-  <pre class="kart-metin">{{ talep.notlar }}</pre>{% if not_.baskisiz %}Baskısız ürün: logo gerekmez.{% else %}{% if not_.zemin_pantone %}<b>Müşterinin zemini {{ not_.zemin_pantone }}: en yakın zemini siz seçin.</b> {% elif on.zemin1 == '?' %}<b>Müşteri renkli zemin istiyor, tonu belli değil: zemini siz seçin.</b> {% endif %}{% if not_.renk_sayisi is not none %}<b>Müşterinin tasarımında {{ not_.renk_sayisi }} baskı rengi var{% if not_.zemin == 'renkli' %} (zemin dahil){% endif %}: hangileri olduğunu aşağıda işaretleyin.</b> {% endif %}Atölye logo dosyasını göndermez; müşteriden gelen logoyu yükleyin.{% endif %}
+  <pre class="kart-metin">{{ talep.notlar }}</pre>{% if not_.baskisiz %}Baskısız ürün: logo gerekmez.{% else %}{% if not_.zemin_pantone %}<b>Müşterinin zemini {{ not_.zemin_pantone }}: en yakın zemini siz seçin.</b> {% elif on.zemin1 == '?' %}<b>Müşteri renkli zemin istiyor, tonu belli değil: zemini siz seçin.</b> {% endif %}{% if not_.renk_sayisi is not none %}<b>Müşterinin tasarımında {{ not_.renk_sayisi }} baskı rengi var{% if not_.zemin == 'renkli' %} (zemin dahil){% endif %}: hangileri olduğunu aşağıda işaretleyin.</b> {% endif %}{% if talep_dosyalari %}Müşterinin logosu: {% for d in talep_dosyalari %}<a href="{{ url_for('atolye_dosya_indir', did=d.id) }}">{{ d.ad }}</a>{{ ", " if not loop.last }}{% endfor %}.{% if not talep_resimleri %} Bu dosya türü görselde doğrudan kullanılamaz: indirip PNG olarak kaydedin ve yükleyin.{% endif %}{% else %}Logo dosyası gelmedi; müşteriden gelen logoyu yükleyin.{% endif %}{% endif %}
   {% if on.urun1 == '' %}<br><b>Bu ürün için fiyat otomatik hesaplanmıyor; ürünü elle seçin ya da teklifi elle hazırlayın.</b>{% endif %}</div>{% endif %}
 <form method="post" enctype="multipart/form-data" action="{{ url_for('teklif_yeni') }}">
   <input type="hidden" name="csrf" value="{{ csrf }}">
@@ -20,15 +20,15 @@
         {% for k in kokular %}<option {% if (on.koku or '')|lower == k|lower %}selected{% endif %}>{{ k }}</option>{% endfor %}</select></label>
       <label>Özel koku (listede olmayan)<br><input name="ozel_koku" value="{{ on.ozel_koku or '' }}" maxlength="60" style="width:100%">
         <span class="soluk">En az {{ '{:,}'.format(fiyat.ozel_koku_min_adet).replace(',', '.') }} adet. Doluysa teklife bu yazılır.</span></label>
-      <label>Logo dosyası (PNG, JPG){% if hazir_logolar %} <span class="soluk">veya aşağıdan maildeki resmi seçin</span>{% endif %}<br>
+      <label>Logo dosyası (PNG, JPG){% if hazir_logolar %} <span class="soluk">veya aşağıdan {{ "taleple gelen" if talep else "maildeki" }} resmi seçin</span>{% endif %}<br>
         <input type="file" name="logo" accept=".png,.jpg,.jpeg,.webp" id="logo" {% if not hazir_logolar and not on.baskisiz1 %}required{% endif %}></label>
     </div>
     {% if hazir_logolar %}
-    <div style="margin-top:10px"><b>Maildeki resimler</b> <span class="soluk">(logo olanı seçin)</span>
+    <div style="margin-top:10px"><b>{{ "Taleple gelen logolar" if talep else "Maildeki resimler" }}</b> <span class="soluk">(logo olanı seçin)</span>
       <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:6px">
       {% for ad in hazir_logolar %}
         <label style="border:1px solid #e4e7ec;border-radius:8px;padding:6px;text-align:center;background:#fff">
-          <img src="{{ url_for('mail_eki', mid=mail_id, n=loop.index) }}" alt="" style="height:70px;max-width:160px;object-fit:contain;display:block;margin:0 auto 4px">
+          <img src="{{ url_for('atolye_dosya_indir', did=talep_resimleri[loop.index0].id, goster=1) if talep else url_for('mail_eki', mid=mail_id, n=loop.index) }}" alt="" style="height:70px;max-width:160px;object-fit:contain;display:block;margin:0 auto 4px">
           <input type="radio" name="hazir_logo" value="{{ loop.index }}" {% if loop.first %}checked{% endif %}> <span class="soluk">{{ ad[:24] }}</span></label>
       {% endfor %}</div></div>
     {% endif %}

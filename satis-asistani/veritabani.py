@@ -132,6 +132,18 @@ CREATE TABLE IF NOT EXISTS atolye_talep (    -- Atölye'den gelen talepler: mü�
     bakildi INTEGER NOT NULL DEFAULT 0
 );
 
+CREATE TABLE IF NOT EXISTS atolye_dosya (    -- talebin logo dosyaları (atolye_dosyalari/ klasöründe; atolye_dosya.py)
+    id INTEGER PRIMARY KEY,
+    talep_id INTEGER NOT NULL,
+    sira INTEGER NOT NULL,
+    ad TEXT NOT NULL,
+    dosya TEXT NOT NULL,
+    boyut INTEGER NOT NULL,
+    ozet TEXT NOT NULL,
+    zaman TEXT NOT NULL,
+    UNIQUE (talep_id, sira)
+);
+
 CREATE TABLE IF NOT EXISTS atolye_nonce (    -- kullanılmış istek numaraları (tekrar gönderme işe yaramasın)
     nonce TEXT PRIMARY KEY,
     zaman REAL NOT NULL
@@ -318,6 +330,7 @@ def eski_atolye_taleplerini_sil(con) -> int:
     sinir = (simdi_dt() - timedelta(days=ATOLYE_SAKLAMA_GUN)).strftime("%Y-%m-%d %H:%M:%S")
     eskiler = con.execute("SELECT id, musteri_id, taslak_id FROM atolye_talep WHERE zaman <= ?", (sinir,)).fetchall()
     for t in eskiler:
+        con.execute("DELETE FROM atolye_dosya WHERE talep_id=?", (t["id"],))    # diskten: atolye_dosya.sahipsizleri_sil
         con.execute("DELETE FROM atolye_talep WHERE id=?", (t["id"],))
         gonderilmemis = "SELECT id FROM taslak WHERE id=? AND durum IN ('onay_bekliyor','reddedildi','hata')"
         con.execute(f"DELETE FROM denetim WHERE taslak_id IN ({gonderilmemis})", (t["taslak_id"],))

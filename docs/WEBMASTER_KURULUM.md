@@ -143,8 +143,14 @@ C: Cron çıktısı cron.log'da (yukarıdaki komutla). Uygulama her gün satis-a
 S: Uygulama hata verirse nereye bakmalıyım?
 C: Setup Python App ekranındaki log dosyası (stderr) ve cron.log. Hata çıktısını bize iletin.
 
+S: Atölye'den gelen logo dosyaları için sunucuda ayar gerekiyor mu?
+C: Logo, panele /atolye/dosya adresine ham dosya olarak (en çok 20 MB) gelir. Sunucuda ModSecurity varsa istek gövdesi sınırı
+(SecRequestBodyNoFilesLimit, çoğu yerde 128 KB) bunu 413 ile kesebilir. Panel alt alan adında yalnız /atolye/dosya için bu sınırı
+21 MB yapın ya da o adresi gövde denetiminden çıkarın. Kontrol: Atölye'den 1 MB'tan büyük bir logoyla deneme talebi gönderin;
+logo panelde Atölye sayfasında, talebin notunun altında görünmeli. Görünmezse talep yine gelir, yalnız logo eksik kalır.
+
 S: Güncelleme nasıl yapılacak?
-C: Yeni ZIP göndereceğiz; .env, satis.db, yedekler/, teklifler/ ve ekler/ dosyalarına dokunmadan diğer dosyaların üzerine yazıp Setup Python App'te "Restart" demeniz yeterli. Veritabanı yapısı uygulama açılırken kendiliğinden güncellenir.
+C: Yeni ZIP göndereceğiz; .env, satis.db, yedekler/, teklifler/, atolye_dosyalari/ ve ekler/ dosyalarına dokunmadan diğer dosyaların üzerine yazıp Setup Python App'te "Restart" demeniz yeterli. Veritabanı yapısı uygulama açılırken kendiliğinden güncellenir.
 
 S: public_html içine koysam olur mu?
 C: Hayır. .env ve veritabanı dışarıdan indirilebilir hale gelir. Ev dizininde durmalı, Passenger üzerinden yayınlanmalı. kur.sh klasör public_html (www, htdocs) içindeyse kurulumu durdurur; .env'de VERITABANI veya YEDEK_KLASORU web kökünü gösteriyorsa da durur. Ayrıca .env ve satis.db 600, yedekler/ 700 izniyle bırakılır.

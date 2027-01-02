@@ -4,6 +4,7 @@ __pycache__/
 .pytest_cache/
 teklifler/
 ekler/
+atolye_dosyalari/
 yedekler/
 .panel_anahtari
 *.db-wal

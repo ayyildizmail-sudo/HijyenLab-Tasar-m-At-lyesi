@@ -87,8 +87,8 @@ chmod 600 "$UYG/.env" 2>/dev/null
 # Veritabanını şimdi oluştur (yoksa) ve yalnız hesap sahibine aç (.env'de başka yol yazılıysa o dosya)
 ( cd "$UYG" && "$PY" -c "import os, veritabani as vt; from ayarlar import AYAR; vt.kur(); os.chmod(AYAR.veritabani, 0o600)" ) \
   || say "UYARI: veritabanı oluşturulamadı / izni ayarlanamadı"
-mkdir -p "$UYG/yedekler" && chmod 700 "$UYG/yedekler"
-say "İzinler: .env ve satis.db 600, yedekler/ 700"
+mkdir -p "$UYG/yedekler" "$UYG/atolye_dosyalari" && chmod 700 "$UYG/yedekler" "$UYG/atolye_dosyalari"
+say "İzinler: .env ve satis.db 600, yedekler/ ve atolye_dosyalari/ 700"
 
 # 4) Testler
 say ""

@@ -57,6 +57,12 @@ def main(arg: list[str]) -> None:
                 print("Süresi dolan Atölye talepleri:", vt.eski_atolye_taleplerini_sil(con), "silindi")
         except Exception as h:
             print("Süresi dolan Atölye talepleri: HATA:", h)
+        import atolye_dosya
+        try:
+            with vt.baglanti() as con:
+                print("Talebi silinen logo dosyaları:", atolye_dosya.sahipsizleri_sil(con), "silindi")
+        except Exception as h:
+            print("Talebi silinen logo dosyaları: HATA:", h)
         try:
             yedek.gunluk_yedek()
         except Exception as h:      # yedek hatası diğer işleri durdurmasın

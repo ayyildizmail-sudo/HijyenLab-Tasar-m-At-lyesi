@@ -656,9 +656,9 @@ def atolye_dili(notlar: str) -> str:
     return m.group(1) if m else "tr"
 
 
-def atolye_cevabi(t: dict) -> tuple[str, str]:
+def atolye_cevabi(t: dict, logo_geldi: bool = False) -> tuple[str, str]:
     """Atölye talebine (konu, metin): 'talebinizi aldık'. Türkçe dışındaki talepler İngilizce cevaplanır.
-    Atölye logoyu sunucuya göndermediği için baskılı işlerde logo dosyası istenir."""
+    Baskılı işlerde logo dosyası taleple geldiyse "aldık" yazılır, gelmediyse istenir."""
     notlar = t.get("notlar") or ""
     n = atolye_notu(notlar)
     turkce = not n["yurt_disi"] or n["dil"] == "tr"
@@ -685,12 +685,16 @@ def atolye_cevabi(t: dict) -> tuple[str, str]:
         hitap = f"Merhaba {kisi}," if kisi else "Merhaba,"
         logo = "" if baskisiz else ("Baskı için logonuzu bu maile yanıt olarak göndermeniz yeterli (varsa vektörel, "
                                     "yoksa yüksek çözünürlüklü dosya).")
+        if logo_geldi and not baskisiz:
+            logo = "Logo dosyanızı da aldık."
         parca = [hitap, "Tasarım Atölyesi'nden gönderdiğiniz talebi aldık, teşekkür ederiz.", bilgi,
                  "Size özel teklifimizi hazırlayıp bu adrese göndereceğiz. Değiştirmek istediğiniz bir şey varsa "
                  "yazmanız yeterli.", logo, NUMUNE_TEKLIFI, "Saygılarımızla,\n" + imza()]
         return "Tasarım Atölyesi talebinizi aldık", "\n\n".join(p for p in parca if p)
     logo = "" if baskisiz else ("For printing, please reply to this e-mail with your logo file (vector if available, "
                                 "otherwise high resolution).")
+    if logo_geldi and not baskisiz:
+        logo = "We have also received your logo file."
     parca = [f"Hello {kisi}," if kisi else "Hello,", "Thank you for your request through our Design Studio.", bilgi,
              "We will prepare your quotation and send it to this address. If you would like to change anything, "
              "just let us know.", logo, "Kind regards,\n" + imza_en()]
