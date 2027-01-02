@@ -1,6 +1,6 @@
 # Site için rulo havlu videosu (deneme, 2 Ocak 2027)
 
-Henüz onaylanmadı, siteye eklenmedi. Kararı kullanıcı verir.
+**Beğenilmedi (2 Ocak 2027): siteye yakışmadığı için kullanılmayacak.** Yerine hazırlanan örnek: `acilis-gorseli/`.
 
 - `Rulo_Havlu_Site_Deneme.mp4`: 720x900, 10,6 sn, sessiz, yazısız (11 dilde tek dosya), 1 MB. Bir kez oynar, açık havluda durur.
 - `ilk_kare.webp`: video yüklenene kadar görünen kare.
