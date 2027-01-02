@@ -518,3 +518,4 @@ Kullanıcı onayladı; çevirilerde bu farklar bilerek korunur:
 - Madde 20: Yabancı ürün sayfalarında "uluslararası nakliye dahil değil" → "nakliye SÜRESİ dahil değil" (en fr es it ru ro el).
 - Madde 21: "Kolonyalı ürünler ısıtılmaz" uyarısı 03, 10 ve 16 numaralı yazılara eklendi (11 dil).
 - YAPILACAK (bütün maddeler bitince): PDF üretiminde "uluslararası nakliye SÜRESİ dahil değil" (en fr es it ru ro el) düzelsin.
+- Madde 22: KULLANICI KARARI: "yüksek alkol ve parfüm cildi tahriş eder" ibaresi uygun değil, 11 dilde tamamen çıkarıldı (07 ve 09 numaralı yazılar). Bir daha yazılmaz.
