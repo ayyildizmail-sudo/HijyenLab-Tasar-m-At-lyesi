@@ -196,7 +196,19 @@ add_action('template_redirect', function () {
         '/ru/hijyenlab-rulo-islak-havlu-sicak-havlu/' => '/ru/', '/ro/hijyenlab-wet-roll-towel-hot-towel/' => '/ro/',
         '/ar/hijyenlab-wet-roll-towel-hot-towel/' => '/ar/');
     $yol = trailingslashit((string) wp_parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH));
-    if (isset($hlk_eski_adres[$yol])) { wp_safe_redirect(rtrim((string) get_option('home'), '/') . $hlk_eski_adres[$yol], 301); exit; }
+    if (!isset($hlk_eski_adres[$yol])) return;
+    // reklam bilgisi (Google, Meta, Microsoft, Yandex, utm) yeni adrese taşınır; başka hiçbir parametre taşınmaz
+    $ek = array();
+    foreach ($_GET as $ad => $deger) {
+        if (is_string($deger) && $deger !== '' && strlen($deger) <= 500 &&
+            preg_match('/^(utm_[a-z_]{1,30}|gclid|gbraid|wbraid|gad_source|gad_campaignid|srsltid|fbclid|msclkid|yclid)$/D', (string) $ad)) {
+            $ek[$ad] = wp_unslash($deger);
+        }
+    }
+    $yeni = rtrim((string) get_option('home'), '/') . $hlk_eski_adres[$yol];
+    if ($ek) $yeni .= '?' . http_build_query($ek, '', '&', PHP_QUERY_RFC3986);
+    wp_safe_redirect($yeni, 301);
+    exit;
 }, 1);
 
 // robots.txt (fiziksel dosya yoksa WordPress üretir)

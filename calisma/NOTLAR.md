@@ -504,3 +504,4 @@ Kullanıcı onayladı; çevirilerde bu farklar bilerek korunur:
 - Madde 6: Almanca, Rusça, Bulgarca, Yunanca, Fransızca ve İtalyanca tablo ve başlıklarda uzun kelimeler doğru heceden, tireyle bölünür (&shy;). Eklentinin okuduğu başlıklardan gizli tire silinir.
 - Madde 7: Açık kalan Ürünler menüsü yalnız ÖNİZLEME menüsündeydi (canlıda menü temanın); önizlemede dış tıklama, kaydırma, Esc ve öteki menüyle kapanır.
 - Madde 8: Oshibori yazısında (ar bg el es ro ru) "deniz ürünleri" sözünden katalog bağlantısı kalktı. Yunanca menüde Αναφορές yerine Πελάτες (menu.json, ek talimat, önizleme).
+- Madde 9: Eklentinin eski adres yönlendirmesi reklam bilgisini (gclid, gbraid, wbraid, gad_*, srsltid, fbclid, msclkid, yclid, utm_*) yeni adrese taşır; başka parametre taşınmaz.
