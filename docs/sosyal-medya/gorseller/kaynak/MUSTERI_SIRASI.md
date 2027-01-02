@@ -4,6 +4,7 @@ Aynı müşteriler üst üste kullanılmaz. Yeni görselden önce buraya bakıl�
 
 | Müşteri | Son kullanım |
 |---|---|
+| Hilton, Rixos, Hyatt, Novikov | 2 Ocak 2027, "Sırada sizin logonuz var." otel videosu |
 | Şekerci Hacı Cevat Efendi | 28 Aralık 2026, "Tadı damakta. Şekeri parmakta."; 20 Ocak 2027, "Hacı Cevat × HijyenLab" ortak videosu; 17 Şubat 2027, "Sıra sizin logonuzda." (videolar Hacı Cevat onayı bekliyor; paket bizim tasarım önerimiz, gerçek paketi beyaz) |
 | Yakamengen III | 13 Ocak 2027, "Yakamengen × HijyenLab" ortak videosu; 10 Şubat 2027, "Sizin hikâyeniz ne?" (ikisi de Yakamengen onayı bekliyor) |
 | Uluova Süt | 8 Ocak 2027, "Uluova × HijyenLab" ortak videosu; 3 Şubat 2027, "Sıra sizin renklerinizde." (ikisi de Uluova onayı bekliyor) |
