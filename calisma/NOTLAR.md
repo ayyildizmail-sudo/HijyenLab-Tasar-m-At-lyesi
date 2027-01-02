@@ -536,3 +536,4 @@ Kullanıcı onayladı; çevirilerde bu farklar bilerek korunur:
 - Madde 37: 10 yabancı dilde ürün ve blog sayfalarının alt şeridindeki E-posta düğmesi hazır konu (ürün – fiyat teklifi; blogda genel) ve WhatsApp cümlesiyle açılır.
 - Madde 38: blog tablolarında text-align:start; Arapça (sağdan sola) tablolar sağa yaslanır, öbür diller aynı.
 - Madde 39: Google başlıkları: IT ısıtıcı "Riscaldatore per salviette BM41…" (scaldasalviette banyo havlupanı sanılıyor), AR mendil "مناديل مبللة معطرة…".
+- Madde 40: TR ısıtıcı sayfasında fiyat Tasarım Atölyesi'ne yönlendirilir; IT ürün sayfalarında koku adı "Fiore di Flambeau".
