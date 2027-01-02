@@ -1,15 +1,19 @@
 HijyenLab · Yönlendirme listesi (eski adres → yeni adres)
 =========================================================
-B ve B2'deki adresleri kurulum eklentisi kendisi yönlendirir. A ve C yayından sonraki İLK HAFTA yapılır; site
-haritasında bu adreslerden başkası olmadığı için yayını bekletmez.
+B ve B2'deki adresleri kurulum eklentisi kendisi yönlendirir. A ve C YAYINDAN ÖNCE hazırlanır: bugün olmayan
+adresler ana sayfaya gidiyor, yayın günü bu kapanır ve eksik kalan adres "sayfa bulunamadı" verir.
 Araç: "Redirection" eklentisi (Eklentiler → Yeni ekle → Redirection → kur, etkinleştir). Her kural "301".
 
-A. ESKİ ADRESLERİ TOPLAYIN (≈ 30 dk)
+A. ESKİ ADRESLERİ TOPLAYIN (yayından önce, ≈ 30 dk)
   1. Search Console → Sayfalar → "Dizine eklenmiş" → Dışa aktar (CSV).
   2. Search Console → Performans → Sayfalar (son 16 ay) → Dışa aktar.
   3. GA4 → Raporlar → Etkileşim → Açılış sayfası (son 14 ay ya da tutulan en uzun süre) → Dışa aktar.
-  4. Google Ads'te ve basılı malzemede (katalog, QR kod) kullanılan adresler varsa onları da ekleyin.
-  Bu listelerde olup aşağıdaki yeni adreslerden biri OLMAYAN her adres için bir kural yazın.
+  4. Google Ads reklamlarının gittiği adresler ve basılı malzemedeki (katalog, QR kod) adresler.
+  5. Listedeki her adresi, kurulumu yapılmış DENEME sitesinde açın (alan adını deneme adresiyle değiştirin).
+     Doğru sayfa açılıyorsa iş yok. Açılmayan her adres için deneme sitesindeki Redirection'a C bölümüne göre kural
+     yazın; adresleri alan adı olmadan yazın (ör. /eski-sayfa/ → /oshibori/) ve yeniden deneyin.
+  6. Redirection → Araçlar → Dışa aktar (CSV). Canlı sitede kurulum bitince aynı yerden içe aktarın
+     (WEBMASTER_TALIMATI 2.4). DAHA ÖNCE EKLEMEYİN: yeni sayfalar kurulumdan önce canlı sitede yoktur.
 
 B. CANLI SİTE HARİTASINDAKİ 8 ADRES (12.12.2026'da okundu; 16.12.2026'da yeniden kontrol edildi)
   16.12.2026: sitemap_index.xml yalnız page-sitemap.xml'i gösteriyor; içinde yine bu 8 adres var, post-sitemap.xml

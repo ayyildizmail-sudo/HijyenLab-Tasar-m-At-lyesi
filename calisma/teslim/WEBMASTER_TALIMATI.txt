@@ -92,9 +92,10 @@ düğmesine BASMAYIN: düğme kurulumu yapar ve siteyi aynı anda yayına alır,
       - Search Console → Performans: son 16 ayın sorgu ve sayfa verisinin dışa aktarımı.
       Bugünkü hız: https://pagespeed.web.dev → https://www.hijyenlab.com/ → "Mobil" sonucunun ekran görüntüsü
       (3.4'te yeni siteyle karşılaştırılır).
-  1.2 Yönlendirmeler: bilinen eski adresleri eklenti yönlendirir (EK B, B ve B2). Yayın öncesi iş yoktur.
-      Yayından sonraki ilk hafta EK B'nin A bölümü: Search Console'dan eski adresleri dışa aktarın, listede olmayan
-      bir adres ziyaret alıyorsa "Redirection" eklentisiyle 301 kuralı ekleyin.
+  1.2 Yönlendirmeler: bilinen eski adresleri eklenti yönlendirir (EK B, B ve B2).
+      YAYINDAN ÖNCE (≈ 30 dk): başka eski adres var mı bakın, EK B'nin A bölümü. Ziyaret alan eski adresleri, reklam ve
+      QR adreslerini toplayın; deneme sitesinde (1.10) açın, açılmayan için kural yazın. Kurallar canlı siteye
+      kurulumdan hemen sonra eklenir (2.4). Yayından 1 hafta sonra kısa bir kontrol daha: EK B, E bölümü.
       Sayfalar → "test-anasayfa" → Taslağa alın.
   1.3 Yapay zekâ bağlantıları kapalı olsun (site hiçbir yapay zekâ servisine bağlı çalışmaz):
       - Eklentiler: "MCP Adapter" (adres /wp-json/mcp/mcp-adapter-default-server) ve "Elementor MCP Composer"
@@ -283,6 +284,7 @@ ForceType "text/plain; charset=utf-8"
          şeyi çoğaltmaz, yalnız günceller; elle düzenlediğiniz sayfalara dokunmaz.
 
   2.4 404 EKLENTİSİ: "All 404 Redirect to Homepage"ı kurulum düğmesi kapatır.
+      1.2'de kural yazdıysanız şimdi canlı sitedeki "Redirection" eklentisine aktarın ve her birini deneyin.
       Deneme: hijyenlab.com/olmayan-bir-adres-xyz/ → hata sayfası (ana sayfaya gitmemeli).
       /el/ adresini açın: Yunanca ana sayfa açılmalı. Eskiden bu adres el.png görseline gidiyordu; "Hazırlık"
       görselin kısa adını (slug) kendisi değiştirir, dosyasına dokunmaz. Hâlâ görsele gidiyorsa önce gizli
