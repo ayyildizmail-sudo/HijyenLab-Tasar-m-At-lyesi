@@ -309,6 +309,9 @@ for L in DILLER:
             continue
         s = ortak(open(f, encoding='utf-8').read())
         k3 = dil_menu(bas_ac(k2, yol), yol)
+        uk = re.search(r'\?urun=[A-Z0-9]+(?=#hl-atolye-uygulama)', open(f, encoding='utf-8').read()) if '/blog/' not in yol else None
+        if uk:  # eklentideki gibi: ürün sayfasında menüdeki "Fiyat alın" o ürünle açılır
+            k3 = re.sub(r'(<a class="u-fiyat" href="[^"]*?)(#hl-atolye-uygulama")', lambda m: m.group(1) + uk.group(0) + m.group(2), k3)
         hedef = W + '/sayfa' + yol
         os.makedirs(hedef, exist_ok=True)
         open(hedef + 'index.html', 'w', encoding='utf-8').write(k3 + '\n' + s + '\n</body></html>\n')

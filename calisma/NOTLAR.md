@@ -507,3 +507,4 @@ Kullanıcı onayladı; çevirilerde bu farklar bilerek korunur:
 - Madde 9: Eklentinin eski adres yönlendirmesi reklam bilgisini (gclid, gbraid, wbraid, gad_*, srsltid, fbclid, msclkid, yclid, utm_*) yeni adrese taşır; başka parametre taşınmaz.
 - Madde 10: Webmaster talimatına ilk 5 dakika kontrolü (2.6-b), deneme sitesinin silinmesi (1.10), atölye/panel yedeği (4.7) ve eski eklentilerin 1 ay sonra silinmesi (4.8) eklendi.
 - Madde 11: Arapça h1 ve h2 başlıklarda satır arası 1,3 (128-arapca-baslik.css, yalnız Arapça paketlerde); satırlar birbirine değmiyor.
+- Madde 12: Menüdeki "Fiyat alın" ürün sayfalarında atölyeyi o ürünle açar (hlk_urun_kodu; sıra menu.json alt sayfa sırası: BM12, BM545, BM21, OSHIBORI, BM41). Önizlemede de aynı.

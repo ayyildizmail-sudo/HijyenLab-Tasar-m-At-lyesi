@@ -274,13 +274,23 @@ function hlk_fiyat_metni($d) {
         'it' => 'Richiedete un preventivo');
     return isset($m[$d]) ? $m[$d] : $m['en'];
 }
+// 02.01.2027: ürün sayfasındaki "Fiyat alın" atölyeyi o ürünle açar (sıra menu.json'daki 6 alt sayfanın sırasıdır; sıcak-soğuk sayfasında ürün yok).
+function hlk_urun_kodu($d) {
+    $m = hlk_menu($d);
+    if (!$m) return '';
+    $yol = trailingslashit((string) wp_parse_url(isset($_SERVER['REQUEST_URI']) ? $_SERVER['REQUEST_URI'] : '/', PHP_URL_PATH));
+    foreach (array('BM12', 'BM545', 'BM21', 'OSHIBORI', 'BM41') as $i => $kod) {
+        if (isset($m['alt'][$i][1]) && $m['alt'][$i][1] === $yol) return '?urun=' . $kod;
+    }
+    return '';
+}
 add_filter('wp_nav_menu_items', function ($items, $args) {
     if (is_admin() || !hlk_ayar('menu_fiyat') || !hlk_menu_hazir(hlk_dil())) return $items;
     $yer = (is_object($args) && !empty($args->theme_location)) ? (string) $args->theme_location : '';
     if (!in_array($yer, array('primary', 'split_right', 'mobile', 'side', 'popup', 'fullscreen'), true)) return $items;
     if (strpos($items, '#hl-atolye-uygulama') !== false) return $items;
     $d = hlk_dil();
-    $url = rtrim((string) get_option('home'), '/') . '/' . ($d === 'tr' ? '' : $d . '/') . '#hl-atolye-uygulama';
+    $url = rtrim((string) get_option('home'), '/') . '/' . ($d === 'tr' ? '' : $d . '/') . hlk_urun_kodu($d) . '#hl-atolye-uygulama';
     $li = '<li class="menu-item hlk-menu-fiyat"><a href="' . esc_url($url) . '"><span class="menu-item-text"><span class="menu-text">'
         . esc_html(hlk_fiyat_metni($d)) . '</span></span></a></li>';
     return $yer === 'mobile' ? $li . $items : $items . $li;
