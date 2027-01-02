@@ -532,3 +532,4 @@ Kullanıcı onayladı; çevirilerde bu farklar bilerek korunur:
 - Madde 33: atölyede "Fabrikamız Bodrum’da…" → "Bodrum içine teslimat ücretsizdir."; kullanıcı onayladı, Tasarım Atölyesi oturumuna iletildi.
 - Madde 34: blog listesi tanıtımları 11 dilde: raf ömrü "2 yıl", aylık ihtiyaç tabloları "yazıda".
 - Madde 35: 10 yabancı dilde ana sayfa "Fiyat nasıl alırım?" cevabı Tasarım Atölyesi + "en geç 2 saatte" içeriyor (sayfa + şema).
+- Madde 36: "Klişe ücreti her siparişte alınır mı?" cevabı 11 dilde: ücret yalnız ilk logolu siparişte bir kez (ana sayfa TR, ürün sayfaları, blog 06).
